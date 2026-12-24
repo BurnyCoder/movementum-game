@@ -126,16 +126,18 @@ export function heldSpeed(speeds: ArrayLike<number>, window: number): number {
 }
 export const score = (t: Task, plan: Plan): Result => { const p = new Player(plan); return play(t, (P, w) => p.next(P, w)); };
 
-export interface Found { plan: Plan; result: Result; runs: number }
-/** Search with a fixed number of runs. seeds are plans to begin with, such as the best plans of the single blocks. */
-export function search(t: Task, runs: number, seed: number, seeds: Plan[] = [], onBetter: (f: Found) => void = () => undefined): Found {
-  const d = random(seed), keys = keysUsed(t.P, t.stack);
-  let best: Found | null = null;
+export interface Found<R = Result> { plan: Plan; result: R; runs: number }
+/** Random-restart hill climbing over plans. "judge" plays a plan and says what came of it, "worth" makes that a number to raise. */
+export function climb<R>(keys: Key[], runs: number, seed: number, judge: (p: Plan) => R, worth: (r: R) => number, seeds: Plan[] = [], onBetter: (f: Found<R>) => void = () => undefined): Found<R> {
+  const d = random(seed);
+  let best: Found<R> | null = null;
   for (let i = 0; i < runs; i++) {
-    const fresh: Plan = i < seeds.length ? withKeys(seeds[i]!, keys) : i < runs * 0.1 || i % 10 === 9 || !best ? randomPlan(d, keys) : change(d, best.plan, keys), result = score(t, fresh);
-    if (!best || result.held >= best.result.held) { const better = !best || result.held > best.result.held; best = { plan: fresh, result, runs: i + 1 }; if (better) onBetter(best); }
+    const fresh: Plan = i < seeds.length ? withKeys(seeds[i]!, keys) : i < runs * 0.1 || i % 10 === 9 || !best ? randomPlan(d, keys) : change(d, best.plan, keys), result = judge(fresh), before = best ? worth(best.result) : -Infinity, now = worth(result);
+    if (!best || now >= before) { best = { plan: fresh, result, runs: i + 1 }; if (now > before) onBetter(best); }
   }
   return { ...best!, runs };
 }
+/** Search for the plan that holds the highest speed for a second. seeds are plans to begin with, such as the best plans of the single blocks. */
+export const search = (t: Task, runs: number, seed: number, seeds: Plan[] = [], onBetter?: (f: Found) => void): Found => climb(keysUsed(t.P, t.stack), runs, seed, (p) => score(t, p), (r) => r.held, seeds, onBetter);
 /** A plan made for another stack: keys that nobody listens to are dropped, new ones start released. */
 export const withKeys = (p: Plan, keys: Key[]): Plan => p.map((s) => ({ ...s, press: Object.fromEntries(keys.map((k) => [k, s.press[k] ?? { how: 'off' as const, every: 1 }])) }));
