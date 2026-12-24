@@ -105,7 +105,9 @@ export async function pairExperiment(folder: string, chosen: Block[]): Promise<v
   await stage(folder, 'pairs', [[], ...ones.map((p) => [p])], pairs, SEEDS);
   // Each block at other strengths: the doubled block stands for a pair with itself.
   await stage(folder, 'strengths', chosen.flatMap((b) => [0.5, 2].map((k) => [one(b, k)])), [], SEEDS);
-  await stage(folder, 'neutral', [[], ...ones.map((p) => [p]), ...neutral.map((b) => [one(b, 0)])], neutral.flatMap((b) => ones.filter(([id]) => id !== b.id).map((p): [Piece, Piece] => [one(b, 0), p])), SEEDS);
+  // Four blocks at strength 0, each with eight partners. A neutral block does nothing, so every score should be 0 up to the spread between seeds.
+  const partners = (b: Block): Piece[] => drawn(ones.filter(([id]) => id !== b.id), ([id]) => id, `partners of ${b.id}:`).slice(0, 8), near = neutral.map((b): [Block, Piece[]] => [b, partners(b)]);
+  await stage(folder, 'neutral', [[], ...ones.filter(([id]) => near.some(([, p]) => p.some((x) => x[0] === id))).map((p) => [p]), ...neutral.map((b) => [one(b, 0)])], near.flatMap(([b, p]) => p.map((x): [Piece, Piece] => [one(b, 0), x])), SEEDS);
   await stage(folder, 'random-inputs', [[], ...ones.map((p) => [p])], pairs, 1, { runs: 200, how: 'random inputs' });
   const some = drawn(pairs, ([a, b]) => `${a[0]}+${b[0]}`, 'sensitivity:').slice(0, 40), used = ones.filter(([id]) => some.some((p) => p.some((x) => x[0] === id)));
   const settings: [string, { runs?: number; rate?: number }, number][] = [['usual', {}, 1], ['rate-60', { rate: 60 }, 1], ['rate-240', { rate: 240 }, 1], ['strength-0.5', {}, 0.5], ['strength-1.5', {}, 1.5], ['budget-0.25', { runs: RUNS / 4 }, 1], ['budget-4', { runs: RUNS * 4 }, 1]];

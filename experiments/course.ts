@@ -1,6 +1,6 @@
 /**
  * The course of experiments 3 and 4 (reports/preregistration.md): one place in which every kind of trick finds something to use. A corridor along
- * -z, 24 metres wide. The middle is flat and free. Each 60 metres the right side has a low ceiling, ice and a moving floor, and the left side a
+ * -z, 24 metres wide. The middle is flat and free. Each 60 metres the right side has a low ceiling, ice and a belt that moves at 6 m/s, and the left side a
  * ramp up, a ramp down and stairs. The pattern runs in both directions, so running backwards is no disadvantage; behind its end the
  * corridor goes on as flat ground, which only the very fastest runs reach.
  */
@@ -20,7 +20,7 @@ function part(z: number): PieceData[] {
   return [
     { at: [LANE, 2.6, z - 12], size: [WIDE, 1, 16], tags: ['low ceiling'] }, // 2.1 m of room: a person is 1.8 m tall
     { kind: 'ice', at: [LANE, 0.005, z - 32], size: [WIDE, 0.01, 16] },
-    { kind: 'platform', at: [LANE, -0.4, z - 47], size: [WIDE, 1, 6], motion: { by: [0, 0, -7], every: 4, shape: 'triangle' } },
+    { kind: 'conveyor', at: [LANE, 0.01, z - 49], size: [WIDE, 0.02, 14], flow: { dir: [0, 0, -1], speed: 6 } },
     slope(z - 4, 10, 0, 3), slope(z - 14, 14, 3, 0),
     ...Array.from({ length: 8 }, (_, i): PieceData => ({ at: [-LANE, (i + 1) * 0.15, z - 34 - i * 0.8 - (8 - i) * 0.4 - 2], size: [WIDE, (i + 1) * 0.3, (8 - i) * 0.8 + 4] })),
   ];
