@@ -114,3 +114,5 @@ input[type="color"] { width: 44px; height: 28px; padding: 2px; border: 1px solid
 .angles { position: absolute; left: 50%; bottom: 158px; width: 310px; transform: translateX(-50%); text-align: center; background: var(--bg); border-radius: 12px; padding: 6px 10px; font-size: 13px; } .angles svg { display: block; width: 100%; } .angles text { fill: var(--ink-2); font-size: 8px; }
 .gauges { position: absolute; left: 16px; bottom: 96px; width: 210px; background: var(--bg); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; } .gauges > div > i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .gauges > div > i > i { display: block; height: 100%; background: var(--accent); }
 .timing { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); text-align: center; background: var(--bg); border-radius: 10px; padding: 4px 12px; display: grid; }
+/* Shown instead of the game when the browser has no WebGL. */
+.nogl { position: fixed; inset: 0; display: grid; place-content: center; gap: 8px; padding: 24px; text-align: center; pointer-events: auto; }

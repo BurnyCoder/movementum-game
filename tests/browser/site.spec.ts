@@ -66,3 +66,9 @@ test('a link carries the level, the stack and every changed slider', async ({ pa
   for (const p of [other, again]) await p.evaluate(() => { const g = (window as unknown as { movementum: Handle }).movementum.game; g.session = new (g.session!.constructor as new (r: unknown, s: unknown) => Session)((window as unknown as { movementum: Handle }).movementum.reg, g.session!.setup); });
   expect(await place(other)).toEqual(await place(again));
 });
+
+test('without 3D graphics the page says so', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = (): null => null; });
+  await page.goto('/');
+  await expect(page.getByText('cannot show 3D graphics')).toBeVisible();
+});

@@ -17,7 +17,14 @@ import { building, fly, listen, toggleBuild } from './ui/building';
 import type { Input, World } from './sim/types';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
-const scene = (game.scene = new Scene(canvas)), controls = (game.controls = new Controls(canvas)), sound = new Sound();
+/** Without WebGL nothing can be drawn. Say so, and what helps, instead of showing an empty page (https://get.webgl.org/). */
+function view(): Scene {
+  try { return new Scene(canvas); } catch (e) {
+    render(<div class="nogl"><h1>Movementum</h1><p>Your browser cannot show 3D graphics (WebGL) here.</p><p>Switch on hardware acceleration in its settings, or try another browser. You can check it on <a href="https://get.webgl.org/">get.webgl.org</a>.</p></div>, document.querySelector('#ui')!);
+    throw e;
+  }
+}
+const scene = (game.scene = view()), controls = (game.controls = new Controls(canvas)), sound = new Sound();
 render(<App />, document.querySelector('#ui')!);
 
 listen(canvas);
