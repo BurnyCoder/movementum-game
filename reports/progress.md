@@ -2,6 +2,28 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-24, 23:50
+
+**In plain words:** every puzzle now really needs its trick, 44 more tricks are in, and the simulation is faster. The programs for the experiments are written and tested with invented data. No experiment has been run yet.
+
+| Step | State |
+|---|---|
+| Tricks: 725 blocks, 44 more than at the last entry | done |
+| Puzzle shortcuts: the solver tried 102 wrong choices of blocks | done, none works |
+| First run, courses, puzzles, editor, glitch finder | done |
+| Experiment programs and statistics | written; checked on invented data with a known answer |
+| Review of the rival explanations by agents that wrote no rows | in progress |
+| Balance, playing every mode by hand | in progress |
+| Experiments | open; none has been run |
+| Paper, poster, final README and audit | open |
+
+**What went wrong since the last entry**
+- Seven wrong choices solved four puzzles. Gaps, walls and decoys were changed; the solver then found no more shortcuts. A miss is evidence, not proof.
+- Portals sent you out backwards if you came from their back. The front is now the side you come from.
+- Firefox on Linux without a graphics driver showed a blank page. Players now get an explanation, and the automatic check runs Firefox with a virtual screen.
+- The glitch finder searched on levels whose named pieces, such as boosters, had no rules yet. An automatic review comment found it.
+- Trial runs showed that experiment 3 would take far longer than planned. Part of that was waste: settings were rebuilt about eight times per tick, and pieces that never move were visited every tick. After the repairs, and with belts instead of moving platforms on the course, 15 workers manage about 1,200 runs of five seconds per second. All stored runs still give identical results.
+
 ## 2026-12-24, 22:15
 
 **In plain words:** the game now has everything it was planned to have except polish: a guided first run, 17 timed courses, 24 puzzles, a map editor and a bot that looks for new glitches. No experiment has been run yet.

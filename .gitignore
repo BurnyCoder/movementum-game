@@ -14,3 +14,4 @@ playwright-report/
 coverage/
 .claude/
 build/
+results/pilot/
