@@ -68,8 +68,8 @@
   "id": "base-portal-2", "name": "Portal 2 walking", "game": "Portal 2", "family": "Basics", "badge": "model", "exclusive": "base", "sources": ["https://github.com/p2sr/SourceAutoRecord/blob/master/src/Features/Tas/TasTools/StrafeTool.cpp"],
   "plain": "Like Portal, but above 300 the keys can no longer brake you in the air, so flings keep their course.",
   "how": "Walk, jump and crouch as usual.",
-  "note": "The air limit 60, the third of the speed when crouched and the ban on braking come from a speedrun tool. Run speed, jump and air acceleration were not found and are taken over from the Portal block.",
-  "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s", "against": "if([standing], 1, if([flat speed] > 300 u/s, 0, 1))" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "note": "The air limit 60, the third of the speed when crouched and the ban on braking come from a speedrun tool. Run speed, jump and air acceleration were not found and are taken over from the Portal block. The original still lets you brake along a map direction in which you fly slower than 150.",
+  "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
    { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
@@ -83,7 +83,8 @@
    { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * [wish speed]", "verticalChanges": 0 }
+   { "form": "pull", "tag": "air", "if": ["!standing", "[flat speed before] <= 300 u/s"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing", "[flat speed before] > 300 u/s"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * [wish speed]", "verticalChanges": 0, "eachAxis": true, "keepIf": ["flat speed", "up"] }
   ]
  },
  {
@@ -229,18 +230,18 @@
  {
   "id": "climb-out-of-water", "name": "Climb out of water", "game": "Half-Life 2, Counter-Strike: Source", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "Swim against the edge of a pool and you are thrown up and over it.",
-  "how": "Swim to the edge with W held.",
+  "how": "Swim against the edge and look at it. The edge must be higher than your waist and not higher than your head.",
   "why": "One push of 256 upward, and a steady 50 into the wall. While it lasts, water and gravity do not slow you.",
-  "note": "The original also checks that there is a wall at your waist, free space above your eyes and a floor to stand on up there. The forms have no feeler for that, so here any wall you touch while in water will do, at most every 2 seconds.",
+  "note": "Works while your waist is in the water and your eyes are not. The original looks for the wall up to 8 units ahead, here you must touch it. How far above your eyes the original wants free space is not in the file that was read; your body height is used here.",
   "cause": "uncapped push",
   "rules": [
-   { "form": "kick", "tag": "water jump", "if": ["in:water", "touching wall", "key:forward", "[up speed] > -180 u/s"], "cooldown": 2, "keep": 0, "add": "256 u/s", "then": ["x:climb out"] },
+   { "form": "kick", "tag": "water jump", "if": ["[share in:water] >= 0.5", "[share in:water] < 64 / 72", "touching wall", "[ledge] > 36 u", "[ledge] <= 72 u", "[up speed] >= -180 u/s", "!action:climb out"], "keep": 0, "add": "256 u/s", "then": ["x:climb out"] },
    { "form": "action", "tag": "water jump", "when": "x:climb out", "name": "climb out", "priority": 2, "longest": 2, "mutes": { "swimming": 0, "buoyancy": 0, "water drag": 0, "swim": 0, "gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0 } },
    { "form": "action", "tag": "water jump", "when": "leave:water", "name": "climb out", "end": true },
-   { "form": "pull", "tag": "water jump", "when": "x:climb out", "lasts": 2, "if": ["in:water"], "measure": "-wall", "limit": "50 u/s", "baseBelow": "none", "baseAbove": "none" }
+   { "form": "pull", "tag": "water jump", "if": ["action:climb out"], "measure": "-wall", "limit": "50 u/s", "baseBelow": "none", "baseAbove": "none" }
   ],
-  "rivals": [{ "rule": 3, "set": { "strength": 0 }, "why": "Maybe it is the steady push into the wall that carries you up." }, { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it is the short wait between two pushes." }],
-  "demo": { "on": "base-half-life-2", "with": ["swim-half-life"], "room": { "pieces": [{ "at": [0, -7, 0], "size": [200, 4, 200] }, { "at": [0, -2.2, -12], "size": [40, 5.6, 20] }, { "at": [0, -2.5, 8], "size": [40, 5, 20], "zone": true, "tags": ["water"] }], "spawn": [0, -0.9, 0] }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "expect": [0.58, 0.63], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0] } }
+  "rivals": [{ "rule": 3, "set": { "strength": 0 }, "why": "Maybe it is the steady push into the wall that carries you up." }, { "rule": 0, "set": { "add": "160 u/s" }, "why": "Maybe an ordinary jump would get you out as well." }],
+  "demo": { "on": "base-half-life-2", "with": ["swim-half-life"], "room": { "pieces": [{ "at": [0, -7, 0], "size": [200, 4, 200] }, { "at": [0, -2.2, -12], "size": [40, 5.6, 20] }, { "at": [0, -2.5, 8], "size": [40, 5, 20], "zone": true, "tags": ["water"] }], "spawn": [0, -1, 0] }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "expect": [0.58, 0.63], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0] } }
  },
  {
   "id": "long-jump-module", "name": "Long jump module", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
@@ -320,12 +321,15 @@
  {
   "id": "no-braking-portal-2", "name": "No braking in fast flight (Portal 2)", "game": "Portal 2", "family": "Quake and Source", "badge": "documented", "sources": ["https://github.com/p2sr/SourceAutoRecord/blob/master/src/Features/Tas/TasTools/StrafeTool.cpp"],
   "plain": "Above 300 the keys cannot slow you down in the air any more. A fling keeps its course, even if you press the wrong key.",
-  "how": "Fly faster than 300 and press S: nothing happens. Pressing sideways still works.",
-  "why": "The part of your keys that points against your flight is ignored above that speed.",
-  "note": "The original removes the opposing part for each of the two map directions on its own, when the speed along it is above 150. Here a push that points more backward than forward is ignored as a whole. The strength of the push (15) and the run speed are guesses.",
+  "how": "Fly faster than 300 and press S: nothing happens. Pressing sideways still works, but only if you fly nearly along one of the two map directions, and only up to 60.",
+  "why": "Above that speed the two directions of the map are handled on their own, and a push that would slow you down is ignored.",
+  "note": "Two things are simpler here: the original still lets you brake along a map direction in which you fly slower than 150, and it drops only the braking part of a slanted push, not all of it. The strength of the push (15) and the run speed are guesses.",
   "replaces": { "air": 0, "air cap": 0 },
-  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0, "strength": "if(([flat speed] > 300 u/s) * ([keys to travel] > 91 deg), 0, 1)" }],
-  "demo": { "on": "base-portal", "room": "air", "start": { "speed": "400 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["back"] }] }, "expect": [9.95, 10.05], "control": { "rule": 0, "set": { "strength": 1 }, "expect": [null, 1.6] } }
+  "rules": [
+   { "form": "pull", "tag": "air", "if": ["!standing", "[flat speed before] <= 300 u/s"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing", "[flat speed before] > 300 u/s"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0, "eachAxis": true, "keepIf": ["flat speed", "up"] }
+  ],
+  "demo": { "on": "base-portal", "room": "air", "start": { "speed": "400 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["back"] }] }, "expect": [9.95, 10.05], "control": { "rule": 1, "set": { "keepIf": null }, "expect": [null, 1.6] } }
  },
  {
   "id": "bhop-quake", "name": "Bunny hop (Quake)", "game": "Quake", "family": "Quake and Source", "badge": "source code", "variantOf": "bhop", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_phys.c", "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/client.qc"],
@@ -717,7 +721,7 @@
   "plain": "You surf along and suddenly stop dead in the middle of a smooth ramp.",
   "how": "Nobody wants it. It hits by chance while surfing.",
   "why": "Tiny rounding errors leave you a hair inside the ramp. The old code answers that with \"stuck\" and sets your whole speed to zero.",
-  "note": "The zeroing is in the published code. How rounding puts you inside is not modelled: the demo starts a tenth of a unit inside the ramp.",
+  "note": "The zeroing is in the published code, inside the move itself: if the way starts and ends inside a solid, the speed is wiped and you stay where you are. The nudge that frees you comes later, here right after the move. How rounding puts you inside is not modelled: the demo starts a tenth of a unit inside the ramp.",
   "replaces": { "push out": 0 },
   "rules": [
    { "form": "hit", "tag": "stuck stop", "whenStuck": 0 },
@@ -729,12 +733,9 @@
   "id": "ramp-bug-fix", "name": "Ramp bug fix", "game": "Counter-Strike: Source, Momentum", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/movevars_shared.cpp", "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp"],
   "plain": "The repair: if you are a hair inside a ramp, you are nudged out before you move, and you keep your speed.",
   "how": "Switch it on together with the ramp bug.",
-  "why": "Being stuck no longer costs speed, and the nudge comes first.",
+  "why": "The nudge comes before the move, so the move never starts inside the ramp and nothing is wiped.",
   "note": "The published fix nudges by 0.2 units and tries up to 8 times; here the nudge is exactly as long as needed.",
-  "rules": [
-   { "form": "spring", "tag": "ramp fix", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "hit", "tag": "ramp fix", "whenStuck": 1 }
-  ],
+  "rules": [{ "form": "spring", "tag": "ramp fix", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 }],
   "demo": { "on": "base-css", "with": ["ramp-bug"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.6878, 0] }, "start": { "speed": "600 u/s", "yaw": 90 }, "seconds": 0.2, "hands": { "steps": [{  }] }, "expect": [14.9, 15.3], "control": { "off": true, "expect": [1.4, 1.85] } }
  },
  {
@@ -823,9 +824,9 @@
   "plain": "The game stores your speed in a small number. Go past 4096 in one direction and it wraps round: suddenly you fly backwards.",
   "how": "Reach more than 4095 along one map direction, for example with explosions. 5000 forward becomes 3192 backward.",
   "why": "Speed is kept in steps of one eighth in a counter with room for only 65536 steps. Past the end it starts again from the other side.",
-  "note": "Falling faster than 4096 throws you up again. The original cuts the eighths off toward zero; here they are rounded to the nearest one.",
+  "note": "Falling faster than 4096 throws you up again. What is smaller than an eighth is cut off, never rounded up.",
   "cause": "stale or coarse number",
-  "rules": [{ "form": "clock", "tag": "number size", "gridSpeed": "0.125 u/s", "largestSpeed": "4096 u/s", "beyond": "wrap" }],
+  "rules": [{ "form": "clock", "tag": "number size", "gridSpeed": "0.125 u/s", "gridWay": "toward zero", "largestSpeed": "4096 u/s", "beyond": "wrap" }],
   "rivals": [{ "rule": 0, "set": { "gridSpeed": 0 }, "why": "Maybe it is the rounding to eighths." }, { "rule": 0, "set": { "gridSpeed": "1 u/s" }, "why": "Maybe finer steps would hide it and coarser ones make it worse." }],
   "demo": { "on": "base-quake-2", "room": "air", "start": { "speed": "5000 u/s" }, "seconds": 0.1, "hands": { "steps": [{  }] }, "read": "drive", "expect": [-79.9, -79.7], "control": { "rule": 0, "set": { "beyond": "stop" }, "expect": [102.3, 102.5] } }
  },
@@ -834,21 +835,16 @@
   "plain": "Fall onto a slope and nothing is lost: your whole speed is turned along the slope and shoots you away.",
   "how": "Jump from high up onto a slope that leads down, and fly on from its end.",
   "why": "The game does not take away the speed into the slope. It turns your speed straight up or down onto the slope and then stretches it back to its old size.",
-  "note": "Rebuilt by players from the game file. Not done when you fall onto a rising slope faster than the turned speed; then the touch is an ordinary one. The original asks that the flight began with a jump, here every flight counts.",
+  "note": "Rebuilt by players from the game file. Works on every surface less steep than about 73 degrees. Not done when you fall onto a rising slope faster than the turned speed; then the touch is an ordinary one (the last three rules). If the floor check notices the slope just before you touch it, you land as usual. The original asks that the flight began with a jump, here every flight counts.",
   "cause": "skipped loss",
   "rules": [
-   { "form": "memory", "tag": "bounce", "slot": "before move", "name": "speed", "set": "[speed]" },
-   { "form": "memory", "tag": "bounce", "slot": "before move", "name": "flat", "set": "[flat speed]" },
+   { "form": "ground", "tag": "bounce", "slot": "move", "if": ["!standing"], "steepest": 0.3 },
+   { "form": "hit", "tag": "bounce", "where": "floor", "if": ["!standing"], "bounce": 1, "upward": 1, "givenBack": 1 },
    { "form": "memory", "tag": "bounce", "slot": "before move", "name": "rise", "set": "[up speed]", "smallest": "-none" },
-   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "measure": "speed", "limit": 0, "baseAbove": "none" },
-   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "axis": { "of": "old motion", "flat": true }, "add": "[mem:flat]" },
-   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "measure": "normal", "push": "up", "limit": 0, "baseBelow": "none", "baseAbove": "none", "reach": "1 / [slope]" },
-   { "form": "memory", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "name": "bounce", "set": "max([up speed] < 0, [mem:rise] > 0, [speed] > [mem:speed])" },
-   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 1"], "axis": "motion", "keep": 0, "add": "[mem:speed]" },
-   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 0"], "axis": "up", "keep": 0, "add": "[mem:rise]" },
-   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 0"], "measure": "normal", "limit": 0, "baseBelow": "none" }
+   { "form": "kick", "tag": "bounce", "when": "x:floor", "if": ["!standing", "[mem:rise] <= 0", "[up speed] > 0", "[flat speed] >= [flat speed before]"], "parts": [{ "axis": "travel", "keep": 0, "add": "[flat speed before]" }, { "axis": "up", "keep": 0, "add": "[mem:rise]" }], "then": ["x:ordinary touch"] },
+   { "form": "pull", "tag": "bounce", "when": "x:ordinary touch", "measure": "normal", "limit": 0, "baseBelow": "none" }
   ],
-  "rivals": [{ "rule": 7, "set": { "add": "0.95 * [mem:speed]" }, "why": "Maybe it works only because all of the speed is given back, to the last bit." }, { "rule": 5, "set": { "baseAbove": 0 }, "why": "Maybe only rising slopes throw you." }],
-  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -30 }], "spawn": [0, 1.3044, 0] }, "start": { "speed": "190 u/s", "up": "-600 u/s" }, "seconds": 0.05, "hands": { "steps": [{  }] }, "take": "most", "expect": [13.8, 14.1], "control": { "rule": 6, "set": { "set": 0 }, "expect": [10.1, 10.4] } }
+  "rivals": [{ "rule": 1, "set": { "givenBack": 0.95 }, "why": "Maybe it works only because all of the speed is given back, to the last bit." }, { "rule": 1, "set": { "upward": 0 }, "why": "Maybe it does not matter that the speed is turned straight up or down; an ordinary touch that is stretched back would do the same." }],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -30 }], "spawn": [0, 1.3044, 0] }, "start": { "speed": "190 u/s", "up": "-600 u/s" }, "seconds": 0.05, "hands": { "steps": [{  }] }, "take": "most", "expect": [13.8, 14.1], "control": { "rule": 1, "set": { "upward": 0, "givenBack": 0 }, "expect": [10.1, 10.4] } }
  }
 ]

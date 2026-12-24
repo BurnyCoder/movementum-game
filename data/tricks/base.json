@@ -24,11 +24,12 @@
   "plain": "Ground friction 4, a run speed of 320, and an air limit of 30 that only looks at speed in the direction you press.",
   "controls": { "forward": "320 u/s" }, "body": { "half": "16 u", "height": "56 u" }, "rate": 72,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "1 u", "liftOff": "180 u/s" },
+   { "form": "ground", "tag": "ground", "probe": "1 u", "snapDown": "1 u", "liftOff": "180 u/s" },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "add": "270 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "kick", "tag": "ground stop", "slot": "accelerate", "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" }

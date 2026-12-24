@@ -1,0 +1,899 @@
+[
+ {
+  "id": "grenade-jump-half-life", "name": "Grenade jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst"],
+  "plain": "Hold a hand grenade until it is almost ready, drop it at your feet, jump and duck. It throws you up.",
+  "how": "Look straight down and hold the left mouse button for 2.4 s. Let go, wait half a second, press Space, then hold Ctrl.",
+  "why": "Each damage point pushes you 5 u/s, or 10 when you are fully ducked, because the push is divided by the size of your body. The push is added to your jump. Only a limit of 1000 u/s per blast stops it.",
+  "note": "The game looks at the fuse every 0.1 s, so it goes off 3.1 to 3.2 s after you pull the pin; here always 3.1 s. The older game throws weaker (4 instead of 6.5 u/s per degree, at most 500). The game starts the grenade 16 u in front of your eyes.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "cooked grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:cooked grenade"] }
+  ],
+  "things": {
+   "cooked grenade": { "speed": "max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "delay": 0.5 }, "why": "Maybe it is the exact moment of the throw." },
+   { "rule": "cooked grenade.0", "set": { "falloff": [[0, 1], [1, 1]] }, "why": "Maybe it matters how fast the blast gets weaker with distance." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 5, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 2.4 }, { "pitch": "-89.9 deg", "for": 0.6 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [22.16, 24.006], "control": { "rule": "cooked grenade.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+ },
+ {
+  "id": "grenade-run-half-life", "name": "Running grenade boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst"],
+  "plain": "Drop a grenade while you run. It flies along with you, lands just behind you and kicks you forward.",
+  "how": "Run, look down, hold the left mouse button for 2.25 s and let go. Jump and hold Ctrl just before it goes off.",
+  "why": "A thrown grenade gets all of your own speed on top. So it is still next to you when the time is up, and the blast from behind adds up to 1000 u/s.",
+  "note": "Fuse here always 3.1 s, in the game 3.1 to 3.2 s.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "running grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:running grenade"] }
+  ],
+  "things": {
+   "running grenade": { "speed": "max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "running grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." },
+   { "rule": 0, "set": { "cooldown": 0 }, "why": "Maybe it is how fast you can throw." }
+  ],
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 3.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["forward", "fire"], "for": 2.25 }, { "pitch": "-89.9 deg", "hold": ["forward"], "for": 0.8 }, { "pitch": "-89.9 deg", "hold": ["forward", "jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["forward", "crouch"] }] }, "read": "flat speed", "expect": [16.734, 20.453], "control": { "rule": "running grenade.0", "set": { "perPoint": 0 }, "expect": [7.9, 8.1] } }
+ },
+ {
+  "id": "grenade-held-half-life", "name": "Held grenade boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst", "https://wiki.sourceruns.org/"],
+  "plain": "Hold a grenade as long as you like. It never goes off in your hand, but the moment you let go it does.",
+  "how": "Hold the left mouse button for 3 s or longer. Run, jump, hold Ctrl and let go of the button at the top of the jump.",
+  "why": "The fuse burns while you hold it. When you let go, nothing is left of it: the grenade stays where it is and goes off 0.1 s later. By then you are past it, so it kicks you forward.",
+  "note": "The 0.1 s follows from how the grenade code waits; it is not written down as a number. Near a floor the game pulls the blast 45.6 u off it, left out here.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "held grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:held grenade"] }
+  ],
+  "things": {
+   "held grenade": { "speed": "1 u/s", "inherits": "if([since:press:fire] > 2.9, 0, 1)", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "prestep": "16 u / 1 u/s", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "held grenade.0", "set": { "reach": "60 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": 0, "set": { "cooldown": 0 }, "why": "Maybe it is how fast you can throw." }
+  ],
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 3.7, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["forward", "fire"], "for": 3.2 }, { "pitch": "0 deg", "hold": ["forward", "fire", "jump"], "for": 0.01 }, { "pitch": "0 deg", "hold": ["forward", "fire", "crouch"], "for": 0.3 }, { "pitch": "0 deg", "hold": ["forward", "crouch"] }] }, "read": "flat speed", "expect": [31.291, 33.899], "control": { "rule": "held grenade.0", "set": { "perPoint": 0 }, "expect": [7.9, 8.1] } }
+ },
+ {
+  "id": "contact-grenade-half-life", "name": "Contact grenade jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/mp5.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/multiplay_gamerules.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "The second fire mode of the submachine gun shoots a grenade that goes off when it touches something. Jump, duck and shoot the floor.",
+  "how": "Look down. Press Space, hold Ctrl and press the right mouse button.",
+  "why": "Same blast as the hand grenade, 1000 u/s for a ducked body, but without waiting. It does not take your own speed along, so a fast runner can catch up with it.",
+  "note": "100 damage is the multiplayer value.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:alt", "slot": "end", "name": "contact grenades", "add": 1, "delay": 0, "cooldown": 1, "then": ["throw:contact grenade"] }
+  ],
+  "things": {
+   "contact grenade": { "speed": "800 u/s", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "prestep": "16 u / 800 u/s", "gravity": "400 u/s2", "look": "grenade", "size": "0.2 u", "goesOff": ["contact"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can shoot." },
+   { "rule": "contact grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 3, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"], "for": 0.02 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [22.881, 24.787], "control": { "rule": "contact grenade.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+ },
+ {
+  "id": "satchel-jump-half-life", "name": "Satchel jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "Drop a satchel charge, stand on it, jump, duck and set it off yourself.",
+  "how": "Look down and press the left mouse button. Wait half a second, press Space, hold Ctrl, then press the right mouse button.",
+  "why": "150 damage would give a ducked body 1500 u/s, but one blast gives at most 1000. You choose the moment, so the full jump speed is still there.",
+  "note": "Buttons as in the game since 2024; before that they were the other way round. 150 damage is the single-player value (multiplayer 120). After its first touch a satchel falls twice as fast in the game, left out here.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "satchels", "add": 1, "delay": 0, "cooldown": 1, "then": ["throw:satchel"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "satchel detonations", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["x:fire satchel"] }
+  ],
+  "things": {
+   "satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.1 }, "why": "Maybe it needs one exact moment." },
+   { "rule": "satchel.0", "set": { "reach": "100 u" }, "why": "Maybe it is how far the blast reaches." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 5, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 1.08 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.05 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [22.881, 24.787], "control": { "rule": "satchel.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+ },
+ {
+  "id": "satchel-stack-half-life", "name": "Satchel stack", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "Put down several satchels in one spot. One press sets them all off, and each one pushes you again.",
+  "how": "Look down and press the left mouse button twice, 1 s apart. Then press Space, hold Ctrl and press the right mouse button.",
+  "why": "The limit of 1000 u/s counts for each blast alone. Two satchels give 2000 u/s, and twice the speed is four times the height.",
+  "note": "Buttons as in the game since 2024; before that they were the other way round. 150 damage is the single-player value (multiplayer 120). After its first touch a satchel falls twice as fast in the game, left out here. The control allows one satchel only.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stacked satchels", "add": 1, "delay": 0, "cooldown": 1, "then": ["throw:stacked satchel"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "stack detonations", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["x:fire stacked satchel"] }
+  ],
+  "things": {
+   "stacked satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "stacked satchel.0", "set": { "largest": "1500 u/s" }, "why": "Maybe it is only the 150 damage of a satchel." },
+   { "rule": 1, "set": { "delay": 0.1 }, "why": "Maybe it needs one exact moment." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 1.08 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 1.08 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.05 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [74.25, 80.437], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [22, 25.5] } }
+ },
+ {
+  "id": "tripmine-jump-half-life", "name": "Tripmine jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/tripmine.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "Stick a mine to the floor or a wall and set it off when you are next to it.",
+  "how": "Look down and press the left mouse button. Wait 2.5 s until the mine is ready. Press Space, hold Ctrl and press the right mouse button; it goes off 0.2 s later.",
+  "why": "The mine does 150 damage, so a ducked body reaches the limit of 1000 u/s. The short wait costs a little of your jump speed.",
+  "note": "In the game you set it off with a shot or by crossing its beam, and it waits a random 0.1 to 0.3 s; here a button does it after 0.2 s. The game puts it down at once, only on surfaces within 128 u; here it flies there very fast.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "tripmines", "add": 1, "delay": 0, "cooldown": 0.3, "then": ["throw:tripmine"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "mines shot", "add": 1, "delay": 0.2, "then": ["x:fire tripmine"] }
+  ],
+  "things": {
+   "tripmine": { "speed": "3000 u/s", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "look": "mine", "size": "0.2 u", "arm": 2.5, "goesOff": ["button"], "sticks": true, "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "2 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0 }, "why": "Maybe it is the short wait before the blast." },
+   { "rule": "tripmine.0", "set": { "reach": "100 u" }, "why": "Maybe it is how far the blast reaches." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 5.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 2.68 }, { "pitch": "-89.9 deg", "hold": ["jump", "alt"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [19.521, 21.147], "control": { "rule": "tripmine.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+ },
+ {
+  "id": "rpg-jump-half-life", "name": "Rocket launcher jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/rpg.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/multiplay_gamerules.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "Shoot a rocket at the floor in front of you, jump and duck. It throws you up and back.",
+  "how": "Look straight down and click. Press Space 0.15 s later and hold Ctrl.",
+  "why": "The rocket leaves slowly, 30 degrees above where you look, and lands a little in front of you. Its 120 damage gives a ducked body the full 1000 u/s.",
+  "note": "120 damage is the multiplayer value; the single-player one is not in the published code. After 0.4 s the engine of the rocket starts and it speeds up to 2000 u/s; here it does so evenly, by 4000 u/s each second. The part of your speed along your view that the rocket takes with it is left out.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "slow rockets", "add": 1, "delay": 0, "cooldown": 1.5, "then": ["throw:slow rocket"] }
+  ],
+  "things": {
+   "slow rocket": { "speed": "250 u/s", "aim": { "of": "view", "tilt": "30 deg" }, "from": "if([crouched], 0.833, 0.889)", "engine": "4000 u/s2", "engineAfter": 0.4, "topSpeed": "2000 u/s", "gravity": "400 u/s2", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "300 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 120, "falloff": [[0, 1], [1, 0]], "reach": "300 u", "measuredTo": "your surface", "lift": "58.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "slow rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." },
+   { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it is how fast you can shoot." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 3.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 0.14 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [18.363, 21.556], "control": { "rule": "slow rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+ },
+ {
+  "id": "gauss-boost-half-life", "name": "Gauss boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "The charged shot of the gauss gun kicks you backwards. A full charge gives 1000 u/s.",
+  "how": "Hold the right mouse button for 4 s with your back to where you want to go. Press Space and let go of the button.",
+  "why": "The kick is 5 u/s for each damage point, and the shot does 50 points per second of charge, up to 200. In the air no friction eats it.",
+  "note": "Single player: the game throws the up and down part of the kick away. Overcharging for 10 s, which hurts you, is left out.",
+  "rules": [
+   { "form": "kick", "tag": "recoil", "when": "release:alt", "slot": "jump", "delay": "max(0, 0.5 - [since:press:alt])", "axis": { "of": "-view", "flat": true }, "keep": 1, "add": "5 * 50 * clamp([since:press:alt], 0.5, 4) * cos([view pitch]) * 1 u/s" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe you must push off from the ground." },
+   { "rule": 0, "set": { "delay": 0 }, "why": "Maybe it is the shortest charge time." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 4.3, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["alt"], "for": 4 }, { "pitch": "0 deg", "hold": ["alt", "jump"], "for": 0.01 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [24.75, 25.25], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "gauss-jump-half-life", "name": "Gauss jump (multiplayer)", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "gauss-boost-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
+  "plain": "In multiplayer the gauss gun also kicks you up, and it charges much faster.",
+  "how": "Look straight down and hold the right mouse button for 1.5 s. Press Space and let go of the button.",
+  "why": "Only single player throws the upward part of the kick away. Here all 1000 u/s point up and are added to your jump.",
+  "rules": [
+   { "form": "kick", "tag": "recoil", "when": "release:alt", "slot": "jump", "delay": "max(0, 0.5 - [since:press:alt])", "axis": "-view", "keep": 1, "add": "5 * 200 * clamp([since:press:alt], 0.5, 1.5) / 1.5 * 1 u/s" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "delay": 0.1 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe you must push off from the ground." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 4, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["alt"], "for": 1.5 }, { "pitch": "-90 deg", "hold": ["alt", "jump"], "for": 0.01 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [23.889, 25.879], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 1.2] } }
+ },
+ {
+  "id": "quickgauss-half-life", "name": "Quickgauss", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "gauss-boost-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst", "https://www.jwchong.com/hl/"],
+  "plain": "Save and load while the gauss gun is charging. After half a second it fires as if you had charged for 4 s.",
+  "how": "Hold the right mouse button, press L to save and load, keep holding for half a second, press Space and let go.",
+  "why": "The game notes at what time you began to charge, but it forgets to save that number. After loading it reads 0, so the charge seems to be as long as the whole level.",
+  "note": "Works only when the level has been running for more than 4 s. Single-player kick, without its upward part.",
+  "rules": [
+   { "form": "memory", "tag": "charge clock", "when": "press:alt", "name": "quickgauss start", "set": "[time]" },
+   { "form": "memory", "tag": "charge clock", "when": "load", "name": "quickgauss start", "keep": 0 },
+   { "form": "kick", "tag": "recoil", "when": "release:alt", "slot": "jump", "delay": "max(0, 0.5 - [since:press:alt])", "axis": { "of": "-view", "flat": true }, "keep": 1, "add": "5 * 50 * clamp([time] - [mem:quickgauss start], 0.5, 4) * cos([view pitch]) * 1 u/s" }
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   { "rule": 2, "set": { "delay": 0 }, "why": "Maybe loading skips the shortest charge time." },
+   { "rule": 0, "set": { "when": ["press:alt", "press:jump"] }, "why": "Maybe the jump starts the charge anew." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 4.9, "hands": { "steps": [{ "pitch": "0 deg", "for": 4 }, { "pitch": "0 deg", "hold": ["alt"], "for": 0.1 }, { "pitch": "0 deg", "hold": ["alt", "load"], "for": 0.02 }, { "pitch": "0 deg", "hold": ["alt"], "for": 0.4 }, { "pitch": "0 deg", "hold": ["alt", "jump"], "for": 0.01 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [24.75, 25.25], "control": { "rule": 1, "set": { "keep": 1 }, "expect": [3.18, 3.445] } }
+ },
+ {
+  "id": "snark-climb-half-life", "name": "Snark climb", "game": "Half-Life", "family": "Half-Life boosts", "badge": "model",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/squeakgrenade.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/monsters.rst"],
+  "plain": "Throw snarks under you and use each one as a step to jump higher.",
+  "how": "Jump. In the air press the left mouse button and then Space, again and again, about three times a second.",
+  "why": "A snark is a small solid box. For a moment you can stand on it in mid-air, and standing is all a jump needs.",
+  "note": "The numbers of the snark are from the code, but nobody has written down how the climb works. That you jump off its back is our guess. Its bites, which also push you, are left out: their damage is not in our sources.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "snarks", "add": 1, "delay": 0, "cooldown": 0.3, "then": ["throw:snark"] },
+   { "form": "kick", "tag": "snark step", "when": "press:jump", "if": ["!standing", "[since:press:fire] < 0.3"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] }
+  ],
+  "things": {
+   "snark": { "speed": "200 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.5, "friction": 0.5, "look": "snark", "size": "8 u", "fuse": 15, "goesOff": ["fuse"], "rules": [
+      ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.15 }, "why": "Maybe it is how fast you can throw." },
+   { "rule": 1, "set": { "keep": 1 }, "why": "Maybe each jump adds to the last one." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 1.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.02 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.14 }, { "pitch": "-89.9 deg", "for": 0.14 }], "loop": 0 }, "read": "height", "take": "most", "expect": [6.419, 6.953], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 1.2] } }
+ },
+ {
+  "id": "bullsquid-throw-half-life", "name": "Bullsquid throw", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/bullsquid.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/monsters.rst"],
+  "plain": "Let a bullsquid pick you up and throw you. It costs no health.",
+  "how": "Walk up to its mouth and look at it. You fly backwards and up.",
+  "why": "The throw simply adds 300 u/s along the way the animal looks and 300 u/s up. It counts as a hit of 0 damage, so there is no other push.",
+  "note": "Here the animal is a zone with the tag \"bullsquid\", and we take it that it looks straight at you while you look at it.",
+  "rules": [
+   { "form": "kick", "tag": "thrown", "when": "enter:bullsquid", "parts": [{ "axis": { "of": "-view", "flat": true }, "keep": 1, "add": "300 u/s" }, { "axis": "up", "keep": 1, "add": "300 u/s" }] }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe it must catch you on the ground." },
+   { "rule": 0, "set": { "cooldown": 2 }, "why": "Maybe it is how often it can throw." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 1, 0], "size": [2, 2, 2], "zone": true, "tags": ["bullsquid"] }], "spawn": [0, 0.001, 0] }, "seconds": 0.5, "hands": { "steps": [{ "pitch": "0 deg" }] }, "read": "speed", "take": "most", "expect": [10.394, 10.819], "control": { "rule": 0, "set": { "parts": [{ "axis": "up", "keep": 1 }] }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "alien-grunt-punch-half-life", "name": "Alien grunt punch", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "bullsquid-throw-half-life",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/agrunt.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/monsters.rst"],
+  "plain": "Its left fist throws you sideways with 250 u/s.",
+  "how": "Walk up to it, take the punch and jump at once, before the floor slows you down.",
+  "why": "The code adds 250 u/s along the right side of the creature, whatever your speed is. The right fist does the same the other way.",
+  "note": "The ordinary push of a hit (5 u/s per damage point) comes on top; the damage of the punch is not in our sources, so it is left out. The creature is a zone with the tag \"alien grunt\" that looks at you.",
+  "rules": [
+   { "form": "kick", "tag": "thrown", "when": "enter:alien grunt", "axis": { "of": "-view", "flat": true, "rotate": "-90 deg" }, "keep": 1, "add": "250 u/s" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe it must catch you on the ground." },
+   { "rule": 0, "set": { "cooldown": 2 }, "why": "Maybe it is how often it can punch." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 1, 0], "size": [2, 2, 2], "zone": true, "tags": ["alien grunt"] }], "spawn": [0, 0.001, 0] }, "seconds": 0.3, "hands": { "steps": [{ "pitch": "0 deg" }] }, "read": "flat speed", "take": "most", "expect": [6.125, 6.375], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "train-boost-half-life", "name": "Train boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/plats.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp"],
+  "plain": "Stand in the way of a train and duck. It hits you once and shoots you ahead, much faster than the train.",
+  "how": "Stand on the track, hold Ctrl and wait for the hit. Jump right after it to keep the speed.",
+  "why": "The train sets your speed to its damage number, and then the damage pushes you as well: 5 u/s per point, 10 if you are ducked. How fast the train goes does not matter.",
+  "note": "The damage number is set by each map; 100 is only an example. The game pushes you away from the middle of the train, we push you the way it drives.",
+  "rules": [
+   { "form": "kick", "tag": "train", "when": "stuck", "if": ["[giver speed] > 1 u/s"], "axis": "motion", "keep": 0 },
+   { "form": "carry", "tag": "train", "when": "stuck", "if": ["[giver speed] > 1 u/s"], "giver": "touched", "sideways": "100 + min(1000, 100 * if([crouched], 10, 5))", "capSideways": "1 u/s", "as": "your speed" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "capSideways": "none" }, "why": "Maybe a faster train throws you further." },
+   { "rule": 0, "set": { "keep": 1 }, "why": "Maybe your own speed is kept on top." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 1, 6], "size": [3, 2, 4], "tags": ["train"], "motion": { "by": [0, 0, -20], "every": 4, "shape": "saw" } }], "spawn": [0, 0.001, 0] }, "seconds": 0.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["crouch"] }] }, "read": "flat speed", "take": "most", "expect": [26, 27.6], "control": { "rule": 1, "set": { "sideways": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "object-boost-half-life", "name": "Object boost", "game": "Half-Life (before 2024)", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/de70fada5061965884492178a7d6166646424a4e/dlls/func_break.cpp", "https://github.com/ValveSoftware/halflife/blob/de70fada5061965884492178a7d6166646424a4e/pm_shared/pm_shared.c", "https://wiki.sourceruns.org/Object-Boosting.html"],
+  "plain": "Grab a box while you run. You and the box push each other faster and faster.",
+  "how": "Run at a box, look at it and hold F. Let go when you are fast enough, and jump.",
+  "why": "In every tick the box gets your speed on top of its own, and then you get the speed of the box. That is 1.3 times as fast each tick, until the engine allows no more than 2000 u/s.",
+  "note": "The factor 1.3 follows from the code; nobody has measured it. It counts per tick, so a game that runs at more ticks per second gets there sooner. The limit holds for each axis of the map: 2828 u/s are possible at 45 degrees. The version of 2024 ends the trick. Here the box floats in front of you, in the game it slides.",
+  "rules": [
+   { "form": "place", "tag": "box", "when": "press:use", "what": "held thing", "to": "aim", "furthest": "64 u" },
+   { "form": "place", "tag": "box", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "box", "if": ["holding"], "target": "held", "rest": "80 u", "result": "speed", "share": 1 },
+   { "form": "kick", "tag": "box", "slot": "before move", "if": ["standing", "holding"], "axis": "travel", "keep": 0.3, "add": "[flat speed before]", "ceiling": "2000 u/s" }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 3, "set": { "keep": 0 }, "why": "Maybe the rest of your own speed does it." },
+   { "rule": 2, "set": { "share": 0.2 }, "why": "Maybe the box must follow you closely." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 0.9, -1.9], "size": [0.8, 0.8, 0.8], "tags": ["box"], "loose": { "mass": 50, "rules": [] } }], "spawn": [0, 0.001, 0] }, "start": { "speed": "320 u/s" }, "seconds": 0.16, "hands": { "steps": [{ "pitch": "-20 deg", "hold": ["forward", "use"] }] }, "read": "flat speed", "expect": [49.5, 50.5], "control": { "rule": 3, "set": { "add": 0 }, "expect": [null, 1] } }
+ },
+ {
+  "id": "push-zone-toggle-half-life", "name": "Push zone toggling", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/triggers.rst"],
+  "plain": "Duck and stand up in the air at the edge of a push zone. Every time you slip out you keep its whole push.",
+  "how": "Be in the air at the top edge of the zone and tap Ctrl as fast as you can.",
+  "why": "Inside, the zone only carries you. When you leave it, the game turns the whole push into your own speed. Ducking lifts your feet out and standing up puts them back in, so you leave it again and again.",
+  "note": "The rule for leaving comes from a careful outside description; that part of the engine is not public. The push of a zone is set by the map (100 u/s if nothing is given, here 200).",
+  "rules": [
+   { "form": "carry", "tag": "push zone", "if": ["in:push"], "giver": "zone", "sideways": 1 },
+   { "form": "carry", "tag": "push zone", "when": "leave:push", "giver": "zone", "sideways": "1 + [dt] / 2", "as": "your speed" }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "sideways": 0 }, "why": "Maybe it is the time you spend inside the zone." },
+   { "rule": 1, "set": { "sideways": 1 }, "why": "Maybe the small extra of half a tick does it." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 3990.225, 0], "size": [400, 20, 400], "zone": true, "tags": ["push"], "flow": { "dir": [0, 0, -1], "speed": "200 u/s" } }], "spawn": [0, 4000, 0] }, "start": { "up": "80 u/s" }, "seconds": 0.21, "hands": { "steps": [{ "tap": ["crouch"], "tapEvery": 1 }] }, "read": "flat speed", "expect": [49.9, 50.6], "control": { "rule": 1, "set": { "sideways": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "push-zone-toggle-half-life-2", "name": "Push zone toggling", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "source code", "variantOf": "push-zone-toggle-half-life",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/triggers.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player_command.cpp"],
+  "plain": "The same trick still works in Half-Life 2: duck and stand up at the edge of a push zone.",
+  "how": "Be in the air at the top edge of the zone and tap Ctrl as fast as you can.",
+  "why": "Inside, the zone only carries you. When you leave it, the game turns the whole push into your own speed. Ducking lifts your feet out and standing up puts them back in, so you leave it again and again.",
+  "note": "On the ground ducking takes 0.2 to 0.4 s in the game, in the air it is instant. Our base ducks at once everywhere.",
+  "rules": [
+   { "form": "carry", "tag": "push zone", "if": ["in:push"], "giver": "zone", "sideways": 1 },
+   { "form": "carry", "tag": "push zone", "when": "leave:push", "giver": "zone", "sideways": "1 + [dt] / 2", "as": "your speed" }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "sideways": 0 }, "why": "Maybe it is the time you spend inside the zone." },
+   { "rule": 1, "set": { "sideways": 1 }, "why": "Maybe the small extra of half a tick does it." }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 3990.45, 0], "size": [400, 20, 400], "zone": true, "tags": ["push"], "flow": { "dir": [0, 0, -1], "speed": "200 u/s" } }], "spawn": [0, 4000, 0] }, "start": { "up": "80 u/s" }, "seconds": 0.315, "hands": { "steps": [{ "tap": ["crouch"], "tapEvery": 1 }] }, "read": "flat speed", "expect": [49.9, 50.8], "control": { "rule": 1, "set": { "sideways": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "updraft-half-life", "name": "Push zone lift", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/movement.rst"],
+  "plain": "A zone that pushes up lifts you faster and faster, but only if you jump first.",
+  "how": "Stand in the zone and press Space.",
+  "why": "An upward push counts as an acceleration: a push of 1200 u/s beats the gravity of 800 by 400. On the ground your upward speed is wiped in every tick, so nothing happens until you jump.",
+  "note": "The push of a zone is set by the map; below 800 u/s it cannot lift you.",
+  "rules": [
+   { "form": "carry", "tag": "push zone", "slot": "force", "if": ["in:push up", "!standing"], "giver": "zone", "sideways": 0, "up": "[dt]", "as": "your speed" }
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   { "rule": 0, "set": { "if": ["in:push up"] }, "why": "Maybe it would lift you from the ground as well." },
+   { "rule": 0, "set": { "capUp": "100 u/s" }, "why": "Maybe only a small part of the push counts." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 25, 0], "size": [10, 50, 10], "zone": true, "tags": ["push up"], "flow": { "dir": [0, 1, 0], "speed": "1200 u/s" } }], "spawn": [0, 0.001, 0] }, "seconds": 1.01, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["jump"], "for": 0.01 }, { }] }, "read": "up speed", "expect": [16.039, 17.376], "control": { "rule": 0, "set": { "up": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "barnacle-grapple-opposing-force", "name": "Barnacle grapple", "game": "Opposing Force", "family": "Half-Life boosts", "badge": "documented", "variantOf": "grappling-hook-tf2",
+  "sources": ["https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/weapons/CGrapple.cpp", "https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/weapons/CGrappleTip.cpp"],
+  "plain": "A living hook bites into something and pulls you there in a straight line. Gravity stops while it holds.",
+  "how": "Aim at a wall, hold F and wait a third of a second. Let go to fly on.",
+  "why": "Each hundredth of a second it adds your whole distance to the hook as speed. So you are at the limit of 450 u/s at once, always straight toward the hook.",
+  "note": "From a version of the code that fans rebuilt. The hook itself flies up to 1600 u/s; that short time is left out. In the game only living things and special walls hold it.",
+  "rules": [
+   { "form": "place", "tag": "grapple", "when": "press:use", "delay": 0.35, "if": ["key:use"], "what": "anchor", "to": "aim", "furthest": "2048 u", "cooldown": 1 },
+   { "form": "action", "tag": "grapple", "if": ["anchored"], "name": "grappled", "again": "start over", "longest": 0.03, "standing": "never", "mutes": { "gravity": 0, "air": 0, "friction": 0 } },
+   { "form": "kick", "tag": "grapple", "slot": "force", "every": 0.01, "if": ["action:grappled"], "axis": "anchor", "keep": 1, "add": "[distance] / 1 s", "total": "450 u/s" },
+   { "form": "place", "tag": "grapple", "when": "release:use", "what": "anchor", "to": "nowhere" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "mutes": { "air": 0, "friction": 0 } }, "why": "Maybe it is the missing gravity." },
+   { "rule": 0, "set": { "furthest": "1000 u" }, "why": "Maybe it is how far the hook reaches." }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 30, -30], "size": [40, 60, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 1.46, "hands": { "steps": [{ "pitch": "20 deg", "hold": ["use"] }] }, "read": "speed", "expect": [11.194, 11.306], "control": { "rule": 2, "set": { "add": 0 }, "expect": [null, 0.5] } }
+ },
+ {
+  "id": "displacer-opposing-force", "name": "Displacer jump", "game": "Opposing Force", "family": "Half-Life boosts", "badge": "documented",
+  "sources": ["https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/weapons/CDisplacer.cpp", "https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/triggers.cpp", "https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/player.cpp"],
+  "plain": "The displacer takes you to another place. Your weight stays at 60% afterwards, so you jump higher.",
+  "how": "Press E to mark a place. Press the right mouse button and wait 1 s. Then jump.",
+  "why": "For the trip to the border world the game lowers your gravity. It only sets it back when you die or take the proper way home.",
+  "note": "From a version of the code that fans rebuilt, where the low gravity is written down on purpose; that it stays with you is what follows. In the game the target is a fixed spot of the map, here the spot you marked. Your speed is lost on the way.",
+  "rules": [
+   { "form": "place", "tag": "displacer", "when": "press:dash", "what": "saved place", "to": "here" },
+   { "form": "place", "tag": "displacer", "when": "press:alt", "delay": 1, "what": "you", "to": "saved", "offset": ["up", "37 u"], "keep": 0, "then": ["x:displaced"] },
+   { "form": "memory", "tag": "displacer", "when": "x:displaced", "name": "displaced", "set": 1 },
+   { "form": "pull", "tag": "displacer", "slot": ["ground", "after move"], "strength": 0.5, "if": ["!standing", "[mem:displaced] > 0"], "measure": "up", "push": "up", "baseBelow": "(1 - 0.6) * 800 u/s2" }
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   { "rule": 1, "set": { "offset": ["up", "0 u"] }, "why": "Maybe it is the little drop on arrival." },
+   { "rule": 1, "set": { "keep": 1 }, "why": "Maybe you keep the speed from before." }
+  ],
+  "demo": { "on": "base-half-life", "seconds": 2.4, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["dash"], "for": 0.02 }, { "pitch": "0 deg", "hold": ["alt"], "for": 0.02 }, { "pitch": "0 deg", "for": 1.66 }, { "pitch": "0 deg", "hold": ["jump"], "for": 0.01 }, { }] }, "read": "height", "take": "most", "expect": [1.818, 1.931], "control": { "rule": 3, "set": { "baseBelow": 0 }, "expect": [null, 1.2] } }
+ },
+ {
+  "id": "grenade-boost-half-life-2", "name": "Grenade boost", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp"],
+  "plain": "Let a grenade go off behind you while you are in the air and ducked. It pushes you forward, hardly up.",
+  "how": "Look down and throw a grenade with the left mouse button. Run away from it after 2.7 s, jump and hold Ctrl.",
+  "why": "Half-Life 2 has the same push as Half-Life, up to 1000 u/s, but only 250 of it may point up. Sideways there is no such limit.",
+  "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "frag grenades", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["throw:frag grenade"] }
+  ],
+  "things": {
+   "frag grenade": { "speed": "1200 u/s", "inherits": 1, "aim": "view", "from": "if([crouched], 0.778, 0.889)", "gravity": "600 u/s2", "bounce": 0.2, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": 3, "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s", "largestUp": "250 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "frag grenade.0", "set": { "largestUp": "none" }, "why": "Maybe the limit on the upward part turns the push forward." },
+   { "rule": "frag grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
+  ],
+  "demo": { "on": "base-half-life-2", "seconds": 3.3, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.67 }, { "pitch": "-89.9 deg", "hold": ["forward", "sprint"], "for": 0.24 }, { "pitch": "-89.9 deg", "hold": ["forward", "jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "flat speed", "expect": [19.035, 21.465], "control": { "rule": "frag grenade.0", "set": { "perPoint": 0 }, "expect": [6.4, 8.05] } }
+ },
+ {
+  "id": "unduck-boost-half-life-2", "name": "Unduck boost", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "A grenade at your feet cannot lift you while you stand. Stand up from a duck in that very moment and it does.",
+  "how": "Throw a grenade at your feet, hold Ctrl and let go exactly when it goes off, 3 s after the throw.",
+  "why": "A blast gives at most 250 u/s up, and you only leave the ground above 250. At the end of a duck the game checks the ground once more, and this check lets you go above 140.",
+  "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess. Here you must let go one tick before the blast.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "unduck grenades", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["throw:unduck grenade"] },
+   { "form": "ground", "tag": "ground", "slot": "ground", "if": ["[since:end:crouch] < 1.5 * [dt]"], "liftOff": "140 u/s" }
+  ],
+  "things": {
+   "unduck grenade": { "speed": "1200 u/s", "inherits": 1, "aim": "view", "from": "if([crouched], 0.778, 0.889)", "gravity": "600 u/s2", "bounce": 0.2, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": 3, "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s", "largestUp": "250 u/s" } ] }
+  },
+  "cause": "stale or coarse number",
+  "rivals": [
+   { "rule": "unduck grenade.0", "set": { "perPoint": "10 u/s" }, "why": "Maybe it is the stronger push on a ducked body." },
+   { "rule": "unduck grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
+  ],
+  "demo": { "on": "base-half-life-2", "seconds": 3.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.67 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.285 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [1.25, 1.354], "control": { "rule": 1, "set": { "liftOff": "250 u/s" }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "double-blast-half-life-2", "name": "Double blast", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_smg1.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/grenade_ar2.cpp", "https://forums.sourceruns.org/t/half-life-2-any-in-1-32-17-new-engine-no-scripts/2694"],
+  "plain": "Two blasts in the same moment lift you off the ground, where one alone only makes you slide.",
+  "how": "Throw a grenade at your feet. Just before its 3 s are over, shoot the floor with the right mouse button.",
+  "why": "The limit of 250 u/s up counts for each blast alone. Two of them give 500, and that is more than the 250 the ground can hold.",
+  "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess. Both blasts must fall into the same tick of 0.015 s.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "first grenades", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["throw:first grenade"] },
+   { "form": "memory", "tag": "weapon", "when": "press:alt", "slot": "end", "name": "rifle grenades", "add": 1, "delay": 0, "cooldown": 1, "then": ["throw:rifle grenade"] }
+  ],
+  "things": {
+   "first grenade": { "speed": "1200 u/s", "inherits": 1, "aim": "view", "from": "if([crouched], 0.778, 0.889)", "gravity": "600 u/s2", "bounce": 0.2, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": 3, "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s", "largestUp": "250 u/s" } ] },
+   "rifle grenade": { "speed": "1000 u/s", "aim": "view", "from": "if([crouched], 0.778, 0.889)", "gravity": "400 u/s2", "look": "grenade", "size": "0.2 u", "goesOff": ["contact"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s", "largestUp": "250 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "rifle grenade.0", "set": { "largestUp": "none" }, "why": "Maybe the second grenade is simply stronger." },
+   { "rule": "first grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
+  ],
+  "demo": { "on": "base-half-life-2", "seconds": 4.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.895 }, { "pitch": "-89.9 deg", "hold": ["alt"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [5.0, 5.417], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "base-fortress-forever", "name": "Fortress Forever walking", "game": "Fortress Forever", "family": "Concussion", "badge": "model", "exclusive": "base",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp"],
+  "plain": "The scout of Fortress Forever: runs 400 u/s and hops as long as you hold Space.",
+  "how": "W, A, S, D to walk, Space to jump, Ctrl to duck.",
+  "why": "Friction stops you on the ground, gravity of 800 pulls you down, and in the air you can only push up to 30 u/s along your keys.",
+  "note": "Jump, gravity, body size, run speed and the lift-off speed of 180 are from the code. Friction, ground and air push, how ducking moves your feet in the air, and 67 ticks per second are the usual values of this engine family, not checked for this game. The medic runs 320.",
+  "controls": { "forward": "if([action:crouch], 0.333, 1) * 400 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "if([since:press:jump] <= 0, 10000, 180) * 1 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "hit", "tag": "wall", "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "kick", "tag": "jump", "slot": "jump", "if": ["standing", "key:jump"], "keep": 0, "add": "268.6261 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "demo": { "seconds": 0.8, "hands": { "steps": [{ "hold": ["jump"], "for": 0.05 }, { }] }, "read": "height", "take": "most", "expect": [1.077, 1.177], "control": { "rule": 6, "set": { "add": 0 }, "expect": [null, 0.01] } }
+ },
+ {
+  "id": "conc-jump-fortress-forever", "name": "Conc jump", "game": "Fortress Forever", "family": "Concussion", "badge": "source code",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Drop a concussion grenade and be about 200 u away from it when it goes off. It throws you far and does no harm.",
+  "how": "Look down, press F and let go after half a second. The conc rolls away. Stay on the other side of it, 200 to 280 u away.",
+  "why": "A conc does not add to your speed, it replaces it. The further away it is, the faster you go, up to 280 u; most blasts work the other way round. Up it counts 1.5 times.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. It works through walls. The rules for a conc in your hand or closer than 16 u are included.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "dropped conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:dropped conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "dropped conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "dropped conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": "dropped conc.0", "set": { "measuredTo": "feet" }, "why": "Maybe it is measured from your feet." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 3.9, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "-90 deg" }] }, "read": "flat speed", "expect": [26.883, 30.314], "control": { "rule": "dropped conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "conc-throw-fortress-forever", "name": "Conc throw", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Throw the conc ahead, run past it and jump. It goes off behind you and throws you on.",
+  "how": "Press F, let go after half a second, wait a moment, then run. Jump right before the 3.8 s are over.",
+  "why": "The conc flies 660 u/s, a little above where you look, and does not take your own speed along. So you can overtake it. A conc does not add to your speed, it replaces it. The further away it is, the faster you go, up to 280 u; most blasts work the other way round.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "thrown conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:thrown conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "thrown conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "thrown conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": "thrown conc.0", "set": { "keep": 1 }, "why": "Maybe your running speed is kept on top." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "0 deg", "for": 0.84 }, { "pitch": "0 deg", "hold": ["forward"], "for": 2.37 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.015 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [20.57, 24.147], "control": { "rule": "thrown conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "conc-held-fortress-forever", "name": "Held conc", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Keep the conc in your hand until it goes off. It multiplies the speed you have.",
+  "how": "Press and hold F, run, and jump right before the 3.8 s are over. The earlier in the jump it goes off, the higher you fly.",
+  "why": "In your hand it does not push from a place. It multiplies: 2.74 times your flat speed and 4.1 times your upward speed. At the top of a jump there is no upward speed left to multiply, and if you fall, it throws you down.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "held conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:held conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "held conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "if": ["key:use", "standing"] }, "why": "Maybe you must push off from the ground." },
+   { "rule": "held conc.0", "set": { "perPoint": 0 }, "why": "Maybe it is the ordinary push of a conc." }
+  ],
+  "demo": { "on": "base-fortress-forever", "start": { "speed": "400 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["forward", "use"], "for": 3.72 }, { "pitch": "0 deg", "hold": ["forward", "use", "jump"], "for": 0.015 }, { "pitch": "0 deg", "hold": ["forward", "use"] }] }, "read": "speed", "take": "most", "expect": [32.484, 35.191], "control": { "rule": 1, "set": { "parts": [{ "axis": "up" }] }, "expect": [null, 12.1] } }
+ },
+ {
+  "id": "conc-held-ground-fortress-forever", "name": "Held conc, standing", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp"],
+  "plain": "Stand still with the conc in your hand and it lifts you twice as high as a jump.",
+  "how": "Press and hold F for 3.8 s and do nothing else.",
+  "why": "On the ground, below 550 u/s, the game first gives you 90 u/s upward and then multiplies by 4.1. That makes 369 u/s out of nothing. Your flat speed counts a little less here, 2.6 times.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "standing conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:standing conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "standing conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "standing conc.0", "set": { "perPoint": 0 }, "why": "Maybe it is the ordinary push of a conc." },
+   { "rule": 0, "set": { "uses": 0 }, "why": "Maybe it is the throw." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 4.8, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["use"] }] }, "read": "height", "take": "most", "expect": [2.064, 2.191], "control": { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 4.1 }] }, "expect": [null, 0.01] } }
+ },
+ {
+  "id": "conc-late-throw-fortress-forever", "name": "Late conc throw", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Hold the conc almost to the end and throw it behind you. It goes off in the air, right where you want it.",
+  "how": "Press and hold F. Run and count 3.6 s, jump, look back and let go.",
+  "why": "The time keeps running in your hand and does not start again when you throw. So the last moment decides where it goes off: every tenth of a second is 66 u.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. The game beeps about once a second to help you count.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "late conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:late conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "late conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "late conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": 0, "set": { "delay": 0.1 }, "why": "Maybe a little later would be better." }
+  ],
+  "demo": { "on": "base-fortress-forever", "start": { "speed": "400 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["back", "use"], "for": 3.6, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use", "jump"], "for": 0.015, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use"], "for": 0.045, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "view": { "vec": [0, 0, 1] } }] }, "read": "flat speed", "expect": [20.14, 23.642], "control": { "rule": "late conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "double-conc-fortress-forever", "name": "Double conc", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Two concs, one after the other: the first throws you, the second multiplies that throw.",
+  "how": "Look down, press F and let go after half a second. Press F again at once and keep holding it until it goes off.",
+  "why": "The first one sets your speed to over 1100 u/s. The second is in your hand and makes 2.74 times as much of it. The other way round the first one would be lost, because a conc on the ground replaces your speed.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. You may get the next one ready 0.5 s after the last.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "double conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:double conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "double conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "double conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": "double conc.0", "set": { "keep": 1 }, "why": "Maybe both pushes are simply added." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 4.38, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "-90 deg", "for": 0.015 }, { "pitch": "0 deg", "hold": ["use"] }] }, "read": "flat speed", "expect": [73.658, 83.062], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [26.883, 30.314] } }
+ },
+ {
+  "id": "triple-conc-fortress-forever", "name": "Triple conc", "game": "Fortress Forever", "family": "Concussion", "badge": "documented", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Two concs on the floor and one in your hand. Stand exactly over the first two and fly up about 200 m.",
+  "how": "Look down and throw two concs, half a second apart. Walk over them and stop. Press F a third time on the way and hold it.",
+  "why": "The first one lifts you a little. When the second goes off, you are 150 u above it, and further away means stronger: 1370 u/s up. The third multiplies what is left of that by 4.1.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. Players also duck over the first conc so that it throws them less far from the second.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "triple conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:triple conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "triple conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "triple conc.0", "set": { "keep": 1 }, "why": "Maybe all three pushes are simply added." },
+   { "rule": 1, "set": { "delay": 3.7 }, "why": "Maybe the third must come very early." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 9.6, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "-90 deg", "for": 0.015 }, { "pitch": "-90 deg", "hold": ["use"], "for": 0.525 }, { "pitch": "-90 deg", "for": 0.15 }, { "pitch": "0 deg", "hold": ["forward", "use"], "for": 0.435 }, { "pitch": "0 deg", "hold": ["use"] }] }, "read": "height", "take": "most", "expect": [172.318, 228.422], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 45] } }
+ },
+ {
+  "id": "conc-juggle-fortress-forever", "name": "Conc juggling", "game": "Fortress Forever", "family": "Concussion", "badge": "documented", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Throw the next conc below you when you begin to fall. It throws you up again before you land.",
+  "how": "In the air press and hold F early enough. When you start to fall, look down and let go shortly before the 3.8 s are over.",
+  "why": "A conc wipes your falling speed and puts its own push in its place. It only has to be below you, and it falls more slowly than you do, so throw it down hard and late.",
+  "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "juggled conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:juggled conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "juggled conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "juggled conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": "juggled conc.0", "set": { "keep": 1 }, "why": "Maybe it does not wipe your falling speed." }
+  ],
+  "demo": { "on": "base-fortress-forever", "room": "air", "start": { "up": "2800 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 3.585 }, { "pitch": "-90 deg" }] }, "read": "up speed", "expect": [23.848, 27.995], "control": { "rule": "juggled conc.0", "set": { "perPoint": 0 }, "expect": [null, 0] } }
+ },
+ {
+  "id": "conc-throw-momentum", "name": "Conc throw", "game": "Momentum Mod", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/shared/momentum/mom_concgrenade.cpp", "https://docs.momentum-mod.org/guide/gamemodes/conc/"],
+  "plain": "The same conc in Momentum Mod: it bounces a little less, and you must hold it a little longer.",
+  "how": "Press F, let go after 0.8 s, wait a moment, then run past it. Jump right before the 3.8 s are over.",
+  "why": "A conc does not add to your speed, it replaces it. The further away it is, the faster you go, up to 280 u; most blasts work the other way round.",
+  "note": "The time runs from the moment you press the key: 3.81 s. Earliest throw 0.8 s, 100 ticks per second. Shown with the walking rules of Fortress Forever. The limit of 2000 u/s along each axis of the map is left out.",
+  "rate": 100,
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "momentum conc throws", "add": 1, "delay": "max(0, 0.8 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:momentum conc"] },
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+  ],
+  "things": {
+   "momentum conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.6, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "momentum conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": "momentum conc.0", "set": { "keep": 1 }, "why": "Maybe your running speed is kept on top." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["use"], "for": 0.81 }, { "pitch": "0 deg", "for": 0.59 }, { "pitch": "0 deg", "hold": ["forward"], "for": 2.32 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.01 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [24.364, 28.602], "control": { "rule": "momentum conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "conc-jump-quakeworld-tf", "name": "Conc jump", "game": "QuakeWorld Team Fortress", "family": "Concussion", "badge": "model", "variantOf": "conc-jump-fortress-forever",
+  "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip", "https://github.com/QWTF/server"],
+  "plain": "The oldest conc: it also replaces your speed, up and sideways alike, and it is strongest at 240 u.",
+  "how": "Look down, press F and let go after 0.8 s. Walk away and jump when 3.8 s are over.",
+  "why": "The game multiplies the way from the conc to your middle by a number that shrinks slowly with the distance. At 100 u that gives 950 u/s, at 240 u 1440.",
+  "note": "The time is 3.8 s, looked at every 0.1 s, so 3.9 to 4.0 s; here 3.9 s. A conc in your hand follows the same law with a very short way, so it gives little; here it goes off when you let go. That it bounces with half its speed is the usual Quake value, not checked.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "old concs", "add": 1, "delay": "max(0, 0.8 - [since:press:use])", "then": ["throw:old conc"] }
+  ],
+  "things": {
+   "old conc": { "speed": "600 u/s", "up": "200 u/s", "aim": "view", "from": 0.5, "gravity": "800 u/s2", "bounce": 0.5, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.9 - [since:press:use])", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "[blast distance] / 1 u * (12 - 0.025 * [blast distance] / 1 u)", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": 0 } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "old conc.0", "set": { "keep": 1 }, "why": "Maybe your running speed is kept on top." },
+   { "rule": "old conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." }
+  ],
+  "demo": { "on": "base-quake", "seconds": 4, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.82 }, { "pitch": "-90 deg", "for": 2.33 }, { "pitch": "-90 deg", "hold": ["forward"], "for": 0.67 }, { "pitch": "-90 deg", "hold": ["forward", "jump"], "for": 0.014 }, { "pitch": "-90 deg" }] }, "read": "flat speed", "expect": [33.096, 37.321], "control": { "rule": "old conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "base-team-fortress-classic", "name": "Team Fortress Classic walking", "game": "Team Fortress Classic", "family": "Concussion", "badge": "model", "exclusive": "base",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "The scout of Team Fortress Classic: the rules of Half-Life with a run speed of 400 u/s.",
+  "how": "W, A, S, D to walk, Space to jump, Ctrl to duck.",
+  "why": "Friction stops you on the ground, gravity of 800 pulls you down, and in the air you can only push up to 30 u/s along your keys.",
+  "note": "The code of this game is closed. We take the shared movement code of Half-Life, which has branches for it, and the run speed of the scout in Fortress Forever.",
+  "controls": { "forward": "if([action:crouch], 0.333, 1) * 400 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 100,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "180 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "hit", "tag": "wall", "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "kick", "tag": "jump", "slot": "jump", "when": "press:jump", "if": ["standing"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "demo": { "seconds": 0.8, "hands": { "steps": [{ "hold": ["jump"], "for": 0.05 }, { }] }, "read": "height", "take": "most", "expect": [1.077, 1.177], "control": { "rule": 6, "set": { "add": 0 }, "expect": [null, 0.01] } }
+ },
+ {
+  "id": "hop-cap-team-fortress-classic", "name": "Hop cap", "game": "Team Fortress Classic", "family": "Concussion", "badge": "model", "variantOf": "hop-cap",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "If you jump while faster than 680 u/s, you are thrown back to 442. So the speed of a conc is gone at the first hop.",
+  "how": "After a conc, stay in the air as long as you can, or land without jumping.",
+  "why": "The check runs only inside the jump. Above 1.7 times your run speed it cuts you to 65% of that limit, and it looks at your whole speed, falling included.",
+  "note": "The rule is in the shared code of Half-Life; the 400 u/s of the scout are taken from Fortress Forever.",
+  "rules": [
+   { "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "early": 0.12, "if": ["standing", "[speed] > 1.7 * 400 u/s"], "measure": "speed", "limit": "0.65 * 1.7 * 400 u/s", "baseAbove": "none" }
+  ],
+  "demo": { "on": "base-team-fortress-classic", "start": { "speed": "800 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "flat speed", "expect": [10.94, 11.161], "control": { "off": true, "expect": [19.8, 20.1] } }
+ },
+ {
+  "id": "hop-cap-fortress-forever", "name": "Hop caps", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "hop-cap",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp"],
+  "plain": "Each hop above 600 u/s costs you a part of what is too much, not all of it.",
+  "how": "After a conc, use the speed in the first few hops. Every one of them makes you slower.",
+  "why": "Above 1.5 times your run speed a jump takes 35% of the excess, above twice your run speed 60%. More than 2.125 times never survives a jump.",
+  "note": "Numbers for the scout with 400 u/s. The last limit does not count on a trimp in the game; with 1000 u/s and less it makes no difference.",
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "travel", "keep": "if([flat speed] > 800 u/s, 0.4, if([flat speed] > 600 u/s, 0.65, 1))", "add": "if([flat speed] > 800 u/s, 0.6, if([flat speed] > 600 u/s, 0.35, 0)) * 600 u/s", "ceiling": "850 u/s" }
+  ],
+  "demo": { "on": "base-fortress-forever", "start": { "speed": "1000 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "flat speed", "expect": [18.81, 19.19], "control": { "off": true, "expect": [24.9, 25.1] } }
+ },
+ {
+  "id": "trimp-fortress-forever", "name": "Trimp", "game": "Fortress Forever", "family": "Concussion", "badge": "source code",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp", "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"],
+  "plain": "Jump on an upward slope while you are fast. The slope turns part of your speed into a huge jump.",
+  "how": "Fly at a slope with more than 550 u/s, for example after a conc, and press Space as you touch it.",
+  "why": "The game measures how much you run into the slope, multiplies that by 1.4 and adds it to your jump. In return your flat speed is divided by 1.4.",
+  "note": "In the game the slope may be up to 60 u below you, here you must touch it. The demo runs with the hop caps, which take their part first: 1000 u/s become 760.",
+  "rules": [
+   { "form": "memory", "tag": "trimp", "slot": "ground", "if": ["standing"], "name": "uphill", "set": "-[along normal] / max(1 u/s, [flat speed])" },
+   { "form": "kick", "tag": "trimp", "when": "jump", "if": ["[mem:uphill] > 0.15", "[flat speed] > 550 u/s"], "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s + 1.4 * [mem:uphill] * [flat speed]", "ceiling": "5000 u/s" }, { "axis": "travel", "keep": "1 / 1.4" }] }
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 1, "add": 0 }, { "axis": "travel", "keep": "1 / 1.4" }] }, "why": "Maybe the slope itself throws you up." },
+   { "rule": 0, "set": { "slot": "landing" }, "why": "Maybe it needs the slope of the last landing." }
+  ],
+  "demo": { "on": "base-fortress-forever", "with": ["hop-cap-fortress-forever"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": 30 }], "spawn": [0, 1.0244, 0] }, "start": { "speed": "1000 u/s" }, "seconds": 0.2, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "up speed", "take": "most", "expect": [19.321, 20.109], "control": { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 1 }] }, "expect": [null, 10] } }
+ },
+ {
+  "id": "down-trimp-fortress-forever", "name": "Down trimp", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "trimp-fortress-forever",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp"],
+  "plain": "Jump while you run down a slope. You get a fifth more speed and a lower jump.",
+  "how": "Run down a slope and press Space.",
+  "why": "The same check as for the trimp, the other way round: if the slope falls away in front of you, your flat speed is multiplied by 1.2 and your jump divided by 1.2.",
+  "rules": [
+   { "form": "memory", "tag": "trimp", "slot": "ground", "if": ["standing"], "name": "downhill", "set": "[along normal] / max(1 u/s, [flat speed])" },
+   { "form": "kick", "tag": "trimp", "when": "jump", "if": ["[mem:downhill] > 0.15", "[flat speed] > 50 u/s"], "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1.2 }] }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1 }] }, "why": "Maybe the lower jump alone makes you faster." },
+   { "rule": 0, "set": { "slot": "landing" }, "why": "Maybe it needs the slope of the last landing." }
+  ],
+  "demo": { "on": "base-fortress-forever", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -20 }], "spawn": [0, 0.4865, 0] }, "start": { "speed": "400 u/s" }, "seconds": 0.1, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "flat speed", "expect": [11.88, 12.12], "control": { "rule": 1, "set": { "parts": [{ "axis": "up" }] }, "expect": [9.9, 10.1] } }
+ },
+ {
+  "id": "pipe-jump-fortress-forever", "name": "Pipe jump", "game": "Fortress Forever", "family": "Concussion", "badge": "model",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/projectiles/ff_projectile_pipebomb.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp", "https://github.com/fortressforever/fortressforever-scripts/blob/HEAD/scripts/ff_weapon_pipelauncher.txt"],
+  "plain": "Lay several pipebombs in one spot, jump over them and set them all off at once.",
+  "how": "Look down and press the left mouse button up to six times. Wait 0.7 s, press Space, then the right mouse button.",
+  "why": "Every pipe pushes you on its own, with at least 450 u/s and at most 576, even at the edge of its reach. Six of them together give about 2900 u/s.",
+  "note": "The blast sits 32 u above the floor, so standing on it pushes you sideways; jump first. The reach of 216 u is where the damage formula ends; how a pipe bounces, and that the oldest goes off when you lay a seventh, are guesses.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "pipes", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:pipe"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "pipe detonations", "add": 1, "delay": 0, "then": ["x:fire pipe"] }
+  ],
+  "things": {
+   "pipe": { "speed": "625 u/s", "aim": "view", "from": 0.5, "gravity": "800 u/s2", "bounce": 0.4, "friction": 0.25, "look": "grenade", "size": "0.2 u", "arm": 0.7, "goesOff": ["button"], "most": 6, "tooMany": "oldest goes off", "reach": "216 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "108 - 0.5 * [blast distance] / 1 u", "reach": "216 u", "measuredTo": "centre", "lift": "32 u", "perPoint": "8 * 0.6667 * 1 u/s", "smallest": "450 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "pipe.0", "set": { "smallest": 0 }, "why": "Maybe it is the smallest push of 450." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay them." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 3.3, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.6 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.75 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.014 }, { "pitch": "-89.9 deg", "for": 0.135 }, { "pitch": "-89.9 deg", "hold": ["alt"] }] }, "read": "height", "take": "most", "expect": [18.201, 20.525], "control": { "rule": "pipe.0", "set": { "after": 0 }, "expect": [null, 1.2] } }
+ },
+ {
+  "id": "pipe-jump-quakeworld-tf", "name": "Pipe jump", "game": "QuakeWorld Team Fortress", "family": "Concussion", "badge": "model", "variantOf": "pipe-jump-fortress-forever",
+  "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip"],
+  "plain": "The first pipe jump: lay pipebombs, jump and set them off together.",
+  "how": "Look down and press the left mouse button a few times. Press Space, then the right mouse button.",
+  "why": "Each pipe pushes 6 u/s per damage point, up to 720. The pushes add up, and armour does not weaken them.",
+  "note": "The push is from the code. How the pipe flies is taken from the conc of the same game; the time between shots and the number of six are taken from Fortress Forever.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "old pipes", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:old pipe"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "old pipe detonations", "add": 1, "delay": 0, "then": ["x:fire old pipe"] }
+  ],
+  "things": {
+   "old pipe": { "speed": "600 u/s", "aim": "view", "from": 0.5, "gravity": "800 u/s2", "bounce": 0.5, "friction": 0, "look": "grenade", "size": "0.2 u", "arm": 0, "goesOff": ["button"], "most": 6, "tooMany": "oldest goes off", "up": "200 u/s", "reach": "160 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 - 0.5 * [blast distance] / 1 u", "reach": "160 u", "measuredTo": "centre", "perPoint": "6 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "old pipe.0", "set": { "reach": "80 u" }, "why": "Maybe it is how far the blast reaches." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay them." }
+  ],
+  "demo": { "on": "base-quake", "seconds": 3.6, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.6 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.75 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.014 }, { "pitch": "-89.9 deg", "for": 0.11 }, { "pitch": "-89.9 deg", "hold": ["alt"] }] }, "read": "height", "take": "most", "expect": [23.677, 26.699], "control": { "rule": "old pipe.0", "set": { "perPoint": 0 }, "expect": [null, 1.2] } }
+ },
+ {
+  "id": "detpack-jump-fortress-forever", "name": "Detpack jump", "game": "Fortress Forever", "family": "Concussion", "badge": "model",
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/buildables/ff_buildable_detpack.cpp"],
+  "plain": "A detpack throws everybody within 700 u with the same 3000 u/s, near or far. Far away you survive it.",
+  "how": "Press Q to put it down and run. After 5 s, about 600 u away, jump just before it goes off.",
+  "why": "The damage gets weaker with distance, but the push does not: it is one fixed number inside the whole circle.",
+  "note": "The pack needs a free line to you in the game, which our blasts do not check. The time of 5 s is a guess. Damage is not modelled: 1270 points in the middle, falling to 0 at 700 u.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:swap", "slot": "end", "name": "detpacks", "add": 1, "delay": 0, "then": ["throw:detpack"] }
+  ],
+  "things": {
+   "detpack": { "speed": 0, "aim": "view", "from": 0.02, "gravity": "800 u/s2", "look": "satchel", "size": "0.2 u", "fuse": 5, "goesOff": ["fuse"], "most": 1, "tooMany": "new one refused", "reach": "700 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 1, "reach": "700 u", "measuredTo": "centre", "perPoint": "3000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "detpack.0", "set": { "falloff": [[0, 1], [1, 0]] }, "why": "Maybe the push gets weaker with distance." },
+   { "rule": "detpack.0", "set": { "reach": "650 u" }, "why": "Maybe it is how far it reaches." }
+  ],
+  "demo": { "on": "base-fortress-forever", "seconds": 5.1, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["swap"], "for": 0.03 }, { "pitch": "0 deg", "for": 3.36 }, { "pitch": "0 deg", "hold": ["forward"], "for": 1.5 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.015 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [82.949, 86.335], "control": { "rule": "detpack.0", "set": { "perPoint": 0 }, "expect": [null, 10.1] } }
+ },
+ {
+  "id": "detpack-jump-quakeworld-tf", "name": "Detpack jump", "game": "QuakeWorld Team Fortress", "family": "Concussion", "badge": "model", "variantOf": "detpack-jump-fortress-forever",
+  "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip"],
+  "plain": "The detpack of the first Team Fortress has a push of up to 9000 u/s and hardly loses any of it on the way.",
+  "how": "Press Q to put it down and run. After 5 s jump just before it goes off.",
+  "why": "It is an ordinary blast with 1500 damage points and 6 u/s for each. Every unit of distance takes away only half a point.",
+  "note": "The time of 5 s is a guess. You would hardly survive this without help; damage is not modelled.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:swap", "slot": "end", "name": "old detpacks", "add": 1, "delay": 0, "then": ["throw:old detpack"] }
+  ],
+  "things": {
+   "old detpack": { "speed": 0, "aim": "view", "from": 0.02, "gravity": "800 u/s2", "look": "satchel", "size": "0.2 u", "fuse": 5, "goesOff": ["fuse"], "most": 1, "tooMany": "new one refused", "reach": "1540 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "1500 - 0.5 * [blast distance] / 1 u", "reach": "1540 u", "measuredTo": "centre", "perPoint": "6 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "old detpack.0", "set": { "reach": "700 u" }, "why": "Maybe it is how far it reaches." },
+   { "rule": "old detpack.0", "set": { "falloff": [[0, 1], [1, 0]] }, "why": "Maybe the push gets weaker with distance." }
+  ],
+  "demo": { "on": "base-quake", "seconds": 5.1, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["swap"], "for": 0.03 }, { "pitch": "0 deg", "for": 3.36 }, { "pitch": "0 deg", "hold": ["forward"], "for": 1.5 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.014 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [191.826, 199.655], "control": { "rule": "old detpack.0", "set": { "perPoint": 0 }, "expect": [null, 8.1] } }
+ }
+]
