@@ -39,6 +39,8 @@ export function step(P: Program, w: World, input: Input): void {
   });
   syncSolids(P, w);
   moveThings(P, w, P.dt * clock.n.world!);
+  // Blasts set off from here on (an oldest sticky that has to go, for example) wait for the next tick, so that every body feels them once.
+  const due = (w.due = w.blasts.length);
   for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
   syncSolids(P, w);
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
@@ -47,7 +49,7 @@ export function step(P: Program, w: World, input: Input): void {
   const runs = Math.min(w.bank + 1, Math.max(1, Math.round(clock.n.spend!)));
   w.bank += 1 - runs;
   for (let i = 0; i < runs; i++) runBody(P, w, player, input);
-  w.blasts = [];
+  w.blasts = w.blasts.slice(due);
 }
 
 export function context(P: Program, w: World, b: Body): Ctx {
@@ -108,7 +110,7 @@ function timers(c: Ctx): void {
 }
 /** Each blast passes through all blast rules of its thing, then the body hears about it. */
 function blasts(c: Ctx): void {
-  for (const q of c.w.blasts) {
+  for (const q of c.w.blasts.slice(0, c.w.due)) {
     const T = c.P.things[q.thing]!, b = c.b;
     b.blastFrom = q.p; b.blastSource = q.thing;
     b.blastDistance = q.direct === b.id ? 0 : len(mad(q.p, b.p, -1));
@@ -142,7 +144,9 @@ const raisePiece = (c: Ctx, what: string, i: number): void => { c.raise(`${what}
 function meets(c: Ctx, z: Ctx['P']['solids'][number]): boolean {
   const b = c.b;
   if (b.p.x + b.half < z.min.x + z.offset.x || b.p.x - b.half > z.max.x + z.offset.x || b.p.y > z.max.y + z.offset.y || b.p.y + b.height < z.min.y + z.offset.y || b.p.z + b.half < z.min.z + z.offset.z || b.p.z - b.half > z.max.z + z.offset.z) return false;
-  return [0.05, 0.5, 0.95].some((f) => pointInside(z, mad(b.p, UP, b.height * f)));
+  // The last height is the middle of the zone, so that thin layers are noticed too.
+  const thin = Math.min(b.height, Math.max(0, (z.min.y + z.max.y) / 2 + z.offset.y - b.p.y));
+  return [0.05 * b.height, 0.5 * b.height, 0.95 * b.height, thin].some((h) => pointInside(z, mad(b.p, UP, h)));
 }
 
 /** Tell every rule that listens. Rules without a wait run at once; the others keep a due time. */
@@ -152,7 +156,7 @@ export function raise(c: Ctx, name: string): void {
   b.seen[name] = now;
   if (b.id === 0) c.w.events.push({ name, body: b.id, p: b.p });
   if (name === 'jump') { b.mem['#jumped'] = c.w.tick; if (b.standing) leaveGround(c); }
-  if (name.startsWith('throw:')) launch(c, Number(name.slice(7)));
+  if (name.startsWith('throw:')) launch(c, Number(name.slice(6)));
   if (name.startsWith('x:fire#')) for (const q of c.w.projectiles) if (q.owner === b.id && q.thing === Number(name.slice(7))) q.fire = true;
   for (const r of c.P.sets[b.set]!.hearing(name)) {
     const st = b.rules[r.index]!;

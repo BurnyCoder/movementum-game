@@ -11,7 +11,7 @@
   "plain": "In the air the game limits only your speed in the direction you press. Press sideways while turning and there is always room for more.",
   "how": "In the air let go of W, hold A or D, and turn the view smoothly to the same side.",
   "why": "The limit is compared with one component of your speed. Speed across it is never looked at, so the total grows.",
-  "replaces": { "air": 0, "air cap": 0 }, "exclusive": "air",
+  "replaces": { "air": 0, "air cap": 0 },
   "rules": [ { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "100 * [wish speed]", "verticalChanges": 0 } ],
   "demo": { "on": "base", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 2, "hands": { "steps": [{ "hold": ["right"], "view": "travel", "for": 0.4 }, { "hold": ["left"], "view": "travel", "for": 0.4 }], "loop": 0 }, "expect": [11, 15], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.5, 9] } }
  },
@@ -20,7 +20,7 @@
   "plain": "Jump again in the same tick you land, before friction can slow you, and air strafe between the jumps. Speed adds up hop after hop.",
   "how": "Run, then keep Space held with Auto-hop on. In the air hold A or D and turn that way; switch sides every hop.",
   "why": "The jump is handled before friction, so a perfect hop never touches the brakes.",
-  "replaces": { "air": 0, "air cap": 0 }, "exclusive": "air",
+  "replaces": { "air": 0, "air cap": 0 },
   "rules": [
    { "form": "memory", "tag": "helper", "slot": "ground", "if": ["key:jump", "standing"], "name": "auto presses", "add": 1, "then": ["press:jump"] },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "100 * [wish speed]", "verticalChanges": 0 }

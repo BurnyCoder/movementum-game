@@ -30,14 +30,14 @@ export interface Block {
   /** What the hands do to perform it, and what must come out. */
   demo?: Demo;
   /** The predicted root cause; demo.control sets it to its ordinary value. Rivals are other explanations: changing them should not remove the gain. */
-  cause?: Cause; rivals?: { rule: number; set: Record<string, unknown>; why: string }[];
+  cause?: Cause; rivals?: { rule: number | string; set: Record<string, unknown>; why: string }[];
 }
 /** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
 export interface Demo {
   on?: string; with?: string[]; body?: string; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
   start?: { speed?: Value; up?: Value; yaw?: number; at?: [number, number, number]; face?: number }; seconds: number; hands: Hands;
   read?: string; take?: 'end' | 'most' | 'least'; expect?: [number | null, number | null];
-  control?: { rule?: number; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
+  control?: { /** A number for the block's own rules, "rocket.0" for the first rule of its thing "rocket". */ rule?: number | string; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
 }
 
 export type Shape = 'box' | 'wedge' | 'roof' | 'loop' | 'halfpipe' | 'tube' | 'stairs' | 'curve' | 'rail';
@@ -87,6 +87,12 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
   if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
   return bad;
 }
+/** Which rule is meant: a number for the block's own rules, or "rocket.0" for the first rule of its thing "rocket". */
+export function ruleAt(b: Block, at: number | string): RuleData | undefined {
+  if (typeof at === 'number') return b.rules[at];
+  const dot = at.lastIndexOf('.');
+  return b.things?.[at.slice(0, dot)]?.rules?.[Number(at.slice(dot + 1))];
+}
 export function checkBlock(b: Block): string[] {
   const bad = b.rules.flatMap((r, i) => checkRule(r, b.units).map((p) => `rule ${i + 1} (${r.form}): ${p}`));
   for (const [name, t] of Object.entries(b.things ?? {})) for (const r of t.rules ?? []) bad.push(...checkRule(r, b.units).map((p) => `thing ${name} (${r.form}): ${p}`));
@@ -98,8 +104,10 @@ export function checkBlock(b: Block): string[] {
   if (b.demo && (b.demo.room as { spawn?: unknown[] } | undefined)?.spawn?.some((x) => typeof x !== 'number')) bad.push('demo: spawn takes plain numbers');
   for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
   if (b.cause && !CAUSES.includes(b.cause)) bad.push(`cause "${b.cause}" is unknown`);
-  for (const r of b.rivals ?? []) if (!b.rules[r.rule] || !r.why) bad.push('a rival needs an existing rule and a reason');
-  else bad.push(...checkRule({ ...b.rules[r.rule]!, ...r.set }, b.units).map((p) => `rival: ${p}`));
+  for (const r of b.rivals ?? []) if (!ruleAt(b, r.rule) || !r.why) bad.push('a rival needs an existing rule and a reason');
+  else bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units).map((p) => `rival: ${p}`));
+  if (b.demo?.control?.set && !ruleAt(b, b.demo.control.rule ?? 0)) bad.push('the control names a rule that does not exist');
+  if (b.exclusive && !['base', 'body', 'style'].includes(b.exclusive)) bad.push('only base, body and style may be exclusive; everything else stacks');
   for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);
   return bad;
 }

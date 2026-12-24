@@ -99,3 +99,18 @@ describe('the slider list', () => {
     for (const [id, f] of Object.entries(FORMS)) for (const s of Object.keys(f.sliders)) expect(CARD[s], `${id}.${s}`).toBeUndefined();
   });
 });
+
+describe('thrown things', () => {
+  const thing = (speed: number, damage: number) => ({ speed, from: 0.5, goesOff: ['fuse'], fuse: 0.05, reach: 20, rules: [{ form: 'blast' as const, damage, perPoint: 0.1, reach: 20 }] });
+  it('throws the thing that the rule names, also when there are several', () => {
+    const { P, w } = make([{ rules: ground() }, { rules: [{ form: 'memory', name: 'x', when: 'press:fire', then: ['throw:fast'] }], things: { slow: thing(1, 0), fast: thing(50, 0) } }]);
+    perform(P, w, { steps: [{ hold: ['fire'] }] }, 2 * P.dt);
+    expect(w.projectiles.map((q) => Math.round(Math.hypot(q.v.x, q.v.y, q.v.z)))).toEqual([50]);
+  });
+  it('lets the oldest one go off when there are too many, and you feel it once', () => {
+    const { P, w } = make([{ rules: ground() }, { rules: [{ form: 'memory', name: 'x', slot: 'end', when: 'press:fire', then: ['throw:mine'] }], things: { mine: { ...thing(0, 100), fuse: 100, from: 0, most: 1, tooMany: 'oldest goes off' } } }]);
+    const speeds: number[] = [];
+    perform(P, w, { steps: [{ hold: ['fire'], for: 0.1 }, { for: 0.1 }, { hold: ['fire'] }] }, 0.3, (x) => speeds.push(x.bodies[0]!.v.y));
+    expect(Math.max(...speeds)).toBeGreaterThan(9); expect(Math.max(...speeds)).toBeLessThan(10.01);
+  });
+});

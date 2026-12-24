@@ -33,7 +33,7 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 `{ "form": "kick", "when": "jump", "if": ["standing"], "axis": "up", "add": 6.8, "then": ["x:done"] }`
 
 - **when** (default `tick`): events. `press:jump`, `release:jump`, `jump`, `takeoff`, `land`, `wall`, `ceiling`, `hit`, `stuck`, `unstuck`, `blast`, `place`, `throw`, `start:slide`, `end:slide`, `enter:water`, `leave:water`, `x:anything` (your own event). An event rule runs at once, unless it has a `slot`, `delay`, `lasts`, `early` or `late`; then it waits for its slot.
-- **if**: all must hold; a list inside the list means "one of these". Facts: `standing`, `!standing`, `touching wall`, `stuck`, `crouched`, `rising`, `falling`, `keys pressed`, `anchored`, `holding`, `key:jump`, `action:slide`, `in:water`, `on:ice`. Comparisons: `"[flat speed] > 200 u/s"`.
+- **if**: all must hold; a list inside the list means "one of these". Facts: `standing`, `!standing`, `touching wall`, `stuck`, `crouched`, `rising`, `falling`, `keys pressed`, `anchored`, `holding`, `key:jump`, `action:slide`, `in:water`, `on:ice`. How deep you are in: `"[share in:water] > 0.5"`. Comparisons: `"[flat speed] > 200 u/s"`.
 - **slot**: order inside a tick is input, timers, blast, stuck, ground, jump, state, friction, accelerate, force, before move, move, hit, after move, late force, landing, end. Every form has a natural slot already.
 - **early / late**: a press this much too early still counts (buffer); the conditions may have ended this long ago (coyote time).
 - **cooldown, uses + refill, every** (own clock), **delay, lasts, spread**, **strength**, **then** (raises events).
@@ -83,7 +83,7 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 `hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
 
-`read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames (or `"off": true`) and must remove the effect.
+`read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames and must remove the effect. `"rule": 2` is the third rule of the block, `"rule": "rocket.0"` the first rule of its thing `rocket`; `null` as a value takes a slider back to neutral. `"off": true` (the whole block off) is only for blocks without a cause: experiment 2 needs a named slider.
 
 Rules for honest demos:
 1. The expected range comes from the source (a number in `research/`), worked out **before** looking at the result. If nothing is published, say so in `note` and give a wide range that still separates it from the control.

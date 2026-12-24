@@ -3,7 +3,7 @@ import type { Program } from '../forms/context';
 import { reading, forwardOf } from '../forms/readings';
 import { compile, newWorld, num } from '../rows/compile';
 import type { Registry, Chosen } from '../rows/registry';
-import type { Block, Demo, LevelData, PieceData, Units } from '../rows/schema';
+import { ruleAt, type Block, type Demo, type LevelData, type PieceData, type Units } from '../rows/schema';
 import { context } from '../sim/schedule';
 import type { World } from '../sim/types';
 import { add, mul, vec } from '../sim/vec';
@@ -49,13 +49,18 @@ export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: nu
   }
   return { value, world: w, trace };
 }
+/** Change sliders of one rule in place; null takes a slider back to neutral. */
+export function change(b: Block, at: number | string, set: Record<string, unknown>): void {
+  const r = ruleAt(b, at);
+  if (!r) throw new Error(`${b.id} has no rule ${at}`);
+  for (const [key, v] of Object.entries(set)) if (v === null) delete (r as Record<string, unknown>)[key]; else (r as Record<string, unknown>)[key] = v;
+}
 /** The same demo with the one change that should remove the effect. */
 export function runControl(reg: Registry, b: Block): number | null {
   const k = b.demo?.control;
   if (!k) return null;
   const c: Block = structuredClone(b);
-  if (k.off) c.rules = []; else Object.assign(k.rule === undefined ? {} : c.rules[k.rule]!, k.set ?? {});
-  if (k.set) for (const [key, v] of Object.entries(k.set)) if (v === null) delete (c.rules[k.rule ?? 0] as Record<string, unknown>)[key];
+  if (k.off) c.rules = []; else if (k.set) change(c, k.rule ?? 0, k.set);
   return runDemo(reg, c).value;
 }
 export const within = (x: number, [lo, hi]: [number | null, number | null]): boolean => (lo === null || x >= lo) && (hi === null || x <= hi);

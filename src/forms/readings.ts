@@ -67,6 +67,12 @@ function heightAbove(c: Ctx): number {
   const t = sweep(c.P.grid, c.b.p, vec(0, -200, 0), c.b.half * 0.9, c.b.height);
   return t.fraction * 200;
 }
+/** How much of the body's height is inside a zone with this tag: 0.5 in water means up to the hips. */
+function shareIn(c: Ctx, tag: string): number {
+  let most = 0;
+  for (const i of c.b.inside) if (c.P.pieces[i]!.tags.includes(tag)) for (const z of c.P.pieces[i]!.zone) most = Math.max(most, Math.min(z.max.y + z.offset.y, c.b.p.y + c.b.height) - Math.max(z.min.y + z.offset.y, c.b.p.y));
+  return Math.max(0, most) / c.b.height;
+}
 function slopeTravel(c: Ctx): Vec {
   const n = c.b.standing ? c.b.floorN : UP, t = flat(c.b.v);
   return unit(mad(t, n, -dot(t, n)));
@@ -109,6 +115,7 @@ const DIRS: Record<string, Dir> = {
 /** Look up a reading by its vocabulary name. */
 export function reading(name: string): Num {
   if (AIR[name] && READINGS[name]) return AIR[name]!;
+  if (name.startsWith('share in:')) { const tag = name.slice(9); return (c) => shareIn(c, tag); }
   if (name.startsWith('mem:')) { const k = name.slice(4); return (c) => c.b.mem[k] ?? 0; }
   if (name.startsWith('since:')) { const k = name.slice(6); return (c) => c.w.time - (c.b.seen[k] ?? -1e5); }
   if (name.startsWith('along ')) { const d = direction(name.slice(6)); return (c) => dot(c.b.v, d(c)); }

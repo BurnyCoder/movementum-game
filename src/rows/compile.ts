@@ -197,7 +197,7 @@ export function newWorld(P: Program, stack: Stack, level: LevelData, seed = 1): 
     if (j > 0) bodies.push(newBody(j, j, vec(d.at[0], d.at[1] - (d.size?.[1] ?? 1) / 2, d.at[2]), 0, { half: (d.size?.[0] ?? 1) / 2, height: d.size?.[1] ?? 1, mass: d.loose!.mass }, P.sets[j]!.all));
   });
   return {
-    tick: 0, time: 0, pieceTime: 0, random: seed | 0, bodies, projectiles: [], blasts: [], movers: P.pieces.filter((p) => p.mover >= 0).map(() => ({ offset: ZERO, velocity: ZERO })),
+    tick: 0, time: 0, pieceTime: 0, random: seed | 0, bodies, projectiles: [], blasts: [], due: 0, movers: P.pieces.filter((p) => p.mover >= 0).map(() => ({ offset: ZERO, velocity: ZERO })),
     nextId: 1, bank: 0, ledger: {}, runaway: null, events: [], finished: -1,
   };
 }

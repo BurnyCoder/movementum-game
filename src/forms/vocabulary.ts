@@ -170,7 +170,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       damage: num('any', 0, 0, 500, 'Damage points at the centre.'),
       falloff: list('Share of the damage over distance, as points of a curve from 0 to 1 of the reach.'),
       reach: num('length', 0, 0, 20, 'How far it reaches.'),
-      measuredTo: pick(['nearest of feet and centre', 'centre', 'feet'], 'Which point of you the distance is measured to.'),
+      measuredTo: pick(['nearest of feet and centre', 'centre', 'feet', 'surface'], 'Which point of you the distance is measured to.'),
       aimOffset: num('length', 0, -1, 1, 'The push is aimed this far above your centre.'),
       lift: num('length', 0, 0, 3, 'The blast point is pulled off the surface by this.'),
       perPoint: num('speed', 0, 0, 0.5, 'Speed per damage point. May differ on the ground and in the air.'),

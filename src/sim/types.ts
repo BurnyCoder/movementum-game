@@ -64,7 +64,7 @@ export interface Blast { p: Vec; thing: number; owner: number; strength: number;
 export interface World {
   tick: number; time: number; pieceTime: number;
   random: number;
-  bodies: Body[]; projectiles: Projectile[]; blasts: Blast[];
+  bodies: Body[]; projectiles: Projectile[]; blasts: Blast[]; /** How many of the blasts, from the front, are felt in this tick. */ due: number;
   /** Offset and velocity of each moving solid. */
   movers: { offset: Vec; velocity: Vec }[];
   nextId: number;
