@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A movement game built on a general movement framework: every technique and speed glitch is a row of slider values.",
   "license": "MIT",
-  "repository": "github:BurnyCoder/movementum",
+  "repository": "github:BurnyCoder/movementum-game",
   "engines": {
     "node": ">=22"
   },

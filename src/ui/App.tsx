@@ -26,7 +26,7 @@ function Home() {
       </div>
       {courses.length > 0 && <section class="list"><h2>Speedrun</h2><div class="tiles">{courses.map((l) => <button key={l.id} class="tile" onClick={() => start(l, 'speedrun')}><strong>{l.name}</strong><span>{String(l.about ?? '')}</span></button>)}</div></section>}
       {puzzles.length > 0 && <section class="list"><h2>Puzzle</h2><div class="tiles">{puzzles.map((l) => <button key={l.id} class="tile" onClick={() => start(l, 'puzzle')}><strong>{l.name}</strong><span>{String(l.about ?? '')}</span></button>)}</div></section>}
-      <p class="dim fine"><a href="https://github.com/BurnyCoder/movementum">Source, research and sources of every number</a></p>
+      <p class="dim fine"><a href="https://github.com/BurnyCoder/movementum-game">Source, research and sources of every number</a></p>
     </div></main>
   );
 }
