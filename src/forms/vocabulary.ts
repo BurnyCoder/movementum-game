@@ -278,7 +278,6 @@ export const FORMS: Record<FormId, FormInfo> = {
       standing: pick(['as measured', 'always', 'never'], 'Force the ground check while it lasts.'),
       height: num('factor', 1, 0.1, 2, 'Body height while it lasts.'),
       headStays: num('factor', 0, 0, 1, 'In the air: 0 keeps your feet in place, 1 keeps your head in place.'),
-      lateBy: num('time', 0, 0, 0.5, 'A wrong action survives the ground check this long.'),
     },
   },
   clock: {

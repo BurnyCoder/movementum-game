@@ -1,0 +1,190 @@
+/**
+ * Turns rows into a runnable Program. This is the border that names cannot cross: the Program holds functions, numbers and opaque keys
+ * such as "2.1" (block 2, rule 1); trick and game names stay behind in the data.
+ */
+import type { Controls, Ctx, Dir, Num, Piece, Program, Rule, Test, Thing } from '../forms/context';
+import { AMOUNT_LIMIT, curve, parse, tame, type Reader } from '../forms/formula';
+import { direction, fact, history, reading, type DirData } from '../forms/readings';
+import { FORMS, KEYS, type Slot } from '../forms/vocabulary';
+import { makeBrush, type Brush } from '../sim/brush';
+import { SolidGrid, type Solid } from '../sim/collide';
+import { cos, sin, PI } from '../sim/dmath';
+import type { Body, World } from '../sim/types';
+import { mul, sub, unit, vec, ZERO, type Vec } from '../sim/vec';
+import { shapesOf } from './shapes';
+import type { BodyData, ControlsData, LevelData, PieceData, RuleData, ThingData, Units, Value } from './schema';
+
+export interface StackBlock { strength?: number; units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number }
+export interface Stack { body: BodyData; controls: ControlsData; blocks: StackBlock[]; rate?: number }
+
+/** Longest look into the past any formula asked for, collected while compiling. */
+let longest = 0;
+const reader: Reader<Ctx> = {
+  reading,
+  history: (name, how, span) => { longest = Math.max(longest, 6); return history(name, how, span); },
+};
+const constant = (x: number): Num => () => x;
+export function num(v: Value | undefined, units: Units = {}, fallback = 0): Num {
+  if (v === undefined) return constant(fallback);
+  if (typeof v === 'number') return constant(v);
+  if (v === 'none') return constant(Infinity);
+  if (v === '-none') return constant(-Infinity);
+  const f = parse(v, reader, units);
+  return (c) => { const x = f(c); return x === Infinity || x === -Infinity ? Math.sign(x) * AMOUNT_LIMIT : tame(x); };
+}
+const plain = (v: Value | undefined, units: Units, fallback: number): number => num(v, units, fallback)(undefined as unknown as Ctx);
+const dir = (d: DirData, units: Units): Dir => { if (typeof d === 'object' && 'past' in d) longest = Math.max(longest, 6); return direction(d, (x) => num(x, units)); };
+const list = (v: unknown): string[] => (v === undefined || v === null ? [] : Array.isArray(v) ? (v as string[]) : [v as string]);
+
+function test(conditions: unknown, units: Units): Test {
+  const one = (t: string): Test => { if (/[<>=]/.test(t)) { const f = parse(t, reader, units); return (c) => f(c) !== 0; } return fact(t); };
+  const groups = ((conditions ?? []) as (string | string[])[]).map((g) => { const any = (Array.isArray(g) ? g : [g]).map(one); return any.length === 1 ? any[0]! : (c: Ctx) => any.some((f) => f(c)); });
+  return (c) => { for (const g of groups) if (!g(c)) return false; return true; };
+}
+
+/** One rule row becomes one Rule. names maps the block's own thing names to their numbers. */
+export function compileRule(d: RuleData, index: number, key: string, units: Units, strength: number, names: Record<string, number>, piece = -1): Rule {
+  const info = FORMS[d.form], n: Rule['n'] = {}, s: Rule['s'] = {}, f: Rule['f'] = {}, dirs: Rule['d'] = {}, given = new Set<string>();
+  for (const [name, slider] of Object.entries(info.sliders)) {
+    const v = d[name];
+    if (v !== undefined) given.add(name);
+    switch (slider.kind) {
+      case 'number': n[name] = num((v ?? slider.neutral ?? undefined) as Value | undefined, units); break;
+      case 'choice': case 'text': s[name] = String(v ?? slider.neutral ?? ''); break;
+      case 'flag': f[name] = Boolean(v ?? slider.neutral); break;
+      case 'direction': {
+        const x = (v ?? slider.neutral) as DirData | null;
+        if (typeof x === 'string') s[name] = x;
+        dirs[name] = x === null || x === 'flat' || x === 'speed' || x === 'drive' ? null : dir(x, units);
+      }
+    }
+  }
+  const rename = (e: string): string => {
+    const [head, ...rest] = e.split(':'), arg = rest.join(':');
+    if (head === 'throw' && arg in names) return `throw:${names[arg]}`;
+    if (e.startsWith('x:fire ') && e.slice(7) in names) return `x:fire#${names[e.slice(7)]}`;
+    return piece >= 0 && (e === 'enter' || e === 'leave') ? `${e}:#${piece}` : e;
+  };
+  const on = list(d.when ?? 'tick').map(rename), tick = on.includes('tick'), waits = ['delay', 'lasts', 'early', 'late'].some((k) => d[k] !== undefined);
+  const parts = (d.parts as Record<string, unknown>[] | undefined) ?? (d.form === 'kick' ? [{ axis: d.axis, keep: d.keep, add: d.add, floor: d.floor, ceiling: d.ceiling }] : []);
+  const inside: Test | null = piece >= 0 ? (c) => c.b.inside.includes(piece) : null, base = test(d.if, units);
+  const passing = on.some((e) => e.startsWith('leave:'));
+  const fall = d.falloff as [number, number][] | undefined, reach = n.reach, offset = d.offset as [DirData, Value] | undefined;
+  return {
+    index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick,
+    atOnce: !tick && !waits && d.slot === undefined && !['ground', 'hit', 'clock'].includes(d.form),
+    slots: new Set((d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
+    test: inside && !passing ? (c) => inside(c) && base(c) : base,
+    k: ((x) => (c: Ctx) => x(c) * strength)(num((d.strength ?? 1) as Value, units)),
+    n, s, f, d: dirs, given,
+    parts: parts.map((p) => ({ axis: dir((p.axis ?? 'up') as DirData, units), keep: num((p.keep ?? 1) as Value, units), add: num((p.add ?? 0) as Value, units), floor: num((p.floor ?? '-none') as Value, units), ceiling: num((p.ceiling ?? 'none') as Value, units) })),
+    mutes: Object.entries((d.mutes ?? {}) as Record<string, Value>).map(([tag, v]) => [tag, num(v, units)]),
+    search: ((d.search ?? []) as DirData[]).map((x) => dir(x, units)),
+    offset: offset ? { dir: dir(offset[0], units), length: num(offset[1], units) } : null,
+    hold: d.hold ? test(d.hold, units) : null,
+    falloff: fall ? (c) => curve(reach!(c) > 0 ? c.b.blastDistance / reach!(c) : 0, fall.flat()) : null,
+    delay: num((d.delay ?? 0) as Value, units), lasts: num((d.lasts ?? 0) as Value, units), spread: num((d.spread ?? 0) as Value, units),
+    early: num((d.early ?? 0) as Value, units), late: num((d.late ?? 0) as Value, units), cooldown: num((d.cooldown ?? 0) as Value, units),
+    every: num((d.every ?? 0) as Value, units), repeat: num((d.repeat ?? 1) as Value, units),
+    uses: d.uses === undefined ? null : plain(d.uses as Value, units, 1), refill: list(d.refill).map(rename), reset: list(d.reset).map(rename),
+    keepIf: d.keepIf ? [num(`[${(d.keepIf as string[])[0]}]`), (d.keepIf as ['', 'up'])[1]] : null,
+    then: list(d.then).map(rename), each: String(d.each ?? 'tick'), clock: String(d.clock ?? 'time'), target: String(d.on ?? 'self'),
+  };
+}
+
+function compileThing(t: ThingData, key: string, units: Units, strength: number): Thing {
+  if (d6(t)) longest = Math.max(longest, 6);
+  const rules = (t.rules ?? []).map((r, i) => compileRule(r, i, `${key}.${i}`, units, strength, {}));
+  return {
+    key, speed: num(t.speed, units), up: num(t.up, units), inherits: num(t.inherits, units), aim: dir(t.aim ?? 'view', units), from: num(t.from, units, 0.85), prestep: num(t.prestep, units),
+    gravity: plain(t.gravity, units, 0), bounce: plain(t.bounce, units, 0), friction: plain(t.friction, units, 0), arm: plain(t.arm, units, 0), fuse: num(t.fuse ?? 'none', units),
+    goesOff: new Set(t.goesOff ?? ['contact']), sticks: t.sticks ?? false, most: t.most ?? 20, tooMany: t.tooMany ?? 'oldest vanishes',
+    reach: t.reach === undefined ? rules.find((r) => r.form === 'blast')?.n.reach ?? constant(3) : num(t.reach, units), hold: false, rules, half: plain(t.size, units, 0.1) / 2, look: t.look ?? 'ball',
+  };
+}
+const d6 = (t: ThingData): boolean => typeof t.aim === 'object' && 'past' in t.aim;
+
+function compileControls(d: ControlsData, units: Units): Controls {
+  const v = (x: Value | undefined, fallback: number): Num => num(x, units, fallback);
+  return {
+    forward: v(d.forward, 6.25), back: v(d.back ?? d.forward, 6.25), side: v(d.side ?? d.forward, 6.25), up: v(d.up, 0), combine: d.combine ?? 'normalised', plane: d.plane ?? 'flat',
+    opposite: d.opposite ?? 'cancel', upCounts: d.upCounts ?? false, diagonal: v(d.diagonal, 1), keepUp: v(d.keepUp, 0), shortest: v(d.shortest, 0), longest: v(d.longest, Infinity), against: v(d.against, 1),
+    snap: d.snap ?? 0, faces: d.faces ?? 'view', turnRate: v(d.turnRate, 0), allowed: d.allowed ? d.allowed.reduce((m, k) => m | (1 << KEYS.indexOf(k as 'jump')), 0) : (1 << KEYS.length) - 1,
+  };
+}
+
+/** How a mover's place depends on time. Its velocity is the change over the last tick, so standing on it adds up exactly. */
+function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motion'] {
+  const by = vec(...(m.by ?? [0, 0, 0])), at = (time: number): Vec => {
+    const phase = time / m.every + (m.phase ?? 0), f = phase - Math.floor(phase);
+    if (m.circle) return vec(m.circle * (cos(2 * PI * f) - 1), 0, m.circle * sin(2 * PI * f));
+    const x = m.shape === 'triangle' ? 1 - Math.abs(2 * f - 1) : m.shape === 'saw' ? f : m.shape === 'pulse' ? Math.max(0, 1 - Math.abs(f - 0.15) / 0.15) : (1 - cos(2 * PI * f)) / 2;
+    return mul(by, x);
+  };
+  return (time) => { const now = at(time); return { offset: now, velocity: mul(sub(now, at(time - dt)), 1 / dt) }; };
+}
+
+export function compile(stack: Stack, level: LevelData): Program {
+  longest = 0;
+  const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => b.rate ?? r, stack.rate) ?? 120);
+  const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules];
+  let controls: ControlsData = { ...stack.controls }, body: BodyData = { ...stack.body }, units: Units = {};
+  stack.blocks.forEach((b, i) => {
+    const u = b.units ?? {}, k = b.strength ?? 1, names: Record<string, number> = {};
+    for (const [name, t] of Object.entries(b.things ?? {})) { names[name] = things.length; things.push(compileThing(t, `${i}.${name}`, u, k)); }
+    b.rules.forEach((r, j) => rules.push(compileRule(r, rules.length, `${i}.${j}`, u, k, names)));
+    if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; units = { ...units, ...u }; }
+    if (b.body && k > 0) { body = { ...body, ...b.body }; units = { ...units, ...u }; }
+  });
+  const grid = new SolidGrid(), solids: Solid[] = [], pieces: Piece[] = [];
+  let movers = 0, loose = 0;
+  level.pieces.forEach((d, i) => {
+    const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false;
+    const flow = d.flow ? mul(unit(vec(...d.flow.dir)), plain(d.flow.speed, u, 0)) : undefined;
+    const shapes = shapesOf(isLoose ? { ...d, at: [0, (d.size?.[1] ?? 1) / 2, 0], yaw: 0 } : d);
+    const brushes: Solid[] = shapes.map((s, j) => {
+      const brush: Brush = makeBrush(isZone ? -1 - j : solids.length + j, s);
+      return { ...brush, offset: ZERO, velocity: flow ?? ZERO, tags: d.tags ?? [], friction: d.friction ?? 1, piece: i, oneSided: d.oneSided ?? false };
+    });
+    if (!isZone) { solids.push(...brushes); for (const s of brushes) grid.add(s, moves || isLoose); }
+    if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
+    const rad = PI / 180;
+    pieces.push({
+      tags: d.tags ?? [], solids: isZone ? [] : brushes, zone: isZone ? brushes : [], exit: d.exit ? { at: vec(...d.exit.at), yaw: (d.exit.yaw ?? 0) * rad } : null,
+      mover: moves ? movers++ : -1, loose: isLoose ? loose : -1, motion: moves ? motionOf(d.motion!, dt) : null, path: d.shape === 'rail' && d.path ? d.path.map((p) => vec(p[0] + d.at[0], p[1] + d.at[1], p[2] + d.at[2])) : null,
+      look: { flow, yaw: (d.yaw ?? 0) * rad, pitch: (d.pitch ?? 0) * rad, exitPitch: (d.exit?.pitch ?? 0) * rad },
+    });
+    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(r, rules.length, `p${i}.${j}`, u, 1, {}, i)));
+  });
+  return {
+    dt, controls: compileControls(controls, units), sets, things, pieces, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
+    memory: Math.ceil(longest / dt), floorY: level.floor ?? -100, wind: level.wind ? vec(...level.wind) : ZERO,
+  };
+}
+
+/** The first body of a compiled stack: sizes come from the body data and any block that changes it. */
+export function bodyOf(stack: Stack): BodyData { return stack.blocks.reduce<BodyData>((b, x) => (x.body && (x.strength ?? 1) > 0 ? { ...b, ...x.body } : b), stack.body); }
+
+function newBody(id: number, set: number, at: Vec, yaw: number, d: BodyData, rules: Rule[]): Body {
+  const height = plain(d.height, {}, 1.8), half = plain(d.half, {}, 0.4);
+  return {
+    id, set, p: at, v: ZERO, carry: ZERO, p0: at, v0: ZERO, yaw, pitch: 0, yawBefore: yaw, face: yaw, drive: 0, tilt: 0, tiltRate: 0, half, height, full: height, mass: d.mass ?? 80,
+    keys: 0, keysBefore: 0, wish: ZERO, standing: false, floorN: vec(0, 1, 0), floorSolid: -1, touchWall: false, touchCeiling: false, wallN: ZERO, hitN: vec(0, 1, 0), touched: -1, contacts: 0,
+    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, peak: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
+    inside: [], ghostUntil: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
+    rules: rules.map((r) => ({ due: [], windowEnd: -1e5, readyAt: 0, usesLeft: r.uses ?? Infinity, clock: 0, okAt: -1e5 })),
+  };
+}
+
+export function newWorld(P: Program, stack: Stack, level: LevelData, seed = 1): World {
+  const yaw = ((level.spawn.yaw ?? 0) * PI) / 180, player = newBody(0, 0, vec(...level.spawn.at), yaw, bodyOf(stack), P.sets[0]!);
+  const bodies = [player];
+  level.pieces.forEach((d, i) => {
+    const j = P.pieces[i]!.loose;
+    if (j > 0) bodies.push(newBody(j, j, vec(d.at[0], d.at[1] - (d.size?.[1] ?? 1) / 2, d.at[2]), 0, { half: (d.size?.[0] ?? 1) / 2, height: d.size?.[1] ?? 1, mass: d.loose!.mass }, P.sets[j]!));
+  });
+  return {
+    tick: 0, time: 0, pieceTime: 0, random: seed | 0, bodies, projectiles: [], blasts: [], movers: P.pieces.filter((p) => p.mover >= 0).map(() => ({ offset: ZERO, velocity: ZERO })),
+    nextId: 1, bank: 0, ledger: {}, runaway: null, events: [], finished: -1,
+  };
+}

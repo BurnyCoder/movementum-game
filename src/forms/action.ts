@@ -1,0 +1,39 @@
+/** Action: what the body is doing (a slide, a dash, a shield, being held in a wall). It mutes rules by tag, changes your shape and may force "standing". */
+import { overlaps } from '../sim/collide';
+import { mad, UP } from '../sim/vec';
+import type { Ctx, Rule } from './context';
+
+export function action(c: Ctx, r: Rule): void {
+  const now = c.b.action, name = r.s.name!;
+  if (r.f.end) { if (now && now.name === name && c.w.time - now.since >= now.shortest) endAction(c); return; }
+  const priority = r.n.priority!(c);
+  if (now && (now.name === name || priority < now.priority || c.w.time - now.since < now.shortest)) return;
+  if (now) { c.b.action = null; c.raise(`end:${now.name}`); }
+  c.b.action = {
+    name, since: c.w.time, longest: r.n.longest!(c), shortest: r.n.shortest!(c), priority,
+    mutes: Object.fromEntries(r.mutes.map(([tag, f]) => [tag, f(c)])),
+    standing: r.s.standing as 'as measured', height: r.n.height!(c), headStays: r.n.headStays!(c),
+  };
+  fitHeight(c);
+  c.raise(`start:${name}`);
+}
+
+export function endAction(c: Ctx): void {
+  const old = c.b.action;
+  if (!old) return;
+  c.b.action = null;
+  fitHeight(c, old.headStays);
+  c.raise(`end:${old.name}`);
+}
+
+/** Give the body the height its action asks for. Growing needs room; without it the body stays small and tries again next tick. */
+export function fitHeight(c: Ctx, headStays = c.b.action?.headStays ?? 0): void {
+  const b = c.b, want = b.full * (b.action?.height ?? 1), change = b.height - want;
+  if (Math.abs(change) < 1e-9) return;
+  const shift = b.standing ? 0 : change * headStays, p = mad(b.p, UP, shift);
+  if (change < 0) {
+    const room = (at: typeof p): boolean => overlaps(c.P.grid, at, b.half, want).length === 0;
+    if (room(p)) b.p = p; else if (!room(b.p)) return;
+  } else b.p = p;
+  b.height = want;
+}

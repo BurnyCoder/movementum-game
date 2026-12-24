@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+import { perform } from '../src/hands/perform';
+import * as D from '../src/sim/dmath';
+import { keyBit } from '../src/forms/readings';
+import { step } from '../src/sim/schedule';
+import { flat, ground, make, push, speedU, U } from './helpers';
+
+describe('reproducible maths agrees with the built-in functions', () => {
+  it('to within 1e-12', () => {
+    for (let i = -400; i <= 400; i++) {
+      const x = i / 37;
+      expect(D.sin(x)).toBeCloseTo(Math.sin(x), 12); expect(D.cos(x)).toBeCloseTo(Math.cos(x), 12);
+      expect(D.atan(x)).toBeCloseTo(Math.atan(x), 12); expect(D.exp(x) / Math.exp(x)).toBeCloseTo(1, 12);
+      expect(D.atan2(x, 3 - x)).toBeCloseTo(Math.atan2(x, 3 - x), 12);
+      if (x > 0) { expect(D.log(x)).toBeCloseTo(Math.log(x), 12); expect(D.pow(x, 1.7) / x ** 1.7).toBeCloseTo(1, 11); }
+    }
+  });
+});
+
+describe('walking and jumping', () => {
+  it('settles at the run speed and stops when keys are released', () => {
+    const { P, w } = make([{ rules: ground() }]);
+    perform(P, w, { steps: [{ hold: ['forward'] }] }, 2);
+    expect(speedU(w)).toBeCloseTo(320, 0);
+    expect(w.bodies[0]!.standing).toBe(true);
+    perform(P, w, { steps: [{}] }, 2);
+    expect(speedU(w)).toBeLessThan(0.01);
+  });
+  it('jumps to about v^2 / 2g and lands', () => {
+    const { P, w } = make([{ rules: ground() }]);
+    let top = 0;
+    perform(P, w, { steps: [{ hold: ['jump'], for: 0.02 }, {}] }, 1.2, (x) => { top = Math.max(top, x.bodies[0]!.p.y); });
+    expect(top / U).toBeGreaterThan(43); expect(top / U).toBeLessThan(46);
+    expect(w.bodies[0]!.standing).toBe(true); expect(w.bodies[0]!.p.y).toBeLessThan(0.01);
+  });
+  it('is stopped by a wall and slides along it', () => {
+    const { P, w } = make([{ rules: ground() }], flat([{ at: [0, 2, -5], size: [100, 4, 1] }]));
+    perform(P, w, { steps: [{ hold: ['forward', 'right'] }] }, 2);
+    expect(w.bodies[0]!.p.z).toBeGreaterThan(-4.5 + 0.4 - 0.01); expect(w.bodies[0]!.v.z).toBeCloseTo(0, 6); expect(w.bodies[0]!.v.x).toBeGreaterThan(5);
+  });
+  it('climbs stairs only with a step height', () => {
+    const stairs = flat([{ at: [0, 0.9, -7], size: [4, 1.8, 10], shape: 'stairs', yaw: 90, steps: 10 }]);
+    const go = (stepUp: number): number => { const { P, w } = make([{ rules: [...ground(), { form: 'hit', stepUp }] }], stairs); perform(P, w, { steps: [{ hold: ['forward'] }] }, 1.4); return w.bodies[0]!.p.y; };
+    expect(go(0)).toBeLessThan(0.1); expect(go(0.45)).toBeGreaterThan(1);
+  });
+});
+
+describe('air strafing and surfing come from one pull rule', () => {
+  const air = (limit: string, accel: number) => ({ form: 'pull' as const, if: ['!standing'], measure: 'keys', limit: `min([wish speed], ${limit})`, baseBelow: `${accel} * [wish speed]`, verticalChanges: 0 });
+  const strafe = (limit: string, accel: number, rate = 100): number => {
+    const { P, w } = make([{ rules: [...ground({ gravity: 0 }), air(limit, accel)] }], flat([], [0, 50, 0]), { rate });
+    push(w, 0, 0, -320);
+    perform(P, w, { steps: [{ hold: ['right'], view: 'travel', turn: '0 deg' }] }, 1);
+    return speedU(w);
+  };
+  it('Half-Life 1: 320 to 438.6 u/s in one second of perfect strafing at 100 Hz', () => { expect(strafe('30 u/s', 10)).toBeCloseTo(438.6, 0); });
+  it('an air limit of 60 gives 680', () => { expect(strafe('60 u/s', 1000)).toBeCloseTo(680, 0); });
+  it('surfing: gravity along a steep ramp turns into speed, and you do not fall off', () => {
+    const { P, w } = make([{ rules: [...ground(), air('30 u/s', 150)] }], flat([{ at: [0, 30, -100], size: [12, 9, 240], shape: 'roof' }], [3.2, 32.4, -5]));
+    push(w, 0, 0, -400);
+    perform(P, w, { steps: [{ hold: ['left'], view: { vec: [0, 0, -1] } }] }, 3);
+    const b = w.bodies[0]!;
+    expect(b.standing).toBe(false); expect(b.p.y).toBeGreaterThan(26); expect(-b.p.z).toBeGreaterThan(25);
+  });
+});
+
+describe('back hopping is the hop cap with another push direction', () => {
+  // Values of Half-Life 2 (2007): research/reports/quake-source.md
+  const hop = (dir: string): number[] => {
+    const cap = { form: 'pull' as const, when: 'jump', measure: 'flat', limit: '209 u/s', baseAbove: 'none', push: dir, verticalChanges: 0 };
+    const { P, w } = make([{ rules: [...ground({ friction: 0, accel: 0, jump: '160 u/s' }), cap, { form: 'pull', slot: 'end', measure: 'flat', limit: '3500 u/s', baseAbove: 'none' }] }]);
+    push(w, 0, 0, -352);
+    const out: number[] = [];
+    let last = 0;
+    perform(P, w, { steps: [{ hold: ['jump'], view: { of: 'travel', rotate: '180 deg' } }] }, 2.4, (x) => { const s = speedU(x); if (Math.abs(s - last) > 1) out.push(Math.round(s)); last = s; });
+    return out;
+  };
+  it('pushes along the view: 495, 781, 1353, 2497, then the top speed 3500', () => { expect(hop('facing')).toEqual([495, 781, 1353, 2497, 3500]); });
+  it('pushes along the travel: the ordinary cap', () => { expect(hop('travel')).toEqual([209]); });
+});
+
+describe('stuck, blasts and memory', () => {
+  it('a jump key held through 100 ticks gives one jump event per landing', () => {
+    const { P, w } = make([{ rules: ground() }]);
+    let jumps = 0;
+    for (let i = 0; i < 240; i++) { step(P, w, { keys: keyBit('jump'), yaw: 0, pitch: 0 }); jumps += w.events.filter((e) => e.name === 'jump').length; }
+    expect(jumps).toBeGreaterThanOrEqual(2); expect(jumps).toBeLessThanOrEqual(4);
+  });
+  it('five blasts saved up while stuck are paid out together', () => {
+    const { P, w } = make([{ rules: [{ form: 'kick', when: 'press:fire', add: '250 u/s' }, { form: 'hit', if: ['stuck'], blocked: 'stay', whenStuck: 1 }] }], flat([{ at: [0, 1, 0], size: [2, 2, 2] }]));
+    for (let i = 0; i < 40; i++) step(P, w, { keys: i % 8 === 1 ? keyBit('fire') : 0, yaw: 0, pitch: 0 });
+    expect(w.bodies[0]!.stuck).toBe(true); expect(w.bodies[0]!.p.y).toBeCloseTo(0.001, 6); expect(w.bodies[0]!.v.y / U).toBeCloseTo(1250, 6);
+  });
+});

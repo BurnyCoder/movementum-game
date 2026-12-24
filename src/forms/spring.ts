@@ -1,0 +1,90 @@
+/**
+ * Spring and push-out: pull or push toward a point, a height, a rail, your own balance, or out of a solid you overlap.
+ * The three results are the ones physics engines use: force (penalty method), speed with a largest value
+ * (Unity's maxDepenetrationVelocity, https://docs.unity3d.com/ScriptReference/Physics-defaultMaxDepenetrationVelocity.html;
+ * Box2D's soft contacts, https://box2d.org/posts/2024/02/solver2d/), and position only.
+ */
+import { overlaps, type Overlap } from '../sim/collide';
+import { pow } from '../sim/dmath';
+import { add, dot, len, mad, mul, sub, unit, UP, vec, ZERO, type Vec } from '../sim/vec';
+import type { Ctx, Rule } from './context';
+import { tame } from './formula';
+import { middle, reading } from './readings';
+
+const aboveGround = reading('above ground');
+
+export function spring(c: Ctx, r: Rule, k: number): void {
+  const b = c.b;
+  switch (r.s.target) {
+    case 'overlap': return pushOut(c, r, k);
+    case 'tilt': b.tiltRate += k * c.dt * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
+    case 'height': return stretch(c, r, k, r.n.rest!(c) - aboveGround(c), UP);
+    case 'path': { const q = nearestOnPath(c, r.n.letsGoAt!(c)); if (!q) return; b.anchor = q.at; ride(c, r, k, q); return; }
+    default: if (b.anchor) { const d = sub(b.anchor, middle(c)); stretch(c, r, k, len(d) - r.n.rest!(c), unit(d)); }
+  }
+}
+
+/** x is the stretch: positive pulls along dir, negative pushes back. */
+function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
+  const b = c.b, n = r.n;
+  if ((r.s.acts === 'too far' && x <= 0) || (r.s.acts === 'too close' && x >= 0)) return;
+  if (Math.abs(x) > n.letsGoAt!(c)) { b.anchor = null; c.raise('x:snap'); return; }
+  const size = Math.max(0, Math.abs(x) - n.dead!(c));
+  if (size === 0) return;
+  const way = r.d.direction ? r.d.direction(c) : mul(dir, x < 0 ? -1 : 1);
+  if (r.s.result === 'position') { b.p = mad(b.p, way, size * k); return; }
+  let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / c.dt - dot(b.v, way))
+    : tame((n.stiffness!(c) * pow(size, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, way)) * c.dt);
+  dv = Math.min(dv, n.largest!(c)) * k;
+  b.v = mad(b.v, way, dv);
+  const other = b.held >= 0 ? c.w.bodies[b.held] : undefined, share = n.other!(c);
+  if (other && share > 0) other.v = mad(other.v, way, (-dv * share * b.mass) / other.mass);
+}
+
+/** Being squeezed out of solids. "sum" goes from the deepest overlap only (0) to all of them added (1). */
+function pushOut(c: Ctx, r: Rule, k: number): void {
+  const b = c.b, n = r.n, found = overlaps(c.P.grid, b.p, b.half, b.height, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
+  if (!found.length) return;
+  found.sort((p, q) => q.depth - p.depth || p.solid.id - q.solid.id);
+  const sum = n.sum!(c), list: Overlap[] = sum > 0 ? found : found.slice(0, 1);
+  let move = ZERO, speed = ZERO;
+  list.forEach((o, i) => {
+    const depth = Math.max(0, o.depth - n.dead!(c)), w = i === 0 ? 1 : sum;
+    let out = r.d.direction ? r.d.direction(c) : o.out, far = depth;
+    if (r.s.snapTo === 'grid line ahead') { // old tile games move you to the next tile edge in the direction you face
+      const g = n.grid!(c) || 1, side = out.x !== 0 || b.v.x === 0 ? Math.sign(b.v.x) || 1 : Math.sign(b.v.x);
+      far = side > 0 ? g - (b.p.x - g * Math.floor(b.p.x / g)) : b.p.x - g * (Math.ceil(b.p.x / g) - 1);
+      out = vec(side, 0, 0);
+    }
+    if (r.s.result === 'position') move = mad(move, out, far * w * k);
+    else if (r.s.result === 'speed') speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / c.dt) * w * k);
+    else speed = mad(speed, out, tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * c.dt) * w * k);
+    const other = c.w.bodies.find((q) => q.id === c.P.pieces[o.solid.piece]?.loose);
+    if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / c.dt) * b.mass) / other.mass);
+  });
+  b.p = add(b.p, move);
+  if (len(speed) === 0) return;
+  if (r.s.result === 'speed') { // reach that speed outward, but do not add to speed you already have that way
+    const way = unit(speed), gap = Math.max(0, len(speed) - dot(b.v, way)), keep = n.keep!(c);
+    b.v = mad(b.v, way, gap * keep);
+    b.carry = mad(b.carry, way, gap * (1 - keep));
+  } else b.v = add(b.v, speed);
+}
+
+interface OnPath { at: Vec; along: Vec }
+/** Nearest point of any rail within reach of the feet. */
+function nearestOnPath(c: Ctx, reach: number): OnPath | null {
+  let best: OnPath | null = null, bestD = Math.min(reach, 1e3);
+  for (const piece of c.P.pieces) if (piece.path) for (let i = 0; i + 1 < piece.path.length; i++) {
+    const a = piece.path[i]!, ab = sub(piece.path[i + 1]!, a), t = Math.max(0, Math.min(1, dot(sub(c.b.p, a), ab) / dot(ab, ab)));
+    const q = mad(a, ab, t), d = len(sub(q, c.b.p));
+    if (d < bestD) { bestD = d; best = { at: q, along: unit(ab) }; }
+  }
+  return best;
+}
+/** Stay on the rail: feet on the line, speed turned along it (nothing is lost, so rails pay like slopes without friction). */
+function ride(c: Ctx, r: Rule, k: number, q: OnPath): void {
+  const b = c.b, s = len(b.v), way = dot(b.v, q.along) < 0 ? mul(q.along, -1) : q.along;
+  if (r.s.result === 'position') b.p = mad(b.p, sub(q.at, b.p), Math.min(1, k));
+  b.v = add(mul(b.v, 1 - Math.min(1, k)), mul(way, s * Math.min(1, k)));
+}
