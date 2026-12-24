@@ -109,3 +109,17 @@ describe('a level that hands out tricks', () => {
     expect(new Rerun(reg, good.replay(), level).check()).toBe(true);
   });
 });
+
+describe('a zone without weapons', () => {
+  it('lets nobody fire inside, and gives the weapon back outside', () => {
+    const reg = loadAll(), highest = (pieces: PieceData[]): number => {
+      const level: LevelData = { ...flat([], [0, 0.01, 0]), id: 'range', pieces: [{ at: [0, -0.5, 0], size: [40, 1, 40] }, ...pieces] };
+      const s = new Session(reg, { level, chosen: ['base-tf2', 'rocket-jump-tf2'].map((id) => ({ id, strength: 1 })), body: 'person' });
+      let top = 0;
+      for (let i = 0; i < 300; i++) { s.tick({ keys: i < 10 ? 0 : keyBit('fire') | keyBit('crouch') | (i < 14 ? keyBit('jump') : 0), yaw: 0, pitch: -Math.PI / 2 }); top = Math.max(top, s.w.bodies[0]!.p.y); }
+      return top;
+    };
+    const free = highest([]), banned = highest([{ kind: 'no-weapons', at: [0, 20, 0], size: [40, 40, 40] }]), beside = highest([{ kind: 'no-weapons', at: [10, 20, 0], size: [10, 40, 40] }]);
+    expect(free).toBeGreaterThan(8); expect(banned).toBeLessThan(2); expect(beside).toBeCloseTo(free, 9);
+  });
+});

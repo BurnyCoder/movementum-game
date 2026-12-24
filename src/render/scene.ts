@@ -55,6 +55,7 @@ export class Scene {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     const s = this.sun.shadow.camera; s.left = s.bottom = -40; s.right = s.top = 40; s.near = 1; s.far = 260;
+    this.sun.shadow.normalBias = 0.08; // without it flat ground shades itself in stripes (https://threejs.org/docs/#LightShadow.normalBias)
     this.sparks = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xffd27a, size: 0.12, transparent: true }));
     this.sparks.frustumCulled = false;
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x24ffc2, transparent: true, opacity: 0.8 }));

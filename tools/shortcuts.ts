@@ -1,12 +1,12 @@
 /**
  * Looks for shortcuts: can the solver finish a puzzle without the blocks it was built for? It tries every other allowed choice of blocks,
- * with locked or original slider values. A miss is evidence, not proof. Run: npx tsx tools/shortcuts.ts [start of a puzzle id]
+ * with sliders where they stand at the start. A miss is evidence, not proof. Run: npx tsx tools/shortcuts.ts [start of a puzzle id]
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { join } from 'node:path';
-import { puzzleOf } from '../src/modes/puzzle';
+import { fresh, puzzleOf } from '../src/modes/puzzle';
 import type { Chosen } from '../src/rows/registry';
 import type { LevelData } from '../src/rows/schema';
 import { loadAll, root } from './data';
@@ -22,7 +22,7 @@ function wrong(l: LevelData): string[][] {
 }
 const reg = loadAll(), [which = '', one] = process.argv.slice(2), puzzles = reg.data.levels.filter((l) => l.mode === 'puzzle' && l.id.startsWith(which));
 if (one !== undefined) {
-  const l = puzzles[0]!, chosen = [...(l.stack as Chosen[]), ...one.split('+').filter(Boolean).map((id) => ({ id, strength: 1 }))];
+  const l = puzzles[0]!, chosen = [...(l.stack as Chosen[]), ...one.split('+').filter(Boolean).map((id) => fresh(puzzleOf(l)!, id))];
   const found = solve(reg, { level: l, chosen, body: (l.body as string | undefined) ?? 'person' }, { keep: 24, tries: 14, limit: 20 });
   console.log(found ? found.time.toFixed(2) : '-');
 } else {

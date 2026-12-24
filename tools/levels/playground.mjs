@@ -13,13 +13,18 @@ const climb = [ // Ledges that get higher and higher, for rocket jumps, wall cli
 const hop = [ // Blocks to hop across, gaps growing.
   sign('Hop lane: gaps get longer', 25, 4, -30), ...row(16, (i) => slab(25, 1, -36 - i * (6 + i * 0.75), 5, 4, { color: '#5e8bd6' })),
 ];
+const pads = [ // Neutral pieces: they do something only when a trick that needs them is on.
+  sign('Pads for tricks: they do nothing until a trick uses them', 62, 4, -14), ...row(4, (i) => zone('trick-strip', 62, 0, -26 - i * 26, 10, 2, 4)), sign('Strips', 62, 3.4, -24),
+  zone('trick-current', 50, 0, -50, 6, 30, 30), sign('Current', 50, 3.4, -33), slab(76, 0.06, -62, 8, 90, { kind: 'trick-floor' }, 0.1), sign('Oil, dirt, grass', 76, 2.6, -14),
+  zone('trick-gate', 88, 0, -40, 4, 4, 0.6, { exit: { at: [88, 0.05, -14], yaw: 0 } }), sign('Gate', 88, 5, -40), ...row(3, (i) => zone('dummy', 88, 0, -56 - i * 9, 1.6, 1.8, 1.6)), sign('Dummies', 88, 3, -56),
+];
 export default {
   id: 'playground', name: 'Sandbox', mode: 'sandbox', about: 'A big map with something for every trick. Add blocks and change them while you move.',
   spawn: { at: [0, 0.01, 30], yaw: 0 }, floor: -60, stack: [{ id: 'base', strength: 1 }],
   pieces: [
     slab(0, 0, 0, 300, 300, { color: '#7d8aa3' }, 4), slab(0, 0, -900, 60, 1500, { color: '#7d8aa3' }, 4),
     sign('Tab: your stack    B: add a glitch', 0, 3.2, 18), sign('Long straight, 1.6 km', 0, 5, -140),
-    ...hop, ...surf, ...climb,
+    ...hop, ...surf, ...climb, ...pads,
     slab(-25, 0.06, -70, 10, 120, { kind: 'ice' }, 0.1), sign('Ice', -25, 2.5, -12),
     ...row(5, (i) => slab(-40, 0.05, -20 - i * 26, 6, 9, { kind: 'booster' }, 0.1)), sign('Boosters', -40, 2.5, -10),
     slab(-55, 0.1, 20, 4, 4, { kind: 'bounce-pad' }, 0.2), slab(-55, 0.1, 5, 4, 4, { kind: 'launcher' }, 0.2), slab(-55, 0.1, -10, 5, 14, { kind: 'conveyor', flow: { dir: [0, 0, -1], speed: 8 } }, 0.2),

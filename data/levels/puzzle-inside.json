@@ -1,4 +1,4 @@
-{"id":"puzzle-inside","name":"Built into the wall","mode":"puzzle","about":"You start inside a block of stone. The exit is on top.","stack":[{"id":"base","strength":1}],"floor":-3,"route":[[0,11,3,5]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"4 · Break the world","slots":1,"blocks":["embedded-jump-openmw","wall-climb-celeste","load-wall-clip-oblivion"],"tip":"Inside something solid you count as standing."},"solution":[{"id":"base","strength":1},{"id":"embedded-jump-openmw","strength":1}],"limit":40,"pieces":[
+{"id":"puzzle-inside","name":"Built into the wall","mode":"puzzle","about":"You start inside a block of stone. The exit is on top.","stack":[{"id":"base","strength":1}],"floor":-3,"route":[[0,11,3,5]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"4 · Break the world","slots":1,"blocks":["wall-climb-celeste","embedded-jump-openmw","charge-jump"],"tip":"Inside something solid you count as standing."},"solution":[{"id":"base","strength":1},{"id":"embedded-jump-openmw","strength":1}],"limit":40,"pieces":[
 {"at":[0,5,0],"size":[10,10,10],"color":"#4c566b","tags":["wall"]},
 {"at":[0,12.5,3],"size":[10,5,10],"kind":"goal"}
 ]}
