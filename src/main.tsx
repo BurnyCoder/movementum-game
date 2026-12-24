@@ -89,6 +89,7 @@ function read(dt: number): Input {
     return i;
   }
   const i = controls.read(dt);
+  if (s.P.lock) i.yaw = controls.yaw = 0; // seen from the side, left and right keys always mean left and right
   return finished.value ? { ...i, keys: 0 } : i;
 }
 

@@ -1,0 +1,1637 @@
+[
+ {
+  "id": "base-mario-64",
+  "name": "Mario 64 walking",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c"],
+  "plain": "Mario stores one number: speed along his nose, minus means backwards. Forwards it is limited, backwards it is not. He moves in four steps per tick and only checks where each step ends.",
+  "how": "WASD to run, Space to jump, Ctrl to crouch. With Ctrl held he does not turn.",
+  "note": "Not copied: sideways drift in the air, turning round on the spot, sliding down steep floors, wall slides and short hops. Running into a wall slides along it here.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "controls": {"forward": "32 w/t", "faces": "keys", "turnRate": "if([standing] * (1 - [key:crouch]), 337.5 deg, 0.001 deg)"},
+  "body": {"stores": "drive", "half": 0.5, "height": 1.6},
+  "rules": [
+   {"form": "ground", "tag": "ground", "slot": "ground", "if": ["!standing"], "counts": "never"},
+   {"form": "ground", "tag": "ground", "slot": "ground", "if": ["standing"], "counts": "always"},
+   {"form": "ground", "tag": "ground", "slot": "landing", "probe": "1 w", "snapDown": "100 w", "snapUp": "78 w", "liftOff": "1 w/t", "steepest": 0.788, "wipeUp": true},
+   {"form": "clock", "tag": "steps", "substeps": 4},
+   {"form": "hit", "tag": "wall", "collide": "end point only"},
+   {"form": "hit", "tag": "floor", "where": "floor", "bounce": 0},
+   {"form": "hit", "tag": "ceiling", "where": "ceiling", "blocked": "stay"},
+   {"form": "hit", "tag": "wall backwards", "where": "wall", "if": ["[drive] < 0"], "bounce": 0},
+   {"form": "kick", "tag": "landing", "when": "x:floor", "if": ["!standing"], "axis": "up", "keep": 0},
+   {"form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "parts": [{"axis": "facing", "keep": "if([key:crouch], 1, 0.8)"}, {"axis": "up", "keep": 0, "add": "42 w/t + 0.25 * [drive]"}], "then": ["jump"]},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "drive", "limit": 0, "baseAbove": "0.35 w/t/t", "baseBelow": "0.35 w/t/t"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed"], "measure": "drive", "push": "keys", "baseBelow": "1.5 w/t/t"},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "drive", "limit": "if([action:long jump], 48 w/t, 32 w/t)", "baseAbove": "1 w/t/t"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "[drive] < -16 w/t"], "measure": "drive", "baseBelow": "2 w/t/t"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "keys pressed", "[since:land] < 5.5 t", "[slope] > 0.9659"], "measure": "drive", "limit": 0, "shareAbove": "0.02 / t", "shareBelow": "0.02 / t"},
+   {"form": "kick", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed", "!key:crouch", "[since:land] >= 5.5 t", "[since:land] < 6.5 t"], "axis": "facing", "keep": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed", "!key:crouch"], "measure": "drive", "limit": 0, "baseAbove": "if([drive] >= 16 w/t, 4, if([since:land] < 5.5 t, 0, 1)) * 1 w/t/t", "baseBelow": "if([since:land] < 5.5 t, 0, 1) * 1 w/t/t"},
+   {"form": "pull", "tag": "crouch slide", "slot": "friction", "if": ["standing", "key:crouch", "[since:land] >= 5.5 t"], "measure": "drive", "limit": 0, "shareAbove": "0.08 / t", "shareBelow": "0.08 / t"},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed", "!key:crouch", "[since:land] >= 5.5 t"], "measure": "drive", "limit": "[wish speed]", "baseBelow": "1.1 w/t/t - max(0, [drive]) / 43 t", "baseAbove": "if([slope] >= 0.95, 1 w/t/t, 0)"},
+   {"form": "pull", "tag": "slope pull", "if": ["standing", "[slope] < 0.9659"], "measure": "drive", "push": {"of": "downhill", "flat": true}, "baseBelow": "if([on:ice], 5.3, if([on:slippery], 2.7, 1.7)) * sqrt(1 - [slope]^2) * 1 w/t/t"},
+   {"form": "kick", "tag": "speed cap", "slot": "accelerate", "if": ["standing", "keys pressed"], "axis": "facing", "ceiling": "48 w/t"},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "75 w/t", "baseBelow": "4 w/t/t"}
+  ],
+  "demo": {"seconds": 3, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "drive", "expect": [9.3,9.65], "control": {"rule": 19, "set": {"baseBelow": 0}, "expect": [0,0.5]}}
+ },
+ {
+  "id": "backwards-long-jump",
+  "name": "Backwards long jump, low ceiling",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c", "https://web.archive.org/web/2023/https://ukikipedia.net/wiki/Backwards_Long_Jump"],
+  "plain": "Long jump backwards under a low ceiling and mash jump. Every jump makes you half as fast again, without end.",
+  "how": "Get a little speed backwards, hold Ctrl and S, and press Space again and again. The ceiling must be less than 7.5 cm above your head for the fastest hops.",
+  "why": "A long jump multiplies speed by 1.5 and then checks \"more than 48 forwards?\". Backwards is a negative number, so the check never fires. Quick landings leave the air too little time to slow you.",
+  "note": "Expected: 15 presses with the stick held back turn -16 into -4,603 units per tick. The demo starts one tick earlier in the air, with -16.85, so that Mario lands with -16.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t"},
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "keep": 0, "add": "30 w/t"},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0.5}},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 2, "set": {"mutes": {}}, "why": "Maybe it is the weaker gravity of the long jump."},
+   {"rule": 1, "set": {"add": "42 w/t"}, "why": "Maybe it is the flat take-off that lands so soon."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,6.65,0], "size": [20000,10,20000]}], "spawn": [0,0.001,0]}, "start": {"speed": "-16.85 w/t"}, "seconds": 1.0334, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [1340,1420], "control": {"rule": 0, "set": {"floor": "-48 w/t"}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "backwards-long-jump-slope",
+  "name": "Backwards long jump, up a slope or stairs",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "backwards-long-jump",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c", "https://web.archive.org/web/2023/https://ukikipedia.net/wiki/Backwards_Long_Jump"],
+  "plain": "The same jump without a ceiling: jump backwards up stairs or a slope. The floor rises to meet your feet, so you land at once.",
+  "how": "Turn your back to the slope, get going backwards, hold Ctrl and S and mash Space.",
+  "why": "A long jump multiplies speed by 1.5 and then checks \"more than 48 forwards?\". Backwards is a negative number, so the check never fires. Quick landings leave the air too little time to slow you.",
+  "note": "In the game a stair may be 7.5 to about 37.5 units high, or a slope may rise 7.5 to 78 units per quarter step. Floors steeper than 38 degrees make Mario slide and end the chain. The demo climbs 25 degrees and starts at -60, because slower hops there last too long. Worked out by hand: -428 units per tick after 11 ticks. On such a slope it ends near 670, when a quarter step rises more than 78; this game's box body sinks in at about 470.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t"},
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "keep": 0, "add": "30 w/t"},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0.5}},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 2, "set": {"mutes": {}}, "why": "Maybe it is the weaker gravity of the long jump."},
+   {"rule": 1, "set": {"add": "42 w/t"}, "why": "Maybe it is the flat take-off that lands so soon."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"shape": "wedge", "at": [2000,932.615,0], "size": [4000,1865.23,40]}], "spawn": [5,2.57,0]}, "start": {"speed": "-60 w/t", "yaw": 90}, "seconds": 0.3667, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [122,135], "control": {"rule": 0, "set": {"floor": "-48 w/t"}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "backwards-long-jump-lift",
+  "name": "Backwards long jump, on a lift",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "backwards-long-jump",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://web.archive.org/web/2023/https://ukikipedia.net/wiki/Backwards_Long_Jump"],
+  "plain": "The same jump on a rising lift. The lift comes up faster than the first quarter of your hop, so you have landed before you left.",
+  "how": "Stand on a fast lift, get going backwards, hold Ctrl and S and mash Space.",
+  "why": "A long jump multiplies speed by 1.5 and then checks \"more than 48 forwards?\". Backwards is a negative number, so the check never fires. Quick landings leave the air too little time to slow you.",
+  "note": "The lift must rise at least 7.5 units per tick; Mario never receives its upward speed. Lifts in the game reach 10. The demo starts one tick early, as in the ceiling version.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t"},
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "keep": 0, "add": "30 w/t"},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0.5}},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 2, "set": {"mutes": {}}, "why": "Maybe it is the weaker gravity of the long jump."},
+   {"rule": 1, "set": {"add": "42 w/t"}, "why": "Maybe it is the flat take-off that lands so soon."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000], "motion": {"by": [0,300,0], "every": 100, "shape": "saw"}}], "spawn": [0,0.001,0]}, "start": {"speed": "-16.85 w/t"}, "seconds": 1.0334, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [1340,1420], "control": {"rule": 0, "set": {"floor": "-48 w/t"}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "backwards-long-jump-patched",
+  "name": "Backwards long jump, repaired",
+  "game": "Super Mario 64 (Shindou, iQue)",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "backwards-long-jump",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c"],
+  "plain": "The repair: when a long jump lands, any backward speed becomes zero. One extra line ended the most famous glitch of the game.",
+  "how": "Try the backwards long jump: hold Ctrl and S and mash Space.",
+  "why": "The limit still ignores backward speed, but nothing is left to multiply.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t"},
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "keep": 0, "add": "30 w/t"},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0.5}},
+   {"form": "kick", "tag": "repair", "when": "land", "if": ["action:long jump", "[drive] < 0"], "axis": "facing", "keep": 0},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,6.65,0], "size": [20000,10,20000]}], "spawn": [0,0.001,0]}, "start": {"speed": "-16.85 w/t"}, "seconds": 1.0334, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [null,1], "control": {"rule": 3, "set": {"strength": 0}, "expect": [1340,1420]}}
+ },
+ {
+  "id": "hyper-speed-walking",
+  "name": "Hyper speed walking",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://web.archive.org/web/2023/https://ukikipedia.net/wiki/Hyperspeed_Walking"],
+  "plain": "Face up a steep slope while something behind you blocks your way. The slope keeps adding backward speed that you never see, until you turn away and it shoots you off.",
+  "how": "Get a little backward speed, stand in shallow water on a steep slope with a wall at your back, and hold W up the slope.",
+  "why": "The slope pulls along your nose, not along your motion, and backward speed has no limit. It wins once 2.7 x sine of the slope beats the 1.1 per tick that walking gives back.",
+  "note": "On dry land Mario would slide first; feet 40 to 100 units under water switch the slide off. The demo uses a slippery 45 degree slope: 0.81 units per tick are gained. In the game a low gap or a missing floor blocks you even at high speed.",
+  "needs": ["base-mario-64"],
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "replaces": {"slope pull": 0, "speed cap": 0},
+  "rules": [
+   {"form": "pull", "tag": "signed slope pull", "if": ["standing", "[slope] < 0.9659"], "measure": "drive", "push": {"of": "downhill", "flat": true}, "baseBelow": "if([on:ice], 5.3, if([on:slippery], 2.7, 1.7)) * sqrt(1 - [slope]^2) * 1 w/t/t"},
+   {"form": "kick", "tag": "one-way cap", "slot": "accelerate", "if": ["standing", "keys pressed"], "axis": "facing", "ceiling": "48 w/t"},
+   {"form": "ground", "tag": "no slide", "slot": "landing", "if": ["in:water"], "steepest": 0.2}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 2, "set": {"steepest": 0.7}, "why": "Maybe standing on such a steep floor is what does it."},
+   {"rule": 0, "set": {"baseBelow": "if([on:ice], 5.3, if([on:slippery], 5.4, 3.4)) * sqrt(1 - [slope]^2) * 1 w/t/t"}, "why": "Maybe the slope only pulls too hard; then a stronger pull should break a limit that works."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"shape": "wedge", "at": [20,20,0], "size": [40,40,20], "tags": ["slippery"]}, {"at": [5,20,0], "size": [2,60,20]}, {"at": [8,9,0], "size": [6,8,20], "zone": true, "tags": ["water"]}], "spawn": [6.51,7.02,0]}, "start": {"speed": "-16 w/t", "yaw": -90}, "seconds": 5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [40,44], "control": {"rule": 1, "set": {"floor": "-48 w/t"}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "pedro-spot",
+  "name": "Pedro spot",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c"],
+  "plain": "A pocket where your step is refused because the gap behind you is too low. You stay where you are, but the game still says \"landed\" and keeps your speed, so you can load up backward speed on the spot.",
+  "how": "Stand with your back to the low gap, hold Ctrl and S and mash Space. Then turn away.",
+  "why": "Stored speed is not compared with how far you really moved. Being blocked costs nothing.",
+  "note": "The game refuses a step when the gap at its end is 160 units or less. It looks at one point, this game at a whole box, so the demo starts faster (-100) than Mario needs to.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t"},
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "keep": 0, "add": "30 w/t"},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0.5}},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true},
+   {"form": "hit", "tag": "refused step", "readBack": 0},
+   {"form": "hit", "tag": "refused step", "where": "ceiling", "blocked": "stay"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"add": "42 w/t"}, "why": "Maybe the low jump is what matters."},
+   {"rule": 2, "set": {"mutes": {}}, "why": "Maybe it is the weaker gravity of the long jump."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,-4.8,50.6], "size": [20,10,100]}, {"at": [0,6.7,50.6], "size": [20,10,100]}], "spawn": [0,0.001,0.09]}, "start": {"speed": "-100.85 w/t"}, "seconds": 0.5667, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [620,665], "control": {"rule": 4, "set": {"readBack": 1}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "quarter-step-tunnel",
+  "name": "Through walls at speed",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c"],
+  "plain": "The game moves you in four steps per tick and only looks at where each step ends. If one step is longer than the wall is thick, the wall is never noticed.",
+  "how": "Get faster than about 430 units per tick (130 m/s) and run at a thin wall.",
+  "why": "Nothing looks along the way, only at the end points.",
+  "note": "A wall counts as 100 units thick, so a quarter step must be longer than that. 434 units per tick was measured in the demo room of the research.",
+  "needs": ["base-mario-64"],
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "rules": [
+   {"form": "clock", "tag": "steps", "substeps": 4},
+   {"form": "hit", "tag": "end points", "collide": "end point only"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"substeps": 5}, "why": "Maybe it is only about these four steps, not about looking at end points."},
+   {"rule": 1, "set": {"bounce": 0}, "why": "Maybe speed kept at the wall pushes you through."}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,9.8], "size": [40,10,0.02]}], "spawn": [0,0.001,0]}, "start": {"speed": "-600 w/t"}, "seconds": 0.1334, "hands": {"steps": [{}]}, "read": "travelled", "expect": [23,24.1], "control": {"rule": 1, "set": {"collide": "along the path"}, "expect": [9,9.5]}}
+ },
+ {
+  "id": "wall-kick-mario-64",
+  "name": "Wall kick",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c"],
+  "plain": "Jump at a wall and press jump again. On the first tick you keep all your speed; a few ticks later you only get a fixed 24.",
+  "how": "Jump at a wall faster than 16 units per tick and press Space the moment you touch it, or up to five ticks later.",
+  "why": "The kick only guarantees at least 24. On the very first tick your old speed has not been wiped yet, so you keep it.",
+  "note": "Counts only if you hit the wall within 45 degrees of head-on and faster than 16; slower contact stops you.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "rules": [
+   {"form": "memory", "tag": "wall kick", "when": "wall", "if": ["!standing", "[impact speed] > 16 w/t", "[impact speed] > 0.707 * [flat speed before]"], "name": "wall speed", "set": "[flat speed before]", "then": ["x:wall contact"]},
+   {"form": "turn", "tag": "wall kick", "when": "press:jump", "if": ["!standing", "[since:x:wall contact] < 5.5 t"], "what": "facing", "toward": {"of": "facing", "mirror": "wall"}, "share": 1},
+   {"form": "kick", "tag": "wall kick", "when": "press:jump", "if": ["!standing", "[since:x:wall contact] < 5.5 t"], "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "if([since:x:wall contact] < 1.5 t, max(24 w/t, [mem:wall speed]), 24 w/t)"}, {"axis": "up", "keep": 0, "add": "62 w/t"}], "then": ["x:wall kick"]}
+  ],
+  "demo": {"on": "base-mario-64", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,25,-3], "size": [40,50,1]}], "spawn": [0,10,0]}, "start": {"speed": "45 w/t"}, "seconds": 0.2667, "hands": {"steps": [{"until": "[since:x:wall contact] < 0.5 t"}, {"hold": ["jump"]}]}, "read": "along wall", "expect": [10,13.5], "control": {"rule": 2, "set": {"parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "24 w/t"}, {"axis": "up", "keep": 0, "add": "62 w/t"}]}, "expect": [5.5,7.3]}}
+ },
+ {
+  "id": "dive-mario-64",
+  "name": "Dive and rollout",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c"],
+  "plain": "A dive adds 15 to your speed, up to 48, while running stops at 32. Roll out of the landing and dive again, and you stay near 48.",
+  "how": "Run, jump, click to dive, press Space on landing to roll out, click again.",
+  "why": "Each dive pays the same bonus again, and the rollout keeps your speed.",
+  "note": "A dive from the ground needs 29 and hops up at 20. In the air a stick held forward adds another 0.15 per tick, so you may see up to about 52.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "rules": [
+   {"form": "kick", "tag": "dive", "when": "press:fire", "if": [["!standing", "[drive] >= 29 w/t"], "!action:dive"], "parts": [{"axis": "up", "keep": "if([standing], 0, 1)", "add": "if([standing], 20 w/t, 0)"}, {"axis": "facing", "add": "15 w/t", "ceiling": "48 w/t"}], "then": ["x:dive"]},
+   {"form": "action", "tag": "dive", "when": "x:dive", "name": "dive", "priority": 1, "mutes": {"jump": 0, "walk": 0, "friction": 0}},
+   {"form": "pull", "tag": "dive slide", "slot": "friction", "if": ["standing", "action:dive"], "measure": "drive", "limit": 0, "shareAbove": "0.08 / t", "shareBelow": "0.08 / t"},
+   {"form": "kick", "tag": "dive", "when": "press:jump", "if": ["standing", "action:dive"], "axis": "up", "keep": 0, "add": "30 w/t", "then": ["x:rollout"]},
+   {"form": "action", "tag": "dive", "when": "x:rollout", "slot": "end", "name": "dive", "end": true},
+   {"form": "action", "tag": "dive", "if": ["standing", "action:dive", "[since:land] > 10 t", "[since:x:dive] > 10 t"], "name": "dive", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 3, "set": {"add": "42 w/t"}, "why": "Maybe the rollout is just a better jump."},
+   {"rule": 2, "set": {"shareAbove": 0, "shareBelow": 0}, "why": "Maybe the belly slide is what keeps the speed."}
+  ],
+  "demo": {"on": "base-mario-64", "start": {"speed": "32 w/t"}, "seconds": 4, "hands": {"steps": [{"hold": ["forward"], "for": 0.4}, {"hold": ["forward"], "when": [{"if": "!standing", "hold": ["fire"]}, {"if": "standing", "hold": ["jump"]}]}]}, "read": "drive", "expect": [12.8,15.8], "control": {"rule": 0, "set": {"parts": [{"axis": "up", "keep": "if([standing], 0, 1)", "add": "if([standing], 20 w/t, 0)"}]}, "expect": [null,10.8]}}
+ },
+ {
+  "id": "base-mario-sunshine",
+  "name": "Sunshine walking",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/doldecomp/sms/blob/main/src/Player/MarioInit.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioMove.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioPhysics.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp"],
+  "plain": "The same signed speed as in Mario 64, but with the holes closed: running wipes backward speed, and the air limit of 80 looks at the size of your speed, not at its sign.",
+  "how": "WASD to run, Space to jump.",
+  "note": "Numbers are the defaults in the code; the shipped game may load other values. In the game the air limit only limits the movement, here it limits the stored speed as well. How fast you stop without keys and how fast you turn are taken from Mario 64. The push of the stick in the air is my guess (0.2, just enough to hold a speed): the default in the code is so large that the game must load another value.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rate": 120,
+  "controls": {"forward": "32 w/t", "faces": "keys", "turnRate": "if([standing], 337.5 deg, 0.001 deg)"},
+  "body": {"stores": "drive", "half": 0.5, "height": 1.6},
+  "rules": [
+   {"form": "ground", "tag": "ground", "slot": "ground", "if": ["!standing"], "counts": "never"},
+   {"form": "ground", "tag": "ground", "slot": "ground", "if": ["standing"], "counts": "always"},
+   {"form": "ground", "tag": "ground", "slot": "landing", "probe": "1 w", "snapDown": "100 w", "snapUp": "78 w", "liftOff": "1 w/t", "steepest": 0.788, "wipeUp": true},
+   {"form": "hit", "tag": "wall", "collide": "end point only"},
+   {"form": "hit", "tag": "floor", "where": "floor", "bounce": 0},
+   {"form": "kick", "tag": "ceiling", "when": "ceiling", "axis": "facing", "keep": 0},
+   {"form": "kick", "tag": "landing", "when": "x:floor", "if": ["!standing"], "axis": "up", "keep": 0},
+   {"form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "parts": [{"axis": "facing", "keep": 0.8}, {"axis": "up", "keep": 0, "add": "42 w/t + 0.25 * [drive]"}], "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "drive", "limit": 0, "baseAbove": "1 w/t/k"},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "drive", "limit": "[wish speed]", "baseBelow": "0.5 w/t/k", "baseAbove": "0.5 w/t/k"},
+   {"form": "kick", "tag": "no backwards", "slot": "accelerate", "if": ["standing"], "axis": "facing", "floor": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "drive", "limit": 0, "shareAbove": "0.001 / k", "shareBelow": "0.001 / k"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed"], "measure": "drive", "push": "keys", "baseBelow": "0.2 w/t/k"},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "drive", "limit": "32 w/t", "baseAbove": "0.2 w/t/k"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "[drive] < -16 w/t"], "measure": "drive", "baseBelow": "0.4 w/t/k"},
+   {"form": "pull", "tag": "air cap", "slot": "accelerate", "if": ["!standing"], "measure": "flat", "limit": "80 w/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "75 w/t", "baseBelow": "0.8 w/t/k"}
+  ],
+  "demo": {"seconds": 1.4, "hands": {"steps": [{"hold": ["forward"], "for": 0.7}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [3.9,4.05], "control": {"rule": 8, "set": {"parts": [{"axis": "facing", "keep": 0.8}, {"axis": "up", "keep": 0, "add": "42 w/t"}]}, "expect": [2.7,2.9]}}
+ },
+ {
+  "id": "sign-blind-limit-repaired",
+  "name": "Speed limit that sees backwards",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/doldecomp/sms/blob/main/src/Player/MarioPhysics.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp"],
+  "plain": "Sunshine measures how big your speed is, not whether it is more than the limit forwards. The backwards long jump then stops at 80 like everything else.",
+  "how": "Switch it on together with the backwards long jump and mash the jump: speed stays at 80 units per tick.",
+  "why": "One slider decides it: compare the size of the speed (flat) or the signed number (drive).",
+  "note": "In Sunshine itself a jump also keeps only 80 % of your speed, so there is nothing to multiply.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rules": [
+   {"form": "pull", "tag": "limit by size", "slot": "before move", "if": ["!standing"], "measure": "flat", "limit": "80 w/t", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "demo": {"on": "base-mario-64", "with": ["backwards-long-jump"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,6.65,0], "size": [20000,10,20000]}], "spawn": [0,0.001,0]}, "start": {"speed": "-16.85 w/t"}, "seconds": 1.0334, "hands": {"steps": [{"hold": ["crouch", "back"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [23,24.1], "control": {"rule": 0, "set": {"measure": "drive"}, "expect": [1340,1420]}}
+ },
+ {
+  "id": "dive-slide-boost-sunshine",
+  "name": "Dive and belly-slide jump",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "dive-mario-64",
+  "sources": ["https://github.com/doldecomp/sms/blob/main/src/Player/MarioMove.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp"],
+  "plain": "A dive adds 15 up to 48, as in Mario 64. But a jump out of the belly slide does not keep your speed: it sets it to 60, almost twice your running speed.",
+  "how": "Run, jump, click to dive, press Space as you slide on your belly.",
+  "why": "The jump sets a fixed high speed. Because it is set and not added, repeating it does not go beyond 60, and the next dive cuts you to 48 again.",
+  "note": "Defaults in the code; the shipped values may differ. The slide must be faster than 30.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rules": [
+   {"form": "kick", "tag": "dive", "when": "press:fire", "if": ["!standing", "!action:dive"], "axis": "facing", "add": "15 w/t", "ceiling": "48 w/t", "then": ["x:dive"]},
+   {"form": "action", "tag": "dive", "when": "x:dive", "name": "dive", "priority": 1, "mutes": {"jump": 0, "walk": 0, "friction": 0, "no backwards": 0}},
+   {"form": "kick", "tag": "dive", "when": "press:jump", "if": ["standing", "action:dive", "[drive] > 30 w/t"], "parts": [{"axis": "facing", "keep": 0, "add": "60 w/t"}, {"axis": "up", "keep": 0, "add": "20 w/t"}], "then": ["x:belly jump"]},
+   {"form": "action", "tag": "dive", "when": "x:belly jump", "slot": "end", "name": "dive", "end": true},
+   {"form": "action", "tag": "dive", "if": ["standing", "action:dive", "[since:land] > 0.33", "[since:x:dive] > 0.33"], "name": "dive", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"ceiling": "40 w/t"}, "why": "Maybe the dive itself makes you that fast."},
+   {"rule": 1, "set": {"mutes": {"jump": 0}}, "why": "Maybe it is the missing friction on your belly."}
+  ],
+  "demo": {"on": "base-mario-sunshine", "start": {"speed": "32 w/t"}, "seconds": 1.6, "hands": {"steps": [{"hold": ["forward"], "until": "standing"}, {"hold": ["forward", "jump"], "for": 0.1}, {"hold": ["forward", "fire"], "until": "standing"}, {"hold": ["jump", "forward"]}]}, "take": "most", "expect": [17.8,18.2], "control": {"rule": 2, "set": {"parts": [{"axis": "up", "keep": 0, "add": "20 w/t"}]}, "expect": [null,14.5]}}
+ },
+ {
+  "id": "broad-jump-sunshine",
+  "name": "Turbo and broad jump",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioJump.cpp"],
+  "plain": "Run at full speed for one second and the turbo sets you to 60. Jump out of it and you are set to 80. You land with the turbo still on, so you can jump again at once.",
+  "how": "Run with W and Shift for a second, then press Space each time you land.",
+  "why": "Speed is set, not added: fast, but it ends at 80 however often you repeat it.",
+  "note": "Defaults in the code. In the game you need the turbo nozzle. The backwards long jump of Mario 64 became this harmless version.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rules": [
+   {"form": "memory", "tag": "turbo", "slot": "timers", "name": "run-up", "if": ["standing", "[drive] > 31 w/t"], "fill": 1, "largest": 1},
+   {"form": "memory", "tag": "turbo", "slot": "timers", "name": "run-up", "if": ["standing", "[drive] <= 31 w/t"], "set": 0},
+   {"form": "kick", "tag": "turbo", "slot": "force", "if": ["standing", "[mem:run-up] >= 1"], "axis": "facing", "keep": 0, "add": "60 w/t"},
+   {"form": "kick", "tag": "broad jump", "when": "jump", "if": ["[mem:run-up] >= 1"], "parts": [{"axis": "facing", "keep": 0, "add": "80 w/t"}, {"axis": "up", "keep": 0, "add": "30 w/t"}]}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 3, "set": {"parts": [{"axis": "facing", "keep": 0, "add": "80 w/t"}, {"axis": "up", "keep": 0, "add": "42 w/t"}]}, "why": "Maybe the flat jump is what makes it fast."},
+   {"rule": 0, "set": {"largest": 2}, "why": "Maybe a longer run-up adds more speed."}
+  ],
+  "demo": {"on": "base-mario-sunshine", "start": {"speed": "32 w/t"}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "for": 1.3}, {"hold": ["forward"], "tap": ["jump"], "tapEvery": 2}]}, "take": "most", "expect": [23.5,24.1], "control": {"rule": 0, "set": {"fill": 0}, "expect": [null,10]}}
+ },
+ {
+  "id": "wall-kick-sunshine",
+  "name": "Wall kick with fixed speed",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "wall-kick-mario-64",
+  "sources": ["https://github.com/doldecomp/sms/blob/main/src/Player/MarioJump.cpp", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioMove.cpp"],
+  "plain": "You cling to the wall for a moment and may kick off at any time. The kick always gives 24, so the early press that keeps your speed in Mario 64 brings nothing here.",
+  "how": "Jump at a wall and press Space while you slide down it.",
+  "note": "You must reach the wall with a speed between 16 and 50. How long you can cling (0.5 s here) is my guess.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rules": [
+   {"form": "action", "tag": "wall slide", "when": "wall", "if": ["!standing", "[impact speed] > 16 w/t", "[impact speed] < 50 w/t"], "name": "wall slide", "longest": 0.5, "priority": 1},
+   {"form": "turn", "tag": "wall kick", "when": "press:jump", "if": ["action:wall slide"], "what": "facing", "toward": {"of": "facing", "mirror": "wall"}, "share": 1},
+   {"form": "kick", "tag": "wall kick", "when": "press:jump", "if": ["action:wall slide"], "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "24 w/t"}, {"axis": "up", "keep": 0, "add": "62 w/t"}], "then": ["x:wall kick"]},
+   {"form": "action", "tag": "wall slide", "when": ["x:wall kick", "land"], "name": "wall slide", "end": true}
+  ],
+  "demo": {"on": "base-mario-sunshine", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,25,-3], "size": [40,50,1]}], "spawn": [0,10,0]}, "start": {"speed": "45 w/t"}, "seconds": 0.35, "hands": {"steps": [{"until": "action:wall slide"}, {"hold": ["jump"]}]}, "read": "along wall", "expect": [6.9,7.3], "control": {"off": true, "expect": [-0.1,0.1]}}
+ },
+ {
+  "id": "hoverslide-sunshine",
+  "name": "Hoverslide",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://wiki.sunmar.io/techniques/speedoptimization", "https://wiki.sunmar.io/techniques/hoverslides/", "https://github.com/doldecomp/sms/blob/main/src/Player/MarioMove.cpp"],
+  "plain": "Spray water, then dive into your own puddle. The wet slide hardly brakes and has its own limit of 100, twice as high as the dive.",
+  "how": "Hold F to spray and click to dive while you run. Keep F held; you speed up for about a second.",
+  "why": "Sliding on wet ground has its own, much higher limit.",
+  "note": "Documented: walk 32, dive 48, slide up to 100.5, gaining 1 to 2 per 1/30 s (1.5 here), and a jump out of it keeps 80 %. The puddle itself is not drawn: here you slide as long as you spray.",
+  "units": {"w": 0.01, "t": 0.0333333333333, "k": 0.00833333333333},
+  "rules": [
+   {"form": "kick", "tag": "dive", "when": "press:fire", "if": ["!action:wet slide"], "axis": "facing", "add": "15 w/t", "ceiling": "48 w/t", "then": ["x:dive"]},
+   {"form": "action", "tag": "dive", "when": "x:dive", "if": ["key:use"], "name": "wet slide", "priority": 1, "mutes": {"walk": 0, "friction": 0}},
+   {"form": "pull", "tag": "wet slide", "if": ["standing", "action:wet slide"], "measure": "drive", "limit": "100.5 w/t", "baseBelow": "1.5 w/t/t"},
+   {"form": "action", "tag": "dive", "when": ["release:use", "jump"], "name": "wet slide", "end": true}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"add": 0}, "why": "Maybe it is the 15 from the dive."},
+   {"rule": 2, "set": {"baseBelow": "3 w/t/t"}, "why": "Maybe the slide just accelerates hard; then the final speed should change too."}
+  ],
+  "demo": {"on": "base-mario-sunshine", "start": {"speed": "32 w/t"}, "seconds": 1.6, "hands": {"steps": [{"hold": ["forward", "use"], "for": 0.1}, {"hold": ["forward", "use", "fire"]}]}, "expect": [29.8,30.2], "control": {"rule": 2, "set": {"limit": "48 w/t"}, "expect": [14.3,14.5]}}
+ },
+ {
+  "id": "wall-kick-odyssey",
+  "name": "Wall kick that ignores your keys",
+  "game": "Super Mario Odyssey",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "wall-kick-mario-64",
+  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp"],
+  "plain": "The kick throws you off the wall at a fixed speed, and for 25 ticks your keys do nothing. You cannot steer straight back and climb one wall.",
+  "how": "Jump at a wall and press Space when you touch it. Try to hold W against the wall.",
+  "note": "Code defaults: 8.6 away from the wall, 23 up, gravity 0.95, 25 ticks without control, 60 ticks per second. How late you may press (0.15 s) is my guess.",
+  "units": {"w": 0.01, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "wall kick", "when": "press:jump", "if": ["!standing", "[since:wall] < 0.15"], "parts": [{"axis": "along wall", "keep": 0}, {"axis": "wall", "keep": 0, "add": "8.6 w/t"}, {"axis": "up", "keep": 0, "add": "23 w/t"}], "then": ["x:wall kick"]},
+   {"form": "action", "tag": "wall kick", "when": "x:wall kick", "name": "wall kick", "longest": "25 t", "priority": 1, "mutes": {"air": 0, "gravity": 0}},
+   {"form": "pull", "tag": "wall kick", "slot": "before move", "if": ["action:wall kick"], "measure": "down", "push": "down", "baseBelow": "0.95 w/t/t"}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,25,-3], "size": [40,50,1]}], "spawn": [0,10,0]}, "start": {"speed": 10}, "seconds": 0.6, "hands": {"steps": [{"hold": ["forward"], "until": "[since:wall] < 0.02"}, {"hold": ["forward", "jump"]}]}, "read": "along wall", "expect": [5.1,5.2], "control": {"rule": 1, "set": {"mutes": {"gravity": 0}}, "expect": [null,3]}}
+ },
+ {
+  "id": "dive-odyssey",
+  "name": "Dive on top of a jump",
+  "game": "Super Mario Odyssey",
+  "family": "3D platformer",
+  "badge": "model",
+  "variantOf": "dive-mario-64",
+  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp"],
+  "plain": "The dive sets your forward speed to 20 and adds 28 upwards to what you already have. Dive early in a jump and you get higher than either could alone.",
+  "how": "Jump and click while you are still rising.",
+  "why": "The upward part is added to your rise instead of replacing it.",
+  "note": "The numbers 20, 28 and gravity 2 stand in the code. That the 28 is added to a rise is my reading; the part of the code that combines them is not published.",
+  "units": {"w": 0.01, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "dive", "when": "press:fire", "if": ["!standing", "!action:dive"], "parts": [{"axis": "up", "keep": "if([up speed] > 0, 1, 0)", "add": "28 w/t"}, {"axis": "facing", "keep": 0, "add": "20 w/t"}], "then": ["x:dive"]},
+   {"form": "action", "tag": "dive", "when": "x:dive", "name": "dive", "priority": 1, "mutes": {"gravity": 0}},
+   {"form": "pull", "tag": "dive", "slot": "before move", "if": ["action:dive"], "measure": "down", "push": "down", "baseBelow": "2 w/t/t"},
+   {"form": "action", "tag": "dive", "when": "land", "name": "dive", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 2, "set": {"baseBelow": 20}, "why": "Maybe the dive just falls more slowly."},
+   {"rule": 0, "set": {"parts": [{"axis": "up", "keep": "if([up speed] > 0, 1, 0)", "add": "28 w/t"}]}, "why": "Maybe the forward push matters for the height."}
+  ],
+  "demo": {"on": "base", "seconds": 0.8, "hands": {"steps": [{"until": "standing"}, {"hold": ["jump"], "for": 0.15}, {"hold": ["fire"]}]}, "read": "height", "take": "most", "expect": [3.5,3.95], "control": {"rule": 0, "set": {"parts": [{"axis": "up", "keep": 0, "add": "28 w/t"}, {"axis": "facing", "keep": 0, "add": "20 w/t"}]}, "expect": [2.5,2.95]}}
+ },
+ {
+  "id": "roll-odyssey",
+  "name": "Roll boost",
+  "game": "Super Mario Odyssey",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp"],
+  "plain": "Rolling loses only 0.2 % of its speed per tick, so one boost carries you a long way. Shake again and you go to 30, twice your running speed.",
+  "how": "Press E to roll, and press E again after a quarter of a second to boost. Jump to stop rolling.",
+  "why": "Friction and the running limit are off while you roll.",
+  "note": "Start 20, boost 30, loss 0.2 % per tick and 15 ticks between boosts stand in the code. How a boost is applied is not published; here it sets your speed to at least 30.",
+  "units": {"w": 0.01, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "roll", "when": "press:dash", "if": ["standing"], "axis": "facing", "floor": "if([action:roll], 30 w/t, 20 w/t)", "cooldown": "15 t", "then": ["x:roll"]},
+   {"form": "action", "tag": "roll", "when": "x:roll", "name": "roll", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "roll loss", "slot": "friction", "if": ["standing", "action:roll"], "measure": "flat", "limit": 0, "shareAbove": "0.002 / t", "verticalChanges": 0},
+   {"form": "action", "tag": "roll", "when": ["jump", "wall"], "name": "roll", "end": true},
+   {"form": "action", "tag": "roll", "if": ["action:roll", "[flat speed] < 3"], "name": "roll", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": "30 t"}, "why": "Maybe it is about how often you boost."},
+   {"rule": 1, "set": {"height": 1}, "why": "Maybe being small helps."}
+  ],
+  "demo": {"on": "base", "seconds": 1.6, "hands": {"steps": [{"hold": ["forward"], "for": 0.3}, {"hold": ["forward", "dash"], "for": 0.1}, {"hold": ["forward"], "for": 0.2}, {"hold": ["forward", "dash"], "for": 0.1}, {"hold": ["forward"]}]}, "expect": [15.6,16.4], "control": {"rule": 2, "set": {"shareAbove": 6}, "expect": [null,7.1]}}
+ },
+ {
+  "id": "long-jump-odyssey",
+  "name": "Long jump that speeds up in the air",
+  "game": "Super Mario Odyssey",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp"],
+  "plain": "The long jump always starts at 14, falls slowly, and speeds up to 23 while you fly. Nothing is multiplied, so there is nothing to abuse.",
+  "how": "Run, hold Ctrl and press Space.",
+  "why": "In the air it gains 0.25 per tick up to its own limit, higher than running.",
+  "note": "Code defaults: start 14, up 12, gravity 0.48, gain 0.25, limit 23, 60 ticks per second.",
+  "units": {"w": 0.01, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "parts": [{"axis": "facing", "keep": 0, "add": "14 w/t"}, {"axis": "up", "keep": 0, "add": "12 w/t"}]},
+   {"form": "action", "tag": "long jump", "when": "jump", "if": ["key:crouch"], "name": "long jump", "priority": 1, "mutes": {"gravity": 0, "air": 0}},
+   {"form": "pull", "tag": "long jump", "if": ["action:long jump"], "measure": "facing", "limit": "23 w/t", "baseBelow": "0.25 w/t/t"},
+   {"form": "pull", "tag": "long jump", "slot": "before move", "if": ["action:long jump"], "measure": "down", "push": "down", "baseBelow": "0.48 w/t/t"},
+   {"form": "action", "tag": "long jump", "when": "land", "name": "long jump", "end": true}
+  ],
+  "demo": {"on": "base", "seconds": 0.95, "hands": {"steps": [{"hold": ["forward"], "for": 0.2}, {"hold": ["forward", "crouch", "jump"]}]}, "expect": [13.7,13.9], "control": {"rule": 2, "set": {"baseBelow": 0}, "expect": [8.3,8.5]}}
+ },
+ {
+  "id": "platform-jump-galaxy",
+  "name": "Jump off a moving platform",
+  "game": "Super Mario Galaxy",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/SMGCommunity/Petari/blob/master/src/Game/Player/MarioJump.cpp"],
+  "plain": "When you jump, the motion of the platform under you is added to your own. All of it if you look that way, only 15 % if you look across. Upward motion has no limit at all.",
+  "how": "Stand on a fast platform, look where it goes and jump.",
+  "why": "The platform gives you its speed, and your own running speed comes on top.",
+  "note": "Shares 100 % (same way), 65 % (45 degrees) and 15 % (90 degrees and more) and the sideways limit of 32 are in the code. The tick rate is not confirmed; 60 per second is assumed.",
+  "units": {"w": 0.01, "t": 0.0166666666667},
+  "rules": [
+   {"form": "carry", "tag": "platform speed", "when": "jump", "giver": "ground", "as": "your speed", "sideways": "curve(div([along giver], [flat speed], 1), 0, 0.15, 0.7071, 0.65, 1, 1)", "up": 1, "down": 0},
+   {"form": "pull", "tag": "platform limit", "when": "jump", "measure": "flat", "limit": "32 w/t", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"limit": "none"}, "why": "Maybe the limit of 32 is what you see; then without it the gain should vanish."},
+   {"rule": 0, "set": {"up": 0}, "why": "Maybe the platform only lifts you."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [40,10,4000], "kind": "platform", "motion": {"by": [0,0,-1500], "every": 100, "shape": "saw"}}], "spawn": [0,0.001,0]}, "seconds": 0.8, "hands": {"steps": [{"hold": ["forward"], "for": 0.5}, {"hold": ["forward", "jump"]}]}, "expect": [18.9,19.3], "control": {"rule": 0, "set": {"sideways": 0}, "expect": [6.9,7.1]}}
+ },
+ {
+  "id": "slide-flip-mario-64",
+  "name": "Braking that throws you backwards",
+  "game": "Super Mario 64",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c"],
+  "plain": "In a slide, holding back brakes harder the faster you are. At extreme speed the brake multiplies your speed by less than minus one: you shoot off backwards, faster than before, for one tick.",
+  "how": "Arrive in a crouch slide with more than 20,000 units per tick (from another glitch) and hold S.",
+  "why": "The factor is 0.92 minus 0.02 x (0.5 + speed / 200). Nobody checked that it stays above zero. The limit of 100 is applied one tick later.",
+  "note": "From the code: 10,000 becomes about -900, 20,000 becomes -21,800, 30,000 becomes -62,700. After that tick you are back at the limit.",
+  "needs": ["base-mario-64"],
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "replaces": {"crouch slide": 0},
+  "rules": [
+   {"form": "pull", "tag": "late limit", "slot": "timers", "if": ["action:slide brake"], "measure": "flat", "limit": "100 w/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "kick", "tag": "slide brake", "slot": "friction", "if": ["standing", "key:crouch", "[since:land] >= 5.5 t"], "axis": "facing", "keep": "0.92 + 0.02 * [throttle] * if([throttle] * [drive] < 0, 0.5 + 0.5 * abs([drive]) / 100 w/t, 1)"},
+   {"form": "action", "tag": "slide brake", "slot": "friction", "if": ["standing", "key:crouch", "[since:land] >= 5.5 t"], "name": "slide brake", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slide brake", "when": "release:crouch", "name": "slide brake", "end": true}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"limit": "none"}, "why": "Maybe it is only because the limit comes a tick late."},
+   {"rule": 1, "set": {"slot": "end"}, "why": "Maybe the order inside the tick matters."}
+  ],
+  "demo": {"on": "base-mario-64", "start": {"speed": "30000 w/t"}, "seconds": 0.3, "hands": {"steps": [{"hold": ["crouch"], "for": 0.2}, {"hold": ["crouch", "back"]}]}, "take": "most", "expect": [18600,19000], "control": {"rule": 1, "set": {"keep": "0.92 + 0.02 * [throttle]"}, "expect": [8900,9010]}}
+ },
+ {
+  "id": "base-wind-waker",
+  "name": "Wind Waker walking and swimming",
+  "game": "The Legend of Zelda: The Wind Waker",
+  "family": "3D platformer",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_main.cpp", "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_swim.inc", "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_HIO_data.inc"],
+  "plain": "Link also stores one signed speed. On land the push of the stick is never allowed to be negative. In the water somebody forgot that.",
+  "how": "WASD to run and swim, Space to hop.",
+  "note": "Running 17 and swimming 18 units per tick, 30 ticks per second. Not copied: the hop is mine (the game jumps by itself at edges), the swimming strokes that move you at 60 to 100 % of your speed, and shallow water, where the air does not run out.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "controls": {"forward": "17 w/t", "faces": "keys", "turnRate": "if([in:water], 0.001 deg, 495 deg)"},
+  "body": {"stores": "drive", "half": 0.35, "height": 1.6},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.3, "liftOff": 1},
+   {"form": "hit", "tag": "wall", "stepUp": 0.3},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "20 w/t", "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "drive", "limit": 0, "shareAbove": "0.6 / t", "shareBelow": "0.6 / t", "lowest": "3 w/t", "largest": "2.5 w/t"},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "drive", "limit": "[wish speed]", "baseBelow": "3.5 w/t/t", "shareAbove": "0.6 / t", "lowest": "3 w/t", "largest": "3.5 w/t"},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "175 w/t", "baseBelow": "2.5 w/t/t"},
+   {"form": "action", "tag": "swim", "if": ["in:water"], "name": "swim", "priority": 1, "mutes": {"gravity": 0, "walk": 0, "friction": 0, "jump": 0}},
+   {"form": "action", "tag": "swim", "when": "leave:water", "name": "swim", "end": true},
+   {"form": "kick", "tag": "swim", "when": "enter:water", "parts": [{"axis": "facing", "keep": 0.75, "ceiling": "18 w/t"}, {"axis": "up", "keep": 0}]},
+   {"form": "memory", "tag": "swim turn", "when": ["press:forward", "press:back", "press:left", "press:right"], "name": "new keys", "add": 1, "then": ["x:new keys"]},
+   {"form": "memory", "tag": "swim turn", "slot": "state", "name": "turned", "if": ["action:swim"], "set": "if([keys pressed], if(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])) > 135 deg, if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])), min(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])), clamp(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])) / 17, 6.6 deg, 27.5 deg))), 0)"},
+   {"form": "turn", "tag": "swim turn", "slot": "state", "if": ["action:swim", "keys pressed"], "what": "facing", "toward": "keys", "rate": "[mem:turned] / t"},
+   {"form": "pull", "tag": "swim push", "if": ["action:swim", "keys pressed"], "measure": "drive", "limit": "18 w/t", "baseBelow": "3 w/t/t * cos([mem:turned])"},
+   {"form": "pull", "tag": "swim brake", "slot": "friction", "if": ["action:swim", "!keys pressed"], "measure": "drive", "limit": 0, "shareAbove": "0.02 / t", "shareBelow": "0.02 / t", "lowest": "25 w/t", "largest": "2 w/t"}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [5,5.15], "control": {"rule": 5, "set": {"baseBelow": 0}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "superswim",
+  "name": "Superswim",
+  "game": "The Legend of Zelda: The Wind Waker",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_swim.inc", "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_main.cpp", "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_HIO_data.inc", "https://www.zeldaspeedruns.com/tww/techniques/superswim"],
+  "plain": "Flip your swimming direction every tick. Link turns round at once, but his speed is still counted along the old way, so each flip adds 3 backwards. Forwards the limit is 18, backwards there is none.",
+  "how": "Go into the water and hold F: that flips you every tick, as players do with the pause button. Let go and swim off when you are fast enough. Your air lasts 30 seconds.",
+  "why": "The push is 3 x cosine of the turn. A half turn makes it -3, and only the upper limit is checked. While you flip you stay in place, so nothing stops you from loading up.",
+  "note": "Any turn beyond 135 degrees works; just over 135 it adds 2.1 per tick. Letting go loses up to 2 per tick, and in the game also up to 40 % at once, depending on the swimming stroke.",
+  "needs": ["base-wind-waker"],
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "replaces": {"swim push": 0, "swim turn": 0},
+  "rules": [
+   {"form": "kick", "tag": "swim limit", "slot": "force", "if": ["action:swim"], "axis": "facing", "floor": "-none", "ceiling": "18 w/t"},
+   {"form": "memory", "tag": "fast swim turn", "when": ["press:forward", "press:back", "press:left", "press:right"], "name": "new keys", "add": 1, "then": ["x:new keys"]},
+   {"form": "memory", "tag": "fast swim turn", "slot": "state", "name": "turned", "if": ["action:swim"], "set": "if([key:use], 180 deg, if([keys pressed], if(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])) > 135 deg, if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])), min(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])), clamp(if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])) / 17, 6.6 deg, 27.5 deg))), 0))"},
+   {"form": "turn", "tag": "fast swim turn", "slot": "state", "if": ["action:swim", "keys pressed", "!key:use"], "what": "facing", "toward": "keys", "rate": "[mem:turned] / t"},
+   {"form": "turn", "tag": "fast swim turn", "slot": "state", "if": ["action:swim", "key:use"], "what": "facing", "toward": "-facing", "share": 1},
+   {"form": "pull", "tag": "signed swim push", "slot": "accelerate", "if": ["action:swim",["keys pressed", "key:use"], "[mem:air] > 0"], "measure": "drive", "baseBelow": "3 w/t/t * cos([mem:turned])"},
+   {"form": "memory", "tag": "air", "name": "air", "when": "enter:water", "set": 900},
+   {"form": "memory", "tag": "air", "name": "air", "if": ["in:water"], "leak": "1 / t"},
+   {"form": "kick", "tag": "air", "slot": "end", "if": ["action:swim", "[mem:air] <= 0"], "axis": "facing", "keep": 0}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 5, "set": {"baseBelow": "1.5 w/t/t * cos([mem:turned])"}, "why": "Maybe swimming is just pushed too hard."},
+   {"rule": 6, "set": {"set": 2000}, "why": "Maybe it is the long time in the water that matters."}
+  ],
+  "demo": {"on": "base-wind-waker", "room": {"pieces": [{"at": [0,-15,0], "size": [2000,10,2000]}, {"at": [0,-5,0], "size": [2000,12,2000], "zone": true, "tags": ["water"]}], "spawn": [0,0,0]}, "start": {"speed": "-4 w/t"}, "seconds": 3.3334, "hands": {"steps": [{"for": 0.0333}, {"hold": ["back"], "for": 0.0333}, {"hold": ["forward"], "for": 0.0333}], "loop": 1}, "read": "drive", "expect": [-92,-88], "control": {"rule": 0, "set": {"floor": "-18 w/t"}, "expect": [-5.5,null]}}
+ },
+ {
+  "id": "item-sliding",
+  "name": "Item sliding",
+  "game": "The Legend of Zelda: The Wind Waker HD",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://www.zeldaspeedruns.com/twwhd/tech/item-sliding"],
+  "plain": "While you hold an item ready, a wrong brake multiplies your speed by 1.2 and takes off 9, every tick. Below 45 you stop. Above 45 you explode.",
+  "how": "Get faster than 45 units per tick (13.5 m/s) and hold F. Or walk backwards and hold F with S: with the stick tilted even a small backward speed grows.",
+  "why": "The \"brake\" adds a share of your own speed. Beyond the point where 0.2 x speed is more than 9, it is an engine without a limit.",
+  "note": "The formula was worked out by the community from measurements. From 46 it gives 1,066 after 38 ticks. With a tilted stick the 9 becomes 6 x tilt; a slight tilt of 0.1 is used here.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rate": 30,
+  "rules": [
+   {"form": "pull", "tag": "item slide", "slot": "friction", "if": ["standing", "key:use"], "measure": "flat", "limit": 0, "baseAbove": "if([along facing] < 0, if([keys pressed], 0.6 w/t/t, 9 w/t/t), 9 w/t/t)", "shareAbove": "-0.2 / t", "verticalChanges": 0},
+   {"form": "action", "tag": "item slide", "if": ["key:use", "standing", "[flat speed] > 0.5"], "name": "item slide", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "item slide", "when": "release:use", "name": "item slide", "end": true}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"baseAbove": 0}, "why": "Maybe the 9 that is taken off matters."},
+   {"rule": 1, "set": {"mutes": {"walk": 0}}, "why": "Maybe it is only the missing friction."}
+  ],
+  "demo": {"on": "base-wind-waker", "start": {"speed": "46 w/t"}, "seconds": 1.26667, "hands": {"steps": [{"hold": ["use"]}]}, "expect": [310,330], "control": {"rule": 0, "set": {"shareAbove": 0}, "expect": [null,0.5]}}
+ },
+ {
+  "id": "base-ocarina",
+  "name": "Ocarina walking",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://github.com/zeldaret/oot/blob/main/src/code/z_player_lib.c"],
+  "plain": "Link runs at 6 and brakes by 8 per tick, so he stops at once. But the brake belongs to standing and walking. In other states nobody brakes.",
+  "how": "WASD to run, Space to hop, right mouse to crouch behind the shield (you do not turn or walk then).",
+  "note": "20 ticks per second. Each speed moves you 1.5 times as far as it says. The hop is mine: in the game Link jumps by himself at edges.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rate": 20,
+  "controls": {"forward": "6 v", "faces": "keys", "turnRate": "if([key:alt], 0.001 deg, 330 deg)"},
+  "body": {"stores": "drive", "half": 0.3, "height": 1.7},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.3, "liftOff": 1},
+   {"form": "hit", "tag": "wall", "stepUp": 0.3},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "5 v", "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing",["!keys pressed", "key:alt"]], "measure": "drive", "limit": 0, "baseAbove": "8 v/t", "baseBelow": "8 v/t"},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed", "!key:alt"], "measure": "drive", "limit": "[wish speed]", "baseBelow": "2 v/t", "baseAbove": "1.5 v/t"},
+   {"form": "kick", "tag": "walk", "slot": "accelerate", "if": ["standing", "keys pressed", "!key:alt"], "axis": "facing", "floor": "-6 v", "ceiling": "6 v"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed"], "measure": "drive", "limit": "[wish speed]", "baseBelow": "0.05 v/t", "baseAbove": "0.1 v/t"},
+   {"form": "kick", "tag": "air cap", "slot": "accelerate", "if": ["!standing"], "axis": "facing", "floor": "-6 v", "ceiling": "6 v"},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "20 v", "baseBelow": "1 v/t"}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [4.45,4.55], "control": {"rule": 5, "set": {"baseBelow": 0}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "superslide",
+  "name": "Superslide",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://zeldaspeedruns.com/oot/tech/superslide"],
+  "plain": "A blast on your shield throws you back at three times your running speed. If you were just putting something away, the game never brakes you, and you slide on for as long as you hold the shield.",
+  "how": "Click to drop a bomb, right mouse to hold the shield, E to roll, F to grab. Drop a bomb, roll, hold the shield and press F just before it goes off. Keep holding the shield.",
+  "why": "The blast sets your speed, whatever you are doing. The brake belongs to other states, and \"putting away\" has none.",
+  "note": "After 8 ticks of a roll a blast cannot stagger you for 10 ticks; without that you brake by 8 per tick. Grabbing sets your speed to 0 first. Bomb fuse shortened. Without the shield the blast does nothing here.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rules": [
+   {"form": "action", "tag": "put away", "when": "press:use", "if": ["key:alt", "standing"], "name": "put away", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "kick", "tag": "put away", "when": "press:use", "if": ["key:alt", "standing"], "axis": "facing", "keep": 0},
+   {"form": "action", "tag": "put away", "when": "release:alt", "name": "put away", "end": true},
+   {"form": "memory", "tag": "bomb", "when": "press:fire", "name": "bombs", "add": 1, "then": ["throw:bomb"]},
+   {"form": "memory", "tag": "roll", "when": "press:dash", "name": "safe", "delay": "8 t", "set": 10},
+   {"form": "memory", "tag": "roll", "name": "safe", "leak": "1 / t"},
+   {"form": "kick", "tag": "shield", "when": "blast", "if": ["key:alt"], "axis": "facing", "keep": 0, "add": "-18 v", "then": ["x:shielded"]},
+   {"form": "action", "tag": "recoil", "when": "x:shielded", "if": ["[mem:safe] <= 0", "standing"], "name": "recoil", "priority": 1, "mutes": {"friction": 0, "walk": 0}, "longest": "4 t"},
+   {"form": "pull", "tag": "recoil", "slot": "friction", "if": ["action:recoil"], "measure": "drive", "limit": 0, "baseAbove": "8 v/t", "baseBelow": "8 v/t"}
+  ],
+  "things": {"bomb": {"speed": 0.5, "up": 0, "aim": "facing", "from": 0.4, "gravity": 15, "fuse": "14 t", "goesOff": ["fuse"], "size": 0.3, "reach": "160 w", "rules": [{"form": "kick", "tag": "blast", "axis": "up", "add": 0}]}},
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 6, "set": {"add": "-27 v"}, "why": "Maybe the blast is simply very strong; then a stronger one should beat the brake too."},
+   {"rule": 1, "set": {"keep": 1}, "why": "Maybe some speed from the roll survives."}
+  ],
+  "demo": {"on": "base-ocarina", "seconds": 2, "hands": {"steps": [{"hold": ["fire"], "for": 0.05}, {"hold": ["dash"], "for": 0.05}, {"hold": ["alt"], "for": 0.45}, {"hold": ["alt", "use"], "for": 0.05}, {"hold": ["alt"]}]}, "expect": [13.4,13.6], "control": {"rule": 0, "set": {"mutes": {}}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "ess-slide",
+  "name": "Turning on the spot keeps speed",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://zeldaspeedruns.com/oot/tech/extended-superslide", "https://zeldaspeedruns.com/mm/tech/ess-and-hess"],
+  "plain": "Tilt the stick so little that Link turns but does not walk. That state never touches your speed, so whatever you came in with goes on for ever. The people who read the code marked it as a bug.",
+  "how": "After a superslide, let go of the shield and hold Q at once. Hold a direction as well to turn slowly.",
+  "why": "Each state must do its own braking, and this one forgot.",
+  "note": "One tick of standing costs 8, so 10 of the 18 are left. You turn 9.9 degrees per tick, half that in water. In the game the state ends when the turn is finished, so players keep the goal ahead of Link; here it lasts as long as you hold Q.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rules": [
+   {"form": "action", "tag": "turn on the spot", "when": "press:swap", "if": ["standing"], "name": "turn on the spot", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "turn on the spot", "when": "release:swap", "name": "turn on the spot", "end": true},
+   {"form": "turn", "tag": "turn on the spot", "if": ["action:turn on the spot", "keys pressed"], "what": "facing", "toward": "keys", "rate": "if([in:water], 4.94 deg, 9.89 deg) / t"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 2, "set": {"rate": 0}, "why": "Maybe turning feeds the speed."},
+   {"rule": 0, "set": {"priority": 5}, "why": "Maybe it lasts because nothing can interrupt it."}
+  ],
+  "demo": {"on": "base-ocarina", "with": ["superslide"], "seconds": 4, "hands": {"steps": [{"hold": ["fire"], "for": 0.05}, {"hold": ["dash"], "for": 0.05}, {"hold": ["alt"], "for": 0.45}, {"hold": ["alt", "use"], "for": 0.05}, {"hold": ["alt"], "for": 0.6}, {"for": 0.05}, {"hold": ["swap"]}]}, "expect": [7.4,7.6], "control": {"rule": 0, "set": {"mutes": {}}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "hess",
+  "name": "Hyper extended superslide (HESS)",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "variantOf": "ess-slide",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://zeldaspeedruns.com/mm/tech/ess-and-hess"],
+  "plain": "Take the blast while you are already turning on the spot. No standing tick in between, so you keep the full 18 instead of 10, without holding the shield.",
+  "how": "Click to drop a bomb, right mouse to hold the shield, E to roll, F to grab. Drop a bomb, roll, then hold Q and the shield before it goes off. Let go of the shield and keep Q.",
+  "why": "The blast sets the speed in a state that never brakes, and the end of a roll keeps you from being staggered out of it.",
+  "note": "The time window comes from guides; in the code it is about 2 ticks, here it is wider. Bomb fuse shortened.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rules": [
+   {"form": "action", "tag": "turn on the spot", "when": "press:swap", "if": ["standing"], "name": "turn on the spot", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "turn on the spot", "when": "release:swap", "name": "turn on the spot", "end": true},
+   {"form": "turn", "tag": "turn on the spot", "if": ["action:turn on the spot", "keys pressed"], "what": "facing", "toward": "keys", "rate": "if([in:water], 4.94 deg, 9.89 deg) / t"},
+   {"form": "memory", "tag": "bomb", "when": "press:fire", "name": "bombs", "add": 1, "then": ["throw:bomb"]},
+   {"form": "memory", "tag": "roll", "when": "press:dash", "name": "safe", "delay": "8 t", "set": 10},
+   {"form": "memory", "tag": "roll", "name": "safe", "leak": "1 / t"},
+   {"form": "kick", "tag": "shield", "when": "blast", "if": ["key:alt"], "axis": "facing", "keep": 0, "add": "-18 v", "then": ["x:shielded"]},
+   {"form": "action", "tag": "recoil", "when": "x:shielded", "if": ["[mem:safe] <= 0", "standing"], "name": "recoil", "priority": 1, "mutes": {"friction": 0, "walk": 0}, "longest": "4 t"},
+   {"form": "pull", "tag": "recoil", "slot": "friction", "if": ["action:recoil"], "measure": "drive", "limit": 0, "baseAbove": "8 v/t", "baseBelow": "8 v/t"}
+  ],
+  "things": {"bomb": {"speed": 0.5, "up": 0, "aim": "facing", "from": 0.4, "gravity": 15, "fuse": "14 t", "goesOff": ["fuse"], "size": 0.3, "reach": "160 w", "rules": [{"form": "kick", "tag": "blast", "axis": "up", "add": 0}]}},
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 2, "set": {"rate": 0}, "why": "Maybe turning feeds the speed."},
+   {"rule": 5, "set": {"leak": 0}, "why": "Maybe it is about how long the protection lasts."}
+  ],
+  "demo": {"on": "base-ocarina", "seconds": 3, "hands": {"steps": [{"hold": ["fire"], "for": 0.05}, {"hold": ["dash"], "for": 0.05}, {"for": 0.45}, {"hold": ["swap", "alt"], "for": 0.4}, {"hold": ["swap"]}]}, "expect": [13.4,13.6], "control": {"rule": 0, "set": {"mutes": {}}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "megaflip",
+  "name": "Megaflip",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://www.zeldaspeedruns.com/oot/tech/megaflip", "https://zeldaspeedruns.com/mm/tech/megaflip"],
+  "plain": "Backflip off a bomb blast with your shield up. The flip itself gives 6, the blast makes it 18, and nothing slows you until you land.",
+  "how": "Click to drop a bomb, right mouse to hold the shield, E to roll, F to grab. Drop a bomb, roll, then hold the shield and S and press Space just before the blast.",
+  "why": "A flip switches off the air limit of 6, because it brings its own speed. The blast changes that speed in mid-flip.",
+  "note": "The end of the roll keeps the blast from ending your flip. Bomb fuse shortened.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rules": [
+   {"form": "kick", "tag": "flip", "when": "jump", "if": ["key:alt", "key:back"], "parts": [{"axis": "facing", "keep": 0, "add": "-6 v"}, {"axis": "up", "keep": 0, "add": "5.8 v"}]},
+   {"form": "action", "tag": "flip", "when": "jump", "if": ["key:alt", "key:back"], "name": "flip", "priority": 1, "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "flip", "when": "land", "name": "flip", "end": true},
+   {"form": "memory", "tag": "bomb", "when": "press:fire", "name": "bombs", "add": 1, "then": ["throw:bomb"]},
+   {"form": "memory", "tag": "roll", "when": "press:dash", "name": "safe", "delay": "8 t", "set": 10},
+   {"form": "memory", "tag": "roll", "name": "safe", "leak": "1 / t"},
+   {"form": "kick", "tag": "shield", "when": "blast", "if": ["key:alt"], "axis": "facing", "keep": 0, "add": "-18 v", "then": ["x:shielded"]},
+   {"form": "action", "tag": "recoil", "when": "x:shielded", "if": ["[mem:safe] <= 0"], "name": "flip", "end": true},
+   {"form": "kick", "tag": "recoil", "when": "x:shielded", "if": ["[mem:safe] <= 0"], "axis": "facing", "floor": "-6 v", "ceiling": "6 v"}
+  ],
+  "things": {"bomb": {"speed": 0.5, "up": 0, "aim": "facing", "from": 0.4, "gravity": 15, "fuse": "14 t", "goesOff": ["fuse"], "size": 0.3, "reach": "160 w", "rules": [{"form": "kick", "tag": "blast", "axis": "up", "add": 0}]}},
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "facing", "keep": 0, "add": "-6 v"}, {"axis": "up", "keep": 0, "add": "4 v"}]}, "why": "Maybe the high flip is what carries you."},
+   {"rule": 4, "set": {"set": 20}, "why": "Maybe it is about how long the roll protects you."}
+  ],
+  "demo": {"on": "base-ocarina", "seconds": 0.95, "hands": {"steps": [{"hold": ["fire"], "for": 0.05}, {"hold": ["dash"], "for": 0.05}, {"hold": ["alt"], "for": 0.45}, {"hold": ["alt", "back", "jump"], "for": 0.05}, {"hold": ["alt", "back"]}]}, "expect": [13.4,13.6], "control": {"rule": 1, "set": {"mutes": {}}, "expect": [null,4.6]}}
+ },
+ {
+  "id": "bomb-hover",
+  "name": "Bomb hover",
+  "game": "The Legend of Zelda: Ocarina of Time",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c", "https://zeldaspeedruns.com/oot/tech/hovering"],
+  "plain": "Take a blast on your shield in the middle of a backflip. The game thinks you stand on the ground and, because your sword is still \"swinging\", puts you back where you were every tick. You hang in the air and can flip again, higher.",
+  "how": "Press F once: the sword is now stuck in its swing. Then click to drop a bomb, hold the shield and S, and press Space half a fuse later. Repeat from the air.",
+  "why": "A state for the ground is entered in the air. The check that should drop you is replaced by \"go back one tick\".",
+  "note": "Each flip gains at most 21 units (half a metre), if the blast comes at its highest point. How the sword gets stuck is not shown: F just does it. Bomb fuse shortened to 10 ticks.",
+  "units": {"w": 0.025, "t": 0.05, "v": 0.75},
+  "rules": [
+   {"form": "place", "tag": "hang", "slot": "after move", "if": ["action:hang", "[mem:stuck sword] > 0"], "to": "last place", "keep": 0},
+   {"form": "memory", "tag": "sword", "when": "press:use", "name": "stuck sword", "set": 1},
+   {"form": "kick", "tag": "flip", "when": "jump", "if": ["key:alt", "key:back"], "parts": [{"axis": "facing", "keep": 0, "add": "-6 v"}, {"axis": "up", "keep": 0, "add": "5.8 v"}]},
+   {"form": "action", "tag": "flip", "when": "jump", "if": ["key:alt", "key:back"], "name": "flip", "priority": 1, "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "flip", "when": "land", "name": "flip", "end": true},
+   {"form": "memory", "tag": "bomb", "when": "press:fire", "name": "bombs", "add": 1, "then": ["throw:bomb"]},
+   {"form": "action", "tag": "hang", "when": "blast", "if": ["key:alt", "!standing"], "name": "hang", "priority": 1, "mutes": {"air": 0}},
+   {"form": "action", "tag": "hang", "when": "press:jump", "if": ["action:hang", "key:back"], "name": "hang", "end": true, "then": ["x:air flip"]},
+   {"form": "kick", "tag": "flip", "when": "x:air flip", "parts": [{"axis": "facing", "keep": 0, "add": "-6 v"}, {"axis": "up", "keep": 0, "add": "5.8 v"}]},
+   {"form": "action", "tag": "flip", "when": "x:air flip", "name": "flip", "priority": 1, "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "hang", "when": "land", "name": "hang", "end": true}
+  ],
+  "things": {"bomb": {"speed": 0.5, "up": 0, "aim": "facing", "from": 0.4, "gravity": 15, "fuse": "10 t", "goesOff": ["fuse"], "size": 0.3, "reach": "160 w", "rules": [{"form": "kick", "tag": "blast", "axis": "up", "add": 0}]}},
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"parts": [{"axis": "facing", "keep": 0, "add": 0}, {"axis": "up", "keep": 0, "add": "5.8 v"}]}, "why": "Maybe the backward speed of the flip carries you."},
+   {"rule": 6, "set": {"mutes": {}}, "why": "Maybe it is only that you cannot steer while you hang."}
+  ],
+  "demo": {"on": "base-ocarina", "seconds": 2.8, "hands": {"steps": [{"hold": ["use"], "for": 0.05}, {"hold": ["alt", "back", "fire"], "for": 0.05}, {"hold": ["alt", "back"], "for": 0.2}, {"hold": ["alt", "back", "jump"], "for": 0.05}, {"hold": ["alt", "back"], "for": 0.25}], "loop": 1}, "read": "height", "expect": [2.5,2.7], "control": {"rule": 0, "set": {"strength": 0}, "expect": [null,0.6]}}
+ },
+ {
+  "id": "bullet-time-bounce",
+  "name": "Bullet-time bounce",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://www.zeldaspeedruns.com/botw/techniques/bullet-time-glitches", "https://github.com/zeldaret/botw/blob/9869105b9f3c3dc1649cad140371211374da28b9/src/KingSystem/Physics/RigidBody/physRigidBody.cpp"],
+  "plain": "In slow motion a few pushes are not slowed down, but the game still \"converts them back\" to normal speed. They come out about 20 times too strong.",
+  "how": "Jump and hold the right mouse button in the air: time slows down. Touch something while it is slow.",
+  "why": "A correction for slow motion is applied to a push that never was in slow motion.",
+  "note": "Documented: only some pushes are affected (enemies lying about, growing ice pillars), roughly 20 times. That slow motion runs at 1/20 is concluded from that number. Here every surface bounces you with half of your impact speed, times 20, once per slow motion.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "conversion", "name": "conversion", "set": 20},
+   {"form": "clock", "tag": "slow motion", "if": ["key:alt", "!standing"], "world": 0.05, "moving": 0.05},
+   {"form": "action", "tag": "slow motion", "if": ["key:alt", "!standing"], "name": "slow motion", "priority": 1, "mutes": {"gravity": 0.05, "air": 0.05}},
+   {"form": "action", "tag": "slow motion", "when": ["release:alt", "land"], "name": "slow motion", "end": true},
+   {"form": "kick", "tag": "bounce", "when": "hit", "if": ["key:alt"], "axis": "normal", "keep": 0, "add": "0.5 * [impact speed] * [mem:conversion]", "uses": 1, "refill": ["release:alt"]}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 1, "set": {"world": 1, "moving": 1}, "why": "Maybe slow motion itself makes you faster."},
+   {"rule": 4, "set": {"uses": 5}, "why": "Maybe it is many small bounces."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}], "spawn": [0,0.4,0]}, "start": {"up": -6}, "seconds": 2, "hands": {"steps": [{"hold": ["alt"], "until": "[up speed] > 0"}, {}]}, "read": "up speed", "take": "most", "expect": [68,73], "control": {"rule": 0, "set": {"set": 1}, "expect": [null,3.7]}}
+ },
+ {
+  "id": "windbomb",
+  "name": "Windbomb",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://kotaku.com/a-new-bomb-trick-is-blowing-up-breath-of-the-wild-speed-1838025366", "https://www.zeldaspeedruns.com/botw/techniques/bullet-time-glitches"],
+  "plain": "Jump, slow time down and set off a bomb behind you. It throws a second bomb into your back, and slow motion makes that knock far too strong.",
+  "how": "Jump, hold the right mouse button and click. The bomb goes off behind and below you.",
+  "why": "The same mistake as in the bullet-time bounce: a push that was not slowed is still converted back.",
+  "note": "Documented is only the order of events. All numbers are mine: a knock of 2 m/s, times 20. One bomb plays both parts.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "conversion", "name": "conversion", "set": 20},
+   {"form": "clock", "tag": "slow motion", "if": ["key:alt", "!standing"], "world": 0.05, "moving": 0.05},
+   {"form": "action", "tag": "slow motion", "if": ["key:alt", "!standing"], "name": "slow motion", "priority": 1, "mutes": {"gravity": 0.05, "air": 0.05}},
+   {"form": "action", "tag": "slow motion", "when": ["release:alt", "land"], "name": "slow motion", "end": true},
+   {"form": "memory", "tag": "bomb", "when": "press:fire", "if": ["!standing"], "name": "bombs", "add": 1, "cooldown": 0.5, "then": ["throw:bomb"]}
+  ],
+  "things": {"bomb": {"speed": 0.6, "aim": {"blend": [[{"of": "view", "flat": true},-1],["up",-0.7]]}, "from": 0.5, "gravity": 0, "fuse": 0.15, "goesOff": ["fuse"], "size": 0.4, "reach": 4, "rules": [{"form": "kick", "tag": "blast", "axis": "blast", "add": "2 * if([key:alt], [mem:conversion], 1)"}]}},
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 1, "set": {"world": 1, "moving": 1}, "why": "Maybe slow motion itself makes you faster."},
+   {"rule": 4, "set": {"cooldown": 2}, "why": "Maybe it takes many bombs."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 0.4, "hands": {"steps": [{"hold": ["alt"], "for": 0.05}, {"hold": ["alt", "fire"], "for": 0.05}, {"hold": ["alt"]}]}, "read": "speed", "take": "most", "expect": [36,44], "control": {"rule": 0, "set": {"set": 1}, "expect": [null,12]}}
+ },
+ {
+  "id": "stasis-launch",
+  "name": "Freeze, load, release",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://github.com/zeldaret/botw/blob/9869105b9f3c3dc1649cad140371211374da28b9/src/KingSystem/Physics/RigidBody/physRigidBodyMotionEntity.cpp"],
+  "plain": "Freeze something, hit it again and again, and let go: all the hits are paid out at once. In the game you freeze a log and ride it. Here you freeze yourself.",
+  "how": "Hold F to freeze (up to 5 seconds), click as often as you can, let go of F. You fly where you look.",
+  "why": "The hits are added up while frozen, and nothing limits the sum.",
+  "note": "From the code: a frozen body keeps its old speed in store, has no gravity and gets it back at the end. The strength of a hit (4 m/s), the 5 seconds and \"no limit\" are my guesses.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "freeze", "when": "press:fire", "if": ["action:frozen"], "name": "stored push", "add": 4, "largest": "none"},
+   {"form": "memory", "tag": "freeze", "when": "press:use", "name": "stored push", "set": 0},
+   {"form": "memory", "tag": "freeze", "when": "press:use", "name": "old speed", "set": "[speed]"},
+   {"form": "action", "tag": "freeze", "when": "press:use", "name": "frozen", "priority": 2, "longest": 5, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "walk": 0, "friction": 0, "jump": 0}},
+   {"form": "kick", "tag": "freeze", "slot": "before move", "if": ["action:frozen"], "parts": [{"axis": "travel", "keep": 0}, {"axis": "up", "keep": 0}]},
+   {"form": "action", "tag": "freeze", "when": "release:use", "name": "frozen", "end": true},
+   {"form": "kick", "tag": "freeze", "when": "end:frozen", "axis": "view", "add": "[mem:stored push] + [mem:old speed]"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 2, "set": {"set": 0}, "why": "Maybe it is the old speed that comes back."},
+   {"rule": 3, "set": {"mutes": {"air": 0, "walk": 0, "friction": 0, "jump": 0, "air cap": 0}}, "why": "Maybe the missing gravity matters."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 1.05, "hands": {"steps": [{"hold": ["use"], "tap": ["fire"], "tapEvery": 6, "for": 1.02}, {}]}, "read": "flat speed", "expect": [35,45], "control": {"rule": 0, "set": {"largest": 4}, "expect": [null,4.5]}}
+ },
+ {
+  "id": "long-jump-attack",
+  "name": "Long jump attack",
+  "game": "The Legend of Zelda: Twilight Princess",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://www.zeldaspeedruns.com/tp/tech/long-jump-attack", "https://www.zeldaspeedruns.com/tp/knowledge/movement-speeds", "https://github.com/zeldaret/tp/blob/main/src/d/actor/d_a_alink_cut.inc"],
+  "plain": "The game works out how fast you must jump to hit your target. If the target is higher than you can jump, it only counts the time you rise. Half the time means twice the speed.",
+  "how": "Look at a wall 5 to 8 metres away, at least a metre up, and click.",
+  "why": "Speed is distance divided by flight time, and the flight time is wrong for high targets.",
+  "note": "Distance counts up to 500 units (5 m), upward speed 27, gravity 3.4: 72 units per tick against 36 for a target on your level. Running is 23.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "memory", "tag": "jump attack", "when": "x:aimed", "name": "aim length", "set": "sqrt(max(0, [distance]^2 - (0.35 * [body height] * cos([view pitch]))^2)) - 0.35 * [body height] * sin([view pitch])"},
+   {"form": "memory", "tag": "jump attack", "when": "x:aimed", "name": "target height", "set": "0.85 * [body height] + [mem:aim length] * sin([view pitch])"},
+   {"form": "memory", "tag": "jump attack", "when": "x:aimed", "name": "flight time", "set": "6.94 t + sqrt(2 * max(0, 81.9 w - [mem:target height]) / 3.4 w/t/t)", "then": ["x:jump attack"]},
+   {"form": "place", "tag": "jump attack", "when": "press:fire", "slot": "jump", "if": ["standing"], "what": "anchor", "to": "aim", "furthest": 8},
+   {"form": "memory", "tag": "jump attack", "when": "press:fire", "slot": "jump", "if": ["standing", "anchored"], "name": "attacks", "add": 1, "then": ["x:aimed"]},
+   {"form": "kick", "tag": "jump attack", "when": "x:jump attack", "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "min(500 w, [mem:aim length] * cos([view pitch])) / [mem:flight time]"}, {"axis": "up", "keep": 0, "add": "27 w/t"}], "then": ["jump"]},
+   {"form": "action", "tag": "jump attack", "when": "x:jump attack", "name": "jump attack", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "jump attack", "slot": "before move", "if": ["action:jump attack"], "measure": "down", "push": "down", "baseBelow": "3.4 w/t/t"},
+   {"form": "place", "tag": "jump attack", "when": "land", "what": "anchor", "to": "nowhere"},
+   {"form": "action", "tag": "jump attack", "when": "land", "name": "jump attack", "end": true}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 7, "set": {"baseBelow": "5 w/t/t"}, "why": "Maybe the light gravity of the attack makes you fast."},
+   {"rule": 5, "set": {"parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "min(500 w, [mem:aim length] * cos([view pitch])) / [mem:flight time]"}, {"axis": "up", "keep": 0, "add": "20 w/t"}]}, "why": "Maybe it is the high jump."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,-6.5], "size": [20,10,1]}], "spawn": [0,0.001,0]}, "seconds": 0.15, "hands": {"steps": [{"until": "standing"}, {"hold": ["fire"]}]}, "expect": [21.3,21.9], "control": {"rule": 2, "set": {"set": "6.94 t + sqrt(2 * 81.9 w / 3.4 w/t/t)"}, "expect": [10.5,11.1]}}
+ },
+ {
+  "id": "iron-boots-backhop",
+  "name": "Iron Boots backhop",
+  "game": "The Legend of Zelda: Twilight Princess",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://www.zeldaspeedruns.com/tp/knowledge/movement-speeds"],
+  "plain": "Heavy boots slow your walk to a crawl, but nobody told the hops. Hop backwards and you are ten times as fast.",
+  "how": "Hold Q for the heavy boots. Walk, then hold S and press Space.",
+  "why": "The weight limit only counts on foot.",
+  "note": "Documented: about 2.5 units per tick on foot and 25 for a backhop. The height of the hop is that of your jump.",
+  "units": {"w": 0.01, "t": 0.0333333333333},
+  "rules": [
+   {"form": "pull", "tag": "heavy boots", "slot": "before move", "if": ["key:swap", "standing"], "measure": "flat", "limit": "2.5 w/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "kick", "tag": "backhop", "when": "jump", "if": ["key:back"], "parts": [{"axis": "facing", "keep": 0, "add": "-25 w/t"}]},
+   {"form": "action", "tag": "backhop", "when": "jump", "if": ["key:back"], "name": "backhop", "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "backhop", "when": "land", "name": "backhop", "end": true}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"limit": "5 w/t"}, "why": "Maybe the boots are just not heavy enough."},
+   {"rule": 2, "set": {"mutes": {}}, "why": "Maybe it is the missing air control."}
+  ],
+  "demo": {"on": "base", "seconds": 0.5, "hands": {"steps": [{"hold": ["back", "swap"], "for": 0.25}, {"hold": ["back", "swap", "jump"]}]}, "expect": [7.4,7.6], "control": {"rule": 0, "set": {"if": ["key:swap"]}, "expect": [null,0.8]}}
+ },
+ {
+  "id": "base-crash",
+  "name": "Crash walking",
+  "game": "Crash Bandicoot",
+  "family": "3D platformer",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/wurlyfox/c1/blob/master/src/gool.c", "https://tasvideos.org/Forum/Posts/317748"],
+  "plain": "Crash stores one speed and a heading. On the ground he turns at once. In the air the heading lags behind your keys, and his speed changes by how well the two agree.",
+  "how": "WASD to walk, Space to jump. Use two keys for diagonals.",
+  "note": "The step is 28 % longer while two direction keys are held, whatever the heading. Walking speed set to 6 m/s; jump height is mine.",
+  "units": {"lim": 6, "t": 0.0333333333333},
+  "rate": 30,
+  "controls": {"forward": "1 lim", "faces": "keys", "turnRate": "0.001 deg"},
+  "body": {"stores": "drive", "half": 0.35, "height": 1.4},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.3, "liftOff": 1},
+   {"form": "hit", "tag": "wall", "stepUp": 0.3},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": 9, "then": ["jump"]},
+   {"form": "memory", "tag": "turn", "when": ["press:forward", "press:back", "press:left", "press:right"], "name": "new keys", "add": 1, "then": ["x:new keys"]},
+   {"form": "memory", "tag": "turn", "slot": "state", "name": "gap", "set": "if([keys pressed], if(abs([drive]) < 0.0001, if([since:x:new keys] < 0.5 t, 180 deg, 0), if([drive] < 0, 180 deg - [keys to travel], [keys to travel])), 0)"},
+   {"form": "memory", "tag": "turn", "slot": "state", "name": "speed before", "set": "[drive]"},
+   {"form": "kick", "tag": "walk", "slot": "accelerate", "if": ["standing", "keys pressed", "[drive] > 0.0006 lim", "[mem:gap] > 90 deg"], "axis": "facing", "keep": 0},
+   {"form": "turn", "tag": "turn", "if": ["standing", "keys pressed"], "what": "facing", "toward": "keys", "share": 1},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "drive", "limit": "1 lim", "baseBelow": "4.17 lim", "baseAbove": "none"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["!keys pressed"], "measure": "drive", "limit": 0, "baseAbove": "if([standing], 4.17 lim, 1.04 lim)", "baseBelow": "none"},
+   {"form": "pull", "tag": "air push", "if": ["!standing", "keys pressed"], "measure": "drive", "limit": "1 lim", "baseBelow": "2.083 lim * cos([mem:gap])"},
+   {"form": "kick", "tag": "air", "slot": "accelerate", "if": ["!standing", "keys pressed", "[mem:gap] >= 175 deg", "[mem:speed before] > 0.0006 lim"], "axis": "facing", "add": "-1.04 lim * [dt]", "floor": 0},
+   {"form": "turn", "tag": "turn", "if": ["!standing", "keys pressed"], "what": "facing", "toward": "keys", "rate": "if([drive] <= 0.0006 lim, 100000 deg, if([mem:gap] < 175 deg, 337.5 deg, 0))"},
+   {"form": "memory", "tag": "diagonal", "slot": "before move", "name": "step length", "set": "if([keys held] > 1.5, 1.277, 1)"},
+   {"form": "kick", "tag": "diagonal", "slot": "before move", "axis": "travel", "keep": "[mem:step length]"},
+   {"form": "kick", "tag": "diagonal", "slot": "timers", "axis": "travel", "keep": "div(1, [mem:step length], 1)"},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "limit": 20, "baseBelow": 25}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [5.9,6.1], "control": {"rule": 9, "set": {"baseBelow": 0}, "expect": [null,0.1]}}
+ },
+ {
+  "id": "zigzag",
+  "name": "Zigzag",
+  "game": "Crash Bandicoot",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/wurlyfox/c1/blob/master/src/gool.c", "https://tasvideos.org/Forum/Posts/317748", "https://tasvideos.org/7798S"],
+  "plain": "Two direction keys at once make every step 28 % longer. In the air your heading turns slowly, so swapping left and right quickly keeps you going straight ahead with the long steps of a diagonal.",
+  "how": "Jump, hold W and swap between A and D as fast as you can.",
+  "why": "The bonus looks at your keys. Your motion follows your heading. Swap fast enough and the two never meet.",
+  "note": "Swapping every tick gives 1.265 times the walking speed, every third tick 1.20, and on the ground, where he turns at once, only 0.90. Measured in the game: 1.25 to 1.28.",
+  "units": {"lim": 6, "t": 0.0333333333333},
+  "replaces": {"diagonal": 0},
+  "rules": [
+   {"form": "memory", "tag": "diagonal", "slot": "before move", "name": "step length", "set": "if([keys held] > 1.5, 1.277, 1)"},
+   {"form": "kick", "tag": "diagonal", "slot": "before move", "axis": "travel", "keep": "[mem:step length]"},
+   {"form": "kick", "tag": "diagonal", "slot": "timers", "axis": "travel", "keep": "div(1, [mem:step length], 1)"}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 2, "set": {"keep": "div(1, [mem:step length], 1) * 0.999"}, "why": "Maybe some of the longer step stays and adds up from tick to tick."},
+   {"rule": 1, "set": {"axis": "facing"}, "why": "Maybe it depends on which direction is made longer."}
+  ],
+  "demo": {"on": "base-crash", "room": "air", "start": {"speed": "1 lim"}, "seconds": 2, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.0333}, {"hold": ["forward", "right"], "for": 0.0333}], "loop": 0}, "read": "along view", "expect": [7.45,7.7], "control": {"rule": 0, "set": {"set": 1}, "expect": [5.8,6.1]}}
+ },
+ {
+  "id": "zipzag",
+  "name": "Zip-zag",
+  "game": "Crash Bandicoot",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://github.com/wurlyfox/c1/blob/master/src/gool.c", "https://tasvideos.org/7798S", "https://tasvideos.org/5556S"],
+  "plain": "In the air, press one diagonal and then the opposite one, again and again. Each swap pushes your speed further below zero, and only the upper end has a limit.",
+  "how": "Jump off something high and swap between W+A and S+D every tick, then hold one direction to travel. Letting go of all keys for one tick wipes it.",
+  "why": "The push is multiplied by the cosine of the angle between heading and keys. Opposite means minus, and below zero the heading jumps to your keys at once, so the next swap is opposite again.",
+  "note": "At most 6.2 walking speeds are stored after 90 ticks of perfect swaps; the demo shows 28 % more, because its last step is a diagonal one. The same mistake as in the superswim.",
+  "needs": ["base-crash"],
+  "units": {"lim": 6, "t": 0.0333333333333},
+  "replaces": {"air push": 0},
+  "rules": [
+   {"form": "pull", "tag": "signed air push", "if": ["!standing", "keys pressed"], "measure": "drive", "limit": "1 lim", "baseBelow": "2.083 lim * cos([mem:gap])"},
+   {"form": "kick", "tag": "speed limit", "slot": "force", "axis": "facing", "floor": "-none", "ceiling": "1 lim"}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "1 lim * cos([mem:gap])"}, "why": "Maybe the push in the air is just too strong."},
+   {"rule": 1, "set": {"ceiling": "2 lim"}, "why": "Maybe the upper limit is what matters."}
+  ],
+  "demo": {"on": "base-crash", "room": "air", "seconds": 3, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.0333}, {"hold": ["back", "right"], "for": 0.0333}], "loop": 0}, "read": "drive", "expect": [-48.5,-46.5], "control": {"rule": 1, "set": {"floor": 0}, "expect": [-0.1,null]}}
+ },
+ {
+  "id": "slide-spin",
+  "name": "Slide and spin",
+  "game": "Crash Bandicoot 2",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://tasvideos.org/Forum/Posts/444682", "https://tasvideos.org/5749S", "https://tasvideos.org/5556S"],
+  "plain": "A slide is fast, but you must wait three ticks before the next one. Spin just before the slide ends: the wait never comes, and the spin is quick too.",
+  "how": "Press Ctrl to slide, click to spin just before the slide ends, slide again when the spin is over.",
+  "why": "The wait belongs to the end of the slide. The spin replaces that end.",
+  "note": "European version, 25 ticks per second: slide 22.53 for 8 ticks, spin 15.02 for 9, on average 18.55. Slides with the wait give 16.4.",
+  "units": {"w": 0.025, "t": 0.04},
+  "rules": [
+   {"form": "action", "tag": "slide", "when": "press:crouch", "if": ["standing", "!action:pause", "!action:spin"], "name": "slide", "priority": 1, "longest": "8 t", "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "kick", "tag": "slide", "slot": "force", "if": ["action:slide"], "axis": "facing", "keep": 0, "add": "22.53 w/t"},
+   {"form": "action", "tag": "pause", "when": "end:slide", "name": "pause", "priority": 1, "longest": "3 t", "mutes": {"walk": 0, "friction": 0}},
+   {"form": "kick", "tag": "pause", "slot": "force", "if": ["action:pause"], "axis": "facing", "keep": 0},
+   {"form": "action", "tag": "spin", "when": "press:fire", "if": ["standing", "!action:pause"], "name": "spin", "priority": 1, "longest": "9 t", "mutes": {"friction": 0, "walk": 0}},
+   {"form": "kick", "tag": "spin", "slot": "force", "if": ["action:spin"], "axis": "facing", "keep": 0, "add": "15.02 w/t"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 5, "set": {"add": "9.6 w/t"}, "why": "Maybe the speed of the spin is all there is to it."},
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being low helps."}
+  ],
+  "demo": {"on": "base", "seconds": 2.72, "hands": {"steps": [{"tap": ["crouch"], "tapEvery": 1, "until": "action:slide"}, {"until": "[since:start:slide] > 7.7 t"}, {"tap": ["fire"], "tapEvery": 1, "until": "action:spin"}, {"until": "!action:spin"}], "loop": 0}, "read": "travelled", "expect": [29.5,32], "control": {"rule": 2, "set": {"when": ["end:slide", "end:spin"]}, "expect": [25,28.5]}}
+ },
+ {
+  "id": "cruise-boost",
+  "name": "Cruise boost",
+  "game": "SpongeBob SquarePants: Battle for Bikini Bottom",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://github.com/bfbbdecomp/bfbb/blob/master/src/SB/Game/zEntPlayer.cpp", "https://tasvideos.org/Forum/Posts/503309", "https://tasvideos.org/GameResources/GC/SpongeBobSquarepantsBattleForBikiniBottom"],
+  "plain": "Starting a bowl reads how far you moved in the last tick and makes that your speed. Running is added on top afterwards. So each new bowl counts your running once more: 7, 14, 21, 28.",
+  "how": "Run with W and press F again and again. S ends it.",
+  "why": "The measured distance already contains your running, and running is then added again. There is a smallest speed but no largest.",
+  "note": "The reading of the distance and the missing limit are in the code. That the ground does not brake you while the bowl goes on, and that it never ends, is a conclusion: that part has not been rebuilt. In the game both buttons must be pressed in the same tick.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "bowl", "when": "press:use", "axis": "facing", "keep": 0, "add": "max(0.1, [real speed])", "then": ["x:bowl"]},
+   {"form": "action", "tag": "bowl", "when": "x:bowl", "name": "bowling", "priority": 1, "mutes": {"friction": 0, "walk": 0, "air": 0, "air cap": 0}},
+   {"form": "kick", "tag": "running on top", "slot": "before move", "if": ["action:bowling", "keys pressed"], "axis": "keys", "add": 7},
+   {"form": "kick", "tag": "running on top", "slot": "after move", "if": ["action:bowling", "keys pressed"], "axis": "keys", "add": -7},
+   {"form": "action", "tag": "bowl", "when": ["press:back", "wall"], "name": "bowling", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 1, "set": {"mutes": {"friction": 0, "air": 0, "air cap": 0}}, "why": "Maybe walking still speeds you up."},
+   {"rule": 0, "set": {"add": "[real speed]"}, "why": "Maybe the smallest speed is what adds up."}
+  ],
+  "demo": {"on": "base", "seconds": 1.5, "hands": {"steps": [{"hold": ["forward"], "for": 0.5}, {"hold": ["forward", "use"], "for": 0.1}, {"hold": ["forward"], "for": 0.1}, {"hold": ["forward", "use"], "for": 0.1}, {"hold": ["forward"], "for": 0.1}, {"hold": ["forward", "use"], "for": 0.1}, {"hold": ["forward"], "for": 0.1}, {"hold": ["forward", "use"], "for": 0.1}, {"hold": ["forward"]}]}, "expect": [27.5,28.5], "control": {"rule": 0, "set": {"add": "max(0.1, [flat speed])"}, "expect": [null,7.5]}}
+ },
+ {
+  "id": "hyper-jump",
+  "name": "Hyper jump",
+  "game": "SpongeBob SquarePants: Battle for Bikini Bottom",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://tasvideos.org/GameResources/GC/SpongeBobSquarepantsBattleForBikiniBottom"],
+  "plain": "Jump while you are faster than running, and the extra speed throws you up. After a cruise boost you fly over houses.",
+  "how": "Get faster than you can run (cruise boost), then press Space.",
+  "why": "Only the effect is known: more speed, more height. The code that starts a jump does not even look at your speed, so the real cause is somewhere else.",
+  "note": "My stand-in: half of the speed above 7 becomes height and is taken from your run.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "hyper jump", "when": "jump", "parts": [{"axis": "up", "add": "0.5 * max(0, [flat speed before] - 7)"}, {"axis": "travel", "add": "-0.5 * max(0, [flat speed before] - 7)"}]}
+  ],
+  "demo": {"on": "base", "with": ["cruise-boost"], "start": {"speed": 7}, "seconds": 2.4, "hands": {"steps": [{"hold": ["forward"], "for": 0.1}, {"hold": ["forward", "use"], "for": 0.05}, {"hold": ["forward"], "for": 0.05}, {"hold": ["forward", "use"], "for": 0.05}, {"hold": ["forward"], "for": 0.05}, {"hold": ["forward", "use"], "for": 0.05}, {"hold": ["forward"], "for": 0.05}, {"hold": ["forward", "use"], "for": 0.05}, {"hold": ["forward"], "for": 0.05}, {"hold": ["forward", "jump"]}]}, "read": "height", "take": "most", "expect": [7,8], "control": {"rule": 0, "set": {"strength": 0}, "expect": [null,1.3]}}
+ },
+ {
+  "id": "spindash-recharge",
+  "name": "Spin dash, charged again",
+  "game": "Sonic Adventure DX",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://github.com/LuckyLuke00/sadx-decomp/blob/a4bd11f69fc4a668ff96b9ec5a80abdd14fd4be7/src/figure/sonic/sonic.c", "https://tasvideos.org/4078S"],
+  "plain": "A new charge starts from the speed you already have. So start one while you roll, and you are back at full speed before the roll has slowed you.",
+  "how": "Hold the mouse button to charge, let go to dash, then tap it again and again.",
+  "why": "The charge never starts from zero, so the slowing of the roll never adds up.",
+  "note": "That a charge starts at your speed, at least 2, is in the code. The gain of 0.4 per tick, the limit of 10 and the loss of 0.8 % per tick come from fan re-creations. One unit is set to 5 cm.",
+  "units": {"w": 0.05, "t": 0.0166666666667},
+  "rules": [
+   {"form": "memory", "tag": "charge", "when": "press:fire", "if": ["standing"], "name": "charge", "set": "max(2 w/t, [flat speed])", "then": ["x:charging"]},
+   {"form": "memory", "tag": "charge", "if": ["key:fire"], "name": "charge", "fill": "0.4 w/t/t", "largest": "10 w/t"},
+   {"form": "kick", "tag": "dash", "when": "release:fire", "if": ["standing"], "axis": "facing", "keep": 0, "add": "[mem:charge]"},
+   {"form": "action", "tag": "roll", "when": "x:charging", "name": "roll", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "roll", "slot": "friction", "if": ["standing", "action:roll"], "measure": "flat", "limit": 0, "shareAbove": "0.008 / t", "verticalChanges": 0},
+   {"form": "action", "tag": "roll", "if": ["action:roll", "!key:fire", "[flat speed] < 2 w/t"], "name": "roll", "end": true},
+   {"form": "action", "tag": "roll", "when": "jump", "name": "roll", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"fill": "0.2 w/t/t"}, "why": "Maybe it simply charges very fast."},
+   {"rule": 3, "set": {"height": 1}, "why": "Maybe being a ball matters."}
+  ],
+  "demo": {"on": "base", "seconds": 2.4, "hands": {"steps": [{"hold": ["fire"], "for": 0.4}, {"for": 0.0333}, {"hold": ["fire"], "for": 0.0333}], "loop": 1}, "expect": [28.5,30.1], "control": {"rule": 0, "set": {"set": "2 w/t"}, "expect": [null,12]}}
+ },
+ {
+  "id": "kick-swap",
+  "name": "Kick, swap, kick",
+  "game": "Sonic Heroes",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://tasvideos.org/6646S"],
+  "plain": "Each kick adds speed, then you must wait half a second. Swap to your team mate and back, and the wait is forgotten.",
+  "how": "Click to kick, press Q, click, press Q ...",
+  "why": "The waiting time is stored in the character, and swapping clears it.",
+  "note": "The wait of 32 ticks and the reset are documented. How much a kick adds (1 per tick) and how fast you slow down (0.1) are my guesses. One unit is set to 5 cm.",
+  "units": {"w": 0.05, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "kick", "when": "press:fire", "if": ["standing"], "axis": "facing", "add": "1 w/t", "cooldown": "32 t", "reset": ["press:swap"], "then": ["x:kick"]},
+   {"form": "action", "tag": "kick", "when": "x:kick", "name": "kicking", "priority": 1, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "slowing", "slot": "friction", "if": ["standing", "action:kicking"], "measure": "flat", "limit": 0, "baseAbove": "0.1 w/t/t", "verticalChanges": 0},
+   {"form": "action", "tag": "kick", "if": ["action:kicking", "[flat speed] < 3", "[since:x:kick] > 0.1"], "name": "kicking", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 2, "set": {"baseAbove": "0.2 w/t/t"}, "why": "Maybe you just do not slow down enough."},
+   {"rule": 0, "set": {"add": "0.5 w/t"}, "why": "Maybe the kick is too strong."}
+  ],
+  "demo": {"on": "base", "seconds": 2, "hands": {"steps": [{"hold": ["fire"], "for": 0.0333}, {"hold": ["swap"], "for": 0.0333}], "loop": 0}, "expect": [50,56], "control": {"rule": 0, "set": {"reset": []}, "expect": [null,6]}}
+ },
+ {
+  "id": "light-dash-cancel",
+  "name": "Light dash, cancelled",
+  "game": "Sonic Heroes",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://tasvideos.org/6646S"],
+  "plain": "The dash along a row of rings sets your speed to 15, three times a jump dash. Swap to a team mate in the middle and the dash is over, but nobody takes the speed back.",
+  "how": "Jump, click to dash, press Q before it ends.",
+  "why": "Slowing down is the last act of the dash. If the dash is cut off, it never happens.",
+  "note": "Documented: 15 is set at once and kept by swapping; a jump dash has 5. How long the dash lasts (0.5 s) is my guess, and rings are not needed here.",
+  "units": {"w": 0.05, "t": 0.0166666666667},
+  "rules": [
+   {"form": "kick", "tag": "light dash", "when": "press:fire", "if": ["!standing"], "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "15 w/t"}, {"axis": "up", "keep": 0}], "then": ["x:light dash"]},
+   {"form": "action", "tag": "light dash", "when": "x:light dash", "name": "light dash", "priority": 1, "longest": 0.5, "mutes": {"gravity": 0, "air": 0}},
+   {"form": "kick", "tag": "light dash", "when": "end:light dash", "if": ["[since:x:cut off] > 0.01"], "axis": "facing", "ceiling": "5 w/t"},
+   {"form": "action", "tag": "light dash", "when": "x:cut off", "name": "light dash", "end": true},
+   {"form": "memory", "tag": "light dash", "when": "press:swap", "name": "swaps", "add": 1, "then": ["x:cut off"]}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"mutes": {"air": 0}}, "why": "Maybe it is the missing gravity."},
+   {"rule": 1, "set": {"longest": 0.25}, "why": "Maybe it is about how long the dash lasts."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 1.5, "hands": {"steps": [{"hold": ["fire"], "for": 0.2}, {"hold": ["swap"]}]}, "expect": [44.5,45.5], "control": {"rule": 2, "set": {"if": []}, "expect": [null,15.1]}}
+ },
+ {
+  "id": "bullet-jump",
+  "name": "Bullet jump and aim glide",
+  "game": "Warframe",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://wiki.warframe.com/w/Maneuvers", "https://wiki.warframe.com/w/Aim_Glide"],
+  "plain": "Crouch and jump: you shoot off to where you look. Aim in the air and you float for up to three seconds.",
+  "how": "Hold Ctrl, look up a little, press Space. Hold the right mouse button in the air to float.",
+  "why": "A designed move: one free launch, paid back when you touch the ground or a wall.",
+  "note": "Documented: 14.5 m/s toward the crosshair, 3 seconds of floating. How much slide speed is added (half) and how light you are while floating (20 %) are my guesses.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "bullet jump", "when": "press:jump", "slot": "jump", "if": ["key:crouch"], "uses": 1, "refill": ["land", "wall"], "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0}, {"axis": "up", "keep": 0}, {"axis": "view", "add": "14.5 + 0.5 * [flat speed before]"}]},
+   {"form": "action", "tag": "aim glide", "when": "press:alt", "if": ["!standing"], "name": "aim glide", "priority": 1, "longest": 3, "mutes": {"gravity": 0.2}},
+   {"form": "action", "tag": "aim glide", "when": ["release:alt", "land"], "name": "aim glide", "end": true}
+  ],
+  "demo": {"on": "base", "seconds": 0.4, "hands": {"steps": [{"until": "standing", "pitch": "30 deg"}, {"hold": ["crouch", "jump"], "pitch": "30 deg"}]}, "read": "speed", "take": "most", "expect": [14.3,14.6], "control": {"off": true, "expect": [null,7]}}
+ },
+ {
+  "id": "dive-boost",
+  "name": "Dive boost",
+  "game": "A Hat in Time",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://ahatintime.wiki.gg/wiki/Movement"],
+  "plain": "Dive, and cancel the dive the moment you touch the ground: you shoot forward. Do it again and again and you beat the running shoes.",
+  "how": "Jump, click to dive, press Space right after landing, click again.",
+  "why": "The cancel gives a push every time, and you never stay on the ground long enough to be slowed.",
+  "note": "The wiki gives no numbers. Mine: dive 9 m/s, push 1 m/s, a window of 0.1 s, a hop of 4 m/s. On a slope the game also keeps the speed of the slide.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "dive", "when": "press:fire", "if": ["!standing", "!action:dive"], "axis": "facing", "floor": 9, "then": ["x:dive"]},
+   {"form": "action", "tag": "dive", "when": "x:dive", "name": "dive", "priority": 1, "mutes": {"friction": 0, "walk": 0, "jump": 0}},
+   {"form": "kick", "tag": "dive boost", "when": "press:jump", "if": ["standing", "action:dive", "[since:land] < 0.1"], "parts": [{"axis": "facing", "add": 1}, {"axis": "up", "keep": 0, "add": 4}], "then": ["jump", "x:cancel"]},
+   {"form": "action", "tag": "dive", "when": "x:cancel", "slot": "end", "name": "dive", "end": true},
+   {"form": "action", "tag": "dive", "if": ["standing", "action:dive", "[since:land] > 0.1", "[since:x:dive] > 0.1"], "name": "dive", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"floor": 7.5}, "why": "Maybe the dive itself is that fast."},
+   {"rule": 2, "set": {"parts": [{"axis": "facing", "add": 1}, {"axis": "up", "keep": 0, "add": 3}]}, "why": "Maybe it is the hop."}
+  ],
+  "demo": {"on": "base", "seconds": 4, "hands": {"steps": [{"hold": ["forward", "jump"], "for": 0.1}, {"hold": ["forward", "fire"], "until": "standing"}, {"hold": ["forward", "jump"], "for": 0.05}], "loop": 1}, "expect": [15,20], "control": {"rule": 2, "set": {"parts": [{"axis": "facing", "add": 0}, {"axis": "up", "keep": 0, "add": 4}]}, "expect": [null,10]}}
+ },
+ {
+  "id": "speed-zoomer",
+  "name": "Speed Zoomer",
+  "game": "Jak 3",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://wiki.jakspeedruns.com/Speed_Zoomer", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak3/levels/factory/car/hvehicle-physics.gc", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak3/levels/city/traffic/vehicle/bike.gc"],
+  "plain": "The speed limiter does not look at a limit. It takes back a share of whatever pushed you this tick, and the share grows with speed. Above 71 m/s it takes back more than all of it: air resistance then pushes you forward.",
+  "how": "Jump and hold the right mouse button: you sit on a hover bike. Click quickly; each click gives 10 m/s, like a shot at the frozen bike. Stop above 90 m/s and watch.",
+  "why": "The share is 0.75 x root of (speed / 40). Beyond 100 % the brake is turned into an engine that gets stronger with speed.",
+  "note": "The limiter is taken from the code. The air resistance (0.004 x speed squared) is a rounded stand-in; in my model of the real one, the bike runs away sideways from about 107 m/s and forward from about 225. That model is mine, not a measurement.",
+  "units": {},
+  "rules": [
+   {"form": "pull", "tag": "air resistance", "slot": "accelerate", "if": ["action:hover bike"], "measure": "flat", "limit": 0, "drag": 0.004, "verticalChanges": 0},
+   {"form": "kick", "tag": "limiter", "slot": "accelerate", "if": ["action:hover bike"], "axis": {"of": "old motion", "flat": true}, "add": "-[push so far] * 0.75 * sqrt([flat speed before] / 40)"},
+   {"form": "kick", "tag": "shot", "when": "press:fire", "if": ["action:hover bike"], "axis": "facing", "add": 10},
+   {"form": "action", "tag": "hover bike", "when": "press:alt", "name": "hover bike", "priority": 1, "mutes": {"gravity": 0, "air": 0, "walk": 0, "friction": 0, "jump": 0}},
+   {"form": "kick", "tag": "hover bike", "when": "press:alt", "axis": "up", "keep": 0},
+   {"form": "action", "tag": "hover bike", "when": "release:alt", "name": "hover bike", "end": true}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 3, "set": {"mutes": {"air": 0, "walk": 0, "friction": 0, "jump": 0}}, "why": "Maybe it is the missing gravity."},
+   {"rule": 0, "set": {"drag": 0.002}, "why": "Maybe there is just too little air resistance; then even less should make it faster still."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 90}, "seconds": 6, "hands": {"steps": [{"hold": ["alt"]}]}, "expect": [280,302], "control": {"rule": 1, "set": {"add": "-[push so far] * min(1, 0.75 * sqrt([flat speed before] / 40))"}, "expect": [null,90.1]}}
+ },
+ {
+  "id": "hover-climb",
+  "name": "Hoverboard climb",
+  "game": "Jak II",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://wiki.jakspeedruns.com/Jetboard", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/board/board-states.gc", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/target.gc"],
+  "plain": "Each board trick is a small jump on top of your rise, and it may be used once per flight. But ending the old trick wipes the \"already used\" mark, so tricks cut off by tricks lift you for ever.",
+  "how": "Jump, press the right mouse button (side trick), then click again and again, at most 0.3 seconds apart, while you still rise.",
+  "why": "The mark is set first, and then the clean-up of the old trick deletes it. The jumps are sized for the normal gravity of 60, but tricks fly with 36.",
+  "note": "Numbers from the code: up speed = root of (old squared + 108) + 0.5, only while rising, at least 0.05 s apart. The climb of 8.4 m/s with a trick every 0.2 s comes from my model. How long a trick lasts by itself (0.6 s) is my guess; ending by itself stops your rise.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "trick", "when": "press:fire", "if": ["!standing", "[up speed] > 0"], "uses": 1, "refill": ["land", "end:side trick", "end:trick"], "cooldown": 0.05, "axis": "up", "keep": 0, "add": "sqrt([up speed]^2 + 2 * 60 * 0.9) + 0.5", "then": ["x:trick"]},
+   {"form": "action", "tag": "trick", "when": "x:trick", "name": "trick", "end": true},
+   {"form": "action", "tag": "trick", "when": "x:trick", "name": "trick", "priority": 1, "longest": 0.6, "mutes": {"gravity": 0}},
+   {"form": "action", "tag": "trick", "when": "press:alt", "if": ["!standing", "[up speed] > 0"], "name": "side trick", "priority": 1, "longest": 0.6, "mutes": {"gravity": 0}},
+   {"form": "pull", "tag": "trick gravity", "slot": "before move", "if": [["action:side trick", "action:trick"]], "measure": "down", "push": "down", "baseBelow": 36},
+   {"form": "action", "tag": "trick", "when": "land", "name": "trick", "end": true},
+   {"form": "kick", "tag": "trick", "when": "end:trick", "if": ["[since:x:trick] > 0.59"], "axis": "up", "ceiling": 0}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 4, "set": {"baseBelow": 60}, "why": "Maybe the light gravity of a trick carries you."},
+   {"rule": 0, "set": {"cooldown": 0.15}, "why": "Maybe it is only about clicking fast."}
+  ],
+  "demo": {"on": "base", "seconds": 3, "hands": {"steps": [{"until": "standing"}, {"hold": ["jump"], "for": 0.05}, {"hold": ["alt"], "for": 0.05}, {"hold": ["fire"], "for": 0.1}, {"for": 0.1}], "loop": 3}, "read": "height", "expect": [22,26], "control": {"rule": 0, "set": {"refill": ["land"]}, "expect": [null,3]}}
+ },
+ {
+  "id": "boosted-uppercut",
+  "name": "Slippery edges",
+  "game": "Jak and Daxter",
+  "family": "3D platformer",
+  "badge": "source code",
+  "sources": ["https://wiki.jakspeedruns.com/Boosted_Uppercut", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc"],
+  "plain": "On the very edge of a ledge the floor counts as \"edge\", with a fifth of the friction of stone. Attack there and you keep your speed for the jump.",
+  "how": "Run along the edge of a wall or kerb and click, then press Space.",
+  "why": "Friction is chosen by what is under your foot, and an edge has nearly the friction of ice.",
+  "note": "Friction in the code: stone 37.5, edge 7.5, ice 5.8 m/s per second; running is 10 m/s. The attack is a plain stop of 0.3 s here; \"edge\" means less than half of your foot has ground.",
+  "units": {},
+  "rules": [
+   {"form": "pull", "tag": "edge friction", "slot": "friction", "if": ["standing", "action:attack"], "measure": "flat", "limit": 0, "baseAbove": "if([on:ice], 5.8, if([support] < 0.5, 7.5, 37.5))", "verticalChanges": 0},
+   {"form": "action", "tag": "attack", "when": "press:fire", "if": ["standing"], "name": "attack", "priority": 1, "longest": 0.3, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "attack", "when": "jump", "name": "attack", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"longest": 0.5}, "why": "Maybe it is about how long the attack lasts."},
+   {"rule": 1, "set": {"mutes": {"walk": 0}}, "why": "Maybe the attack itself has no friction."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-0.5,-20], "size": [0.2,1,80]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 0.2584, "hands": {"steps": [{"hold": ["forward", "sprint"], "until": "standing"}, {"hold": ["fire"]}]}, "expect": [7.9,8.4], "control": {"rule": 0, "set": {"baseAbove": 37.5}, "expect": [null,1]}}
+ },
+ {
+  "id": "zoom-walk",
+  "name": "Zoom walk",
+  "game": "Jak and Daxter",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://wiki.jakspeedruns.com/Zoom_Walk"],
+  "plain": "Looking through the eyes of Jak makes the game believe that he stands. Tap the button again and again and you walk on air.",
+  "how": "Walk off a ledge and tap the right mouse button about four times a second.",
+  "why": "A camera button writes \"standing\", although nothing is under your feet.",
+  "note": "Documented: one tap lasts 14 to 15 ticks (60 per second assumed), and you sink slowly between taps.",
+  "units": {"t": 0.0166666666667},
+  "rules": [
+   {"form": "action", "tag": "first person", "when": "press:alt", "name": "first person", "end": true},
+   {"form": "action", "tag": "first person", "when": "press:alt", "name": "first person", "priority": 1, "longest": "15 t", "standing": "always", "mutes": {"jump": 0}},
+   {"form": "kick", "tag": "first person", "when": "start:first person", "axis": "up", "keep": 0}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"keep": 1}, "why": "Maybe wiping the fall is all it does."},
+   {"rule": 1, "set": {"mutes": {}}, "why": "Maybe it is a hidden jump."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 2, "hands": {"steps": [{"hold": ["forward", "alt"], "for": 0.0333}, {"hold": ["forward"], "for": 0.2333}], "loop": 0}, "read": "height", "expect": [3998,4000], "control": {"rule": 1, "set": {"standing": "as measured"}, "expect": [null,3995]}}
+ },
+ {
+  "id": "vehicle-fling",
+  "name": "Vehicle fling",
+  "game": "Jak II",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://wiki.jakspeedruns.com/Vehicle_Fling"],
+  "plain": "Flying cars keep one of two heights. Switch to the high one and the car shoots up. Jump out in that moment and you keep the speed.",
+  "how": "Hold the right mouse button to hover, press and hold F for the high lane, and press Space while you rise.",
+  "why": "You inherit the motion of the car, however fast its spring pulls it.",
+  "note": "The wiki explains the trick but gives no numbers. The heights (0.6 and 3 m) and the spring are mine.",
+  "units": {},
+  "rules": [
+   {"form": "spring", "tag": "hover", "if": ["action:hover car"], "target": "height", "rest": "if([key:use], 3, 0.6)", "stiffness": 80, "damping": 4},
+   {"form": "action", "tag": "hover", "when": "press:alt", "name": "hover car", "priority": 1, "mutes": {"gravity": 0, "jump": 0}},
+   {"form": "action", "tag": "hover", "when": "release:alt", "name": "hover car", "end": true},
+   {"form": "kick", "tag": "jump out", "when": "press:jump", "if": ["action:hover car"], "axis": "up", "add": 6.8, "then": ["x:jump out"]},
+   {"form": "action", "tag": "hover", "when": "x:jump out", "slot": "end", "name": "hover car", "end": true}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 3, "set": {"add": 5}, "why": "Maybe it is just a strong jump."},
+   {"rule": 0, "set": {"damping": 8}, "why": "Maybe the spring is just not damped enough."}
+  ],
+  "demo": {"on": "base", "seconds": 2.6, "hands": {"steps": [{"hold": ["alt"], "for": 1.2}, {"hold": ["alt", "use"], "for": 0.15}, {"hold": ["alt", "use", "jump"], "for": 0.05}, {}]}, "read": "height", "take": "most", "expect": [12,16], "control": {"rule": 0, "set": {"rest": 0.6}, "expect": [null,3.5]}}
+ },
+ {
+  "id": "shove-into-speed",
+  "name": "Shove into speed",
+  "game": "Spyro: Year of the Dragon",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://tasvideos.org/7871S", "https://tasvideos.org/6561S", "https://tasvideos.org/4456S"],
+  "plain": "Something shoves you out of itself: a jump in position, one tick long. Change what you do in that very tick and the game takes the jump for your running speed.",
+  "how": "Get squeezed out of a solid (or let one move into you) and press Shift in the same moment to charge.",
+  "why": "The new action asks \"how far did you move last tick?\" and nobody asks why.",
+  "note": "The cause is documented by the authors of tool-assisted runs, not checked in the code. The numbers are mine: 30 ticks per second, a charge of 10 m/s, and a charge that does not slow down.",
+  "units": {},
+  "rate": 30,
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "spring", "tag": "shove", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 1, "keep": 0, "sum": 1},
+   {"form": "kick", "tag": "charge", "when": "press:sprint", "slot": "timers", "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "max(10, [real speed])"}], "then": ["x:charge"]},
+   {"form": "action", "tag": "charge", "when": "x:charge", "name": "charge", "priority": 1, "mutes": {"friction": 0, "walk": 0, "air": 0}},
+   {"form": "action", "tag": "charge", "when": ["release:sprint", "wall"], "name": "charge", "end": true}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 1, "set": {"parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "max(5, [real speed])"}]}, "why": "Maybe a charge is simply that fast."},
+   {"rule": 2, "set": {"mutes": {"friction": 0, "walk": 0}}, "why": "Maybe it is only that a charge does not slow down."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,1,1.4], "size": [6,2,2]}], "spawn": [0,0.001,1]}, "seconds": 0.5, "hands": {"steps": [{"for": 0.0333}, {"hold": ["sprint"]}]}, "expect": [29,31], "control": {"rule": 1, "set": {"parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": "max(10, [flat speed])"}]}, "expect": [9.9,10.1]}}
+ },
+ {
+  "id": "moonkick",
+  "name": "Moonkick",
+  "game": "Donkey Kong 64",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://tasvideos.org/Forum/Posts/508252"],
+  "plain": "An attack in the air makes you light for a moment. Cut it off early and nobody makes you heavy again until you land.",
+  "how": "Jump, click to kick, press Ctrl at once.",
+  "why": "The normal weight comes back in the last act of the kick, and that act is skipped.",
+  "note": "The leftover lightness is documented, and that you may fly at 140 instead of 70 afterwards. How light you are (40 %) is my guess, and the speed is left out.",
+  "units": {},
+  "rules": [
+   {"form": "action", "tag": "air kick", "when": "press:fire", "if": ["!standing"], "name": "air kick", "priority": 1, "longest": 0.4, "mutes": {"gravity": 0.4}},
+   {"form": "action", "tag": "moonkick", "when": "press:crouch", "if": ["action:air kick"], "name": "moonkick", "priority": 2, "mutes": {"gravity": 0.4}},
+   {"form": "action", "tag": "moonkick", "when": "land", "name": "moonkick", "end": true},
+   {"form": "action", "tag": "air kick", "when": "land", "name": "air kick", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"longest": 0.2}, "why": "Maybe the kick itself lasts long enough."},
+   {"rule": 0, "set": {"mutes": {"gravity": 0.7}}, "why": "Maybe the kick alone makes you light enough."}
+  ],
+  "demo": {"on": "base", "seconds": 1.4, "hands": {"steps": [{"until": "standing"}, {"hold": ["jump"], "for": 0.05}, {"hold": ["fire"], "for": 0.05}, {"hold": ["crouch"]}]}, "read": "height", "take": "most", "expect": [2.3,3], "control": {"rule": 1, "set": {"mutes": {}}, "expect": [null,1.9]}}
+ },
+ {
+  "id": "lag-travel",
+  "name": "Lag travel",
+  "game": "Donkey Kong 64",
+  "family": "3D platformer",
+  "badge": "documented",
+  "sources": ["https://tasvideos.org/Forum/Posts/508252"],
+  "plain": "When the game cannot keep up, it makes one long step instead of several short ones. Make it lag on purpose and a single step carries you through a wall.",
+  "how": "Press F (four exploding oranges: the game now skips 4 pictures), then roll at a wall with E.",
+  "why": "Only the end of a step is checked, and lag makes the step longer.",
+  "note": "Documented: step = 1/6 x size x speed x (lost pictures + 1), with a speed of 192.92 for the roll. In this game objects do not cost time, so F simply sets the lag. How long the roll lasts is my guess, and one unit is set to 1.2 cm.",
+  "units": {"w": 0.012, "t": 0.0333333333333},
+  "rate": 30,
+  "rules": [
+   {"form": "memory", "tag": "lag", "when": "press:use", "name": "lag", "set": 4},
+   {"form": "memory", "tag": "lag", "name": "picture", "set": "if([mem:picture] >= [mem:lag], 0, [mem:picture] + 1)"},
+   {"form": "clock", "tag": "lag", "moving": "if([mem:picture] < 0.5, [mem:lag] + 1, 0)"},
+   {"form": "hit", "tag": "end points", "collide": "end point only"},
+   {"form": "kick", "tag": "roll", "when": "press:dash", "if": ["standing"], "axis": "facing", "keep": 0, "add": "192.92 / 6 * 1 w/t", "then": ["x:roll"]},
+   {"form": "action", "tag": "roll", "when": "x:roll", "name": "roll", "priority": 1, "longest": 1, "mutes": {"friction": 0, "walk": 0}}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 4, "set": {"add": "150 / 6 * 1 w/t"}, "why": "Maybe the roll is just very fast."},
+   {"rule": 5, "set": {"longest": 0.7}, "why": "Maybe it depends on how long you roll."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,-6], "size": [40,10,1]}], "spawn": [0,0.001,0]}, "seconds": 0.9, "hands": {"steps": [{"hold": ["use"], "for": 0.0333}, {"hold": ["dash"]}]}, "read": "travelled", "expect": [8.5,11], "control": {"rule": 0, "set": {"set": 0}, "expect": [null,5.5]}}
+ },
+ {
+  "id": "ultra-jump",
+  "name": "Skid jump",
+  "game": "Pseudoregalia",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://pseudo-speed.run/index.php/Ultra_Jump", "https://pseudo-speed.run/index.php/Skids_and_Skid_Jumps"],
+  "plain": "Turn round at full speed and jump in the same moment: the faster you were, the higher you go.",
+  "how": "Run with Shift and W, then press S and Space together.",
+  "why": "The height is read from your speed before the turn has used it up.",
+  "note": "Documented: about 790 to 830 (7.9 to 8.3 m/s) gives the full height. How high that is, is my guess: twice the take-off speed of a jump.",
+  "units": {"uu": 0.01},
+  "rules": [
+   {"form": "kick", "tag": "skid jump", "when": "jump", "if": ["[keys to travel] > 120 deg"], "axis": "up", "keep": 0, "add": "curve([flat speed before], 0, 6.8, 790 uu, 13.6)"}
+  ],
+  "demo": {"on": "base", "seconds": 1.3, "hands": {"steps": [{"hold": ["forward", "sprint"], "for": 0.4}, {"hold": ["back", "jump"]}]}, "read": "height", "take": "most", "expect": [4.4,4.8], "control": {"rule": 0, "set": {"add": 6.8}, "expect": [null,1.3]}}
+ },
+ {
+  "id": "infinite-speed-ball",
+  "name": "Infinite speed",
+  "game": "Metroid Prime",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://metroid2002.com/techniques_infinite_speed.php", "https://wiki.metroidprime.run/index.php?title=Infinite_Speed"],
+  "plain": "Wedge the ball between a box and a wall so that it cannot move, and keep pushing. The ball stands still while its stored speed grows without end.",
+  "how": "Hold Ctrl to be a ball and roll against a wall with W. Wait.",
+  "why": "Here: rolling resistance is worked out from the distance you really moved, and that is zero. So nothing works against the push.",
+  "note": "Documented: the ball stands still, the stored speed keeps growing, and it takes about a minute. The exact cause is still being studied, so the resistance and all numbers are mine. In the game the number even breaks in the end.",
+  "units": {},
+  "rules": [
+   {"form": "pull", "tag": "rolling resistance", "slot": "friction", "if": ["action:ball"], "measure": "flat", "limit": 0, "baseAbove": "1.2 * [real speed]", "verticalChanges": 0},
+   {"form": "pull", "tag": "rolling", "if": ["action:ball", "keys pressed"], "measure": "keys", "push": "keys", "baseBelow": 12},
+   {"form": "hit", "tag": "ball", "where": "wall", "if": ["action:ball"], "givenBack": 1, "oldWay": 1, "blocked": "stay"},
+   {"form": "action", "tag": "ball", "if": ["key:crouch"], "name": "ball", "priority": 1, "height": 0.5, "mutes": {"friction": 0, "walk": 0, "air": 0}},
+   {"form": "action", "tag": "ball", "when": "release:crouch", "name": "ball", "end": true}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 1, "set": {"baseBelow": 6}, "why": "Maybe the push is just too strong."},
+   {"rule": 3, "set": {"height": 1}, "why": "Maybe being small matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,-4], "size": [40,10,1]}], "spawn": [0,0.001,0]}, "seconds": 5, "hands": {"steps": [{"hold": ["crouch", "forward"]}]}, "expect": [50,60], "control": {"rule": 0, "set": {"baseAbove": "1.2 * [flat speed]"}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "floaty-jump",
+  "name": "Floaty jump",
+  "game": "Metroid Prime",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://wiki.metroidprime.run/index.php?title=Floaty_Jump"],
+  "plain": "Water adds one to a counter when you enter and takes one away when you leave. If the water itself disappears while you are in it, nobody takes the one away, and you jump on dry land as if you were in water.",
+  "how": "In water, hold F (the room with the water is thrown away), walk out, then jump.",
+  "why": "The game never asks \"is there water here?\", it only counts messages, and one message is missing.",
+  "note": "The counter from 0 to 3 is documented. How light you are in water (30 %) is my guess, and F stands in for leaving the map.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "water counter", "when": "enter:water", "name": "water", "set": "if([mem:water] > 2.5, 0, [mem:water] + 1)"},
+   {"form": "memory", "tag": "water counter", "when": "leave:water", "if": ["!key:use"], "name": "water", "set": "max(0, [mem:water] - 1)"},
+   {"form": "pull", "tag": "water lift", "slot": "before move", "if": ["[mem:water] > 0.5", "!standing"], "measure": "up", "push": "up", "baseBelow": 14}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"baseBelow": 10}, "why": "Maybe the water is simply too light."},
+   {"rule": 0, "set": {"set": "[mem:water] + 1"}, "why": "Maybe the counter has no upper end."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,1,0], "size": [4,2,4], "zone": true, "tags": ["water"]}], "spawn": [0,0.001,0]}, "seconds": 3, "hands": {"steps": [{"hold": ["forward", "use"], "for": 1}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [3.6,4.1], "control": {"rule": 1, "set": {"if": []}, "expect": [null,1.3]}}
+ },
+ {
+  "id": "homing-dash",
+  "name": "Homing dash",
+  "game": "Sonic Frontiers",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://sites.google.com/view/starfallshrine/movement/magdash", "https://sites.google.com/view/starfallshrine/movement/slingshot"],
+  "plain": "A homing attack flies fast and stops at its target. Boost away before it stops, and you keep the speed.",
+  "how": "Jump, click, and press E before the attack ends.",
+  "why": "Nobody has published the cause. Here the stop at the end of the attack is skipped.",
+  "note": "A guess that shows the idea. All numbers are mine; the guides give none.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "homing attack", "when": "press:fire", "if": ["!standing"], "parts": [{"axis": "side", "keep": 0}, {"axis": "facing", "keep": 0, "add": 30}, {"axis": "up", "keep": 0}], "uses": 1, "refill": ["land"], "then": ["x:homing"]},
+   {"form": "action", "tag": "homing attack", "when": "x:homing", "name": "homing", "priority": 1, "longest": 0.3, "mutes": {"gravity": 0, "air": 0}},
+   {"form": "kick", "tag": "homing stop", "when": "end:homing", "if": ["[since:x:boost] > 0.01"], "parts": [{"axis": "travel", "keep": 0}, {"axis": "up", "keep": 0, "add": 5}]},
+   {"form": "kick", "tag": "boost", "when": "press:dash", "if": ["action:homing"], "axis": "facing", "add": 3, "then": ["x:boost"]},
+   {"form": "action", "tag": "homing attack", "when": "x:boost", "name": "homing", "end": true}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 1, "hands": {"steps": [{"hold": ["fire"], "for": 0.15}, {"hold": ["dash"]}]}, "expect": [32.5,33.5], "control": {"rule": 2, "set": {"if": []}, "expect": [null,1]}}
+ },
+ {
+  "id": "turf-surf-flying",
+  "name": "Turf-surf flying",
+  "game": "Donkey Kong Bananza",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://gameranx.com/updates/id/547811/article/donkey-kong-bananza-speedrunners-have-learned-to-fly/"],
+  "plain": "Jump onto a piece of earth and surf on it, stop, start again, all in the air. Skilled players fly this way.",
+  "how": "Jump, then press E again and again in the air.",
+  "why": "Nobody has published the cause. Here each new start gives a small hop, and nothing counts how often.",
+  "note": "A guess that shows the idea. All numbers are mine.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "surf start", "when": "press:dash", "if": ["!standing"], "cooldown": 0.25, "parts": [{"axis": "up", "keep": 0, "floor": 5}, {"axis": "facing", "floor": 12}]}
+  ],
+  "demo": {"on": "base", "seconds": 4, "hands": {"steps": [{"hold": ["jump"], "for": 0.1}, {"hold": ["dash"], "for": 0.15}, {"for": 0.15}], "loop": 1}, "read": "height", "expect": [5,12], "control": {"rule": 0, "set": {"uses": 1, "refill": ["land"]}, "expect": [null,2.5]}}
+ },
+ {
+  "id": "aerial-stab",
+  "name": "Stab through the air",
+  "game": "Crimson Desert",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://allthings.how/pearl-abyss-turned-crimson-deserts-aerial-stab-exploit-into-an-official-movement-mechanic/"],
+  "plain": "A stab in the air pushes you to where you look. It can be repeated without end, so players crossed the map with it. The makers liked it and kept it.",
+  "how": "Jump, look where you want to go and click again and again.",
+  "why": "Each stab sets a new push, and nothing counts them.",
+  "note": "Chaining it in any direction is documented. The push of 15 m/s and the pause of 0.4 s are mine.",
+  "units": {},
+  "rules": [
+   {"form": "kick", "tag": "stab", "when": "press:fire", "if": ["!standing"], "cooldown": 0.4, "uses": "none", "refill": ["land"], "parts": [{"axis": "travel", "keep": 0}, {"axis": "up", "keep": 0}, {"axis": "view", "add": 15}]}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.6}, "why": "Maybe it only works because you can do it so quickly."},
+   {"rule": 0, "set": {"parts": [{"axis": "travel", "keep": 0}, {"axis": "up", "keep": 0}, {"axis": "view", "add": 12}]}, "why": "Maybe the push is too strong."}
+  ],
+  "demo": {"on": "base", "seconds": 4, "hands": {"steps": [{"pitch": "40 deg", "hold": ["jump"], "for": 0.1}, {"pitch": "40 deg", "hold": ["fire"], "for": 0.2}, {"pitch": "40 deg", "for": 0.2}], "loop": 1}, "read": "height", "expect": [18,30], "control": {"rule": 0, "set": {"uses": 1}, "expect": [null,6]}}
+ },
+ {
+  "id": "leftover-time-buff",
+  "name": "Leftover slow-motion speed",
+  "game": "Prince of Persia: Warrior Within",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": [],
+  "plain": "In slow motion the world is slow and you are sped up to make up for it. End it in just the wrong moment and only the world goes back to normal.",
+  "how": "Press F for two seconds of slow motion. Press Q in its last tenth of a second.",
+  "why": "Two switches belong together, and one path turns back only one of them.",
+  "note": "From reports of players (three times as fast); I could not open the page that explains it. All numbers here are a model.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "slow motion", "when": "press:use", "name": "own time", "set": 3},
+   {"form": "action", "tag": "slow motion", "when": "press:use", "name": "slow motion", "priority": 1, "longest": 2},
+   {"form": "clock", "tag": "slow motion", "world": "if([action:slow motion], 0.333, 1)", "moving": "if([mem:own time] > 0, [mem:own time], 1) * if([action:slow motion], 0.333, 1)"},
+   {"form": "memory", "tag": "slow motion", "when": "end:slow motion", "if": ["[since:press:swap] > 0.1"], "name": "own time", "set": 1}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 1, "set": {"longest": 2.04}, "why": "Maybe it depends on how long slow motion lasts."},
+   {"rule": 0, "set": {"set": 2}, "why": "Maybe the own speed-up is just set too high."}
+  ],
+  "demo": {"on": "base", "seconds": 3, "hands": {"steps": [{"hold": ["forward", "use"], "for": 1.95}, {"hold": ["forward", "swap"]}]}, "read": "real speed", "expect": [20.5,21.5], "control": {"rule": 3, "set": {"if": []}, "expect": [6.8,7.2]}}
+ },
+ {
+  "id": "hyper-hover",
+  "name": "Hyper hover",
+  "game": "Super Mario Sunshine",
+  "family": "3D platformer",
+  "badge": "model",
+  "sources": ["https://shoutplenty.netlify.app/sms/articles/hyper-hover"],
+  "plain": "Pick up the hover nozzle while you already spray, and hovering starts before its direction is set. The game reads old rubbish instead, a direction far too long, and pushes you that much harder.",
+  "how": "Hold F to hover. For the glitch, hold F first, press Q, and keep holding.",
+  "why": "A direction should have length 1. Nobody checks it, and the push is multiplied by it.",
+  "note": "The cause is documented, but there are no speeds. The length of 12 and the push of 2.5 are my guesses.",
+  "units": {},
+  "rules": [
+   {"form": "memory", "tag": "hover", "when": "press:use", "name": "direction length", "set": 1},
+   {"form": "memory", "tag": "hover", "when": "press:swap", "if": ["key:use"], "name": "direction length", "set": 12},
+   {"form": "pull", "tag": "hover", "if": ["key:use"], "measure": "facing", "baseBelow": "2.5 * [mem:direction length]"},
+   {"form": "pull", "tag": "hover", "slot": "force", "if": ["key:use"], "measure": "up", "limit": 1, "baseBelow": 40}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 3, "set": {"limit": 0.2}, "why": "Maybe hovering higher makes you faster."},
+   {"rule": 2, "set": {"baseBelow": "1.5 * [mem:direction length]"}, "why": "Maybe the hover push is too strong anyway."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 2, "hands": {"steps": [{"hold": ["use"], "for": 0.1}, {"hold": ["use", "swap"]}]}, "expect": [54,60], "control": {"rule": 1, "set": {"set": 1}, "expect": [null,5.5]}}
+ }
+]

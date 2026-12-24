@@ -39,7 +39,7 @@ export function place(c: Ctx, r: Rule): void {
   const s = len(v), low = n.smallest!(c), high = n.largest!(c);
   if (s > high) v = mul(v, high / s); else if (s < low) v = mul(s > 1e-9 ? unit(v) : r.s.to === 'exit' ? exitWay(c) : forwardOf(b.yaw), low);
   b.v = v;
-  if (n.throughFor!(c) > 0) b.ghostUntil = c.w.time + n.throughFor!(c);
+  if (n.throughFor!(c) > 0) { b.ghostUntil = c.w.time + n.throughFor!(c); b.ghostPiece = r.s.through === 'what you touch' ? c.P.solids[b.standing ? b.floorSolid : b.touched]?.piece ?? -1 : -1; }
   c.raise('place');
 }
 

@@ -1,0 +1,17 @@
+{"id":"course-surf","name":"Surf","mode":"speedrun","about":"Ride steep ramps down from a tower. Height becomes speed.","stack":[{"id":"base-css","strength":1},{"id":"auto-hop","strength":1},{"id":"surf-css","strength":1}],"glitchless":[{"id":"base-css","strength":1}],"floor":-40,"route":[[-5.25,84,-43,7],[5.25,76.5,-89,7],[-5.25,69,-135,7],[5.25,61.5,-181,7],[-5.25,54,-227,7],[-8.671,46.5,-281.27,7],[-6.952,40,-332.096,7],[-30.813,33.5,-377.396,7],[-39.699,27,-427.468,7],[-72.457,20.5,-466.817,7],[-101.41,5.5,-527.466,20]],"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
+{"at":[0,93,-6],"size":[0.2,0.2,0.2],"zone":true,"label":"Hold only A or D, pointing into the ramp. Look along it"},
+{"at":[0,89.5,-5],"size":[12,1,10],"color":"#7d8aa3"},
+{"shape":"roof","at":[-8,84,-33],"size":[11,9,40],"tags":["steep"]},
+{"shape":"roof","at":[8,76.5,-79],"size":[11,9,40],"tags":["steep"]},
+{"shape":"roof","at":[-8,69,-125],"size":[11,9,40],"tags":["steep"]},
+{"shape":"roof","at":[8,61.5,-171],"size":[11,9,40],"tags":["steep"]},
+{"shape":"roof","at":[-8,54,-217],"size":[11,9,40],"tags":["steep"]},
+{"at":[0,56,-243],"size":[60,60,3],"kind":"checkpoint"},
+{"shape":"roof","at":[-10.256,46.5,-270.043],"size":[11,9,44],"tags":["steep"],"yaw":6},
+{"shape":"roof","at":[-1.975,40,-321.909],"size":[11,9,44],"tags":["steep"],"yaw":12},
+{"shape":"roof","at":[-30.029,33.5,-366.084],"size":[11,9,44],"tags":["steep"],"yaw":18},
+{"shape":"roof","at":[-32.713,27,-418.538],"size":[11,9,44],"tags":["steep"],"yaw":24},
+{"shape":"roof","at":[-69.338,20.5,-455.916],"size":[11,9,44],"tags":["steep"],"yaw":30},
+{"at":[-101.41,4,-527.466],"size":[40,1,60],"yaw":30,"color":"#7d8aa3"},
+{"at":[-101.41,11.5,-527.466],"size":[40,14,40],"yaw":30,"kind":"goal"}
+]}

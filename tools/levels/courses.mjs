@@ -14,4 +14,99 @@ const hop = (() => {
   p.floor(6, 12, 14, C.b).goal(14, 6, 6, 6);
   return course('hop', 'Bunny hop', 'Hop from block to block without losing speed.', ['base-css', 'auto-hop', 'bhop-css'], ['base-css'], p);
 })();
-export default [hop];
+
+/** Five ramps down from a tower, a gap in the middle, five more. Water is replaced by a fall, so a miss costs a restart at the last checkpoint. */
+const surf = (() => {
+  const p = new Path(0, 90, 0).sign('Hold only A or D, pointing into the ramp. Look along it', 6);
+  p.floor(0, 10, 12, C.b, { silent: true }).go(3, 0, -1.5);
+  for (let i = 0; i < 5; i++) p.ramp(40, i % 2 ? 8 : -8).go(46, 0, -7.5);
+  p.zone('checkpoint', 0, 60, 60, 3, {}, 0, -25).go(6);
+  for (let i = 0; i < 5; i++) p.turn(6).ramp(44, i % 2 ? 8 : -8).go(50, 0, -6.5);
+  p.go(20, 0, -14).floor(0, 60, 40, C.b).goal(40, 14, 40, 30);
+  return course('surf', 'Surf', 'Ride steep ramps down from a tower. Height becomes speed.', ['base-css', 'auto-hop', 'surf-css'], ['base-css'], p, { floor: -40 });
+})();
+
+const rocket = (() => {
+  const p = new Path(0, 0, 4).sign('Look down, jump, crouch and click', 12, 4);
+  p.floor(0, 18, 16, C.b, { silent: true }).go(0, 0, 6).floor(0, 14, 16, C.a).go(0, 0, 10).floor(0, 14, 16, C.a).check(16, 6, 2, 7);
+  p.floor(14, 14, 14, C.d).turn(-40).floor(16, 14, 14, C.d, { up: 4 }).turn(-50).go(0, 0, 12).floor(3, 14, 16, C.a).check(16, 6, 2, 7);
+  p.floor(26, 16, 16, C.d, { up: -6 }).go(0, 0, 13).floor(2, 16, 16, C.a).goal(16, 6, 6, 8);
+  return course('rocket', 'Rocket jumping', 'Up ledges and over gaps with your own explosions.', ['base-tf2', 'rocket-jump-tf2'], ['base-tf2'], p, { floor: -30 });
+})();
+const sticky = (() => {
+  const p = new Path(0, 0, 4).sign('Click to place, jump and crouch, second mouse button to set it off', 12, 4);
+  p.floor(0, 18, 18, C.b, { silent: true }).go(0, 0, 12).floor(0, 16, 18, C.c).check(18, 6, 2, 8);
+  p.floor(24, 16, 16, C.d).turn(60).go(0, 0, 16).floor(0, 16, 16, C.c).check(16, 6, 2, 8);
+  p.floor(34, 18, 18, C.d, { up: 2 }).turn(30).go(0, 0, 14).floor(4, 18, 18, C.c).goal(18, 6, 6, 9);
+  return course('sticky', 'Sticky jumping', 'Place a bomb, jump, set it off. Higher than rockets, but slower to set up.', ['base-tf2', 'sticky-jump-tf2'], ['base-tf2'], p, { floor: -30 });
+})();
+
+/** A canal road whose gaps can only be crossed with more and more speed. */
+const ahop = (() => {
+  const p = new Path(0, 0, 4).sign('Sprint, jump, turn round and keep hopping backwards. No W or S', 14, 4);
+  p.floor(0, 70, 14, C.b);
+  for (const [gap, l] of [[9, 60], [14, 70], [20, 80]]) p.floor(gap, l, 16, C.a);
+  p.check(16, 8, 2, 40);
+  for (const [gap, l] of [[28, 110], [40, 130], [55, 160], [75, 200]]) p.turn(2).floor(gap, l, 22, C.d);
+  p.goal(22, 10, 6, 6);
+  return course('ahop', 'Accelerated hop', 'The speed cap pushes you backwards. Use it to cross gaps that get wider and wider.', ['base-half-life-2', 'auto-hop', 'back-hop-half-life-2'], ['base-half-life-2'], p, { floor: -20 });
+})();
+
+const parkour = (() => {
+  const p = new Path(0, 0, 4).sign('Shift to sprint. Jump at the wall and run along it', 12, 4), wall = (right, l, f = 0) => p.box(f + l / 2, right, -3, 1, 10, l, { tags: ['wall'], color: '#59657a' });
+  p.floor(0, 20, 8, C.b); wall(-4.5, 22); p.floor(20, 10, 8, C.a, { right: 0 });
+  wall(4.5, 18); p.go(18); wall(-4.5, 20); p.floor(20, 10, 8, C.a).check(8, 6, 2, 5);
+  p.down(34, 9, 9, C.d).floor(12, 10, 10, C.a, { up: 1 }).turn(-45); wall(-5.5, 26, 2); p.floor(26, 12, 10, C.a, { up: 1.5 }).turn(-45).check(10, 6, 2, 6);
+  p.box(12.5, 0, 0, 10, 5, 1, { tags: ['wall'], color: '#59657a' }).go(12, 0, 5).floor(0, 12, 10, C.a); wall(5.5, 24); p.go(24); wall(-5.5, 24); p.floor(24, 14, 12, C.b).goal(12, 6, 5, 7);
+  return course('parkour', 'Parkour', 'Slide, run along walls, kick off, jump again in the air.', ['base-parkour-momentum', 'auto-hop', 'slide-hop-momentum', 'wallrun-momentum', 'wall-kick-momentum', 'air-jump-momentum', 'lurch-momentum', 'scramble-momentum'], ['base-parkour-momentum'], p);
+})();
+
+/** Low speed, high precision: ledges at the limit of a normal jump, up a tower. */
+const climb = (() => {
+  const p = new Path(0, 0, 4).sign('Run up, jump at the edge, crouch in the air', 10, 4);
+  p.floor(0, 14, 10, C.b, { silent: true });
+  for (let i = 0; i < 6; i++) p.turn(i % 2 ? 25 : -5).floor(2.6 + i * 0.25, 2.6, 2.6, C.e, { up: 1 + (i % 3) * 0.15 });
+  p.floor(3, 6, 6, C.b, { up: 1 }).check(6, 5, 2, 3);
+  for (let i = 0; i < 8; i++) p.turn(28).floor(3.4 + (i % 4) * 0.3, 2.2, 2.2, C.e, { up: i % 2 ? 1.2 : 0.4 });
+  p.floor(3.5, 6, 6, C.b, { up: 1 }).check(6, 5, 2, 3);
+  for (let i = 0; i < 5; i++) p.turn(-30).floor(4.4 + i * 0.12, 2, 2, C.c);
+  p.floor(4, 7, 7, C.b, { up: 1.1 }).goal(7, 5, 4, 3);
+  return course('climb', 'Climb', 'Slow and exact: long jumps between small blocks, up a tower.', ['base-css', 'air-strafe-css'], ['base-css'], p, { floor: -6 });
+})();
+
+/** A road made of short overlapping plates, so that curves have no holes. */
+const road = (p, length, width, bend = 0, more = {}, rise = 0) => { const n = Math.max(1, Math.ceil(Math.max(Math.abs(bend) / 7.5, rise ? 1 : 0))), l = length / n; for (let i = 0; i < n; i++) { p.turn(bend / n / 2); const [x, z] = p.ahead(l / 2); p.pieces.push({ at: [x, p.y - 0.5, z], size: [width, 1, l + (bend ? Math.abs(Math.tan((bend / n / 2) * Math.PI / 180)) * width + 0.2 : 0)], yaw: p.heading, color: '#56627a', ...more }); p.go(l).turn(bend / n / 2); if (i % 2 === 1 || i === n - 1) p.via(1, width * 0.8); } return p; };
+const pad = (p, tag, forward, w = 6, l = 8, right = 0) => p.box(forward, right, 0, w, 1.5, l, { zone: true, tags: [tag], color: '#ffcf40' });
+
+const car = (() => {
+  const p = new Path(0, 0, 10).sign('W gas, A and D steer. Tap S in a curve to drift', 20, 5);
+  road(p, 160, 18); pad(p, 'turbo', -60); road(p, 150, 20, -90); road(p, 180, 18); pad(p, 'turbo', -150, 8); road(p, 200, 22, 100).check(22, 8, 3, 2);
+  road(p, 260, 18); pad(p, 'turbo', -220, 8); pad(p, 'turbo', -120, 8); p.down(40, 18, -7, { color: '#56627a' }).go(46, 0, -6); road(p, 200, 26); road(p, 260, 24, -120); road(p, 220, 18).goal(20, 8, 4, 8);
+  return course('car', 'Stadium car', 'Full gas, drifts and turbo pads, and one jump.', ['base-trackmania', 'tm-drift', 'tm-speedslide', 'tm-turbo'], ['base-trackmania'], p, { floor: -30, camera: 'third person' });
+})();
+const kart = (() => {
+  const p = new Path(0, 0, 6).sign('Hold Space and steer to drift. Rock the steering, let go: boost', 16, 5);
+  road(p, 90, 14); road(p, 70, 16, 90); road(p, 60, 14); road(p, 80, 16, 110); road(p, 70, 14).check(14, 6, 3, 2);
+  road(p, 70, 16, -80); road(p, 50, 14); road(p, 60, 16, -70); road(p, 120, 14); road(p, 80, 16, 60); road(p, 70, 14).goal(14, 6, 3, 6);
+  return course('kart', 'Kart snaking', 'Drift left, drift right, even on the straights: every drift ends in a boost.', ['base-mkds', 'mkds-snaking'], ['base-mkds'], p, { floor: -20 });
+})();
+
+/** Gates in the air. The plane must dive for speed and climb without stalling. */
+const plane = (() => {
+  const p = new Path(0, 120, 0), gates = [[90, 0, -30], [120, -35, -40], [130, 40, 25], [140, 30, 30], [150, -40, -45], [140, -30, 20], [130, 45, -20], [160, 0, 10]];
+  gates.forEach(([f, t, u], i) => { p.turn(t).go(f, 0, u); const last = i === gates.length - 1, key = i % 3 === 2 && !last ? 'checkpoint' : last ? 'goal' : null; if (key) p.zone(key, 0, 22, 22, 4, {}, 0, -11); for (const [x, y, w, h] of [[-12, -12, 1.5, 24], [12, -12, 1.5, 24], [0, 11, 25, 1.5], [0, -12.5, 25, 1.5]]) p.box(0, x, y, w, h, 1.5, { color: last ? '#35d07f' : '#ffd166', tags: ['wall'] }); if (!last) p.via(0, 11); });
+  p.pieces.push({ at: [0, -1, 0], size: [3000, 2, 3000], color: '#4f7a5b' }); p.sign('Look to steer. Dive for speed, climb to turn it back into height', 30, 4);
+  return course('plane', 'Air race', 'Through the gates: dive for speed, climb for height.', ['base-plane'], ['base-plane'], p, { spawn: { at: [0, 120, 0], yaw: 0, speed: 40 }, floor: -20 });
+})();
+
+/** Side view: everything happens in one plane, to the right. */
+const dash2d = (() => {
+  const p = new Path(0, 0, 0, -90).sign('D runs, Space jumps, Shift dashes toward the keys you hold', 8, 5);
+  p.floor(0, 16, 6, C.b, { silent: true });
+  for (let i = 0; i < 5; i++) p.floor(4 + i, 5, 6, C.a, { up: i % 2 ? 1.2 : 0 });
+  p.go(0.5).box(0, 0, -6, 6, 11, 1, C.c).box(5, 0, 0, 6, 12, 1, C.c).go(0.5, 0, 5).floor(5.2, 8, 6, C.b, { up: 4 }).check(6, 6, 2, 4);
+  for (let i = 0; i < 5; i++) p.floor(9 + i * 0.8, 4, 6, C.d, { up: i % 2 ? 1.5 : -1 });
+  p.down(26, 6, 9, C.d).floor(14, 8, 6, C.b).check(6, 6, 2, 4).floor(12, 5, 6, C.a, { up: 2 }).floor(13, 12, 6, C.b).goal(6, 6, 4, 6);
+  return course('dash', 'Dash', 'Seen from the side: jump, dash, and dash again after every landing.', ['base-2d', 'dash'], ['base-2d'], p, { floor: -14 });
+})();
+export default [hop, surf, rocket, sticky, ahop, parkour, climb, car, kart, plane, dash2d];

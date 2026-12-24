@@ -69,11 +69,12 @@ export function compileRule(d: RuleData, index: number, key: string, units: Unit
   const parts = (d.parts as Record<string, unknown>[] | undefined) ?? (d.form === 'kick' ? [{ axis: d.axis, keep: d.keep, add: d.add, floor: d.floor, ceiling: d.ceiling }] : []);
   const inside: Test | null = piece >= 0 ? (c) => c.b.inside.includes(piece) : null, base = test(d.if, units);
   const passing = on.some((e) => e.startsWith('leave:'));
+  if (d.giver === 'trail') longest = Math.max(longest, 6); // your own trail is read from the recorded past
   const fall = d.falloff as [number, number][] | undefined, reach = n.reach, offset = d.offset as [DirData, Value] | undefined;
   return {
     index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick,
     atOnce: !tick && !waits && d.slot === undefined && !['ground', 'hit', 'clock'].includes(d.form),
-    slots: new Set((d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
+    slots: new Set((d.each === 'substep' ? ['move'] : d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
     test: inside && !passing ? (c) => inside(c) && base(c) : base,
     k: ((x) => (c: Ctx) => x(c) * strength)(num((d.strength ?? 1) as Value, units)),
     n, s, f, d: dirs, given,
@@ -183,8 +184,8 @@ function newBody(id: number, set: number, at: Vec, yaw: number, d: BodyData, rul
   return {
     id, set, p: at, v: ZERO, carry: ZERO, p0: at, v0: ZERO, yaw, pitch: 0, yawBefore: yaw, face: yaw, drive: 0, tilt: 0, tiltRate: 0, half, height, full: height, mass: d.mass ?? 80,
     keys: 0, keysBefore: 0, wish: ZERO, standing: false, floorN: vec(0, 1, 0), floorSolid: -1, touchWall: false, touchCeiling: false, wallN: ZERO, hitN: vec(0, 1, 0), touched: -1, contacts: 0,
-    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, peak: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
-    inside: [], ghostUntil: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
+    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
+    inside: [], ghostUntil: -1, ghostPiece: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
     rules: rules.map((r) => ({ due: [], windowEnd: -1e5, readyAt: 0, usesLeft: r.uses ?? Infinity, clock: 0, okAt: -1e5 })),
   };
 }

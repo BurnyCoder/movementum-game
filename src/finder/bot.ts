@@ -95,22 +95,22 @@ export interface Result {
   /** Highest speed held for a full second: the largest, over all one-second windows, of the smallest total speed inside. At least 1 m/s. */
   held: number;
   /** Share of time without ground contact, and how much the path turned, in degrees per second: the two axes of the glitch finder's map. */
-  air: number; turning: number; runaway: boolean; peak: number;
+  air: number; turning: number; runaway: boolean; highest: number;
 }
 /** One run of a plan. */
 export function play(t: Task, next: (P: Program, w: World) => Input, watch?: (w: World) => void): Result {
   const { P, level, stack } = t, w = newWorld(P, stack, level), b0 = w.bodies[0]!, ticks = Math.round(t.seconds / P.dt), window = Math.round(1 / P.dt), speeds = new Float64Array(ticks);
   b0.v = mul(forwardOf(b0.yaw), t.speed); b0.drive = t.speed;
-  let air = 0, turned = 0, way: number | null = null, peak = 0;
+  let air = 0, turned = 0, way: number | null = null, highest = 0;
   for (let i = 0; i < ticks; i++) {
     step(P, w, next(P, w));
     watch?.(w);
     const b = w.bodies[0]!, s = len(b.v);
-    speeds[i] = s; peak = Math.max(peak, s);
+    speeds[i] = s; highest = Math.max(highest, s);
     if (!b.standing) air++;
     if (flatLen(b.v) > 0.5) { const y = yawOf(b.v); if (way !== null) turned += Math.abs(wrapAngle(y - way)); way = y; }
   }
-  return { held: heldSpeed(speeds, window), air: air / ticks, turning: (turned * 180) / PI / t.seconds, runaway: w.runaway !== null, peak };
+  return { held: heldSpeed(speeds, window), air: air / ticks, turning: (turned * 180) / PI / t.seconds, runaway: w.runaway !== null, highest };
 }
 /** Largest minimum over all windows, in one pass with a queue of candidates (sliding window minimum). */
 export function heldSpeed(speeds: ArrayLike<number>, window: number): number {

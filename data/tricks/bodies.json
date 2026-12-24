@@ -7,7 +7,7 @@
   "body": { "half": 0.95, "height": 1.3, "mass": 1200, "look": "car", "camera": "third person", "eye": 1.2 },
   "rules": [
    { "form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0.35, "liftOff": 2.5, "alongNormal": 1, "steepest": 0.5 },
-   { "form": "hit", "tag": "wall", "bounce": 1.15, "lossAlong": 0.05, "stepUp": 0.3 },
+   { "form": "hit", "tag": "wall", "where": "wall", "bounce": 1.15, "lossAlong": 0.05, "stepUp": 0.3 },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "pull", "tag": "engine", "slot": "accelerate", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "limit": 62, "baseBelow": "curve([along facing], 0, 19, 30, 13, 62, 4)" },
    { "form": "pull", "tag": "brake", "slot": "accelerate", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 12, "baseBelow": "if([along facing] > 0, 32, 10)" },
@@ -26,7 +26,7 @@
   "body": { "half": 0.6, "height": 1, "mass": 200, "look": "kart", "camera": "third person", "eye": 1.3 },
   "rules": [
    { "form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0.3, "liftOff": 2.5, "alongNormal": 1, "steepest": 0.5 },
-   { "form": "hit", "tag": "wall", "bounce": 1.3, "stepUp": 0.25 },
+   { "form": "hit", "tag": "wall", "where": "wall", "bounce": 1.3, "stepUp": 0.25 },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "limit": 28, "shareBelow": 1.4 },
    { "form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 8, "baseBelow": 25 },

@@ -45,13 +45,15 @@
   "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s" }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["jump"], "view": { "of": "travel", "rotate": "180 deg" } }] }, "take": "most", "expect": [62, 87.6], "control": { "rule": 0, "set": { "push": "travel" }, "expect": [null, 8.9] } }
  },
  {
-  "id": "rocket-jump-tf2", "name": "Rocket jump", "game": "Team Fortress 2", "family": "Explosions", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp"],
+  "id": "rocket-jump-tf2", "name": "Rocket jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp"],
   "plain": "Your own rocket pushes you away from where it explodes. The push is added to your speed, and nothing limits it.",
   "how": "Look down and a little behind you, jump, crouch and click at almost the same time. Crouched you are thrown half again as hard.",
   "why": "Damage becomes speed: 6 u/s per point in the air, 5 on the ground, 10 in water, times 1.49 for the smaller crouched body.",
   "rules": [ { "form": "memory", "tag": "weapon", "when": "tick", "if": ["key:fire"], "slot": "end", "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] } ],
-  "things": { "rocket": { "speed": "1100 u/s", "aim": "view", "from": 0.83, "look": "rocket", "size": "4 u", "goesOff": ["contact"], "reach": "121 u",
-    "rules": [ { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "aimOffset": "10 u", "lift": "1 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * 1 u/s", "sizePower": 1, "largest": "1000 u/s" } ] } },
-  "demo": { "on": "base-tf2", "seconds": 1.2, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["crouch"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump", "crouch", "fire"], "for": 0.06 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [10, 26], "control": { "off": true, "expect": [null, 3] } }
+  "things": { "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "121 u",
+    "rules": [ { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] } },
+  "cause": "uncapped push",
+  "rivals": [ { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }, { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it only works because the push is stronger in the air." } ],
+  "demo": { "on": "base-tf2", "seconds": 1.2, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["crouch"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump", "crouch", "fire"], "for": 0.06 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [10, 26], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [null, 3] } }
  }
 ]

@@ -37,8 +37,16 @@ export function setUp(reg: Registry, b: Block, chosen: Chosen[] = picksOf(b)): {
   return { P, w, demo: b.demo! };
 }
 
+/** What a demo measures: a plain reading, or a formula such as "mean([speed], 0.5)", which needs the recorded past. */
+function measured(P: Program, demo: Demo, units?: Units): ReturnType<typeof reading> {
+  const read = demo.read ?? 'flat speed';
+  if (!read.includes('[')) return reading(read);
+  P.memory = Math.max(P.memory, Math.ceil(6 / P.dt));
+  return num(read, units);
+}
+
 export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: number; world: World; trace: number[] } {
-  const { P, w, demo } = setUp(reg, b, chosen), hands = new Performer(demo.hands, b.units), f = reading(demo.read ?? 'flat speed'), trace: number[] = [];
+  const { P, w, demo } = setUp(reg, b, chosen), hands = new Performer(demo.hands, b.units), f = measured(P, demo, b.units), trace: number[] = [];
   const ticks = Math.round(demo.seconds / P.dt), c = context(P, w, w.bodies[0]!);
   let value = f(c);
   for (let i = 0; i < ticks; i++) {

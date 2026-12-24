@@ -4,7 +4,7 @@
  * (Unity's maxDepenetrationVelocity, https://docs.unity3d.com/ScriptReference/Physics-defaultMaxDepenetrationVelocity.html;
  * Box2D's soft contacts, https://box2d.org/posts/2024/02/solver2d/), and position only.
  */
-import { overlaps, type Overlap } from '../sim/collide';
+import { overlaps, SKIN, type Overlap } from '../sim/collide';
 import { pow } from '../sim/dmath';
 import { add, dot, len, mad, mul, sub, unit, UP, vec, ZERO, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
@@ -16,7 +16,7 @@ const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 export function spring(c: Ctx, r: Rule, k: number): void {
   const b = c.b;
   switch (r.s.target) {
-    case 'overlap': return pushOut(c, r, k);
+    case 'overlap': for (let i = Math.max(1, Math.round(r.n.rounds!(c))); i > 0; i--) if (!pushOut(c, r, k)) return; return;
     case 'tilt': b.tiltRate += k * c.dt * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
     case 'height': return stretch(c, r, k, aboveGround(c) - r.n.rest!(c), DOWN);
     case 'path': { const q = nearestOnPath(c, r.n.letsGoAt!(c)); if (!q) return; b.anchor = q.at; ride(c, r, k, q); return; }
@@ -54,10 +54,10 @@ function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
   if (other && share > 0) other.v = mad(other.v, way, (-dv * share * b.mass) / other.mass);
 }
 
-/** Being squeezed out of solids. "sum" goes from the deepest overlap only (0) to all of them added (1). */
-function pushOut(c: Ctx, r: Rule, k: number): void {
+/** Being squeezed out of solids; false if there was nothing to do. "sum" goes from the deepest overlap only (0) to all of them added (1). */
+function pushOut(c: Ctx, r: Rule, k: number): boolean {
   const b = c.b, n = r.n, found = overlaps(c.P.grid, b.p, b.half, b.height, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
-  if (!found.length) return;
+  if (!found.length) return false;
   found.sort((p, q) => q.depth - p.depth || p.solid.id - q.solid.id);
   const sum = n.sum!(c), list: Overlap[] = sum > 0 ? found : found.slice(0, 1);
   let move = ZERO, speed = ZERO;
@@ -69,19 +69,20 @@ function pushOut(c: Ctx, r: Rule, k: number): void {
       far = side > 0 ? g - (b.p.x - g * Math.floor(b.p.x / g)) : b.p.x - g * (Math.ceil(b.p.x / g) - 1);
       out = vec(side, 0, 0);
     }
-    if (r.s.result === 'position') move = mad(move, out, far * w * k);
+    if (r.s.result === 'position') move = mad(move, out, (far + (depth > 0 && !r.s.snapTo?.startsWith('grid') ? SKIN : 0)) * w * k); // a hair further, so that you touch it from outside
     else if (r.s.result === 'speed') speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / c.dt) * w * k);
     else speed = mad(speed, out, tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * c.dt) * w * k);
     const other = c.w.bodies.find((q) => q.id === c.P.pieces[o.solid.piece]?.loose);
     if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / c.dt) * b.mass) / other.mass);
   });
   b.p = add(b.p, move);
-  if (len(speed) === 0) return;
+  if (len(speed) === 0) return true;
   if (r.s.result === 'speed') { // reach that speed outward, but do not add to speed you already have that way
     const way = unit(speed), gap = Math.max(0, len(speed) - dot(b.v, way)), keep = n.keep!(c);
     b.v = mad(b.v, way, gap * keep);
     b.carry = mad(b.carry, way, gap * (1 - keep));
   } else b.v = add(b.v, speed);
+  return true;
 }
 
 interface OnPath { at: Vec; along: Vec }

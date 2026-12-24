@@ -52,20 +52,24 @@ export function solve(reg: Registry, setup: Setup, options: Partial<Options> = {
     const tap = (w: World): number => (Math.floor((w.tick - start) / every) % 2 === 0 ? tapped : 0) | hold;
     const aim = (w: World): Vec => sub(goals.points[Math.min(x.at, goals.points.length - 1)]!.at, eye(w));
     const look = (w: World): number => { if (pitchKind > 0.3) return pitch; const a = aim(w); return atan2(a.y, flatLen(a)) + pitch * 0.2; };
+    if (P.lock) { // seen from the side: left and right keys only, the other two point the aim
+      const side = d() < 0.8 ? 0 : pick([1, -1, 2]), up = pick([0, 0, 0, bit('forward'), bit('back')]);
+      return { seconds: Math.min(seconds, 0.75), next: (_, w) => { const s = side || Math.sign(aim(w).x); return { keys: tap(w) | up | (s === 2 ? 0 : bit(s > 0 ? 'right' : 'left')), yaw: 0, pitch: 0 }; } };
+    }
     if (ready.length && kind < 0.18) { // what the block's own hands do, starting towards the next goal
       const h = pick(ready), p = new Performer(h.hands, h.units), yaw = yawOf(aim(x.w)) + off * 0.3;
       let first = true;
       return { seconds: Math.min(h.seconds, pick([0.25, 0.5, 1, 1.5, 2])), next: (Q, w) => { if (first) { first = false; w.bodies[0]!.yaw = wrapAngle(yaw); } return p.next(Q, w); } };
     }
-    if (kind < 0.42) { // walk or fly towards the next goal, looking a bit aside
+    if (kind < (driving ? 0.25 : 0.42)) { // walk or fly towards the next goal, looking a bit aside
       const way = pick(['forward', 'forward', 'forward', 'back', 'none'] as const), side = pick([0, 0, bit('left'), bit('right')]);
       return { seconds, next: (_, w) => ({ keys: tap(w) | side | (way === 'none' ? 0 : bit(way)), yaw: wrapAngle(yawOf(aim(w)) + off + (way === 'back' ? Math.PI : 0)), pitch: look(w) }) };
     }
-    if (kind < 0.72) { // steer in the air: look along the travel, press the side key that turns towards the goal, or always the same one
+    if (!driving && kind < 0.72) { // steer in the air: look along the travel, press the side key that turns towards the goal, or always the same one
       const fixed = pick([0, 0, 1, -1]), lean = pick([0, 0, 0.05, 0.12, 0.25, -0.1]), forward = d() < 0.15 ? bit('forward') : 0;
       return { seconds, next: (_, w) => { const v = w.bodies[0]!.v, travel = flatLen(v) > 0.3 ? yawOf(v) : yawOf(aim(w)), turn = fixed || Math.sign(wrapAngle(yawOf(aim(w)) - travel)) || 1; return { keys: tap(w) | forward | bit(turn > 0 ? 'left' : 'right'), yaw: wrapAngle(travel + lean * turn), pitch: look(w) }; } };
     }
-    if (driving && kind < 0.95) { // turn the front towards the goal with the steering keys
+    if (driving && kind < 0.97) { // turn the front towards the goal with the steering keys
       const way = d() < 0.9 ? bit('forward') : bit('back'), slack = pick([0.02, 0.1, 0.3]), extra = pick([0, 0, 0, 1, -1]);
       return { seconds, next: (_, w) => { const b = w.bodies[0]!, e = extra || (() => { const a = wrapAngle(yawOf(aim(w)) + off * 0.3 - b.face); return Math.abs(a) < slack ? 0 : Math.sign(a); })(); return { keys: tap(w) | way | (e > 0 ? bit('left') : e < 0 ? bit('right') : 0), yaw: b.face, pitch: look(w) }; } };
     }

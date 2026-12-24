@@ -75,7 +75,8 @@ export function sweep(grid: SolidGrid, a: Vec, d: Vec, half: number, height: num
       const r = reach(pl.n, half, height), base = pl.d + dot(pl.n, s.offset);
       const da = dot(pl.n, a) + r - base, db = dot(pl.n, b) + r - base;
       if (da > 0) startsOut = true;
-      if (da > 0 && (db >= SKIN || db >= da)) return;          // in front of this plane all the way: no contact
+      // In front of this plane all the way: no contact. The tiny margin is for motion along the plane, which rounding turns into a hit otherwise.
+      if (da > 0 && (db >= SKIN || db >= da - 1e-9)) return;
       if (da <= 0 && db <= 0) continue;
       if (da > db) { const f = Math.max(0, (da - SKIN) / (da - db)); if (f > enter) { enter = f; hit = pl.n; } }
       else { const f = Math.min(1, (da + SKIN) / (da - db)); if (f < leave) leave = f; }

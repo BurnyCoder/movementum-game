@@ -44,7 +44,10 @@ export function step(P: Program, w: World, input: Input): void {
   for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
   syncSolids(P, w);
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
+  const seen = player.keys;
+  player.keys = input.keys; // so that a key can hold the time and let it go again
   const holding = P.sets[0]!.settings.clock.find((r) => r.hold?.(c0));
+  player.keys = seen;
   if (holding && clock.n.bank! > 0) { w.bank = Math.min(clock.n.bank!, w.bank + 1); return; }
   const runs = Math.min(w.bank + 1, Math.max(1, Math.round(clock.n.spend!)));
   w.bank += 1 - runs;
@@ -82,7 +85,7 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
     if (slot === 'after move') { zones(c); if (P.signed) b.drive = dot(b.v, forwardOf(b.face)); }
     runSlot(c, slot, 'tick');
   }
-  if (!b.standing) b.peak = Math.max(b.peak, b.p.y);
+  if (!b.standing) b.highest = Math.max(b.highest, b.p.y);
   b.tilt += b.tiltRate * P.dt;
   safety(c);
 }
@@ -106,7 +109,9 @@ function keyEvents(c: Ctx): void {
 }
 function timers(c: Ctx): void {
   const a = c.b.action;
-  if (a && c.w.time - a.since >= a.longest) endAction(c); else fitHeight(c);
+  if (a && c.w.time - a.since >= a.longest) { endAction(c); return; }
+  if (a) for (const [tag, f] of c.P.sets[c.b.set]!.all.find((r) => r.index === a.rule)?.mutes ?? []) a.mutes[tag] = f(c);
+  fitHeight(c);
 }
 /** Each blast passes through all blast rules of its thing, then the body hears about it. */
 function blasts(c: Ctx): void {
@@ -155,7 +160,8 @@ export function raise(c: Ctx, name: string): void {
   const b = c.b, now = c.w.time;
   b.seen[name] = now;
   if (b.id === 0) c.w.events.push({ name, body: b.id, p: b.p });
-  if (name === 'jump') { b.mem['#jumped'] = c.w.tick; if (b.standing) leaveGround(c); }
+  // A jump uses up the grace time ("late") of every waiting press, otherwise a second tap would jump again from the same take-off.
+  if (name === 'jump') { b.mem['#jumped'] = c.w.tick; if (b.standing) leaveGround(c); for (const st of b.rules) st.okAt = -1e5; }
   if (name.startsWith('throw:')) launch(c, Number(name.slice(6)));
   if (name.startsWith('x:fire#')) for (const q of c.w.projectiles) if (q.owner === b.id && q.thing === Number(name.slice(7))) q.fire = true;
   for (const r of c.P.sets[b.set]!.hearing(name)) {
@@ -212,10 +218,10 @@ function fire(c: Ctx, r: Rule): void {
   if (!run || c.w.time < st.readyAt - 1e-9 || st.usesLeft <= 0) return;
   const k = r.k(c) * (b.action?.mutes[r.tag] ?? 1);
   if (k === 0) return;
-  const before = len(b.v), old = b.v, drive = b.drive, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
+  const before = len(b.v), old = b.v, drive = b.drive, face = b.face, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
   const was = r.keepIf ? r.keepIf[0](c) : 0;
   for (let i = 0; i < count; i++) run(c, r, k);
-  if (c.P.signed && b.id === 0) { if (b.drive !== drive) rebuild(c); else if (b.v !== old) b.drive = dot(b.v, forwardOf(b.face)); }
+  if (c.P.signed && b.id === 0) { if (b.drive !== drive || b.face !== face) rebuild(c); else if (b.v !== old) b.drive = dot(b.v, forwardOf(b.face)); }
   if (r.keepIf && (r.keepIf[1] === 'up' ? r.keepIf[0](c) < was : r.keepIf[0](c) > was)) { b.v = old; return; }
   if (!isFinite3(b.v)) b.v = old;
   if (len(b.v) > SPEED_LIMIT) { b.v = mul(b.v, SPEED_LIMIT / len(b.v)); c.w.runaway ??= r.key; }

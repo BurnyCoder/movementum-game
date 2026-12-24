@@ -7,16 +7,23 @@ import { loadSome, root } from './data';
 import { checkBlock } from '../src/rows/schema';
 import { runControl, runDemo, picksOf, setUp, within } from '../src/hands/demo';
 import { Performer } from '../src/hands/perform';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Block } from '../src/rows/schema';
 
 const [file, ...rest] = process.argv.slice(2);
 if (!file) throw new Error('Give the name of a file in data/tricks, without .json');
 const id = rest.find((a) => !a.startsWith('--') && rest[rest.indexOf(a) - 1] !== '--set' && rest[rest.indexOf(a) - 1] !== '--read'), trace = rest.includes('--trace');
-const reg = loadSome([file]), blocks = (JSON.parse(readFileSync(join(root, 'data', 'tricks', `${file}.json`), 'utf8')) as Block[]).filter((b) => !id || b.id === id);
+const reg = loadSome([file, ...others(file)]), blocks = (JSON.parse(readFileSync(join(root, 'data', 'tricks', `${file}.json`), 'utf8')) as Block[]).filter((b) => !id || b.id === id);
 const edits = Object.fromEntries(rest.flatMap((a, i) => (rest[i - 1] === '--set' ? [[a.slice(0, a.indexOf('=')), ((v: string): unknown => { try { return JSON.parse(v); } catch { return v; } })(a.slice(a.indexOf('=') + 1))]] : [])));
 let bad = 0;
+/** Files that hold blocks which the demos of this file stand on. Only those are loaded, so that nobody trips over somebody else's unfinished file. */
+function others(f: string): string[] {
+  const read = (g: string): string => readFileSync(join(root, 'data', 'tricks', g), 'utf8'), files = readdirSync(join(root, 'data', 'tricks')).filter((g) => g.endsWith('.json') && g !== `${f}.json`);
+  const text = read(`${f}.json`), own = new Set([...text.matchAll(/^ {0,3}"id": "([^"]+)"|\{ ?"id": "([^"]+)"/gm)].map((m) => m[1] ?? m[2]));
+  const wanted = [...new Set([...text.matchAll(/"on": "([^"]+)"|"with": \[([^\]]*)\]/g)].flatMap((m) => m[1] ? [m[1]] : [...m[2]!.matchAll(/"([^"]+)"/g)].map((q) => q[1]!)))].filter((x) => !own.has(x));
+  return files.filter((g) => { const t = read(g); return wanted.some((x) => t.includes(`"id": "${x}"`)); }).map((g) => g.replace('.json', ''));
+}
 for (const b0 of blocks) {
   const read = rest[rest.indexOf('--read') + 1], b: Block = Object.keys(edits).length ? reg.resolve({ id: b0.id, strength: 1, edits }) : b0;
   if (rest.includes('--read') && b.demo) b.demo = { ...b.demo, read };

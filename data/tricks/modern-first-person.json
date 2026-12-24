@@ -1,0 +1,1350 @@
+[
+ {
+  "id": "base-titanfall-2", "name": "Titanfall 2 running", "game": "Titanfall 2", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
+  "plain": "Sprint 243, very quick starts, low gravity, and an air limit of 60 that only looks at speed in the direction you press.",
+  "how": "Shift to sprint, Space to jump.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. The walking speed without Shift is a guess (160).",
+  "controls": {"forward": "if([action:crouch], 80, if([key:sprint], 243, 160)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"}, "rate": 128,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": "18 u"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "300 u/s", "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "2500 u/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "500 u/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"}
+  ],
+  "demo": {"seconds": 0.5, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [6.0, 6.1], "control": {"rule": 7, "set": {"limit": "160 u/s"}, "expect": [3.9, 4.1]}}
+ },
+ {
+  "id": "slide-hop-titanfall-2", "name": "Slide hop (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "skipped loss", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3410-L3463", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
+  "plain": "A slide throws you up to 400 and switches ordinary ground friction off. Jump out of it and the extra speed comes with you into the air.",
+  "how": "Sprint, hold Ctrl, and jump after a fifth of a second. Hold Ctrl in the air to land in the next slide.",
+  "why": "Running is held at 243 by friction. In a slide that friction is gone, so the boost stays.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. The boost needs 2 seconds of rest, and every slide starts that wait again, so constant hopping never gets it back. Jump too early and the boost is taken away.",
+  "rules": [
+   {"form": "action", "tag": "slide", "when": ["land"], "if": ["key:crouch", "[flat speed] > 200 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slide", "if": ["standing", "key:crouch", "key:sprint", "key:forward", "[flat speed] > 200 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "memory", "tag": "slide", "when": "start:slide", "name": "slide boost", "set": "if([mem:slide wait] > 0, 0, clamp(400 u/s - [flat speed], 0, 150 u/s))"},
+   {"form": "kick", "tag": "slide", "when": "start:slide", "axis": "travel", "add": "[mem:slide boost]"},
+   {"form": "memory", "tag": "slide", "when": "start:slide", "name": "slide wait", "set": 2},
+   {"form": "memory", "tag": "slide", "name": "slide wait", "leak": 1},
+   {"form": "pull", "tag": "slide", "slot": "friction", "if": ["action:slide", "standing"], "measure": "flat", "limit": 0, "baseAbove": "50 u/s2", "shareAbove": 0.3567, "verticalChanges": 0},
+   {"form": "action", "tag": "slide", "if": ["action:slide", ["[flat speed] < 125 u/s", "([key:crouch] = 0) * ([flat speed] < 350 u/s)"]], "name": "slide", "end": true},
+   {"form": "action", "tag": "slide", "when": "takeoff", "slot": "end", "name": "slide", "end": true},
+   {"form": "kick", "tag": "slide", "when": "jump", "if": ["action:slide", "[since:start:slide] < 0.2"], "axis": "travel", "add": "-[mem:slide boost]"},
+   {"form": "kick", "tag": "slide", "when": "jump", "if": ["action:slide", "[mem:slide boost] > 0", "[since:start:slide] >= 0.2", "[flat speed] > 297.5 u/s"], "axis": "travel", "floor": "350 u/s"},
+   {"form": "kick", "tag": "slide", "when": "jump", "if": ["action:slide"], "axis": "up", "ceiling": "274 u/s"}
+  ],
+  "rivals": [
+   {"rule": 6, "set": {"shareAbove": 0}, "why": "Maybe it works only because a slide loses so little speed."},
+   {"rule": 11, "set": {"ceiling": "none"}, "why": "Maybe the lower slide jump is what keeps the speed."}
+  ],
+  "demo": {"on": "base-titanfall-2", "start": {"speed": "243 u/s"}, "seconds": 0.45, "hands": {"steps": [{"hold": ["forward", "sprint"], "for": 0.04}, {"hold": ["forward", "sprint", "crouch"], "for": 0.22}, {"hold": ["forward", "sprint", "crouch", "jump"]}]}, "expect": [8.7, 8.95], "control": {"rule": 1, "set": {"mutes": {"friction": 1, "walk": 1}}, "expect": [null, 6.5]}}
+ },
+ {
+  "id": "hop-penalty-titanfall-2", "name": "Quick-jump penalty (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1843-L1878", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp"],
+  "plain": "Jump again within a tenth of a second after landing and you pay: a lower jump and 12 speed, but never below 450.",
+  "how": "Wait a tenth of a second on the ground, or in a slide, and it costs nothing.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code.",
+  "rules": [
+   {"form": "pull", "tag": "hop penalty", "when": "jump", "if": ["[since:land] < 0.1"], "measure": "flat", "limit": "450 u/s", "clock": "tick", "baseAbove": "12 u/s", "verticalChanges": 0},
+   {"form": "kick", "tag": "hop penalty", "when": "jump", "if": ["[since:land] < 0.1"], "axis": "up", "keep": 0.866}
+  ],
+  "demo": {"on": "base-titanfall-2", "with": ["auto-hop"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}], "spawn": [0, 0.3, 0]}, "start": {"speed": "600 u/s"}, "seconds": 0.6, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [14.69, 14.71], "control": {"rule": 0, "set": {"strength": 0}, "expect": [14.99, 15.01]}}
+ },
+ {
+  "id": "double-jump-titanfall-2", "name": "Double jump (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "repeated bonus", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
+  "plain": "One more jump in the air. It also swaps up to 180 of your speed toward the keys you hold. Landing or touching a wall gives it back.",
+  "how": "Press Space again in the air. Hold a direction to turn.",
+  "why": "The jump rule may run once more without ground.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. How high the second jump goes is a guess: as high as the first. While you already rise fast it adds half a jump instead.",
+  "rules": [
+   {"form": "kick", "tag": "double jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "!touching wall", "[since:jump] > 0.05", "[since:wall] > 0.2"], "uses": 1, "refill": ["land", "wall"], "axis": "up", "add": "150 u/s", "floor": "300 u/s", "then": ["x:double jump", "jump"]},
+   {"form": "turn", "tag": "double jump", "when": "x:double jump", "toward": "keys", "share": 1, "goalLength": 1, "largest": "180 u/s"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"keep": 0}, "why": "Maybe the height comes from upward speed that is left over."},
+   {"rule": 1, "set": {"share": 0}, "why": "Maybe the turn toward the keys gives the height."}
+  ],
+  "demo": {"on": "base-titanfall-2", "seconds": 1.6, "hands": {"steps": [{"hold": ["jump"], "for": 0.1}, {"for": 0.43}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [3.9, 4.05], "control": {"rule": 0, "set": {"uses": 0}, "expect": [1.9, 2.05]}}
+ },
+ {
+  "id": "lurch-titanfall-2", "name": "Lurch, tap strafe (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L2586-L2638", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp"],
+  "plain": "For half a second after any jump, each fresh press of a direction key bends your flight toward that key at once.",
+  "how": "Jump, then tap a direction. Several small taps while turning the view cost no speed at all; one tap at a right angle costs a little.",
+  "why": "The help for keyboard players may change your speed by up to 170 in one step, far more than air steering.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. It turns speed, it never adds any.",
+  "rules": [
+   {"form": "turn", "tag": "lurch", "when": ["press:forward", "press:back", "press:left", "press:right"], "slot": "after move", "if": ["!standing", "[since:jump] < 0.5"], "toward": "keys", "share": "0.7 * curve([since:jump], 0.2, 1, 0.5, 0)", "goalLength": 1, "largest": "170.1 u/s"}
+  ],
+  "demo": {"on": "base-titanfall-2", "start": {"speed": "260 u/s"}, "seconds": 0.12, "hands": {"steps": [{"hold": ["jump", "sprint"], "for": 0.1}, {"hold": ["jump", "sprint", "right"]}]}, "read": "along side", "expect": [3.5, 3.7], "control": {"rule": 0, "set": {"share": 0}, "expect": [null, 0.4]}}
+ },
+ {
+  "id": "wallrun-titanfall-2", "name": "Wallrun (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
+  "plain": "Touch a wall in the air and you run along it at up to 340, faster than you can sprint. Gravity comes back slowly over one second.",
+  "how": "Jump at a wall, look along it and hold W. Press toward the wall to climb a little.",
+  "why": "The wall has its own speed limit, and it is higher than the one of the floor.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. The real game does not let you use the same wall twice from the same height; this is missing here.",
+  "rules": [
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "key:forward", "[since:end:wallrun] > 0.07"], "name": "wallrun", "priority": 1, "longest": 1.75, "mutes": {"gravity": "min(1, [since:start:wallrun])", "air": 0, "air cap": 0}},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "if": ["[since:jump] < 5"], "uses": 1, "refill": ["jump"], "axis": "up", "floor": "250 u/s"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun", "key:forward"], "measure": "along wall", "limit": "340 u/s", "baseBelow": "1400 u/s2"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun", ["key:left", "key:right"]], "measure": "up", "limit": "225 u/s", "baseBelow": "360 u/s2"},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"shareAbove": 3}, "why": "Maybe you are fast because the wall has less friction."},
+   {"rule": 0, "set": {"mutes": {"gravity": 1, "air": 0, "air cap": 0}}, "why": "Maybe the missing gravity gives the speed."}
+  ],
+  "demo": {"on": "base-titanfall-2", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": "243 u/s"}, "seconds": 1.2, "hands": {"steps": [{"hold": ["jump", "right"], "for": 0.04}, {"hold": ["forward", "sprint"]}]}, "expect": [8.35, 8.55], "control": {"rule": 4, "set": {"limit": "243 u/s"}, "expect": [null, 6.15]}}
+ },
+ {
+  "id": "wall-kick-titanfall-2", "name": "Wall kick (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1913-L1971", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
+  "plain": "Jump off a wall: 205 away from it, 75 more toward your keys, and always at least 230 up. All of it is added to the speed you have.",
+  "how": "During a wallrun look away from the wall or along it, and press Space. Falling off the wall first gives 70 more, and the kick still counts for a fifth of a second.",
+  "why": "The push goes sideways, where you have no speed yet, and nothing checks the new total.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. Looking and pressing into the wall makes the kick up to five times weaker.",
+  "rules": [
+   {"form": "kick", "tag": "wall kick", "when": "press:jump", "slot": "jump", "if": ["!standing", "touching wall"], "late": 0.2, "strength": "if(([since:x:left by crouch] > 0.0085) * ([since:x:left by crouch] < 0.3), 0, 1)", "parts": [{"axis": "wall", "add": "205 u/s * (1 - 0.8 * max(0, cos([view to wall])) * max(0, cos([view to wall])) * [key:forward])"}, {"axis": "keys", "add": "75 u/s"}], "then": ["x:wall kick", "jump"]},
+   {"form": "kick", "tag": "wall kick", "when": "x:wall kick", "axis": "up", "floor": "230 u/s", "largest": "345 u/s"},
+   {"form": "kick", "tag": "wall kick", "when": "end:wallrun", "if": ["[since:jump] > 0.02", "[since:press:crouch] > 0.02"], "axis": "wall", "add": "70 u/s"}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"floor": "150 u/s"}, "why": "Maybe the upward part makes you faster."},
+   {"rule": 0, "set": {"late": 0}, "why": "Maybe only a late press gives the speed."}
+  ],
+  "demo": {"on": "base-titanfall-2", "with": ["wallrun-titanfall-2"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": "340 u/s"}, "seconds": 0.7, "hands": {"steps": [{"hold": ["jump", "right"], "for": 0.04}, {"hold": ["forward", "sprint"], "for": 0.5}, {"hold": ["forward", "sprint", "jump"]}]}, "expect": [11.4, 11.7], "control": {"rule": 0, "set": {"total": "340 u/s"}, "expect": [null, 8.6]}}
+ },
+ {
+  "id": "crouch-kick-titanfall-2", "name": "Crouch kick (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "repeated bonus", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1913-L1971", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://tf2sr.github.io/TF2SR-Wiki/"],
+  "plain": "Let go of the wall with Ctrl and jump one tick later, or the other way round. You get the push for falling off and the push for the kick.",
+  "how": "During a wallrun press Ctrl and Space almost together, at most one tick (8 thousandths of a second) apart.",
+  "why": "Two pushes for leaving a wall were meant as alternatives. In this one tick both are paid.",
+  "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code.",
+  "rules": [
+   {"form": "kick", "tag": "wall kick", "when": "press:crouch", "if": ["!standing", "touching wall"], "axis": "wall", "add": "70 u/s", "then": ["x:left by crouch"]},
+   {"form": "kick", "tag": "wall kick", "when": "press:crouch", "if": ["!standing", "!touching wall", "[since:x:wall kick] < 0.0085"], "axis": "wall", "add": "70 u/s"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"strength": 0.5}, "why": "Maybe half of the fall-off push would already do."},
+   {"rule": 1, "set": {"add": 0}, "why": "Maybe only pressing Space first counts."}
+  ],
+  "demo": {"on": "base-titanfall-2", "with": ["wallrun-titanfall-2", "wall-kick-titanfall-2"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": "340 u/s"}, "seconds": 0.7, "hands": {"steps": [{"hold": ["jump", "right"], "for": 0.04}, {"hold": ["forward", "sprint"], "for": 0.5}, {"hold": ["forward", "sprint", "crouch"], "for": 0.007}, {"hold": ["forward", "sprint", "jump", "crouch"]}]}, "expect": [12.3, 12.6], "control": {"rule": 0, "set": {"add": 0}, "expect": [null, 11.7]}}
+ },
+ {
+  "id": "base-apex", "name": "Apex running", "game": "Apex Legends", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/240hz/ApexConfigs"],
+  "plain": "Sprint 299, low gravity, and an air limit of 60 that only looks at speed in the direction you press.",
+  "how": "Shift to sprint, Space to jump.",
+  "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. How quickly you reach full speed on the ground and the walking speed without Shift (170) are guesses.",
+  "controls": {"forward": "if([action:crouch], 80, if([key:sprint], 299, 170)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": "18 u"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "300 u/s", "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "495 u/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [7.4, 7.5], "control": {"rule": 7, "set": {"limit": "170 u/s"}, "expect": [4.2, 4.3]}}
+ },
+ {
+  "id": "slide-hop-apex", "name": "Slide hop (Apex)", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/240hz/ApexConfigs"],
+  "plain": "A slide out of a sprint adds up to 172, to at most 460, and ordinary ground friction is off. Jump out of it to keep the speed.",
+  "how": "Sprint, hold Ctrl, and jump after a fifth of a second.",
+  "why": "Running is held at 299 by friction. In a slide that friction is gone, so the boost stays.",
+  "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. Different from Titanfall 2: only a slide that starts on the ground gets the boost, and the 2 seconds of waiting start only when a boost was given.",
+  "rules": [
+   {"form": "action", "tag": "slide", "when": ["land"], "if": ["key:crouch", "[flat speed] > 200 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slide", "if": ["standing", "key:crouch", "key:sprint", "key:forward", "[flat speed] > 200 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "memory", "tag": "slide", "when": "start:slide", "name": "slide boost", "set": "if([mem:slide wait] > 0, 0, if([ground time] > 0, clamp(460 u/s - [flat speed], 0, 172.5 u/s), 0))"},
+   {"form": "kick", "tag": "slide", "when": "start:slide", "axis": "travel", "add": "[mem:slide boost]"},
+   {"form": "memory", "tag": "slide", "when": "start:slide", "name": "slide wait", "set": "if([mem:slide boost] > 0, 2, [mem:slide wait])"},
+   {"form": "memory", "tag": "slide", "name": "slide wait", "leak": 1},
+   {"form": "pull", "tag": "slide", "slot": "friction", "if": ["action:slide", "standing"], "measure": "flat", "limit": 0, "baseAbove": "50 u/s2", "shareAbove": 0.3567, "verticalChanges": 0},
+   {"form": "action", "tag": "slide", "if": ["action:slide", ["[flat speed] < 125 u/s", "([key:crouch] = 0) * ([flat speed] < 350 u/s)"]], "name": "slide", "end": true},
+   {"form": "action", "tag": "slide", "when": "takeoff", "slot": "end", "name": "slide", "end": true},
+   {"form": "kick", "tag": "slide", "when": "jump", "if": ["action:slide", "[since:start:slide] < 0.206", "[flat speed] > 350 u/s"], "axis": "travel", "add": "-[mem:slide boost]"}
+  ],
+  "rivals": [
+   {"rule": 6, "set": {"shareAbove": 0}, "why": "Maybe it works only because a slide loses so little speed."},
+   {"rule": 9, "set": {"strength": 0}, "why": "Maybe the boost that is taken back after early jumps decides."}
+  ],
+  "demo": {"on": "base-apex", "start": {"speed": "299 u/s"}, "seconds": 0.45, "hands": {"steps": [{"hold": ["forward", "sprint"], "for": 0.04}, {"hold": ["forward", "sprint", "crouch"], "for": 0.22}, {"hold": ["forward", "sprint", "crouch", "jump"]}]}, "expect": [10.25, 10.5], "control": {"rule": 1, "set": {"mutes": {"friction": 1, "walk": 1}}, "expect": [null, 7.7]}}
+ },
+ {
+  "id": "hop-penalty-apex", "name": "Jump fatigue (Apex)", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "variantOf": "hop-penalty-titanfall-2", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md"],
+  "plain": "Jump again within a second after landing and you lose up to 100 speed, but never fall below sprint speed. The jump is also much lower.",
+  "how": "Stay on the ground for three quarters of a second, and the jump is full height again.",
+  "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements.",
+  "rules": [
+   {"form": "pull", "tag": "hop penalty", "when": "jump", "if": ["[since:land] < 1"], "measure": "flat", "limit": "299 u/s", "clock": "tick", "baseAbove": "100 u/s", "verticalChanges": 0},
+   {"form": "kick", "tag": "hop penalty", "when": "jump", "axis": "up", "keep": "sqrt(curve([since:land], 0.14, 0.3, 0.735, 1))"}
+  ],
+  "demo": {"on": "base-apex", "with": ["auto-hop"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}], "spawn": [0, 0.3, 0]}, "start": {"speed": "460 u/s"}, "seconds": 0.4, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [8.99, 9.01], "control": {"rule": 0, "set": {"strength": 0}, "expect": [11.49, 11.51]}}
+ },
+ {
+  "id": "lurch-apex", "name": "Lurch, tap strafe (Apex)", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "variantOf": "lurch-titanfall-2", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/240hz/ApexConfigs"],
+  "plain": "For half a second after any jump, each fresh press of a direction key bends your flight toward that key at once.",
+  "how": "Jump, then tap a direction again and again while you turn the view. Many small bends cost nothing.",
+  "why": "The help for keyboard players may change your speed by up to 209 in one step, far more than air steering.",
+  "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. It does nothing above 1100. It turns speed, it never adds any.",
+  "rules": [
+   {"form": "turn", "tag": "lurch", "when": ["press:forward", "press:back", "press:left", "press:right"], "slot": "after move", "if": ["!standing", "[since:jump] < 0.5", "[flat speed] < 1100 u/s"], "toward": "keys", "share": "0.7 * curve([since:jump], 0.196, 1, 0.5, 0)", "goalLength": 1, "largest": "209.3 u/s"}
+  ],
+  "demo": {"on": "base-apex", "start": {"speed": "260 u/s"}, "seconds": 0.12, "hands": {"steps": [{"hold": ["jump", "sprint"], "for": 0.1}, {"hold": ["jump", "sprint", "right"]}]}, "read": "along side", "expect": [4.3, 4.55], "control": {"rule": 0, "set": {"share": 0}, "expect": [null, 0.4]}}
+ },
+ {
+  "id": "superglide-apex", "name": "Superglide", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "cause": "stale or coarse number", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/AngryGroceries/Apex_Superglide_Practice_Tool"],
+  "plain": "At the end of climbing over a ledge, jump and then crouch exactly one tick later. You get the slide boost and the full jump at once.",
+  "how": "Jump at a ledge and hold W. In the last moment of the climb press Space, and Ctrl one tick after it. Same tick or two ticks later fails.",
+  "why": "For one tick after the jump the game still thinks that you are on the ground, so the slide may start, and its boost goes with you into the air.",
+  "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. The climb itself is simplified here. That the old ground state is the reason is a guess that fits the one-tick window.",
+  "rules": [
+   {"form": "action", "tag": "climb over", "when": "wall", "if": ["!standing", "key:forward", "[view to wall] < 0.8", "[ledge] > 0", "[since:end:pull over] > 0.5"], "name": "climb over", "priority": 2, "longest": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "climb over", "if": ["action:climb over"], "measure": "up", "limit": 4, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "pull", "tag": "climb over", "if": ["action:climb over"], "measure": "-wall", "baseBelow": 20},
+   {"form": "action", "tag": "climb over", "if": ["action:climb over", "!touching wall", "[since:start:climb over] > 0.02"], "name": "pull over", "priority": 3, "longest": 0.3, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "climb over", "if": ["action:pull over"], "measure": "up", "limit": 0, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "pull", "tag": "climb over", "if": ["action:pull over"], "measure": "facing", "limit": 2, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "kick", "tag": "climb over", "when": "end:pull over", "if": ["[since:jump] > 0.05"], "axis": "facing", "keep": 0, "add": "299 u/s"},
+   {"form": "kick", "tag": "climb over", "when": "press:jump", "slot": "jump", "if": ["action:pull over", "[since:start:pull over] > 0.15"], "parts": [{"axis": "up", "keep": 0, "add": "300 u/s"}, {"axis": "facing", "keep": 0, "add": "299 u/s"}], "then": ["x:late jump", "jump"]},
+   {"form": "action", "tag": "climb over", "when": "x:late jump", "slot": "state", "name": "pull over", "end": true},
+   {"form": "kick", "tag": "superglide", "when": "press:crouch", "slot": "state", "if": ["[since:x:late jump] > 0.5 * [dt]", "[since:x:late jump] < 1.5 * [dt]"], "axis": "travel", "add": "clamp(460 u/s - [flat speed], 0, 172.5 u/s)"}
+  ],
+  "rivals": [
+   {"rule": 6, "set": {"add": "200 u/s"}, "why": "Maybe the speed at the end of the climb makes you fast."},
+   {"rule": 7, "set": {"strength": 0.8}, "why": "Maybe the strong jump makes you fast."}
+  ],
+  "demo": {"on": "base-apex", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 1.5, -6], "size": [6, 3, 8]}], "spawn": [0, 1.2, -1.2]}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward", "sprint"], "until": "action:pull over"}, {"hold": ["forward", "sprint"], "for": 0.2}, {"hold": ["forward", "sprint", "jump"], "for": 0.005}, {"hold": ["forward", "sprint", "jump", "crouch"]}]}, "take": "most", "expect": [11.4, 11.6], "control": {"rule": 9, "set": {"if": ["[since:x:late jump] > 0.5 * [dt]", "[since:x:late jump] < 1.5 * [dt]", "standing"]}, "expect": [null, 7.6]}}
+ },
+ {
+  "id": "mantle-boost-apex", "name": "Mantle jump", "game": "Apex Legends", "family": "Modern first person", "badge": "model", "typedIn": true, "cause": "missing limit", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md"],
+  "plain": "Jump late while climbing over a ledge, without crouching: you leave with 1.3 times sprint speed and a higher jump.",
+  "how": "Jump at a ledge, hold W, and press Space in the last moment of the climb.",
+  "why": "The jump out of a climb has its own speed, above the sprint limit.",
+  "note": "Only one measured sample is public, so the end speed is simply typed in. Lurches do not work until you land.",
+  "rules": [
+   {"form": "action", "tag": "climb over", "when": "wall", "if": ["!standing", "key:forward", "[view to wall] < 0.8", "[ledge] > 0", "[since:end:pull over] > 0.5"], "name": "climb over", "priority": 2, "longest": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "climb over", "if": ["action:climb over"], "measure": "up", "limit": 4, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "pull", "tag": "climb over", "if": ["action:climb over"], "measure": "-wall", "baseBelow": 20},
+   {"form": "action", "tag": "climb over", "if": ["action:climb over", "!touching wall", "[since:start:climb over] > 0.02"], "name": "pull over", "priority": 3, "longest": 0.3, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "climb over", "if": ["action:pull over"], "measure": "up", "limit": 0, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "pull", "tag": "climb over", "if": ["action:pull over"], "measure": "facing", "limit": 2, "baseBelow": "none", "baseAbove": "none"},
+   {"form": "kick", "tag": "climb over", "when": "end:pull over", "if": ["[since:jump] > 0.05"], "axis": "facing", "keep": 0, "add": "299 u/s"},
+   {"form": "kick", "tag": "climb over", "when": "press:jump", "slot": "jump", "if": ["action:pull over", "[since:start:pull over] > 0.15"], "parts": [{"axis": "up", "keep": 0, "add": "367.4 u/s"}, {"axis": "facing", "floor": "388.7 u/s"}], "then": ["x:mantle jump", "jump"]},
+   {"form": "action", "tag": "climb over", "when": "x:mantle jump", "slot": "state", "name": "mantle jump", "priority": 4, "mutes": {"lurch": 0}},
+   {"form": "action", "tag": "climb over", "when": "land", "name": "mantle jump", "end": true}
+  ],
+  "rivals": [
+   {"rule": 6, "set": {"add": "200 u/s"}, "why": "Maybe the speed at the end of the climb makes you fast."},
+   {"rule": 5, "set": {"limit": 1}, "why": "Maybe the pull over the edge makes you fast."}
+  ],
+  "demo": {"on": "base-apex", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 1.5, -6], "size": [6, 3, 8]}], "spawn": [0, 1.2, -1.2]}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward", "sprint"], "until": "action:pull over"}, {"hold": ["forward", "sprint"], "for": 0.2}, {"hold": ["forward", "sprint", "jump"], "for": 0.005}, {"hold": ["forward", "sprint", "jump"]}]}, "take": "most", "expect": [9.6, 9.8], "control": {"rule": 7, "set": {"parts": [{"axis": "up", "keep": 0, "add": "367.4 u/s"}, {"axis": "facing", "floor": "299 u/s"}]}, "expect": [null, 7.6]}}
+ },
+ {
+  "id": "base-parkour-momentum", "name": "Parkour running (Momentum Mod)", "game": "Momentum Mod", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "Run 162, sprint 242, gravity 600 and a jump of 300: the free parkour mode modelled on Titanfall.",
+  "how": "Shift to sprint, Space to jump.",
+  "note": "The air limit of 30 is the usual one of this engine.",
+  "controls": {"forward": "if([action:crouch], 55, if([key:sprint], 242.5, 162.5)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"}, "rate": 66.6666666667,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": "18 u"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "300 u/s", "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "15 * [wish speed]", "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "8 * [wish speed]", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "600 u/s2"}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [6.0, 6.1], "control": {"rule": 7, "set": {"limit": "162.5 u/s"}, "expect": [4.0, 4.1]}}
+ },
+ {
+  "id": "slide-hop-momentum", "name": "Slide hop (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "Start a slide and you are at 400 at once. The slide loses only a little, and the next one fills up again without waiting.",
+  "how": "Sprint, hold Ctrl, jump, and land with Ctrl held.",
+  "why": "Running is held at 242 by friction. In a slide that friction is ten times weaker.",
+  "note": "Above 400 the slide gives nothing. At which speed a slide ends is not in my sources; 100 is used.",
+  "rules": [
+   {"form": "action", "tag": "slide", "when": ["land"], "if": ["key:crouch", "[flat speed] > 167.5 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slide", "if": ["standing", "key:crouch", "[flat speed] > 167.5 u/s"], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "slide", "when": "start:slide", "measure": "flat", "limit": "400 u/s", "baseBelow": "none", "verticalChanges": 0},
+   {"form": "pull", "tag": "slide", "slot": "friction", "if": ["action:slide", "standing"], "measure": "flat", "limit": 0, "shareAbove": 0.4, "verticalChanges": 0},
+   {"form": "action", "tag": "slide", "if": ["action:slide", ["!key:crouch", "[flat speed] < 100 u/s"]], "name": "slide", "end": true},
+   {"form": "action", "tag": "slide", "when": "takeoff", "slot": "end", "name": "slide", "end": true}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"shareAbove": 0}, "why": "Maybe it works only because a slide loses so little speed."},
+   {"rule": 1, "set": {"height": 1}, "why": "Maybe being low makes you fast."}
+  ],
+  "demo": {"on": "base-parkour-momentum", "start": {"speed": "242.5 u/s"}, "seconds": 0.75, "hands": {"steps": [{"hold": ["forward", "sprint"], "for": 0.06}, {"hold": ["forward", "sprint", "crouch"], "for": 0.5}, {"hold": ["forward", "sprint", "crouch", "jump"]}]}, "expect": [8.05, 8.3], "control": {"rule": 1, "set": {"mutes": {"friction": 1, "walk": 1}}, "expect": [null, 6.2]}}
+ },
+ {
+  "id": "wallrun-momentum", "name": "Wallrun (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "wallrun-titanfall-2", "cause": "missing limit", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "Touch a steep wall in the air: you stop falling, get 60 more speed and run along the wall for up to two seconds.",
+  "how": "Jump at a wall without crouching, look along it and hold W.",
+  "why": "The wall has its own speed limit of 300, above the 242 of a sprint.",
+  "note": "The small climb while you look up at the wall (at most 25) is missing here.",
+  "rules": [
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "!crouched", "[slope] < 0.5", "[since:end:wallrun] > 0.1"], "name": "wallrun", "priority": 1, "longest": 2, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "parts": [{"axis": "up", "keep": 0}, {"axis": "travel", "add": "60 u/s"}]},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun", "key:forward"], "measure": "along wall", "limit": "300 u/s", "baseBelow": "4.25 * 300 u/s2"},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true},
+   {"form": "kick", "tag": "wallrun", "when": "end:wallrun", "axis": "wall", "add": "if([since:press:crouch] = 0, 46, 16) * 1 u/s"}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"parts": [{"axis": "up", "keep": 0}]}, "why": "Maybe the 60 at the start is the whole gain."},
+   {"rule": 0, "set": {"mutes": {"gravity": 1, "air": 0}}, "why": "Maybe the missing gravity gives the speed."}
+  ],
+  "demo": {"on": "base-parkour-momentum", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": "242.5 u/s"}, "seconds": 1.2, "hands": {"steps": [{"hold": ["jump", "right"], "for": 0.04}, {"hold": ["forward", "sprint"]}]}, "expect": [7.4, 7.55], "control": {"rule": 4, "set": {"limit": "242.5 u/s"}, "expect": [null, 6.2]}}
+ },
+ {
+  "id": "wall-kick-momentum", "name": "Wall kick (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "wall-kick-titanfall-2", "cause": "missing limit", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "Jump off the wall: 300 up, 205 away from the wall, 60 more along your way and a little toward your view.",
+  "how": "During a wallrun press Space.",
+  "why": "Every kick adds its parts to the speed you have, and nothing checks the new total.",
+  "note": "Leaving a wallrun gives another 16 away from the wall; that part stands in the wallrun block. The air jump is ready again afterwards.",
+  "rules": [
+   {"form": "kick", "tag": "wall kick", "when": "press:jump", "slot": "jump", "if": ["!standing", "touching wall"], "parts": [{"axis": "up", "add": "300 u/s"}, {"axis": "view", "add": "min(0.15 * [wish speed] * [key:forward], 45 u/s)"}, {"axis": "travel", "add": "60 u/s"}, {"axis": "wall", "add": "205 u/s"}], "then": ["x:wall kick", "jump"]}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"late": 0.2}, "why": "Maybe a more forgiving moment gives the speed."},
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe it comes from kicking twice in a row."}
+  ],
+  "demo": {"on": "base-parkour-momentum", "with": ["wallrun-momentum"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": "300 u/s"}, "seconds": 1, "hands": {"steps": [{"hold": ["jump", "right"], "for": 0.04}, {"hold": ["forward", "sprint"], "for": 0.8}, {"hold": ["forward", "sprint", "jump"]}]}, "expect": [11.2, 11.6], "control": {"rule": 0, "set": {"total": "300 u/s"}, "expect": [null, 7.8]}}
+ },
+ {
+  "id": "lurch-momentum", "name": "Lurch (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "lurch-titanfall-2", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "For half a second after a jump, a fresh press of a direction key pushes you with up to 170 toward that key. Speed can drop, never grow.",
+  "how": "Jump, then tap a direction.",
+  "why": "The push has always the same size, and only what exceeds your old speed is cut off.",
+  "note": "Titanfall 2 and Apex turn toward a goal instead of pushing, so small taps cost nothing there.",
+  "rules": [
+   {"form": "memory", "tag": "lurch", "when": ["press:forward", "press:back", "press:left", "press:right"], "slot": "state", "if": ["!standing", "[since:press:jump] < 0.5"], "name": "lurch speed", "set": "[flat speed]", "then": ["x:lurch"]},
+   {"form": "kick", "tag": "lurch", "when": "x:lurch", "axis": {"blend": [["keys", 1.5], ["travel", -1]]}, "add": "169.75 u/s * min((0.5 - [since:press:jump]) / 0.3, 1)"},
+   {"form": "pull", "tag": "lurch", "when": "x:lurch", "measure": "flat", "limit": "[mem:lurch speed]", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "demo": {"on": "base-parkour-momentum", "start": {"speed": "260 u/s"}, "seconds": 0.12, "hands": {"steps": [{"hold": ["jump", "sprint"], "for": 0.1}, {"hold": ["jump", "sprint", "right"]}]}, "read": "along side", "expect": [3.45, 3.6], "control": {"rule": 1, "set": {"add": 0}, "expect": [null, 0.8]}}
+ },
+ {
+  "id": "air-jump-momentum", "name": "Air jump (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "double-jump-titanfall-2", "cause": "repeated bonus", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "One more jump of 300 in the air, with a push toward your keys. A wallrun or a landing gives it back.",
+  "how": "Press Space again in the air.",
+  "why": "The jump rule may run once more without ground.",
+  "note": "The push is cut back so that the whole speed does not grow by it.",
+  "rules": [
+   {"form": "kick", "tag": "double jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "!touching wall", "[since:takeoff] > 0.2"], "uses": 1, "refill": ["land", "wall"], "parts": [{"axis": "up", "keep": 0, "add": "300 u/s"}, {"axis": "facing", "add": "if([crouched] + [key:sprint] > 0, 0.1, 0.5) * [wish speed] * [key:forward]"}], "then": ["x:air jump", "jump"]},
+   {"form": "memory", "tag": "double jump", "when": "x:air jump", "name": "air jump speed", "set": "[speed]"},
+   {"form": "kick", "tag": "double jump", "when": "x:air jump", "axis": {"blend": [["keys", 1], ["up", 1]]}, "add": "125 u/s", "total": "[mem:air jump speed]"}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"add": 0}, "why": "Maybe the extra push gives the height."},
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe it comes from jumping quickly."}
+  ],
+  "demo": {"on": "base-parkour-momentum", "seconds": 1.6, "hands": {"steps": [{"hold": ["jump"], "for": 0.1}, {"for": 0.39}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [3.55, 3.8], "control": {"rule": 0, "set": {"uses": 0}, "expect": [1.75, 1.95]}}
+ },
+ {
+  "id": "scramble-momentum", "name": "Scramble", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
+  "plain": "Look straight at the wall during a wallrun and you climb it at 200, if its top edge is close enough above you.",
+  "how": "Start a wallrun, turn the view into the wall and hold W.",
+  "why": "Gravity is switched off on the wall.",
+  "note": "Speed, time and view angle are the ones of the game. The edge may be at most 28 above your eyes; the eyes are taken to be 64 above your feet.",
+  "rules": [
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "!crouched", "[slope] < 0.5", "[since:end:wallrun] > 0.1"], "name": "wallrun", "priority": 1, "longest": 2, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "parts": [{"axis": "up", "keep": 0}, {"axis": "travel", "add": "60 u/s"}]},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun", "key:forward"], "measure": "along wall", "limit": "300 u/s", "baseBelow": "4.25 * 300 u/s2"},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true},
+   {"form": "kick", "tag": "wallrun", "when": "end:wallrun", "axis": "wall", "add": "if([since:press:crouch] = 0, 46, 16) * 1 u/s"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun", "[view to wall] < 15 deg", "[ledge] > 0", "[ledge] < 92 u"], "measure": "up", "limit": "200 u/s", "baseBelow": "none", "baseAbove": "none"}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"parts": [{"axis": "up", "keep": 0}]}, "why": "Maybe the speed at the start carries you up."},
+   {"rule": 4, "set": {"limit": "200 u/s"}, "why": "Maybe running along the wall lifts you."}
+  ],
+  "demo": {"on": "base-parkour-momentum", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 6, -50], "size": [1, 12, 200]}], "spawn": [0.58, 10, 0]}, "start": {"yaw": -90}, "seconds": 0.25, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "read": "up speed", "expect": [4.9, 5.1], "control": {"rule": 8, "set": {"limit": 0}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "base-mirrors-edge", "name": "Mirror's Edge running", "game": "Mirror's Edge", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://speeddemosarchive.com/MirrorsEdge.html"],
+  "plain": "You start quickly up to 360 and then need four more seconds to reach full speed at 720. Turning costs speed. Jumps are high and short.",
+  "how": "Hold W and keep the line straight.",
+  "note": "Read in a published analysis of the decompiled game. How you slow down without keys and how much you can steer in the air are guesses.",
+  "units": {"w": 0.01}, "controls": {"forward": "if([action:crouch], 0.2, 1) * 720 w/s"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.3, "liftOff": 1, "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": 0.35},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.55, "headStays": 0},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "parts": [{"axis": "up", "keep": 0, "add": "630 w/s"}, {"axis": "travel", "add": "if([flat speed] > 50 w/s, 100, 0) * 1 w/s"}], "then": ["jump"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": 1, "verticalChanges": 0},
+   {"form": "turn", "tag": "walk", "if": ["standing", "keys pressed"], "toward": "keys", "share": "30 * [dt]", "goalLength": 1},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "keys pressed"], "measure": "flat", "limit": 0, "shareAbove": "10 * [keys to travel] / 180 deg", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "curve([flat speed], 288 w/s, 1000 w/s2, 360 w/s, 674.8 w/s2, 432 w/s, 200 w/s2, 504 w/s, 200 w/s2, 576 w/s, 52 w/s2, 648 w/s, 44.6 w/s2, 720 w/s, 0)", "verticalChanges": 0},
+   {"form": "pull", "tag": "ground cap", "slot": "state", "if": ["standing"], "measure": "flat", "limit": "720 w/s", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "100 w/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "1600 w/s2"}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [5.0, 5.35], "control": {"rule": 9, "set": {"baseBelow": 10}, "expect": [7.1, 7.25]}}
+ },
+ {
+  "id": "landing-limit-mirrors-edge", "name": "Landing limit (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"],
+  "plain": "After an ordinary jump you land with at most your take-off speed minus 65. Dodges, wall jumps and walking off an edge are free of it.",
+  "how": "Avoid plain jumps when you are fast.",
+  "note": "Read in a published analysis of the decompiled game.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "memory", "tag": "landing limit", "when": "jump", "name": "take-off speed", "set": "if([since:x:free jump] = 0, 1000, [flat speed before] - 65 w/s)"},
+   {"form": "pull", "tag": "landing limit", "when": "land", "if": ["[mem:take-off speed] > 0"], "measure": "flat", "limit": "[mem:take-off speed]", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "memory", "tag": "landing limit", "when": "land", "name": "take-off speed", "set": 0}
+  ],
+  "demo": {"on": "base-mirrors-edge", "start": {"speed": "600 w/s"}, "seconds": 0.84, "hands": {"steps": [{"hold": ["forward"], "for": 0.02}, {"hold": ["forward", "jump"]}]}, "expect": [5.3, 5.5], "control": {"rule": 1, "set": {"strength": 0}, "expect": [6.9, 7.25]}}
+ },
+ {
+  "id": "coil-mirrors-edge", "name": "Coil jump (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"],
+  "plain": "Crouch in the air and your body is lifted by up to 60 centimetres, until you land. It gives no speed.",
+  "how": "Jump, then press Ctrl to pull the legs up over an obstacle.",
+  "why": "The body is moved up directly, without paying with upward speed.",
+  "note": "Read in a published analysis of the decompiled game.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "action", "tag": "coil", "when": "press:crouch", "if": ["!standing"], "name": "coil", "priority": 1, "height": 0.55},
+   {"form": "place", "tag": "coil", "slot": "after move", "if": ["action:coil", "[since:start:coil] < 0.25"], "to": "here", "offset": ["up", "240 w/s * [dt]"]},
+   {"form": "action", "tag": "coil", "when": "land", "name": "coil", "end": true}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe the smaller body lifts the feet."},
+   {"rule": 0, "set": {"mutes": {"gravity": 1}}, "why": "Maybe the coil makes you fall more slowly."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "seconds": 0.6, "hands": {"steps": [{"hold": ["jump"], "for": 0.05}, {"hold": ["jump", "crouch"]}]}, "read": "height", "take": "most", "expect": [1.78, 1.88], "control": {"rule": 1, "set": {"strength": 0}, "expect": [1.2, 1.3]}}
+ },
+ {
+  "id": "wall-climb-mirrors-edge", "name": "Running up a wall (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md"],
+  "plain": "Jump at a wall while looking at it and your run turns into height, at most 1.9 metres more.",
+  "how": "Sprint at the wall, jump just before it, hold W.",
+  "why": "The wall stops you, but the lost speed is paid back upwards.",
+  "note": "Read in a published analysis of the decompiled game. There the climb starts already 1.2 metres before the wall; here it starts at the touch.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "action", "tag": "wall climb", "when": "wall", "if": ["!standing", "rising", "key:forward", "[view to wall] < 33 deg", "[since:land] > 0.02", "[since:end:wall climb] > 0.5"], "name": "wall climb", "priority": 1},
+   {"form": "kick", "tag": "wall climb", "when": "start:wall climb", "axis": "up", "keep": 0, "add": "sqrt(3200 w/s2 * (60 w * clamp(([flat speed before] - 400 w/s) / 250 w/s, 0, 1) + 130 w * clamp([up speed] / 320 w/s, 0, 1)))"},
+   {"form": "pull", "tag": "wall climb", "slot": "friction", "if": ["action:wall climb"], "measure": "flat", "limit": 0, "shareAbove": 12, "verticalChanges": 0},
+   {"form": "action", "tag": "wall climb", "if": ["action:wall climb", ["falling", "standing"]], "name": "wall climb", "end": true}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"shareAbove": 0}, "why": "Maybe the brake on the wall lifts you."},
+   {"rule": 0, "set": {"mutes": {"air": 0}}, "why": "Maybe steering in the air presses you up."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 10, -3], "size": [20, 20, 4]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "650 w/s"}, "seconds": 0.8, "hands": {"steps": [{"hold": ["forward", "jump"]}]}, "read": "height", "take": "most", "expect": [2.2, 2.35], "control": {"rule": 1, "set": {"keep": 1, "add": 0}, "expect": [1.2, 1.3]}}
+ },
+ {
+  "id": "wallrun-mirrors-edge", "name": "Wallrun (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "variantOf": "wallrun-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md"],
+  "plain": "Touch a wall at a flat angle and your whole speed is turned along it, while you rise and sink slowly. The next wallrun without landing falls twice as fast.",
+  "how": "Jump at a wall at an angle and hold W.",
+  "why": "A plain touch would take the part of your speed that points into the wall. Here it is given back.",
+  "note": "Read in a published analysis of the decompiled game. The same wall is blocked for 2 seconds there; that is missing here.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "memory", "tag": "wallrun", "when": "takeoff", "name": "take-off height", "set": "[height]"},
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "key:forward", "[view to wall] > 33 deg", "[since:end:wallrun] > 0.1", "[up speed] > -500 w/s"], "name": "wallrun", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "wallrun", "when": "start:wallrun", "measure": "along wall", "limit": "max([flat speed before], 300 w/s)", "baseBelow": "none"},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "axis": "up", "keep": 0, "add": "sqrt(2 * 820 w/s2 * max(0, 170 w - ([height] - [mem:take-off height])))"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": ["before move", "after move"], "strength": 0.5, "if": ["action:wallrun"], "measure": "down", "push": "down", "baseBelow": "if([up speed] > 0, 820, 500) * (1 + [mem:wallruns in a row]) * 1 w/s2"},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 0.05, "verticalChanges": 0},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing", "[up speed] < -500 w/s"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true},
+   {"form": "memory", "tag": "wallrun", "when": "end:wallrun", "name": "wallruns in a row", "add": 1},
+   {"form": "memory", "tag": "wallrun", "when": "land", "name": "wallruns in a row", "set": 0}
+  ],
+  "rivals": [
+   {"rule": 6, "set": {"shareAbove": 0}, "why": "Maybe only the small friction on the wall keeps the speed."},
+   {"rule": 3, "set": {"add": 0}, "why": "Maybe the upward swing keeps the speed."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.5, 5, 0]}, "start": {"speed": "720 w/s", "yaw": -45}, "seconds": 0.5, "hands": {"steps": [{"hold": ["forward"], "until": "action:wallrun"}, {"hold": ["forward"], "view": "travel"}]}, "expect": [6.95, 7.1], "control": {"rule": 2, "set": {"limit": "300 w/s"}, "expect": [null, 5.2]}}
+ },
+ {
+  "id": "wall-boost-mirrors-edge", "name": "Wall boost (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "cause": "missing limit", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md"],
+  "plain": "Jump off a wallrun while you look a little into the wall, and your speed along the wall is multiplied, up to 1.27 times per jump.",
+  "how": "During a wallrun turn the view slightly into the wall and press Space. Do it again on the next wall.",
+  "why": "The jump should trade speed along the wall for speed away from it, depending on your view. Nobody limited the view that points the wrong way, so the trade gives more than you had.",
+  "note": "Read in a published analysis of the decompiled game. Looking away from the wall gives about 520, whatever you had. The game stops your view at about 20 degrees into the wall.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "memory", "tag": "wallrun", "when": "takeoff", "name": "take-off height", "set": "[height]"},
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "key:forward", "[view to wall] > 33 deg", "[since:end:wallrun] > 0.1", "[up speed] > -500 w/s"], "name": "wallrun", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "wallrun", "when": "start:wallrun", "measure": "along wall", "limit": "max([flat speed before], 300 w/s)", "baseBelow": "none"},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "axis": "up", "keep": 0, "add": "sqrt(2 * 820 w/s2 * max(0, 170 w - ([height] - [mem:take-off height])))"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": ["before move", "after move"], "strength": 0.5, "if": ["action:wallrun"], "measure": "down", "push": "down", "baseBelow": "if([up speed] > 0, 820, 500) * (1 + [mem:wallruns in a row]) * 1 w/s2"},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 0.05, "verticalChanges": 0},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing", "[up speed] < -500 w/s"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true},
+   {"form": "memory", "tag": "wallrun", "when": "end:wallrun", "name": "wallruns in a row", "add": 1},
+   {"form": "memory", "tag": "wallrun", "when": "land", "name": "wallruns in a row", "set": 0},
+   {"form": "kick", "tag": "wall boost", "when": "press:jump", "if": ["action:wallrun"], "parts": [{"axis": "wall", "keep": 0, "add": "120 w/s - 400 w/s * cos([view to wall])"}, {"axis": "along wall", "keep": "1 + 0.9 * cos([view to wall])"}, {"axis": "up", "keep": 0, "add": "2 * sqrt(800 w/s2 * (100 w - 60 w * cos([view to wall]))) / (1 + [mem:wallruns in a row])"}], "then": ["x:free jump", "jump"]}
+  ],
+  "rivals": [
+   {"rule": 11, "set": {"delay": 0.05}, "why": "Maybe the exact moment of the jump matters."},
+   {"rule": 2, "set": {"strength": 0}, "why": "Maybe the speed kept at the first touch is the whole gain."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.5, 5, 0]}, "start": {"speed": "720 w/s", "yaw": -45}, "seconds": 0.35, "hands": {"steps": [{"hold": ["forward"], "until": "action:wallrun"}, {"hold": ["forward"], "view": {"vec": [0.2, 0, -0.98]}, "for": 0.2}, {"hold": ["forward", "jump"], "view": {"vec": [0.2, 0, -0.98]}}]}, "expect": [8.3, 8.6], "control": {"rule": 11, "set": {"parts": [{"axis": "wall", "keep": 0, "add": "120 w/s - 400 w/s * cos([view to wall])"}, {"axis": "along wall", "keep": "min(1, 1 + 0.9 * cos([view to wall]))"}]}, "expect": [null, 7.4]}}
+ },
+ {
+  "id": "sidestep-boost-mirrors-edge", "name": "Sidestep boost (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "cause": "missing limit", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://speeddemosarchive.com/MirrorsEdge.html"],
+  "plain": "A dodge throws you sideways at 600 at once. Turn the view that way in the air and you land running at almost full speed.",
+  "how": "Hold D or A without W, press Space, turn the view to that side by a quarter turn, then hold W.",
+  "why": "Running up to 600 takes two seconds. The dodge sets the speed directly, and once you look along it, it counts as running.",
+  "note": "Read in a published analysis of the decompiled game. From rest it gives 21.6 km/h, which players have measured as well.",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "kick", "tag": "dodge", "when": "press:jump", "if": ["standing", "!key:forward", "!key:back", ["key:left", "key:right"]], "parts": [{"axis": "travel", "keep": 0.3}, {"axis": "side", "add": "600 w/s * [steer]"}, {"axis": "up", "keep": 0, "add": "300 w/s"}], "then": ["x:dodge", "x:free jump", "jump"]},
+   {"form": "action", "tag": "dodge", "when": "x:dodge", "name": "dodge", "priority": 1, "longest": 0.12, "mutes": {"jump": 0}}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "travel", "keep": 0}, {"axis": "side", "add": "600 w/s * [steer]"}, {"axis": "up", "keep": 0, "add": "300 w/s"}]}, "why": "Maybe the speed kept from before the dodge matters."},
+   {"rule": 1, "set": {"longest": 0.3}, "why": "Maybe the missing jump matters."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "seconds": 0.6, "hands": {"steps": [{"for": 0.02}, {"hold": ["right", "jump"], "for": 0.02}, {"hold": ["forward"], "view": "travel"}]}, "expect": [5.95, 6.6], "control": {"rule": 0, "set": {"parts": [{"axis": "up", "keep": 0, "add": "300 w/s"}]}, "expect": [null, 3]}}
+ },
+ {
+  "id": "kick-glitch-mirrors-edge", "name": "Kick glitch", "game": "Mirror's Edge", "family": "Modern first person", "badge": "model", "cause": "stale or coarse number", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://github.com/connorfrancey/memenu/blob/HEAD/src/features/trainer/kickglitch.cpp", "https://steamcommunity.com/sharedfiles/filedetails/?id=159287675"],
+  "plain": "Kick off a wallrun. When the kick ends, the game treats you as walking for one tick, high in the air, and in that tick you can jump again.",
+  "how": "Kick (click) during a wallrun and press Space in the exact moment when the kick ends. Guides say 1 to 3 frames.",
+  "why": "The end of the kick sets the state \"walking\" without looking for a floor. The check comes one tick later.",
+  "note": "The kick itself (33 degrees off the wall, 1.2 times the speed) and the walking tick are in the analysis of the game. That this tick is the famous glitch is a conclusion. How long the kick lasts is a guess (0.3 seconds).",
+  "units": {"w": 0.01},
+  "rules": [
+   {"form": "memory", "tag": "wallrun", "when": "takeoff", "name": "take-off height", "set": "[height]"},
+   {"form": "action", "tag": "wallrun", "when": "wall", "if": ["!standing", "key:forward", "[view to wall] > 33 deg", "[since:end:wallrun] > 0.1", "[up speed] > -500 w/s"], "name": "wallrun", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "pull", "tag": "wallrun", "when": "start:wallrun", "measure": "along wall", "limit": "max([flat speed before], 300 w/s)", "baseBelow": "none"},
+   {"form": "kick", "tag": "wallrun", "when": "start:wallrun", "axis": "up", "keep": 0, "add": "sqrt(2 * 820 w/s2 * max(0, 170 w - ([height] - [mem:take-off height])))"},
+   {"form": "pull", "tag": "wallrun", "if": ["action:wallrun"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "wallrun", "slot": ["before move", "after move"], "strength": 0.5, "if": ["action:wallrun"], "measure": "down", "push": "down", "baseBelow": "if([up speed] > 0, 820, 500) * (1 + [mem:wallruns in a row]) * 1 w/s2"},
+   {"form": "pull", "tag": "wallrun", "slot": "friction", "if": ["action:wallrun"], "measure": "flat", "limit": 0, "shareAbove": 0.05, "verticalChanges": 0},
+   {"form": "action", "tag": "wallrun", "if": ["action:wallrun", ["!touching wall", "standing", "[up speed] < -500 w/s"]], "name": "wallrun", "end": true},
+   {"form": "action", "tag": "wallrun", "when": ["jump", "press:crouch"], "name": "wallrun", "end": true},
+   {"form": "memory", "tag": "wallrun", "when": "end:wallrun", "name": "wallruns in a row", "add": 1},
+   {"form": "memory", "tag": "wallrun", "when": "land", "name": "wallruns in a row", "set": 0},
+   {"form": "kick", "tag": "kick", "when": "press:fire", "if": ["action:wallrun"], "parts": [{"axis": "wall", "keep": 0, "add": "1.2 * sin(33 deg) * [flat speed]"}, {"axis": "along wall", "keep": "1.2 * cos(33 deg)"}], "then": ["x:wall kick"]},
+   {"form": "action", "tag": "kick", "when": "x:wall kick", "name": "kick", "priority": 2, "longest": 0.3},
+   {"form": "action", "tag": "kick", "when": "end:kick", "name": "walking for a moment", "priority": 3, "longest": "[dt]", "standing": "always"},
+   {"form": "action", "tag": "kick", "when": "jump", "name": "walking for a moment", "end": true}
+  ],
+  "rivals": [
+   {"rule": 11, "set": {"strength": 0.9}, "why": "Maybe the push of the kick lifts you."},
+   {"rule": 12, "set": {"longest": 0.2}, "why": "Maybe the length of the kick matters."}
+  ],
+  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.5, 15, 0]}, "start": {"speed": "720 w/s", "yaw": -45}, "seconds": 0.9, "hands": {"steps": [{"hold": ["forward"], "until": "action:wallrun"}, {"hold": ["forward"], "view": "travel", "for": 0.4}, {"hold": ["forward", "fire"], "until": "action:walking for a moment"}, {"hold": ["forward", "jump"]}]}, "read": "up speed", "expect": [3, 6.35], "control": {"rule": 13, "set": {"standing": "as measured"}, "expect": [null, 0]}}
+ },
+ {
+  "id": "grapple-titanfall-2", "name": "Grapple (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "model", "cause": "missing limit", "sources": ["https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set", "https://github.com/240hz/ApexConfigs", "https://tf2sr.github.io/TF2SR-Wiki/"],
+  "plain": "A hook pulls you toward it, slowly at first and with up to 800 after one and a half seconds. Let go in time and most of that speed is yours.",
+  "how": "Look at a wall or roof far away, hold F, and let go before you arrive.",
+  "why": "The rope has its own speed limit, far above running.",
+  "note": "All numbers come from dumped data files; how they work together is a guess. The rope length (60 metres) is a guess as well.",
+  "replaces": {"air cap": 0},
+  "rules": [
+   {"form": "place", "tag": "hook", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60, "then": ["x:shot"]},
+   {"form": "action", "tag": "hook", "when": "x:shot", "slot": "state", "if": ["anchored"], "name": "on the hook", "priority": 2, "mutes": {"gravity": 0.25}},
+   {"form": "kick", "tag": "hook", "when": "start:on the hook", "parts": [{"axis": "up", "keep": 0.4}, {"axis": "anchor", "add": "350 u/s"}]},
+   {"form": "pull", "tag": "hook", "if": ["action:on the hook", "[since:press:use] > 0.2"], "measure": "anchor", "limit": "curve([since:press:use], 0, 50 u/s, 1.5, 800 u/s)", "baseBelow": "1000 u/s2"},
+   {"form": "pull", "tag": "hook", "if": ["action:on the hook"], "measure": "around anchor", "limit": 0, "baseBelow": "425 u/s2", "baseAbove": "425 u/s2"},
+   {"form": "pull", "tag": "hook", "if": ["action:on the hook"], "measure": "keys", "limit": "420 u/s", "baseBelow": "650 u/s2", "verticalChanges": 0},
+   {"form": "place", "tag": "hook", "if": ["action:on the hook", ["!key:use", "[distance] < 50 u", "[along anchor] < -500 u/s"]], "what": "anchor", "to": "nowhere", "then": ["x:let go"]},
+   {"form": "action", "tag": "hook", "when": "x:let go", "name": "on the hook", "end": true},
+   {"form": "kick", "tag": "hook", "when": "x:let go", "axis": "up", "add": "min(200 u/s, max(0, 200 u/s - [up speed]))"},
+   {"form": "pull", "tag": "hook", "when": "x:let go", "measure": "flat", "limit": "430 u/s", "clock": "tick", "baseAbove": "300 u/s", "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"parts": [{"axis": "up", "keep": 0.4}]}, "why": "Maybe the first jerk gives the speed."},
+   {"rule": 1, "set": {"mutes": {"gravity": 1}}, "why": "Maybe the weaker gravity gives the speed."}
+  ],
+  "demo": {"on": "base-titanfall-2", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 60, -55], "size": [40, 40, 10]}], "spawn": [0, 50, 0]}, "seconds": 1.7, "hands": {"steps": [{"pitch": "8 deg", "hold": ["use"]}]}, "read": "along anchor", "take": "most", "expect": [19.3, 20.5], "control": {"rule": 3, "set": {"limit": "243 u/s"}, "expect": [null, 11]}}
+ },
+ {
+  "id": "rope-swing", "name": "Rope swing", "game": "Many games", "family": "Modern first person", "badge": "model", "cause": "height into speed", "sources": [],
+  "plain": "Hang on a rope and swing. The rope bends your fall into forward speed. Let go at the bottom for speed or later for height.",
+  "how": "Look at something high in front of you, hold F, and let go when you like the direction.",
+  "why": "A rope only turns your motion. Everything gravity gives you on the way down stays.",
+  "note": "An ordinary stiff spring that only pulls when it is stretched; no single game is copied.",
+  "replaces": {"air cap": 0},
+  "rules": [
+   {"form": "place", "tag": "hook", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60, "then": ["x:shot"]},
+   {"form": "memory", "tag": "hook", "when": "x:shot", "name": "rope length", "set": "[distance]"},
+   {"form": "place", "tag": "hook", "when": "release:use", "what": "anchor", "to": "nowhere"},
+   {"form": "spring", "tag": "rope", "if": ["anchored"], "target": "anchor", "acts": "too far", "rest": "[mem:rope length]", "stiffness": 400, "damping": 20}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"stiffness": 800}, "why": "Maybe a stiff rope throws you like a rubber band."},
+   {"rule": 3, "set": {"damping": 10}, "why": "Maybe the damping of the rope matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 40, -14], "size": [10, 20, 8]}], "spawn": [0, 35, 0]}, "seconds": 2, "hands": {"steps": [{"pitch": 0, "hold": ["use"]}]}, "take": "most", "expect": [18, 20.8], "control": {"rule": 3, "set": {"strength": 0}, "expect": [null, 0.5]}}
+ },
+ {
+  "id": "base-karlson", "name": "Karlson running", "game": "Karlson", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs", "https://youtu.be/XAC8U9-dTZU"],
+  "plain": "Strong pushes along your view, each one stopping at 20, and a second limit of 20 for the whole flat speed that sleeps in the air and while Space is held.",
+  "how": "WASD, Space, Ctrl to slide.",
+  "note": "Read in the public tutorial script by the maker of the game. The weight (1) and the 50 steps per second are scene settings that are not in the script; the numbers assume them.",
+  "controls": {"forward": 20}, "body": {"half": 0.5, "height": 2, "mass": 1}, "rate": 50,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.1, "liftOff": 5, "steepest": 0.82},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "pull", "tag": "walk", "if": ["key:forward", "standing"], "measure": "facing", "limit": 20, "baseBelow": 90, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["key:back", "standing"], "measure": "-facing", "limit": 20, "baseBelow": 90, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["key:right", "standing"], "measure": "side", "limit": 20, "baseBelow": 90, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["key:left", "standing"], "measure": "-side", "limit": 20, "baseBelow": 90, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:forward", "!standing"], "measure": "facing", "limit": 20, "baseBelow": 22.5, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:back", "!standing"], "measure": "-facing", "limit": 20, "baseBelow": 22.5, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:right", "!standing"], "measure": "side", "limit": 20, "baseBelow": 45, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:left", "!standing"], "measure": "-side", "limit": 20, "baseBelow": 45, "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:jump", "!crouched", "[throttle] * [along facing] <= 0"], "measure": "facing", "limit": 0, "shareAbove": 15.75, "shareBelow": 15.75, "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:jump", "!crouched", "[steer] * [along side] <= 0"], "measure": "side", "limit": 0, "shareAbove": 15.75, "shareBelow": 15.75, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "slot": "state", "if": ["standing", "!key:jump", "!crouched"], "measure": "flat", "limit": 20, "baseAbove": "none", "verticalChanges": 0},
+   {"form": "kick", "tag": "jump", "slot": "jump", "if": ["standing", "key:jump"], "cooldown": 0.25, "parts": [{"axis": "up", "keep": "if([up speed] > 0, 0.5, 1)", "add": 16.5}, {"axis": "normal", "add": 5.5}], "then": ["jump"]},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 10.01}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [19.9, 20.1], "control": {"rule": 5, "set": {"limit": 10}, "expect": [9.9, 10.1]}}
+ },
+ {
+  "id": "slide-karlson", "name": "Slide push (Karlson)", "game": "Karlson", "family": "Modern first person", "badge": "source code", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs", "https://youtu.be/XAC8U9-dTZU"],
+  "plain": "Every press of Ctrl on the ground pushes you 8 faster, with no waiting time. The running limit of 20 sleeps while you slide, so you keep it for a while.",
+  "how": "Run, press Ctrl, and jump out of the slide before the brake eats the push.",
+  "why": "The limit is switched off in a slide and only a weak brake is left.",
+  "note": "Read in the public tutorial script by the maker of the game. The weight (1) and the 50 steps per second are scene settings that are not in the script; the numbers assume them. A slide also presses you to the floor, which makes you faster on slopes steeper than about 15 degrees.",
+  "rules": [
+   {"form": "action", "tag": "slide", "if": ["key:crouch"], "name": "slide", "priority": 1, "height": 0.5, "mutes": {"walk": 0, "friction": 0}},
+   {"form": "action", "tag": "slide", "if": ["!key:crouch"], "name": "slide", "end": true},
+   {"form": "kick", "tag": "slide", "when": "press:crouch", "if": ["standing", "[speed] > 0.5"], "axis": "facing", "add": 8},
+   {"form": "pull", "tag": "slide", "slot": "friction", "if": ["action:slide", "standing", "!key:jump"], "measure": "speed", "limit": 0, "baseAbove": 18},
+   {"form": "pull", "tag": "slide", "slot": "force", "if": ["action:slide", "standing", "!key:jump"], "measure": "down", "baseBelow": 60}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"baseAbove": 9}, "why": "Maybe it is just that the slide brakes so little."},
+   {"rule": 4, "set": {"baseBelow": 0}, "why": "Maybe being pressed to the floor gives the speed."}
+  ],
+  "demo": {"on": "base-karlson", "start": {"speed": 20}, "seconds": 0.24, "hands": {"steps": [{"hold": ["forward"], "for": 0.04}, {"hold": ["forward", "crouch"]}]}, "expect": [23.9, 25], "control": {"rule": 0, "set": {"mutes": {}, "height": 1}, "expect": [null, 20.1]}}
+ },
+ {
+  "id": "air-turn-karlson", "name": "Air turning (Karlson)", "game": "Karlson", "family": "Modern first person", "badge": "source code", "variantOf": "air-strafe", "cause": "one-way limit", "sources": ["https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs", "https://youtu.be/XAC8U9-dTZU"],
+  "plain": "In the air each key stops pushing at 20, but only the speed along that key is looked at. Turn while pressing sideways and the total keeps growing.",
+  "how": "Jump, hold A or D and turn the view slowly to the same side.",
+  "why": "The limit is measured along your view, so speed across it does not count.",
+  "note": "Read in the public tutorial script by the maker of the game. The weight (1) and the 50 steps per second are scene settings that are not in the script; the numbers assume them.",
+  "replaces": {"air": 0, "air cap": 0},
+  "rules": [
+   {"form": "pull", "tag": "air", "if": ["key:forward", "!standing"], "measure": "facing", "limit": 20, "baseBelow": 22.5, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:back", "!standing"], "measure": "-facing", "limit": 20, "baseBelow": 22.5, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:right", "!standing"], "measure": "side", "limit": 20, "baseBelow": 45, "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["key:left", "!standing"], "measure": "-side", "limit": 20, "baseBelow": 45, "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"baseBelow": 30}, "why": "Maybe the strong push alone gives the speed."},
+   {"rule": 0, "set": {"baseBelow": 0}, "why": "Maybe the forward key gives the speed."}
+  ],
+  "demo": {"on": "base-karlson", "room": "air", "start": {"speed": 20}, "seconds": 2, "hands": {"steps": [{"hold": ["right"], "seek": {"turns": [-12, -9, -6, -4, -2, -1, 0, 1, 2, 4, 6, 9, 12]}}]}, "expect": [57, 66], "control": {"rule": 2, "set": {"measure": "flat", "push": "side"}, "expect": [null, 21.5]}}
+ },
+ {
+  "id": "base-tribes", "name": "Tribes running", "game": "Starsiege: Tribes", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://floodyberry.wordpress.com/2008/02/20/tribes-1-physics-part-one-overview/", "https://floodyberry.wordpress.com/2008/02/24/tribes-1-physics-part-two-movement/", "https://floodyberry.wordpress.com/2008/04/11/tribes-1-physics-part-three-collision/"],
+  "plain": "Run 11 metres per second. The floor may change your speed by at most 1.28 per step, and only in the step after you touched it.",
+  "how": "WASD, Space, right mouse button for the jets.",
+  "note": "From a player's analysis of the old engine.",
+  "controls": {"forward": 11}, "body": {"half": 0.5, "height": 2.3}, "rate": 31.25,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.05, "liftOff": 1, "alongNormal": 1},
+   {"form": "hit", "tag": "wall", "stepUp": 0.4},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
+   {"form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "late": 0.256, "parts": [{"axis": "up", "add": "8.33 * [slope]"}], "then": ["jump"]},
+   {"form": "kick", "tag": "walk", "slot": "accelerate", "if": ["standing", "keys pressed"], "parts": [{"axis": "keys", "keep": 0, "add": 11}, {"axis": {"of": "keys", "rotate": "90 deg"}, "keep": 0}], "largest": "40 * [slope] * [dt]"},
+   {"form": "kick", "tag": "friction", "slot": "accelerate", "if": ["standing", "!keys pressed"], "axis": "travel", "keep": 0, "largest": "40 * [slope] * [dt]"},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "measure": "down", "push": "down", "baseBelow": 20}
+  ],
+  "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [10.9, 11.1], "control": {"rule": 6, "set": {"largest": "4 * [dt]"}, "expect": [3, 4.5]}}
+ },
+ {
+  "id": "skiing-tribes", "name": "Skiing", "game": "Starsiege: Tribes", "family": "Modern first person", "badge": "documented", "cause": "skipped loss", "sources": ["https://floodyberry.wordpress.com/2008/02/20/tribes-1-physics-part-one-overview/", "https://floodyberry.wordpress.com/2008/02/24/tribes-1-physics-part-two-movement/", "https://github.com/TorqueGameEngines/Torque3D/blob/development/Engine/source/T3D/player.cpp"],
+  "plain": "Hold Space on a downhill slope. Tiny jumps keep you off the ground, so the floor hardly ever brakes you and gravity keeps you getting faster.",
+  "how": "Hold Space and W and head downhill. Use the jets to get up the next hill.",
+  "why": "The floor may only correct your speed in the step after a touch. With jumps there are few such steps.",
+  "note": "Steering downhill the jump goes straight away from the slope, not straight up, and so it does not push you back uphill.",
+  "rules": [
+   {"form": "kick", "tag": "ski jump", "slot": "jump", "if": ["key:jump", "standing"], "parts": [{"axis": "up", "add": "8.33 * [slope]"}, {"axis": {"of": "normal", "flat": true}, "add": "8.33 * [key:forward] * sqrt(1 - [slope] * [slope])"}], "then": ["jump"]}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "up", "add": "8.33 * [slope]"}]}, "why": "Maybe the sideways part of the jump gives all the speed."},
+   {"rule": 0, "set": {"strength": 0.8}, "why": "Maybe only big jumps work."}
+  ],
+  "demo": {"on": "base-tribes", "room": "slope", "seconds": 5, "hands": {"steps": [{"hold": ["jump", "forward"]}]}, "read": "speed", "expect": [29, 36], "control": {"rule": 0, "set": {"strength": 0}, "expect": [null, 14.5]}}
+ },
+ {
+  "id": "jets-tribes", "name": "Jets (Tribes)", "game": "Starsiege: Tribes", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://floodyberry.wordpress.com/2008/02/20/tribes-1-physics-part-one-overview/", "https://floodyberry.wordpress.com/2008/02/24/tribes-1-physics-part-two-movement/"],
+  "plain": "Jets push harder than gravity pulls. At first they also push you along your keys, but above 22 forward they only lift.",
+  "how": "Hold the right mouse button; the energy lasts a few seconds.",
+  "why": "The lift has no speed limit, only a tank.",
+  "note": "The tank holds 60, loses 25 and wins back 8 per second.",
+  "rules": [
+   {"form": "memory", "tag": "jets", "name": "energy used", "leak": 8},
+   {"form": "memory", "tag": "jets", "if": ["key:alt", "[mem:energy used] < 59"], "name": "energy used", "fill": 25, "largest": 60},
+   {"form": "pull", "tag": "jets", "slot": "force", "if": ["key:alt", "[mem:energy used] < 59"], "measure": "up", "baseBelow": "26.2 * (1 - [keys pressed] * clamp(1 - [flat speed] / 22, 0, 0.8))"},
+   {"form": "pull", "tag": "jets", "slot": "force", "if": ["key:alt", "keys pressed", "[mem:energy used] < 59"], "measure": "keys", "baseBelow": "26.2 * clamp(1 - [flat speed] / 22, 0, 0.8)", "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"strength": 0}, "why": "Maybe the forward part lifts you."},
+   {"rule": 0, "set": {"leak": 12}, "why": "Maybe the refilling tank does it."}
+  ],
+  "demo": {"on": "base-tribes", "room": "air", "seconds": 2, "hands": {"steps": [{"hold": ["alt"]}]}, "read": "up speed", "expect": [11.5, 12.7], "control": {"rule": 2, "set": {"limit": 0}, "expect": [null, 0.5]}}
+ },
+ {
+  "id": "slide-hop-deadlock", "name": "Slide hop (Deadlock)", "game": "Deadlock", "family": "Modern first person", "badge": "documented", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/IDemmoI/deadlock-wiki-notebooklm", "https://deadlock.wiki/Air_Strafing"],
+  "plain": "A slide has almost no friction for three quarters of a second. Jump out of it in time and you keep your speed; stay longer and the brake bites.",
+  "how": "Be faster than 350, hold Ctrl on landing, slide for at least half a second and jump before three quarters are over.",
+  "why": "For a short time the floor hardly brakes.",
+  "note": "The friction values are public, but not how the game applies them; here they are a share per second. Too short slides are punished there by an unknown amount. It only keeps speed, it adds none on flat ground.",
+  "rules": [
+   {"form": "action", "tag": "slide", "if": ["standing", "key:crouch", ["[flat speed] > 350 u/s", "[slope] < 0.98"]], "name": "slide", "priority": 1, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "slide", "slot": "friction", "if": ["action:slide", "standing"], "measure": "flat", "limit": 0, "shareAbove": "if([since:start:slide] < 0.75, 0.1875, 3.1875)", "verticalChanges": 0},
+   {"form": "action", "tag": "slide", "if": ["action:slide", ["!key:crouch", "[flat speed] < 100 u/s"]], "name": "slide", "end": true},
+   {"form": "action", "tag": "slide", "when": "takeoff", "slot": "end", "name": "slide", "end": true}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being low makes you fast."},
+   {"rule": 1, "set": {"shareAbove": 0.1875}, "why": "Maybe the late brake matters for a short slide."}
+  ],
+  "demo": {"on": "base", "start": {"speed": "611 u/s"}, "seconds": 0.75, "hands": {"steps": [{"for": 0.01}, {"hold": ["forward", "crouch"], "for": 0.6}, {"hold": ["forward", "crouch", "jump"]}]}, "expect": [9.5, 14], "control": {"rule": 0, "set": {"mutes": {"friction": 1, "walk": 1}}, "expect": [null, 7.3]}}
+ },
+ {
+  "id": "strafe-dash-deadlock", "name": "Strafe dash", "game": "Deadlock", "family": "Modern first person", "badge": "documented", "cause": "one-way limit", "sources": ["https://deadlock.wiki/Dashing/Strafe_Dashing", "https://github.com/IDemmoI/deadlock-wiki-notebooklm", "https://deadlock.wiki/Air_Strafing"],
+  "plain": "The air dash is limited to 700, but only the speed along the dash is compared. Dash at an angle to your flight and the total grows past the limit.",
+  "how": "When you are fast, press the dash key with a side key held, 45 degrees or more away from your flight. The faster you are, the wider the angle.",
+  "why": "At an angle only part of your speed counts against the limit. Straight ahead the same dash would even slow you down.",
+  "note": "The strength of the dash is not public; 268 is a guess that fits the best angles in the guide.",
+  "rules": [
+   {"form": "kick", "tag": "dash", "when": "press:dash", "if": ["!standing", "keys pressed"], "uses": 1, "refill": ["land"], "axis": "keys", "add": "min(268 u/s, 700 u/s - [along keys])"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"add": "min(200 u/s, 700 u/s - [along keys])"}, "why": "Maybe only a strong dash can do it."},
+   {"rule": 0, "set": {"uses": 3}, "why": "Maybe it needs several dashes."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": "1000 u/s"}, "seconds": 0.05, "hands": {"steps": [{"hold": ["forward", "right"], "view": {"of": "travel", "rotate": "-19 deg"}, "for": 0.005}, {"hold": ["forward", "right", "dash"]}]}, "expect": [28.2, 28.7], "control": {"rule": 0, "set": {"add": "min(268 u/s, 700 u/s - [flat speed])"}, "expect": [null, 25.1]}}
+ },
+ {
+  "id": "wall-climb-celeste", "name": "Wall climb with stamina", "game": "Celeste", "family": "Modern first person", "badge": "source code", "cause": "missing limit", "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Hold on to any wall and climb until your strength runs out: two and a half seconds of climbing or eleven of holding still.",
+  "how": "Touch a wall in the air, hold F, W climbs, S slides down, Space jumps up and costs a quarter of your strength.",
+  "why": "Nothing but the stamina counter ends the climb.",
+  "note": "One tile of the game is 0.8 metres here.",
+  "units": {"w": 0.1},
+  "rules": [
+   {"form": "action", "tag": "climb", "if": ["key:use", "touching wall", "!standing", "[mem:stamina used] < 110", "[since:x:wall jump] > 0.3"], "name": "climbing", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "action", "tag": "climb", "if": ["action:climbing", ["!key:use", "!touching wall", "[mem:stamina used] >= 110"]], "name": "climbing", "end": true},
+   {"form": "action", "tag": "climb", "when": ["x:climb jump"], "name": "climbing", "end": true},
+   {"form": "pull", "tag": "climb", "if": ["action:climbing"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "climb", "if": ["action:climbing"], "measure": "up", "limit": "if([key:forward], 45, if([key:back], -80, 0)) * 1 w/s", "baseBelow": "900 w/s2", "baseAbove": "900 w/s2"},
+   {"form": "memory", "tag": "climb", "if": ["action:climbing"], "name": "stamina used", "fill": "if([key:forward], 45.45, if([key:back], 0, 10))", "largest": 110},
+   {"form": "memory", "tag": "climb", "when": "land", "name": "stamina used", "set": 0},
+   {"form": "kick", "tag": "climb", "when": "press:jump", "slot": "jump", "if": ["action:climbing", "[mem:stamina used] < 110"], "axis": "up", "keep": 0, "add": "105 w/s", "then": ["x:climb jump", "jump"]},
+   {"form": "memory", "tag": "climb", "when": "x:climb jump", "name": "stamina used", "add": 27.5, "largest": 110}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"baseBelow": 15}, "why": "Maybe pressing into the wall lifts you."},
+   {"rule": 0, "set": {"mutes": {"gravity": 0, "air": 1}}, "why": "Maybe steering in the air matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 20, -1.5], "size": [20, 40, 2]}], "spawn": [0, 0.5, -0.05]}, "seconds": 3, "hands": {"steps": [{"hold": ["forward", "use"]}]}, "read": "height", "take": "most", "expect": [10.4, 11.8], "control": {"rule": 5, "set": {"fill": 454.5}, "expect": [null, 2.5]}}
+ },
+ {
+  "id": "climb-jump-refund-celeste", "name": "Climb jump refund", "game": "Celeste", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "A jump while climbing costs a quarter of your strength. Press away from the wall within a fifth of a second and the game turns it into a wall jump and gives the strength back.",
+  "how": "Hold on with F, press Space, and right after it S (away from the wall).",
+  "why": "The price is paid first and handed back later, but the height of the jump stays.",
+  "units": {"w": 0.1},
+  "rules": [
+   {"form": "action", "tag": "climb", "if": ["key:use", "touching wall", "!standing", "[mem:stamina used] < 110", "[since:x:wall jump] > 0.3"], "name": "climbing", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "action", "tag": "climb", "if": ["action:climbing", ["!key:use", "!touching wall", "[mem:stamina used] >= 110"]], "name": "climbing", "end": true},
+   {"form": "action", "tag": "climb", "when": ["x:climb jump"], "name": "climbing", "end": true},
+   {"form": "pull", "tag": "climb", "if": ["action:climbing"], "measure": "-wall", "baseBelow": 5},
+   {"form": "pull", "tag": "climb", "if": ["action:climbing"], "measure": "up", "limit": "if([key:forward], 45, if([key:back], -80, 0)) * 1 w/s", "baseBelow": "900 w/s2", "baseAbove": "900 w/s2"},
+   {"form": "memory", "tag": "climb", "if": ["action:climbing"], "name": "stamina used", "fill": "if([key:forward], 45.45, if([key:back], 0, 10))", "largest": 110},
+   {"form": "memory", "tag": "climb", "when": "land", "name": "stamina used", "set": 0},
+   {"form": "kick", "tag": "climb", "when": "press:jump", "slot": "jump", "if": ["action:climbing", "[mem:stamina used] < 110"], "axis": "up", "keep": 0, "add": "105 w/s", "then": ["x:climb jump", "jump"]},
+   {"form": "memory", "tag": "climb", "when": "x:climb jump", "name": "stamina used", "add": 27.5, "largest": 110},
+   {"form": "kick", "tag": "climb", "when": "press:back", "if": ["[since:x:climb jump] < 0.2", "!standing"], "axis": "wall", "keep": 0, "add": "130 w/s", "then": ["x:wall jump"]},
+   {"form": "memory", "tag": "climb", "when": "x:wall jump", "name": "stamina used", "add": -27.5, "largest": 110}
+  ],
+  "rivals": [
+   {"rule": 9, "set": {"add": "60 w/s"}, "why": "Maybe the push away from the wall gives the strength back."},
+   {"rule": 7, "set": {"add": "80 w/s"}, "why": "Maybe the height of the jump matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 20, -1.5], "size": [20, 40, 2]}], "spawn": [0, 0.5, -0.05]}, "seconds": 0.4, "hands": {"steps": [{"hold": ["use", "forward"], "for": 0.05}, {"hold": ["use"], "for": 0.1}, {"hold": ["use", "jump"], "for": 0.1}, {"hold": ["jump", "back"]}]}, "read": "mem:stamina used", "expect": [0, 6], "control": {"rule": 10, "set": {"add": 0}, "expect": [27, 34]}}
+ },
+ {
+  "id": "base-doom", "name": "Doom running", "game": "Doom", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c", "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_mobj.c"],
+  "plain": "35 steps per second, strong pushes along your view and a friction that eats a tenth of your speed per step. No jumping.",
+  "how": "WASD.",
+  "note": "Two keys push separately, so running at an angle is already faster than running straight.",
+  "units": {"w": 0.025, "t": 0.02857142857142857}, "controls": {"forward": "583 u/s"}, "body": {"half": "16 u", "height": "56 u"}, "rate": 35,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "1 u", "snapDown": "1 u", "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": "24 u"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:forward"], "measure": "facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:back"], "measure": "-facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:right"], "measure": "side", "baseBelow": "1.25 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:left"], "measure": "-side", "baseBelow": "1.25 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "late force", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 3.28125, "verticalChanges": 0},
+   {"form": "pull", "tag": "speed limit", "slot": "before move", "measure": "flat", "limit": "30 w/t", "baseAbove": "none", "eachAxis": true, "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "1 w/t/t"},
+   {"form": "memory", "tag": "walk", "slot": "input", "name": "key scale", "set": 1}
+  ],
+  "demo": {"seconds": 3, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "real speed", "expect": [14.5, 14.65], "control": {"rule": 3, "set": {"baseBelow": "0.78125 w/t/t"}, "expect": [7.2, 7.4]}}
+ },
+ {
+  "id": "straferun-doom", "name": "Straferun", "game": "Doom", "family": "Modern first person", "badge": "source code", "cause": "missing limit", "sources": ["https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c", "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_mobj.c"],
+  "plain": "Run forward and sideways at the same time and you are 28 percent faster than straight ahead.",
+  "how": "Hold W and D (or A) and look half to the side of where you want to go.",
+  "why": "Each key gives its full push. Nobody checks how long both together are.",
+  "note": "On the comfortable base this replaces its running rules with those of the old game.",
+  "units": {"w": 0.025, "t": 0.02857142857142857}, "replaces": {"walk": 0, "friction": 0, "air": 0},
+  "rules": [
+   {"form": "memory", "tag": "walk", "slot": "input", "name": "key scale", "set": 1},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:forward"], "measure": "facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:back"], "measure": "-facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:right"], "measure": "side", "baseBelow": "1.25 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:left"], "measure": "-side", "baseBelow": "1.25 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "late force", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 3.28125, "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 5, "set": {"shareAbove": 3.4}, "why": "Maybe diagonal running has less friction."},
+   {"rule": 1, "set": {"baseBelow": "1.25 w/t/t * [mem:key scale]"}, "why": "Maybe only the strong forward push counts."}
+  ],
+  "demo": {"on": "base-doom", "hands": {"steps": [{"hold": ["forward", "right"]}]}, "read": "real speed", "seconds": 3, "expect": [18.5, 18.8], "control": {"rule": 0, "set": {"set": "if([keys held] > 1, 0.78087, 1)"}, "expect": [14.4, 14.7]}}
+ },
+ {
+  "id": "straferun-50-doom", "name": "Faster straferun (SR50)", "game": "Doom", "family": "Modern first person", "badge": "source code", "variantOf": "straferun-doom", "cause": "missing limit", "sources": ["https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c", "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_mobj.c"],
+  "plain": "A trick with the keys makes the sideways push as strong as the forward one: 41 percent faster than straight ahead.",
+  "how": "In the old game: hold the strafe key and turn as well as strafe. Here just hold W and D.",
+  "why": "Two inputs for \"sideways\" add up before the game limits them to the forward value.",
+  "note": "Turning with the mouse is not possible while you do it in the old game.",
+  "units": {"w": 0.025, "t": 0.02857142857142857}, "replaces": {"walk": 0, "friction": 0, "air": 0},
+  "rules": [
+   {"form": "memory", "tag": "walk", "slot": "input", "name": "key scale", "set": 1},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:forward"], "measure": "facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:back"], "measure": "-facing", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:right"], "measure": "side", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "key:left"], "measure": "-side", "baseBelow": "1.5625 w/t/t * [mem:key scale]", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "late force", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 3.28125, "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 5, "set": {"shareAbove": 3.4}, "why": "Maybe diagonal running has less friction."},
+   {"rule": 1, "set": {"baseBelow": "1.25 w/t/t * [mem:key scale]"}, "why": "Maybe only the strong forward push counts."}
+  ],
+  "demo": {"on": "base-doom", "hands": {"steps": [{"hold": ["forward", "right"]}]}, "read": "real speed", "seconds": 3, "expect": [20.5, 20.75], "control": {"rule": 0, "set": {"set": "if([keys held] > 1, 0.70711, 1)"}, "expect": [14.4, 14.7]}}
+ },
+ {
+  "id": "wall-slide-doom", "name": "Wallrunning (Doom)", "game": "Doom", "family": "Modern first person", "badge": "source code", "cause": "repeated bonus", "sources": ["https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_mobj.c", "https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_map.c", "https://sourceforge.net/p/prboom-plus/bugs/249"],
+  "plain": "Run along a long wall while pressing lightly into it and you go twice as far per step as you should.",
+  "how": "Hold W and D, with the wall on your right, and look so that you press only a little into it.",
+  "why": "A fast step is cut into two halves. Each half that hits the wall slides along it, and each slide uses the whole step again.",
+  "note": "Your speed does not grow, only the way per step. In the old game it works only toward two of the four sides of the world, because the test forgot negative numbers. With the stronger sideways push (SR50) it is about a tenth faster still. It needs the 35 steps per second of the old game and a speed above 13 metres per second.",
+  "units": {"w": 0.025, "t": 0.02857142857142857}, "rate": 35,
+  "rules": [
+   {"form": "clock", "travel": "15 u"},
+   {"form": "hit", "tag": "wall", "where": "wall", "slideUses": "whole tick"},
+   {"form": "pull", "tag": "wall slide", "slot": "move", "each": "substep", "if": ["standing", "touching wall"], "measure": "-wall", "baseBelow": 20},
+   {"form": "kick", "tag": "wall slide", "when": "wall", "if": ["standing"], "cooldown": "0.5 t", "axis": "travel", "keep": 0.96875}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"keep": 1}, "why": "Maybe the wall takes less speed from you than the floor."},
+   {"rule": 2, "set": {"baseBelow": 10}, "why": "Maybe pressing hard into the wall pushes you along."}
+  ],
+  "demo": {"on": "base-doom", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.59, 0.001, 0]}, "seconds": 3, "hands": {"steps": [{"hold": ["forward", "right"], "view": {"vec": [-0.5543, 0, -0.8323]}}]}, "read": "real speed", "expect": [27.2, 28.2], "control": {"rule": 1, "set": {"slideUses": "rest of the step"}, "expect": [13.4, 14.2]}}
+ },
+ {
+  "id": "diagonal-limit-doom", "name": "Faster on the diagonal", "game": "Doom", "family": "Modern first person", "badge": "source code", "cause": "one-way limit", "sources": ["https://raw.githubusercontent.com/id-Software/DOOM/master/linuxdoom-1.10/p_mobj.c"],
+  "plain": "The top speed is checked for each direction of the world by itself. Diagonally to the map you may be 41 percent faster.",
+  "how": "Get very fast, for example by an explosion, and fly at 45 degrees to the walls of the map.",
+  "why": "Two numbers are limited one by one, but nobody looks at both together.",
+  "note": "The limit is 30 per step in each direction, about 26 metres per second. Running alone never reaches it.",
+  "units": {"w": 0.025, "t": 0.02857142857142857},
+  "rules": [
+   {"form": "pull", "tag": "speed limit", "slot": "before move", "measure": "flat", "limit": "30 w/t", "baseAbove": "none", "eachAxis": true, "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"slot": "late force"}, "why": "Maybe it matters at which moment of a step the limit is checked."},
+   {"rule": 0, "set": {"limit": "28 w/t"}, "why": "Maybe the limit is just very high."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 60, "yaw": 45}, "seconds": 0.1, "hands": {"steps": [{}]}, "expect": [36.6, 37.2], "control": {"rule": 0, "set": {"eachAxis": false}, "expect": [26.1, 26.3]}}
+ },
+ {
+  "id": "circle-jump-flying-crysis", "name": "Circle-jump flying", "game": "Crysis (1.0 and 1.1)", "family": "Modern first person", "badge": "source code", "cause": "stale or coarse number", "sources": ["https://github.com/crymp-net/crymp-client/blob/master/Code/CryGame/Actors/Player/PlayerMovement.cpp", "https://github.com/crymp-net/crymp-client/blob/master/Code/CryGame/Actors/Actor.cpp", "https://github.com/ccomrade/c1-mod-sdk/blob/master/Code/Mod/PlayerMovement.cpp", "https://speeddemosarchive.com/Crysis.html"],
+  "plain": "Jump off a slope and the game still believes that you are walking up it. Steering toward the hill then lifts you, and you can stay in the air.",
+  "how": "Jump on a slope and keep pressing toward the uphill side. Sweep the view in half circles to turn without losing the lift.",
+  "why": "Steering is laid onto the last ground you stood on. In the air that ground is gone, but its slope is still used, and the upward part was not removed.",
+  "note": "Each direction of the world is steered by itself, so the lift goes on when you are already fast. The game was repaired by removing exactly this upward part. On the comfortable base gravity is twice as strong as in the game, so you only sink more slowly there; the test uses the gravity of the game. That the last slope is the one that counts was concluded from later versions of the engine.",
+  "replaces": {"air": 0, "air cap": 0}, "controls": {"keepUp": 0.7},
+  "rules": [
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed"], "measure": "keys", "eachAxis": true, "limit": "min(max(1.5, [flat speed]), [wish speed] * if(cos([keys to travel]) < 0, max(0.1, -0.3 * cos([keys to travel])), max(0.5, 1 - cos([keys to travel]))))", "baseBelow": "9 * min(max(1.5, [flat speed]), [wish speed] * if(cos([keys to travel]) < 0, max(0.1, -0.3 * cos([keys to travel])), max(0.5, 1 - cos([keys to travel]))))"},
+   {"form": "pull", "tag": "air", "slot": "friction", "if": ["!standing"], "measure": "speed", "limit": 0, "shareAbove": 0.5}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "12 * min(max(1.5, [flat speed]), [wish speed] * if(cos([keys to travel]) < 0, max(0.1, -0.3 * cos([keys to travel])), max(0.5, 1 - cos([keys to travel]))))"}, "why": "Maybe the steering in the air is just very strong."},
+   {"rule": 1, "set": {"shareAbove": 0.3}, "why": "Maybe the low air drag keeps you up."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, -6.5], "size": [400, 10, 20], "pitch": -20}, {"at": [0, 0, 0], "size": [4000, 4000, 4000], "zone": true, "rules": [{"form": "pull", "slot": "force", "if": ["!standing"], "measure": "up", "baseBelow": 10.19}]}], "spawn": [0, 2.9, 0]}, "start": {"speed": 10, "yaw": 90}, "seconds": 2.1, "hands": {"steps": [{"until": "standing"}, {"hold": ["jump"], "for": 0.005}, {"hold": ["jump", "forward", "sprint"], "view": {"vec": [0, 0, 1]}}]}, "read": "up speed", "expect": [0.3, 1.6], "control": {"rule": 0, "set": {"verticalChanges": 0}, "expect": [null, -8.5]}}
+ },
+ {
+  "id": "rail-boost-doom-eternal", "name": "Rail boost", "game": "Doom Eternal", "family": "Modern first person", "badge": "model", "cause": "repeated bonus", "sources": ["https://doomwiki.org/wiki/Rail_boosting", "https://docs.google.com/document/d/1RmqMuKAeif_nkbcG4293H224fvL6Gig3qy2Ir8Z5mlQ", "https://www.youtube.com/watch?v=ALUkiInHuZU"],
+  "plain": "Step off a thin edge, slow time down and hammer Space. For a moment every press counts as a jump from the ground, and the jumps pile up.",
+  "how": "Leave a narrow edge, hold the right mouse button (slow motion) and tap Space as fast as you can.",
+  "why": "The short time in which a late jump is still allowed runs in slow motion, but your fingers do not.",
+  "note": "The videos show it, but no numbers are public. Guesses: 5 metres per second per press, 0.2 seconds for late jumps, slow motion at one twentieth.",
+  "rules": [
+   {"form": "memory", "tag": "late jump", "if": ["standing"], "name": "edge time", "set": 0.2},
+   {"form": "memory", "tag": "late jump", "if": ["!standing"], "name": "edge time", "leak": "if([key:alt], 0.05, 1)"},
+   {"form": "clock", "if": ["key:alt"], "moving": 0.05},
+   {"form": "action", "tag": "slow motion", "if": ["key:alt"], "name": "slow motion", "mutes": {"gravity": 0.05, "air": 0.05}},
+   {"form": "action", "tag": "slow motion", "if": ["!key:alt"], "name": "slow motion", "end": true},
+   {"form": "kick", "tag": "late jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "[mem:edge time] > 0", "[since:jump] > 0.02"], "axis": "up", "add": 5, "then": ["jump"]}
+  ],
+  "rivals": [
+   {"rule": 3, "set": {"mutes": {"gravity": 1}}, "why": "Maybe the weaker gravity in slow motion lifts you."},
+   {"rule": 5, "set": {"keep": 0.9}, "why": "Maybe only a perfect sum of the jumps works."}
+  ],
+  "demo": {"on": "base", "seconds": 0.65, "hands": {"steps": [{"for": 0.05}, {"hold": ["alt"], "tap": ["jump"], "tapEvery": 6}]}, "read": "up speed", "take": "most", "expect": [20, 35], "control": {"rule": 5, "set": {"uses": 1, "refill": ["land"]}, "expect": [null, 12.5]}}
+ },
+ {
+  "id": "slope-boost-doom-eternal", "name": "Slope boost", "game": "Doom Eternal", "family": "Modern first person", "badge": "model", "cause": "misdirected correction", "sources": ["https://docs.google.com/document/d/1RmqMuKAeif_nkbcG4293H224fvL6Gig3qy2Ir8Z5mlQ", "https://doomwiki.org/wiki/Dash", "https://www.youtube.com/watch?v=ASm42DNN4ds"],
+  "plain": "Dash into a ramp and the dash is turned upwards with its full speed.",
+  "how": "Dash (E) straight at the foot of a ramp.",
+  "why": "The ramp should take the part of the dash that points into it. Instead the whole dash is turned.",
+  "note": "No numbers are public. The dash speed (25), its length and the full turn are guesses.",
+  "rules": [
+   {"form": "action", "tag": "dash", "when": "press:dash", "name": "dash", "priority": 1, "longest": 0.3, "mutes": {"gravity": 0, "friction": 0, "walk": 0, "air": 0}},
+   {"form": "kick", "tag": "dash", "when": "start:dash", "axis": "facing", "keep": 0, "add": 25},
+   {"form": "turn", "tag": "dash", "if": ["action:dash", "standing", "[slope] < 0.97"], "toward": "up", "share": 1, "goalLength": 1, "vertical": true, "then": ["x:ramp", "jump"]},
+   {"form": "action", "tag": "dash", "when": "x:ramp", "slot": "end", "name": "dash", "end": true},
+   {"form": "ground", "tag": "dash", "if": ["action:dash"], "alongNormal": 1},
+   {"form": "pull", "tag": "dash", "slot": "friction", "if": ["action:dash"], "measure": "speed", "limit": 25, "baseAbove": "none"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"mutes": {"gravity": 1, "friction": 0, "walk": 0}}, "why": "Maybe the missing gravity during the dash lifts you."},
+   {"rule": 1, "set": {"add": 20}, "why": "Maybe only a very fast dash works."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 1.5, -8], "size": [6, 3, 6], "shape": "wedge", "yaw": 90}], "spawn": [0, 0.001, 0]}, "seconds": 1.6, "hands": {"steps": [{"for": 0.02}, {"hold": ["dash", "forward"]}]}, "read": "height", "take": "most", "expect": [11, 17], "control": {"rule": 2, "set": {"share": 0}, "expect": [null, 9]}}
+ },
+ {
+  "id": "recoil-boost-ballista", "name": "Recoil boost (Ballista, Gauss cannon)", "game": "Doom, Doom Eternal", "family": "Modern first person", "badge": "model", "cause": "uncapped push", "sources": ["https://docs.google.com/document/d/1RmqMuKAeif_nkbcG4293H224fvL6Gig3qy2Ir8Z5mlQ", "https://www.youtube.com/watch?v=ALUkiInHuZU"],
+  "plain": "A heavy gun kicks you back. In the air nothing holds you, so a shot against your flight adds its whole kick to your speed.",
+  "how": "Jump, look back and click.",
+  "why": "The kick is added to whatever speed you have.",
+  "note": "The size of the kick is not public; 10 is a guess.",
+  "rules": [
+   {"form": "kick", "tag": "recoil", "when": "press:fire", "if": ["!standing"], "cooldown": 1.5, "axis": "-view", "add": 10}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 3}, "why": "Maybe it needs several quick shots."},
+   {"rule": 0, "set": {"add": 8}, "why": "Maybe only a very strong gun works."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 7}, "seconds": 0.1, "hands": {"steps": [{"view": {"vec": [0, 0, 1]}, "for": 0.02}, {"view": {"vec": [0, 0, 1]}, "hold": ["fire"]}]}, "expect": [16.5, 17.1], "control": {"rule": 0, "set": {"total": 7}, "expect": [null, 7.1]}}
+ },
+ {
+  "id": "air-hop-fallen-times", "name": "Endless air hops", "game": "Fallen Times", "family": "Modern first person", "badge": "model", "cause": "repeated bonus", "sources": ["https://www.youtube.com/watch?v=MlN8w0wvK7s"],
+  "plain": "Jump again and again in the air and climb as high as you like.",
+  "how": "Tap Space in the air.",
+  "why": "The jump does not ask for ground and has no counter.",
+  "note": "Only a video shows it. The jump strength (5) is a guess.",
+  "rules": [
+   {"form": "kick", "tag": "air hop", "when": "press:jump", "slot": "jump", "if": ["!standing", "[since:jump] > 0.02"], "axis": "up", "keep": 0, "add": 5, "then": ["jump"]}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.2}, "why": "Maybe it needs very fast tapping."},
+   {"rule": 0, "set": {"add": 4.5}, "why": "Maybe only strong jumps gain height."}
+  ],
+  "demo": {"on": "base", "seconds": 2, "hands": {"steps": [{"tap": ["jump"], "tapEvery": 15}]}, "read": "height", "take": "most", "expect": [5, 10], "control": {"rule": 0, "set": {"uses": 1, "refill": ["land"]}, "expect": [null, 2.6]}}
+ },
+ {
+  "id": "slam-slide-bloodthief", "name": "Slam into slide", "game": "Bloodthief", "family": "Modern first person", "badge": "model", "cause": "height into speed", "sources": ["https://www.tactical-reload.com/interviews/bloodthief-interview"],
+  "plain": "Slam down from the air and slide at once: half of the fall speed becomes forward speed.",
+  "how": "In the air click the right mouse button to slam and hold Ctrl.",
+  "why": "The landing stores the fall, and the slide pays it out forwards.",
+  "note": "The makers describe it, but give no numbers. Guesses: slam speed 25, half of the fall, 0.2 seconds of time for the slide.",
+  "rules": [
+   {"form": "kick", "tag": "slam", "when": "press:alt", "if": ["!standing"], "axis": "up", "keep": 0, "add": -25},
+   {"form": "memory", "tag": "slam", "when": "land", "name": "stored fall", "set": "0.5 * [impact speed]"},
+   {"form": "action", "tag": "slam", "when": "land", "slot": "end", "if": ["key:crouch"], "name": "slam slide", "priority": 1, "longest": 0.8, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slam", "when": "press:crouch", "if": ["standing", "[since:land] < 0.2"], "name": "slam slide", "priority": 1, "longest": 0.8, "height": 0.6, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "kick", "tag": "slam", "when": "start:slam slide", "axis": "facing", "add": "[mem:stored fall]"},
+   {"form": "action", "tag": "slam", "when": "jump", "name": "slam slide", "end": true}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"mutes": {"friction": 0, "walk": 1}}, "why": "Maybe missing friction alone makes the speed."},
+   {"rule": 2, "set": {"height": 1}, "why": "Maybe being low makes you fast."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}], "spawn": [0, 5, 0]}, "seconds": 0.4, "hands": {"steps": [{"hold": ["crouch"], "for": 0.02}, {"hold": ["crouch", "alt"]}]}, "expect": [13.3, 15.5], "control": {"rule": 1, "set": {"set": 0}, "expect": [null, 0.5]}}
+ },
+ {
+  "id": "slope-landing-fix-momentum", "name": "Slope landing fix", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "slope-landing-half-life-2", "cause": "height into speed", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp"],
+  "plain": "Fall onto a downhill slope and part of the fall becomes speed. In the old engine it was luck whether you got it; this repair always gives it to you.",
+  "how": "Drop onto the downhill side of a slope and keep going.",
+  "why": "The slope turns the fall sideways. Landing by touch keeps that part, landing by the ground probe threw it away.",
+  "note": "The repair only acts when it makes you faster.",
+  "rules": [
+   {"form": "memory", "tag": "slope landing", "slot": "late force", "if": ["!standing"], "name": "fall", "set": "[fall speed]"},
+   {"form": "kick", "tag": "slope landing", "when": "land", "if": ["[slope] < 0.999"], "axis": {"of": "normal", "flat": true}, "keep": "[slope] * [slope]", "add": "[mem:fall] * [slope] * sqrt(1 - [slope] * [slope])", "keepIf": ["flat speed", "up"]}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"keep": 1}, "why": "Maybe the speed you had before decides."},
+   {"rule": 0, "set": {"smallest": 1}, "why": "Maybe only hard falls count."}
+  ],
+  "demo": {"on": "base-css", "room": {"pieces": [{"at": [0, -5, 0], "size": [2000, 10, 2000], "pitch": -20}], "spawn": [0, 2.32, 0]}, "seconds": 0.6, "hands": {"steps": [{}]}, "take": "most", "expect": [2.6, 3.05], "control": {"rule": 1, "set": {"strength": 0}, "expect": [null, 0.5]}}
+ },
+ {
+  "id": "stamina-css", "name": "Jump stamina (CS:S type)", "game": "Counter-Strike: Source, Momentum Mod", "family": "Modern first person", "badge": "source code", "sources": ["https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://kzguide.gitlab.io/techniques/stamina/"],
+  "plain": "Every jump tires you for 1.3 seconds: the next jump is lower and you are slower on the ground until you have rested.",
+  "how": "Wait 1.3 seconds between jumps for full height.",
+  "rules": [
+   {"form": "kick", "tag": "stamina", "when": "jump", "axis": "up", "keep": "1 - [mem:tired] / 100"},
+   {"form": "memory", "tag": "stamina", "when": "jump", "name": "tired", "set": 25},
+   {"form": "memory", "tag": "stamina", "name": "tired", "leak": 19},
+   {"form": "kick", "tag": "stamina", "slot": "friction", "if": ["standing"], "axis": "travel", "keep": "pow(1 - [mem:tired] / 100, 70 * [dt])"}
+  ],
+  "demo": {"on": "base-css", "with": ["auto-hop"], "seconds": 1.1, "hands": {"steps": [{"hold": ["jump"]}]}, "read": "height", "expect": [1.08, 1.18], "control": {"rule": 0, "set": {"strength": 0}, "expect": [1.36, 1.45]}}
+ },
+ {
+  "id": "dodge-ut99", "name": "Dodge that keeps side speed", "game": "Unreal Tournament (1999)", "family": "Modern first person", "badge": "source code", "cause": "one-way limit", "sources": ["https://raw.githubusercontent.com/Slipyx/UT99/master/Engine/PlayerPawn.uc"],
+  "plain": "A dodge sets only the speed in the direction of the dodge and leaves the rest alone. Dodge sideways while you run and both add up.",
+  "how": "Run forward, hold D (or A) and press E.",
+  "why": "The dodge replaces your sideways speed, but nobody looks at the total.",
+  "note": "Running at 400 and dodging at 600 gives 721 there. The old game also needs a double tap and lets you dodge only from the ground.",
+  "rules": [
+   {"form": "kick", "tag": "dodge", "when": "press:dash", "if": ["standing", ["key:left", "key:right"]], "axis": "side", "keep": 0, "add": "600 u/s * [steer]", "then": ["x:dodge"]},
+   {"form": "kick", "tag": "dodge", "when": "press:dash", "if": ["standing", "!key:left", "!key:right"], "axis": "facing", "keep": 0, "add": "600 u/s * if([throttle] < 0, -1, 1)", "then": ["x:dodge"]},
+   {"form": "kick", "tag": "dodge", "when": "x:dodge", "axis": "up", "keep": 0, "add": "160 u/s"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"keep": 0.5}, "why": "Maybe the sideways speed you had before is kept."},
+   {"rule": 2, "set": {"add": "200 u/s"}, "why": "Maybe the hop off the ground makes you fast."}
+  ],
+  "demo": {"on": "base", "start": {"speed": "400 u/s"}, "seconds": 0.1, "hands": {"steps": [{"hold": ["forward", "sprint"], "for": 0.04}, {"hold": ["forward", "right", "sprint", "dash"]}]}, "expect": [17.6, 18.2], "control": {"rule": 0, "set": {"total": "600 u/s"}, "expect": [null, 15.3]}}
+ },
+ {
+  "id": "turn-dash-warsow", "name": "Free half-turn dash", "game": "Warsow, Warfork", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/gameshared/gs_pmove.c", "https://raw.githubusercontent.com/videoP/jaPRO/master/codemp/game/bg_pmove.c"],
+  "plain": "A dash points all your speed where your keys point. You can turn right round at full speed.",
+  "how": "On the ground hold any direction and press E.",
+  "why": "The dash takes the larger of its own speed and your speed, and only changes the direction.",
+  "note": "It keeps speed but adds none when you are fast. The least speed of the dash (450) is a guess; the hop (174) is from the code.",
+  "rules": [
+   {"form": "turn", "tag": "dash", "when": "press:dash", "if": ["standing", "keys pressed"], "what": "velocity", "toward": "keys", "share": 1, "goalLength": 1, "then": ["x:turn dash"]},
+   {"form": "kick", "tag": "dash", "when": "x:turn dash", "axis": "keys", "floor": "450 u/s"},
+   {"form": "kick", "tag": "dash", "when": "x:turn dash", "axis": "up", "keep": 0, "add": "174 u/s"}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"floor": "300 u/s"}, "why": "Maybe the least speed of the dash decides."},
+   {"rule": 2, "set": {"add": "150 u/s"}, "why": "Maybe the hop saves the speed from friction."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 20}, "seconds": 0.05, "hands": {"steps": [{"for": 0.005}, {"hold": ["back", "dash"]}]}, "read": "along facing", "expect": [-20.1, -18.4], "control": {"rule": 0, "set": {"share": 0}, "expect": [-11.6, null]}}
+ },
+ {
+  "id": "wall-jump-chain-tremulous", "name": "Wall jump chain", "game": "Tremulous", "family": "Modern first person", "badge": "source code", "cause": "repeated bonus", "sources": ["https://raw.githubusercontent.com/GrangerHub/tremulous/master/src/game/bg_pmove.c"],
+  "plain": "Every fifth of a second a wall jump adds the same big push to the speed you already have. Between two close walls you race up to the limit in a second.",
+  "how": "Jump into a narrow gap and hold Space.",
+  "why": "The push is added, not set, and only a short waiting time limits it.",
+  "note": "The makers put a limit of 1000 on it, because long runs became too fast.",
+  "rules": [
+   {"form": "kick", "tag": "wall jump", "slot": "jump", "if": ["key:jump", "!standing", "[since:wall] < 0.15"], "cooldown": 0.2, "axis": {"blend": [["along wall", 162], ["wall", 243], ["up", 243]]}, "add": "380 u/s", "total": "1000 u/s"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"total": "900 u/s"}, "why": "Maybe the high limit makes the speed."},
+   {"rule": 0, "set": {"add": "330 u/s"}, "why": "Maybe only a very strong push can do it."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.3, 40, -50], "size": [1, 80, 200]}, {"at": [-1.3, 40, -50], "size": [1, 80, 200]}], "spawn": [-0.39, 12, 0]}, "start": {"speed": 2}, "seconds": 1.45, "hands": {"steps": [{"hold": ["left"], "for": 0.05}, {"hold": ["jump"]}]}, "expect": [19.5, 24.5], "control": {"rule": 0, "set": {"uses": 1, "refill": ["land"]}, "expect": [null, 7.1]}}
+ },
+ {
+  "id": "saved-time-burst-source", "name": "Saved-up time burst", "game": "Half-Life 2, Source engine servers", "family": "Modern first person", "badge": "source code", "cause": "repeated bonus", "sources": ["https://raw.githubusercontent.com/ValveSoftware/source-sdk-2013/master/src/game/server/player.cpp"],
+  "plain": "Hold back your moves for a moment and the server saves the time. Then it plays them all at once and you jump ahead.",
+  "how": "Hold Q for a moment to save time, let go to spend it.",
+  "why": "The server allows you the steps you missed, up to 24 of them, and does not mind that they all come together.",
+  "note": "You are not faster on average: the same time comes in one lump. Players do it by holding back network packets, which many servers forbid.",
+  "rules": [
+   {"form": "clock", "bank": 24, "spend": 24, "hold": ["key:swap"]}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"bank": 20}, "why": "Maybe it needs a very large store."},
+   {"rule": 0, "set": {"spend": 12}, "why": "Maybe everything must come in a single step."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 7}, "seconds": 0.25, "hands": {"steps": [{"hold": ["forward"], "for": 0.02}, {"hold": ["forward", "swap"], "for": 0.2}, {"hold": ["forward"]}]}, "read": "travelled", "expect": [1.4, 1.8], "control": {"rule": 0, "set": {"spend": 1}, "expect": [null, 0.6]}}
+ },
+ {
+  "id": "jet-side-push-natural-selection", "name": "Jetpack side push without a clock", "game": "Natural Selection", "family": "Modern first person", "badge": "source code", "cause": "stale or coarse number", "sources": ["https://raw.githubusercontent.com/unknownworlds/NS/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp"],
+  "plain": "The sideways push of the jetpack is a fixed amount per step of the game. More steps per second, more push.",
+  "how": "In the air hold Space and a direction. Raise the tick rate to feel the difference.",
+  "why": "The upward push is multiplied by the time of a step. The sideways push forgot it.",
+  "note": "Only the sideways part is built here. The game has an air speed limit whose value is not known.",
+  "rate": 100,
+  "rules": [
+   {"form": "pull", "tag": "jets", "slot": "force", "if": ["!standing", "key:jump", "keys pressed"], "measure": "keys", "clock": "tick", "baseBelow": "12 u/s", "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"limit": 40}, "why": "Maybe the missing top speed is enough to explain it."},
+   {"rule": 0, "set": {"baseBelow": "10 u/s"}, "why": "Maybe the push per step is just very strong."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 7}, "seconds": 0.5, "hands": {"steps": [{"hold": ["forward", "jump"]}]}, "expect": [21, 22.4], "control": {"rule": 0, "set": {"clock": "time", "baseBelow": "360 u/s2"}, "expect": [null, 11.8]}}
+ },
+ {
+  "id": "view-glide-natural-selection", "name": "Glide along the view (Lerk)", "game": "Natural Selection", "family": "Modern first person", "badge": "source code", "cause": "height into speed", "sources": ["https://raw.githubusercontent.com/unknownworlds/NS/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp"],
+  "plain": "While you glide, your speed turns toward where you look. Dive, pull up, and the fall becomes flight.",
+  "how": "In the air hold Space and steer with the mouse. Look down to gain speed, then level out.",
+  "why": "Turning costs no speed, and the faster you are the quicker you turn.",
+  "note": "Share of the turn per step: flat speed divided by 1000, at most one half. It is not scaled with time, so it depends on the tick rate.",
+  "rules": [
+   {"form": "turn", "tag": "glide", "slot": "accelerate", "if": ["!standing", "key:jump"], "what": "velocity", "toward": "view", "share": "min(0.5, [flat speed] / 1000 u/s)", "goalLength": 1, "vertical": true}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"share": "min(0.5, [flat speed] / 2000 u/s)"}, "why": "Maybe only a very quick turn works."},
+   {"rule": 0, "set": {"share": 0.1}, "why": "Maybe it matters that fast flyers turn quicker."}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 5, "up": -20}, "seconds": 0.35, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [19, 23], "control": {"rule": 0, "set": {"share": 0}, "expect": [null, 5.1]}}
+ },
+ {
+  "id": "sneaking-strafe-minecraft", "name": "Sneaking diagonal", "game": "Minecraft (Java)", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://www.mcpk.wiki/wiki/45_Strafe"],
+  "plain": "Crouch and walk diagonally and you are 41 percent faster than crouching straight ahead.",
+  "how": "Hold Ctrl, W and D.",
+  "why": "Two keys together are only cut down when they exceed full speed. Crouching makes both small, so nothing is cut.",
+  "note": "At full speed the same trick gives only 2 percent there, and nothing here.",
+  "controls": {"combine": "added", "longest": "if([key:sprint], 10, if([action:crouch] * (1 - [mem:cut late]), 3, 7))"},
+  "rules": [
+   {"form": "memory", "tag": "walk", "slot": "input", "name": "cut late", "set": 1}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"slot": "end"}, "why": "Maybe it matters at which moment of a step the keys are cut."},
+   {"rule": 0, "set": {"if": ["action:crouch"]}, "why": "Maybe the missing cut also helps while you walk upright."}
+  ],
+  "demo": {"on": "base", "seconds": 1.5, "hands": {"steps": [{"hold": ["crouch", "forward", "right"]}]}, "expect": [4.15, 4.28], "control": {"rule": 0, "set": {"set": 0}, "expect": [null, 3.05]}}
+ },
+ {
+  "id": "riptide-minecraft", "name": "Riptide throw", "game": "Minecraft (Java)", "family": "Modern first person", "badge": "documented", "cause": "uncapped push", "sources": ["https://minecraft.wiki/w/Riptide"],
+  "plain": "Throw a trident with Riptide in water or rain and it pulls you along: 60 metres per second where you look.",
+  "how": "Look where you want to fly and press F.",
+  "why": "The push is added to your speed without any limit.",
+  "note": "Here it works without water. The waiting time of half a second is a guess.",
+  "rules": [
+   {"form": "kick", "tag": "riptide", "when": "press:use", "axis": "view", "add": 60, "cooldown": 0.5}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 2}, "why": "Maybe it needs several throws."},
+   {"rule": 0, "set": {"add": 50}, "why": "Maybe only the strongest level works."}
+  ],
+  "demo": {"on": "base", "seconds": 0.03, "hands": {"steps": [{"for": 0.01}, {"hold": ["use"], "pitch": "45 deg"}]}, "read": "speed", "expect": [59, 60.1], "control": {"rule": 0, "set": {"total": 10}, "expect": [null, 10.1]}}
+ },
+ {
+  "id": "base-minecraft", "name": "Block game running", "game": "Minecraft (Java)", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://www.mcpk.wiki/wiki/Horizontal_Movement_Formulas"],
+  "plain": "20 steps per second. The ground takes almost half of your speed in every step, the air only a tenth.",
+  "how": "WASD, Shift to sprint, Space to jump (hold it to hop).",
+  "note": "Speeds follow the published formulas; the small factor 0.98 on the keys is left out.",
+  "units": {"w": 1, "t": 0.05}, "controls": {"forward": "if([key:sprint], 5.6, 4.3)"}, "body": {"half": 0.3, "height": 1.8}, "rate": 20,
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.01, "wipeUp": true},
+   {"form": "hit", "tag": "wall", "stepUp": 0.6},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "memory", "tag": "walk", "slot": "jump", "name": "grip", "set": "[ground time] + if([ground time] > 0, 1, 0)"},
+   {"form": "memory", "tag": "walk", "slot": "jump", "if": ["standing"], "name": "grip", "set": 1},
+   {"form": "kick", "tag": "jump", "slot": "jump", "if": ["key:jump", "standing"], "axis": "up", "keep": 0, "add": "0.42 w/t", "then": ["jump"]},
+   {"form": "pull", "tag": "walk", "if": ["keys pressed"], "measure": "keys", "baseBelow": "if([mem:grip] > 0, 0.1, 0.02) * if([key:sprint], 1.3, 1) * 1 w/t/t", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "late force", "measure": "flat", "limit": 0, "shareAbove": "if([mem:grip] > 0, 9.08, 1.8)", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "0.08 w/t/t"}
+  ],
+  "demo": {"seconds": 3, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "read": "real speed", "expect": [5.5, 5.8], "control": {"rule": 6, "set": {"baseBelow": "0.1 w/t/t"}, "expect": [4.2, 4.5]}}
+ },
+ {
+  "id": "low-ceiling-hops-minecraft", "name": "Hops under a low ceiling", "game": "Minecraft (Java, 1.8 to 1.13)", "family": "Modern first person", "badge": "documented", "cause": "repeated bonus", "sources": ["https://www.mcpk.wiki/wiki/Jump_Cancel", "https://www.mcpk.wiki/wiki/Horizontal_Movement_Formulas"],
+  "plain": "Every sprinting jump pushes you forward. Under a very low ceiling you land at once and can jump ten times per second.",
+  "how": "Sprint into a low tunnel and hold W, Shift and Space.",
+  "why": "The push has no waiting time. Normally the long flight between two jumps limits it.",
+  "note": "About 11 metres per second on stone instead of 5.6, and more on ice. The ceiling must be almost at your head.",
+  "rules": [
+   {"form": "kick", "tag": "sprint jump", "when": "jump", "if": ["key:sprint", "key:forward"], "axis": "facing", "add": 4}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.09}, "why": "Maybe two jumps within one step are needed."},
+   {"rule": 0, "set": {"add": 3.6}, "why": "Maybe only a strong push works."}
+  ],
+  "demo": {"on": "base-minecraft", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 2.36, 0], "size": [400, 1, 400]}], "spawn": [0, 0.001, 0]}, "seconds": 4, "hands": {"steps": [{"hold": ["forward", "sprint", "jump"]}]}, "read": "travelled", "expect": [42, 44.5], "control": {"rule": 0, "set": {"add": 0}, "expect": [null, 21]}}
+ },
+ {
+  "id": "ice-boat-minecraft", "name": "Boat on blue ice", "game": "Minecraft (Java)", "family": "Modern first person", "badge": "documented", "cause": "skipped loss", "sources": ["https://minecraft.wiki/w/Boat"],
+  "plain": "A rowing boat on blue ice reaches 73 metres per second. The oars are as weak as ever, but the ice brakes almost nothing.",
+  "how": "Hold W and be patient.",
+  "why": "Top speed is push divided by loss, and the loss is only 1.1 percent per step.",
+  "note": "The boat itself is not shown; you glide on your feet.",
+  "replaces": {"walk": 0, "friction": 0},
+  "rules": [
+   {"form": "pull", "tag": "boat", "slot": "accelerate", "if": ["standing", "key:forward"], "measure": "facing", "baseBelow": 16},
+   {"form": "pull", "tag": "boat", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 0.22, "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 14}, "why": "Maybe the oars are stronger on ice."},
+   {"rule": 0, "set": {"limit": 80}, "why": "Maybe the missing top speed is the reason."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 60}, "seconds": 15, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [71, 73], "control": {"rule": 1, "set": {"shareAbove": 2}, "expect": [7.5, 8.5]}}
+ },
+ {
+  "id": "air-dash-hop-cyberpunk", "name": "Air dash hop", "game": "Cyberpunk 2077", "family": "Modern first person", "badge": "model", "cause": "missing limit", "sources": ["https://raw.githubusercontent.com/CDPR-Modding-Documentation/Cyberpunk-Scripts/main/scripts/cyberpunk/player/psm/locomotionTransitions.script", "https://www.vice.com/en/article/cyberpunk-2077-bunnyhopping-bug-makes-players-run-faster-than-any-car"],
+  "plain": "Dash in the air just before you land, jump at once and repeat. Every dash adds 10 to what you have.",
+  "how": "Hold W and Space, press E in the air, once per jump.",
+  "why": "The dash does not ask how fast you are, and every landing gives it back.",
+  "note": "The numbers come from the scripts of a later version (2.5). That they explain the famous glitch of the first versions is a guess. The weaker braking after a dash is taken as lasting one second.",
+  "rules": [
+   {"form": "kick", "tag": "dash", "when": "press:dash", "if": ["!standing"], "uses": 1, "refill": ["land"], "axis": "facing", "add": 10, "then": ["x:air dash"]},
+   {"form": "action", "tag": "dash", "when": "x:air dash", "name": "air dash", "longest": 1, "mutes": {"friction": 0.286}}
+  ],
+  "rivals": [
+   {"rule": 1, "set": {"mutes": {"friction": 0.5}}, "why": "Maybe the weaker braking after the dash keeps the speed."},
+   {"rule": 0, "set": {"add": 8}, "why": "Maybe only a very strong dash works."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 7}, "seconds": 2, "hands": {"steps": [{"hold": ["forward"], "for": 0.03}, {"hold": ["forward", "jump"], "tap": ["dash"], "tapEvery": 24}]}, "expect": [33, 37.5], "control": {"rule": 0, "set": {"total": 17}, "expect": [null, 17.1]}}
+ },
+ {
+  "id": "oil-slide-ultrakill", "name": "Oil slide", "game": "ULTRAKILL", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://ultrakill.wiki.gg/wiki/Movement"],
+  "plain": "A slide down a slope normally stops at 72. On spilled petrol there is no friction and no limit, and the slope keeps pushing.",
+  "how": "Hold Ctrl on an oily slope.",
+  "why": "The oil switches the brake of the slide off.",
+  "note": "The game breaks near 1100. Very steep slopes (more than about 58 degrees) do not work there. The pull of the slope uses the gravity of the base.",
+  "rules": [
+   {"form": "action", "tag": "slide", "if": ["standing", "key:crouch", "[flat speed] > 3"], "name": "slide", "priority": 1, "height": 0.55, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "slide", "if": ["action:slide", ["!key:crouch", "!standing"]], "name": "slide", "end": true},
+   {"form": "pull", "tag": "slide", "slot": "accelerate", "if": ["action:slide", "standing"], "measure": "speed", "push": "downhill", "limit": "if([on:oil], 1000, 72)", "baseBelow": "20 * sqrt(1 - [slope] * [slope])"}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"baseBelow": "18 * sqrt(1 - [slope] * [slope])"}, "why": "Maybe the steepness decides alone."},
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being low makes you fast."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [4000, 10, 4000], "pitch": -20, "tags": ["oil"]}], "spawn": [0, 0.48, 0]}, "start": {"speed": 60}, "seconds": 5, "hands": {"steps": [{"hold": ["crouch"]}]}, "read": "speed", "expect": [88, 96], "control": {"rule": 2, "set": {"limit": 72}, "expect": [null, 72.5]}}
+ },
+ {
+  "id": "slam-storage-ultrakill", "name": "Slam storage", "game": "ULTRAKILL", "family": "Modern first person", "badge": "model", "cause": "stale or coarse number", "sources": ["https://ultrakill.wiki.gg/wiki/Movement"],
+  "plain": "Slam down, but jump off a wall before you land. The slam is over, yet the game still remembers it and pays it out with your next jump.",
+  "how": "In the air next to a wall: right mouse button, then Space, then Space again after landing.",
+  "why": "The wall jump ends the fall without wiping the stored slam.",
+  "note": "The cause in the code is not known. The size of the stored jump (20) is a guess.",
+  "rules": [
+   {"form": "kick", "tag": "slam", "when": "press:alt", "if": ["!standing"], "axis": "up", "keep": 0, "add": -100, "then": ["x:slam"]},
+   {"form": "memory", "tag": "slam", "when": "x:slam", "name": "stored slam", "set": 20},
+   {"form": "memory", "tag": "slam", "when": "land", "if": ["[since:x:slam] <= [since:x:wall hop]"], "name": "stored slam", "set": 0},
+   {"form": "kick", "tag": "slam", "when": "press:jump", "slot": "jump", "if": ["!standing", "touching wall"], "parts": [{"axis": "up", "keep": 0, "add": 7}, {"axis": "wall", "keep": 0, "add": 4}], "then": ["x:wall hop"]},
+   {"form": "kick", "tag": "slam", "when": "jump", "if": ["[mem:stored slam] > 0"], "axis": "up", "add": "[mem:stored slam]", "then": ["x:paid"]},
+   {"form": "memory", "tag": "slam", "when": "x:paid", "name": "stored slam", "set": 0}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"add": -60}, "why": "Maybe the speed of the fall gives the height."},
+   {"rule": 3, "set": {"parts": [{"axis": "up", "keep": 0, "add": 5}, {"axis": "wall", "keep": 0, "add": 4}]}, "why": "Maybe the wall jump itself lifts you."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "seconds": 3, "hands": {"steps": [{"hold": ["right"], "for": 0.1}, {"hold": ["right", "alt"], "for": 0.02}, {"hold": ["jump"], "for": 0.1}, {"until": "standing"}, {"for": 0.1}, {"hold": ["jump"]}]}, "read": "up speed", "take": "most", "expect": [26, 27], "control": {"rule": 2, "set": {"if": []}, "expect": [null, 7.1]}}
+ },
+ {
+  "id": "scan-dash-metroid-prime", "name": "Scan dash", "game": "Metroid Prime", "family": "Modern first person", "badge": "documented", "cause": "skipped loss", "sources": ["https://wiki.metroidprime.run/index.php?title=Dash_Jump_(Prime)", "https://wiki.metroidprime.run/index.php?title=General_Speed_Tricks_(Metroid_Prime)"],
+  "plain": "A sideways dash is braked at its end. Let go of the lock early and the brake never comes.",
+  "how": "Hold D (or A), hold E to dash, and let go of E in the air.",
+  "why": "The brake belongs to the end of the dash, and sideways speed has no limit of its own.",
+  "note": "Running stops at 11.84 there and the dash gives 35; the guide names no unit, here they are metres per second. The length of the dash (0.4 seconds) is a guess.",
+  "rules": [
+   {"form": "action", "tag": "dash", "when": "press:dash", "if": [["key:left", "key:right"]], "name": "lock dash", "longest": 0.4, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "action", "tag": "dash", "when": "release:dash", "name": "lock dash", "end": true},
+   {"form": "kick", "tag": "dash", "when": "start:lock dash", "parts": [{"axis": "side", "keep": 0, "add": "35 * [steer]"}, {"axis": "up", "keep": 0, "add": 5}]},
+   {"form": "kick", "tag": "dash", "when": "end:lock dash", "if": ["key:dash"], "axis": "travel", "ceiling": 11.84}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"mutes": {"friction": 0.2, "walk": 0}}, "why": "Maybe missing friction keeps the speed."},
+   {"rule": 2, "set": {"parts": [{"axis": "side", "keep": 0, "add": "30 * [steer]"}, {"axis": "up", "keep": 0, "add": 5}]}, "why": "Maybe only a very strong dash works."}
+  ],
+  "demo": {"on": "base", "seconds": 0.42, "hands": {"steps": [{"hold": ["right", "dash"], "for": 0.12}, {"hold": ["right"]}]}, "expect": [34, 35.2], "control": {"rule": 3, "set": {"if": []}, "expect": [null, 12.2]}}
+ },
+ {
+  "id": "empty-hands-cs2", "name": "Empty hands", "game": "Counter-Strike 2", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://hawk.live/posts/a-bug-was-found-in-cs2-that-allows-players-to-run-faster", "https://key-drop.com/blog/cs2-speed-exploit-movement-bug-2026/"],
+  "plain": "The game loses track of what you hold. No weapon, no weight: you run 4 percent faster.",
+  "how": "Press Q to lose the weapon, press it again to get it back.",
+  "why": "Every weapon sets its own top speed. With nothing in the hands there is nothing to read.",
+  "note": "Players report about 260 instead of 250. The game does it by throwing a grenade and switching hands right after.",
+  "controls": {"forward": "if([action:crouch], 3, if([key:sprint], 10, 7)) * if([action:empty hands], 1.04, 1)"},
+  "rules": [
+   {"form": "action", "tag": "hands", "when": "press:swap", "if": ["!action:empty hands"], "name": "empty hands", "priority": -1},
+   {"form": "action", "tag": "hands", "when": "press:swap", "if": ["action:empty hands", "[since:start:empty hands] > 0.05"], "name": "empty hands", "end": true}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"slot": "end"}, "why": "Maybe the exact moment of the switch decides."},
+   {"rule": 0, "set": {"longest": 0.5}, "why": "Maybe it is only a short burst right after the switch."}
+  ],
+  "demo": {"on": "base", "seconds": 1.5, "hands": {"steps": [{"hold": ["forward", "swap"], "for": 0.1}, {"hold": ["forward"]}]}, "expect": [7.2, 7.3], "control": {"rule": 0, "set": {"strength": 0}, "expect": [null, 7.01]}}
+ },
+ {
+  "id": "melee-jetpack-no-mans-sky", "name": "Melee jetpack jump", "game": "No Man's Sky", "family": "Modern first person", "badge": "model", "cause": "skipped loss", "sources": ["https://kotaku.com/no-man-s-sky-s-weird-melee-jump-is-still-the-most-fun-t-1797979942", "https://gamerguides.com/no-mans-sky/guide/walkthrough/tips-and-tricks/how-to-melee-boost"],
+  "plain": "Punch, and fire the jetpack in the middle of the lunge. The speed of the lunge carries on into the flight.",
+  "how": "Run, click, and press Space right after.",
+  "why": "The lunge is braked when it ends on the ground. In the air nobody brakes it.",
+  "note": "No numbers are published. The lunge (plus 8 for 0.3 seconds) is a guess.",
+  "rules": [
+   {"form": "action", "tag": "lunge", "when": "press:fire", "name": "lunge", "longest": 0.3, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "kick", "tag": "lunge", "when": "start:lunge", "axis": "facing", "add": 8},
+   {"form": "kick", "tag": "lunge", "when": "end:lunge", "if": ["standing"], "axis": "travel", "ceiling": 7}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"mutes": {"friction": 0.3, "walk": 0}}, "why": "Maybe it is only the missing friction during the lunge."},
+   {"rule": 1, "set": {"add": 6}, "why": "Maybe only a very strong lunge works."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 7}, "seconds": 0.5, "hands": {"steps": [{"hold": ["forward"], "for": 0.02}, {"hold": ["forward", "fire"], "for": 0.15}, {"hold": ["forward", "jump"]}]}, "expect": [14.3, 15.1], "control": {"rule": 2, "set": {"if": []}, "expect": [null, 7.2]}}
+ },
+ {
+  "id": "limp-glide-peak", "name": "Limp glide", "game": "PEAK", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/rydrakeandlonk-rgb/spectrum-PEAK-mod", "https://github.com/llleixx/PeakODM", "https://allthings.how/peak-glider-glitch-how-to-trigger-the-ragdoll-speed-exploit/"],
+  "plain": "Go limp while you glide. The drag of the air only works on a body that holds itself upright, so now you get faster and faster.",
+  "how": "In the air hold F to glide and Ctrl to go limp.",
+  "why": "The glider pushes gently all the time. Drag was the only thing that limited it.",
+  "note": "Drag takes 15 percent per step at 50 steps per second (the step rate is assumed). The code of late November 2026 switches the push off while limp, so this seems to be repaired. How slowly the glider sinks is a guess.",
+  "rules": [
+   {"form": "action", "tag": "glide", "if": ["!standing", "key:use"], "name": "glide", "priority": 1, "mutes": {"air": 0, "gravity": 0.1}},
+   {"form": "action", "tag": "glide", "if": ["action:glide", ["standing", "!key:use"]], "name": "glide", "end": true},
+   {"form": "pull", "tag": "glide", "slot": "force", "if": ["action:glide"], "measure": "facing", "baseBelow": 10},
+   {"form": "pull", "tag": "glide", "slot": "friction", "if": ["action:glide"], "measure": "flat", "limit": 0, "shareAbove": "if([key:crouch], 0, 7.5)", "verticalChanges": 0}
+  ],
+  "rivals": [
+   {"rule": 2, "set": {"baseBelow": 8}, "why": "Maybe the glider pushes harder than it should."},
+   {"rule": 0, "set": {"mutes": {"air": 0, "gravity": 0.3}}, "why": "Maybe the slow fall gives the speed."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 3, "hands": {"steps": [{"hold": ["use", "crouch"]}]}, "expect": [28.5, 30.5], "control": {"rule": 3, "set": {"shareAbove": 7.5}, "expect": [null, 1.5]}}
+ },
+ {
+  "id": "corner-boost-deadlock", "name": "Corner boost", "game": "Deadlock", "family": "Modern first person", "badge": "model", "cause": "misdirected correction", "sources": ["https://deadlock.wiki/Movement", "https://github.com/SteamTracking/GameTracking-Deadlock/blob/HEAD/DumpSource2/convars.txt"],
+  "plain": "Jump off the very edge of a corner and you are pushed at a slant instead of straight away from the wall, so more of your speed survives.",
+  "how": "Fly past a corner, touch it and press Space.",
+  "why": "The push follows the round shape of your body at the corner, and that points partly along your way.",
+  "note": "The share of the round shape (0.6) is a setting of the game. The size of the push (205) is a guess.",
+  "rules": [
+   {"form": "kick", "tag": "corner", "when": "press:jump", "slot": "jump", "if": ["!standing", "[since:wall] < 0.1"], "axis": {"blend": [["wall", 0.4], [{"of": "wall", "rotate": "-45 deg"}, 0.6]]}, "add": "205 u/s"}
+  ],
+  "rivals": [
+   {"rule": 0, "set": {"add": "180 u/s"}, "why": "Maybe only a strong push works."},
+   {"rule": 0, "set": {"late": 0.05}, "why": "Maybe a late press is the secret."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.58, 10, 0]}, "start": {"speed": 12}, "seconds": 0.2, "hands": {"steps": [{"hold": ["right"], "for": 0.1}, {"hold": ["jump"]}]}, "read": "along facing", "expect": [13.5, 15.5], "control": {"rule": 0, "set": {"axis": "wall"}, "expect": [null, 12.1]}}
+ }
+]

@@ -87,9 +87,10 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
   if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
   return bad;
 }
-/** Which rule is meant: a number for the block's own rules, or "rocket.0" for the first rule of its thing "rocket". */
+/** Which rule is meant: a number for the block's own rules, "rocket.0" for the first rule of its thing "rocket", or the block's "controls" or "body". */
 export function ruleAt(b: Block, at: number | string): RuleData | undefined {
   if (typeof at === 'number') return b.rules[at];
+  if (at === 'controls' || at === 'body') return b[at] as unknown as RuleData | undefined;
   const dot = at.lastIndexOf('.');
   return b.things?.[at.slice(0, dot)]?.rules?.[Number(at.slice(dot + 1))];
 }
@@ -105,7 +106,7 @@ export function checkBlock(b: Block): string[] {
   for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
   if (b.cause && !CAUSES.includes(b.cause)) bad.push(`cause "${b.cause}" is unknown`);
   for (const r of b.rivals ?? []) if (!ruleAt(b, r.rule) || !r.why) bad.push('a rival needs an existing rule and a reason');
-  else bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units).map((p) => `rival: ${p}`));
+  else if (typeof r.rule === 'number' || r.rule.includes('.')) bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units).map((p) => `rival: ${p}`));
   if (b.demo?.control?.set && !ruleAt(b, b.demo.control.rule ?? 0)) bad.push('the control names a rule that does not exist');
   if (b.exclusive && !['base', 'body', 'style'].includes(b.exclusive)) bad.push('only base, body and style may be exclusive; everything else stacks');
   for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);

@@ -10,12 +10,13 @@ import { crease, overlaps, sweep, SKIN, type Solid } from './collide';
 import { add, dot, flat, flatLen, len, mad, mix, mul, sub, unit, vec, UP, ZERO, type Vec } from './vec';
 
 const own = (c: Ctx, s: Solid): boolean => c.b.id > 0 && c.P.pieces[s.piece]?.loose === c.b.id;
-const passes = (c: Ctx) => (s: Solid): boolean => own(c, s) || c.b.ghostUntil > c.w.time;
+/** Which solids the body moves through right now: its own, and those that a Place rule told it to ignore for a while. */
+const passes = (c: Ctx) => (s: Solid): boolean => own(c, s) || (c.b.ghostUntil > c.w.time && (c.b.ghostPiece < 0 || s.piece === c.b.ghostPiece));
 const kindOf = (n: Vec, steepest: number): 'floor' | 'wall' | 'ceiling' => (n.y >= steepest ? 'floor' : n.y < -0.05 ? 'ceiling' : 'wall');
 
 /** Look for solids the body overlaps and note the deepest one. */
 export function stuckCheck(c: Ctx): void {
-  const b = c.b, found = b.ghostUntil > c.w.time ? [] : overlaps(c.P.grid, b.p, b.half, b.height, passes(c));
+  const b = c.b, found = overlaps(c.P.grid, b.p, b.half, b.height, passes(c));
   const deepest = found.reduce<(typeof found)[number] | null>((m, o) => (!m || o.depth > m.depth ? o : m), null);
   const was = b.stuck;
   b.stuck = deepest !== null && deepest.depth > SKIN * 1.5;
@@ -31,10 +32,11 @@ export function groundCheck(c: Ctx, slot: Slot): void {
   const forced = b.action && b.action.standing !== 'as measured' ? b.action.standing : g.s.counts!;
   const steepest = g.n.steepest!, reach = Math.max(g.n.probe!, g.n.snapDown!, SKIN * 3);
   let stands = false;
-  const t = sweep(c.P.grid, b.p, vec(0, -reach, 0), b.half, b.height, passes(c));
+  // The probe starts a hair above the feet, so that a body that sinks into its floor by a rounding error still finds it.
+  const hair = SKIN * 2, t = sweep(c.P.grid, mad(b.p, UP, hair), vec(0, -reach - hair, 0), b.half, b.height, passes(c));
   if (t.solid && t.normal.y >= steepest) {
     const n = t.normal, rel = sub(b.v, t.solid.velocity), away = rel.y * (1 - g.n.alongNormal!) + dot(rel, n) * g.n.alongNormal!;
-    const far = t.fraction * reach;
+    const far = Math.max(0, t.fraction * (reach + hair) - hair);
     const near = far <= Math.max(g.n.probe!, SKIN * 3), snap = was && far <= g.n.snapDown! && !(b.v.y > 0 && b.keys !== b.keysBefore);
     const lifting = g.n.liftOff! === Infinity ? b.mem['#jumped'] === c.w.tick : away > g.n.liftOff!;
     if ((near || snap) && !lifting) {
@@ -47,7 +49,8 @@ export function groundCheck(c: Ctx, slot: Slot): void {
     const up = mad(b.p, UP, g.n.snapUp!), d = sweep(c.P.grid, up, vec(0, -g.n.snapUp!, 0), b.half, b.height, passes(c));
     if (d.solid && !d.startsInside && d.normal.y >= steepest && d.fraction < 1) { b.p = mad(up, UP, -g.n.snapUp! * d.fraction); stands = true; b.floorN = d.normal; b.floorSolid = d.solid.id; }
   }
-  if (forced === 'always') { stands = true; if (!t.solid) { b.floorN = UP; b.floorSolid = -1; } }
+  if (forced === 'always' && b.mem['#jumped'] !== c.w.tick) { // even then a jump of this very step takes you off the ground
+    stands = true; if (!t.solid) { b.floorN = UP; b.floorSolid = -1; } }
   if (forced === 'never') stands = false;
   b.standing = stands;
   if (stands) {
@@ -60,7 +63,7 @@ export function groundCheck(c: Ctx, slot: Slot): void {
 export function leaveGround(c: Ctx): void {
   const floor = c.P.solids[c.b.floorSolid]?.velocity;
   if (floor && len(floor) > 0) { c.b.giver = floor; c.b.giverAt = c.w.time; }
-  c.b.standing = false; c.b.airSince = c.w.time; c.b.peak = c.b.p.y; c.b.floorSolid = -1; c.raise('takeoff');
+  c.b.standing = false; c.b.airSince = c.w.time; c.b.highest = c.b.p.y; c.b.floorSolid = -1; c.raise('takeoff');
 }
 
 /** Change speed at a contact according to the Hit response settings. */
@@ -71,7 +74,7 @@ function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): v
   if (kind === 'wall') { b.wallN = n; b.touchWall = true; } else if (kind === 'ceiling') b.touchCeiling = true;
   if (into > 0) {
     const way = S.n.upward! > 0 ? unit(mix(n, UP, S.n.upward!)) : n;
-    let v = mad(old, way, S.n.bounce! * into);
+    let v = mad(old, way, (S.n.bounce! * into) / Math.max(0.05, dot(way, n))); // divided, so that a push that leans upwards still clears the surface
     if (S.n.lossAlong! > 0) { const t = mad(v, n, -dot(v, n)), s = len(t); if (s > 0) v = mad(v, t, -Math.min(s, S.n.lossAlong! * into) / s); }
     if (S.n.givenBack! > 0) { // Quake 3 stretches the clipped speed back to its old length; "old way" 1 restores the old velocity instead
       const l = len(v), stretched = l > 1e-9 ? mul(v, len(old) / l) : v;
@@ -98,6 +101,7 @@ export function moveBody(c: Ctx, runSubstep: () => void): void {
   const b = c.b, whole = c.dt, clock = settings(c, 'clock'), steep = settings(c, 'ground').n.steepest!;
   const start = b.p;
   b.touchWall = b.touchCeiling = false; b.contacts = 0;
+  if (b.stuck) stuckCheck(c); // a push-out earlier in this tick may have freed you
   const speed = len(add(b.v, b.carry)), byTravel = clock.n.travel! === Infinity ? 1 : Math.floor((speed * whole) / clock.n.travel!) + 1;
   const steps = Math.min(1000, Math.max(Math.round(clock.n.substeps!), byTravel));
   for (let i = 0; i < steps; i++) {
@@ -110,7 +114,7 @@ export function moveBody(c: Ctx, runSubstep: () => void): void {
   b.moved = len(real); b.travelled += len(sub(b.p, start));
   if (S.n.readBack! > 0 && b.contacts > 0 || S.n.readBack! > 0 && b.stuck) b.v = mix(b.v, sub(real, b.carry), Math.min(1, S.n.readBack!));
   b.carry = ZERO;
-  if (clock.n.gridSpeed! > 0) { const g = clock.n.gridSpeed!; b.v = vec(Math.round(b.v.x / g) * g, Math.round(b.v.y / g) * g, Math.round(b.v.z / g) * g); }
+  if (clock.n.gridSpeed! > 0) { const g = clock.n.gridSpeed!, round = clock.s.gridWay === 'toward zero' ? Math.trunc : Math.round; b.v = vec(round(b.v.x / g) * g, round(b.v.y / g) * g, round(b.v.z / g) * g); }
   if (clock.n.gridPlace! > 0) { const g = clock.n.gridPlace!; b.p = vec(Math.round(b.p.x / g) * g, b.p.y, Math.round(b.p.z / g) * g); }
   const big = clock.n.largestSpeed!;
   if (big !== Infinity) b.v = vec(hold(b.v.x, big, clock.s.beyond!), hold(b.v.y, big, clock.s.beyond!), hold(b.v.z, big, clock.s.beyond!));
@@ -125,6 +129,7 @@ function slide(c: Ctx, time: number, steepest: number): void {
     b.v = mul(b.v, any.n.whenStuck!);
     if (any.s.blocked === 'stay') return;
   }
+  if (any.n.edgeDrop! !== Infinity && !floorBelow(c, mad(b.p, flat(add(b.v, b.carry)), time), any.n.edgeDrop!)) { b.v = vec(0, b.v.y, 0); b.carry = ZERO; c.raise('x:edge'); }
   if (any.f.restStill && b.standing && flatLen(b.v) < 1e-9 && flatLen(b.carry) < 1e-9) return;
   if (any.s.collide === 'end point only') {
     b.p = mad(b.p, add(b.v, b.carry), time);
@@ -145,11 +150,17 @@ function slide(c: Ctx, time: number, steepest: number): void {
     if (t.fraction > 0) b.p = mad(b.p, d, t.fraction);
     if (!t.solid) return;
     const kind = kindOf(t.normal, steepest), S = settings(c, 'hit', kind), rest = time * (1 - t.fraction);
-    if (kind === 'wall' && b.standing && S.n.stepUp! > 0 && climbStep(c, mul(vel, rest), S.n.stepUp!, steepest, skip)) return;
+    // A body that moves perfectly level (a walker whose upward speed is wiped on the ground) climbs slopes the same way, so that walking uphill does
+    // not eat its speed. As in Source's StepMove, the upward speed is the one that sliding along the slope would give, so a fast run up a ramp still
+    // throws you off its end. Bodies that gravity presses into the slope (cars, balls) slide on it instead: that is what pulls them downhill.
+    if (b.standing && S.n.stepUp! > 0 && (kind === 'wall' || (kind === 'floor' && Math.abs(vel.y) < 1e-6)) && climbStep(c, mul(vel, rest), S.n.stepUp!, steepest, skip)) {
+      if (kind === 'floor') b.v = vec(b.v.x, mad(b.v, t.normal, -dot(b.v, t.normal)).y, b.v.z);
+      return;
+    }
     respond(c, t.normal, t.solid, steepest, S);
     if (S.s.blocked === 'stay') { b.p = begin; return; }
-    time = S.s.slideUses === 'whole step' ? full : rest;
-    for (const m of planes) if (dot(add(b.v, b.carry), m) < -1e-9) { // two surfaces: only the way along both is left
+    time = S.s.slideUses === 'whole step' ? full : S.s.slideUses === 'whole tick' ? c.P.dt : rest;
+    for (const m of planes) if (dot(m, t.normal) < 0.9999 && dot(add(b.v, b.carry), m) < -1e-9) { // two surfaces: only the way along both is left
       const along = crease(t.normal, m), v = add(b.v, b.carry), keep = mul(along, dot(v, along));
       b.v = planes.length > 1 && planes.some((q) => dot(keep, q) < -1e-9) ? ZERO : keep;
       b.carry = ZERO;
@@ -157,6 +168,9 @@ function slide(c: Ctx, time: number, steepest: number): void {
     planes.push(t.normal);
   }
 }
+
+/** Is there any floor at most this far below that place? */
+const floorBelow = (c: Ctx, at: Vec, far: number): boolean => sweep(c.P.grid, mad(at, UP, SKIN * 2), vec(0, -far - SKIN * 4, 0), c.b.half, c.b.height, passes(c)).solid !== null;
 
 /** Climb a low ledge without a jump: up, forward, down. Kept only if it ends on ground you can stand on and gets further. */
 function climbStep(c: Ctx, d: Vec, height: number, steepest: number, skip: (s: Solid) => boolean): boolean {

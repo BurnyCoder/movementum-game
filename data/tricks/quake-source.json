@@ -1,0 +1,854 @@
+[
+ {
+  "id": "base-quake-2", "name": "Quake II walking", "game": "Quake II", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/id-Software/Quake-2/blob/master/qcommon/pmove.c"],
+  "plain": "Run 300 with strong ground friction 6. In the air there is no small sideways limit, only weak acceleration toward full run speed.",
+  "how": "Walk and jump as usual. Crouching works only on the ground.",
+  "note": "The published code moves with the player's own frame time; 125 steps per second (8 ms, the unit of its timers) is used here. The short jump lock after hard landings is its own block, \"Jump with landing lock\".",
+  "controls": { "forward": "if([action:crouch], 100, 300) * 1 u/s" }, "body": { "half": "16 u", "height": "56 u" }, "rate": 125,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "0.25 u", "liftOff": "180 u/s" },
+   { "form": "hit", "tag": "wall", "bounce": 1.01, "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", "standing"], "name": "crouch", "height": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "key:jump"], "early": 10, "add": "270 u/s", "floor": "270 u/s", "then": ["jump"] },
+   { "form": "kick", "tag": "ground stop", "slot": "state", "if": ["standing"], "keep": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "1 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" }
+  ],
+  "demo": { "seconds": 1, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [7.45, 7.55], "control": { "rule": 8, "set": { "baseBelow": 0 }, "expect": [0, 0.1] } }
+ },
+ {
+  "id": "base-portal", "name": "Portal walking", "game": "Portal", "family": "Basics", "badge": "model", "exclusive": "base", "sources": ["https://github.com/YaLTeR/SourcePauseTool/blob/master/spt/features/tas.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Half-Life 2 rules without a sprint, and with twice the sideways limit in the air: 60 instead of 30.",
+  "how": "Walk, jump and crouch as usual.",
+  "note": "Air limit 60 and air acceleration 15 are documented by a speedrun tool. The run speed was not found; 190, as in Half-Life 2, is a guess.",
+  "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "hit", "tag": "wall", "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
+   { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * [wish speed]", "verticalChanges": 0 }
+  ]
+ },
+ {
+  "id": "base-half-life-source", "name": "Half-Life: Source walking", "game": "Half-Life: Source", "family": "Basics", "badge": "model", "exclusive": "base", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "The run speed, gravity and jump of the first Half-Life on the newer Source engine.",
+  "how": "Walk, jump and crouch as usual.",
+  "note": "No published code shows the exact rules of this game. The numbers of Half-Life are combined with the order of steps of the Source engine: a guess.",
+  "controls": { "forward": "if([action:crouch], 0.333, 1) * 320 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "hit", "tag": "wall", "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "268.3 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
+   { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ]
+ },
+ {
+  "id": "base-portal-2", "name": "Portal 2 walking", "game": "Portal 2", "family": "Basics", "badge": "model", "exclusive": "base", "sources": ["https://github.com/p2sr/SourceAutoRecord/blob/master/src/Features/Tas/TasTools/StrafeTool.cpp"],
+  "plain": "Like Portal, but above 300 the keys can no longer brake you in the air, so flings keep their course.",
+  "how": "Walk, jump and crouch as usual.",
+  "note": "The air limit 60, the third of the speed when crouched and the ban on braking come from a speedrun tool. Run speed, jump and air acceleration were not found and are taken over from the Portal block.",
+  "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s", "against": "if([standing], 1, if([flat speed] > 300 u/s, 0, 1))" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "hit", "tag": "wall", "stepUp": "18 u" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
+   { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * [wish speed]", "verticalChanges": 0 }
+  ]
+ },
+ {
+  "id": "walk-quake", "name": "Walk (Quake, Half-Life)", "game": "Quake, Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "You speed up to 320 (8 metres per second) in a moment and slide to a stop when you let go.",
+  "how": "Hold W, A, S or D.",
+  "why": "The push of the legs is much stronger than friction until the limit is reached. The limit looks only along the direction you press.",
+  "note": "Below a speed of 100 friction brakes as hard as at 100, so that you really stop.",
+  "replaces": { "friction": 0, "walk": 0 },
+  "rules": [
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "320 u/s", "baseBelow": "10 * 320 u/s", "verticalChanges": 0 }
+  ],
+  "demo": { "on": "base", "seconds": 2, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [7.95, 8.05], "control": { "rule": 1, "set": { "limit": "190 u/s" }, "expect": [4.7, 4.8] } }
+ },
+ {
+  "id": "sprint-half-life-2", "name": "Sprint with a battery", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/hl2_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "You run 190, or 320 with Shift. Sprinting empties the battery of your suit in 8 seconds; then you must wait until it fills up again.",
+  "how": "Hold Shift while standing upright. You cannot start a sprint while crouched.",
+  "why": "Shift raises your speed limit, and the battery decides how long.",
+  "note": "The battery has 100 points, loses 12.5 per second, and fills at the same rate, starting half a second after the last use.",
+  "replaces": { "friction": 0, "walk": 0 },
+  "rules": [
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "memory", "tag": "sprint", "when": "press:sprint", "if": ["!crouched", "[mem:battery used] < 100"], "name": "sprinting", "set": 1 },
+   { "form": "memory", "tag": "sprint", "when": "release:sprint", "name": "sprinting", "set": 0 },
+   { "form": "memory", "tag": "sprint", "name": "battery used", "fill": "12.5 * [mem:sprinting]", "leak": "if([time] - [mem:last sprint] > 0.5, 12.5, 0)", "largest": 100 },
+   { "form": "memory", "tag": "sprint", "if": ["[mem:sprinting] = 1"], "name": "last sprint", "set": "[time]" },
+   { "form": "memory", "tag": "sprint", "if": ["[mem:battery used] >= 100"], "name": "sprinting", "set": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "if([key:crouch], 63.33, if([mem:sprinting] = 1, 320, 190)) * 1 u/s", "baseBelow": "10 * if([key:crouch], 63.33, if([mem:sprinting] = 1, 320, 190)) * 1 u/s", "verticalChanges": 0 }
+  ],
+  "demo": { "on": "base", "seconds": 9, "hands": { "steps": [{ "hold": ["forward", "sprint"] }] }, "expect": [4.7, 4.8], "control": { "rule": 3, "set": { "fill": 0 }, "expect": [7.95, 8.05] } }
+ },
+ {
+  "id": "crouch-jump-half-life", "name": "Crouch jump (Half-Life)", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/duckjump.rst"],
+  "plain": "Crouch in the air and your feet come up by 18 units. A jump of 45 then clears a ledge of 63.",
+  "how": "Jump toward a high ledge and hold Ctrl in the air.",
+  "why": "The body shrinks to half its height around its middle, so the feet rise by half of what is lost.",
+  "note": "On the ground crouching takes 0.4 seconds, in the air it works at once.",
+  "cause": "missing limit",
+  "replaces": { "crouch": 0 },
+  "rules": [
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.5, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true }
+  ],
+  "rivals": [{ "rule": 0, "set": { "height": 0.9 }, "why": "Maybe any crouch in the air makes the jump higher, however small you get." }, { "rule": 0, "set": { "if": ["key:crouch"] }, "why": "Maybe it is the instant crouch in the air that lifts you." }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.75, -13], "size": [40, 1.5, 20] }], "spawn": [0, 0.001, 0] }, "start": { "speed": "320 u/s" }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["forward", "jump"], "for": 0.1 }, { "hold": ["forward", "crouch"] }] }, "read": "height", "expect": [1.48, 1.53], "control": { "rule": 0, "set": { "headStays": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "crouch-jump-half-life-2", "name": "Crouch jump (Half-Life 2)", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "variantOf": "crouch-jump-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Jumps are low here, only 21 units, but crouching in the air pulls your feet up by 36. Together that clears a ledge of 57.",
+  "how": "Jump toward a ledge and hold Ctrl in the air.",
+  "why": "The head stays where it is and the feet take the whole difference between tall and small.",
+  "note": "On the ground crouching takes 0.2 to 0.4 seconds, depending on the version of the game; 0.4 is used here.",
+  "cause": "missing limit",
+  "replaces": { "crouch": 0 },
+  "rules": [
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true }
+  ],
+  "rivals": [{ "rule": 0, "set": { "height": 0.9 }, "why": "Maybe any crouch in the air makes the jump higher, however small you get." }, { "rule": 0, "set": { "if": ["key:crouch"] }, "why": "Maybe it is the instant crouch in the air that lifts you." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.65, -13], "size": [40, 1.3, 20] }], "spawn": [0, 0.001, 0] }, "start": { "speed": "320 u/s" }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["forward", "jump", "sprint"], "for": 0.06 }, { "hold": ["forward", "crouch"] }] }, "read": "height", "expect": [1.28, 1.33], "control": { "rule": 0, "set": { "headStays": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "jump-half-life", "name": "Jump (Half-Life)", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "Every jump reaches 45 units (1.1 metres), whatever you did before. The old up or down speed is thrown away.",
+  "how": "Press Space on the ground. A press in the air is wasted.",
+  "why": "The up speed is set to a fixed number, not added.",
+  "replaces": { "jump": 0 },
+  "rules": [{ "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] }],
+  "demo": { "on": "base-half-life", "seconds": 0.6, "hands": { "steps": [{ "hold": ["jump"] }] }, "read": "height", "take": "most", "expect": [1.11, 1.13], "control": { "rule": 0, "set": { "add": "200 u/s" }, "expect": [0.6, 0.64] } }
+ },
+ {
+  "id": "jump-half-life-2", "name": "Jump (Half-Life 2)", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "variantOf": "jump-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "A low jump. Standing up it adds to the speed you already have, and a slice of gravity counts against it. Crouched it starts fresh and goes a little higher.",
+  "how": "Press Space. Hold Ctrl first for the slightly higher jump.",
+  "why": "Gravity is paid in halves. The standing jump keeps the half that was just paid, the crouched one wipes it out: 151 against 155.5 at take-off.",
+  "replaces": { "jump": 0 },
+  "rules": [{ "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] }],
+  "demo": { "on": "base-half-life-2", "seconds": 0.5, "hands": { "steps": [{ "hold": ["jump"] }] }, "read": "height", "take": "most", "expect": [0.498, 0.509], "control": { "rule": 0, "set": { "keep": 0 }, "expect": [0.528, 0.538] } }
+ },
+ {
+  "id": "jump-quakeworld", "name": "Jump that adds up (QuakeWorld)", "game": "QuakeWorld", "family": "Basics", "badge": "source code", "variantOf": "jump-half-life", "sources": ["https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"],
+  "plain": "The jump is added to the up speed you already have. Jump while something lifts you and you go much higher. Jump while still falling and you barely hop.",
+  "how": "Press Space while a ramp or lift is already moving you up, but slower than 180.",
+  "why": "You still count as standing while you rise slower than 180, and nothing removes that speed before 270 is added.",
+  "note": "Space may be pressed at any time in the air; it still counts on landing.",
+  "cause": "repeated bonus",
+  "replaces": { "jump": 0 },
+  "rules": [{ "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "key:jump"], "early": 10, "add": "270 u/s", "then": ["jump"] }],
+  "rivals": [{ "rule": 0, "set": { "early": 0 }, "why": "Maybe the extra height comes from the forgiven early press." }, { "rule": 0, "set": { "if": ["standing", "key:jump", "[flat speed] > 1"] }, "why": "Maybe you must be running for the extra height." }],
+  "demo": { "on": "base-quake", "start": { "up": "170 u/s" }, "seconds": 0.2, "hands": { "steps": [{ "hold": ["jump"] }] }, "read": "up speed", "take": "most", "expect": [10.6, 11], "control": { "rule": 0, "set": { "keep": 0 }, "expect": [6.4, 6.8] } }
+ },
+ {
+  "id": "jump-quake-2", "name": "Jump with landing lock (Quake II)", "game": "Quake II", "family": "Basics", "badge": "source code", "variantOf": "jump-half-life", "sources": ["https://github.com/id-Software/Quake-2/blob/master/qcommon/pmove.c"],
+  "plain": "The jump adds 270 to your up speed and gives at least 270. But after some hard landings the game refuses to jump for a moment.",
+  "how": "Press Space. If nothing happens after a landing, wait a seventh of a second.",
+  "why": "When the floor check finds the floor before you touch it, you still fall fast at that moment, and that counts as a hard landing.",
+  "note": "The lock lasts 144 ms, or 200 ms after falls faster than 400. It hits about one landing in eight. Letting go of Space during the lock is not noticed in the original; here it is.",
+  "replaces": { "jump": 0 },
+  "rules": [
+   { "form": "memory", "tag": "landing lock", "name": "landing lock", "leak": 1 },
+   { "form": "memory", "tag": "landing lock", "when": "land", "if": ["[fall speed] > 200 u/s"], "name": "landing lock", "set": "if([fall speed] > 400 u/s, 0.2, 0.144)" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "key:jump", "[mem:landing lock] <= 0"], "early": 10, "add": "270 u/s", "floor": "270 u/s", "then": ["jump"] }
+  ],
+  "demo": { "on": "base-quake-2", "start": { "up": "-250 u/s", "at": [0, 0.05375, 0] }, "seconds": 0.136, "hands": { "steps": [{ "hold": ["jump"] }] }, "read": "height", "expect": [-0.01, 0.02], "control": { "rule": 1, "set": { "set": 0 }, "expect": [0.6, 0.85] } }
+ },
+ {
+  "id": "ladder-half-life", "name": "Ladder and ladder boost", "game": "Half-Life, Source games", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/ladder.rst"],
+  "plain": "On a ladder every key gives you 200 along your view. Speed into the wall becomes speed upward. Two keys and a slanted view climb almost twice as fast.",
+  "how": "Look half up and about 55 degrees away from the ladder, then hold W and the side key that points into the wall. Space throws you off the wall.",
+  "why": "The game adds up the keys without a limit on the total, and turns everything that points into the wall into climbing.",
+  "note": "W alone, looking straight at the wall: 200. W alone, looking half up: 283. Two keys at the best angle: up to 400. Crouching makes it a third.",
+  "cause": "missing limit",
+  "rules": [
+   { "form": "action", "tag": "ladder", "if": ["in:ladder"], "name": "climb", "priority": 1, "mutes": { "gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0 } },
+   { "form": "action", "tag": "ladder", "when": "leave:ladder", "name": "climb", "end": true },
+   { "form": "pull", "tag": "ladder", "if": ["in:ladder"], "measure": "speed", "limit": 0, "baseAbove": "none" },
+   { "form": "kick", "tag": "ladder", "slot": "accelerate", "if": ["in:ladder", "!key:jump"], "parts": [{ "axis": "view", "add": "200 u/s * [throttle] * if([key:crouch], 0.333, 1)" }, { "axis": "side", "add": "200 u/s * [steer] * if([key:crouch], 0.333, 1)" }] },
+   { "form": "pull", "tag": "ladder", "if": ["in:ladder", "!key:jump"], "measure": "-wall", "push": "down", "limit": 0, "baseBelow": "none", "baseAbove": "none" },
+   { "form": "pull", "tag": "ladder", "if": ["in:ladder", "!key:jump"], "measure": "-wall", "limit": 0, "baseBelow": "none", "baseAbove": "none" },
+   { "form": "kick", "tag": "ladder", "slot": "accelerate", "if": ["in:ladder", "key:jump"], "axis": "wall", "keep": 0, "add": "270 u/s" }
+  ],
+  "rivals": [{ "rule": 5, "set": { "strength": 0 }, "why": "Maybe it is the pressing against the wall itself that lifts you." }, { "rule": 0, "set": { "mutes": { "gravity": 0 } }, "why": "Maybe it is the missing friction on ladders." }],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 20, -2], "size": [20, 40, 1] }, { "at": [0, 20, -1.1], "size": [20, 40, 1], "zone": true, "tags": ["ladder"] }], "spawn": [0, 0.001, -1] }, "start": { "yaw": 55 }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["forward", "right"], "pitch": "45 deg" }] }, "read": "up speed", "expect": [9.5, 9.75], "control": { "rule": 3, "set": { "total": "200 u/s" }, "expect": [6.7, 6.95] } }
+ },
+ {
+  "id": "swim-half-life", "name": "Swim (Half-Life, Source)", "game": "Half-Life, Half-Life 2", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Under water you swim where you look, at four fifths of your run speed. Without keys you sink slowly.",
+  "how": "Look where you want to go and hold W. Hold Space to rise.",
+  "why": "Water switches gravity off and puts friction on your whole speed, up and down included.",
+  "note": "Works in the water pieces of this game too: their own rules are switched off while you swim this way.",
+  "rules": [
+   { "form": "action", "tag": "swimming", "if": ["in:water"], "name": "swim", "priority": 1, "mutes": { "gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0, "buoyancy": 0, "water drag": 0, "swim": 0 } },
+   { "form": "action", "tag": "swimming", "when": "leave:water", "name": "swim", "end": true },
+   { "form": "kick", "tag": "swimming", "slot": "jump", "if": ["in:water", "key:jump"], "keep": 0, "add": "100 u/s" },
+   { "form": "pull", "tag": "swimming", "slot": "friction", "if": ["in:water"], "measure": "speed", "limit": 0, "shareAbove": 4 },
+   { "form": "pull", "tag": "swimming", "if": ["in:water", "keys pressed"], "measure": "speed", "push": { "blend": [["view", "[throttle]"], ["side", "[steer]"]] }, "limit": "0.8 * 320 u/s", "baseBelow": "10 * 256 u/s" },
+   { "form": "pull", "tag": "swimming", "if": ["in:water", "!keys pressed", "!key:jump"], "measure": "speed", "push": "down", "limit": "0.8 * 60 u/s", "baseBelow": "10 * 48 u/s" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 50, 0], "size": [200, 100, 200], "zone": true, "tags": ["water"] }], "spawn": [0, 20, 0] }, "seconds": 2, "hands": { "steps": [{ "hold": ["forward"], "pitch": "30 deg" }] }, "read": "up speed", "expect": [3.1, 3.25], "control": { "off": true, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "climb-out-of-water", "name": "Climb out of water", "game": "Half-Life 2, Counter-Strike: Source", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Swim against the edge of a pool and you are thrown up and over it.",
+  "how": "Swim to the edge with W held.",
+  "why": "One push of 256 upward, and a steady 50 into the wall. While it lasts, water and gravity do not slow you.",
+  "note": "The original also checks that there is a wall at your waist, free space above your eyes and a floor to stand on up there. The forms have no feeler for that, so here any wall you touch while in water will do, at most every 2 seconds.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "kick", "tag": "water jump", "if": ["in:water", "touching wall", "key:forward", "[up speed] > -180 u/s"], "cooldown": 2, "keep": 0, "add": "256 u/s", "then": ["x:climb out"] },
+   { "form": "action", "tag": "water jump", "when": "x:climb out", "name": "climb out", "priority": 2, "longest": 2, "mutes": { "swimming": 0, "buoyancy": 0, "water drag": 0, "swim": 0, "gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0 } },
+   { "form": "action", "tag": "water jump", "when": "leave:water", "name": "climb out", "end": true },
+   { "form": "pull", "tag": "water jump", "when": "x:climb out", "lasts": 2, "if": ["in:water"], "measure": "-wall", "limit": "50 u/s", "baseBelow": "none", "baseAbove": "none" }
+  ],
+  "rivals": [{ "rule": 3, "set": { "strength": 0 }, "why": "Maybe it is the steady push into the wall that carries you up." }, { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it is the short wait between two pushes." }],
+  "demo": { "on": "base-half-life-2", "with": ["swim-half-life"], "room": { "pieces": [{ "at": [0, -7, 0], "size": [200, 4, 200] }, { "at": [0, -2.2, -12], "size": [40, 5.6, 20] }, { "at": [0, -2.5, 8], "size": [40, 5, 20], "zone": true, "tags": ["water"] }], "spawn": [0, -0.9, 0] }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "expect": [0.58, 0.63], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0] } }
+ },
+ {
+  "id": "long-jump-module", "name": "Long jump module", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "Crouch and jump while moving: you shoot forward at 560, almost twice your run speed, wherever you look.",
+  "how": "Run, tap Ctrl and press Space within a second while Ctrl is still down.",
+  "why": "The module does not add speed, it sets it. Looking up or down makes it weaker.",
+  "note": "Because it sets your speed, it also slows you down if you were faster than 560.",
+  "cause": "uncapped push",
+  "replaces": { "jump": 0 },
+  "rules": [
+   { "form": "memory", "tag": "long jump", "slot": "ground", "name": "long jump", "set": "[key:crouch] * ([since:press:crouch] < 1) * ([speed] > 50 u/s)" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "parts": [{ "axis": "facing", "keep": "1 - [mem:long jump]", "add": "[mem:long jump] * 560 u/s * cos([view pitch])" }, { "axis": "side", "keep": "1 - [mem:long jump]" }, { "axis": "up", "keep": 0, "add": "if([mem:long jump] = 1, 299.3, 268.3) * 1 u/s" }], "then": ["jump"] }
+  ],
+  "rivals": [{ "rule": 1, "set": { "early": 0.3 }, "why": "Maybe it is the timing of the jump that gives the speed." }, { "rule": 0, "set": { "set": "[key:crouch] * ([since:press:crouch] < 1)" }, "why": "Maybe it multiplies the speed you already had, so you must be moving." }],
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 0.5, "hands": { "steps": [{ "hold": ["forward"], "for": 0.1 }, { "hold": ["forward", "crouch"], "for": 0.05 }, { "hold": ["forward", "crouch", "jump"] }] }, "expect": [13.9, 14.1], "control": { "rule": 0, "set": { "set": 0 }, "expect": [null, 8.1] } }
+ },
+ {
+  "id": "air-strafe-quake", "name": "Air strafe (Quake)", "game": "Quake, QuakeWorld", "family": "Quake and Source", "badge": "source code", "variantOf": "air-strafe", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"],
+  "plain": "Press sideways and turn: the air limit of 30 never sees your forward speed, so you get faster and faster.",
+  "how": "In the air let go of W, hold A or D and turn the view smoothly to the same side.",
+  "why": "The limit is compared only with your speed in the direction of the keys. Speed across it is not looked at, so there is always room for more.",
+  "note": "From 320 to 409 in one second of flight at 72 steps per second. More steps per second give more speed.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-quake", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right"], "view": "travel" }] }, "expect": [10.15, 10.3], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.95, 8.05] } }
+ },
+ {
+  "id": "air-strafe-half-life", "name": "Air strafe (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "variantOf": "air-strafe", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/strafing.rst"],
+  "plain": "The same loophole as in Quake with 100 steps per second: 320 becomes 439 in one second of flight.",
+  "how": "In the air let go of W, hold A or D and turn the view smoothly to the same side.",
+  "why": "The limit is compared only with your speed in the direction of the keys. Speed across it is not looked at, so there is always room for more.",
+  "note": "The gain is 900 in speed squared per step, as long as a step can give the full 30.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right"], "view": "travel" }] }, "expect": [10.9, 11], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.95, 8.05] } }
+ },
+ {
+  "id": "air-strafe-half-life-2", "name": "Air strafe (Half-Life 2)", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code", "variantOf": "air-strafe", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Air strafing as in Half-Life, but for a moment near the top of the jump, while you rise slowly, the keys push only a quarter as hard.",
+  "how": "In the air let go of W, hold A or D and turn the view smoothly to the same side.",
+  "why": "The limit is compared only with your speed in the direction of the keys. Speed across it is not looked at, so there is always room for more.",
+  "note": "The quarter counts while you rise at 0 to 140. The check asks for a steep slope or for no floor at all, so open air counts too. It costs about a quarter of the gain per hop.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life-2", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right", "sprint"], "view": "travel" }] }, "expect": [10, 10.15], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.95, 8.05] } }
+ },
+ {
+  "id": "air-strafe-css", "name": "Air strafe (Counter-Strike: Source surf servers)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "variantOf": "air-strafe", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/surf/"],
+  "plain": "Surf servers set the push of the keys in the air to 150 instead of 10. The limit of 30 stays, but now you reach it from almost any angle.",
+  "how": "In the air let go of W, hold A or D and turn the view smoothly to the same side.",
+  "why": "The limit is compared only with your speed in the direction of the keys. Speed across it is not looked at, so there is always room for more.",
+  "note": "Ordinary servers use 10, surf maps about 150, hop maps 1000. The best gain is the same; only sloppy turns are forgiven.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "150 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "10 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys on these servers." }],
+  "demo": { "on": "base-css", "room": "air", "start": { "speed": "250 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right"], "view": "travel" }] }, "expect": [9.7, 9.8], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [6.2, 6.3] } }
+ },
+ {
+  "id": "air-strafe-portal", "name": "Air strafe (Portal)", "game": "Portal", "family": "Quake and Source", "badge": "documented", "variantOf": "air-strafe", "sources": ["https://github.com/YaLTeR/SourcePauseTool/blob/master/spt/features/tas.cpp"],
+  "plain": "Portal allows 60 instead of 30 sideways in the air, so every strafe gives up to four times as much.",
+  "how": "In the air hold A or D, turn to the same side, and keep the view a little inside your curve.",
+  "why": "The limit is compared only with your speed in the direction of the keys. Speed across it is not looked at, so there is always room for more.",
+  "note": "Limit 60 and push 15 come from a speedrun tool. The run speed (190) is a guess, and it sets how much one step can add.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 30 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-portal", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right"], "view": "travel", "turn": "17.25 u/s / [flat speed]" }] }, "expect": [14.05, 14.3], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.95, 8.05] } }
+ },
+ {
+  "id": "no-braking-portal-2", "name": "No braking in fast flight (Portal 2)", "game": "Portal 2", "family": "Quake and Source", "badge": "documented", "sources": ["https://github.com/p2sr/SourceAutoRecord/blob/master/src/Features/Tas/TasTools/StrafeTool.cpp"],
+  "plain": "Above 300 the keys cannot slow you down in the air any more. A fling keeps its course, even if you press the wrong key.",
+  "how": "Fly faster than 300 and press S: nothing happens. Pressing sideways still works.",
+  "why": "The part of your keys that points against your flight is ignored above that speed.",
+  "note": "The original removes the opposing part for each of the two map directions on its own, when the speed along it is above 150. Here a push that points more backward than forward is ignored as a whole. The strength of the push (15) and the run speed are guesses.",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0, "strength": "if(([flat speed] > 300 u/s) * ([keys to travel] > 91 deg), 0, 1)" }],
+  "demo": { "on": "base-portal", "room": "air", "start": { "speed": "400 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["back"] }] }, "expect": [9.95, 10.05], "control": { "rule": 0, "set": { "strength": 1 }, "expect": [null, 1.6] } }
+ },
+ {
+  "id": "bhop-quake", "name": "Bunny hop (Quake)", "game": "Quake", "family": "Quake and Source", "badge": "source code", "variantOf": "bhop", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_phys.c", "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/client.qc"],
+  "plain": "You can hop, but every landing costs one step of friction, about 6 percent. So the speed levels off somewhere above 600.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "Here friction runs before the jump. A perfect hop pays it once instead of the whole time.",
+  "note": "Space may be pressed long before the landing, it still counts. The floor counts only when you really touch it.",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "add": "270 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "ground", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "slot": "ground", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "320 u/s", "baseBelow": "10 * 320 u/s", "verticalChanges": 0 },
+   { "form": "ground", "tag": "ground", "probe": 0, "liftOff": "none" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "200 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-quake", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [14, 15], "control": { "rule": 0, "set": { "delay": 0.2, "early": 0 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "bhop-quakeworld", "name": "Bunny hop (QuakeWorld)", "game": "QuakeWorld", "family": "Quake and Source", "badge": "source code", "variantOf": "bhop", "sources": ["https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"],
+  "plain": "Hop on landing and lose nothing at all. With air strafing there is no top speed.",
+  "how": "Press and hold Space any time before you land: it counts at the right moment by itself. In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "The jump adds to your up or down speed. If the floor is noticed before you touch it, you are still falling and the hop is tiny.",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "add": "270 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "200 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-quake", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [19, 19.9], "control": { "rule": 0, "set": { "delay": 0.2, "early": 0 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "bhop-half-life", "name": "Bunny hop (Half-Life, before the cap)", "game": "Half-Life (before Steam)", "family": "Quake and Source", "badge": "source code", "variantOf": "bhop", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc"],
+  "plain": "Jump in the very step you land and strafe in between: 320 becomes 680 in four seconds.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "Space must be pressed fresh on the landing step, a press in the air is wasted. Every step too late costs 4 percent. Later versions add a cap: see \"Hop cap (Half-Life)\".",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "200 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 4, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [16.6, 17.1], "control": { "rule": 0, "set": { "delay": 0.2 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "bhop-half-life-2", "name": "Bunny hop (Half-Life 2)", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code", "variantOf": "bhop", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Low quick hops with less gain each: rising slowly, the keys push only a quarter as hard. Still there is no top speed.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "A fresh press is needed on the landing step; one step too late costs 6 percent. The later version of the game adds a cap that can be turned around: see \"Accelerated back hop\".",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "180 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right", "sprint"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left", "sprint"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [15.3, 16.1], "control": { "rule": 0, "set": { "delay": 0.2 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "bhop-css", "name": "Bunny hop (Counter-Strike: Source hop servers)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "variantOf": "bhop", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/bhop/"],
+  "plain": "High jumps, a strong push in the air and no cap: 250 becomes 650 in four seconds.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "Ordinary servers cap the speed at every jump: see \"Hop cap (Counter-Strike: Source)\".",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "301.99 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "150 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "200 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-css", "with": ["auto-hop"], "start": { "speed": "250 u/s" }, "seconds": 4, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [15.8, 16.4], "control": { "rule": 0, "set": { "delay": 0.2 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "bhop-portal", "name": "Bunny hop (Portal)", "game": "Portal", "family": "Quake and Source", "badge": "documented", "variantOf": "bhop", "sources": ["https://github.com/YaLTeR/SourcePauseTool/blob/master/spt/features/tas.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Portal's doubled air limit makes hopping gain fast: 190 becomes more than 700 in eight seconds.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "Air limit 60 and push 15 come from a speedrun tool; the run speed of 190 is a guess. The cap at every jump is its own block, \"Accelerated back hop (Portal)\".",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "180 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-portal", "with": ["auto-hop"], "start": { "speed": "190 u/s" }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [18.5, 19.7], "control": { "rule": 0, "set": { "delay": 0.2 }, "expect": [null, 10] } }
+ },
+ {
+  "id": "bhop-half-life-source", "name": "Bunny hop (Half-Life: Source)", "game": "Half-Life: Source", "family": "Quake and Source", "badge": "model", "variantOf": "bhop", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"], "links": ["https://www.youtube.com/watch?v=ooK3Of9VLCk"],
+  "plain": "The first Half-Life on the newer engine: its high jump, the newer air rules, and no hop cap.",
+  "how": "Run, jump, and press Space again in the moment you land (or switch on Auto-hop). In the air hold A or D and turn to that side; change sides every hop.",
+  "why": "The jump comes before friction. If you jump in the same step in which you land, you never touch the brakes, and all the speed from air strafing stays.",
+  "note": "A guess. No published code shows whether this game has a hop cap or the back hop; here it has neither.",
+  "cause": "skipped loss",
+  "replaces": { "jump": 0, "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "200 u/s" }, "why": "Maybe the height of the jump gives the speed." }, { "rule": 1, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life-source", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.34 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.34 }], "loop": 0 }, "expect": [16.8, 17.7], "control": { "rule": 0, "set": { "delay": 0.2 }, "expect": [null, 11.5] } }
+ },
+ {
+  "id": "hop-cap-half-life", "name": "Hop cap (Half-Life)", "game": "Half-Life (Steam)", "family": "Quake and Source", "badge": "source code", "variantOf": "hop-cap", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "A repair against bunny hopping: if you jump while faster than 544, you are thrown back to 354.",
+  "how": "Stay just below 544 when you jump, or leave the ground without jumping.",
+  "why": "The check runs only inside the jump. It looks at your whole speed, falling included.",
+  "note": "544 is 1.7 times the run speed, 354 is 65 percent of that.",
+  "rules": [{ "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "early": 0.12, "if": ["standing", "[speed] > 544 u/s"], "measure": "speed", "limit": "353.6 u/s", "baseAbove": "none" }],
+  "demo": { "on": "base-half-life", "with": ["auto-hop"], "start": { "speed": "640 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump"] }] }, "expect": [8.79, 8.89], "control": { "off": true, "expect": [15.9, 16.1] } }
+ },
+ {
+  "id": "hop-cap-css", "name": "Hop cap (Counter-Strike: Source)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "variantOf": "hop-cap", "sources": ["https://github.com/ValveResourceFormat/ValveResourceFormat/blob/master/Renderer/Renderer/Input/PlayerMovement.cs", "https://github.com/K7oky/UCSourceCharacter"],
+  "plain": "Whenever you jump, everything above 110 percent of your run speed is cut off: at a run speed of 250 that is 275.",
+  "how": "Hop servers switch this off.",
+  "why": "The check runs only inside the jump and looks at your whole speed, falling included.",
+  "note": "The factor 1.1 comes from rebuilt versions of the movement code, not from the game itself.",
+  "rules": [{ "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "early": 0.12, "if": ["standing"], "measure": "speed", "limit": "1.1 * 250 u/s", "baseAbove": "none" }],
+  "demo": { "on": "base-css", "with": ["auto-hop"], "start": { "speed": "400 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump"] }] }, "expect": [6.82, 6.92], "control": { "off": true, "expect": [9.9, 10.1] } }
+ },
+ {
+  "id": "surf-css", "name": "Surf (Counter-Strike: Source)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/surf/"],
+  "plain": "Ride along steep ramps like a wave. Going down turns height into speed, and nothing takes it away.",
+  "how": "Jump onto a ramp that is too steep to stand on. Hold the side key that points into the ramp, never W or S, and look along the ramp.",
+  "why": "A steep ramp does not count as floor: no friction and no landing. It only takes away the part of your speed that points into it, so your weight pulls you along it.",
+  "note": "Ramps steeper than about 45 degrees work. Surf servers set the push in the air to 150, so that you can hold yourself on the ramp.",
+  "cause": "height into speed",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "steepest": 0.7 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "150 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "baseBelow": "1 * [wish speed]" }, "why": "Maybe the speed comes from the strong push of the keys in the air." }, { "rule": 1, "set": { "limit": "min([wish speed], 300 u/s)" }, "why": "Maybe it is the loophole of air strafing that gives the speed." }],
+  "demo": { "on": "base-css", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.697, 0] }, "seconds": 1, "hands": { "steps": [{  }] }, "expect": [8.55, 8.72], "control": { "rule": 0, "set": { "steepest": 0.4 }, "expect": [null, 1] } }
+ },
+ {
+  "id": "surf-half-life", "name": "Surf (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "variantOf": "surf-css", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/surfing.rst"],
+  "plain": "The same steep-ramp ride as in Counter-Strike, but with a weak push in the air: it is hard to stay up on the ramp.",
+  "how": "Jump onto a ramp that is too steep to stand on. Hold the side key that points into the ramp, never W or S, and look along the ramp.",
+  "why": "A steep ramp does not count as floor: no friction and no landing. It only takes away the part of your speed that points into it, so your weight pulls you along it.",
+  "note": "The push of the keys in the air is 10 here. Many surf servers raise it to 100.",
+  "cause": "height into speed",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "steepest": 0.7 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "baseBelow": "1 * [wish speed]" }, "why": "Maybe the speed comes from the strong push of the keys in the air." }, { "rule": 1, "set": { "limit": "min([wish speed], 300 u/s)" }, "why": "Maybe it is the loophole of air strafing that gives the speed." }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.697, 0] }, "seconds": 1, "hands": { "steps": [{  }] }, "expect": [8.55, 8.72], "control": { "rule": 0, "set": { "steepest": 0.4 }, "expect": [null, 1] } }
+ },
+ {
+  "id": "surf-half-life-2", "name": "Surf (Half-Life 2)", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code", "variantOf": "surf-css", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Half-Life 2 has steep slopes too. Gravity is weaker, so the ride gains a quarter less.",
+  "how": "Jump onto a ramp that is too steep to stand on. Hold the side key that points into the ramp, never W or S, and look along the ramp.",
+  "why": "A steep ramp does not count as floor: no friction and no landing. It only takes away the part of your speed that points into it, so your weight pulls you along it.",
+  "note": "While you rise slowly along the ramp the keys push only a quarter as hard.",
+  "cause": "height into speed",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "steepest": 0.7 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "baseBelow": "1 * [wish speed]" }, "why": "Maybe the speed comes from the strong push of the keys in the air." }, { "rule": 1, "set": { "limit": "min([wish speed], 300 u/s)" }, "why": "Maybe it is the loophole of air strafing that gives the speed." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.697, 0] }, "seconds": 1, "hands": { "steps": [{  }] }, "expect": [6.4, 6.56], "control": { "rule": 0, "set": { "steepest": 0.4 }, "expect": [null, 1] } }
+ },
+ {
+  "id": "jump-boost-half-life-2-2004", "name": "Forward jump bonus (Half-Life 2, 2004)", "game": "Half-Life 2 (2004)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/YaLTeR/SourcePauseTool/blob/master/spt/features/autojump.cpp", "https://forums.sourceruns.org/t/hl2-bunnyhop-restriction/2845"],
+  "plain": "Every jump with W held adds half your run speed on top. Jump again and again and it never stops: 95 more each hop.",
+  "how": "Hold W and hop without a pause. No turning needed.",
+  "why": "Friction on the ground would eat the bonus. If you jump in the step in which you land, it never gets the chance, and nothing limits the sum.",
+  "note": "95 when running, 75 when walking, 32 when sprinting, 6 when crouched. Single player only. The version of 2007 put a cap on it, and the cap brought the back hop.",
+  "cause": "repeated bonus",
+  "rules": [{ "form": "kick", "tag": "jump bonus", "when": "jump", "axis": "facing", "add": "[throttle] * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s" }],
+  "rivals": [{ "rule": 0, "set": { "axis": "travel" }, "why": "Maybe it matters that the bonus follows your view." }, { "rule": 0, "set": { "strength": 0.5 }, "why": "Maybe the bonus is simply too big." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "190 u/s" }, "seconds": 1.9, "hands": { "steps": [{ "hold": ["jump", "forward"] }] }, "expect": [14.15, 14.35], "control": { "rule": 0, "set": { "add": 0 }, "expect": [4.7, 4.8] } }
+ },
+ {
+  "id": "back-hop-half-life-2", "name": "Accelerated back hop, all stances", "game": "Half-Life 2 (2007), Episodes", "family": "Quake and Source", "badge": "source code", "variantOf": "back-hop", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Accelerated_Back_Hopping", "https://wiki.sourceruns.org/en/Source/Accelerated_Hop"], "links": ["https://www.youtube.com/watch?v=YHK0Ox_iTWM", "https://www.youtube.com/watch?v=EMe4xRacYKY"],
+  "plain": "The cap takes your extra speed away along your view, not along your flight. Face backwards and every hop gives you the extra speed once more.",
+  "how": "Get faster than the cap, turn round so that you fly backwards, press no direction, stay crouched and hop on every landing.",
+  "why": "What you have above the limit is subtracted in the direction you look. Backwards, subtracting makes you faster: new speed = 2 x speed - limit.",
+  "note": "Limits: sprint 352, run 285, crouched 209. Earn speed under a high limit, then hop under a low one. From 352 crouched: 495, 781, 1353, 2497, then the engine stops at 3500 along each map direction.",
+  "cause": "misdirected correction",
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "facing", "add": "if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "if([throttle] < 0, -1, 1) * min(0, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "why": "Maybe the forward bonus for pressing W is what feeds the speed." }, { "rule": 1, "set": { "largestSpeed": "none" }, "why": "Maybe it is the high top speed of the engine that makes room for it." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s", "at": [0, 0.5, 0] }, "seconds": 2.3, "hands": { "steps": [{ "hold": ["jump", "crouch"], "view": { "of": "travel", "rotate": "180 deg" } }] }, "expect": [62.2, 62.6], "control": { "rule": 0, "set": { "axis": "travel" }, "expect": [5.2, 5.25] } }
+ },
+ {
+  "id": "forward-hop-half-life-2", "name": "Accelerated forward hop", "game": "Half-Life 2 (2007), Episodes", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/en/Source/Accelerated_Hop"],
+  "plain": "You can look forward and still turn the cap around: hold S in the moment you jump.",
+  "how": "Get faster than the cap, look where you fly, stay crouched and tap S exactly on each landing.",
+  "why": "S flips the sign of the whole correction. A subtraction with the sign flipped is a gift.",
+  "note": "One step of braking by S costs a little each hop, so it gains slightly less than the back hop.",
+  "cause": "misdirected correction",
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "facing", "add": "if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "if([throttle] < 0, -1, 1) * min(0, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "why": "Maybe the forward bonus for pressing W is what feeds the speed." }, { "rule": 1, "set": { "largestSpeed": "none" }, "why": "Maybe it is the high top speed of the engine that makes room for it." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s", "at": [0, 0.5, 0] }, "seconds": 1.8, "hands": { "steps": [{ "hold": ["jump", "crouch"], "view": "travel", "when": [{ "if": "standing", "hold": ["back"] }] }] }, "expect": [32, 32.3], "control": { "rule": 0, "set": { "add": "min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "expect": [null, 5.3] } }
+ },
+ {
+  "id": "side-hop-half-life-2", "name": "Accelerated side hop", "game": "Half-Life 2 (2007), Episodes", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/en/Source/Accelerated_Hop"],
+  "plain": "Look to the side of your flight and the cap pushes you sideways: you get faster and turn a corner at the same time.",
+  "how": "As for the back hop, but look 90 degrees away from your flight. The push goes to the side you do not look at.",
+  "why": "The correction points along the view. Square to your flight it cannot slow you, it only adds a second speed across the first.",
+  "note": "Slower growth than the back hop: from 352 crouched 380, 417, 465, 532.",
+  "cause": "misdirected correction",
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "facing", "add": "if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "if([throttle] < 0, -1, 1) * min(0, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "why": "Maybe the forward bonus for pressing W is what feeds the speed." }, { "rule": 1, "set": { "largestSpeed": "none" }, "why": "Maybe it is the high top speed of the engine that makes room for it." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s", "at": [0, 0.5, 0] }, "seconds": 2.3, "hands": { "steps": [{ "hold": ["jump", "crouch"], "view": { "of": "travel", "rotate": "90 deg" } }] }, "expect": [13.2, 13.4], "control": { "rule": 0, "set": { "axis": "travel" }, "expect": [5.2, 5.25] } }
+ },
+ {
+  "id": "back-hop-portal", "name": "Accelerated back hop (Portal)", "game": "Portal", "family": "Quake and Source", "badge": "documented", "variantOf": "back-hop", "sources": ["https://wiki.sourceruns.org/wiki/Accelerated_Back_Hopping", "https://github.com/YaLTeR/SourcePauseTool/blob/master/spt/features/tas.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"], "links": ["https://www.youtube.com/watch?v=W_njta_BJpE&t=448"],
+  "plain": "Portal kept the cap that points the wrong way, and its doubled air limit makes the first extra speed easy to get.",
+  "how": "Strafe or fling to get faster than the cap, fly backwards and hop on every landing without pressing a direction.",
+  "why": "As in Half-Life 2: what is above the limit is taken away along the view. Backwards, new speed = 2 x speed - limit.",
+  "note": "The run speed of Portal was not found, so the limits of Half-Life 2 are used: a guess. From 352 standing up: 419, 553, 821, 1357.",
+  "cause": "misdirected correction",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "facing", "add": "if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "15 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "if([throttle] < 0, -1, 1) * min(0, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "why": "Maybe the forward bonus for pressing W is what feeds the speed." }, { "rule": 1, "set": { "largestSpeed": "none" }, "why": "Maybe it is the high top speed of the engine that makes room for it." }],
+  "demo": { "on": "base-portal", "with": ["auto-hop"], "start": { "speed": "352 u/s" }, "seconds": 1.9, "hands": { "steps": [{ "hold": ["jump"], "view": { "of": "travel", "rotate": "180 deg" } }] }, "expect": [33.8, 34.05], "control": { "rule": 0, "set": { "axis": "travel" }, "expect": [7.1, 7.15] } }
+ },
+ {
+  "id": "backwards-circle-jump", "name": "Backwards circle jump", "game": "Half-Life 2 (2007)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Backwards_Circle_Jumping"],
+  "plain": "Run a curve to get faster than your sprint, then turn round and jump: one hop throws you to about 700.",
+  "how": "Hold Shift and W, turn in one smooth curve for half a second, let go of Shift, look backwards and jump.",
+  "why": "The curve gives about 494 with the sprint limit. Without Shift the jump is judged by the lower run limit, and the excess is given to you once more.",
+  "note": "By the limit at the moment of the jump: sprint 636, run 703, walk 763, crouched 779.",
+  "cause": "misdirected correction",
+  "rules": [
+   { "form": "kick", "tag": "hop cap", "when": "jump", "axis": "facing", "add": "if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "add": "if([throttle] < 0, -1, 1) * min(0, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])" }, "why": "Maybe the forward bonus for pressing W is what feeds the speed." }, { "rule": 1, "set": { "largestSpeed": "none" }, "why": "Maybe it is the high top speed of the engine that makes room for it." }],
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "320 u/s" }, "seconds": 0.7, "hands": { "steps": [{ "hold": ["sprint"], "view": "travel", "seek": { "turns": [0, 15, 30, 40, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 65], "keys": [["forward"]] }, "for": 0.6 }, { "hold": ["jump"], "view": { "of": "travel", "rotate": "180 deg" }, "for": 0.02 }, {  }] }, "expect": [17.1, 17.6], "control": { "rule": 0, "set": { "axis": "travel" }, "expect": [7.1, 7.15] } }
+ },
+ {
+  "id": "circle-jump-quake", "name": "Circle jump (Quake)", "game": "Quake, QuakeWorld", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"],
+  "plain": "Running in a curve is faster than running straight: up to 495 instead of 320, before you even jump.",
+  "how": "Hold W and a side key, turn the view to that side in one smooth curve for about half a second, and jump at the fastest moment.",
+  "why": "On the ground, too, the limit looks only along the keys. If they point well to the side of your run, there is room for more, until friction eats as much as you gain.",
+  "note": "The highest steady speed depends on the steps per second: 495 at 72.",
+  "cause": "one-way limit",
+  "rate": 72, "replaces": { "friction": 0, "walk": 0 },
+  "rules": [
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "320 u/s", "baseBelow": "10 * 320 u/s", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "limit": "290 u/s" }, "why": "Maybe the speed limit on the ground is just set too high." }, { "rule": 0, "set": { "lowest": 0 }, "why": "Maybe it is the special friction at low speed." }],
+  "demo": { "on": "base-quake", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "view": "travel", "seek": { "turns": [0, 15, 30, 40, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 65], "keys": [["forward"]] } }] }, "take": "most", "expect": [12.2, 12.39], "control": { "rule": 1, "set": { "measure": "flat", "push": "keys" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "circle-jump-half-life", "name": "Circle jump (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "variantOf": "circle-jump-quake", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/strafing.rst"],
+  "plain": "The same curve as in Quake with 100 steps per second: up to 498 on the ground.",
+  "how": "Hold W and a side key, turn the view to that side in one smooth curve for about half a second, and jump at the fastest moment.",
+  "why": "On the ground, too, the limit looks only along the keys. If they point well to the side of your run, there is room for more, until friction eats as much as you gain.",
+  "note": "With endless steps per second the limit would be 506.",
+  "cause": "one-way limit",
+  "rate": 100, "replaces": { "friction": 0, "walk": 0 },
+  "rules": [
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "320 u/s", "baseBelow": "10 * 320 u/s", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "limit": "290 u/s" }, "why": "Maybe the speed limit on the ground is just set too high." }, { "rule": 0, "set": { "lowest": 0 }, "why": "Maybe it is the special friction at low speed." }],
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "view": "travel", "seek": { "turns": [0, 15, 30, 40, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 65], "keys": [["forward"]] } }] }, "take": "most", "expect": [12.25, 12.47], "control": { "rule": 1, "set": { "measure": "flat", "push": "keys" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "circle-jump-half-life-2", "name": "Circle jump (Half-Life 2)", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code", "variantOf": "circle-jump-quake", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Backwards_Circle_Jumping"],
+  "plain": "Sprinting in a curve gives up to 494 instead of 320. That is well above the hop cap, and enough to start a back hop.",
+  "how": "Hold W and a side key, turn the view to that side in one smooth curve for about half a second, and jump at the fastest moment.",
+  "why": "On the ground, too, the limit looks only along the keys. If they point well to the side of your run, there is room for more, until friction eats as much as you gain.",
+  "note": "You reach 95 percent of it in about a quarter of a second.",
+  "cause": "one-way limit",
+  "rate": 66.6666666667, "replaces": { "friction": 0, "walk": 0 },
+  "rules": [
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "if([key:sprint], 320, 190) * 1 u/s", "baseBelow": "10 * if([key:sprint], 320, 190) * 1 u/s", "verticalChanges": 0 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "limit": "if([key:sprint], 290, 190) * 1 u/s" }, "why": "Maybe the speed limit on the ground is just set too high." }, { "rule": 0, "set": { "lowest": 0 }, "why": "Maybe it is the special friction at low speed." }],
+  "demo": { "on": "base-half-life-2", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["sprint"], "view": "travel", "seek": { "turns": [0, 15, 30, 40, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 65], "keys": [["forward"]] } }] }, "take": "most", "expect": [12.15, 12.37], "control": { "rule": 1, "set": { "measure": "flat", "push": "keys" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "wallstrafe-half-life", "name": "Wall strafe (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/strafing.rst"],
+  "plain": "Press yourself against a wall in flight and get faster without turning at all.",
+  "how": "Fly along a wall. Hold only the side key that points into it, and turn the view a few degrees so that the push points slightly forward.",
+  "why": "Air strafing normally turns you. The wall takes the sideways part away at once, so you keep going straight and the limit always sees almost no speed.",
+  "note": "About half the gain of free air strafing: 320 becomes 384 in one second instead of 439. Pushing exactly into the wall gives nothing.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [2, 0, 0], "size": [1, 20000, 20000] }], "spawn": [1.09, 4000, 0] }, "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right"], "view": "travel", "turn": "15 u/s / [flat speed]" }] }, "expect": [9.5, 9.65], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "wallstrafe-half-life-2", "name": "Wall strafe (Half-Life 2)", "game": "Half-Life 2, Portal", "family": "Quake and Source", "badge": "source code", "variantOf": "wallstrafe-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/Wallstrafing.html"],
+  "plain": "The wall trick with the slower clock of Half-Life 2: a smaller gain per second, still without turning.",
+  "how": "Fly along a wall. Hold only the side key that points into it, and turn the view a few degrees so that the push points slightly forward.",
+  "why": "Air strafing normally turns you. The wall takes the sideways part away at once, so you keep going straight and the limit always sees almost no speed.",
+  "note": "Players hold W and the side key and look about 8 degrees into the wall, which points the push the same way.",
+  "cause": "one-way limit",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [{ "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }],
+  "rivals": [{ "rule": 0, "set": { "limit": "min([wish speed], 15 u/s)" }, "why": "Maybe the limit in the air is simply too high." }, { "rule": 0, "set": { "baseBelow": "5 * [wish speed]" }, "why": "Maybe it is only the strong push of the keys in the air." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [2, 0, 0], "size": [1, 20000, 20000] }], "spawn": [1.09, 4000, 0] }, "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["right", "sprint"], "view": "travel", "turn": "15 u/s / [flat speed]" }] }, "expect": [9, 9.15], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "jumpbug-half-life", "name": "Jumpbug (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://wiki.sourceruns.org/wiki/Jumpbug"],
+  "plain": "Fall from any height, stand up and jump in the same moment, and the game never notices that you landed. No fall damage.",
+  "how": "Fall crouched. In the last moment let go of Ctrl and press Space in the same step. A wheel bound to jump helps.",
+  "why": "Standing up in the air lowers your feet. The floor check finds the floor at once, the jump leaves again in the same step, and the landing is only judged at the end of the step, when you are already gone.",
+  "note": "Standing up moves the feet 18 units down, and they must then be within 2 units of the floor. \"Hard landing\" means faster than 580. The faster you fall and the fewer steps per second, the harder it is to hit.",
+  "cause": "skipped loss",
+  "replaces": { "crouch": 0 },
+  "rules": [
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.5, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "slot": "stuck", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "memory", "tag": "fall damage", "when": "land", "slot": "landing", "if": ["standing", "[impact speed] > 580 u/s"], "name": "hard landings", "add": 1 }
+  ],
+  "rivals": [{ "rule": 2, "set": { "if": ["standing", "[impact speed] > 300 u/s"] }, "why": "Maybe the landing was just not hard enough to count." }, { "rule": 0, "set": { "height": 0.6 }, "why": "Maybe a smaller body simply lands softer." }],
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s", "at": [0, 8.125, 0] }, "seconds": 1, "hands": { "steps": [{ "hold": ["crouch"], "until": "[above ground] < 19.5 u" }, { "hold": ["jump"] }] }, "read": "mem:hard landings", "expect": [0, 0], "control": { "rule": 1, "set": { "slot": "state" }, "expect": [1, 1] } }
+ },
+ {
+  "id": "jumpbug-css", "name": "Jumpbug (Counter-Strike: Source)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "variantOf": "jumpbug-half-life", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Jumpbug"],
+  "plain": "The same trick with a smaller crouch: the feet drop only 8.5 units when you stand up, so you must let go later.",
+  "how": "Fall crouched. In the last moment let go of Ctrl and press Space in the same step. A wheel bound to jump helps.",
+  "why": "Standing up in the air lowers your feet. The floor check finds the floor at once, the jump leaves again in the same step, and the landing is only judged at the end of the step, when you are already gone.",
+  "note": "The 8.5 units come from the published code of the fan game Momentum. \"Hard landing\" means faster than 580.",
+  "cause": "skipped loss",
+  "replaces": { "crouch": 0 },
+  "rules": [
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "slot": "stuck", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "memory", "tag": "fall damage", "when": "land", "slot": "landing", "if": ["standing", "[impact speed] > 580 u/s"], "name": "hard landings", "add": 1 }
+  ],
+  "rivals": [{ "rule": 2, "set": { "if": ["standing", "[impact speed] > 300 u/s"] }, "why": "Maybe the landing was just not hard enough to count." }, { "rule": 0, "set": { "height": 0.6 }, "why": "Maybe a smaller body simply lands softer." }],
+  "demo": { "on": "base-css", "start": { "speed": "320 u/s", "at": [0, 8.125, 0] }, "seconds": 1, "hands": { "steps": [{ "hold": ["crouch"], "until": "[above ground] < 10 u" }, { "hold": ["jump"] }] }, "read": "mem:hard landings", "expect": [0, 0], "control": { "rule": 1, "set": { "slot": "state" }, "expect": [1, 1] } }
+ },
+ {
+  "id": "edgebug-half-life", "name": "Edgebug (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://wiki.sourceruns.org/wiki/Edgebug"],
+  "plain": "Clip the last bit of a floor while falling: the fall stops, but the game never counts it as a landing. No damage, no friction, and you fall on from zero.",
+  "how": "Fall so that you touch a floor on its very last few units, moving outward. It needs luck or practice.",
+  "why": "Touching the floor deletes your fall speed during the move. Whether you landed is asked only at the end of the step, and by then you have slid past the edge.",
+  "note": "With 100 steps per second and a fall of 580 the window is about two thirds of a unit wide. Above about half as many steps per second as your fall speed it is impossible.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "memory", "tag": "fall damage", "when": "land", "slot": "landing", "if": ["standing", "[impact speed] > 580 u/s"], "name": "hard landings", "add": 1 },
+   { "form": "ground", "tag": "ground", "probe": "2 u" },
+   { "form": "hit", "tag": "floor", "where": "floor", "bounce": 1, "slideUses": "rest of the step" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "if": ["standing", "[impact speed] > 300 u/s"] }, "why": "Maybe the landing was just not hard enough to count." }, { "rule": 1, "set": { "probe": "1 u" }, "why": "Maybe the floor check is too short to notice the floor." }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 23.145], "size": [40, 10, 60] }, { "at": [0, -105, 0], "size": [2000, 10, 2000] }], "spawn": [0, 8.1625, 0] }, "start": { "speed": "320 u/s" }, "seconds": 0.95, "hands": { "steps": [{  }] }, "read": "mem:hard landings", "expect": [0, 0], "control": { "rule": 0, "set": { "when": "x:floor", "slot": null, "if": ["[impact speed] > 580 u/s"] }, "expect": [1, 1] } }
+ },
+ {
+  "id": "edgebug-half-life-2", "name": "Edgebug (Half-Life 2)", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code", "variantOf": "edgebug-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Edgebug"],
+  "plain": "The same trick with only 67 steps per second: longer steps make a wider window at the edge.",
+  "how": "Fall so that you touch a floor on its very last few units, moving outward. It needs luck or practice.",
+  "why": "Touching the floor deletes your fall speed during the move. Whether you landed is asked only at the end of the step, and by then you have slid past the edge.",
+  "note": "The limit of 500 for a \"hard\" landing is chosen here for the demonstration.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "memory", "tag": "fall damage", "when": "land", "slot": "landing", "if": ["standing", "[impact speed] > 500 u/s"], "name": "hard landings", "add": 1 },
+   { "form": "ground", "tag": "ground", "probe": "2 u" },
+   { "form": "hit", "tag": "floor", "where": "floor", "bounce": 1, "slideUses": "rest of the step" }
+  ],
+  "rivals": [{ "rule": 0, "set": { "if": ["standing", "[impact speed] > 300 u/s"] }, "why": "Maybe the landing was just not hard enough to count." }, { "rule": 1, "set": { "probe": "1 u" }, "why": "Maybe the floor check is too short to notice the floor." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 22.4], "size": [40, 10, 60] }, { "at": [0, -105, 0], "size": [2000, 10, 2000] }], "spawn": [0, 7.4158, 0] }, "start": { "speed": "320 u/s" }, "seconds": 1.05, "hands": { "steps": [{  }] }, "read": "mem:hard landings", "expect": [0, 0], "control": { "rule": 0, "set": { "when": "x:floor", "slot": null, "if": ["[impact speed] > 500 u/s"] }, "expect": [1, 1] } }
+ },
+ {
+  "id": "ramp-bug", "name": "Ramp bug", "game": "Half-Life 2, Counter-Strike: Source (older versions)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/movevars_shared.cpp"],
+  "plain": "You surf along and suddenly stop dead in the middle of a smooth ramp.",
+  "how": "Nobody wants it. It hits by chance while surfing.",
+  "why": "Tiny rounding errors leave you a hair inside the ramp. The old code answers that with \"stuck\" and sets your whole speed to zero.",
+  "note": "The zeroing is in the published code. How rounding puts you inside is not modelled: the demo starts a tenth of a unit inside the ramp.",
+  "replaces": { "push out": 0 },
+  "rules": [
+   { "form": "hit", "tag": "stuck stop", "whenStuck": 0 },
+   { "form": "spring", "tag": "push out", "slot": "after move", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 }
+  ],
+  "demo": { "on": "base-css", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.6878, 0] }, "start": { "speed": "600 u/s", "yaw": 90 }, "seconds": 0.2, "hands": { "steps": [{  }] }, "expect": [1.4, 1.85], "control": { "rule": 0, "set": { "whenStuck": 1 }, "expect": [14.9, 15.3] } }
+ },
+ {
+  "id": "ramp-bug-fix", "name": "Ramp bug fix", "game": "Counter-Strike: Source, Momentum", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/movevars_shared.cpp", "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp"],
+  "plain": "The repair: if you are a hair inside a ramp, you are nudged out before you move, and you keep your speed.",
+  "how": "Switch it on together with the ramp bug.",
+  "why": "Being stuck no longer costs speed, and the nudge comes first.",
+  "note": "The published fix nudges by 0.2 units and tries up to 8 times; here the nudge is exactly as long as needed.",
+  "rules": [
+   { "form": "spring", "tag": "ramp fix", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "hit", "tag": "ramp fix", "whenStuck": 1 }
+  ],
+  "demo": { "on": "base-css", "with": ["ramp-bug"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -60 }], "spawn": [0, 5.6878, 0] }, "start": { "speed": "600 u/s", "yaw": 90 }, "seconds": 0.2, "hands": { "steps": [{  }] }, "expect": [14.9, 15.3], "control": { "off": true, "expect": [1.4, 1.85] } }
+ },
+ {
+  "id": "ducktap-half-life", "name": "Ducktap", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/duckjump.rst"],
+  "plain": "Tap Ctrl on the ground and you pop up by 18 units without jumping. It is a tiny hop that the hop cap never sees.",
+  "how": "Land, tap Ctrl for one moment, strafe, land, tap again.",
+  "why": "Letting go before the crouch is finished puts you back to full height, and the code lifts you by the difference as if you were in the air.",
+  "note": "Every tap costs one step of friction, so the speed levels off: about 680 with 100 steps per second. Ctrl must be held for less than 0.4 seconds.",
+  "cause": "skipped loss",
+  "rules": [{ "form": "place", "tag": "ducktap", "when": "release:crouch", "slot": "stuck", "if": ["standing", "[since:press:crouch] < 400 ms"], "to": "here", "offset": ["up", "18 u"] }],
+  "rivals": [{ "rule": 0, "set": { "offset": ["up", "12 u"] }, "why": "Maybe it is the height of the lift that gives the speed." }, { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe the tap must be short to give speed." }],
+  "demo": { "on": "base-half-life", "with": ["crouch-jump-half-life"], "start": { "speed": "640 u/s" }, "seconds": 5, "hands": { "steps": [{ "hold": ["right"], "view": "travel", "seek": { "turns": [0, 5, 10, 15, 20, 24, 26, 28, 32, 36] }, "when": [{ "if": "[standing] * ([ground time] < 0.005) > 0", "hold": ["crouch"] }] }] }, "expect": [16.4, 17.4], "control": { "rule": 0, "set": { "offset": ["up", 0] }, "expect": [null, 12.6] } }
+ },
+ {
+  "id": "slope-landing-half-life-2", "name": "Slope landing", "game": "Half-Life 2, Counter-Strike: Source", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/surf/"],
+  "plain": "Land on a slope that leads down and part of your fall becomes forward speed. But only if you really touch it.",
+  "how": "Jump onto a downhill slope of about 20 degrees and hop on at once.",
+  "why": "A real touch removes only the speed into the slope and leaves the rest pointing along it. If the floor check catches you just before the touch, the fall speed is simply deleted.",
+  "note": "Falling at 268 with 320 forward: 356, 369, 356 and 320 on slopes of 10, 20, 30 and 40 degrees. Which of the two landings you get depends on chance.",
+  "cause": "height into speed",
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u" },
+   { "form": "hit", "tag": "floor", "where": "floor", "bounce": 1 }
+  ],
+  "rivals": [{ "rule": 1, "set": { "lossAlong": 0.05 }, "why": "Maybe it is the missing friction at the touch." }, { "rule": 1, "set": { "bounce": 1.1 }, "why": "Maybe the floor throws you back a little." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -20 }], "spawn": [0, 0.52, 0] }, "start": { "speed": "320 u/s", "up": "-263.5 u/s" }, "seconds": 0.03, "hands": { "steps": [{  }] }, "take": "most", "expect": [9.15, 9.3], "control": { "rule": 0, "set": { "probe": "4 u" }, "expect": [7.9, 8.05] } }
+ },
+ {
+  "id": "rampslide-half-life", "name": "Rampslide (Half-Life, QuakeWorld, Quake II)", "game": "Half-Life, QuakeWorld, Quake II", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/id-Software/Quake-2/blob/master/qcommon/pmove.c"],
+  "plain": "Slide up a ramp without friction, as long as you rise faster than 180.",
+  "how": "Run or land fast into an upward ramp and keep your hands off the keys.",
+  "why": "Whoever moves up fast counts as flying, even with the feet on the ramp. In the air there is no friction.",
+  "note": "From flat ground you need 560 on a slope of 20 degrees.",
+  "cause": "skipped loss",
+  "rules": [{ "form": "ground", "tag": "ground", "liftOff": "180 u/s" }],
+  "rivals": [{ "rule": 0, "set": { "liftOff": "100 u/s" }, "why": "Maybe the exact limit of 180 is what makes it work." }, { "rule": 0, "set": { "probe": "3 u" }, "why": "Maybe the feet simply lose contact with the ramp." }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": 20 }], "spawn": [0, 0.4705, 0] }, "start": { "speed": "706.5 u/s", "up": "257.1 u/s" }, "seconds": 0.5, "hands": { "steps": [{  }] }, "expect": [14.2, 14.7], "control": { "rule": 0, "set": { "liftOff": "none" }, "expect": [null, 6] } }
+ },
+ {
+  "id": "rampslide-half-life-2", "name": "Rampslide (Half-Life 2, Counter-Strike: Source)", "game": "Half-Life 2, Counter-Strike: Source", "family": "Quake and Source", "badge": "source code", "variantOf": "rampslide-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "The same slide with a lower limit: rising faster than 140 is enough, so it works on gentler slopes and at lower speed.",
+  "how": "Run or land fast into an upward ramp and keep your hands off the keys.",
+  "why": "Whoever moves up fast counts as flying, even with the feet on the ramp. In the air there is no friction.",
+  "note": "From flat ground you need 436 on a slope of 20 degrees. In Team Fortress 2 the limit is 250.",
+  "cause": "skipped loss",
+  "rules": [{ "form": "ground", "tag": "ground", "liftOff": "140 u/s" }],
+  "rivals": [{ "rule": 0, "set": { "liftOff": "100 u/s" }, "why": "Maybe the exact limit of 140 is what makes it work." }, { "rule": 0, "set": { "probe": "3 u" }, "why": "Maybe the feet simply lose contact with the ramp." }],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": 20 }], "spawn": [0, 0.4705, 0] }, "start": { "speed": "706.5 u/s", "up": "257.1 u/s" }, "seconds": 0.5, "hands": { "steps": [{  }] }, "expect": [15.05, 15.4], "control": { "rule": 0, "set": { "liftOff": "none" }, "expect": [null, 6] } }
+ },
+ {
+  "id": "telehop", "name": "Telehop", "game": "Counter-Strike: Source, Momentum", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/triggers.cpp", "https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/server/momentum/mom_triggers.cpp", "https://docs.momentum-mod.org/entity/trigger_momentum_teleport/"],
+  "plain": "Your speed survives a teleporter: go in fast and you come out just as fast, still flying the same way.",
+  "how": "Jump into the teleporter with as much speed as you can get, and keep hopping on the other side.",
+  "why": "Only your place is changed. Nobody resets your speed.",
+  "note": "Your view may be turned by the teleporter, your flight is not. Some maps set other modes: speed wiped, only falling kept, or all speed turned to the exit.",
+  "cause": "skipped loss",
+  "rules": [{ "form": "place", "tag": "teleport", "when": "enter:teleport", "to": "exit", "keep": 1, "turned": 0 }],
+  "rivals": [{ "rule": 0, "set": { "turned": 1 }, "why": "Maybe the exit gives you a new direction and new speed." }, { "rule": 0, "set": { "largest": "3500 u/s" }, "why": "Maybe it is a missing speed limit at the exit." }],
+  "demo": { "on": "base-css", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 1, -1.5], "size": [4, 2, 1], "zone": true, "tags": ["teleport"], "exit": { "at": [0, 30, -100], "yaw": 0 } }], "spawn": [0, 0.3, 0] }, "start": { "speed": "600 u/s" }, "seconds": 0.5, "hands": { "steps": [{  }] }, "expect": [14.9, 15.1], "control": { "rule": 0, "set": { "keep": 0 }, "expect": [0, 0.1] } }
+ },
+ {
+  "id": "teleport-stop-half-life", "name": "Teleport stop (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp"],
+  "plain": "A teleporter takes all your speed: you come out standing still, and a deadly fall ends without harm.",
+  "how": "Fall or run into the teleporter.",
+  "why": "The game sets your speed to zero on arrival.",
+  "rules": [{ "form": "place", "tag": "teleport", "when": "enter:teleport", "to": "exit", "keep": 0, "turned": 0 }],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 1, -1.5], "size": [4, 2, 1], "zone": true, "tags": ["teleport"], "exit": { "at": [0, 30, -100], "yaw": 0 } }], "spawn": [0, 0.3, 0] }, "start": { "speed": "600 u/s" }, "seconds": 0.5, "hands": { "steps": [{  }] }, "expect": [0, 0.1], "control": { "rule": 0, "set": { "keep": 1 }, "expect": [14.9, 15.1] } }
+ },
+ {
+  "id": "portal-fling", "name": "Portal fling", "game": "Portal", "family": "Quake and Source", "badge": "documented", "sources": ["https://theportalwiki.com/wiki/Flinging", "https://github.com/CafeFPS/r5_flowstate/blob/HEAD/vscripts/weapons/mp_weapon_portalgun_approach.nut"],
+  "plain": "Fall into a portal in the floor and shoot out of a portal in the wall. All your falling speed is now forward speed.",
+  "how": "Place one portal high on a wall and one deep below you on the floor. Jump down.",
+  "why": "A portal keeps the amount of your speed and only turns it with the exit.",
+  "note": "Leaving through a floor portal you get at least 300, and never more than 1000 anywhere. Both numbers come from a fan rebuild, not from the game. The limits also work with the portal pieces of this game.",
+  "cause": "height into speed",
+  "rules": [
+   { "form": "place", "tag": "fling portal", "when": "enter:fling portal", "to": "exit", "keep": 1, "turned": 1 },
+   { "form": "kick", "tag": "portal limit", "when": "place", "if": ["[up speed] > 0.9 * [speed]"], "axis": "up", "floor": "300 u/s" },
+   { "form": "kick", "tag": "portal limit", "when": "place", "total": "1000 u/s" }
+  ],
+  "rivals": [{ "rule": 1, "set": { "floor": "-none" }, "why": "Maybe the portal gives a push of its own: at least 300." }, { "rule": 2, "set": { "total": "none" }, "why": "Maybe it is the high speed limit of portals." }],
+  "demo": { "on": "base-portal", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.25, 0], "size": [4, 4, 0.5], "pitch": 90, "zone": true, "tags": ["fling portal"], "exit": { "at": [0, 20, -30], "yaw": 0 } }], "spawn": [0, 10.3, 0] }, "seconds": 1.5, "hands": { "steps": [{  }] }, "expect": [17.1, 17.6], "control": { "rule": 0, "set": { "turned": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "velocity-storage-quake-2", "name": "Speed overflow (Quake II)", "game": "Quake II", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake-2/blob/master/qcommon/pmove.c", "https://github.com/id-Software/Quake-2/blob/372afde46e7defc9dd2d719a1732b8ace1fa096e/game/q_shared.h"],
+  "plain": "The game stores your speed in a small number. Go past 4096 in one direction and it wraps round: suddenly you fly backwards.",
+  "how": "Reach more than 4095 along one map direction, for example with explosions. 5000 forward becomes 3192 backward.",
+  "why": "Speed is kept in steps of one eighth in a counter with room for only 65536 steps. Past the end it starts again from the other side.",
+  "note": "Falling faster than 4096 throws you up again. The original cuts the eighths off toward zero; here they are rounded to the nearest one.",
+  "cause": "stale or coarse number",
+  "rules": [{ "form": "clock", "tag": "number size", "gridSpeed": "0.125 u/s", "largestSpeed": "4096 u/s", "beyond": "wrap" }],
+  "rivals": [{ "rule": 0, "set": { "gridSpeed": 0 }, "why": "Maybe it is the rounding to eighths." }, { "rule": 0, "set": { "gridSpeed": "1 u/s" }, "why": "Maybe finer steps would hide it and coarser ones make it worse." }],
+  "demo": { "on": "base-quake-2", "room": "air", "start": { "speed": "5000 u/s" }, "seconds": 0.1, "hands": { "steps": [{  }] }, "read": "drive", "expect": [-79.9, -79.7], "control": { "rule": 0, "set": { "beyond": "stop" }, "expect": [102.3, 102.5] } }
+ },
+ {
+  "id": "slope-bounce-cod4", "name": "Slope bounce (Call of Duty 4)", "game": "Call of Duty 4", "family": "Quake and Source", "badge": "documented", "sources": ["https://github.com/xoxor4d/iw3xo-dev/blob/HEAD/src/components/modules/movement.cpp", "https://xoxor4d.github.io/research/mw2-bounce"],
+  "plain": "Fall onto a slope and nothing is lost: your whole speed is turned along the slope and shoots you away.",
+  "how": "Jump from high up onto a slope that leads down, and fly on from its end.",
+  "why": "The game does not take away the speed into the slope. It turns your speed straight up or down onto the slope and then stretches it back to its old size.",
+  "note": "Rebuilt by players from the game file. Not done when you fall onto a rising slope faster than the turned speed; then the touch is an ordinary one. The original asks that the flight began with a jump, here every flight counts.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "memory", "tag": "bounce", "slot": "before move", "name": "speed", "set": "[speed]" },
+   { "form": "memory", "tag": "bounce", "slot": "before move", "name": "flat", "set": "[flat speed]" },
+   { "form": "memory", "tag": "bounce", "slot": "before move", "name": "rise", "set": "[up speed]", "smallest": "-none" },
+   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "measure": "speed", "limit": 0, "baseAbove": "none" },
+   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "axis": { "of": "old motion", "flat": true }, "add": "[mem:flat]" },
+   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "measure": "normal", "push": "up", "limit": 0, "baseBelow": "none", "baseAbove": "none", "reach": "1 / [slope]" },
+   { "form": "memory", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3"], "name": "bounce", "set": "max([up speed] < 0, [mem:rise] > 0, [speed] > [mem:speed])" },
+   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 1"], "axis": "motion", "keep": 0, "add": "[mem:speed]" },
+   { "form": "kick", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 0"], "axis": "up", "keep": 0, "add": "[mem:rise]" },
+   { "form": "pull", "tag": "bounce", "when": "hit", "if": ["[slope] >= 0.3", "[mem:bounce] = 0"], "measure": "normal", "limit": 0, "baseBelow": "none" }
+  ],
+  "rivals": [{ "rule": 7, "set": { "add": "0.95 * [mem:speed]" }, "why": "Maybe it works only because all of the speed is given back, to the last bit." }, { "rule": 5, "set": { "baseAbove": 0 }, "why": "Maybe only rising slopes throw you." }],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -30 }], "spawn": [0, 1.3044, 0] }, "start": { "speed": "190 u/s", "up": "-600 u/s" }, "seconds": 0.05, "hands": { "steps": [{  }] }, "take": "most", "expect": [13.8, 14.1], "control": { "rule": 6, "set": { "set": 0 }, "expect": [10.1, 10.4] } }
+ }
+]
