@@ -1,5 +1,6 @@
 /** What you see while playing: speed, time, keys, hints, and buttons for the panels. */
 import { toggleBuild } from './building';
+import { Aids } from './Aids';
 import type { Key } from '../forms/vocabulary';
 import { KEYS } from '../forms/vocabulary';
 import { flatLen, len } from '../sim/vec';
@@ -26,6 +27,7 @@ export function Hud() {
       <div class="speed" aria-label="Speed"><b>{speedText(flatLen(b.v))}</b><span>{unit}{Math.abs(b.v.y) > 0.5 && ` · ${b.v.y > 0 ? '↑' : '↓'} ${speedText(Math.abs(b.v.y))}`}{b.stuck && ' · stuck'}{b.action && ` · ${b.action.name}`}</span></div>
       {timed && run && <div class="clock">{clock(run.time)}<div>{run.checkpoints[1] > 0 && `checkpoint ${run.checkpoints[0]} of ${run.checkpoints[1]}`}{best && ` · best ${clock(best.time)}`}</div>{kind && mode.value === 'speedrun' && <div title={CATEGORY_HELP[kind.list]}>{CATEGORIES[kind.list]}{ghost.value && ` · racing ${ghost.value.whose}`}</div>}</div>}
       <WheelBar />
+      <Aids s={s} on={Boolean(active)} />
       {hint.value && <div class="hint">{hint.value}</div>}
       {message.value && <div class="toast" role="status">{message.value}</div>}
       {s.w.runaway && <div class="hint">Runaway: speed reached the limit of the number range. Lower a strength or press R.</div>}

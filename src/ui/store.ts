@@ -39,9 +39,9 @@ export const wheel = signal<Wheel | null>(null);
 /** The run you race against. */
 export const ghost = signal<{ run: Best; whose: string } | null>(null);
 
-interface Settings { units: 'u/s' | 'm/s' | 'km/h'; fov: number; sensitivity: number; camera: 'auto' | 'first person' | 'third person'; speedFov: boolean; sound: number; tilt: boolean; keys: boolean }
+interface Settings { units: 'u/s' | 'm/s' | 'km/h'; fov: number; sensitivity: number; camera: 'auto' | 'first person' | 'third person'; speedFov: boolean; sound: number; tilt: boolean; keys: boolean; aidAngle: boolean; aidPath: boolean; aidBars: boolean; aidTiming: boolean }
 const saved = JSON.parse(localStorage.getItem('movementum-settings') ?? '{}') as Partial<Settings>;
-export const settings = signal<Settings>({ units: 'u/s', fov: 95, sensitivity: 1, camera: 'auto', speedFov: false, sound: 0.4, tilt: false, keys: true, ...saved });
+export const settings = signal<Settings>({ units: 'u/s', fov: 95, sensitivity: 1, camera: 'auto', speedFov: false, sound: 0.4, tilt: false, keys: true, aidAngle: false, aidPath: false, aidBars: true, aidTiming: false, ...saved });
 export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]): void => { settings.value = { ...settings.value, [k]: v }; localStorage.setItem('movementum-settings', JSON.stringify(settings.value)); };
 
 /** Objects that live outside the interface: the running session, the 3D view, the input reader and a demo that may be playing. */

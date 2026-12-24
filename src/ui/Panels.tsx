@@ -78,6 +78,9 @@ export function SettingsPanel() {
       <Drag label="Sound" x={s.sound} lo={0} hi={1} text={`${Math.round(s.sound * 100)}%`} onDrag={(x) => setSetting('sound', x)} />
       <label class="row"><span class="grow">Wider view at high speed</span><input type="checkbox" checked={s.speedFov} onChange={(e) => setSetting('speedFov', e.currentTarget.checked)} /></label>
       <label class="row"><span class="grow">Show pressed keys</span><input type="checkbox" checked={s.keys} onChange={(e) => setSetting('keys', e.currentTarget.checked)} /></label>
+      <h3>Training aids</h3>
+      <p class="dim fine">They look a moment ahead with the rules that are on now, so they fit every stack. They never press a key for you.</p>
+      {([['aidAngle', 'Which way to look for speed'], ['aidPath', 'Where you will fly and land'], ['aidBars', 'Bars for charge, timers and fuses'], ['aidTiming', 'How early or late you jumped']] as const).map(([k, text]) => <label class="row" key={k}><span class="grow">{text}</span><input type="checkbox" checked={s[k]} onChange={(e) => setSetting(k, e.currentTarget.checked)} /></label>)}
       <h3>Keys</h3>
       {c && (Object.entries(c.bindings) as [Key, string[]][]).map(([k, codes]) => <div class="row" key={k}><span class="grow">{k}</span><button class="small" onClick={() => listen(k)}>{waiting === k ? 'Press a key…' : codes.join(' / ').replace(/Key|Left$/g, '')}</button></div>)}
       <p class="dim fine">A standard gamepad works too: left stick moves, right stick looks, A jumps, B crouches, right trigger fires.</p>

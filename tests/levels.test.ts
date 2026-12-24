@@ -7,6 +7,7 @@ import { MEDALS } from '../src/modes/finish';
 import { puzzleOf, refuse } from '../src/modes/puzzle';
 import { readReplay } from '../src/rows/share';
 import { Rerun } from '../src/game/session';
+import presets from '../data/presets.json';
 
 const reg = loadAll();
 describe('levels can be finished', () => {
@@ -18,6 +19,9 @@ describe('levels can be finished', () => {
 });
 
 describe('around the levels', () => {
+  it('every famous glitch on the menu opens something', () => {
+    for (const p of presets as { game: string; blocks?: string[]; level?: string }[]) { expect((p.blocks?.length ?? 0) + (p.level ? 1 : 0), p.game).toBeGreaterThan(0); for (const id of p.blocks ?? []) expect(reg.block(id).demo, id).toBeDefined(); if (p.level) expect(reg.level(p.level), p.game).toBeDefined(); }
+  });
   it('medals are made from the runs that ship today', () => { expect(medalsOf()).toEqual(MEDALS); });
   it('the stored run of a puzzle uses only what the puzzle allows', () => {
     for (const l of reg.data.levels.filter((x) => x.mode === 'puzzle')) { const b = stored(l.id); if (b) expect(refuse(l, b.replay.stack), l.id).toBeNull(); expect(puzzleOf(l), l.id).not.toBeNull(); }

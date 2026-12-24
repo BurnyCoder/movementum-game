@@ -12,6 +12,7 @@ import { finish, ghostOf } from './modes/finish';
 import { markSolved } from './modes/puzzle';
 import { placeAt } from './modes/records';
 import { bodyOf } from './rows/compile';
+import { timing } from './ui/Aids';
 import { building, fly, listen, toggleBuild } from './ui/building';
 import type { Input, World } from './sim/types';
 
@@ -66,7 +67,7 @@ function afterTick(w: World): void {
     if (p.hint) hint.value = p.hint;
     if (p.tune) wheel.value = p.tune;
   }
-  game.run?.tick();
+  game.run?.tick(); timing.now.tick(w);
   if (w.tick % Math.max(1, Math.round(0.1 / s.P.dt)) === 0) { s.history.push(len(b.v)); if (s.history.length > 200) s.history.shift(); }
 }
 let fallen = false;

@@ -43,6 +43,7 @@ export class Scene {
   private sparks: THREE.Points; private sparkData: { p: THREE.Vector3; v: THREE.Vector3; life: number }[] = [];
   private trail: THREE.Line; private trailPoints: THREE.Vector3[] = [];
   ghosts: THREE.Object3D[] = [];
+  private path = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd23c })); private ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.65, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23c, side: THREE.DoubleSide }));
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -58,7 +59,8 @@ export class Scene {
     this.sparks.frustumCulled = false;
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x24ffc2, transparent: true, opacity: 0.8 }));
     this.trail.frustumCulled = false;
-    this.scene.add(this.sparks, this.trail);
+    this.path.frustumCulled = false; this.path.visible = this.ring.visible = false;
+    this.scene.add(this.sparks, this.trail, this.path, this.ring);
   }
 
   resize(): void {
@@ -168,6 +170,13 @@ export class Scene {
     this.trailPoints.push(new THREE.Vector3(x, y, z)); if (this.trailPoints.length > 240) this.trailPoints.shift();
     this.trail.visible = show;
     if (show) { this.trail.geometry.dispose(); this.trail.geometry = new THREE.BufferGeometry().setFromPoints(this.trailPoints); }
+  }
+  /** A line to where you will be, with a ring where you land. */
+  setPath(path: { places: { x: number; y: number; z: number }[]; lands: boolean } | null): void {
+    this.path.visible = path !== null && path.places.length > 1; this.ring.visible = this.path.visible && path!.lands;
+    if (!this.path.visible) return;
+    this.path.geometry.dispose(); this.path.geometry = new THREE.BufferGeometry().setFromPoints(path!.places.map((p) => new THREE.Vector3(p.x, p.y + 0.05, p.z)));
+    const end = path!.places[path!.places.length - 1]!; this.ring.position.set(end.x, end.y + 0.04, end.z);
   }
   /** A see-through runner that shows a recorded run. */
   setGhost(i: number, at: { x: number; y: number; z: number } | null, look = 'person', color = 0x24ffc2): void {
