@@ -32,5 +32,5 @@ const looseThing = (c: Ctx, solid: number): Ctx['b'] | undefined => (solid < 0 ?
 export function give(c: Ctx, r: Rule, dv: Vec): void {
   const over = r.spread(c);
   if (over <= c.P.dt) c.b.v = mad(c.b.v, dv, 1);
-  else { const ticks = Math.round(over / c.P.dt); c.b.payments.push({ dv: mul(dv, 1 / ticks), until: c.w.tick + ticks, source: r.key }); }
+  else { const ticks = Math.round(over / c.P.dt); c.b.payments.push({ dv: mul(dv, 1 / ticks), left: ticks, source: r.key }); }
 }

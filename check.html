@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movementum: does this browser calculate the same?</title>
+    <style>
+      body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; background: #0e131f; color: #e9eef8; }
+      a { color: #7fb8ff; } table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: 4px 8px; border-bottom: 1px solid #2a3348; }
+    </style>
+  </head>
+  <body>
+    <h1>Does this browser calculate the same?</h1>
+    <p>Replays store only key presses, so every browser must arrive at exactly the same place. This page plays all runs that ship with the game and compares the last state with the stored one, down to the last bit. <a href="./">Back to the game</a></p>
+    <p id="sum" role="status">Working …</p>
+    <table><thead><tr><th>Run</th><th>Time</th><th>Same?</th></tr></thead><tbody id="rows"></tbody></table>
+    <script type="module" src="/src/check.ts"></script>
+  </body>
+</html>

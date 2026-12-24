@@ -1,0 +1,18 @@
+{"id":"tube-cannon","name":"Tube cannon","mode":"room","about":"Twelve entrances in a row inside one tube, open air behind it.","stack":[{"id":"base","strength":1}],"floor":-90,"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
+{"at":[0,-0.5,0],"size":[14,1,20],"color":"#7d8aa3"},
+{"kind":"tube","at":[0,2,-22.6],"size":[4,5,27.200000000000003]},
+{"kind":"tube-entrance","at":[0,2,-11],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-12.6],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-14.2],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-15.8],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-17.4],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-19],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-20.6],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-22.2],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-23.8],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-25.4],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-27],"size":[4,5,0.4]},
+{"kind":"tube-entrance","at":[0,2,-28.6],"size":[4,5,0.4]},
+{"at":[0,5.5,-9],"size":[0.2,0.2,0.2],"zone":true,"label":"Run into it and hold W"},
+{"at":[0,-40.5,-1236.2],"size":[300,1,2400],"color":"#6db58a"}
+]}

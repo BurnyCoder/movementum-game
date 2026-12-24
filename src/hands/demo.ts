@@ -1,7 +1,7 @@
 /** Runs the demo of a block: builds its room, sets the start, lets the hands perform, and measures the result. Used by tests, tools and the lab. */
 import type { Program } from '../forms/context';
 import { reading, forwardOf } from '../forms/readings';
-import { compile, newWorld, num } from '../rows/compile';
+import { compile, newWorld, num, type Stack } from '../rows/compile';
 import type { Registry, Chosen } from '../rows/registry';
 import { ruleAt, type Block, type Demo, type LevelData, type PieceData, type Units } from '../rows/schema';
 import { context } from '../sim/schedule';
@@ -31,11 +31,15 @@ export function start(P: Program, w: World, demo: Demo, units: Units = {}): void
   me.drive = demo.start?.face !== undefined ? speed * Math.cos(me.face - me.yaw) : speed;
 }
 
-export function setUp(reg: Registry, b: Block, chosen: Chosen[] = picksOf(b)): { P: Program; w: World; demo: Demo } {
-  const level = roomOf(reg, b), stack = reg.stack(chosen, b.demo!.body), P = compile(stack, level), w = newWorld(P, stack, level);
-  start(P, w, b.demo!, b.units);
-  return { P, w, demo: b.demo! };
+/** What stays the same from run to run: the compiled stack, the room and the demo. */
+export interface Stage { P: Program; stack: Stack; level: LevelData; demo: Demo; units: Units | undefined }
+export function stageOf(reg: Registry, b: Block, chosen: Chosen[] = picksOf(b)): Stage {
+  const level = roomOf(reg, b), stack = reg.stack(chosen, b.demo!.body);
+  return { P: compile(stack, level), stack, level, demo: b.demo!, units: b.units };
 }
+/** A new world on this stage, with the start state of the demo. */
+export function begin({ P, stack, level, demo, units }: Stage): World { const w = newWorld(P, stack, level); start(P, w, demo, units); return w; }
+export function setUp(reg: Registry, b: Block, chosen?: Chosen[]): { P: Program; w: World; demo: Demo } { const s = stageOf(reg, b, chosen); return { P: s.P, w: begin(s), demo: s.demo }; }
 
 /** What a demo measures: a plain reading, or a formula such as "mean([speed], 0.5)", which needs the recorded past. */
 function measured(P: Program, demo: Demo, units?: Units): ReturnType<typeof reading> {
@@ -45,17 +49,21 @@ function measured(P: Program, demo: Demo, units?: Units): ReturnType<typeof read
   return num(read, units);
 }
 
-export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: number; world: World; trace: number[] } {
-  const { P, w, demo } = setUp(reg, b, chosen), hands = new Performer(demo.hands, b.units), f = measured(P, demo, b.units), trace: number[] = [];
-  const ticks = Math.round(demo.seconds / P.dt), c = context(P, w, w.bodies[0]!);
+/** One run on a stage. "tick" presses the keys of one tick and lets it pass: the demo's hands, or a bot. */
+export function runStage(s: Stage, tick: (P: Program, w: World) => void): { value: number; world: World; trace: number[] } {
+  const { P, demo } = s, w = begin(s), f = measured(P, demo, s.units), trace: number[] = [], ticks = Math.round(demo.seconds / P.dt), c = context(P, w, w.bodies[0]!);
   let value = f(c);
   for (let i = 0; i < ticks; i++) {
-    hands.run(P, w);
+    tick(P, w);
     const x = f(c);
     trace.push(x);
     value = demo.take === 'most' ? Math.max(value, x) : demo.take === 'least' ? Math.min(value, x) : x;
   }
   return { value, world: w, trace };
+}
+export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: number; world: World; trace: number[] } {
+  const s = stageOf(reg, b, chosen), hands = new Performer(s.demo.hands, b.units);
+  return runStage(s, (P, w) => hands.run(P, w));
 }
 /** Change sliders of one rule in place; null takes a slider back to neutral. */
 export function change(b: Block, at: number | string, set: Record<string, unknown>): void {

@@ -157,7 +157,7 @@ function DirectionValue({ title, help, v, on, set }: { title: string; help: stri
   const options = [...new Set([name, 'flat', 'speed', ...COMMON, ...COMMON.slice(0, 5).map((x) => `-${x}`)])];
   const put = (n: string, a: number): void => set(a === 0 || ['flat', 'speed', 'drive', ''].includes(n) ? n : { of: n, rotate: `${a} deg` });
   return (
-    <div class="slider"><label title={help}>{title}{angle !== 0 && <span class="dim"> turned {Math.round(angle)}°</span>}</label>
+    <div class="slider"><label title={help}>{title}{!plain && <span class="dim"> turned {Math.round(angle)}°</span>}</label>
       <select disabled={!on} value={name} aria-label={title} onChange={(e) => put(e.currentTarget.value, angle)}>{options.map((x) => <option key={x} value={x}>{x === '' ? 'as measured' : x.startsWith('-') ? `opposite of ${x.slice(1)}` : x}</option>)}</select>
       {!plain && <div class="bar"><input type="range" disabled={!on} aria-label={`${title}: turned by`} min={-180} max={180} step={5} value={angle} onInput={(e) => put(name, Number(e.currentTarget.value))} /></div>}
     </div>

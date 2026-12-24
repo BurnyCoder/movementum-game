@@ -2,7 +2,7 @@
  {
   "id": "base", "name": "Comfortable walking", "game": "Movementum", "family": "Basics", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
   "plain": "Walk, sprint, crouch and jump with late and early jumps forgiven. In the air you can steer, but never gain speed. Glitches go on top.",
-  "how": "WASD to move, Space to jump, Ctrl to crouch, Shift to sprint.",
+  "how": "WASD to move, Space to jump, C to crouch, Shift to sprint.",
   "controls": { "forward": "if([action:crouch], 3, if([key:sprint], 10, 7))", "faces": "view" },
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "2 u", "snapDown": 0.3, "liftOff": 3.5 },
@@ -24,11 +24,12 @@
   "plain": "Ground friction 4, a run speed of 320, and an air limit of 30 that only looks at speed in the direction you press.",
   "controls": { "forward": "320 u/s" }, "body": { "half": "16 u", "height": "56 u" }, "rate": 72,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "1 u", "liftOff": "180 u/s" },
+   { "form": "ground", "tag": "ground", "probe": "1 u", "snapDown": "1 u", "liftOff": "180 u/s" },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "add": "270 u/s", "then": ["jump"] },
-   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "wholeShrinks": true },
+   { "form": "kick", "tag": "ground stop", "slot": "accelerate", "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" }
@@ -81,7 +82,7 @@
    { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "301.99 u/s", "then": ["jump"] },
@@ -95,7 +96,7 @@
  {
   "id": "base-quake-3", "name": "Quake III walking", "game": "Quake III Arena", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c"],
   "plain": "Friction 6 on the ground, weak air acceleration with a limit of 320, and a floor that gives lost speed back.",
-  "controls": { "forward": "if([action:crouch], 80, 320) * 1 u/s", "combine": "scaled by the largest key", "up": "320 u/s", "upCounts": true }, "body": { "half": "15 u", "height": "56 u" }, "rate": 125,
+  "controls": { "forward": "min(if([action:crouch], 80, 320), 320 * sqrt(div([keys held], [keys held] + abs([key:jump] - [key:crouch]), 1))) * 1 u/s" }, "body": { "half": "15 u", "height": "56 u" }, "rate": 125,
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "0.25 u", "liftOff": "10 u/s", "alongNormal": 1 },
    { "form": "hit", "tag": "wall", "bounce": 1.001, "stepUp": "18 u", "restStill": true },
@@ -104,7 +105,7 @@
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7143, "headStays": 0 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "keep": 0, "add": "270 u/s", "then": ["jump"] },
-   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": "100 u/s", "wholeShrinks": true },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "1 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" }

@@ -3,7 +3,7 @@
  * Rules never call each other; they raise events, and rules that listen run at once or in their own slot.
  */
 import type { Ctx, Program, Rule } from '../forms/context';
-import { action, endAction, fitHeight } from '../forms/action';
+import { action, endAction, endBeside, fitHeight, muted } from '../forms/action';
 import { blast } from '../forms/blast';
 import { carry } from '../forms/carry';
 import { kick } from '../forms/kick';
@@ -14,7 +14,7 @@ import { forwardOf } from '../forms/readings';
 import { settings } from '../forms/settings';
 import { spring } from '../forms/spring';
 import { turn } from '../forms/turn';
-import { KEYS, SLOTS, type Slot } from '../forms/vocabulary';
+import { KEYS, SLOTS } from '../forms/vocabulary';
 import { groundCheck, leaveGround, moveBody, stuckCheck } from './move';
 import { launch, moveThings } from './things';
 import { readControls } from './controls';
@@ -32,17 +32,16 @@ export function step(P: Program, w: World, input: Input): void {
   const player = w.bodies[0]!, c0 = context(P, w, player);
   const clock = settings(c0, 'clock');
   w.pieceTime += P.dt * clock.n.world!;
-  if (w.movers.length) P.pieces.forEach((piece) => {
-    if (piece.mover < 0 || !piece.motion) return;
-    const m = piece.motion(w.pieceTime), slow = clock.n.world!;
-    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, slow) };
-  });
+  for (const piece of P.moving) if (piece.motion) {
+    const m = piece.motion(w.pieceTime);
+    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, clock.n.world!) };
+  }
   syncSolids(P, w);
   moveThings(P, w, P.dt * clock.n.world!);
   // Blasts set off from here on (an oldest sticky that has to go, for example) wait for the next tick, so that every body feels them once.
   const due = (w.due = w.blasts.length);
   for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
-  syncSolids(P, w);
+  if (w.bodies.length > 1) syncSolids(P, w); // loose things have moved just now
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
   const seen = player.keys;
   player.keys = input.keys; // so that a key can hold the time and let it go again
@@ -62,8 +61,7 @@ export function context(P: Program, w: World, b: Body): Ctx {
 
 /** Solids of movers and loose things follow their state. */
 export function syncSolids(P: Program, w: World): void {
-  if (w.movers.length === 0 && w.bodies.length === 1) return;
-  for (const piece of P.pieces) {
+  for (const piece of P.moving) {
     if (piece.mover >= 0) for (const s of [...piece.solids, ...piece.zone]) { s.offset = w.movers[piece.mover]!.offset; s.velocity = add(w.movers[piece.mover]!.velocity, (piece.look.flow as typeof ZERO | undefined) ?? ZERO); }
     if (piece.loose >= 0) { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = b.v; } }
   }
@@ -74,16 +72,18 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
   eventsLeft = MOST_EVENTS;
   b.p0 = b.p; b.v0 = b.v; b.carry = ZERO; b.impact = 0; b.lost = 0;
   if (P.memory > 0) { b.past.push(b.p.x, b.p.y, b.p.z, b.v.x, b.v.y, b.v.z); if (b.past.length > 6 * P.memory) b.past.splice(0, b.past.length - 6 * P.memory); }
-  for (const slot of SLOTS) {
+  const rules = P.sets[b.set]!;
+  for (let i = 0; i < SLOTS.length; i++) {
+    const slot = SLOTS[i]!;
     if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); }
     if (slot === 'timers') timers(c);
     if (slot === 'blast') blasts(c);
     if (slot === 'stuck') stuckCheck(c);
     if (slot === 'ground' || slot === 'landing') groundCheck(c, slot);
     if (slot === 'before move') { payments(c); rebuild(c); }
-    if (slot === 'move') { moveBody(c, () => runSlot(c, 'move', 'substep')); if (P.lock) { b.p = vec(b.p.x, b.p.y, 0); b.v = vec(b.v.x, b.v.y, 0); } }
+    if (slot === 'move') { moveBody(c, () => { for (const r of rules.substep) attempt(c, r); }); if (P.lock) { b.p = vec(b.p.x, b.p.y, 0); b.v = vec(b.v.x, b.v.y, 0); } }
     if (slot === 'after move') { zones(c); if (P.signed) b.drive = dot(b.v, forwardOf(b.face)); }
-    runSlot(c, slot, 'tick');
+    for (const r of rules.tick[i]!) attempt(c, r);
   }
   if (!b.standing) b.highest = Math.max(b.highest, b.p.y);
   b.tilt += b.tiltRate * P.dt;
@@ -109,6 +109,10 @@ function keyEvents(c: Ctx): void {
 }
 function timers(c: Ctx): void {
   const a = c.b.action;
+  for (const [name, x] of Object.entries(c.b.also)) {
+    if (c.w.time - x.since >= x.longest) endBeside(c, name);
+    else for (const [tag, f] of c.P.sets[c.b.set]!.all[x.rule]?.mutes ?? []) x.mutes[tag] = f(c);
+  }
   if (a && c.w.time - a.since >= a.longest) { endAction(c); return; }
   if (a) for (const [tag, f] of c.P.sets[c.b.set]!.all.find((r) => r.index === a.rule)?.mutes ?? []) a.mutes[tag] = f(c);
   fitHeight(c);
@@ -117,7 +121,7 @@ function timers(c: Ctx): void {
 function blasts(c: Ctx): void {
   for (const q of c.w.blasts.slice(0, c.w.due)) {
     const T = c.P.things[q.thing]!, b = c.b;
-    b.blastFrom = q.p; b.blastSource = q.thing;
+    b.blastFrom = q.p; b.blastHit = q.hit; b.blastSource = q.thing;
     b.blastDistance = q.direct === b.id ? 0 : len(mad(q.p, b.p, -1));
     if (len(mad(mad(b.p, UP, b.height / 2), q.p, -1)) > T.reach(c) + b.height) continue;
     b.mem['blast strength'] = q.strength;
@@ -131,14 +135,14 @@ function payments(c: Ctx): void {
   const b = c.b;
   if (!b.payments.length) return;
   for (const p of b.payments) { const before = len(b.v); b.v = add(b.v, p.dv); credit(c, p.source, before); }
-  b.payments = b.payments.filter((p) => p.until > c.w.tick);
+  b.payments = b.payments.flatMap((p) => (p.left > 1 ? [{ ...p, left: p.left - 1 }] : []));
 }
 
 /** Which zones the body is inside of, and which solid pieces it touches. Raises enter and leave events with the pieces' tags. */
 function zones(c: Ctx): void {
   const b = c.b, now: number[] = [];
   for (const i of c.P.zoned) if (c.P.pieces[i]!.zone.some((z) => meets(c, z))) now.push(i);
-  for (const j of [b.floorSolid, b.contacts > 0 ? b.touched : -1]) if (j >= 0) { const i = c.P.solids[j]!.piece; if (!now.includes(i)) now.push(i); }
+  for (const j of [b.floorSolid, b.contacts > 0 || b.stuck ? b.touched : -1]) if (j >= 0) { const i = c.P.solids[j]!.piece; if (!now.includes(i)) now.push(i); }
   const old = b.inside;
   for (const i of old) if (!now.includes(i)) { raisePiece(c, 'leave', i); }
   b.inside = now;
@@ -178,10 +182,6 @@ export function raise(c: Ctx, name: string): void {
   }
 }
 
-function runSlot(c: Ctx, slot: Slot, each: 'tick' | 'substep'): void {
-  for (const r of c.P.sets[c.b.set]!.inSlot(slot, each)) attempt(c, r);
-}
-
 /** Should this rule run in this slot now? Ordinary rules: yes, on their own clock. Event rules: while due or inside their window. */
 function attempt(c: Ctx, r: Rule): void {
   const st = c.b.rules[r.index]!, now = c.w.time, late = r.late(c);
@@ -216,7 +216,7 @@ function attempt(c: Ctx, r: Rule): void {
 function fire(c: Ctx, r: Rule): void {
   const b = c.b, st = b.rules[r.index]!, run = RUN[r.form];
   if (!run || c.w.time < st.readyAt - 1e-9 || st.usesLeft <= 0) return;
-  const k = r.k(c) * (b.action?.mutes[r.tag] ?? 1);
+  const k = r.k(c) * muted(b, r.tag);
   if (k === 0) return;
   const before = len(b.v), old = b.v, drive = b.drive, face = b.face, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
   const was = r.keepIf ? r.keepIf[0](c) : 0;

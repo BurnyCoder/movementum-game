@@ -1,0 +1,14 @@
+{"id":"course-trick-surf","name":"Trick surf","mode":"speedrun","about":"Ramps that turn away from each other. Leave one so that you land on the next.","stack":[{"id":"base-trick-surf","strength":1},{"id":"auto-hop","strength":1}],"glitchless":[{"id":"base-trick-surf","strength":1}],"floor":-60,"route":[[0.25,114,-38,9],[-9.336,107,-87.653,9],[-6.484,100,-144.701,9],[-16.729,93,-200.235,9],[-19.769,86,-265.064,9],[-26.556,79,-330.85,9],[-43.36,62.5,-411.11,25]],"spawn":{"at":[0,120.01,0],"yaw":0},"pieces":[
+{"at":[0,123,-2],"size":[0.2,0.2,0.2],"zone":true,"label":"Hold only the side key that points into the ramp. Fly through the gates"},
+{"at":[0,119.5,-1],"size":[12,1,10],"color":"#7d8aa3"},
+{"shape":"roof","at":[-3,114,-28],"size":[13,11,40],"tags":["steep"]},
+{"shape":"roof","at":[-3.18,107,-77.975],"size":[13,11,44],"tags":["steep"],"yaw":16},
+{"at":[-14.884,102.5,-107.909],"size":[30,34,3],"yaw":16,"kind":"checkpoint"},
+{"shape":"roof","at":[-12.541,100,-133.844],"size":[13,11,48],"tags":["steep"],"yaw":-14},
+{"shape":"roof","at":[-8.846,93,-189.399],"size":[13,11,52],"tags":["steep"],"yaw":22},
+{"at":[-25.113,88.5,-221.653],"size":[30,34,3],"yaw":22,"kind":"checkpoint"},
+{"shape":"roof","at":[-24.936,86,-251.653],"size":[13,11,56],"tags":["steep"],"yaw":-8},
+{"shape":"roof","at":[-20.258,79,-316.853],"size":[13,11,60],"tags":["steep"],"yaw":12},
+{"at":[-43.36,61,-411.11],"size":[50,1,70],"yaw":12,"color":"#7d8aa3"},
+{"at":[-43.568,69.5,-412.088],"size":[50,16,50],"yaw":12,"kind":"goal"}
+]}

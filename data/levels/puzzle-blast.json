@@ -1,0 +1,7 @@
+{"id":"puzzle-blast","name":"Just enough powder","mode":"puzzle","about":"The ledge is 25 metres up. Seven metres above it is a red field, and on the way up your launcher is switched off.","stack":[{"id":"base-tf2","strength":1}],"floor":-13,"route":[[0,1,-1,7],[0,26,-11,4]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"2 · Turn one slider","slots":1,"blocks":["rocket-jump-tf2"],"sliders":[{"id":"rocket-jump-tf2","path":"strength","lo":0.5,"hi":3,"label":"Strength of the blast"}],"tip":"Crouched in the air, the same rocket throws you half again as hard."},"solution":[{"id":"base-tf2","strength":1},{"strength":1.5,"id":"rocket-jump-tf2"}],"limit":40,"pieces":[
+{"at":[0,-0.5,-1],"size":[14,1,14],"color":"#7d8aa3"},
+{"at":[0,12.5,-11],"size":[14,25,6],"color":"#4c566b","tags":["wall"]},
+{"at":[0,32.2,-10],"size":[14,0.4,10],"zone":true,"color":"#ff4d6d","tags":["deadly"],"rules":[{"form":"memory","when":"enter","name":"lost","add":1,"then":["x:void"]}]},
+{"at":[0,21.5,-8],"size":[14,21,20],"kind":"no-weapons"},
+{"at":[0,27.5,-11],"size":[14,5,6],"kind":"goal"}
+]}

@@ -3,8 +3,9 @@ import { keyBit } from '../forms/readings';
 import type { Key } from '../forms/vocabulary';
 import type { Input } from '../sim/types';
 
+/** Ctrl is no default for crouching: together with W it closes the browser tab, and a page cannot prevent that. */
 export const DEFAULT_KEYS: Record<Key, string[]> = {
-  forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space'], crouch: ['ControlLeft', 'KeyC'],
+  forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space'], crouch: ['KeyC', 'KeyX'],
   sprint: ['ShiftLeft'], dash: ['KeyE'], fire: ['Mouse0'], alt: ['Mouse2'], use: ['KeyF'], swap: ['KeyQ'], load: ['KeyL'], pause: ['KeyO'],
 };
 /** Gamepad buttons in the standard layout: https://www.w3.org/TR/gamepad/#remapping */
@@ -13,7 +14,7 @@ const PAD: Partial<Record<Key, number[]>> = { jump: [0], crouch: [1], use: [2], 
 export class Controls {
   bindings: Record<Key, string[]>;
   sensitivity = 1; invert = false;
-  yaw = 0; pitch = 0; locked = false;
+  yaw = 0; pitch = 0; locked = false; /** Has the browser ever handed over the mouse? */ private worked = false;
   /** Used where the browser refuses to capture the mouse (embedded pages): moving looks, and the edge of the picture keeps turning. */
   free = false; private edge = 0;
   private down = new Set<string>(); private tapped = new Set<string>();
@@ -35,7 +36,7 @@ export class Controls {
     window.addEventListener('mousedown', (e) => { if (this.active && (this.locked || e.target === this.canvas)) this.press(`Mouse${e.button}`); });
     window.addEventListener('mouseup', (e) => this.down.delete(`Mouse${e.button}`));
     window.addEventListener('contextmenu', (e) => { if (this.active) e.preventDefault(); });
-    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === this.canvas; if (!this.locked) this.down.clear(); });
+    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === this.canvas; if (this.locked) this.worked = true; else this.down.clear(); });
     document.addEventListener('mousemove', (e) => {
       if (this.active) this.look(e.movementX, e.movementY);
       const x = e.clientX / window.innerWidth;
@@ -50,7 +51,8 @@ export class Controls {
   }
   /** Is the player steering the body now, rather than the interface? */
   get active(): boolean { return this.locked || this.free; }
-  lock(): void { void (this.canvas.requestPointerLock() as unknown as Promise<void> | undefined)?.catch?.((e: DOMException) => { if (e.name !== 'NotAllowedError' && e.name !== 'SecurityError') this.free = true; }); }
+  /** Browsers refuse for about a second after Escape; that passes. If it never worked, as in some embedded pages, the free view steps in. */
+  lock(): void { void (this.canvas.requestPointerLock() as unknown as Promise<void> | undefined)?.catch?.((e: DOMException) => { if (!this.worked || (e.name !== 'NotAllowedError' && e.name !== 'SecurityError')) this.free = true; }); }
   release(): void { this.free = false; this.edge = 0; this.down.clear(); if (this.locked) document.exitPointerLock(); }
   bind(k: Key, code: string): void { this.bindings = { ...this.bindings, [k]: [code] }; localStorage.setItem('movementum-keys', JSON.stringify(this.bindings)); }
 

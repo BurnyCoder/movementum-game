@@ -1,0 +1,5 @@
+{"id":"puzzle-ghost","name":"Meet yourself","mode":"puzzle","about":"The gap is two hops of an ordinary runner wide. Nobody here can help you, except yourself four seconds ago.","stack":[{"id":"base","strength":1},{"id":"auto-hop","strength":1}],"floor":-13,"route":[[0,1,-8,30],[0,1,-57,7]],"spawn":{"at":[0,0.01,0],"yaw":0,"speed":10},"puzzle":{"chapter":"4 · Break the world","slots":1,"blocks":["ghost-ride","wall-climb-celeste","embedded-jump-openmw"],"tip":"Hop in a circle that takes just over four seconds, and press Use when you are back on your own track."},"solution":[{"id":"base","strength":1},{"id":"auto-hop","strength":1},{"id":"ghost-ride","strength":1}],"limit":40,"hands":{"steps":[{"hold":["jump","forward"],"view":{"of":"travel","rotate":"-87.8 deg * [dt]"},"for":3},{"hold":["jump","forward"],"view":{"of":"travel","rotate":"-87.8 deg * [dt]"},"when":[{"if":"past([distance], 4.1) < 0.3","hold":["use"]}],"for":14}]},"pieces":[
+{"at":[0,-0.5,-8],"size":[60,1,60],"color":"#7d8aa3"},
+{"at":[0,-0.5,-57],"size":[14,1,14],"color":"#6db58a"},
+{"at":[0,2.5,-58],"size":[14,5,6],"kind":"goal"}
+]}

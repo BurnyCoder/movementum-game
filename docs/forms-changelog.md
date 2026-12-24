@@ -23,6 +23,22 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 | 2026-12-24 | Action: `again` (ignored, or start over) | Some actions may be renewed while they run | hover climb in Jak, zoom walk, renewed boosts |
 | 2026-12-24 | Reading `[keys to facing]` | Many console games compare the stick with where the body looks, not with its motion | superswim, zigzag in Crash, turning on the spot |
 | 2026-12-24 | Spring: `rounds` | One wall can push you into the next within the same step | stacked lines in Line Rider, hoiks in Terraria, seams between blocks |
+| 2026-12-24 | Blast: `aimedFrom`, and `measuredTo` may be your surface | Some games lift the blast off the wall to measure it, but push from the spot that was hit | grenades and rockets in Half-Life, Half-Life 2 grenades, Quake III splash |
+| 2026-12-24 | Thrown thing: `engine`, `topSpeed` | Rockets that speed up on their way, boomerangs that brake | Half-Life rocket, homing rockets, boomerangs |
+| 2026-12-24 | Controls: `times` | Factors on the wished speed multiply over all blocks; before, only the strongest pull counted | speed potions, carried weight, a second controller |
+| 2026-12-24 | Clock: `moving` and `world` multiply over all blocks | The last one used to win, even at its neutral value | slow motion with slow zones, frame-rate glitches together |
+| 2026-12-24 | Hit: `collide` may be nothing | Being untouchable needed a trick with teleports every tick | ghost tilt, noclip, dashing through things |
+| 2026-12-24 | Hit: `uphill` | Walkers add the upward part of a slope to their speed, wheels only turn it | cars, karts and balls against Source walkers |
+| 2026-12-24 | Blast: `walls` | Blasts always reached you through walls | Quake and Half-Life blasts, grenades behind cover |
+| 2026-12-24 | Thrown things: `engineAfter` | Engines ran from the first moment | Half-Life's rocket, missiles that drop first |
+| 2026-12-24 | Pull: `wholeShrinks` | Friction that is measured on the ground speed but shrinks the upward part by the same share | walking in Quake and Quake III, drag of whole bodies |
+| 2026-12-24 | Action: `beside` | A buff or a shield runs while you slide or dash; one action at a time hid one of them | haste and shields next to slides, slow falling next to climbing |
+| 2026-12-24 | Place: an anchor or a saved place can be put at an `exit` | Launchers and tubes need to know where they end | cannons, ropes that start at a gate |
+| 2026-12-24 | Reading `[gravity]` is the sum of all active pulls with that tag | It used to be the first one, and wrong for bodies that split gravity into halves | jump height formulas, ropes, sails |
+| 2026-12-24 | Reading `[drop ahead:metres]` | Some rules look for a floor in front of you | edge guards, edge friction in Half-Life, auto-jump at edges |
+| 2026-12-24 | Formula functions `asin`, `acos`, `atan` | Angles from ratios | snap-angle bars, lift curves |
+| 2026-12-24 | A stream (`flow`) turns with its piece and includes the motion of the zone | A turned conveyor pushed the wrong way | conveyors, wind, lifts with wind |
+| 2026-12-24 | Level pieces: `gives`, `takes`, `tune` act inside the simulation | Replays have to reproduce them | the first run, pick-ups |
 | 2026-12-24 | Clock: `gridWay` (nearest or toward zero) | Some games cut speeds off instead of rounding them | Quake II, games that store whole numbers |
 | 2026-12-24 | Reading `share in:tag` | "Up to the hips in water" is a condition in many games | swimming, jumping out of water, skimming over water |
 | 2026-12-24 | Controls and rivals can name a rule of a thrown thing (`"rocket.0"`) | Causes often sit in the blast, not in the shot | all weapons |
@@ -33,9 +49,33 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 - A body pushed out of a floor ended exactly on its surface and was never counted as standing.
 - A second tap within the grace time after a jump jumped again.
 - A kick that also pushes "the other" ignored the thing you stand on.
+- The clock's `rate` slider did nothing; only the tick rate of a whole block worked.
+- `carry` from your own trail only worked if another rule read the past.
 - Turning a body that stores one signed speed did not turn its velocity until the next step.
 - Touching the same wall twice in one step counted as a corner.
 - Walking up a slope made no progress in up to half of all ticks: rounding turned motion along the slope into a hit.
 - A bounce that leans upwards (`upward` above 0) did not clear the surface and lost all speed.
 - You still counted as stuck in the tick after being pushed out.
 - Zones thinner than 5% of your height could be missed.
+- A kick or blast spread over time paid one part too many.
+- The head start of a thrown thing skipped walls. It is flown now and stops at the first surface.
+- Rails: you stayed on beyond their ends, level rails made speed out of gravity, and bends cost speed.
+- "Next grid line ahead" stuck on a line you were already on and only knew one direction.
+- A moving solid that ran into you raised no hit events.
+- A piece you were stuck in did not count as touched, so its own rules never ran.
+- The share of a hit that is paid back at the end of the move was lost when a second hit followed.
+- Morphing blended a setting that one of the two rules does not have, which gave an invalid formula.
+- Bodies caught on the seams of round pieces: the invisible plane that rounds off a plate's edge was hit before the plate itself.
+- A moving wall that had entered you by less than 1.2 mm was neither hit nor counted as stuck, so you could walk into it.
+- Bouncing between two close walls within one step counted as a corner and stopped you.
+- The event `catch` was listed but never raised; it is gone.
+- `place` with `to: exit` took the yaw of the entrance as its front, so walking into a portal that was not turned by hand sent you out backwards. The front is now the side you come from.
+
+**Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
+- Turning relative to a stream (sails, boats in a river): turns only know your own velocity.
+- A rule cannot read the speed of a thing you threw, or hear that it hit something.
+- Past values cover speeds, places and readings, not keys or view (delayed controls).
+- A block cannot be a recording of you: the ghost you ride on is found by a rule, not drawn as a body.
+- Places can be anchored to pieces that stand still, not to moving ones.
+- The speed lost at a landing on a slope is always that of a full contact in the step where it is found.
+

@@ -18,6 +18,8 @@ jobs:
       - run: npm run check:names
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: xvfb-run -a npm run test:browser
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with: { path: dist }

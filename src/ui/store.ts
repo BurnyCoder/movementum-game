@@ -5,6 +5,7 @@ import { registry } from '../rows/load';
 import type { Block, LevelData } from '../rows/schema';
 import type { FormId } from '../forms/vocabulary';
 import { isOwn } from '../rows/own';
+import { copyMap, isOwnMap, keepMap } from '../modes/editor';
 import { checkBlock } from '../rows/schema';
 import { pack, unpack, type Shared } from '../rows/share';
 import { Rerun, Session, type Replay } from '../game/session';
@@ -18,13 +19,15 @@ import { puzzleOf, refuse } from '../modes/puzzle';
 
 export type Mode = 'home' | 'first run' | 'sandbox' | 'speedrun' | 'puzzle' | 'lab';
 export const mode = signal<Mode>('home');
-export const panel = signal<'none' | 'stack' | 'catalogue' | 'settings' | 'levels' | 'live' | 'family'>('none');
+export const panel = signal<'none' | 'stack' | 'catalogue' | 'settings' | 'levels' | 'live' | 'family' | 'build' | 'finder'>('none');
 export const openCard = signal<string | null>(null);
 /** Which form (and tag) the family view shows. */
 export const familyOf = signal<{ form: FormId; tag: string } | null>(null);
 export const chosen = signal<Chosen[]>([{ id: 'base', strength: 1 }]);
 export const body = signal('person');
 export const level = signal<LevelData | null>(null);
+/** The piece of the map that is being edited. */
+export const picked = signal<number | null>(null);
 export const message = signal<string | null>(null);
 export const hint = signal<string | null>(null);
 /** Counts up a few times a second so that numbers on screen refresh without drawing the whole interface every frame. */
@@ -36,13 +39,13 @@ export const wheel = signal<Wheel | null>(null);
 /** The run you race against. */
 export const ghost = signal<{ run: Best; whose: string } | null>(null);
 
-interface Settings { units: 'u/s' | 'm/s' | 'km/h'; fov: number; sensitivity: number; camera: 'auto' | 'first person' | 'third person'; speedFov: boolean; sound: number; tilt: boolean; keys: boolean }
+interface Settings { units: 'u/s' | 'm/s' | 'km/h'; fov: number; sensitivity: number; camera: 'auto' | 'first person' | 'third person'; speedFov: boolean; sound: number; tilt: boolean; keys: boolean; aidAngle: boolean; aidPath: boolean; aidBars: boolean; aidTiming: boolean }
 const saved = JSON.parse(localStorage.getItem('movementum-settings') ?? '{}') as Partial<Settings>;
-export const settings = signal<Settings>({ units: 'u/s', fov: 95, sensitivity: 1, camera: 'auto', speedFov: false, sound: 0.4, tilt: false, keys: true, ...saved });
+export const settings = signal<Settings>({ units: 'u/s', fov: 95, sensitivity: 1, camera: 'auto', speedFov: false, sound: 0.4, tilt: false, keys: true, aidAngle: false, aidPath: false, aidBars: true, aidTiming: false, ...saved });
 export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]): void => { settings.value = { ...settings.value, [k]: v }; localStorage.setItem('movementum-settings', JSON.stringify(settings.value)); };
 
 /** Objects that live outside the interface: the running session, the 3D view, the input reader and a demo that may be playing. */
-export const game: { session: Session | null; scene: Scene | null; controls: Controls | null; run: Run | null; demo: Performer | null; demoEnds: number; rerun: Rerun | null } = { session: null, scene: null, controls: null, run: null, demo: null, demoEnds: 0, rerun: null };
+export const game: { session: Session | null; scene: Scene | null; controls: Controls | null; run: Run | null; demo: Pick<Performer, 'next'> | null; demoEnds: number; rerun: Rerun | null } = { session: null, scene: null, controls: null, run: null, demo: null, demoEnds: 0, rerun: null };
 export const reg = registry;
 /** Goes up when home-made blocks change, so that lists refresh. */
 export const ownCount = signal(0);
@@ -62,14 +65,30 @@ export function play(l: LevelData, picks: Chosen[], who = 'person', m: Mode = mo
     game.scene?.load(game.session.P, game.session.level);
     const b = game.session.w.bodies[0]!;
     if (game.controls) { game.controls.yaw = b.yaw; game.controls.pitch = 0; }
-    panel.value = 'none'; openCard.value = null;
+    panel.value = 'none'; openCard.value = null; picked.value = null;
     void pickGhost();
   } catch (e) { say((e as Error).message); console.error(e); }
+}
+/** Begin a level the way it is meant to be played. A puzzle begins with its tricks, everything else with the mouse in your hand. */
+export function start(l: LevelData | undefined, m: Mode): void {
+  if (!l) return;
+  play(l, (l.stack as Chosen[] | undefined) ?? [{ id: 'base', strength: 1 }], (l.body as string | undefined) ?? 'person', m);
+  if (m === 'puzzle') { game.controls?.release(); panel.value = 'stack'; } else game.controls?.lock();
+}
+/** Change the map around you. The first change to a built-in level makes your own copy of it. */
+export function editLevel(next: LevelData): void {
+  const own = isOwnMap(next) ? next : copyMap(next), s = game.session!;
+  try { s.relevel(own); } catch (e) { s.relevel(level.value!); say((e as Error).message); return; }
+  if (own !== next) mode.value = 'sandbox';
+  level.value = own; keepMap(own); game.run = new Run(s); game.scene?.load(s.P, s.level); game.scene?.outline(picked.value);
 }
 export function restart(): void {
   if (!game.session) return;
   finished.value = null; hint.value = null; game.demo = null;
   if (game.rerun) { game.rerun = null; play(level.value!, chosen.value, body.value); return; }
+  // What the level handed out is handed out again; a stack that you changed yourself stays.
+  if (chosen.value === game.session.setup.chosen && !game.session.touched) chosen.value = game.session.begun.chosen;
+  wheel.value = null;
   game.session.setup = { ...game.session.setup, chosen: chosen.value, body: body.value };
   game.session.start(); game.run = new Run(game.session);
   game.scene?.load(game.session.P, game.session.level);
@@ -136,8 +155,10 @@ for (const b of JSON.parse(localStorage.getItem(OWN) ?? '[]') as Block[]) if (ch
 
 /** A link to exactly this situation. Home-made blocks and levels travel inside it. */
 export async function shareLink(run?: Replay): Promise<string> {
+  // A run is shared with the stack it began with; what was changed on the way is in its commands.
+  const packed = (list: Chosen[]): Chosen[] => list.map((c) => (isOwn(c.id) ? { ...c, own: reg.block(c.id) } : c));
   const l = level.value!, known = reg.level(l.id) !== undefined || l.id.startsWith('room-');
-  const text = await pack({ v: 1, level: known ? l.id : l, body: body.value, stack: chosen.value.map((c) => (isOwn(c.id) ? { ...c, own: reg.block(c.id) } : c)), ...(run ? { run: JSON.stringify({ track: run.track, commands: run.commands, hash: run.hash, rules: run.rules, time: run.time }) } : {}) });
+  const text = await pack({ v: 1, level: known ? l.id : l, body: run?.body ?? body.value, stack: packed(run?.stack ?? chosen.value), ...(run ? { run: JSON.stringify({ track: run.track, commands: run.commands.map((c) => (c[1] === 'stack' ? [c[0], c[1], packed(c[2]), c[3]] : c)), hash: run.hash, rules: run.rules, time: run.time }) } : {}) });
   return `${location.origin}${location.pathname}#s=${text}`;
 }
 /** Open a link. Blocks that came with it join your own ones. */

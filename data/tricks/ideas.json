@@ -1,0 +1,1314 @@
+[
+ {
+  "id": "kerb-running",
+  "name": "Kerb running",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://gran-turismo.fandom.com/wiki/Gran_Turismo_3:_A-Spec/Glitches", "https://hydroplanehistory.com/other/the_multiple_point_hydro_1951.html"],
+  "plain": "The brakes count how much of your foot is on the ground, your push does not. Run with only part of your foot on an edge and you get faster.",
+  "how": "Walk to the edge of a kerb or roof until your foot hangs over, then run straight along it. Do not fall off.",
+  "why": "Top speed is push divided by brakes. With a quarter of the foot on the ground the brakes are four times weaker, and the push stays the same.",
+  "note": "Small model: 7 m/s with the whole foot, 28 with a quarter, 70 with a tenth. The foot is felt in five steps, and here at least a quarter always counts. Closest known: the Gran Turismo 3 wheelie glitch, where lifted wheels stop resisting.",
+  "replaces": {"friction": 0, "walk": 0},
+  "rules": [
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "6 * [surface friction] * max(0.25, [support])", "lowest": 2, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "baseBelow": "6 * [wish speed] * [surface friction]", "verticalChanges": 0}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"baseBelow": "6 * 7 * [surface friction]"}, "why": "Maybe it is sprinting that makes the difference."},
+   {"rule": 0, "set": {"lowest": 0}, "why": "Maybe it is how the brakes treat very slow speeds."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [1,10,4000], "tags": ["kerb"]}], "spawn": [0.7,0.001,0]}, "seconds": 6, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [27,28.2], "control": {"rule": 0, "set": {"shareAbove": "6 * [surface friction]"}, "expect": [null,7.5]}}
+ },
+ {
+  "id": "kerb-running-wild",
+  "name": "Kerb running (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "kerb-running",
+  "idea": true,
+  "sources": [],
+  "plain": "Kerb running without a floor under the brakes: with only the outermost fifth of your foot on the edge, nothing slows you at all.",
+  "how": "Hang as far over the edge as you can without falling, and run.",
+  "why": "The brakes reach zero just before you fall, and a push without brakes has no top speed.",
+  "note": "Small model: 126 m/s after 3 seconds. The tuned version always counts a quarter of the foot.",
+  "replaces": {"friction": 0, "walk": 0},
+  "rules": [
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "7.5 * [surface friction] * max(0, [support] - 0.2)", "lowest": 2, "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "baseBelow": "6 * [wish speed] * [surface friction]", "verticalChanges": 0}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"baseBelow": "6 * 7 * [surface friction]"}, "why": "Maybe it is sprinting that makes the difference."},
+   {"rule": 0, "set": {"lowest": 0}, "why": "Maybe it is how the brakes treat very slow speeds."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [1,10,4000], "tags": ["kerb"]}], "spawn": [0.7,0.001,0]}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [115,127], "control": {"rule": 0, "set": {"shareAbove": "6 * [surface friction]"}, "expect": [null,7.5]}}
+ },
+ {
+  "id": "ghost-ride",
+  "name": "Ghost ride",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://next.games.passed.jp/picks/motionrec/", "https://nickdevgames.itch.io/me-myself-and-10-clones/devlog/1900088/me-myself-and-10-clones", "https://gamehowto.com/game/re-taped/"],
+  "plain": "Your own run from 4.1 seconds ago (six hops) follows you as a ghost. Meet it and it gives you a quarter of its speed, at most 4 m/s.",
+  "how": "Keep hopping in a circle that takes exactly 4.1 seconds. When you are back on your ghost, press Use. After each boost the next circle must be bigger.",
+  "why": "The game treats your past as somebody else who can push you. Each meeting pays speed that nobody loses.",
+  "note": "Small model: 10 to 21 m/s in 17 seconds with perfect loops, nothing with loops 5% off. The ghost is felt but not drawn yet. It uses the hook point, so it does not mix with ropes. Closest known: games where you stand on your past self (MotionRec, RE-TAPED); none adds speed.",
+  "rules": [
+   {"form": "place", "tag": "ghost", "slot": "timers", "what": "anchor", "to": "here", "offset": ["up",0.9]},
+   {"form": "kick", "tag": "ghost", "when": "press:use", "if": ["past([distance], 4.1) < 2"], "axis": {"past": "travel", "ago": 4.1}, "add": "min(0.25 * past([flat speed], 4.1), 4) * (1 - past([distance], 4.1) / 2)", "cooldown": 2, "then": ["x:ghost"]},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "40 / max(1, [flat speed])"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 2, "set": {"rate": "400 / max(1, [flat speed])"}, "why": "Maybe the speed comes from the tight turning."},
+   {"rule": 1, "set": {"cooldown": 0.5}, "why": "Maybe it is only how often you may press."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 17, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-87.8 deg * [dt]"}, "for": 3}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-87.8 deg * [dt]"}, "when": [{"if": "past([distance], 4.1) < 0.3", "hold": ["use"]}]}]}, "expect": [19,23.5], "control": {"rule": 1, "set": {"add": 0}, "expect": [9.5,10.5]}}
+ },
+ {
+  "id": "ghost-ride-wild",
+  "name": "Ghost ride (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "ghost-ride",
+  "idea": true,
+  "sources": [],
+  "plain": "Touching your ghost of 4.1 seconds ago always gives you a quarter of its speed, without a button and without a limit.",
+  "how": "Hop in circles that bring you back to the same point every 4.1 seconds.",
+  "why": "Each meeting pays a share of a speed that already contains the last payment.",
+  "note": "Small model: 10 to 22 m/s in 17 seconds, about 150 in a minute.",
+  "rules": [
+   {"form": "place", "tag": "ghost", "slot": "timers", "what": "anchor", "to": "here", "offset": ["up",0.9]},
+   {"form": "kick", "tag": "ghost", "slot": "jump", "if": ["past([distance], 4.1) < 1", "[travelled] > 30"], "axis": {"past": "travel", "ago": 4.1}, "add": "0.25 * past([flat speed], 4.1)", "cooldown": 3, "then": ["x:ghost"]},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "360 deg"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 2, "set": {"rate": "180 deg"}, "why": "Maybe the speed comes from the tight turning."},
+   {"rule": 1, "set": {"cooldown": 2}, "why": "Maybe it is only how often it may pay."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 17, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-87.8 deg * [dt]"}}]}, "expect": [19,24], "control": {"rule": 1, "set": {"add": 0}, "expect": [9.5,10.5]}}
+ },
+ {
+  "id": "closing-walls",
+  "name": "Closing walls",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://www.physicsforums.com/threads/superball-between-two-walls.347572/", "https://arxiv.org/pdf/0903.1838", "https://instructional-resources.physics.uiowa.edu/demos/4b7060-adiabatic-invariant"],
+  "plain": "Bounce between two walls that move together. Every bounce adds twice the speed of the wall, and the bounces come faster and faster.",
+  "how": "Hop into the gap towards one wall. Look along the gap and press Use to leave: your speed turns that way 0.4 seconds later. Leave as late as you dare, because being crushed costs all your speed.",
+  "why": "A wall that comes towards you hits you like a bat hits a ball. Speed times free gap stays about the same, so a small gap means a high speed.",
+  "note": "Small model, 20 m gap, 2 m/s per wall, from 8 m/s: 40 m/s with 1 s left, 100 with 0.4 s left. Closest known: a physics classic called Fermi acceleration; no game found.",
+  "needs": ["closing-wall"],
+  "rules": [
+   {"form": "hit", "tag": "bounce", "where": "wall", "bounce": 2},
+   {"form": "turn", "tag": "leave", "when": "press:use", "delay": 0.4, "toward": {"of": "view", "flat": true}, "share": 1, "goalLength": 1},
+   {"form": "pull", "tag": "crushed", "slot": "stuck", "if": ["stuck", "[depth] > 0.1"], "measure": "speed", "limit": 0, "baseAbove": "none", "then": ["x:crushed"]}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"goalLength": 0}, "why": "Maybe the turn at the end adds the speed."},
+   {"rule": 0, "set": {"bounce": 1.9}, "why": "Maybe it only works because the bounce loses nothing."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [-10.9,30,0], "size": [1,60,24], "tags": ["closing wall"], "motion": {"by": [10.4,0,0], "every": 10.4, "shape": "triangle"}}, {"at": [10.9,30,0], "size": [1,60,24], "tags": ["closing wall"], "motion": {"by": [-10.4,0,0], "every": 10.4, "shape": "triangle"}}], "spawn": [0.05,0.001,0]}, "start": {"speed": 8, "yaw": -90}, "seconds": 4.6, "hands": {"steps": [{"hold": ["jump"], "view": {"vec": [0,0,-1]}, "for": 3.6}, {"hold": ["jump", "use"], "view": {"vec": [0,0,-1]}}]}, "expect": [36,44], "control": {"rule": 0, "set": {"bounce": 1}, "expect": [null,8]}}
+ },
+ {
+  "id": "closing-walls-wild",
+  "name": "Closing walls (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "closing-walls",
+  "idea": true,
+  "sources": [],
+  "plain": "Closing walls without the danger: you leave the moment you press Use, and nothing crushes you.",
+  "how": "Hop into the gap and press Use just before the walls meet.",
+  "why": "Speed times free gap stays about the same. As the gap goes to zero, the speed has no end.",
+  "note": "Small model: 200 m/s with 0.2 s left, 400 with 0.1 s left.",
+  "needs": ["closing-wall"],
+  "rules": [
+   {"form": "hit", "tag": "bounce", "where": "wall", "bounce": 2},
+   {"form": "turn", "tag": "leave", "when": "press:use", "toward": {"of": "view", "flat": true}, "share": 1, "goalLength": 1},
+   {"form": "clock", "tag": "small steps", "travel": 0.2}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"goalLength": 0}, "why": "Maybe the turn at the end adds the speed."},
+   {"rule": 0, "set": {"bounce": 1.9}, "why": "Maybe it only works because the bounce loses nothing."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [-10.9,30,0], "size": [1,60,24], "tags": ["closing wall"], "motion": {"by": [10.4,0,0], "every": 10.4, "shape": "triangle"}}, {"at": [10.9,30,0], "size": [1,60,24], "tags": ["closing wall"], "motion": {"by": [-10.4,0,0], "every": 10.4, "shape": "triangle"}}], "spawn": [0.05,0.001,0]}, "start": {"speed": 8, "yaw": -90}, "seconds": 5, "hands": {"steps": [{"hold": ["jump"], "view": {"vec": [0,0,-1]}, "for": 4.8}, {"hold": ["jump", "use"], "view": {"vec": [0,0,-1]}}]}, "expect": [160,240], "control": {"rule": 0, "set": {"bounce": 1}, "expect": [null,8]}}
+ },
+ {
+  "id": "look-away",
+  "name": "Look away",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://quakeworld.nu/wiki/QW_physics_air", "https://wiki.sourceruns.org/Accelerated-Back-Hopping.html"],
+  "plain": "The speed limit of 10 m/s looks only now and then, and only along your view. Look aside at that moment and it sees nothing.",
+  "how": "Hold W. A check comes every 0.7 to 1.3 seconds. Flick your view a quarter turn aside just before it and back right after.",
+  "why": "The check compares only the part of your speed along your view with the limit. Seen from the side that part is zero.",
+  "note": "Small model with uneven checks: 65 m/s after 6 s with perfect flicks; an average of 27 m/s with 15 ms of error, 19 with 30 ms and 15 with 50 ms. Your push also goes along the view, so looking aside for ever does not help. Closest known: one-way limits such as the air limit of Quake.",
+  "replaces": {"friction": 0, "walk": 0},
+  "rules": [
+   {"form": "pull", "tag": "walk", "if": ["standing"], "measure": {"of": "view", "flat": true}, "baseBelow": "10 * [throttle]", "verticalChanges": 0},
+   {"form": "pull", "tag": "checked limit", "slot": "end", "if": ["[since:x:look] > [mem:look gap]"], "measure": {"of": "view", "flat": true}, "limit": 10, "baseAbove": "none", "verticalChanges": 0, "then": ["x:look"]},
+   {"form": "memory", "tag": "checked limit", "when": "x:look", "name": "look gap", "set": "0.7 + 0.6 * [random]"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "shareAbove": "6 * [surface friction]", "lowest": 2, "verticalChanges": 0}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 2, "set": {"set": 0.7}, "why": "Maybe it is because the checks are too rare."},
+   {"rule": 0, "set": {"baseBelow": "20 * [throttle]"}, "why": "Maybe it is just a strong push."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 10}, "seconds": 6, "hands": {"steps": [{"hold": ["forward"], "view": {"vec": [0,0,-1]}, "until": "[mem:look gap] - [since:x:look] < 0.1"}, {"hold": ["forward"], "view": {"vec": [1,0,0]}, "until": "[since:x:look] < 0.05"}], "loop": 0}, "expect": [58,68], "control": {"rule": 1, "set": {"measure": "flat"}, "expect": [null,24]}}
+ },
+ {
+  "id": "look-away-wild",
+  "name": "Look away (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "look-away",
+  "idea": true,
+  "sources": [],
+  "plain": "The limit of 10 m/s looks exactly twice a second, only along your view, and you may push in any direction.",
+  "how": "Look a quarter turn aside, hold the strafe key that points along your motion and keep it held.",
+  "why": "Seen from the side your speed is zero, so the limit never finds anything.",
+  "note": "Small model: speed grows with the full push, 10 m/s every second. No timing is needed, which is why the tuned version pushes only along your view.",
+  "replaces": {"friction": 0, "walk": 0},
+  "rules": [
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "baseBelow": 10, "verticalChanges": 0},
+   {"form": "pull", "tag": "checked limit", "slot": "end", "every": 0.5, "measure": {"of": "view", "flat": true}, "limit": 10, "baseAbove": "none", "verticalChanges": 0, "then": ["x:look"]},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "shareAbove": "6 * [surface friction]", "lowest": 2, "verticalChanges": 0}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 1, "set": {"every": 0.25}, "why": "Maybe it is because the checks are too rare."},
+   {"rule": 0, "set": {"baseBelow": 20}, "why": "Maybe it is just a strong push."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 10}, "seconds": 6, "hands": {"steps": [{"hold": ["right"], "view": {"of": "travel", "rotate": "90 deg"}}]}, "expect": [68,71], "control": {"rule": 1, "set": {"measure": "flat"}, "expect": [null,15.5]}}
+ },
+ {
+  "id": "gravity-seam",
+  "name": "Gravity seam",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://arxiv.org/pdf/1109.6640", "https://en.wikipedia.org/wiki/Self-oscillation"],
+  "plain": "Your weight points to an invisible seam. After you fall through it, you decide when your weight turns round: late, and you keep falling faster for a moment.",
+  "how": "Fall through the seam and press Use as late as you dare. After 0.3 seconds it turns by itself, and you lose half your speed.",
+  "why": "Until you press, gravity still pulls you away from the seam. That extra fall is paid back in full on the way home.",
+  "note": "Small model at 15 m/s: +3.8 m/s at 100 ms late, +10.6 at 300 ms. Closest known: buzzers and vocal cords, where a push that turns round too late keeps a swing growing; no game trick found.",
+  "needs": ["seam-zone"],
+  "rules": [
+   {"form": "memory", "tag": "seam", "when": "press:use", "name": "weight up", "set": "[in:seam]"},
+   {"form": "memory", "tag": "seam", "when": ["enter:seam", "leave:seam"], "delay": 0.3, "if": ["[mem:weight up] != [in:seam]"], "name": "weight up", "set": "[in:seam]", "then": ["x:missed"]},
+   {"form": "kick", "tag": "seam", "when": "x:missed", "axis": "up", "keep": 0.5},
+   {"form": "pull", "tag": "seam", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "up", "baseBelow": "40 * [mem:weight up]"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"keep": 0.9}, "why": "Maybe the penalty for a miss is what matters."},
+   {"rule": 3, "set": {"baseBelow": "45 * [mem:weight up]"}, "why": "Maybe the pull back is simply stronger than the pull down."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-200,0], "size": [400,400,400], "zone": true, "tags": ["seam"]}], "spawn": [0,5,0]}, "seconds": 5, "hands": {"steps": [{"when": [{"if": "([mem:weight up] != [in:seam]) * (min([since:enter:seam], [since:leave:seam]) > 0.19)", "hold": ["use"]}]}]}, "read": "speed", "take": "most", "expect": [24,27], "control": {"rule": 1, "set": {"delay": 0}, "expect": [null,15]}}
+ },
+ {
+  "id": "gravity-seam-wild",
+  "name": "Gravity seam (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "gravity-seam",
+  "idea": true,
+  "sources": [],
+  "plain": "Your weight points to an invisible seam, but it turns round a tenth of a second late whenever you leave upwards.",
+  "how": "Fall through the seam and wait. Every swing goes higher.",
+  "why": "For a tenth of a second after each crossing the push still helps you on your way out.",
+  "note": "Small model: about 4 m/s more per full swing, for ever.",
+  "needs": ["seam-zone"],
+  "rules": [
+   {"form": "pull", "tag": "seam", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing", "in:seam"], "late": 0.1, "measure": "up", "baseBelow": 40}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 45}, "why": "Maybe the pull back is simply stronger than the pull down."},
+   {"rule": 0, "set": {"slot": ["before move"], "strength": 1}, "why": "Maybe it is only how gravity is split over the tick."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-200,0], "size": [400,400,400], "zone": true, "tags": ["seam"]}], "spawn": [0,5,0]}, "seconds": 6, "hands": {"steps": [{}]}, "read": "speed", "take": "most", "expect": [19,23], "control": {"rule": 0, "set": {"late": 0}, "expect": [null,15]}}
+ },
+ {
+  "id": "fold",
+  "name": "Fold",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://github.com/STJr/SRB2/blob/master/src/p_spec.c", "https://mail.wiki.srb2.org/wiki/2D"],
+  "plain": "A flat zone turns all your speed into its plane. When you leave, it also gives back the speed you had in the third direction.",
+  "how": "Run into the zone at a steep angle, about 60 degrees from its plane. Leave at its end. Steeper than that, and the plane gets less of your speed.",
+  "why": "The speed is counted twice: once turned into the plane, and once remembered and paid back.",
+  "note": "Hand calculation: +22% at 45 degrees, +32% at 60, +10% at 75. At most 10 m/s come back per zone. Closest known, a weak match: the 2D mode of Sonic Robo Blast 2.",
+  "needs": ["fold-zone"],
+  "rules": [
+   {"form": "memory", "tag": "fold", "when": "enter:fold", "name": "fold depth", "set": "[along exit]", "smallest": "-none"},
+   {"form": "kick", "tag": "fold", "when": "enter:fold", "parts": [{"axis": "exit", "keep": 0}, {"axis": {"of": "exit", "rotate": "90 deg"}, "keep": "min(2, 1 / max(0.001, sqrt(max(0, 1 - ([along exit] / max(0.1, [flat speed]))^2))))"}]},
+   {"form": "kick", "tag": "fold", "when": "leave:fold", "axis": "exit", "add": "max(-10, min(10, [mem:fold depth]))"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"set": 0}, "why": "Maybe the turn into the plane alone is enough."},
+   {"rule": 1, "set": {"parts": [{"axis": "exit", "keep": 0}]}, "why": "Maybe it is only the depth speed coming back."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [6,3,-7], "size": [12,6,4], "zone": true, "tags": ["fold"], "exit": {"at": [0,0,0], "yaw": 0}}], "spawn": [0,0.001,0]}, "start": {"speed": 10, "yaw": -30}, "seconds": 2, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [12.9,13.5], "control": {"rule": 2, "set": {"add": 0}, "expect": [9.5,10.3]}}
+ },
+ {
+  "id": "fold-wild",
+  "name": "Fold (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "fold",
+  "idea": true,
+  "sources": [],
+  "plain": "The fold without a limit: any angle works, and all of the depth speed comes back.",
+  "how": "Run into the zone almost straight.",
+  "why": "Straight in, nearly your whole speed is counted twice, in every zone again.",
+  "note": "Hand calculation: up to +41% per zone.",
+  "needs": ["fold-zone"],
+  "rules": [
+   {"form": "memory", "tag": "fold", "when": "enter:fold", "name": "fold depth", "set": "[along exit]", "smallest": "-none"},
+   {"form": "kick", "tag": "fold", "when": "enter:fold", "parts": [{"axis": "exit", "keep": 0}, {"axis": {"of": "exit", "rotate": "90 deg"}, "keep": "min(1000, 1 / max(0.001, sqrt(max(0, 1 - ([along exit] / max(0.1, [flat speed]))^2))))"}]},
+   {"form": "kick", "tag": "fold", "when": "leave:fold", "axis": "exit", "add": "[mem:fold depth]"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"set": 0}, "why": "Maybe the turn into the plane alone is enough."},
+   {"rule": 1, "set": {"parts": [{"axis": "exit", "keep": 0}]}, "why": "Maybe it is only the depth speed coming back."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [6,3,-7], "size": [12,6,4], "zone": true, "tags": ["fold"], "exit": {"at": [0,0,0], "yaw": 0}}], "spawn": [0,0.001,0]}, "start": {"speed": 10, "yaw": -10}, "seconds": 2, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [13.7,14.3], "control": {"rule": 2, "set": {"add": 0}, "expect": [9.5,10.3]}}
+ },
+ {
+  "id": "leapfrog",
+  "name": "Leapfrog",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://spaghettification.itch.io/block-swap", "https://peachey2k2.itch.io/swap-dunk"],
+  "plain": "Throw a ball that starts with most of your speed. Let go of the button and you trade places with it and take over its speed.",
+  "how": "Look where you run. Press Fire to throw, hold it for 0.2 seconds, let go. The ball brakes hard, so every moment you wait costs speed. One throw per second.",
+  "why": "The throw adds 10 m/s to the ball, and you then become the ball.",
+  "note": "Hand calculation from 7 m/s: 24 after five swaps, near 40 at most, because the ball takes only 85% of your speed. Swapping 0.1 s late gives 18, 0.3 s late 3. Closest known: Block <-> Swap, where you trade speed with a block you throw.",
+  "rules": [
+   {"form": "memory", "tag": "throw", "when": "press:fire", "name": "leaps", "add": 1, "cooldown": 1, "then": ["throw:ball", "x:thrown"]},
+   {"form": "place", "tag": "swap", "when": "release:fire", "if": ["[since:x:thrown] > 0.19"], "to": "thrown", "give": "take its speed", "uses": 1, "refill": ["x:thrown"]}
+  ],
+  "things": {"ball": {"speed": 10, "inherits": 0.85, "engine": -20, "gravity": 0, "goesOff": [], "most": 1, "look": "ball"}},
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe it is only how often you throw."},
+   {"rule": 1, "set": {"keep": 0.98}, "why": "Maybe it only works because the swap loses nothing."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 7}, "seconds": 4.5, "hands": {"steps": [{"hold": ["jump", "fire"], "for": 0.21}, {"hold": ["jump"], "for": 0.81}], "loop": 0}, "expect": [22.5,25.5], "control": {"rule": 1, "set": {"give": "swap"}, "expect": [6.5,7.5]}}
+ },
+ {
+  "id": "leapfrog-wild",
+  "name": "Leapfrog (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "leapfrog",
+  "idea": true,
+  "sources": [],
+  "plain": "Leapfrog without brakes: the ball keeps all of your speed, never slows down, and you may throw as fast as you can click.",
+  "how": "Click Fire again and again.",
+  "why": "Every swap adds the full speed of the throw.",
+  "note": "Hand calculation: +10 m/s per swap, for ever.",
+  "rules": [
+   {"form": "memory", "tag": "throw", "when": "press:fire", "name": "leaps", "add": 1, "then": ["throw:ball", "x:thrown"]},
+   {"form": "place", "tag": "swap", "when": "release:fire", "to": "thrown", "give": "take its speed", "uses": 1, "refill": ["x:thrown"]}
+  ],
+  "things": {"ball": {"speed": 10, "inherits": 1, "gravity": 0, "goesOff": [], "most": 1, "look": "ball"}},
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.4}, "why": "Maybe it is only how often you throw."},
+   {"rule": 1, "set": {"keep": 0.98}, "why": "Maybe it only works because the swap loses nothing."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 7}, "seconds": 4, "hands": {"steps": [{"hold": ["jump"], "tap": ["fire"], "tapEvery": 30}]}, "expect": [85,88], "control": {"rule": 1, "set": {"give": "swap"}, "expect": [6.5,7.5]}}
+ },
+ {
+  "id": "border-pump",
+  "name": "Border pump",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "The edge of a zone changes only the part of your speed that points straight across it: times 1.4 on the way in, divided by 1.4 on the way out.",
+  "how": "Go in straight. Turn inside until you run almost along the edge, then slip out. Swing round outside and go straight in again.",
+  "why": "Going in, all of your speed is multiplied. Going out at a flat angle, only a small part is divided.",
+  "note": "Small model: 10, 13, 17, 23 m/s after 0 to 3 loops when you leave 30 degrees off the edge; no gain if you leave straight. The faster you are, the wider you turn: near 39 m/s the 20 m strip is too narrow. Closest known: nothing in one quick search.",
+  "needs": ["border-zone"],
+  "rules": [
+   {"form": "kick", "tag": "border", "when": ["enter:border", "leave:border"], "axis": "exit", "keep": "if([since:enter:border] < 0.001, 1.4, 1 / 1.4)"},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "40 / max(1, [flat speed])"}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 1, "set": {"rate": "60 / max(1, [flat speed])"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 0, "set": {"keep": "if([since:enter:border] < 0.001, 1.4, 1 / 1.5)"}, "why": "Maybe the way out simply takes too little."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [10,5,0], "size": [20,10,4000], "zone": true, "tags": ["border"], "exit": {"at": [0,0,0], "yaw": -90}}], "spawn": [-8,0.001,0]}, "start": {"speed": 10, "yaw": -90}, "seconds": 10.5, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"vec": [1,0,0]}, "until": "in:border"}, {"hold": ["jump", "forward"], "view": {"vec": [0.5,0,-0.866]}, "until": "!in:border"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-90 deg"}, "until": "min([since:leave:border], [since:enter:border]) > 0.0655 * [flat speed]"}, {"hold": ["jump", "forward"], "view": {"vec": [-1,0,0]}, "until": "in:border"}, {"hold": ["jump", "forward"], "view": {"vec": [-0.5,0,-0.866]}, "until": "!in:border"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "min([since:leave:border], [since:enter:border]) > 0.0655 * [flat speed]"}], "loop": 0}, "expect": [20,24], "control": {"rule": 0, "set": {"keep": 1}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "border-pump-wild",
+  "name": "Border pump (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "border-pump",
+  "idea": true,
+  "sources": [],
+  "plain": "The border pump with free turning: you can swing round at any speed.",
+  "how": "Straight in, turn, out along the edge, turn, straight in again.",
+  "why": "Without wide turns nothing limits the number of loops.",
+  "note": "Small model: about times 1.36 per loop, for ever.",
+  "needs": ["border-zone"],
+  "rules": [
+   {"form": "kick", "tag": "border", "when": ["enter:border", "leave:border"], "axis": "exit", "keep": "if([since:enter:border] < 0.001, 1.4, 1 / 1.4)"},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "720 deg"}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 1, "set": {"rate": "600 deg"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 0, "set": {"keep": "if([since:enter:border] < 0.001, 1.4, 1 / 1.5)"}, "why": "Maybe the way out simply takes too little."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [10,5,0], "size": [20,10,4000], "zone": true, "tags": ["border"], "exit": {"at": [0,0,0], "yaw": -90}}], "spawn": [-8,0.001,0]}, "start": {"speed": 10, "yaw": -90}, "seconds": 12, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"vec": [1,0,0]}, "until": "in:border"}, {"hold": ["jump", "forward"], "view": {"vec": [0.342,0,-0.9397]}, "until": "!in:border"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-90 deg"}, "until": "[since:leave:border] > 0.25"}, {"hold": ["jump", "forward"], "view": {"vec": [-1,0,0]}, "until": "in:border"}, {"hold": ["jump", "forward"], "view": {"vec": [-0.342,0,-0.9397]}, "until": "!in:border"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "[since:leave:border] > 0.25"}], "loop": 0}, "expect": [24,36], "control": {"rule": 0, "set": {"keep": 1}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "polarity-flip",
+  "name": "Polarity flip",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://raw.githubusercontent.com/DebasmitaBose0/ArcadeVerse/main/games/magnetic-drift_babin/index.html", "https://github.com/DebasmitaBose0/ArcadeVerse/pull/2020"],
+  "plain": "Magnets pull you in. Press Use and for half a second they push you away instead.",
+  "how": "Run close past a magnet and press Use at the moment you pass it.",
+  "why": "The pull speeds you up on the way in. If it stayed a pull, it would take all of that back on the way out.",
+  "note": "Closest known: Magnetic Drift, a browser racer whose ships switch from pull to push past a magnet. The faster you are, the less a magnet adds. It uses the hook point, so it does not mix with ropes.",
+  "needs": ["magnet-post"],
+  "rules": [
+   {"form": "spring", "tag": "find magnet", "slot": "timers", "target": "path", "letsGoAt": 12, "strength": 1e-9},
+   {"form": "spring", "tag": "magnet", "if": ["anchored", "[distance] < 12"], "target": "anchor", "direction": {"of": "anchor", "flat": true}, "stiffness": "if([since:press:use] < 0.5, -60, 60)", "power": -2}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"power": -1.8}, "why": "Maybe the exact law of the pull matters."},
+   {"rule": 0, "set": {"letsGoAt": 8}, "why": "Maybe it is only how far the magnet reaches."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"shape": "rail", "at": [1.5,1.5,-10], "path": [[0,0,0],[0,0.02,0]], "tags": ["magnet post"]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 2.6, "hands": {"steps": [{"hold": ["jump"], "when": [{"if": "([along anchor] < 0) * ([time] > 0.5) > 0", "hold": ["use"]}]}]}, "expect": [16,22], "control": {"rule": 1, "set": {"stiffness": 60}, "expect": [null,10.6]}}
+ },
+ {
+  "id": "polarity-flip-wild",
+  "name": "Polarity flip (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "polarity-flip",
+  "idea": true,
+  "sources": [],
+  "plain": "Magnets four times as strong, and they push for as long as you hold Use.",
+  "how": "Let the magnet pull you in, then hold Use as you pass it.",
+  "why": "You are always pulled in and always pushed out. Nothing is ever taken back.",
+  "needs": ["magnet-post"],
+  "rules": [
+   {"form": "spring", "tag": "find magnet", "slot": "timers", "target": "path", "letsGoAt": 12, "strength": 1e-9},
+   {"form": "spring", "tag": "magnet", "if": ["anchored", "[distance] < 12"], "target": "anchor", "direction": {"of": "anchor", "flat": true}, "stiffness": "if([key:use], -240, 240)", "power": -2}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"power": -1.8}, "why": "Maybe the exact law of the pull matters."},
+   {"rule": 0, "set": {"letsGoAt": 8}, "why": "Maybe it is only how far the magnet reaches."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"shape": "rail", "at": [2,1.5,-10], "path": [[0,0,0],[0,0.02,0]], "tags": ["magnet post"]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 2, "hands": {"steps": [{"hold": ["jump"], "when": [{"if": "([along anchor] < 0) * ([time] > 0.3) > 0", "hold": ["use"]}]}]}, "expect": [30,60], "control": {"rule": 1, "set": {"stiffness": 240}, "expect": [null,11.5]}}
+ },
+ {
+  "id": "light-and-heavy",
+  "name": "Light and heavy",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://www.macworld.com/article/212903/tiny_wings.html", "https://pcgamer.com/exo-one-is-a-thrilling-flight-through-vast-interplanetary-skateparks"],
+  "plain": "Hold Use to be heavy, let go to be light.",
+  "how": "Be heavy while you go downhill and light while you go uphill. Switch exactly at the bottom.",
+  "why": "Heavy, the hill gives you more speed than it takes back when you are light.",
+  "note": "Small model, twice the weight downhill: times 1.41 per dip. Switching 0.2 s late gives 8% less, 0.3 s late 18% less. Known from Tiny Wings and Exo One.",
+  "replaces": {"gravity": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["[standing] * ([slope] > 0.9999) < 1"], "measure": "down", "push": "down", "baseBelow": "if([key:use], 30, 15)"}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "if([key:use], 33, 16.5)"}, "why": "Maybe it is the strong gravity, not the difference."},
+   {"rule": 0, "set": {"slot": ["before move"], "strength": 1}, "why": "Maybe it is only how gravity is split over the tick."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"shape": "halfpipe", "at": [0,10,0], "radius": 10, "size": [20,10,60], "steps": 192, "tags": ["pipe"], "friction": 0}], "spawn": [0,0.03,0]}, "start": {"speed": 5, "yaw": -90}, "seconds": 5, "hands": {"steps": [{"when": [{"if": "[up speed] < -0.02", "hold": ["use"]}]}]}, "read": "speed", "take": "most", "expect": [9,10.2], "control": {"rule": 0, "set": {"baseBelow": 20}, "expect": [null,5.3]}}
+ },
+ {
+  "id": "light-and-heavy-wild",
+  "name": "Light and heavy (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "light-and-heavy",
+  "idea": true,
+  "sources": [],
+  "plain": "Five times as heavy downhill as uphill.",
+  "how": "Hold Use downhill, let go uphill.",
+  "why": "Every dip gives back five times the height.",
+  "note": "Small model: times 2.2 per dip.",
+  "replaces": {"gravity": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["[standing] * ([slope] > 0.9999) < 1"], "measure": "down", "push": "down", "baseBelow": "if([key:use], 45, 9)"}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "if([key:use], 50, 10)"}, "why": "Maybe it is the strong gravity, not the difference."},
+   {"rule": 0, "set": {"slot": ["before move"], "strength": 1}, "why": "Maybe it is only how gravity is split over the tick."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"shape": "halfpipe", "at": [0,10,0], "radius": 10, "size": [20,10,60], "steps": 192, "tags": ["pipe"], "friction": 0}], "spawn": [0,0.03,0]}, "start": {"speed": 3, "yaw": -90}, "seconds": 5.2, "hands": {"steps": [{"when": [{"if": "[up speed] < -0.02", "hold": ["use"]}]}]}, "read": "speed", "take": "most", "expect": [12,15.2], "control": {"rule": 0, "set": {"baseBelow": 20}, "expect": [null,3.3]}}
+ },
+ {
+  "id": "wind-layer-loops",
+  "name": "Wind-layer loops",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://www.ikarus.net/downloads/manuals/RC8_manual_en_web.pdf", "https://www.rc-airplane-world.com/dynamic-soaring", "https://news.mit.edu/2017/engineers-identify-key-albatross-marathon-flight-1011"],
+  "plain": "Wind blows on one side of a line and not on the other. In the wind you are carried by it, but your turns cost no speed on either side.",
+  "how": "Cross into the wind against it, turn right round, cross back with it. Turn round in the still air and do it again.",
+  "why": "You enter with the wind against you, turn, and leave with the wind behind you. Each loop pays up to twice the speed of the wind.",
+  "note": "Small model, wind 8 m/s: +12 per loop when you cross 40 degrees off the line; without wind nothing. The faster you are, the wider the loops. Real albatrosses and model gliders do this; the simulator Aerofly RC8 has it too.",
+  "needs": ["breeze-layer"],
+  "rules": [
+   {"form": "kick", "tag": "breeze", "when": ["enter:breeze", "leave:breeze"], "axis": "exit", "add": "if([since:enter:breeze] < 0.001, -8, 8)"},
+   {"form": "carry", "tag": "breeze", "if": ["in:breeze"], "giver": "zone", "sideways": 1},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "40 / max(1, [flat speed])"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"sideways": 0.8}, "why": "Maybe being carried along is what adds the speed."},
+   {"rule": 2, "set": {"rate": "50 / max(1, [flat speed])"}, "why": "Maybe the turning itself adds the speed."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [1000,10,0], "size": [2000,20,4000], "zone": true, "tags": ["breeze"], "flow": {"dir": [0,0,-1], "speed": 8}, "exit": {"at": [0,0,0], "yaw": 0}}], "spawn": [-3,0.001,0]}, "start": {"speed": 12, "yaw": -140}, "seconds": 10, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"vec": [0.6428,0,0.766]}, "until": "in:breeze"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "min([since:leave:breeze], [since:enter:breeze]) > 0.0425 * [flat speed]"}, {"hold": ["jump", "forward"], "view": {"vec": [-0.6428,0,-0.766]}, "until": "!in:breeze"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "min([since:leave:breeze], [since:enter:breeze]) > 0.0425 * [flat speed]"}], "loop": 0}, "expect": [30,40], "control": {"rule": 0, "set": {"add": 0}, "expect": [null,12.5]}}
+ },
+ {
+  "id": "wind-layer-loops-wild",
+  "name": "Wind-layer loops (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "wind-layer-loops",
+  "idea": true,
+  "sources": [],
+  "plain": "Wind-layer loops with free turning: the loops stay small at any speed.",
+  "how": "In against the wind, turn round, out with the wind, turn round, and again.",
+  "why": "Each small loop pays the same, and nothing slows you down.",
+  "note": "Small model: about +14 m/s per second.",
+  "needs": ["breeze-layer"],
+  "rules": [
+   {"form": "kick", "tag": "breeze", "when": ["enter:breeze", "leave:breeze"], "axis": "exit", "add": "if([since:enter:breeze] < 0.001, -8, 8)"},
+   {"form": "carry", "tag": "breeze", "if": ["in:breeze"], "giver": "zone", "sideways": 1},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "720 deg"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"sideways": 0.8}, "why": "Maybe being carried along is what adds the speed."},
+   {"rule": 2, "set": {"rate": "600 deg"}, "why": "Maybe the turning itself adds the speed."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [1000,10,0], "size": [2000,20,4000], "zone": true, "tags": ["breeze"], "flow": {"dir": [0,0,-1], "speed": 8}, "exit": {"at": [0,0,0], "yaw": 0}}], "spawn": [-3,0.001,0]}, "start": {"speed": 12, "yaw": -150}, "seconds": 6, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"vec": [0.5,0,0.866]}, "until": "in:breeze"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "[since:enter:breeze] > 0.15"}, {"hold": ["jump", "forward"], "view": {"vec": [-0.5,0,-0.866]}, "until": "!in:breeze"}, {"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "90 deg"}, "until": "[since:leave:breeze] > 0.15"}], "loop": 0}, "take": "most", "expect": [60,100], "control": {"rule": 0, "set": {"add": 0}, "expect": [null,12.5]}}
+ },
+ {
+  "id": "half-pipe-pump",
+  "name": "Half-pipe pump",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://allthings.how/learn-to-pump-in-skate-crucial-settings-inputs-timing-and-fixes/", "https://arxiv.org/html/2312.17671v1"],
+  "plain": "On a board in a pipe: hold Alt to squat, let go to stand up. Standing up brings your weight closer to the middle of the curve and speeds you up; squatting slows you down.",
+  "how": "Squat at the top, where you are slow. Stand up at the lowest point, where you are fast.",
+  "why": "Both change your speed by the same share. A share of a high speed is worth more than a share of a low one.",
+  "note": "Hand calculation for a 4 m pipe and half a metre of squat: times 1.14 per pass at the bottom, minus a few percent because the pipe is made of short straight pieces. Known from skate. and from real half-pipes. In the full simulation an upright body loses a little at the bottom and can catch on a seam: 6.0 to 7.8 m/s from twelve starting points, 7.0 on average, 6.0 without pumping.",
+  "needs": ["half-pipe"],
+  "replaces": {"gravity": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["[standing] * ([slope] > 0.9999) < 1"], "measure": "down", "push": "down", "baseBelow": 20},
+   {"form": "kick", "tag": "pump", "when": ["press:alt", "release:alt"], "if": ["in:pipe"], "axis": "motion", "keep": "if([key:alt], 3.5 / 4, 4 / 3.5)"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 22}, "why": "Maybe it is the gravity of the pipe."},
+   {"rule": 1, "set": {"cooldown": 0.3}, "why": "Maybe it is only how often you squat."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"shape": "halfpipe", "at": [0,4,0], "radius": 4, "size": [8,4,60], "steps": 96, "tags": ["pipe"], "friction": 0}], "spawn": [0,0.03,0]}, "start": {"speed": 6, "yaw": -90}, "seconds": 4.6, "hands": {"steps": [{"when": [{"if": "[up speed] < -0.02", "hold": ["alt"]}]}]}, "read": "speed", "take": "most", "expect": [7.3,9], "control": {"rule": 1, "set": {"keep": 1}, "expect": [null,6.2]}}
+ },
+ {
+  "id": "half-pipe-pump-wild",
+  "name": "Half-pipe pump (wild)",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "variantOf": "half-pipe-pump",
+  "idea": true,
+  "sources": [],
+  "plain": "Here squatting costs nothing, and the game does not check that you ride through the curve. Pump on the flat bottom as fast as you can press.",
+  "how": "Roll along the bottom of the pipe and tap Alt again and again.",
+  "why": "Every time you stand up you gain a share of your speed, and squatting never takes it back.",
+  "note": "Hand calculation: times 1.14 per press, for ever.",
+  "needs": ["half-pipe"],
+  "replaces": {"gravity": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["[standing] * ([slope] > 0.9999) < 1"], "measure": "down", "push": "down", "baseBelow": 20},
+   {"form": "kick", "tag": "pump", "when": "release:alt", "if": ["in:pipe"], "axis": "motion", "keep": "4 / 3.5"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 22}, "why": "Maybe it is the gravity of the pipe."},
+   {"rule": 1, "set": {"cooldown": 0.2}, "why": "Maybe it is only how often you squat."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"shape": "halfpipe", "at": [0,4,0], "radius": 4, "size": [8,4,60], "steps": 96, "tags": ["pipe"], "friction": 0}], "spawn": [0,0.03,0]}, "start": {"speed": 6}, "seconds": 2, "hands": {"steps": [{"tap": ["alt"], "tapEvery": 15}]}, "expect": [16.5,17.6], "control": {"rule": 1, "set": {"keep": 1}, "expect": [null,6.2]}}
+ },
+ {
+  "id": "tailwind-turn",
+  "name": "Tailwind turn",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://ruk.usc.edu/bio/udwadia/papers/Time%20delay%20control%202007.pdf", "https://ar5iv.labs.arxiv.org/html/2004.05225"],
+  "plain": "The air brakes you, but half a second too late: it pushes against where you were going then.",
+  "how": "Hop and turn in circles, about one full turn per second. Half a turn after each moment, the old brake pushes you forward.",
+  "why": "The brake points against your old direction. After half a turn that is your new direction.",
+  "note": "Small model, 10 m/s, 2 seconds: 0.4 straight ahead, 13 at half a turn per second, 30 at one full turn. Needs very sharp turning: try it with a rope, a banked wall or the speed parcel. Closest known: shake dampers in buildings that react too late and make the shaking worse; no game found.",
+  "rules": [
+   {"form": "pull", "tag": "late drag", "slot": "force", "if": ["!standing"], "measure": {"past": "travel", "ago": 0.5}, "limit": "-none", "baseAbove": "1 * past([flat speed], 0.5)", "verticalChanges": 0},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "360 deg"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 1, "set": {"rate": "300 deg"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 0, "set": {"baseAbove": "0.7 * past([flat speed], 0.5)"}, "why": "Maybe it is only how strong the brake is."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 2, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-20 deg"}}]}, "expect": [26,34], "control": {"rule": 0, "set": {"measure": "travel", "baseAbove": "1 * [flat speed]"}, "expect": [null,7.5]}}
+ },
+ {
+  "id": "blind-spot-circle",
+  "name": "Blind spot circle",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://pkmngotrading.com/wiki/Eggs", "https://devforum.roblox.com/t/help-with-walkspeed-anti-cheat/976945"],
+  "plain": "The speed limit of 10 m/s does not look at your speed. It looks at how far you are from where you were one second ago.",
+  "how": "Hop in circles that take one second each. You come back to where you were, so the limit sees nothing while you speed up. Then burst out straight.",
+  "why": "A distance between two points does not know about the detour between them.",
+  "note": "Small model: 50 m/s after two circles. Circles of 1.2 seconds already give the trick away. Going straight, the limit catches you after 0.2 to 0.45 seconds. Closest known: Pokemon GO measures walked distance this way.",
+  "rules": [
+   {"form": "pull", "tag": "engine", "if": ["keys pressed"], "measure": "keys", "baseBelow": 20, "verticalChanges": 0},
+   {"form": "pull", "tag": "distance limit", "slot": "end", "if": ["sqrt(mean([along facing], 1)^2 + mean([along side], 1)^2) > 10"], "measure": "flat", "limit": 10, "baseAbove": "none", "verticalChanges": 0},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "360 deg"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"rate": "375 deg"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 0, "set": {"baseBelow": 25}, "why": "Maybe it is just a strong push."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 2.15, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "-10 deg"}, "for": 2}, {"hold": ["jump", "forward"], "view": "travel"}]}, "expect": [46,54], "control": {"rule": 1, "set": {"if": ["[flat speed] > 10"]}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "overwind",
+  "name": "Overwind",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://gta.wiki/w/Stunting", "https://github.com/VDrift/vdrift/blob/master/docs/Drift_scoring.md"],
+  "plain": "You are paid for every degree you spin in the air, when you land: 5 m/s for each quarter turn. The counter never starts again at a full turn.",
+  "how": "Jump and spin your view the same way as fast as you can until you land. Look where you want to go.",
+  "why": "After five spins you look where you started, but the counter says 1800 degrees.",
+  "note": "Hand calculation: five spins pay 100 m/s. A counter that only knows angles up to half a turn pays nothing for full spins. Closest known: the stunt money of GTA, which pays per degree without a highest value.",
+  "rules": [
+   {"form": "memory", "tag": "winding", "if": ["!standing"], "name": "winding", "smallest": "-none", "add": "[turn rate] * [dt] / 1.5708"},
+   {"form": "kick", "tag": "winding", "when": "land", "axis": "view", "add": "5 * abs([mem:winding])"},
+   {"form": "memory", "tag": "winding", "when": "land", "name": "winding", "set": 0}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"axis": "travel"}, "why": "Maybe the direction of the push matters."},
+   {"rule": 0, "set": {"if": ["[air time] > 0.05"]}, "why": "Maybe it is the first moment of the jump."}
+  ],
+  "demo": {"on": "base", "seconds": 0.72, "hands": {"steps": [{"hold": ["jump"], "turn": 0.15, "for": 0.66}, {}]}, "take": "most", "expect": [36,41], "control": {"rule": 0, "set": {"smallest": -2, "largest": 2, "beyond": "wrap"}, "expect": [null,6]}}
+ },
+ {
+  "id": "full-buffer",
+  "name": "Full buffer",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://steamcommunity.com/app/3164500/discussions/3/830459135855215166/", "https://schedule-1.fandom.com/wiki/Glitches"],
+  "plain": "Every jump press in the air is saved up. When you land, all of them fire at once.",
+  "how": "Jump, hammer the jump key in the air, land.",
+  "why": "Remembering one early press is a kindness many games do. Here the list has no end, and the speeds add up.",
+  "note": "Hand calculation: five presses are five times the jump speed, so 25 times the height: 29 m. Closest known: Schedule I, where jump presses under a low ceiling pile up.",
+  "rules": [
+   {"form": "memory", "tag": "jump list", "when": "press:jump", "if": ["!standing"], "name": "saved jumps", "add": 1, "largest": "none"},
+   {"form": "kick", "tag": "jump list", "when": "land", "if": ["[mem:saved jumps] > 0"], "axis": "up", "keep": 0, "add": "6.8 * [mem:saved jumps]", "then": ["jump"]},
+   {"form": "memory", "tag": "jump list", "when": "jump", "name": "saved jumps", "set": 0}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 1, "set": {"keep": 0.2}, "why": "Maybe the fall speed is turned round."},
+   {"rule": 0, "set": {"if": ["[air time] > 0.1"]}, "why": "Maybe it is the very first presses."}
+  ],
+  "demo": {"on": "base", "seconds": 2.7, "hands": {"steps": [{"hold": ["jump"], "for": 0.05}, {"for": 0.02}, {"tap": ["jump"], "tapEvery": 5, "for": 0.4}, {}]}, "read": "height", "take": "most", "expect": [27.5,30], "control": {"rule": 0, "set": {"largest": 1}, "expect": [null,1.4]}}
+ },
+ {
+  "id": "glue-whip",
+  "name": "Glue whip",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://devforum.roblox.com/t/calculon%E2%84%A2-episode-3-realistic-projectile-physics-using-exact-exponential-drag-integration-free-open-source-new-format-old/4597777", "https://github.com/gabeochoa/afterhours/pull/163"],
+  "plain": "Glue strips brake so hard that one step takes two and a half times your speed. You are thrown back faster than you came.",
+  "how": "Slide back and forth between two strips.",
+  "why": "The brake is worked out once per step and never asks whether you have already stopped.",
+  "note": "Hand calculation: times 1.5 per touch, 10 to 114 m/s in 1.4 seconds between strips 6 m apart. A weaker glue simply stops you. Closest known: a well-known mistake in game code, but nobody seems to use it as a move.",
+  "needs": ["glue-strip"],
+  "rules": [
+   {"form": "pull", "tag": "glue", "slot": "friction", "if": ["standing", "in:glue"], "measure": "flat", "limit": 0, "shareAbove": 2.5, "clock": "tick", "reach": 3, "verticalChanges": 0}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"slot": "end"}, "why": "Maybe it depends on when in the step the glue acts."},
+   {"rule": 0, "set": {"if": ["in:glue"]}, "why": "Maybe standing on it matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000], "tags": ["glass"], "friction": 0}, {"at": [6,0.5,0], "size": [6,1,400], "zone": true, "tags": ["glue"]}, {"at": [-6,0.5,0], "size": [6,1,400], "zone": true, "tags": ["glue"]}], "spawn": [0,0.001,0]}, "start": {"speed": 10, "yaw": -90}, "seconds": 1.42, "hands": {"steps": [{}]}, "expect": [110,175], "control": {"rule": 0, "set": {"shareAbove": 0.5}, "expect": [null,5]}}
+ },
+ {
+  "id": "tail-chase",
+  "name": "Tail chase",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://wiki.armagetronad.net/index.php/Building_Your_Skillset", "https://arxiv.org/abs/1307.6051"],
+  "plain": "You ride a board that leaves a trail. Your own fresh trail pushes you the way you went when you made it.",
+  "how": "Ride tight circles so that you are always on your own trail. The smaller the circle, the fresher the trail.",
+  "why": "The trail pays you with the speed you had, and with that you lay a faster trail.",
+  "note": "Small model after 6 seconds: 10 m/s straight ahead, 14 with a circle in two seconds, 28 with a circle per second. Needs very sharp turning: try it with a rope or a banked wall. Closest known: riding along walls in Armagetron.",
+  "replaces": {"friction": 0, "walk": 0},
+  "rules": [
+   {"form": "pull", "tag": "walk", "if": ["keys pressed"], "measure": "keys", "baseBelow": 10, "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "measure": "flat", "limit": 0, "shareAbove": 1, "verticalChanges": 0},
+   {"form": "carry", "tag": "trail", "giver": "trail", "as": "your speed", "remembered": 3, "sideways": 0.01, "capSideways": 25},
+   {"form": "turn", "tag": "steer", "if": ["keys pressed"], "toward": "keys", "rate": "360 deg"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 3, "set": {"rate": "330 deg"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 1, "set": {"shareAbove": 1.1}, "why": "Maybe the board just rolls too well."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 10}, "seconds": 6, "hands": {"steps": [{"hold": ["forward"], "view": {"of": "travel", "rotate": "-10 deg"}}]}, "expect": [23,33], "control": {"rule": 2, "set": {"sideways": 0}, "expect": [9,10.5]}}
+ },
+ {
+  "id": "average-limiter",
+  "name": "Average limiter",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "The speed limit of 10 m/s looks at the average of you and the balls you dropped in the last three seconds.",
+  "how": "Press Fire once a second to drop a ball. Balls that lie still pull the average down, so you may go faster.",
+  "why": "With three resting balls the four of you together may have 40 m/s, and all of it is yours.",
+  "note": "Hand calculation: 40 m/s with one ball per second, 10 without balls. Only resting balls are possible so far: the game cannot read the speed of a thrown thing. Closest known: nothing in one quick search.",
+  "rules": [
+   {"form": "pull", "tag": "engine", "if": ["keys pressed"], "measure": "keys", "baseBelow": 15, "verticalChanges": 0},
+   {"form": "memory", "tag": "litter", "when": "press:fire", "name": "litter", "add": 1, "then": ["throw:ball"]},
+   {"form": "memory", "tag": "litter", "when": "press:fire", "delay": 3, "name": "litter", "add": -1},
+   {"form": "pull", "tag": "average limit", "slot": "end", "measure": "flat", "limit": "10 * ([mem:litter] + 1)", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "things": {"ball": {"speed": 0, "inherits": 0, "gravity": 20, "bounce": 0, "goesOff": [], "most": 30, "look": "ball"}},
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 20}, "why": "Maybe it is just a strong push."},
+   {"rule": 3, "set": {"slot": "accelerate"}, "why": "Maybe it depends on when in the step the limit looks."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 6, "hands": {"steps": [{"hold": ["jump", "forward"], "tap": ["fire"], "tapEvery": 60}]}, "expect": [38,41], "control": {"rule": 3, "set": {"limit": 10}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "body-swap-pump",
+  "name": "Body swap pump",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://itch.io/jam/gmtk-2024/rate/2907398"],
+  "plain": "Press Swap to change between a heavy and a light body. Into the light one you keep your momentum, so you get faster. Into the heavy one you simply keep your speed.",
+  "how": "Swap as often as you can.",
+  "why": "Each way sounds fair on its own. Together they pay the weight ratio on every round trip.",
+  "note": "Hand calculation, weight ratio 1.5: 5, 7.5, 11.3, 16.9 m/s. If the way back kept your momentum too, nothing would be gained. Closest known: Constructed to Climb, a jam game with size change.",
+  "rules": [
+   {"form": "kick", "tag": "body swap", "when": "press:swap", "axis": "travel", "keep": "if([mem:light body], 1, 1.5)"},
+   {"form": "memory", "tag": "body swap", "when": "press:swap", "name": "light body", "set": "1 - [mem:light body]"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"axis": "motion"}, "why": "Maybe the up and down speed plays a part."},
+   {"rule": 0, "set": {"cooldown": 0.1}, "why": "Maybe it is only how often you swap."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 5}, "seconds": 1.6, "hands": {"steps": [{"hold": ["jump"], "tap": ["swap"], "tapEvery": 15, "for": 1.48}, {"hold": ["jump"]}]}, "expect": [16.5,17.2], "control": {"rule": 0, "set": {"keep": "if([mem:light body], 1 / 1.5, 1.5)"}, "expect": [null,5.2]}}
+ },
+ {
+  "id": "reel-pump",
+  "name": "Reel pump",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://en.wikipedia.org/wiki/Kiiking", "https://steamcommunity.com/app/217200/discussions/0/487876568220777003/"],
+  "plain": "Hook on with Use. Hold Alt to pull the rope in by two metres: you spin faster, like a skater who pulls in the arms. Letting the rope out again costs nothing.",
+  "how": "Swing round the hook on something smooth. Pull in, let out, pull in, let out.",
+  "why": "Honestly, letting out would slow you down by exactly what pulling in gave you. Here that half is missing.",
+  "note": "Small model, 10 to 8 m: times 1.25 per round trip, 10 to 19.5 m/s after three. The honest rope stays at 10. Closest known: the ropes of Worms, and kiiking, a real swing sport.",
+  "rules": [
+   {"form": "place", "tag": "rope", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 40},
+   {"form": "place", "tag": "rope", "when": "release:use", "what": "anchor", "to": "nowhere"},
+   {"form": "spring", "tag": "rope", "if": ["anchored"], "target": "anchor", "direction": {"of": "anchor", "flat": true}, "acts": "too far", "rest": "if([key:alt], 8, 10)", "stiffness": 1000, "damping": 60},
+   {"form": "kick", "tag": "reel", "when": "release:alt", "if": ["anchored"], "axis": "travel", "keep": "10 / 8"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 2, "set": {"stiffness": 1400}, "why": "Maybe the stretchy rope adds the speed."},
+   {"rule": 2, "set": {"damping": 50}, "why": "Maybe the rope just loses less than it should."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000], "tags": ["glass"], "friction": 0}, {"at": [10.05,2.5,0], "size": [0.1,5,0.1], "tags": ["post"]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 3.5, "hands": {"steps": [{"hold": ["use"], "view": {"vec": [1,0,0]}, "for": 0.05}, {"hold": ["use", "alt"], "for": 0.5}, {"hold": ["use"], "for": 0.5}, {"hold": ["use", "alt"], "for": 0.5}, {"hold": ["use"], "for": 0.5}, {"hold": ["use", "alt"], "for": 0.5}, {"hold": ["use"], "for": 0.5}, {"hold": ["use"]}]}, "expect": [18,21], "control": {"rule": 3, "set": {"keep": 1}, "expect": [9,10.6]}}
+ },
+ {
+  "id": "pebble-springboard",
+  "name": "Pebble springboard",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://athomicbomb.itch.io/vector", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3827250/"],
+  "plain": "The pad remembers how fast the last thing hit it and throws the next guest up with that speed. It never asks how heavy things are.",
+  "how": "Shoot a pebble at the pad with Fire, then step on it.",
+  "why": "A pebble at 40 m/s carries almost no momentum, but the pad only stores the speed.",
+  "note": "Hand calculation: 40 m/s up, so 40 m high. Shared fairly by weight it would lift you a tenth of a millimetre. So far every surface you hit near you charges the pad, because the game cannot tell what a thrown thing hit. Closest known: trampoline double bounces.",
+  "needs": ["spring-pad"],
+  "rules": [
+   {"form": "memory", "tag": "pebble", "when": "press:fire", "name": "pebbles", "add": 1, "then": ["throw:pebble"]},
+   {"form": "kick", "tag": "spring pad", "when": "enter:spring pad", "axis": "up", "keep": 0, "add": "[mem:pad speed]"},
+   {"form": "memory", "tag": "spring pad", "when": "enter:spring pad", "name": "pad speed", "set": 0}
+  ],
+  "things": {"pebble": {"speed": 40, "inherits": 0, "gravity": 0, "reach": 30, "most": 5, "size": 0.1, "look": "ball", "rules": [{"form": "memory", "name": "pad speed", "set": 40}]}},
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"slot": "end"}, "why": "Maybe it depends on when in the step the pad acts."},
+   {"rule": 1, "set": {"keep": 0.5}, "why": "Maybe your own fall speed comes back."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,0.05,-5], "size": [2,0.1,2], "tags": ["spring pad"]}], "spawn": [0,0.001,0]}, "seconds": 3.4, "hands": {"steps": [{"pitch": "-17 deg", "hold": ["fire"], "for": 0.2}, {"hold": ["forward"], "until": "[height] > 0.5"}, {}]}, "read": "height", "take": "most", "expect": [38,41], "control": {"rule": "pebble.0", "set": {"set": "40 * 0.1 / 80"}, "expect": [null,1]}}
+ },
+ {
+  "id": "flyby-sling",
+  "name": "Flyby sling",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "Fire throws a magnet that pulls you when it is near. If it comes towards you, it whips you round and you leave faster.",
+  "how": "Throw the magnet at a wall ahead of you so that it comes back, and run past it about three metres to the side.",
+  "why": "Seen from the magnet you only change direction. Seen from the ground, part of its motion is now yours. A magnet that stands still gives back exactly what it takes.",
+  "note": "Small model: 12 to 23 m/s three metres beside an oncoming magnet at 12 m/s; a standing magnet leaves you at 12. Space probes do this at planets. No game with it turned up in one quick search. It uses the hook point, so it does not mix with ropes.",
+  "rules": [
+   {"form": "memory", "tag": "magnet", "when": "press:fire", "name": "magnets", "add": 1, "cooldown": 4, "then": ["throw:magnet", "x:magnet"]},
+   {"form": "place", "tag": "magnet", "slot": "timers", "if": ["[since:x:magnet] < 8"], "what": "anchor", "to": "thrown"},
+   {"form": "spring", "tag": "magnet", "if": ["anchored", "[since:x:magnet] > 1", "[distance] < 15"], "target": "anchor", "direction": {"of": "anchor", "flat": true}, "stiffness": 1200, "power": -2}
+  ],
+  "things": {"magnet": {"speed": 36, "inherits": 0, "gravity": 0, "bounce": 0.3333, "goesOff": [], "most": 1, "look": "ball"}},
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 2, "set": {"power": -1.9}, "why": "Maybe the exact law of the pull matters."},
+   {"rule": 2, "set": {"if": ["anchored", "[since:x:magnet] > 1", "[distance] < 13"]}, "why": "Maybe it is only how far the magnet reaches."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [2,3,-60.5], "size": [2,6,1]}], "spawn": [0,0.001,0]}, "start": {"speed": 12}, "seconds": 4.9, "hands": {"steps": [{"hold": ["jump", "fire"], "view": {"vec": [0.9,0,-36]}, "for": 0.1}, {"hold": ["jump"]}]}, "expect": [18,25], "control": {"rule": 1, "set": {"every": 2.5}, "expect": [null,12.6]}}
+ },
+ {
+  "id": "wave-tiles",
+  "name": "Wave tiles",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "Hold Alt to land with springy legs. The floor rises and sinks in a wave, and a rising tile throws you higher than you fell.",
+  "how": "Steer in the air so that you land on a tile that is just rising.",
+  "why": "You bounce off the tile, not off the ground. A tile that comes up at you hits you like a racket.",
+  "note": "Small model, tiles that move 0.4 m up and down every 0.8 seconds, legs that keep 85%: 8, 12.6, 16.5 m/s after two good landings; still tiles only take. Closest known: a ball on a shaking table, a physics classic.",
+  "needs": ["bobbing-tile"],
+  "rules": [
+   {"form": "hit", "tag": "springy legs", "if": ["key:alt"], "where": "floor", "bounce": 1.85}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"bounce": 1.8}, "why": "Maybe it only works because the legs lose almost nothing."},
+   {"rule": 0, "set": {"lossAlong": 0.05}, "why": "Maybe the sideways slide matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [-4,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.75}}, {"at": [-3,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.625}}, {"at": [-2,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.5}}, {"at": [-1,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.375}}, {"at": [0,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.25}}, {"at": [1,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.125}}, {"at": [2,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0}}, {"at": [3,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.875}}, {"at": [4,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.75}}, {"at": [5,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.625}}, {"at": [6,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.5}}, {"at": [7,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.375}}, {"at": [8,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.25}}, {"at": [9,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.125}}, {"at": [10,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0}}, {"at": [11,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.875}}, {"at": [12,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.75}}, {"at": [13,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.625}}, {"at": [14,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.5}}, {"at": [15,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.375}}, {"at": [16,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.25}}, {"at": [17,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.125}}, {"at": [18,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0}}, {"at": [19,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.875}}, {"at": [20,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.75}}, {"at": [21,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.625}}, {"at": [22,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.5}}, {"at": [23,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.375}}, {"at": [24,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.25}}, {"at": [25,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.125}}, {"at": [26,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0}}, {"at": [27,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.875}}, {"at": [28,-0.9,0], "size": [1,1,20], "tags": ["wave"], "motion": {"by": [0,0.8,0], "every": 0.8, "shape": "sine", "phase": 0.75}}], "spawn": [0,0.03,0]}, "start": {"speed": 4, "up": -8, "yaw": -90}, "seconds": 1.7, "hands": {"steps": [{"hold": ["alt"]}]}, "read": "up speed", "take": "most", "expect": [15,17.5], "control": {"rule": 0, "set": {"bounce": 1}, "expect": [null,5]}}
+ },
+ {
+  "id": "folded-rope",
+  "name": "Folded rope",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://en.wikipedia.org/wiki/Swing_(seat)"],
+  "plain": "Use ties a heavy rope to the spot where you are; it lies folded beside you. Run away from that spot and the rope pulls you faster and faster, until it snaps tight.",
+  "how": "Press Use, run straight away, and let go just before 30 metres.",
+  "why": "Less and less of the rope is still moving, but the energy stays. What is left of the moving rope, and you, must get faster. A whip cracks for the same reason.",
+  "note": "Hand calculation from energy for you (80 kg) and 30 m of rope at 20 kg per metre: 10 to 21 m/s at the very end, 19.5 two metres early; 9.4 if it snaps tight. An outside test of the idea gave 18.6 at best. A light rope does nothing. Closest known: whips and falling chains, no game found.",
+  "rules": [
+   {"form": "place", "tag": "rope", "when": "press:use", "what": "anchor", "to": "here", "offset": ["up",0.9]},
+   {"form": "memory", "tag": "rope", "when": "press:use", "name": "rope speed", "set": "[flat speed]"},
+   {"form": "pull", "tag": "rope", "slot": "force", "if": ["anchored", "key:use"], "measure": "flat", "limit": "if([distance] < 30, [mem:rope speed] * sqrt((80 + 15 * 20) / (80 + 0.5 * 20 * (30 - [distance]))), 0.94 * [mem:rope speed])", "baseBelow": "none", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "place", "tag": "rope", "when": "release:use", "what": "anchor", "to": "nowhere"}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 2, "set": {"slot": "end"}, "why": "Maybe it depends on when in the step the rope pulls."},
+   {"rule": 1, "set": {"set": "[speed]"}, "why": "Maybe the up and down speed counts as well."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 2.8, "hands": {"steps": [{"hold": ["jump", "use"], "until": "[distance] > 29.2"}, {"hold": ["jump"]}]}, "expect": [19.5,21.8], "control": {"rule": 2, "set": {"limit": "if([distance] < 30, [mem:rope speed] * sqrt((80 + 15 * 0.2) / (80 + 0.5 * 0.2 * (30 - [distance]))), 0.94 * [mem:rope speed])"}, "expect": [null,10.4]}}
+ },
+ {
+  "id": "sail",
+  "name": "Sail",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://en.wikipedia.org/wiki/High-performance_sailing", "https://bbgames-it.itch.io/regatta/devlog/1667074/regatta-game-revolution"],
+  "plain": "On smooth ice you carry a sail and wear skates. Straight before the wind you only reach its speed. Across the wind you go several times faster.",
+  "how": "Look across the wind and let the sail pull. Do not run with the wind.",
+  "why": "Your own motion makes a new wind from ahead, and the sail turns that into more pull. The skates keep you from sliding sideways.",
+  "note": "Hand calculation with a sail and skates that lift four times as well as they drag: 4 times the wind across it, 1 time before it. Real ice boats do this; the free game Regatta! has it for boats.",
+  "needs": ["breeze-layer", "slick"],
+  "rules": [
+   {"form": "pull", "tag": "sail", "if": ["in:breeze"], "measure": "facing", "limit": "8 * ([along exit] / max(0.1, [flat speed]) + 4 * sqrt(max(0, 1 - ([along exit] / max(0.1, [flat speed]))^2)))", "shareBelow": 0.3, "shareAbove": 0.3},
+   {"form": "pull", "tag": "skates", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "shareAbove": 8, "shareBelow": 8}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 1, "set": {"shareAbove": 12, "shareBelow": 12}, "why": "Maybe it is only the grip of the skates."},
+   {"rule": 0, "set": {"shareBelow": 0.4, "shareAbove": 0.4}, "why": "Maybe it is just a strong pull."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000], "tags": ["glass"], "friction": 0}, {"at": [0,10,0], "size": [4000,20,4000], "zone": true, "tags": ["breeze"], "flow": {"dir": [1,0,0], "speed": 8}, "exit": {"at": [0,0,0], "yaw": -90}}], "spawn": [0,0.001,0]}, "start": {"speed": 2}, "seconds": 12, "hands": {"steps": [{}]}, "expect": [28,33], "control": {"rule": 0, "set": {"limit": "8 * ([along exit] / max(0.1, [flat speed]) + 0 * sqrt(max(0, 1 - ([along exit] / max(0.1, [flat speed]))^2)))"}, "expect": [null,2]}}
+ },
+ {
+  "id": "ballast-glide",
+  "name": "Ballast glide",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://en.wikipedia.org/wiki/Underwater_glider", "https://spectrum.ieee.org/no-propeller-no-problem-this-blimp-flies-on-buoyancy-alone"],
+  "plain": "You float. Hold Space to become light and rise, hold C to become heavy and sink. Your fins turn both into forward speed.",
+  "how": "Sink with your nose down, then switch: rise with your nose up. Fly like a wave.",
+  "why": "There is no engine. The fins only let you move along your nose, so going up or down also means going forward.",
+  "note": "Small model, nose 35 degrees down or up, 2 seconds each: 10 m/s forward with 6 m/s2 of weight or lift, 15 with 12, and none without fins. Real underwater gliders cross oceans this way; no game found.",
+  "replaces": {"gravity": 0, "air": 0, "air cap": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity", "slot": "before move", "measure": "up", "baseBelow": "6 * ([key:jump] - [key:crouch])"},
+   {"form": "turn", "tag": "fins", "if": ["!standing"], "toward": "view", "rate": 6, "vertical": true},
+   {"form": "pull", "tag": "fins", "slot": "force", "if": ["!standing"], "measure": "speed", "limit": 0, "drag": 0.02}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 2, "set": {"drag": 0.015}, "why": "Maybe the air just brakes too little."},
+   {"rule": 1, "set": {"rate": 5}, "why": "Maybe it is only how fast the fins bite."}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 12, "hands": {"steps": [{"hold": ["crouch"], "pitch": "-35 deg", "for": 2}, {"hold": ["jump"], "pitch": "35 deg", "for": 2}], "loop": 0}, "expect": [9.5,11.2], "control": {"rule": 1, "set": {"rate": 0}, "expect": [null,1]}}
+ },
+ {
+  "id": "speed-parcel",
+  "name": "Speed parcel",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://stickfigurestudios.itch.io/momentum", "https://user1987-yes.itch.io/momentum-manipulation"],
+  "plain": "Fire packs all your speed into a parcel that flies on without you. Catch it with Use and you have the speed back, in the direction the parcel flies now.",
+  "how": "Send the parcel round a corner or against a wall, take the short way, and catch it.",
+  "why": "The parcel keeps your speed safe while you stand, turn or climb.",
+  "note": "No speed is gained; it is a puzzle tool. Closest known: jam games in which you take speed from one object and give it to another.",
+  "rules": [
+   {"form": "memory", "tag": "parcel", "when": "press:fire", "name": "parcels", "add": 1, "cooldown": 0.5, "then": ["throw:parcel", "x:sent"]},
+   {"form": "kick", "tag": "parcel", "when": "x:sent", "axis": "motion", "keep": 0},
+   {"form": "place", "tag": "parcel", "slot": "timers", "if": ["[since:x:sent] < 60"], "what": "anchor", "to": "thrown"},
+   {"form": "place", "tag": "parcel", "when": "press:use", "if": ["anchored", "[distance] < 2"], "to": "thrown", "give": "take its speed", "uses": 1, "refill": ["x:sent"]}
+  ],
+  "things": {"parcel": {"speed": 0, "inherits": 1, "gravity": 0, "bounce": 1, "goesOff": [], "most": 1, "look": "crate"}},
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,-21.5], "size": [20,10,1]}], "spawn": [0,0.001,0]}, "start": {"speed": 20}, "seconds": 2.4, "hands": {"steps": [{"hold": ["fire"], "for": 0.1}, {"when": [{"if": "([distance] < 1.5) * ([time] > 1) > 0", "hold": ["use", "jump"]}]}]}, "expect": [19.5,20.5], "control": {"rule": 3, "set": {"give": "swap"}, "expect": [null,1]}}
+ },
+ {
+  "id": "telescopic-legs",
+  "name": "Telescopic legs",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://maxigames.io/game/stretch-legs/", "https://arxiv.org/html/2312.17671v1"],
+  "plain": "Alt shoots your legs out by 80 cm as you land and pushes you on.",
+  "how": "Press Alt just before you touch the ground, while you run where you want to go.",
+  "why": "The legs do a fixed amount of work. That is a big jump in speed when you are slow and a small one when you are fast.",
+  "note": "Hand calculation, 80 cm at 60 m/s2: 7 to 12 m/s, 10 to 14, 20 to 22.3. Closest known: Stretch Legs, a phone game with long legs.",
+  "rules": [
+   {"form": "kick", "tag": "legs", "when": "press:alt", "slot": "ground", "if": ["standing"], "early": 0.12, "cooldown": 0.7, "axis": "travel", "add": "sqrt([flat speed]^2 + 2 * 60 * 0.8) - [flat speed]"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe it is only how often you push."},
+   {"rule": 0, "set": {"early": 0.09}, "why": "Maybe the early press matters."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 1, "hands": {"steps": [{"hold": ["jump"], "for": 0.6}, {"hold": ["jump", "alt"], "for": 0.1}, {"hold": ["jump"]}]}, "expect": [13.8,14.1], "control": {"rule": 0, "set": {"add": 0}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "odometer",
+  "name": "Odometer",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://wiki.leagueoflegends.com/en-us/Fleet_Footwork"],
+  "plain": "There is an invisible mark every 20 metres of your way. Press Use within a metre of it and you get 2 m/s.",
+  "how": "Listen to the rhythm of the marks. The faster you go, the quicker they come and the shorter the moment to press.",
+  "why": "The reward counts metres, not seconds, so speed brings more rewards, which bring more speed.",
+  "note": "Small model with a little drag, after 60 seconds: 52 m/s if your presses are 20 ms off, 27 with 40 ms, 14 with 80 ms. Closest known: Fleet Footwork in League of Legends, which charges by distance.",
+  "rules": [
+   {"form": "kick", "tag": "odometer", "when": "press:use", "if": ["[travelled] > 10", "abs([travelled] - 20 * round([travelled] / 20)) < 1"], "axis": "travel", "add": 2, "cooldown": 0.2},
+   {"form": "pull", "tag": "air drag", "slot": "force", "measure": "flat", "limit": 0, "shareAbove": 0.05, "verticalChanges": 0}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"shareAbove": 0.04}, "why": "Maybe the drag is just too weak."},
+   {"rule": 0, "set": {"cooldown": 0.4}, "why": "Maybe it is only how often you may press."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 15, "hands": {"steps": [{"hold": ["jump"], "when": [{"if": "abs([travelled] - 20 * round([travelled] / 20)) < 0.4", "hold": ["use"]}]}]}, "expect": [18.5,22.5], "control": {"rule": 0, "set": {"add": 0}, "expect": [null,5.5]}}
+ },
+ {
+  "id": "same-hill-twice",
+  "name": "Same hill twice",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://tmnf.miraheze.org/wiki/Bugs", "https://theportalwiki.com/wiki/Flinging"],
+  "plain": "Alt remembers the place where you are. Use brings you back there, and you keep your speed.",
+  "how": "Remember the top of a slope. Slide down, go back just before the bottom, slide down again.",
+  "why": "The game gives you the height back but forgets to take the speed for it.",
+  "note": "Hand calculation, 9 m of height per run: 5, 20, 27, 33 m/s. If the recall also took your speed back, every run would end at 20. Known from TrackMania, where some respawns keep the speed.",
+  "rules": [
+   {"form": "place", "tag": "recall", "when": "press:alt", "what": "saved place", "to": "here"},
+   {"form": "place", "tag": "recall", "when": "press:use", "to": "saved", "keep": 1}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 1, "set": {"cooldown": 0.3}, "why": "Maybe it is only how often you go back."},
+   {"rule": 1, "set": {"offset": ["up",0.05]}, "why": "Maybe the short drop back onto the slope matters."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"shape": "wedge", "at": [0,5,0], "size": [8.39,10,40], "friction": 0}], "spawn": [3.4,9.6,0]}, "start": {"speed": 3.21, "up": -3.83, "yaw": 90}, "seconds": 2.1, "hands": {"steps": [{"hold": ["alt"], "for": 0.02}, {"until": "[height] < 0.8"}, {"hold": ["use"], "for": 0.02}, {"until": "[height] < 0.8"}, {"hold": ["use"], "for": 0.02}, {}]}, "read": "speed", "take": "most", "expect": [31,34], "control": {"rule": 1, "set": {"keep": 0}, "expect": [null,20.5]}}
+ },
+ {
+  "id": "moving-limit",
+  "name": "Moving limit",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": ["https://steamcommunity.com/app/3832030", "https://steamdb.info/patchnotes/27518391/"],
+  "plain": "The speed limit always sits 5% above the lowest speed of your last half second. It starts at 10 m/s.",
+  "how": "Never slow down. Every stumble drops the limit.",
+  "why": "Holding your speed moves the limit up, and the higher limit lets you hold more.",
+  "note": "Hand calculation: 10, 27, 70 m/s after 0, 10 and 20 seconds without a mistake; with no margin it stays at 10. Known: Boost Vector EX calls it max speed creep.",
+  "rules": [
+   {"form": "pull", "tag": "engine", "if": ["keys pressed"], "measure": "keys", "baseBelow": 15, "verticalChanges": 0},
+   {"form": "pull", "tag": "moving limit", "slot": "end", "measure": "flat", "limit": "max(10, 1.05 * low([flat speed], 0.5))", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 20}, "why": "Maybe it is just a strong push."},
+   {"rule": 1, "set": {"slot": "accelerate"}, "why": "Maybe it depends on when in the step the limit looks."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 10, "hands": {"steps": [{"hold": ["jump", "forward"]}]}, "expect": [25,28], "control": {"rule": 1, "set": {"limit": "max(10, low([flat speed], 0.5))"}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "overflow-hop",
+  "name": "Overflow hop",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "Speed above 8 m/s is not taken away when you land. It is paid out in the direction the ground faces.",
+  "how": "Hop down slopes: the ground there faces forwards. Avoid landing on slopes that face you.",
+  "why": "The limit pushes along the ground instead of against your motion, so the shape of the ground decides where your extra speed goes.",
+  "note": "Small model from 10 m/s, 6 seconds down a 10 degree slope: 25 m/s, against at most 19.5 from the slope alone; on flat ground nothing, uphill a loss. A twist on the backwards hop of Half-Life 2, whose limit pushes along the view. No web search was done for the older ideas.",
+  "rules": [
+   {"form": "pull", "tag": "overflow", "when": "land", "measure": "flat", "limit": 8, "push": "-normal", "baseAbove": "none"},
+   {"form": "ground", "tag": "ground", "probe": 0}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"limit": 9}, "why": "Maybe the exact limit matters."},
+   {"rule": 0, "set": {"reach": 0.9}, "why": "Maybe it only works because all of the extra speed is paid."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000], "pitch": -10}], "spawn": [0,0.1,0]}, "start": {"speed": 10}, "seconds": 5.95, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [22,29], "control": {"rule": 0, "set": {"baseAbove": 0}, "expect": [null,20.5]}}
+ },
+ {
+  "id": "ghost-surf",
+  "name": "Ghost surf",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "The last steep ramp you touched stays with you for 0.8 seconds as an invisible ramp.",
+  "how": "Surf along a ramp and slide off its end. You keep surfing on air and gain speed as if the ramp went on.",
+  "why": "The game remembers the slope of the last contact and keeps holding you up with it, so falling still turns into speed.",
+  "note": "Hand calculation: from 7.5 m/s, 0.1 seconds of a 50 degree ramp and 0.8 seconds of its ghost give 11.6; without the ghost 7.6. No web search was done for the older ideas.",
+  "needs": ["surf-ramp"],
+  "rules": [
+   {"form": "pull", "tag": "ghost ramp", "slot": "before move", "if": ["!standing", "[since:wall] < 0.8"], "measure": "normal", "limit": 0, "baseBelow": "none"}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 0, "set": {"if": ["!standing", "[since:hit] < 0.8"]}, "why": "Maybe it matters what you touched last."},
+   {"rule": 0, "set": {"slot": "force"}, "why": "Maybe it depends on when in the step the ghost holds you."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"shape": "wedge", "at": [0,15,0], "size": [8.39,10,10], "friction": 0}], "spawn": [0,15.55,-4.25]}, "start": {"speed": 7.5}, "seconds": 0.9, "hands": {"steps": [{}]}, "expect": [10.8,12.2], "control": {"rule": 0, "set": {"if": ["!standing", "[since:wall] < 0"]}, "expect": [null,8]}}
+ },
+ {
+  "id": "crab-hop",
+  "name": "Crab hop",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "At every jump the game checks your speed along the key you press, but pushes against the way you look.",
+  "how": "Look sideways, a quarter turn off your motion, and hold the strafe key that points along it. Every hop throws you sideways and turns you. Swap sides for a zigzag.",
+  "why": "The extra speed is found in one direction and taken from another, where you had none. So it is added.",
+  "note": "Hand calculation: 8, 10.8, 14.8, 20.3, 28.2 m/s in four hops. Looking about 32 degrees off gives more, near times 1.6 per hop. A mix of air strafing and the backwards hop. No web search was done for the older ideas.",
+  "rules": [
+   {"form": "pull", "tag": "hop limit", "when": "jump", "if": ["keys pressed"], "measure": "keys", "limit": 0.75, "push": {"of": "view", "flat": true}, "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"limit": 1.5}, "why": "Maybe the exact limit matters."},
+   {"rule": 0, "set": {"push": "facing"}, "why": "Maybe it is the body that counts, not the view."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 8}, "seconds": 2.3, "hands": {"steps": [{"hold": ["jump", "right"], "view": {"of": "travel", "rotate": "90 deg"}}]}, "expect": [27,29.5], "control": {"rule": 0, "set": {"push": null}, "expect": [null,8.1]}}
+ },
+ {
+  "id": "beacon-spiral",
+  "name": "Beacon spiral",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "Use marks a beacon where you look. Every jump makes you 20% faster, but you may never come closer to the beacon by more than 10 m/s.",
+  "how": "Do not run straight at it. Keep it well off to one side, about 70 degrees, and spiral in. The more you aim past it, the faster you may go.",
+  "why": "The limit only sees the part of your speed that points at the beacon.",
+  "note": "Hand calculation: the highest speed is 10 / cos(angle): 10 straight at it, 14 at 45 degrees, 29 at 70. A one-way limit like the air limit of Quake, but around a point. It uses the hook point, so it does not mix with ropes.",
+  "rules": [
+   {"form": "place", "tag": "beacon", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 300},
+   {"form": "kick", "tag": "beacon", "when": "jump", "if": ["anchored"], "axis": "travel", "keep": 1.2},
+   {"form": "pull", "tag": "beacon limit", "slot": "end", "if": ["anchored"], "measure": {"of": "anchor", "flat": true}, "limit": 10, "baseAbove": "none", "verticalChanges": 0},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "40 / max(1, [flat speed])"}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 3, "set": {"rate": "60 / max(1, [flat speed])"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 1, "set": {"keep": 1.25}, "why": "Maybe it is only how much a jump gives."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,10,-90], "size": [1,20,1], "tags": ["post"]}], "spawn": [0,0.001,0]}, "start": {"speed": 8}, "seconds": 5.4, "hands": {"steps": [{"hold": ["use"], "view": {"vec": [0,0,-1]}, "for": 0.02}, {"hold": ["jump", "forward"], "view": {"of": "anchor", "flat": true, "rotate": "70 deg"}}]}, "expect": [27,30], "control": {"rule": 2, "set": {"measure": "flat"}, "expect": [null,10.5]}}
+ },
+ {
+  "id": "bank-shot",
+  "name": "Bank shot",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "The floor takes your fall. For half a second you carry 80% of that hit with you, and the next wall you touch pays it back.",
+  "how": "Drop from high up, land, and run into a wall at once.",
+  "why": "One surface books the hit, another pays it out, in a direction you choose by choosing the wall.",
+  "note": "Hand calculation: a fall of 5 m hits with 14.1 m/s, and the wall throws you off with 11.3. No web search was done for the older ideas.",
+  "rules": [
+   {"form": "memory", "tag": "bank", "when": "land", "name": "banked", "set": "0.8 * [impact speed]"},
+   {"form": "kick", "tag": "bank", "when": "wall", "if": ["[since:land] < 0.5"], "axis": "wall", "keep": 0, "add": "[mem:banked]", "then": ["x:paid"]},
+   {"form": "memory", "tag": "bank", "when": "x:paid", "name": "banked", "set": 0}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 1, "set": {"keep": 0.5}, "why": "Maybe the run into the wall bounces back."},
+   {"rule": 1, "set": {"if": ["[since:land] < 0.4"]}, "why": "Maybe it is the time you have."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,5,-2.6], "size": [20,10,1]}], "spawn": [0,5,0]}, "start": {"speed": 2}, "seconds": 1.2, "hands": {"steps": [{"for": 0.72}, {"hold": ["forward"]}]}, "take": "most", "expect": [10.8,11.6], "control": {"rule": 0, "set": {"set": 0}, "expect": [null,7.1]}}
+ },
+ {
+  "id": "pressure-launch",
+  "name": "Pressure launch",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "While something squeezes you, every jump is saved up instead of lost. When you come free, all of it fires the way you look.",
+  "how": "Let two walls squeeze you, hammer the jump key, look where you want to go, and wait until they open.",
+  "why": "You cannot move, but the game keeps adding up every speed you should have had.",
+  "note": "Hand calculation: five jumps of 6.8 m/s make 34, at most 60, minus a slow leak. All numbers are ours. No web search was done for the older ideas.",
+  "needs": ["squeezing-wall"],
+  "rules": [
+   {"form": "memory", "tag": "pressure", "slot": "before move", "name": "pressure", "add": "if([stuck], [speed], 0)", "leakShare": 0.2, "largest": 60},
+   {"form": "kick", "tag": "pressure", "slot": "before move", "if": ["stuck"], "axis": "motion", "keep": 0},
+   {"form": "kick", "tag": "pressure", "when": "unstuck", "axis": "view", "add": "[mem:pressure]"},
+   {"form": "memory", "tag": "pressure", "when": "unstuck", "name": "pressure", "set": 0}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"leakShare": 0.1}, "why": "Maybe it hardly matters how much leaks away."},
+   {"rule": 1, "set": {"keep": 0.1}, "why": "Maybe you must not be held completely still."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [-1.25,10,0], "size": [1,20,4], "tags": ["closing wall"], "motion": {"by": [0.5,0,0], "every": 4, "shape": "triangle"}}, {"at": [1.25,10,0], "size": [1,20,4], "tags": ["closing wall"], "motion": {"by": [-0.5,0,0], "every": 4, "shape": "triangle"}}], "spawn": [0,0.001,0]}, "seconds": 3, "hands": {"steps": [{"for": 1.5}, {"tap": ["jump"], "tapEvery": 12, "for": 0.99}, {}]}, "take": "most", "expect": [27,34.5], "control": {"rule": 0, "set": {"add": 0}, "expect": [null,7.1]}}
+ },
+ {
+  "id": "coil-landing",
+  "name": "Coil landing",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "The ground brakes you and winds up a spring with the speed it takes. Your next jump pays back two and a half times what is in the spring, but the spring runs down fast.",
+  "how": "Do not jump at once. Stay on the ground for about 0.09 seconds, then jump.",
+  "why": "Too early, and the spring is empty. Too late, and the brakes have won.",
+  "note": "Hand calculation: the best contact of 0.089 seconds pays times 1.22 per hop, jumping at once pays nothing, and a quarter of a second loses 5%. It turns bunny hopping round: the fastest jump is not the best one.",
+  "replaces": {"friction": 0},
+  "rules": [
+   {"form": "memory", "tag": "coil", "slot": "friction", "name": "coil", "add": "if([standing], 4 * [surface friction] * [flat speed] * [dt], 0)", "leakShare": 8},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "verticalChanges": 0},
+   {"form": "kick", "tag": "coil", "when": "jump", "axis": "travel", "add": "2.5 * [mem:coil]"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"shareAbove": "3.6 * [surface friction]"}, "why": "Maybe the ground just brakes too little."},
+   {"rule": 2, "set": {"axis": "facing"}, "why": "Maybe it is where your body points."}
+  ],
+  "demo": {"on": "base", "start": {"speed": 10}, "seconds": 1, "hands": {"steps": [{"when": [{"if": "[standing] * ([ground time] > 0.079) > 0", "hold": ["jump"]}]}]}, "expect": [14.2,15.3], "control": {"rule": 2, "set": {"add": 0}, "expect": [null,6]}}
+ },
+ {
+  "id": "late-bill",
+  "name": "Late bill",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "Twice a second you get a bill for all speed above 8 m/s. But the bill is half a second old, and so is its direction.",
+  "how": "Turn right round before each bill arrives. It then pushes you forwards.",
+  "why": "The bill brakes the way you were going. If you have turned round since, that is a push from behind.",
+  "note": "Hand calculation: 12, 16, 24, 40, 72 m/s when you turn round for every bill; straight ahead you fall to 8 at once. A quarter turn gains a little, 45 degrees nothing in the end. No web search was done for the older ideas.",
+  "rules": [
+   {"form": "kick", "tag": "late bill", "slot": "end", "every": 0.5, "axis": {"past": "travel", "ago": 0.49}, "add": "-max(0, past([flat speed], 0.49) - 8)"},
+   {"form": "turn", "tag": "steer", "if": ["!standing", "keys pressed"], "toward": "keys", "rate": "540 deg"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 1, "set": {"rate": "520 deg"}, "why": "Maybe the turning itself adds the speed."},
+   {"rule": 0, "set": {"slot": "force"}, "why": "Maybe it depends on when in the step the bill comes."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 12}, "seconds": 2.2, "hands": {"steps": [{"hold": ["jump", "forward"], "view": {"of": "travel", "rotate": "20 deg"}, "for": 0.3333}, {"hold": ["jump", "forward"], "view": "travel", "for": 0.1667}], "loop": 0}, "expect": [64,74], "control": {"rule": 0, "set": {"axis": "travel", "add": "-max(0, [flat speed] - 8)"}, "expect": [null,8.5]}}
+ },
+ {
+  "id": "radius-pump",
+  "name": "Radius pump",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "You are a rolling ball that can change its size. Hold Alt to be four times as big. Your spin stays the same when you grow or shrink.",
+  "how": "Grow in the air, land, shrink in the air, land. Each pair of landings makes you faster.",
+  "why": "The rim of a big ball moves faster at the same spin, and the ground turns that into speed.",
+  "note": "Hand calculation for a solid ball with full grip: times 1.46 per pair with size 4, 1.10 with size 2, 1.85 with size 6. If the rim speed stayed the same instead of the spin, nothing would be gained. Your body on screen does not change size yet.",
+  "rules": [
+   {"form": "kick", "tag": "rolling", "when": "land", "if": ["[mem:ball spin] > 0"], "axis": "travel", "keep": "5 / 7", "add": "2 / 7 * [mem:ball spin] * if([key:alt], 4, 1)"},
+   {"form": "memory", "tag": "rolling", "when": "takeoff", "name": "ball spin", "set": "[flat speed] / if([key:alt], 4, 1)"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"keep": 0.7}, "why": "Maybe the ball just slides too well."},
+   {"rule": 1, "set": {"when": "jump"}, "why": "Maybe only jumps count, not rolling off an edge."}
+  ],
+  "demo": {"on": "base", "with": ["auto-hop"], "start": {"speed": 10}, "seconds": 2.85, "hands": {"steps": [{"hold": ["jump"], "for": 0.2}, {"hold": ["jump", "alt"], "for": 0.675}, {"hold": ["jump"], "for": 0.675}], "loop": 1}, "expect": [20.3,21.8], "control": {"rule": 0, "set": {"add": "2 / 7 * [flat speed]"}, "expect": [9.5,10.3]}}
+ },
+ {
+  "id": "aimed-ejection",
+  "name": "Aimed ejection",
+  "game": "New",
+  "family": "New ideas",
+  "badge": "model",
+  "idea": true,
+  "sources": [],
+  "plain": "When you are inside a wall, the game pushes you out the way you look instead of the short way.",
+  "how": "Get a little way into a wall, look almost along it and wait to be pushed out.",
+  "why": "The push goes on for as long as you are inside. Looking along the wall makes the way out long.",
+  "note": "Hand calculation, 20 cm deep: 13 m/s straight out, 19 at 30 degrees, 26 at 15 degrees from the wall. You need another trick to get into the wall. Looking into the wall sends you through it. No web search was done for the older ideas.",
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "direction": "view", "result": "force", "stiffness": 4320, "largest": 30}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"largest": 25}, "why": "Maybe it is only the largest push that counts."},
+   {"rule": 0, "set": {"slot": "force"}, "why": "Maybe it depends on when in the step the push comes."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [-0.7,5,0], "size": [1,10,400]}], "spawn": [0,0.001,0]}, "start": {"speed": 0, "yaw": -15}, "seconds": 0.3, "hands": {"steps": [{}]}, "take": "most", "expect": [22,29], "control": {"rule": 0, "set": {"direction": null}, "expect": [null,14.5]}}
+ }
+]

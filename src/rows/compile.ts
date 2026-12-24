@@ -23,14 +23,14 @@ const reader: Reader<Ctx> = {
   reading,
   history: (name, how, span) => { longest = Math.max(longest, 6); return history(name, how, span); },
 };
-const constant = (x: number): Num => () => x;
+const constant = (x: number): Num => Object.assign(() => x, { fixed: true as const });
 export function num(v: Value | undefined, units: Units = {}, fallback = 0): Num {
   if (v === undefined) return constant(fallback);
   if (typeof v === 'number') return constant(v);
   if (v === 'none') return constant(Infinity);
   if (v === '-none') return constant(-Infinity);
-  const f = parse(v, reader, units);
-  return (c) => { const x = f(c); return x === Infinity || x === -Infinity ? Math.sign(x) * AMOUNT_LIMIT : tame(x); };
+  const f = parse(v, reader, units), read = (c: Ctx): number => { const x = f(c); return x === Infinity || x === -Infinity ? Math.sign(x) * AMOUNT_LIMIT : tame(x); };
+  return /[[(]/.test(v) ? read : constant(read(undefined as unknown as Ctx)); // without a reading or a function it is a number with a unit
 }
 const plain = (v: Value | undefined, units: Units, fallback: number): number => num(v, units, fallback)(undefined as unknown as Ctx);
 const dir = (d: DirData, units: Units): Dir => { if (typeof d === 'object' && 'past' in d) longest = Math.max(longest, 6); return direction(d, (x) => num(x, units)); };
@@ -98,14 +98,14 @@ function compileThing(t: ThingData, key: string, units: Units, strength: number)
   const rules = (t.rules ?? []).map((r, i) => compileRule(r, i, `${key}.${i}`, units, strength, {}));
   return {
     key, speed: num(t.speed, units), up: num(t.up, units), inherits: num(t.inherits, units), aim: dir(t.aim ?? 'view', units), from: num(t.from, units, 0.85), prestep: num(t.prestep, units),
-    gravity: plain(t.gravity, units, 0), bounce: plain(t.bounce, units, 0), friction: plain(t.friction, units, 0), arm: plain(t.arm, units, 0), fuse: num(t.fuse ?? 'none', units),
+    gravity: plain(t.gravity, units, 0), engine: plain(t.engine, units, 0), engineAfter: plain(t.engineAfter, units, 0), topSpeed: plain(t.topSpeed ?? 'none', units, 0), bounce: plain(t.bounce, units, 0), friction: plain(t.friction, units, 0), arm: plain(t.arm, units, 0), fuse: num(t.fuse ?? 'none', units),
     goesOff: new Set(t.goesOff ?? ['contact']), sticks: t.sticks ?? false, most: t.most ?? 20, tooMany: t.tooMany ?? 'oldest vanishes',
     reach: t.reach === undefined ? rules.find((r) => r.form === 'blast')?.n.reach ?? constant(3) : num(t.reach, units), hold: false, rules, half: plain(t.size, units, 0.1) / 2, look: t.look ?? 'ball',
   };
 }
 const d6 = (t: ThingData): boolean => typeof t.aim === 'object' && 'past' in t.aim;
 
-function compileControls(d: ControlsData, units: Units): Controls {
+function compileControls(d: ControlsData, units: Units): Omit<Controls, 'times'> {
   const v = (x: Value | undefined, fallback: number): Num => num(x, units, fallback);
   return {
     forward: v(d.forward, 6.25), back: v(d.back ?? d.forward, 6.25), side: v(d.side ?? d.forward, 6.25), up: v(d.up, 0), combine: d.combine ?? 'normalised', plane: d.plane ?? 'flat',
@@ -134,10 +134,15 @@ function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motio
   return (time) => { const now = at(time); return { offset: now, velocity: mul(sub(now, at(time - dt)), 1 / dt) }; };
 }
 
-export function compile(stack: Stack, level: LevelData): Program {
+/** A clock rule may set the tick rate like the block itself does. It must be a plain number, because the rate cannot change during a run. */
+const fixedRate = (b: StackBlock): number | undefined => ((b.strength ?? 1) > 0 ? b.rules.map((r) => (r.form === 'clock' && r.rate !== undefined && r.rate !== null ? plain(r.rate as Value, b.units ?? {}, 120) : undefined)).findLast((x) => x !== undefined) : undefined);
+
+/** "like" is a program of the same level: its solids are used again, which saves most of the work. Do not run both side by side, moving solids are shared. */
+export function compile(stack: Stack, level: LevelData, like?: Program): Program {
   longest = 0;
-  const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => b.rate ?? r, stack.rate) ?? 120);
+  const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => fixedRate(b) ?? b.rate ?? r, stack.rate) ?? 120);
   const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules], zoned: number[] = [];
+  const times: Num[] = [];
   let controls: ControlsData = { ...stack.controls }, body: BodyData = { ...stack.body }, units: Units = {};
   stack.blocks.forEach((b, i) => {
     const u = b.units ?? {}, k = b.strength ?? 1, names: Record<string, number> = {};
@@ -146,32 +151,33 @@ export function compile(stack: Stack, level: LevelData): Program {
     // other alone: both stand in for the ordinary rule, and both act. Otherwise two tricks with their own air control would cancel each other.
     const factor = (tag: string): number => stack.blocks.reduce((f, o, j) => (j === i || !o.replaces || b.replaces?.[tag] !== undefined ? f : f * (1 + ((o.replaces[tag] ?? 1) - 1) * Math.min(1, o.strength ?? 1))), k);
     b.rules.forEach((r, j) => { const f = factor(String(r.tag ?? r.form)); if (f !== 0) rules.push(compileRule(r, rules.length, `${i}.${j}`, u, f, names)); });
+    if (b.controls?.times !== undefined && k > 0) { const t = num(b.controls.times, u); times.push((c) => 1 + (t(c) - 1) * k); }
     if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; units = { ...units, ...u }; }
     if (b.body && k > 0) { body = { ...body, ...b.body }; units = { ...units, ...u }; }
   });
-  const grid = new SolidGrid(), solids: Solid[] = [], pieces: Piece[] = [];
+  const grid = like?.grid ?? new SolidGrid(), solids: Solid[] = like?.solids ?? [], pieces: Piece[] = like?.pieces ?? [];
   let movers = 0, loose = 0;
   level.pieces.forEach((d, i) => {
-    const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false;
-    const flow = d.flow ? mul(unit(vec(...d.flow.dir)), plain(d.flow.speed, u, 0)) : undefined;
+    const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false, rad = PI / 180;
+    if (isZone) zoned.push(i);
+    if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
+    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
+    if (like) return;
+    const flow = d.flow ? mul(unit(vec(...turned({ vec: d.flow.dir }, ((d.yaw ?? 0) * PI) / 180).vec)), plain(d.flow.speed, u, 0)) : undefined;
     const shapes = shapesOf(isLoose ? { ...d, at: [0, (d.size?.[1] ?? 1) / 2, 0], yaw: 0 } : d);
     const brushes: Solid[] = shapes.map((s, j) => {
       const brush: Brush = makeBrush(isZone ? -1 - j : solids.length + j, s);
       return { ...brush, offset: ZERO, velocity: flow ?? ZERO, tags: d.tags ?? [], friction: d.friction ?? 1, piece: i, oneSided: d.oneSided ?? false };
     });
     if (!isZone) { solids.push(...brushes); for (const s of brushes) grid.add(s, moves || isLoose); }
-    if (isZone) zoned.push(i);
-    if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
-    const rad = PI / 180;
     pieces.push({
       tags: d.tags ?? [], solids: isZone ? [] : brushes, zone: isZone ? brushes : [], exit: d.exit ? { at: vec(...d.exit.at), yaw: (d.exit.yaw ?? 0) * rad } : null,
       mover: moves ? movers++ : -1, loose: isLoose ? loose : -1, motion: moves ? motionOf(d.motion!, dt) : null, path: d.shape === 'rail' && d.path ? d.path.map((p) => vec(p[0] + d.at[0], p[1] + d.at[1], p[2] + d.at[2])) : null,
       look: { flow, yaw: (d.yaw ?? 0) * rad, pitch: (d.pitch ?? 0) * rad, exitPitch: (d.exit?.pitch ?? 0) * rad },
     });
-    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
   });
   return {
-    dt, controls: compileControls(controls, units), sets: sets.map((r) => new RuleSet(r)), things, pieces, zoned, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
+    dt, controls: { ...compileControls(controls, units), times }, sets: sets.map((r) => new RuleSet(r)), things, pieces, moving: pieces.filter((p) => p.mover >= 0 || p.loose >= 0), zoned, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
     memory: Math.ceil(longest / dt), floorY: level.floor ?? -100, wind: level.wind ? vec(...level.wind) : ZERO,
   };
 }
@@ -184,8 +190,8 @@ function newBody(id: number, set: number, at: Vec, yaw: number, d: BodyData, rul
   return {
     id, set, p: at, v: ZERO, carry: ZERO, p0: at, v0: ZERO, yaw, pitch: 0, yawBefore: yaw, face: yaw, drive: 0, tilt: 0, tiltRate: 0, half, height, full: height, mass: d.mass ?? 80,
     keys: 0, keysBefore: 0, wish: ZERO, standing: false, floorN: vec(0, 1, 0), floorSolid: -1, touchWall: false, touchCeiling: false, wallN: ZERO, hitN: vec(0, 1, 0), touched: -1, contacts: 0,
-    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
-    inside: [], ghostUntil: -1, ghostPiece: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
+    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, also: {}, anchor: null, saved: null, held: -1,
+    inside: [], ghostUntil: -1, ghostPiece: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastHit: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
     rules: rules.map((r) => ({ due: [], windowEnd: -1e5, readyAt: 0, usesLeft: r.uses ?? Infinity, clock: 0, okAt: -1e5 })),
   };
 }

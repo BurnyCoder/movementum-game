@@ -30,7 +30,7 @@
  {
   "id": "hop-cap", "name": "Hop speed cap", "game": "Half-Life 2 (2007)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "The repair against bunny hopping: when you jump, speed above the limit is taken away along your own travel.",
-  "rules": [ { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 104.5, if([key:sprint], 352, 209)) * 1 u/s", "baseAbove": "none", "push": "travel", "verticalChanges": 0 } ],
+  "rules": [ { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 104.5, if([key:sprint], 352, 209)) * 1 u/s", "baseAbove": "none", "push": { "of": "travel", "rotate": "0 deg" }, "verticalChanges": 0 } ],
   "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "400 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump", "sprint"] }] }, "expect": [8.75, 8.85], "control": { "off": true, "expect": [9.9, 10.1] } }
  },
  {

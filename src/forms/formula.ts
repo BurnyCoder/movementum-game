@@ -2,11 +2,11 @@
  * The small formula language of slider values, for example "0.2 * [flat speed] + 40 u/s".
  * - Numbers may carry units: 250 u/s, 80 ms, 90 deg, 600 km/h, 4 w/t (w and t are the game's own length and tick, set per row).
  * - Square brackets read the world: [flat speed], [mem:charge], [since:land], and facts as 1 or 0: [key:jump].
- * - Functions: min max abs exp pow sqrt sin cos round floor sign clamp div(a, b, ifZero) if(test, a, b)
+ * - Functions: min max abs exp pow sqrt sin cos asin acos atan round floor sign clamp div(a, b, ifZero) if(test, a, b)
  *   curve(x, x1, y1, x2, y2, ...) past(reading, ago) mean/low/high(reading, span)
  * Formulas are parsed once into functions; nothing is evaluated as program text, so shared stacks cannot run code.
  */
-import { cos, exp, pow, sin, PI } from '../sim/dmath';
+import { acos, asin, atan2, cos, exp, pow, sin, PI } from '../sim/dmath';
 
 /** 1 u = 2.5 cm, so a 72 u hull is 1.8 m tall. */
 export const UNITS: Record<string, number> = {
@@ -40,7 +40,8 @@ const COMPARE: Record<string, (a: number, b: number) => boolean> = {
   '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b, '=': (a, b) => a === b, '!=': (a, b) => a !== b,
 };
 const ONE: Record<string, (x: number) => number> = {
-  abs: Math.abs, exp, sqrt: (x) => Math.sqrt(Math.max(0, x)), sin, cos, round: Math.round, floor: Math.floor, sign: Math.sign,
+  abs: Math.abs, exp, sqrt: (x) => Math.sqrt(Math.max(0, x)), sin, cos, round: Math.round, atan: (x) => atan2(x, 1),
+  asin: (x) => asin(Math.max(-1, Math.min(1, x))), acos: (x) => acos(Math.max(-1, Math.min(1, x))), floor: Math.floor, sign: Math.sign,
 };
 
 /** Straight lines between the given points, flat beyond both ends. */

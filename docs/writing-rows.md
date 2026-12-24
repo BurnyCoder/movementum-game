@@ -77,11 +77,24 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 **2D games** use `"body": { "lock": "sideways" }`: movement stays in the plane of the picture, right is +x.
 
+**Two things at once**: a body has one action at a time, and the one with the higher `priority` wins. `"beside": true` starts an action that runs next to it, for buffs and shields: only its `mutes` count, and mutes of actions that run together multiply.
+
+**Rails** (`target: path`, `result: position`): getting on turns all your speed along the rail. After that only the part along the piece you were on counts, so heights pay as on a slope without friction and bends are free. You leave at its ends.
+
+**Things worth knowing**
+- `[gravity]` is the sum of all active pulls tagged `gravity`. `[drop ahead:0.5]` is the depth of the floor half a metre ahead along your motion, at most 5.
+- A memory starts at 0 and may not go below `smallest`, which is 0 unless you set it. Write `"smallest": "-none"` for numbers with a sign.
+- On the default base, small upward pushes add up while you stand, until they pass the lift-off speed (3.5 m/s). That is why jetpacks and hovers can lift you gently.
+- `then` fires whenever the rule ran, even if the form found nothing to change.
+- `prestep` of a thrown thing is flown, not skipped: a wall in between stops it.
+
+**Levels that teach**: a zone may carry `hint` (text while you are inside), `gives` and `takes` (blocks), `tune` (one slider under the mouse wheel, with `best` for the solver) and `hidden` (not drawn). See `tools/levels/first-run.mjs`.
+
 ## Demo: the proof
 
 `on` = the base block, `with` = further blocks, `body` = a file in `data/bodies`, `room` = `flat`, `air` (4 km up), `corridor` (3 m wide), `slope` (20 degrees down along -z), or your own `{ "pieces": [...], "spawn": [x, y, z] }`. `start` = `speed` (along the view, -z at yaw 0), `up`, `yaw`, `at`, `face`. Pieces: `{ "at": [x, y, z], "size": [w, h, l], "shape": "box|wedge|roof|stairs|loop|halfpipe|tube|curve|rail", "yaw", "pitch", "roll", "tags", "friction", "zone", "rules", "motion", "loose", "exit", "kind" }`; `at` is the middle.
 
-`hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
+`hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks between pressing and letting go, so a new press comes every 2 × `tapEvery` ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
 
 `read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames and must remove the effect. `"rule": 2` is the third rule of the block, `"rule": "rocket.0"` the first rule of its thing `rocket`; `null` as a value takes a slider back to neutral. `"off": true` (the whole block off) is only for blocks without a cause: experiment 2 needs a named slider.
 
@@ -97,3 +110,13 @@ npx tsx tools/try.ts <file>                      all blocks of data/tricks/<file
 npx tsx tools/try.ts <file> <id> --trace         tick by tick
 npx tsx tools/try.ts <file> <id> --read "height" --set 0.push=travel
 ```
+
+## Traps
+
+- `standing` is false in the first tick, so an `until` on it ends at once.
+- `anchored` stays true after you leave a rail. Test `[distance]` as well.
+- `past([climb], x)` mixes the old speed with the ground of now, so it cannot see a bend. Use `[up speed]`.
+- A cooldown exactly as long as your tap rhythm can miss a press.
+- A thing that sticks cannot start its fuse on contact.
+- "A wall is near but not touched" has no reading. Use the contact together with `early`.
+- A body that stores its speed as `drive` can only slide sideways by turning.

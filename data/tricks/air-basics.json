@@ -1,0 +1,634 @@
+[
+ {
+  "id": "elytra-minecraft",
+  "name": "Elytra glide",
+  "game": "Minecraft (Java)",
+  "family": "Air",
+  "badge": "source code",
+  "cause": "height into speed",
+  "sources": ["https://gist.github.com/samsartor/a7ec457aca23a7f3f120", "https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js", "https://minecraft.wiki/w/Elytra"],
+  "plain": "Wings that turn falling into flying. Look level and you go ten metres forward for every metre you sink. Look down for speed, up to spend it on height.",
+  "how": "Jump off something high and press Space again in the air. Then steer with the mouse only.",
+  "why": "In every step a tenth of your fall is taken away and given to you as forward speed. The flatter you look, the more you get.",
+  "note": "Copied step by step from published flight code at 20 steps per second. By hand this gives 30.2 forward and 3.0 down in level flight; the wiki measures the same ratio of 10 to 1. Pulling up after a dive wins back a little more height than was lost, because the pull up counts 3.2 times.",
+  "rate": 20,
+  "units": {"w": 1, "t": 0.05},
+  "rules": [
+   {"form": "action", "tag": "elytra", "when": "press:jump", "if": ["!standing"], "name": "elytra", "priority": 1, "mutes": {"gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0}},
+   {"form": "action", "tag": "elytra", "when": "land", "name": "elytra", "end": true},
+   {"form": "pull", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "measure": "down", "push": "down", "baseBelow": "(0.08 - 0.06 * cos([view pitch])^2) * 1 w/t/t"},
+   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra", "falling"], "parts": [{"axis": "up", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}, {"axis": "facing", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}]},
+   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra", "[view pitch] > 0"], "parts": [{"axis": "up", "add": "3.2 * 0.04 * sin([view pitch]) * [flat speed before]"}, {"axis": "facing", "add": "-0.04 * sin([view pitch]) * [flat speed before]"}]},
+   {"form": "pull", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "clock": "tick", "measure": "flat", "limit": 0, "shareAbove": 0.1, "relativeTo": "facing", "relativeScale": "[flat speed before]", "verticalChanges": 0},
+   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "parts": [{"axis": "travel", "keep": 0.99}, {"axis": "up", "keep": 0.98}]}
+  ],
+  "rivals": [{"rule": 6, "set": {"parts": [{"axis": "travel", "keep": 0.98}, {"axis": "up", "keep": 0.98}]}, "why": "Maybe it is only that the air hardly brakes you."}, {"rule": 5, "set": {"shareAbove": 0}, "why": "Maybe the speed comes from turning toward where you look."}],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 20}, "seconds": 30, "hands": {"steps": [{"for": 0.1}, {"hold": ["jump"], "for": 0.2}, {"pitch": 0}]}, "expect": [29.6, 30.8], "control": {"rule": 3, "set": {"parts": [{"axis": "up", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}]}, "expect": [null, 1]}}
+ },
+ {
+  "id": "elytra-rocket-minecraft",
+  "name": "Elytra with a rocket",
+  "game": "Minecraft (Java)",
+  "family": "Air",
+  "badge": "model",
+  "sources": ["https://minecraft.wiki/w/Elytra"],
+  "plain": "A firework rocket pushes you along your view while you glide, up to 33.5 metres per second. It also carries you straight up.",
+  "how": "Glide with the elytra and hold the left mouse button.",
+  "why": "The rocket pulls half of the missing speed in every step, so it has a top speed. It is a motor, not a glitch.",
+  "note": "Needs the card Elytra glide. The wiki gives 33.5 in level flight. The step (a tenth of a block plus half of the way to 1.5 blocks along the view) is written from memory and gives 33.5 by hand. A real rocket burns out after a second or two; here it burns as long as you hold the button.",
+  "rate": 20,
+  "units": {"w": 1, "t": 0.05},
+  "rules": [
+   {"form": "kick", "tag": "elytra rocket", "slot": "accelerate", "if": ["key:fire", "action:elytra"], "parts": [{"axis": "motion", "keep": 0.5}, {"axis": "view", "add": "(0.1 + 0.5 * 1.5) * 1 w/t"}]}
+  ],
+  "demo": {"on": "base", "with": ["elytra-minecraft"], "room": "air", "start": {"speed": 20}, "seconds": 6, "hands": {"steps": [{"for": 0.1}, {"hold": ["jump"], "for": 0.2}, {"hold": ["fire"], "pitch": 0}]}, "expect": [33, 34], "control": {"rule": 0, "set": {"parts": []}, "expect": [null, 29]}}
+ },
+ {
+  "id": "wing-lift",
+  "name": "Real wing",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "sources": ["https://github.com/gasgiant/Aircraft-Physics/blob/master/Assets/Aircraft%20Physics/Core/Scripts/AeroSurface.cs", "https://github.com/vazgriz/FlightSim/blob/master/Assets/Scripts/Plane.cs"],
+  "plain": "The plane flies on real lift: the air pushes square to your path, more the steeper the wing meets it. Lift costs drag, so a tight pull slows you down.",
+  "how": "Look a little above the way you fly. Too slow means you need to look higher, and that brakes.",
+  "why": "Lift and drag both grow with the square of your speed. One of them carries you, the other one eats speed.",
+  "note": "The equations are the ones of the cited flight models. The wing itself is my choice: slope 4.43 (6.28 cut by an aspect ratio of 6), drag 0.03 plus lift squared over 15.1, 500 newtons per square metre. The house plane has a gravity of 22. By hand it glides at 52 and sinks 4.6 when the nose is 3.6 degrees up. Turning left and right has no real wing behind it.",
+  "replaces": {"wing": 0, "lift": 0, "air drag": 0},
+  "rules": [
+   {"form": "memory", "tag": "real wing", "slot": "state", "name": "wing angle", "smallest": -1, "set": "(sin([view pitch]) * [flat speed] - cos([view pitch]) * [up speed]) / max(1, [speed])"},
+   {"form": "memory", "tag": "real wing", "slot": "state", "name": "wing lift", "smallest": -5, "set": "4.43 * [mem:wing angle]"},
+   {"form": "kick", "tag": "real wing", "slot": "force", "axis": {"of": "motion", "tilt": "90 deg"}, "add": "0.012 * [speed]^2 * [mem:wing lift] * [dt]"},
+   {"form": "pull", "tag": "real wing", "slot": "force", "measure": "speed", "limit": 0, "drag": "0.012 * (0.03 + [mem:wing lift]^2 / 15.1 + if([key:back], 0.3, 0))"},
+   {"form": "turn", "tag": "real wing", "toward": "facing", "rate": 1.5}
+  ],
+  "demo": {"on": "base-plane", "room": "air", "start": {"speed": 51.8, "up": -4.62}, "seconds": 20, "hands": {"steps": [{"pitch": "3.6 deg"}]}, "read": "fall speed", "expect": [4.1, 5.1], "control": {"rule": 1, "set": {"set": 0}, "expect": [100, null]}}
+ },
+ {
+  "id": "wing-stall",
+  "name": "Stall",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "sources": ["https://github.com/gasgiant/Aircraft-Physics/blob/master/Assets/Aircraft%20Physics/Core/Scripts/AeroSurface.cs"],
+  "plain": "Pull too hard and the air lets go of the wing. Half of the lift is gone at once and the drag jumps up. Push the nose down to get it back.",
+  "how": "Use it with the card Real wing. Fly slowly and look steeply up.",
+  "why": "Above 15 degrees the wing works only like a flat board held against the wind.",
+  "note": "Needs the card Real wing. 15 degrees and the flat board are in the cited code, which blends from one to the other; here it changes at once. By hand: after 2 seconds with the nose 25 degrees up from 45 you sink at 11.9, without a stall you still climb at 3.8.",
+  "rules": [
+   {"form": "memory", "tag": "stall", "slot": "accelerate", "name": "wing lift", "smallest": -5, "set": "if(abs([mem:wing angle]) > sin(15 deg), 2 * [mem:wing angle] * sqrt(1 - [mem:wing angle]^2), [mem:wing lift])"},
+   {"form": "pull", "tag": "stall", "slot": "force", "if": ["abs([mem:wing angle]) > sin(15 deg)"], "measure": "speed", "limit": 0, "drag": "0.012 * 2 * [mem:wing angle]^2"}
+  ],
+  "demo": {"on": "base-plane", "with": ["wing-lift"], "room": "air", "start": {"speed": 45}, "seconds": 2, "hands": {"steps": [{"pitch": "25 deg"}]}, "read": "up speed", "expect": [-13, -10.8], "control": {"rule": 0, "set": {"set": "[mem:wing lift]"}, "expect": [0, null]}}
+ },
+ {
+  "id": "wingsuit",
+  "name": "Wingsuit",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "cause": "height into speed",
+  "sources": ["https://ross.aoe.vt.edu/papers/yeaton-socha-ross-2017-Supplemental-Information.pdf"],
+  "plain": "Cloth between your arms and legs makes your body a small wing. You fall 1 metre for every 2.5 metres forward, and fast.",
+  "how": "Jump off something high and hold Space. Look a little down for the longest flight, far down for speed.",
+  "why": "The air pushes square to your path. That bends your fall forward.",
+  "note": "The cited paper is about gliding animals and gives only the equations. Area 1.5 square metres, 80 kilograms and 2.5 to 1 are my choice. By hand, 20 seconds after the jump: 51.8 forward and 21.4 down.",
+  "rules": [
+   {"form": "action", "tag": "wingsuit", "if": ["key:jump", "!standing", "[air time] > 0.4"], "name": "wingsuit", "priority": 1, "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "wingsuit", "if": ["action:wingsuit", ["!key:jump", "standing"]], "name": "wingsuit", "end": true},
+   {"form": "memory", "tag": "wingsuit", "slot": "accelerate", "name": "suit lift", "smallest": -1, "largest": 1.15, "set": "2 * (sin([view pitch]) * [flat speed] - cos([view pitch]) * [up speed]) / max(1, [speed])"},
+   {"form": "kick", "tag": "wingsuit", "slot": "force", "if": ["action:wingsuit"], "axis": {"of": "motion", "tilt": "90 deg"}, "add": "0.0115 * [speed]^2 * [mem:suit lift] * [dt]"},
+   {"form": "pull", "tag": "wingsuit", "slot": "force", "if": ["action:wingsuit"], "measure": "speed", "limit": 0, "drag": "0.0115 * (0.1 + 0.4 * [mem:suit lift]^2)"},
+   {"form": "turn", "tag": "wingsuit", "if": ["action:wingsuit"], "toward": "facing", "rate": 1}
+  ],
+  "rivals": [{"rule": 4, "set": {"drag": "0.0115 * 0.1"}, "why": "Maybe the suit only makes you slippery."}, {"rule": 5, "set": {"rate": 0}, "why": "Maybe turning toward your view makes the speed."}],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 5, "up": -5}, "seconds": 20, "hands": {"steps": [{"hold": ["jump"], "pitch": "-7.5 deg"}]}, "expect": [49, 54.5], "control": {"rule": 2, "set": {"set": 0}, "expect": [null, 10]}}
+ },
+ {
+  "id": "parachute",
+  "name": "Parachute",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "sources": [],
+  "plain": "A big canopy brakes every fall down to a soft landing.",
+  "how": "Hold F in the air.",
+  "why": "Drag grows with the square of your speed. A big canopy balances your weight already at a low speed.",
+  "note": "Ordinary drag of 40 square metres with a drag number of 1.5 on 80 kilograms; both are my choice. The house gravity of 20 gives a fall of 6.6 by hand (with the real 9.8 it would be 4.6).",
+  "rules": [
+   {"form": "pull", "tag": "parachute", "slot": "force", "if": ["key:use", "falling"], "measure": "speed", "limit": 0, "drag": "0.5 * 1.225 * 40 * 1.5 / 80"}
+  ],
+  "demo": {"on": "base", "room": "air", "start": {"up": -40}, "seconds": 3, "hands": {"steps": [{"hold": ["use"]}]}, "read": "fall speed", "expect": [6.4, 6.8], "control": {"rule": 0, "set": {"drag": 0}, "expect": [95, 105]}}
+ },
+ {
+  "id": "glider",
+  "name": "Glider",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "sources": [],
+  "plain": "Open a small glider and sail slowly down while it carries you forward.",
+  "how": "Hold Space in the air and look where you want to go.",
+  "why": "The canopy brakes your fall and pushes you a little forward. Drag sets the top speed of both.",
+  "note": "House values: a push of 5 with a drag of 0.05 gives 10 forward, and a drag of 3.2 against a gravity of 20 gives a fall of 2.5.",
+  "rules": [
+   {"form": "pull", "tag": "glider", "slot": "force", "if": ["key:jump", "falling"], "measure": "down", "limit": 0, "drag": 3.2},
+   {"form": "pull", "tag": "glider", "slot": "force", "if": ["key:jump", "falling"], "measure": "facing", "baseBelow": 5},
+   {"form": "pull", "tag": "glider", "slot": "force", "if": ["key:jump", "falling"], "measure": "flat", "limit": 0, "drag": 0.05, "verticalChanges": 0}
+  ],
+  "demo": {"on": "base", "room": "air", "seconds": 6, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [9.6, 10.1], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "hover-cushion",
+  "name": "Hover",
+  "game": "General",
+  "family": "Air",
+  "badge": "model",
+  "sources": [],
+  "plain": "A soft spring of air holds you a good metre above the ground. You slide over gaps and bumps without friction.",
+  "how": "Hold the right mouse button near the ground.",
+  "why": "The closer the ground, the harder it pushes. Without contact there is no friction.",
+  "note": "My own numbers: works below 1.5 metres, two swings per second, damping 0.7 of the critical value. Your weight presses the spring in by 13 centimetres, so you float at 1.37.",
+  "rules": [
+   {"form": "spring", "tag": "hover cushion", "slot": "force", "if": ["key:alt"], "target": "height", "acts": "too close", "rest": 1.5, "stiffness": 158, "damping": 17.6}
+  ],
+  "demo": {"on": "base", "seconds": 4, "hands": {"steps": [{"hold": ["alt"]}]}, "read": "above ground", "expect": [1.33, 1.42], "control": {"rule": 0, "set": {"stiffness": 0}, "expect": [null, 0.05]}}
+ },
+ {
+  "id": "gravity-drive-space-engineers",
+  "name": "Gravity drive",
+  "game": "Space Engineers",
+  "family": "Air",
+  "badge": "source code",
+  "cause": "uncapped push",
+  "sources": ["https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/SpaceEngineers.Game/Entities/Blocks/MyGravityGeneratorBase.cs"],
+  "plain": "Put gravity machines and heavy blocks on the same ship. The machines pull the blocks, the blocks drag the ship along, and nothing pushes back. A ship that falls into its own gravity for ever.",
+  "how": "You are the ship, far from any planet. Hold W and look where you want to go.",
+  "why": "Every machine pulls every block, but no block pulls the machine. The missing push back is the whole engine.",
+  "note": "From the code: one machine and one large block give 490.5 kilonewtons, and four of each count 16 times. A ship of 500 tonnes is my choice. Near a planet it fades to nothing; that is left out.",
+  "replaces": {"gravity": 0, "air": 0, "air cap": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity drive", "slot": "force", "if": ["key:forward"], "measure": "view", "baseBelow": "50000 * 9.81 * 4 * 4 / 500000"}
+  ],
+  "rivals": [{"rule": 0, "set": {"baseBelow": "50000 * 9.81 * (4 + 4) / 500000"}, "why": "Maybe the machines simply add up instead of multiplying."}, {"rule": 0, "set": {"limit": 100}, "why": "Maybe a top speed is what players reach."}],
+  "demo": {"on": "base", "room": "air", "seconds": 3, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "speed", "expect": [46.2, 48], "control": {"rule": 0, "set": {"baseBelow": "(50000 - 50000) * 9.81 * 4 * 4 / 500000"}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "space-flying-fzero-gx",
+  "name": "Space flying",
+  "game": "F-Zero GX",
+  "family": "Air",
+  "badge": "model",
+  "cause": "one-way limit",
+  "sources": ["https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c", "https://kb.speeddemosarchive.com/F-Zero_GX", "https://tasvideos.org/GameResources/GC/FZeroGX"],
+  "plain": "Leave the track and keep weaving in the air. Lying on its side, the machine pushes itself up instead of sideways, and climbs into space.",
+  "how": "Use it with the cards F-Zero GX machine and Snaking. Fly off the track, hold W and Shift and swing A and D.",
+  "why": "To stop you from flying, the game cuts the engine when the nose points up. It never looks at the sideways part of the push, which points up once the machine is tilted.",
+  "note": "From the code: the cut (engine off at 17.5 degrees nose up), the gravity in the air and the engine. That the machine lies fully on its side while you slide is my model; the cited page only says that the push acts upward. By hand: about 850 metres higher after 2 seconds. The game destroys machines about 1,015 metres away from the track; that is left out.",
+  "rate": 60,
+  "replaces": {"gravity": 0},
+  "rules": [
+   {"form": "pull", "tag": "gravity in space", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "0.09 * 1.9 * 0.6 * 3600"},
+   {"form": "kick", "tag": "engine in space", "slot": "accelerate", "if": ["!standing", "key:forward"], "parts": [{"axis": "facing", "add": "if([mem:D] > 0, 1, 0.15) * [mem:D] * 1000 / 1260 * 3600 * cos([mem:thrust turn]) * clamp(3.4 * (0.3 - sin([view pitch])), 0, 1)^2 * [dt]"}, {"axis": "up", "add": "if([mem:D] > 0, 1, 0.15) * [mem:D] * 1000 / 1260 * 3600 * abs(sin([mem:thrust turn])) * clamp(3.4 * (0.3 - sin([view pitch])), 0, 1)^2 * [dt]"}]}
+  ],
+  "rivals": [{"rule": 0, "set": {"baseBelow": "0.09 * 1.9 * 1.3 * 3600"}, "why": "Maybe it is the weaker gravity away from the road."}, {"rule": 1, "set": {"parts": [{"axis": "facing", "add": "if([mem:D] > 0, 1, 0.15) * [mem:D] * 1000 / 1260 * 3600 * cos([mem:thrust turn]) * [dt]"}, {"axis": "up", "add": 0}]}, "why": "Maybe the engine cut for a raised nose is simply too weak."}],
+  "demo": {"on": "base-fzero-gx", "with": ["gx-snaking"], "room": "air", "start": {"speed": "1000 km/h"}, "seconds": 2, "hands": {"steps": [{"hold": ["forward", "sprint", "left"], "pitch": 0, "for": 0.2}, {"hold": ["forward", "sprint", "right"], "for": 0.4}, {"hold": ["forward", "sprint", "left"], "for": 0.4}], "loop": 1}, "read": "height", "expect": [4600, 5100], "control": {"rule": 1, "set": {"parts": [{"axis": "facing", "add": "if([mem:D] > 0, 1, 0.15) * [mem:D] * 1000 / 1260 * 3600 * cos([mem:thrust turn]) * clamp(3.4 * (0.3 - sin([view pitch])), 0, 1)^2 * [dt]"}, {"axis": "up", "add": 0}]}, "expect": [null, 4000]}}
+ },
+ {
+  "id": "pump-foil",
+  "name": "Pump foil",
+  "game": "Real life: foil boards",
+  "family": "Air",
+  "badge": "model",
+  "cause": "height into speed",
+  "sources": ["https://arxiv.org/html/2603.14434v1"],
+  "plain": "A board on an underwater wing. Bounce on it in a steady beat and it keeps going without wind or waves. Stop bouncing and it sinks.",
+  "how": "Be in water, start fast and press Space about three times in two seconds.",
+  "why": "You push down hard while the wing goes down and are light while it comes up. The difference is work, and the wing turns it into forward motion.",
+  "note": "The paper finds about 3.5 at 1.65 beats per second with pushes of 45 percent of your weight; those two numbers are used here. The rest is a rough energy count with my numbers: legs move 20 centimetres, wing of 0.13 square metres, 80 kilograms, real gravity of 9.81. By hand it settles near 4.8, and it cannot carry you below 3.2.",
+  "rules": [
+   {"form": "action", "tag": "foil", "if": ["in:water"], "name": "foil", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0, "buoyancy": 0, "water drag": 0, "swim": 0}},
+   {"form": "action", "tag": "foil", "when": "leave:water", "name": "foil", "end": true},
+   {"form": "kick", "tag": "foil", "when": "press:jump", "if": ["action:foil"], "cooldown": 0.5, "axis": "travel", "add": "sqrt([flat speed]^2 + 2 * ((1 + 0.45) - (1 - 0.45)) * 9.81 * 0.2) - [flat speed]"},
+   {"form": "pull", "tag": "foil", "slot": "force", "if": ["action:foil"], "measure": "flat", "limit": 0, "baseAbove": "5.24 / max(1, [flat speed]^2)", "drag": 0.01625, "verticalChanges": 0},
+   {"form": "pull", "tag": "foil", "slot": "force", "if": ["action:foil"], "measure": "up", "limit": "if(0.975 * [flat speed]^2 > 9.81, 0, -2)", "baseBelow": 9.81, "baseAbove": 9.81},
+   {"form": "turn", "tag": "foil", "if": ["action:foil"], "toward": "facing", "rate": 1.5}
+  ],
+  "rivals": [{"rule": 3, "set": {"baseAbove": 0}, "why": "Maybe the wing simply has next to no drag."}, {"rule": 2, "set": {"cooldown": 1}, "why": "Maybe only a quick beat works."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [2000, 10, 2000]}, {"at": [0, 50, 0], "size": [2000, 100, 2000], "zone": true, "tags": ["water"]}], "spawn": [0, 50, 0]}, "start": {"speed": 4}, "seconds": 20, "hands": {"steps": [{"tap": ["jump"], "tapEvery": 36}]}, "expect": [4.2, 5.3], "control": {"rule": 2, "set": {"add": 0}, "expect": [null, 1]}}
+ },
+ {
+  "id": "flap-gliding-ksp",
+  "name": "Flap flight",
+  "game": "Kerbal Space Program",
+  "family": "Air",
+  "badge": "model",
+  "cause": "repeated bonus",
+  "sources": ["https://steamcommunity.com/app/220200/discussions/0/618459931319915594"],
+  "plain": "Wiggle the wing flaps of a tiny plane as fast as you can. Every flap pushes it a little, and it flies without an engine, faster and faster.",
+  "how": "In the air click as fast as you can.",
+  "why": "Nobody has published why. Here each flap adds three percent to your speed, and percent on percent has no end.",
+  "note": "Players report more than 1,000 metres per second below 1,200 metres and nothing above 2,000. The heights are used as they stand; the size of a flap (3 percent forward, 2.5 up) is a guess. By hand 80 flaps turn 50 into 532.",
+  "replaces": {"air cap": 0},
+  "rules": [
+   {"form": "kick", "tag": "flaps", "when": "press:fire", "if": ["!standing"], "cooldown": 0.1, "parts": [{"axis": "travel", "keep": "1 + 0.03 * clamp((2000 - [height]) / 800, 0, 1)"}, {"axis": "up", "add": "2.5 * clamp((2000 - [height]) / 800, 0, 1)"}]}
+  ],
+  "rivals": [{"rule": 0, "set": {"cooldown": 0.2}, "why": "Maybe it is only how fast you flap."}, {"rule": 0, "set": {"parts": [{"axis": "travel", "keep": 1.03}, {"axis": "up", "add": 0}]}, "why": "Maybe the lift of the flaps carries you to that speed."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [40000, 10, 40000]}], "spawn": [0, 500, 0]}, "start": {"speed": 50}, "seconds": 10.6, "hands": {"steps": [{"tap": ["fire"], "tapEvery": 8}]}, "expect": [480, 580], "control": {"rule": 0, "set": {"parts": [{"axis": "travel", "keep": 1}, {"axis": "up", "add": "2.5 * clamp((2000 - [height]) / 800, 0, 1)"}]}, "expect": [null, 51]}}
+ },
+ {
+  "id": "glider-pumping-botw",
+  "name": "Glider pumping",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "family": "Air",
+  "badge": "model",
+  "cause": "skipped loss",
+  "sources": ["https://www.zeldaspeedruns.com/botw/techniques/"],
+  "plain": "Catch a gust with the glider. Before the speed fades, close the glider and open it again: the gust speed stays.",
+  "how": "In the air hold F for the glider and click the right mouse button for a gust. Then let go of F for a moment, about twice a second.",
+  "why": "The brake of the glider waits a moment after opening. Opening it again starts the wait again, so the brake never comes.",
+  "note": "Documented is only that closing and reopening near the end of a gust keeps its speed. The waiting brake and all numbers (gust 20, glider 8, wait 0.6 seconds) are my guess.",
+  "rules": [
+   {"form": "action", "tag": "gust glider", "if": ["key:use", "!standing"], "name": "gust glider", "priority": 1, "mutes": {"air": 0, "air cap": 0}},
+   {"form": "action", "tag": "gust glider", "if": ["action:gust glider", ["!key:use", "standing"]], "name": "gust glider", "end": true},
+   {"form": "pull", "tag": "gust glider", "slot": "force", "if": ["action:gust glider"], "measure": "down", "limit": 2.5, "baseAbove": 60},
+   {"form": "pull", "tag": "gust glider", "slot": "force", "if": ["action:gust glider", "[since:start:gust glider] > 0.6"], "measure": "flat", "limit": 8, "shareAbove": 3, "verticalChanges": 0},
+   {"form": "kick", "tag": "gust", "when": "press:alt", "if": ["action:gust glider"], "cooldown": 3, "axis": "facing", "floor": 20}
+  ],
+  "rivals": [{"rule": 2, "set": {"limit": 5}, "why": "Maybe the slow fall keeps the speed."}, {"rule": 4, "set": {"cooldown": 10}, "why": "Maybe it takes a second gust."}],
+  "demo": {"on": "base", "room": "air", "seconds": 5, "hands": {"steps": [{"hold": ["use"], "for": 0.1}, {"hold": ["use", "alt"], "for": 0.4}, {"for": 0.1}, {"hold": ["use"], "for": 0.5}], "loop": 2}, "expect": [19.5, 20.1], "control": {"rule": 3, "set": {"if": ["action:gust glider"]}, "expect": [null, 8.5]}}
+ },
+ {
+  "id": "super-launch-botw",
+  "name": "Super launch",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "family": "Air",
+  "badge": "model",
+  "cause": "stale or coarse number",
+  "sources": ["https://www.zeldaspeedruns.com/botw/techniques/"],
+  "plain": "Open the glider in the very moment the picture hangs. Your speed doubles.",
+  "how": "Hold the right mouse button to make the picture hang, and press F in the air.",
+  "why": "Probably the game works out your speed from how far you moved since the last picture. When a picture is missing, that is twice as far.",
+  "note": "Documented is that opening the glider on a hanging picture doubles speed. The reason is a guess. In the game you cannot hold the hanging, you have to catch it. One launch per flight here.",
+  "rules": [
+   {"form": "kick", "tag": "super launch", "when": "press:use", "if": ["!standing"], "uses": 1, "refill": ["land"], "axis": "travel", "keep": "if([key:alt], 2, 1)"},
+   {"form": "pull", "tag": "super launch", "slot": "force", "if": ["key:use", "falling"], "measure": "down", "limit": 2.5, "baseAbove": 60}
+  ],
+  "rivals": [{"rule": 0, "set": {"uses": 3}, "why": "Maybe it comes from opening the glider several times."}, {"rule": 1, "set": {"baseAbove": 0}, "why": "Maybe the brake of the fall is turned into forward speed."}],
+  "demo": {"on": "base", "room": "air", "start": {"speed": 10}, "seconds": 0.5, "hands": {"steps": [{"hold": ["alt"], "for": 0.2}, {"hold": ["alt", "use"]}]}, "expect": [19.8, 20.1], "control": {"rule": 0, "set": {"keep": 1}, "expect": [null, 10.1]}}
+ },
+ {
+  "id": "sprint",
+  "name": "Sprint with breath",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Run almost half as fast again for four seconds. Then you are out of breath and have to let go of the key for a while.",
+  "how": "Hold Shift while you run.",
+  "why": "A second push raises your top speed by 40 percent while your breath lasts.",
+  "note": "House values: 1.4 times, 4 seconds, and as long to recover. An ordinary limit, no glitch.",
+  "rules": [
+   {"form": "memory", "tag": "sprint", "name": "sprint breath used", "leak": 1},
+   {"form": "memory", "tag": "sprint", "if": ["key:sprint", "keys pressed"], "name": "sprint breath used", "fill": 2, "largest": 4},
+   {"form": "pull", "tag": "sprint", "if": ["standing", "key:sprint", "keys pressed", "[mem:sprint breath used] < 3.9"], "measure": "keys", "limit": "1.4 * [wish speed]", "baseBelow": "17 * [wish speed]", "verticalChanges": 0}
+  ],
+  "demo": {"on": "base", "seconds": 3, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [13.9, 14.05], "control": {"rule": 2, "set": {"limit": "[wish speed]"}, "expect": [null, 10.05]}}
+ },
+ {
+  "id": "careful-walk",
+  "name": "Slow walk",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Walk slowly and safely: you do not step over edges.",
+  "how": "Hold the right mouse button while you walk.",
+  "why": "A step that would leave no floor under your feet is simply refused.",
+  "note": "House values: 2.5 metres per second; drops of up to 60 centimetres are still allowed.",
+  "rules": [
+   {"form": "pull", "tag": "slow walk", "if": ["key:alt", "standing"], "measure": "flat", "limit": 2.5, "baseAbove": "none", "verticalChanges": 0},
+   {"form": "hit", "tag": "slow walk", "if": ["key:alt", "standing"], "edgeDrop": 0.6}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 5, 0], "size": [10, 10, 10]}], "spawn": [0, 10.001, 0]}, "seconds": 8, "hands": {"steps": [{"hold": ["forward", "alt"]}]}, "read": "height", "expect": [9.9, 10.1], "control": {"rule": 1, "set": {"edgeDrop": "none"}, "expect": [null, 1]}}
+ },
+ {
+  "id": "crouch-toggle",
+  "name": "Crouch switch",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Press once to crouch and once more to stand up.",
+  "how": "Tap C.",
+  "why": "A switch remembers the press, so you need not hold the key.",
+  "note": "Takes the place of the ordinary crouch of the default rules. Same height and speed.",
+  "replaces": {"crouch": 0},
+  "rules": [
+   {"form": "memory", "tag": "crouch switch", "when": "press:crouch", "name": "crouch switch", "set": "1 - [mem:crouch switch]"},
+   {"form": "action", "tag": "crouch switch", "if": ["[mem:crouch switch] > 0.5"], "name": "crouch", "height": 0.55, "headStays": 1},
+   {"form": "action", "tag": "crouch switch", "if": ["[mem:crouch switch] < 0.5", "action:crouch"], "name": "crouch", "end": true}
+  ],
+  "demo": {"on": "base", "seconds": 2, "hands": {"steps": [{"hold": ["crouch"], "for": 0.1}, {"hold": ["forward"]}]}, "expect": [2.95, 3.05], "control": {"rule": 0, "set": {"set": 0}, "expect": [6.95, 7.05]}}
+ },
+ {
+  "id": "crawl",
+  "name": "Crawl",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Lie down flat and crawl through gaps that are too low even for crouching.",
+  "how": "Hold Q.",
+  "why": "Your body is only a third as high while you crawl.",
+  "note": "House values: 54 centimetres high, 1.5 metres per second.",
+  "rules": [
+   {"form": "action", "tag": "crawl", "if": ["key:swap", "standing"], "name": "crawl", "priority": 1, "height": 0.3},
+   {"form": "action", "tag": "crawl", "if": ["action:crawl", "!key:swap"], "name": "crawl", "end": true},
+   {"form": "pull", "tag": "crawl", "if": ["action:crawl", "standing"], "measure": "flat", "limit": 1.5, "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 2.7, -22], "size": [20, 4, 40]}], "spawn": [0, 0.001, 0]}, "seconds": 4, "hands": {"steps": [{"hold": ["forward", "swap"]}]}, "read": "travelled", "expect": [5.5, 6.3], "control": {"rule": 0, "set": {"height": 0.55}, "expect": [null, 1.8]}}
+ },
+ {
+  "id": "charge-jump",
+  "name": "Charged jump",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Crouch for a second first, and your next jump goes three times as high.",
+  "how": "Hold C for a second, then press Space without letting go of C.",
+  "why": "Crouching winds you up like a spring. The jump lets it all out at once.",
+  "note": "House value: up to 5 metres per second more. By hand the jump then reaches 3.48 metres instead of 1.16.",
+  "rules": [
+   {"form": "memory", "tag": "charged jump", "name": "jump charge", "add": "if([key:crouch] * [standing] > 0, [dt], -4 * [dt])", "largest": 1},
+   {"form": "kick", "tag": "charged jump", "when": "jump", "axis": "up", "add": "5 * [mem:jump charge]", "then": ["x:charge used"]},
+   {"form": "memory", "tag": "charged jump", "when": "x:charge used", "name": "jump charge", "set": 0}
+  ],
+  "demo": {"on": "base", "seconds": 2.4, "hands": {"steps": [{"hold": ["crouch"], "for": 1.2}, {"hold": ["crouch", "jump"], "for": 0.1}, {"hold": ["crouch"]}]}, "read": "height", "take": "most", "expect": [3.4, 3.55], "control": {"rule": 1, "set": {"add": 0}, "expect": [1.1, 1.2]}}
+ },
+ {
+  "id": "wall-climb",
+  "name": "Wall climb",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "missing limit",
+  "sources": [],
+  "plain": "Climb any wall until your strength runs out after three seconds. Standing on the ground gives it back.",
+  "how": "Jump at a wall and keep holding W while you look at it.",
+  "why": "While you hold on, gravity is off. Only your strength sets an end.",
+  "note": "House values: 3 metres per second for 3 seconds.",
+  "rules": [
+   {"form": "action", "tag": "wall climb", "if": ["!standing", "touching wall", "key:forward", "[view to wall] < 40 deg", "[mem:climb strength used] < 3"], "name": "wall climb", "mutes": {"gravity": 0}},
+   {"form": "action", "tag": "wall climb", "if": ["action:wall climb", ["standing", "!touching wall", "!key:forward", "[mem:climb strength used] >= 3"]], "name": "wall climb", "end": true},
+   {"form": "pull", "tag": "wall climb", "if": ["action:wall climb"], "measure": "up", "limit": 3, "baseBelow": 60, "baseAbove": 60},
+   {"form": "memory", "tag": "wall climb", "if": ["action:wall climb"], "name": "climb strength used", "fill": 1, "largest": 3},
+   {"form": "memory", "tag": "wall climb", "when": "land", "name": "climb strength used", "set": 0}
+  ],
+  "rivals": [{"rule": 0, "set": {"mutes": {"gravity": 0.5}}, "why": "Maybe switching gravity off completely is what carries you."}, {"rule": 2, "set": {"baseBelow": 30}, "why": "Maybe it is how hard you pull yourself up."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 20, -1.5], "size": [20, 40, 2]}], "spawn": [0, 0.5, -0.05]}, "seconds": 4, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "height", "take": "most", "expect": [9.3, 9.8], "control": {"rule": 3, "set": {"fill": 10}, "expect": [null, 2.5]}}
+ },
+ {
+  "id": "ladder",
+  "name": "Ladder",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Climb up and down a ladder, sideways too. At the top you step over the edge.",
+  "how": "Walk into a ladder and hold W. Look down to climb down. Space jumps off backwards.",
+  "why": "On the ladder your keys set your speed directly, and gravity is off.",
+  "note": "House values: 3 metres per second. Works in every place that is marked as a ladder.",
+  "rules": [
+   {"form": "action", "tag": "ladder", "if": ["in:ladder", ["!standing", "key:forward"], "[since:x:ladder jump] > 0.4"], "name": "ladder", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0}, "standing": "never"},
+   {"form": "action", "tag": "ladder", "if": ["action:ladder", ["!in:ladder", "[since:x:ladder jump] < 0.1", "[above ground] + [key:forward] < 0.02"]], "name": "ladder", "end": true},
+   {"form": "kick", "tag": "ladder", "slot": "accelerate", "if": ["action:ladder"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "up", "add": "3 * [throttle] * if([view pitch] < -20 deg, -1, 1)"}, {"axis": "side", "add": "1.5 * [steer]"}, {"axis": "facing", "add": "max(0, [throttle])"}]},
+   {"form": "kick", "tag": "ladder", "when": "press:jump", "if": ["action:ladder"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "facing", "add": -4}, {"axis": "up", "add": 3}], "then": ["x:ladder jump"]}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 3, -6], "size": [4, 6, 10]}, {"at": [0, 3, -0.7], "size": [2, 6, 0.6], "zone": true, "tags": ["ladder"]}], "spawn": [0, 0.001, 0.5]}, "seconds": 3.2, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "height", "expect": [5.95, 6.3], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}, {"axis": "facing", "add": "max(0, [throttle])"}]}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "mantle",
+  "name": "Pull yourself up",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "missing limit",
+  "sources": [],
+  "plain": "Jump at a ledge that is a little too high and you pull yourself up onto it.",
+  "how": "Jump toward the ledge and keep holding W.",
+  "why": "As long as the edge is between your feet and a bit above your head, you are lifted.",
+  "note": "House values: reaches 1.9 metres above your feet, at 4.5 metres per second. With a jump that is about 3 metres from the ground.",
+  "rules": [
+   {"form": "pull", "tag": "mantle", "slot": "force", "if": ["!standing", "key:forward", "[ledge] > 0", "[ledge] < 1.9"], "measure": "up", "push": "up", "limit": 4.5, "baseBelow": "none"}
+  ],
+  "rivals": [{"rule": 0, "set": {"limit": 2}, "why": "Maybe you need to be thrown up quickly."}, {"rule": 0, "set": {"if": ["!standing", "key:forward", "[ledge] > 0", "[ledge] < 1.2"]}, "why": "Maybe it only helps with low steps."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 1.3, -13], "size": [20, 2.6, 20]}], "spawn": [0, 0.001, 0]}, "seconds": 2.5, "hands": {"steps": [{"hold": ["forward"], "for": 0.3}, {"hold": ["forward", "jump"]}]}, "read": "height", "expect": [2.55, 2.7], "control": {"rule": 0, "set": {"baseBelow": 0}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "ledge-grab",
+  "name": "Hang on a ledge",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Fall past an edge and you catch it with your hands. Then climb up or let yourself drop.",
+  "how": "Jump at a ledge. You hang by yourself. Space pulls you up, C lets go.",
+  "why": "The edge is at the height of your hands, so your fall stops.",
+  "note": "House values: hands reach 1.4 to 1.8 metres above your feet, and the pull up is 8.8 metres per second.",
+  "rules": [
+   {"form": "action", "tag": "ledge hang", "if": ["falling", "!standing", "!key:crouch", "[ledge] > 1.4", "[ledge] < 1.8", "[since:x:ledge climb] > 0.4"], "name": "ledge hang", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0}},
+   {"form": "action", "tag": "ledge hang", "when": ["press:crouch", "x:ledge climb"], "if": ["action:ledge hang"], "name": "ledge hang", "end": true},
+   {"form": "kick", "tag": "ledge hang", "slot": "force", "if": ["action:ledge hang"], "parts": [{"axis": "motion", "keep": 0}]},
+   {"form": "kick", "tag": "ledge hang", "when": "press:jump", "if": ["action:ledge hang"], "axis": "up", "keep": 0, "add": 8.8, "then": ["x:ledge climb"]}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 1.35, -13], "size": [20, 2.7, 20]}], "spawn": [0, 0.001, 0]}, "seconds": 2, "hands": {"steps": [{"hold": ["forward"], "for": 0.3}, {"hold": ["forward", "jump"], "for": 0.2}, {"hold": ["forward"]}]}, "read": "height", "expect": [0.9, 1.2], "control": {"rule": 0, "set": {"if": ["falling", "!standing", "!key:crouch", "[ledge] > 1.4", "[ledge] < 1.4", "[since:x:ledge climb] > 0.4"]}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "double-jump",
+  "name": "Double jump",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "repeated bonus",
+  "sources": [],
+  "plain": "Jump once more in the air.",
+  "how": "Press Space again while you fly. Best at the highest point.",
+  "why": "The jump may run one more time without any ground under you.",
+  "note": "House value: 6.5 metres per second. By hand 1.16 plus 1.06 metres.",
+  "rules": [
+   {"form": "kick", "tag": "double jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "[air time] > 0.11"], "uses": 1, "refill": ["land"], "axis": "up", "keep": 0, "add": 6.5, "then": ["x:double jump", "jump"]}
+  ],
+  "rivals": [{"rule": 0, "set": {"add": 5}, "why": "Maybe only a strong second jump helps."}, {"rule": 0, "set": {"keep": 1}, "why": "Maybe it lives from what is left of the first jump."}],
+  "demo": {"on": "base", "seconds": 1.2, "hands": {"steps": [{"hold": ["jump"], "for": 0.1}, {"for": 0.24}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [2.12, 2.25], "control": {"rule": 0, "set": {"uses": 0}, "expect": [1.1, 1.2]}}
+ },
+ {
+  "id": "jetpack",
+  "name": "Jetpack",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "missing limit",
+  "sources": [],
+  "plain": "Three seconds of thrust that beat gravity. The tank fills up again on the ground.",
+  "how": "Hold the right mouse button.",
+  "why": "The thrust is stronger than your weight, and only the tank ends it.",
+  "note": "House values: thrust 45 against a gravity of 20, at most 7 upward. By hand a full tank lifts you about 20 metres.",
+  "rules": [
+   {"form": "memory", "tag": "jetpack", "if": ["standing", "!key:alt"], "name": "jetpack fuel used", "leak": 2},
+   {"form": "memory", "tag": "jetpack", "if": ["key:alt"], "name": "jetpack fuel used", "fill": 1, "largest": 3},
+   {"form": "pull", "tag": "jetpack", "slot": "force", "if": ["key:alt", "[mem:jetpack fuel used] < 2.95"], "measure": "up", "push": "up", "limit": 7, "baseBelow": 45}
+  ],
+  "rivals": [{"rule": 2, "set": {"limit": "none"}, "why": "Maybe it needs to rise without a top speed."}, {"rule": 0, "set": {"leak": 4}, "why": "Maybe the quick refill makes it."}],
+  "demo": {"on": "base", "seconds": 4, "hands": {"steps": [{"hold": ["alt"]}]}, "read": "height", "take": "most", "expect": [19, 21.5], "control": {"rule": 1, "set": {"fill": 30}, "expect": [null, 1]}}
+ },
+ {
+  "id": "swim",
+  "name": "Swim",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Swim freely in all directions under water. Without keys you float where you are.",
+  "how": "Look where you want to go and hold W. Space rises, C dives.",
+  "why": "Water carries your weight, so your keys can push in any direction. Drag stops you when you let go.",
+  "note": "House values: 4.5 metres per second. Swimming begins when half of your body is under water. Replaces the simple floating of the water pieces while you swim.",
+  "rules": [
+   {"form": "action", "tag": "swim freely", "if": ["in:water", "[share in:water] > 0.5"], "name": "swim", "priority": 1, "mutes": {"gravity": 0, "air": 0, "air cap": 0, "friction": 0, "walk": 0, "buoyancy": 0, "water drag": 0, "swim": 0}},
+   {"form": "action", "tag": "swim freely", "if": ["action:swim", "[share in:water] < 0.4"], "name": "swim", "end": true},
+   {"form": "pull", "tag": "swim freely", "slot": "friction", "if": ["action:swim"], "measure": "speed", "limit": 0, "shareAbove": 3},
+   {"form": "pull", "tag": "swim freely", "if": ["action:swim", ["keys pressed", "key:jump", "key:crouch"]], "measure": {"blend": [["view", "[throttle]"], ["side", "[steer]"], ["up", "[key:jump] - [key:crouch]"]]}, "limit": 4.5, "baseBelow": 25}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"kind": "water", "at": [0, 50, 0], "size": [200, 100, 200]}], "spawn": [0, 20, 0]}, "seconds": 2, "hands": {"steps": [{"hold": ["forward"], "pitch": "30 deg"}]}, "read": "up speed", "expect": [2.2, 2.3], "control": {"rule": 3, "set": {"baseBelow": 0}, "expect": [null, 0.05]}}
+ },
+ {
+  "id": "platform-boost",
+  "name": "Jump with the platform",
+  "game": "General",
+  "family": "Basics",
+  "badge": "documented",
+  "cause": "uncapped push",
+  "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/player.cpp"],
+  "plain": "Jump off a train, a belt or a lift and you take its speed with you.",
+  "how": "Stand on something that moves and press Space. On a lift, jump while it goes up fast.",
+  "why": "The floor's speed is added to your own in the moment of the jump, and nothing limits it.",
+  "note": "In Half-Life a belt pays its speed into yours when you press jump (that is in the code). Here the same holds for everything that moves, also upward; downward motion is left out.",
+  "rules": [
+   {"form": "carry", "tag": "platform boost", "when": "jump", "giver": "ground", "as": "your speed", "sideways": 1, "up": 1, "down": 0}
+  ],
+  "rivals": [{"rule": 0, "set": {"up": 0}, "why": "Maybe it is the lift upward that counts."}, {"rule": 0, "set": {"capSideways": 7}, "why": "Maybe you only get as much as you could run yourself."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [40, 10, 4000], "kind": "platform", "motion": {"by": [0, 0, -1500], "every": 100, "shape": "saw"}}], "spawn": [0, 0.001, 0]}, "seconds": 0.6, "hands": {"steps": [{"for": 0.2}, {"hold": ["jump"]}]}, "expect": [14.8, 15.1], "control": {"rule": 0, "set": {"sideways": 0}, "expect": [null, 0.1]}}
+ },
+ {
+  "id": "rail-grind",
+  "name": "Rail grind",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "height into speed",
+  "sources": [],
+  "plain": "Land on a rail and glide along it without friction. Downhill you get faster and keep it when you jump off.",
+  "how": "Jump onto a rail. Press Space to jump off.",
+  "why": "The rail turns your whole speed into its own direction, and there is no friction. All of the height becomes speed.",
+  "note": "House model: catches you within 60 centimetres. By hand a drop of 10 metres turns 3 into 20.2.",
+  "replaces": {"air cap": 0},
+  "rules": [
+   {"form": "spring", "tag": "rail grind", "target": "path", "result": "position", "letsGoAt": 0.6, "if": ["[since:x:rail jump] > 0.3"]},
+   {"form": "kick", "tag": "rail grind", "when": "press:jump", "if": ["anchored", "[distance] < 1.2", "[since:x:rail jump] > 0.3"], "axis": "up", "keep": 1, "add": 6.8, "then": ["x:rail jump", "jump"]}
+  ],
+  "rivals": [{"rule": 0, "set": {"letsGoAt": 1.2}, "why": "Maybe it is how far the rail reaches."}, {"rule": 1, "set": {"add": 0}, "why": "Maybe the speed comes from jumping off."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -50, 0], "size": [200, 10, 200]}, {"shape": "rail", "at": [0, 0, 0], "path": [[0, 0, 0], [0, -10, -20], [0, -10, -60]]}], "spawn": [0, 0.3, 0]}, "start": {"speed": 3}, "seconds": 2.2, "hands": {"steps": [{}]}, "expect": [19.8, 20.8], "control": {"rule": 0, "set": {"letsGoAt": 0}, "expect": [null, 3.2]}}
+ },
+ {
+  "id": "wall-slide",
+  "name": "Wall slide",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "Press against a wall while you fall and you slide down slowly.",
+  "how": "Hold the direction key toward the wall.",
+  "why": "The wall rubs against you and holds your fall at a low speed.",
+  "note": "House value: 2 metres per second.",
+  "rules": [
+   {"form": "pull", "tag": "wall slide", "slot": "force", "if": ["touching wall", "falling", "keys pressed"], "measure": "down", "limit": 2, "baseAbove": 80}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 50, -1.5], "size": [20, 100, 2]}], "spawn": [0, 60, -0.05]}, "seconds": 2, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "fall speed", "expect": [1.9, 2.2], "control": {"rule": 0, "set": {"baseAbove": 0}, "expect": [38, 41]}}
+ },
+ {
+  "id": "wall-jump",
+  "name": "Wall jump",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "repeated bonus",
+  "sources": [],
+  "plain": "Jump off a wall in the air. Between two walls you can climb as high as you like.",
+  "how": "Touch a wall in the air and press Space.",
+  "why": "Every touch of a wall allows a new jump, and nobody counts them.",
+  "note": "House values: 7 up and 6 away from the wall, up to 0.15 seconds after the touch.",
+  "rules": [
+   {"form": "kick", "tag": "wall jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "[since:wall] < 0.15"], "cooldown": 0.15, "parts": [{"axis": "wall", "keep": 0, "add": 6}, {"axis": "up", "keep": 0, "add": 7}], "then": ["x:wall jump", "jump"]}
+  ],
+  "rivals": [{"rule": 0, "set": {"parts": [{"axis": "wall", "keep": 0, "add": 3}, {"axis": "up", "keep": 0, "add": 7}]}, "why": "Maybe the push away from the wall matters."}, {"rule": 0, "set": {"if": ["!standing", "[since:wall] < 0.05"]}, "why": "Maybe it is the time you have after the touch."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [200, 10, 200]}, {"at": [0, 20, -1.5], "size": [20, 40, 2]}], "spawn": [0, 2, -0.05]}, "seconds": 0.8, "hands": {"steps": [{"hold": ["forward"], "for": 0.1}, {"hold": ["jump"]}]}, "read": "height", "take": "most", "expect": [3, 3.2], "control": {"rule": 0, "set": {"parts": [{"axis": "wall", "keep": 0, "add": 6}]}, "expect": [null, 2.01]}}
+ },
+ {
+  "id": "rope-reel",
+  "name": "Reel in the rope",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "cause": "uncapped push",
+  "sources": [],
+  "plain": "Shorten the rope while you swing and you get faster, like a skater who pulls in the arms.",
+  "how": "Use it with the card Rope swing. Hang on with F and hold Space at the lowest point.",
+  "why": "Swinging pulls you outward. Pulling yourself in against that is work, and the work becomes speed.",
+  "note": "Needs the card Rope swing. The rope gets 8 metres per second shorter, down to 2 metres (house value). By hand a swing at 10 on a rope of 20 metres reaches 13.6 while the rope shrinks to 12.",
+  "rules": [
+   {"form": "memory", "tag": "rope reel", "if": ["anchored", "key:jump"], "name": "rope length", "leak": 8, "smallest": 2}
+  ],
+  "rivals": [{"rule": 0, "set": {"smallest": 6}, "why": "Maybe only a very short rope is fast."}, {"rule": 0, "set": {"leak": 4}, "why": "Maybe any pull gives the same speed."}],
+  "demo": {"on": "base", "with": ["rope-swing"], "room": {"pieces": [{"at": [0, -5, 0], "size": [2000, 10, 2000]}, {"at": [0, 45.9, 0], "size": [20, 10, 20]}], "spawn": [0, 20, 0]}, "start": {"speed": 10}, "seconds": 1, "hands": {"steps": [{"hold": ["use", "jump"], "pitch": "89 deg"}]}, "read": "speed", "take": "most", "expect": [13.1, 14.1], "control": {"rule": 0, "set": {"leak": 0}, "expect": [null, 10.3]}}
+ },
+ {
+  "id": "grapple-quake-2-ctf",
+  "name": "Grapple",
+  "game": "Quake II CTF",
+  "family": "Basics",
+  "badge": "source code",
+  "cause": "uncapped push",
+  "variantOf": "grappling-hook-tf2",
+  "sources": ["https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.c", "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.h"],
+  "plain": "The hook drags you to the wall at 650, twice as fast as running. Let go halfway and you keep that speed.",
+  "how": "Aim at a wall and hold F. Let go to fly on.",
+  "why": "As long as the hook holds, your speed is set to 650 toward it in every step. What you did before does not matter.",
+  "note": "The speed is read in the code. It never stops pulling, even right at the hook. The flight time of the hook itself is left out: it holds at once.",
+  "rules": [
+   {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100},
+   {"form": "place", "tag": "ctf grapple", "when": "release:use", "what": "anchor", "to": "nowhere"},
+   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]}
+  ],
+  "rivals": [{"rule": 0, "set": {"furthest": 60}, "why": "Maybe it is how far the hook reaches."}, {"rule": 2, "set": {"parts": [{"axis": "anchor", "add": "650 u/s"}], "total": "650 u/s"}, "why": "Maybe your old speed is part of it."}],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -45], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1.5, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
+ },
+ {
+  "id": "ground-dash",
+  "name": "Forward dash",
+  "game": "General",
+  "family": "Basics",
+  "badge": "model",
+  "sources": [],
+  "plain": "A short burst straight ahead. When it ends, you are back at sprinting speed.",
+  "how": "Press E. It goes where your keys point, or straight ahead without keys.",
+  "why": "Your speed is set, not added, and it is cut again at the end. So it moves you, but you do not stay fast.",
+  "note": "House values: 22 metres per second for 0.15 seconds, every 0.6 seconds, once per flight. By hand 3.3 metres.",
+  "rules": [
+   {"form": "action", "tag": "forward dash", "when": "press:dash", "cooldown": 0.6, "name": "forward dash", "longest": 0.15, "priority": 2, "mutes": {"gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0}, "if": ["[since:start:forward dash] > [air time]"]},
+   {"form": "kick", "tag": "forward dash", "when": "start:forward dash", "parts": [{"axis": "motion", "keep": 0}, {"axis": {"blend": [["keys", 1], ["facing", "if([keys held] > 0, 0, 1)"]]}, "add": 22}]},
+   {"form": "kick", "tag": "forward dash", "when": "end:forward dash", "axis": "travel", "ceiling": 10}
+  ],
+  "demo": {"on": "base", "seconds": 0.16, "hands": {"steps": [{"for": 0.01}, {"hold": ["dash"]}]}, "read": "travelled", "expect": [3.1, 3.5], "control": {"rule": 1, "set": {"parts": []}, "expect": [null, 0.1]}}
+ }
+]

@@ -17,7 +17,7 @@ export interface ActionState {
   height: number; headStays: number;
 }
 /** A change that is paid out over time. */
-export interface Payment { dv: Vec; until: number; source: string }
+export interface Payment { dv: Vec; /** Parts still to be paid. */ left: number; source: string }
 /** Memory of one rule on one body. */
 export interface RuleState { due: number[]; windowEnd: number; readyAt: number; usesLeft: number; clock: number; okAt: number }
 
@@ -44,6 +44,8 @@ export interface Body {
   /** When each event last happened, for "since:event". */
   seen: Record<string, number>;
   action: ActionState | null;
+  /** Actions that run beside the main one, by name. */
+  also: Record<string, { since: number; longest: number; rule: number; mutes: Record<string, number> }>;
   anchor: Vec | null; saved: Vec | null; held: number;
   /** Pieces whose zone the body is inside of, or whose surface it touched. */
   inside: number[];
@@ -51,7 +53,7 @@ export interface Body {
   ghostUntil: number; ghostPiece: number;
   /** Last speed of the thing that carried you, and when. */
   giver: Vec; giverAt: number;
-  blastFrom: Vec; blastDistance: number; blastSource: number;
+  blastFrom: Vec; /** Where the thing was when it went off, before any lift. */ blastHit: Vec; blastDistance: number; blastSource: number;
   payments: Payment[];
   rules: RuleState[];
   /** Past positions and velocities, newest last, six numbers per tick. */
@@ -62,7 +64,7 @@ export interface Projectile {
   id: number; thing: number; owner: number; p: Vec; v: Vec; born: number; fuseAt: number;
   stuckTo: number; fire: boolean; strength: number;
 }
-export interface Blast { p: Vec; thing: number; owner: number; strength: number; direct: number }
+export interface Blast { p: Vec; hit: Vec; thing: number; owner: number; strength: number; direct: number }
 
 export interface World {
   tick: number; time: number; pieceTime: number;

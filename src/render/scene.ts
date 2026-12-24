@@ -43,6 +43,7 @@ export class Scene {
   private sparks: THREE.Points; private sparkData: { p: THREE.Vector3; v: THREE.Vector3; life: number }[] = [];
   private trail: THREE.Line; private trailPoints: THREE.Vector3[] = [];
   ghosts: THREE.Object3D[] = [];
+  private path = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd23c })); private ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.65, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23c, side: THREE.DoubleSide }));
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -54,11 +55,13 @@ export class Scene {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     const s = this.sun.shadow.camera; s.left = s.bottom = -40; s.right = s.top = 40; s.near = 1; s.far = 260;
+    this.sun.shadow.normalBias = 0.08; // without it flat ground shades itself in stripes (https://threejs.org/docs/#LightShadow.normalBias)
     this.sparks = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xffd27a, size: 0.12, transparent: true }));
     this.sparks.frustumCulled = false;
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x24ffc2, transparent: true, opacity: 0.8 }));
     this.trail.frustumCulled = false;
-    this.scene.add(this.sparks, this.trail);
+    this.path.frustumCulled = false; this.path.visible = this.ring.visible = false;
+    this.scene.add(this.sparks, this.trail, this.path, this.ring);
   }
 
   resize(): void {
@@ -73,7 +76,7 @@ export class Scene {
     for (const a of this.avatars.values()) this.scene.remove(a); this.avatars.clear();
     P.pieces.forEach((piece, i) => {
       const d = level.pieces[i]!, group = new THREE.Group(), material = gridMaterial(colorOf(d), piece.zone.length > 0);
-      for (const s of [...piece.solids, ...piece.zone]) {
+      for (const s of d.hidden ? [] : [...piece.solids, ...piece.zone]) {
         const at: number[] = [], normal: number[] = [];
         s.faces.forEach((f, k) => { const n = s.planes[k]!.n; for (let j = 1; j + 1 < f.length; j++) for (const v of [f[0]!, f[j]!, f[j + 1]!]) { at.push(v.x, v.y, v.z); normal.push(n.x, n.y, n.z); } });
         const g = new THREE.BufferGeometry();
@@ -89,6 +92,30 @@ export class Scene {
       this.pieces.push({ group, index: i });
     });
   }
+
+  /** What lies under a point of the picture (-1 to 1 in both directions, 0 0 is the middle). */
+  pick(x: number, y: number): { index: number; at: { x: number; y: number; z: number }; far: number } | null {
+    this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    let found: { index: number; at: THREE.Vector3; far: number } | null = null;
+    for (const p of this.pieces) for (const h of this.ray.intersectObject(p.group, true)) if (!(h.object instanceof THREE.Sprite) && (!found || h.distance < found.far)) found = { index: p.index, at: h.point, far: h.distance };
+    return found && { index: found.index, at: { x: found.at.x, y: found.at.y, z: found.at.z }, far: found.far };
+  }
+  /** Where the line of sight through a point of the picture meets a level plane, for dragging. */
+  onPlane(x: number, y: number, height: number): { x: number; z: number } | null {
+    this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    const t = this.ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -height), new THREE.Vector3());
+    return t && t.distanceTo(this.camera.position) < 2000 ? { x: t.x, z: t.z } : null;
+  }
+  /** Show a piece somewhere else for a moment, while it is dragged. */
+  shift(index: number, by: { x: number; z: number }): void { const g = this.pieces.find((p) => p.index === index)?.group; g?.position.set(by.x, 0, by.z); this.frame?.update(); }
+  private ray = new THREE.Raycaster();
+  /** Draw a frame around one piece. */
+  outline(index: number | null): void {
+    if (this.frame) { this.scene.remove(this.frame); this.frame.geometry.dispose(); this.frame = null; }
+    const g = this.pieces.find((p) => p.index === index)?.group;
+    if (g) { this.frame = new THREE.BoxHelper(g, 0xffd45e); this.scene.add(this.frame); }
+  }
+  private frame: THREE.BoxHelper | null = null;
 
   /** Move everything to the state of the world; before and after are blended so that motion is smooth at any refresh rate. */
   draw(P: Program, before: World, w: World, blend: number, view: { yaw: number; pitch: number; mode: string; eye: number; look: string; distance: number; tilt: number }): void {
@@ -145,12 +172,27 @@ export class Scene {
     this.trail.visible = show;
     if (show) { this.trail.geometry.dispose(); this.trail.geometry = new THREE.BufferGeometry().setFromPoints(this.trailPoints); }
   }
+  /** A line to where you will be, with a ring where you land. */
+  setPath(path: { places: { x: number; y: number; z: number }[]; lands: boolean } | null): void {
+    this.path.visible = path !== null && path.places.length > 1; this.ring.visible = this.path.visible && path!.lands;
+    if (!this.path.visible) return;
+    this.path.geometry.dispose(); this.path.geometry = new THREE.BufferGeometry().setFromPoints(path!.places.map((p) => new THREE.Vector3(p.x, p.y + 0.05, p.z)));
+    const end = path!.places[path!.places.length - 1]!; this.ring.position.set(end.x, end.y + 0.04, end.z);
+  }
   /** A see-through runner that shows a recorded run. */
   setGhost(i: number, at: { x: number; y: number; z: number } | null, look = 'person', color = 0x24ffc2): void {
     let g = this.ghosts[i];
-    if (!g) { g = avatar(look); g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); }); this.ghosts[i] = g; this.scene.add(g); }
-    g.visible = at !== null;
-    if (at) g.position.set(at.x, at.y, at.z);
+    if (!g || g.userData.look !== look) {
+      if (g) this.scene.remove(g);
+      g = avatar(look); g.userData.look = look; this.ghosts[i] = g; this.scene.add(g);
+      g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); });
+    }
+    if (at) { // a recording holds places only: the ghost looks where it goes, and is as big as you
+      const dx = at.x - g.position.x, dz = at.z - g.position.z, me = this.avatars.get(0);
+      if (dx * dx + dz * dz > 1e-6) g.rotation.y = Math.atan2(-dx, -dz);
+      g.position.set(at.x, at.y, at.z); if (me) g.scale.copy(me.scale);
+    }
+    g.visible = at !== null && g.position.distanceTo(this.camera.position) > 2.5; // from inside, a ghost would only cover the view
   }
 }
 

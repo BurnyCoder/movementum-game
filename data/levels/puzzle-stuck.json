@@ -1,0 +1,6 @@
+{"id":"puzzle-stuck","name":"Saved up","mode":"puzzle","about":"You start inside a stone that slides away every eight seconds. The ledge is sixteen metres up.","stack":[{"id":"base-half-life-2","strength":1}],"floor":-13,"route":[[0,1,-0.5,7],[0,17,-10,4]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"4 · Break the world","slots":1,"blocks":["embedded-jump-openmw","stuck-launch-hl2-2013","charge-jump"],"tip":"While you are stuck, nothing takes your speed away. Drop as many grenades as you can."},"solution":[{"id":"base-half-life-2","strength":1},{"id":"stuck-launch-hl2-2013","strength":1}],"limit":40,"pieces":[
+{"at":[0,-0.5,-0.5],"size":[14,1,11],"color":"#7d8aa3"},
+{"at":[0,2.5,0],"size":[3,3,3],"color":"#d6a25e","motion":{"by":[18,0,0],"every":8,"shape":"pulse","phase":0.7}},
+{"at":[0,4,-6],"size":[14,24,8],"color":"#4c566b","tags":["wall"]},
+{"at":[0,18.5,-10],"size":[14,5,8],"kind":"goal"}
+]}

@@ -5,6 +5,8 @@
  */
 import { checkBlock, checkRule, type Block, type LevelData } from './schema';
 import type { Chosen } from './registry';
+import type { Command, Replay } from '../game/session';
+import { unpackTrack } from '../sim/replay';
 
 export interface Shared { v: 1; level: string | LevelData; body: string; stack: Chosen[]; run?: string }
 
@@ -53,6 +55,24 @@ export function checkShared(x: unknown): Shared {
   });
   const level = typeof s.level === 'string' ? s.level : checkLevel(s.level);
   return { v: 1, level, body: typeof s.body === 'string' ? s.body : 'person', stack, ...(typeof s.run === 'string' ? { run: s.run } : {}) };
+}
+/** Longest recording that is played, in ticks: half an hour at 120 per second. A short text could otherwise ask for years of simulation. */
+const LONGEST = 30 * 60 * 120;
+/** A replay file can come from anybody as well. */
+export function readReplay(text: string): Replay {
+  const r = JSON.parse(text) as Replay, stack = (x: unknown): Chosen[] => checkShared({ v: 1, level: '', body: '', stack: x }).stack, fail = (): never => { throw new Error('This is not a replay file'); };
+  if (typeof r !== 'object' || r === null || typeof r.track !== 'string' || !Array.isArray(r.commands) || !Number.isFinite(r.hash)) return fail();
+  let ticks = 0;
+  for (const part of unpackTrack(r.track)) { if (!part.every(Number.isInteger) || part[0] < 0) return fail(); ticks += part[0]; }
+  if (ticks > LONGEST) throw new Error('This recording is too long');
+  const s = checkShared({ v: 1, level: r.level, body: r.body, stack: r.stack });
+  const commands = r.commands.map((c): Command => {
+    if (!Array.isArray(c) || !Number.isInteger(c[0])) return fail();
+    if (c[1] === 'stack') return [c[0], 'stack', stack(c[2]), String(c[3])];
+    if (c[1] === 'back') return [c[0], 'back', Number.isFinite(c[2]) ? c[2] : 0];
+    return c[1] === 'save' || c[1] === 'load' ? [c[0], c[1]] : fail();
+  });
+  return { rules: Number(r.rules), level: s.level, body: s.body, stack: s.stack, track: r.track, commands, hash: r.hash, ...(Number.isFinite(r.time) ? { time: r.time } : {}) };
 }
 export function checkLevel(l: LevelData): LevelData {
   const three = (v: unknown): boolean => Array.isArray(v) && v.length === 3 && v.every((n) => Number.isFinite(n) && Math.abs(n as number) < 1e6);

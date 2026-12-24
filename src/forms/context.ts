@@ -2,9 +2,10 @@
 import type { SolidGrid, Solid } from '../sim/collide';
 import type { Body, World } from '../sim/types';
 import type { Vec } from '../sim/vec';
-import type { FormId, Slot } from './vocabulary';
+import { SLOTS, type FormId, type Slot } from './vocabulary';
 
-export type Num = (c: Ctx) => number;
+/** A number that a rule asks for. "fixed" marks one that is always the same. */
+export interface Num { (c: Ctx): number; fixed?: true }
 export type Dir = (c: Ctx) => Vec;
 export type Test = (c: Ctx) => boolean;
 
@@ -28,7 +29,7 @@ export interface Rule {
 }
 
 export interface Thing {
-  key: string; speed: Num; up: Num; inherits: Num; aim: Dir; from: Num; prestep: Num; gravity: number; bounce: number; friction: number; arm: number; fuse: Num;
+  key: string; speed: Num; up: Num; inherits: Num; aim: Dir; from: Num; prestep: Num; gravity: number; engine: number; engineAfter: number; topSpeed: number; bounce: number; friction: number; arm: number; fuse: Num;
   goesOff: Set<string>; sticks: boolean; most: number; tooMany: string; reach: Num; hold: boolean; rules: Rule[]; half: number; look: string;
 }
 export interface Piece {
@@ -37,24 +38,26 @@ export interface Piece {
 }
 export interface Controls {
   forward: Num; back: Num; side: Num; up: Num; combine: string; plane: string; opposite: string; upCounts: boolean;
-  diagonal: Num; keepUp: Num; shortest: Num; longest: Num; against: Num; snap: number; faces: string; turnRate: Num; allowed: number;
+  diagonal: Num; keepUp: Num; shortest: Num; longest: Num; against: Num; snap: number; faces: string; turnRate: Num; allowed: number; /** Factors on the wished speed, one per block that has one. */ times: Num[];
 }
 /**
  * The rules of one kind of body, with lists prepared for the questions asked every tick: who acts in this slot, who listens to this event.
  * All lists keep the stack order, because order counts.
  */
 export class RuleSet {
-  private slots: Record<string, Map<Slot, Rule[]>> = { tick: new Map(), substep: new Map() }; private events = new Map<string, Rule[]>();
+  /** Rules that run by themselves once per tick, one list per slot in the order of SLOTS, and those that run once per substep of the move. */
+  readonly tick: Rule[][]; readonly substep: Rule[]; private events = new Map<string, Rule[]>();
   readonly settings: Record<'ground' | 'hit' | 'clock', Rule[]>;
+  /** Room for settings() to keep what it has worked out. */
+  readonly questions = { ground: new Map<string, unknown>(), hit: new Map<string, unknown>(), clock: new Map<string, unknown>() };
+  /** Rules without a limit that pull because they play the part of gravity, for the reading of that name. */
+  readonly gravity: Rule[];
   constructor(readonly all: Rule[]) {
     const of = (form: FormId): Rule[] => all.filter((r) => r.form === form);
     this.settings = { ground: of('ground'), hit: of('hit'), clock: of('clock') };
-  }
-  /** Rules that run by themselves in a slot, once per tick or once per substep. */
-  inSlot(slot: Slot, each: 'tick' | 'substep'): Rule[] {
-    let l = this.slots[each]!.get(slot);
-    if (!l) this.slots[each]!.set(slot, l = this.all.filter((r) => r.each === each && !r.atOnce && r.slots.has(slot) && !(r.form in this.settings)));
-    return l;
+    const own = (each: 'tick' | 'substep', slot: Slot): Rule[] => all.filter((r) => r.each === each && !r.atOnce && r.slots.has(slot) && !(r.form in this.settings));
+    this.tick = SLOTS.map((s) => own('tick', s)); this.substep = own('substep', 'move');
+    this.gravity = of('pull').filter((r) => r.tag === 'gravity' && !r.given.has('limit') && r.tick);
   }
   /** Rules that an event starts, refills or resets. */
   hearing(event: string): Rule[] {
@@ -68,7 +71,7 @@ export interface Program {
   controls: Controls;
   sets: RuleSet[];
   things: Thing[];
-  pieces: Piece[]; /** Numbers of the pieces that are zones. */ zoned: number[];
+  pieces: Piece[]; /** Pieces with a motion of their own, and loose things. */ moving: Piece[]; /** Numbers of the pieces that are zones. */ zoned: number[];
   solids: Solid[]; grid: SolidGrid;
   signed: boolean; lock: boolean;
   /** Longest look into the past that any rule needs, in ticks. */

@@ -11,8 +11,8 @@ export type RuleData = { form: FormId } & Record<string, unknown>;
 /** Length and tick of the original game, so that rows can be written in its own numbers: "4 w/t" is 4 of its units per tick. */
 export type Units = Record<string, number>;
 
-export interface ThingData { speed?: Value; up?: Value; inherits?: Value; aim?: DirData; from?: Value; prestep?: Value; gravity?: Value; bounce?: Value; friction?: Value; arm?: Value; fuse?: Value; goesOff?: string[]; sticks?: boolean; most?: number; tooMany?: string; reach?: Value; size?: Value; look?: string; rules?: RuleData[] }
-export interface ControlsData { forward?: Value; back?: Value; side?: Value; up?: Value; combine?: string; plane?: string; opposite?: string; upCounts?: boolean; diagonal?: Value; keepUp?: Value; shortest?: Value; longest?: Value; against?: Value; snap?: number; faces?: string; turnRate?: Value; allowed?: string[] }
+export interface ThingData { speed?: Value; up?: Value; inherits?: Value; aim?: DirData; from?: Value; prestep?: Value; gravity?: Value; /** Speeds up (or brakes, if negative) along its flight, up to topSpeed. */ engine?: Value; /** Seconds until the engine starts. */ engineAfter?: Value; topSpeed?: Value; bounce?: Value; friction?: Value; arm?: Value; fuse?: Value; goesOff?: string[]; sticks?: boolean; most?: number; tooMany?: string; reach?: Value; size?: Value; look?: string; rules?: RuleData[] }
+export interface ControlsData { forward?: Value; back?: Value; side?: Value; up?: Value; combine?: string; plane?: string; opposite?: string; upCounts?: boolean; diagonal?: Value; keepUp?: Value; shortest?: Value; longest?: Value; against?: Value; /** Multiplies the wished speed; the factors of several blocks multiply. */ times?: Value; snap?: number; faces?: string; turnRate?: Value; allowed?: string[] }
 export interface BodyData { id?: string; name?: string; half?: Value; height?: Value; mass?: number; stores?: 'velocity' | 'drive'; lock?: 'none' | 'sideways'; look?: string; camera?: string; eye?: number }
 export type Badge = 'source code' | 'documented' | 'model';
 /** Why speed (or height, or a way through a wall) can grow at all. Used to compare tricks that share a cause with tricks that do not. */
@@ -41,13 +41,15 @@ export interface Demo {
 }
 
 export type Shape = 'box' | 'wedge' | 'roof' | 'loop' | 'halfpipe' | 'tube' | 'stairs' | 'curve' | 'rail';
+/** A slider that a level puts under the mouse wheel. "best" is the value the solver uses. */
+export interface TuneData { id: string; path: string; lo: number; hi: number; label: string; unit?: string; best?: unknown }
 export interface PieceData {
   kind?: string; shape?: Shape; at: [number, number, number]; size?: [number, number, number]; yaw?: number; pitch?: number; roll?: number; tags?: string[]; friction?: number;
   zone?: boolean; oneSided?: boolean; color?: string; rules?: RuleData[]; units?: Units; flow?: { dir: [number, number, number]; speed: Value };
   exit?: { at: [number, number, number]; yaw?: number; pitch?: number }; motion?: { by?: [number, number, number]; every: number; shape?: 'sine' | 'triangle' | 'saw' | 'pulse'; phase?: number; circle?: number };
   loose?: { mass: number; rules?: RuleData[] }; steps?: number; path?: [number, number, number][]; label?: string; radius?: number;
   /** Shown while you are inside; blocks switched on or off when you enter. Used by the first run and the lessons. */
-  hint?: string; gives?: string[]; takes?: string[]; tune?: { id: string; path: string; lo: number; hi: number; label: string; unit?: string };
+  hint?: string; /** Not drawn; for zones that only tell you something. */ hidden?: boolean; gives?: string[]; takes?: string[]; tune?: TuneData;
 }
 export interface LevelData { id: string; name: string; mode?: string; spawn: { at: [number, number, number]; yaw?: number; speed?: number }; floor?: number; wind?: [number, number, number]; pieces: PieceData[]; [extra: string]: unknown }
 
@@ -84,6 +86,7 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
     if (k === 'axis') attempt('part axis', () => direction(v as DirData, (x) => (typeof x === 'number' ? () => x : parse(x, reader, units))));
     else if (['keep', 'add', 'floor', 'ceiling'].includes(k)) value(`part ${k}`, v); else bad.push(`unknown part value "${k}"`);
   }
+  if (r.uses !== undefined && typeof r.uses !== 'number' && r.uses !== 'none') bad.push('uses must be a plain number or "none"');
   if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
   return bad;
 }

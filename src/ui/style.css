@@ -37,7 +37,8 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .tile.main span { color: #0b4a3b; }
 
 .hud { position: absolute; inset: 0; pointer-events: none !important; }
-.speed { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
+.low { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.speed { text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
 .speed b { font-size: 46px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1; display: block; }
 .speed span { font-size: 13px; opacity: 0.9; }
 .cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55); }
@@ -50,13 +51,13 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .keys i.down { background: var(--accent); color: var(--accent-ink); }
 .keys i.wide { grid-column: span 3; }
 .top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 90px); }
-.hint { position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%); max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
-.start-hint { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
+.hint { max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
+.start-hint { background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
 .wheel { position: absolute; right: 16px; bottom: 150px; width: 210px; background: var(--bg); border-radius: 12px; padding: 9px 13px; display: grid; gap: 5px; font-size: 14px; }
 .wheel > i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .wheel > i > i { display: block; height: 100%; background: var(--accent); }
 .pin { padding: 0 6px; margin-left: 6px; font-size: 11px; border-radius: 6px; color: var(--ink-2); background: none; }
 .centre { justify-content: center; } .done { color: var(--accent) !important; }
-.toast { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); z-index: 5; background: var(--bg); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 10px; }
+.toast { position: absolute; left: 50%; top: 100px; transform: translateX(-50%); z-index: 5; background: var(--bg); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 10px; }
 
 .side { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(430px, calc(100vw - 32px)); background: var(--bg); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; }
 .side header { display: flex; align-items: center; gap: 8px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
@@ -100,3 +101,19 @@ select { min-width: 0; }
 table.simple { border-collapse: collapse; width: 100%; font-size: 13px; } table.simple td, table.simple th { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); } td.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .keys, .on-list { display: none; } .top { max-width: 70vw; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .pad button { padding: 5px 0; font-size: 13px; }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; } .parts button { font-size: 13px; padding: 7px 8px; text-align: left; }
+input[type="color"] { width: 44px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: none; }
+.finder-map { margin: 0; display: grid; grid-template-columns: 20px 1fr; gap: 4px; } .finder-map .up { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; } .finder-map .across, .finder-map figcaption { grid-column: 2; }
+.cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .cells button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.05); cursor: pointer; } .cells button:disabled { cursor: default; }
+.cells button.loop, .ring { box-shadow: inset 0 0 0 2px var(--warn); } .cells button.on { outline: 2px solid #fff; outline-offset: 1px; }
+.ramp { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, rgb(24, 44, 74), rgb(158, 208, 255)); } .ring { width: 12px; height: 12px; border-radius: 3px; }
+.side ul { margin: 0; padding-left: 18px; }
+.kin { display: grid; gap: 4px; } .kin details > summary { cursor: pointer; padding: 2px 12px; color: var(--ink-2); } .kin .variant { margin: 5px 0 0 14px; width: calc(100% - 14px); }
+.tile.still { background: var(--bg-2); border: 1px solid var(--line); } .tile.still a { white-space: nowrap; } .tile.still button { font-size: 0.85rem; } .tile.still a { margin-right: 10px; }
+.angles { width: 310px; text-align: center; background: var(--bg); border-radius: 12px; padding: 6px 10px; font-size: 13px; } .angles svg { display: block; width: 100%; } .angles text { fill: var(--ink-2); font-size: 8px; }
+.gauges { position: absolute; left: 16px; bottom: 56px; width: 210px; background: var(--bg); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; } .gauges > div > i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .gauges > div > i > i { display: block; height: 100%; background: var(--accent); }
+.timing { text-align: center; background: var(--bg); border-radius: 10px; padding: 4px 12px; display: grid; }
+/* Shown instead of the game when the browser has no WebGL. */
+.nogl { position: fixed; inset: 0; display: grid; place-content: center; gap: 8px; padding: 24px; text-align: center; pointer-events: auto; }

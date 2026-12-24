@@ -1,4 +1,4 @@
-{"id":"course-rocket","name":"Rocket jumping","mode":"speedrun","about":"Up ledges and over gaps with your own explosions.","stack":[{"id":"base-tf2","strength":1},{"id":"rocket-jump-tf2","strength":1}],"glitchless":[{"id":"base-tf2","strength":1}],"floor":-30,"route":[[0,7,-21,8],[0,17,-35,8],[0,17,-35,4],[0,17,-63,7],[14.784,21,-87.619,7],[29.284,33,-92.981,8],[29.284,33,-92.981,4],[70.284,27,-92.981,8],[88.284,40,-92.981,8]],"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
+{"id":"course-rocket","name":"Rocket jumping","mode":"speedrun","about":"Up ledges and over gaps with your own explosions.","stack":[{"id":"base-tf2","strength":1},{"id":"rocket-jump-tf2","strength":1}],"glitchless":[{"id":"base-tf2","strength":1}],"floor":-30,"route":[[0,7,-21,8],[0,17,-35,8],[0,17,-35,4],[0,17,-63,7],[14.784,21,-87.619,7],[29.284,33,-92.981,8],[29.284,33,-92.981,4],[61.284,28,-92.981,9],[79.284,41,-92.981,8]],"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
 {"at":[0,4,-8],"size":[0.2,0.2,0.2],"zone":true,"label":"Look down, jump, crouch and click"},
 {"at":[0,-0.5,-5],"size":[16,1,18],"color":"#7d8aa3"},
 {"at":[0,5.5,-21],"size":[16,1,14],"color":"#5e8bd6"},
@@ -8,7 +8,7 @@
 {"at":[14.784,19.5,-87.619],"size":[14,1,14],"yaw":-40,"color":"#6db58a"},
 {"at":[29.284,31.5,-92.981],"size":[16,1,14],"yaw":-90,"color":"#5e8bd6"},
 {"at":[29.284,35,-92.981],"size":[16,6,2],"yaw":-90,"kind":"checkpoint"},
-{"at":[70.284,25.5,-92.981],"size":[16,1,16],"yaw":-90,"color":"#6db58a"},
-{"at":[88.284,38.5,-92.981],"size":[16,1,16],"yaw":-90,"color":"#5e8bd6"},
-{"at":[88.284,42,-92.981],"size":[16,6,6],"yaw":-90,"kind":"goal"}
+{"at":[61.284,26.5,-92.981],"size":[18,1,16],"yaw":-90,"color":"#6db58a"},
+{"at":[79.284,39.5,-92.981],"size":[16,1,16],"yaw":-90,"color":"#5e8bd6"},
+{"at":[79.284,43,-92.981],"size":[16,6,6],"yaw":-90,"kind":"goal"}
 ]}
