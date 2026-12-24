@@ -8,7 +8,7 @@ None of these tricks is programmed one by one. Each is a handful of numbers in t
 
 We also use it for research. Can so few rules describe tricks they were not made for? Which tricks strengthen each other? What we will measure, and what would prove us wrong, is written down in advance in the [preregistration](reports/preregistration.md).
 
-> **Status (2026-12-24):** first playable version. A sandbox, practice rooms and the first tricks work. Hundreds more tricks, courses and puzzles are being added. **No experiment has been run yet.** See [progress](reports/progress.md) and the [plan](reports/plan.md).
+> **Status (2026-12-24):** playable from start to end: a first run, a sandbox with a map editor, 17 timed courses, 24 puzzles, a practice room per trick and a bot that searches for new glitches. Balance and polish are under way. **No experiment has been run yet.** See [progress](reports/progress.md) and the [plan](reports/plan.md).
 
 ## How it works
 
@@ -77,9 +77,10 @@ The rules were written anew from published source code, decompilations, guides a
 
 ## Next steps
 
-- [ ] all researched tricks as playable rows
-- [ ] morph between two tricks, compare one trick across games, share links
-- [ ] first run, speedrun courses, puzzles, level editor, glitch finder
+- [x] all researched tricks as playable rows
+- [x] morph between two tricks, compare one trick across games, share links
+- [x] first run, speedrun courses, puzzles, level editor, glitch finder
+- [ ] balance: every mode played by hand, shortcuts in puzzles closed
 - [ ] experiments, then the paper
 
 Game names only say where a trick comes from. This project is not affiliated with any of the games and contains none of their code, maps, music or art. MIT licence.
