@@ -41,6 +41,11 @@ export class Registry {
   }
   /** Fill in world pieces that refer to a named kind: { kind: "booster", at: [...] }. */
   expand(level: LevelData): LevelData {
-    return { ...level, pieces: level.pieces.map((p) => { const k = p.kind ? this.kinds.get(p.kind) : undefined; if (p.kind && !k) throw new Error(`No world piece "${p.kind}"`); const { id: _i, name: _n, plain: _p, ...base } = k ?? ({} as PieceKind); return { ...base, ...p, tags: [...(base.tags ?? []), ...(p.tags ?? [])] }; }) };
+    return { ...level, pieces: level.pieces.map((p) => {
+      if (!p.kind) return p;
+      const k = this.kinds.get(p.kind);
+      if (!k) throw new Error(`No world piece "${p.kind}"`);
+      return { ...k, ...p, tags: [...(k.tags ?? []), ...(p.tags ?? [])] };
+    }) };
   }
 }

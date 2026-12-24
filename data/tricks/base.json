@@ -1,6 +1,6 @@
 [
  {
-  "id": "base", "name": "Comfortable walking", "game": "Movementum", "family": "Basics", "badge": "model", "exclusive": "base", "idea": true, "sources": [],
+  "id": "base", "name": "Comfortable walking", "game": "Movementum", "family": "Basics", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
   "plain": "Walk, sprint, crouch and jump with late and early jumps forgiven. In the air you can steer, but never gain speed. Glitches go on top.",
   "how": "WASD to move, Space to jump, Ctrl to crouch, Shift to sprint.",
   "controls": { "forward": "if([action:crouch], 3, if([key:sprint], 10, 7))", "faces": "view" },
@@ -11,8 +11,8 @@
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.55, "headStays": 1 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 0.12, "late": 0.1, "keep": 0, "add": 6.8, "then": ["jump"] },
-   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": 2, "verticalChanges": 0 },
-   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "12 * [wish speed]", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "6 * [surface friction]", "lowest": 2, "verticalChanges": 0 },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "12 * [wish speed] * max(0.15, [surface friction])", "verticalChanges": 0 },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "3 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "air cap", "slot": "force", "if": ["!standing"], "measure": "flat", "limit": "max([flat speed before], [wish speed])", "baseAbove": "none", "verticalChanges": 0 },
    { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 }

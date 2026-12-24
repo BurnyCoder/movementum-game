@@ -29,7 +29,7 @@ export interface Block {
 }
 /** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
 export interface Demo {
-  on?: string; with?: string[]; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
+  on?: string; with?: string[]; body?: string; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
   start?: { speed?: Value; up?: Value; yaw?: number; at?: [number, number, number]; face?: number }; seconds: number; hands: Hands;
   read?: string; take?: 'end' | 'most' | 'least'; expect?: [number | null, number | null];
   control?: { rule?: number; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
@@ -41,6 +41,8 @@ export interface PieceData {
   zone?: boolean; oneSided?: boolean; color?: string; rules?: RuleData[]; units?: Units; flow?: { dir: [number, number, number]; speed: Value };
   exit?: { at: [number, number, number]; yaw?: number; pitch?: number }; motion?: { by?: [number, number, number]; every: number; shape?: 'sine' | 'triangle' | 'saw' | 'pulse'; phase?: number; circle?: number };
   loose?: { mass: number; rules?: RuleData[] }; steps?: number; path?: [number, number, number][]; label?: string; radius?: number;
+  /** Shown while you are inside; blocks switched on or off when you enter. Used by the first run and the lessons. */
+  hint?: string; gives?: string[]; takes?: string[];
 }
 export interface LevelData { id: string; name: string; mode?: string; spawn: { at: [number, number, number]; yaw?: number; speed?: number }; floor?: number; wind?: [number, number, number]; pieces: PieceData[]; [extra: string]: unknown }
 

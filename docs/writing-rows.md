@@ -1,0 +1,85 @@
+# Writing rows
+
+A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one of twelve general forms with slider values. No trick has code of its own. The full list of forms, sliders, readings, directions, events and facts is [src/forms/vocabulary.ts](../src/forms/vocabulary.ts); the format is [src/rows/schema.ts](../src/rows/schema.ts). [data/tricks/base.json](../data/tricks/base.json) and [essentials.json](../data/tricks/essentials.json) are worked examples.
+
+## A block
+
+```json
+{
+  "id": "back-hop", "name": "Back hop", "game": "Half-Life 2", "family": "Quake and Source", "badge": "source code",
+  "sources": ["https://..."], "links": ["https://youtu.be/..."],
+  "plain": "What happens, in one or two short sentences.",
+  "how": "Which keys, when.", "why": "Why speed grows.", "note": "Limits, unknowns.",
+  "units": { "w": 0.02, "t": 0.033333 }, "exclusive": "air", "replaces": { "air cap": 0 },
+  "rules": [ ... ], "controls": { }, "body": { }, "things": { }, "rate": 60,
+  "demo": { "on": "base", "seconds": 2, "hands": { "steps": [] }, "read": "flat speed", "expect": [10, 12], "control": { "rule": 0, "set": { "push": "travel" }, "expect": [null, 8] } }
+}
+```
+
+- **badge**: `source code` (numbers read in published code or a decompilation), `documented` (guides, measurements), `model` (cause or numbers unknown). `idea: true` marks inventions of this project. `typedIn: true` marks a row that simply types in the final speed; avoid it, and give it the badge `model`.
+- **sources** are needed for every badge except `model`. Never invent a link: use only links that stand in `research/`.
+- **plain, how, why** are shown to players. Short, everyday words, no jargon without explanation.
+- **units**: `w` = metres per length unit of the game, `t` = seconds per tick of the game. Then write `"4 w/t"` for 4 units per tick and `"1.5 w/t/t"` for 1.5 units per tick per tick (use `t` once per tick). Without them use the built-in units: `m/s`, `m/s2`, `u/s`, `u/s2`, `u` (0.025 m), `km/h`, `deg`, `ms`.
+- **exclusive**: blocks with the same word replace each other (`base` for whole walking rulesets, `air` for air control).
+- **replaces**: factor on rules of other blocks, by tag. The default base has these tags: `ground`, `wall`, `push out`, `crouch`, `jump`, `friction`, `walk`, `air`, `air cap`, `gravity`. A trick that gains speed in the air on the default base needs `"replaces": { "air cap": 0 }`.
+- **rate**: ticks per second, only if the trick depends on it.
+
+## Rules
+
+`{ "form": "kick", "when": "jump", "if": ["standing"], "axis": "up", "add": 6.8, "then": ["x:done"] }`
+
+- **when** (default `tick`): events. `press:jump`, `release:jump`, `jump`, `takeoff`, `land`, `wall`, `ceiling`, `hit`, `stuck`, `unstuck`, `blast`, `place`, `throw`, `start:slide`, `end:slide`, `enter:water`, `leave:water`, `x:anything` (your own event). An event rule runs at once, unless it has a `slot`, `delay`, `lasts`, `early` or `late`; then it waits for its slot.
+- **if**: all must hold; a list inside the list means "one of these". Facts: `standing`, `!standing`, `touching wall`, `stuck`, `crouched`, `rising`, `falling`, `keys pressed`, `anchored`, `holding`, `key:jump`, `action:slide`, `in:water`, `on:ice`. Comparisons: `"[flat speed] > 200 u/s"`.
+- **slot**: order inside a tick is input, timers, blast, stuck, ground, jump, state, friction, accelerate, force, before move, move, hit, after move, late force, landing, end. Every form has a natural slot already.
+- **early / late**: a press this much too early still counts (buffer); the conditions may have ended this long ago (coyote time).
+- **cooldown, uses + refill, every** (own clock), **delay, lasts, spread**, **strength**, **then** (raises events).
+- Numbers may be formulas: `"min([wish speed], 30 u/s)"`, `"if([key:sprint], 10, 7)"`, `"curve([speed], 0, 1, 20, 0.2)"`, `"[mem:charge] * 2"`, `"[since:land] < 80 ms"`, `past([speed], 1)`, `mean([speed], 1)`. `"none"` and `"-none"` are plus and minus infinity.
+- Directions: names (`up`, `down`, `view`, `facing`, `side`, `keys`, `travel`, `motion`, `beside travel`, `normal`, `wall`, `along wall`, `downhill`, `slope travel`, `anchor`, `around anchor`, `blast`, `giver`, `wind`, `old motion`, `exit`), `-` flips; or `{ "vec": [0, 0, -1] }`, `{ "of": "travel", "rotate": "90 deg" }`, `{ "of": "view", "flat": true }`, `{ "blend": [["wall", 1], ["up", 0.5]] }`, `{ "past": "motion", "ago": 0.5 }`.
+
+## The forms in one line each
+
+| Form | Natural use |
+|---|---|
+| `pull` | friction (`limit` 0, `shareAbove`), engine (`baseBelow`), limiter (`baseAbove: "none"`), with `measure` = which part of the speed is compared and `push` = where the correction goes |
+| `kick` | one-time change: `axis`, `keep` x old + `add`, `floor`, `ceiling`; several directions in `parts` |
+| `turn` | steering without loss: `toward`, `share` or `rate`, `goalLength` |
+| `memory` | named number: `set`, `add`, `keep`, `fill` and `leak` per second, `smallest`, `largest`; read as `[mem:name]` |
+| `blast` | explosion; belongs into the `rules` of a thrown thing |
+| `spring` | push out of solids (`target: overlap`), ropes (`anchor`), hover (`height`), rails (`path`) |
+| `carry` | take on the motion of ground, zone, touched, held, wind |
+| `ground` | when you count as standing |
+| `hit` | what walls and floors do: `bounce`, `givenBack`, `lossAlong`, `stepUp`, `collide` |
+| `action` | slide, dash, held: `name`, `longest`, `mutes` by tag, `height`, `standing`; end with `"end": true` |
+| `clock` | tick rate, substeps, time factors, rounding, wrap-round |
+| `place` | move to a place: `offset`, `search`, `exit`, `anchor`, `thrown` |
+
+Ground, hit and clock rules are settings: later ones win, slider by slider.
+
+**Bodies that store one signed speed** (many console platformers, cars on rails): put `"body": { "stores": "drive" }` in the block and use `"measure": "drive"` in pulls and `[drive]` in formulas. `-` values mean backwards. A kick on `drive` is `"axis": "facing"`.
+
+**Vehicles** are the same upright body with a facing: `controls` with `"faces": "steering", "turnRate": ...`; the engine is a pull along `facing`; tyre grip is a pull of the `side` speed to 0.
+
+**Thrown things** (`things`): `speed`, `up`, `inherits`, `aim`, `from` (share of body height), `gravity` (m/s2), `bounce`, `fuse`, `arm`, `goesOff` (`contact`, `body`, `fuse`, `button`), `sticks`, `most`, `reach`, `size`, `look`, `rules`. A rule throws one with `"then": ["throw:rocket"]` and sets them off with `"then": ["x:fire rocket"]`.
+
+**2D games** use `"body": { "lock": "sideways" }`: movement stays in the plane of the picture, right is +x.
+
+## Demo: the proof
+
+`on` = the base block, `with` = further blocks, `body` = a file in `data/bodies`, `room` = `flat`, `air` (4 km up), `corridor` (3 m wide), `slope` (20 degrees down along -z), or your own `{ "pieces": [...], "spawn": [x, y, z] }`. `start` = `speed` (along the view, -z at yaw 0), `up`, `yaw`, `at`, `face`. Pieces: `{ "at": [x, y, z], "size": [w, h, l], "shape": "box|wedge|roof|stairs|loop|halfpipe|tube|curve|rail", "yaw", "pitch", "roll", "tags", "friction", "zone", "rules", "motion", "loose", "exit", "kind" }`; `at` is the middle.
+
+`hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
+
+`read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames (or `"off": true`) and must remove the effect.
+
+Rules for honest demos:
+1. The expected range comes from the source (a number in `research/`), worked out **before** looking at the result. If nothing is published, say so in `note` and give a wide range that still separates it from the control.
+2. Never tune a slider away from its sourced value to hit the range. If it does not come out, the rows are wrong or the framework lacks something: say so.
+3. Do not type in the final speed.
+
+## Try it
+
+```
+npx tsx tools/try.ts <file>                      all blocks of data/tricks/<file>.json
+npx tsx tools/try.ts <file> <id> --trace         tick by tick
+npx tsx tools/try.ts <file> <id> --read "height" --set 0.push=travel
+```

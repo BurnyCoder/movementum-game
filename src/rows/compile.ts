@@ -113,6 +113,15 @@ function compileControls(d: ControlsData, units: Units): Controls {
   };
 }
 
+/** Fixed directions in the rules of a world piece turn with the piece, so that one booster works in any direction. */
+function turned<T>(x: T, yaw: number): T {
+  if (yaw === 0 || typeof x !== 'object' || x === null) return x;
+  if (Array.isArray(x)) return x.map((y) => turned(y as unknown, yaw)) as T;
+  const v = (x as { vec?: [number, number, number] }).vec;
+  if (v) return { ...x, vec: [v[0] * cos(yaw) + v[2] * sin(yaw), v[1], v[2] * cos(yaw) - v[0] * sin(yaw)] };
+  return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, turned(y as unknown, yaw)])) as T;
+}
+
 /** How a mover's place depends on time. Its velocity is the change over the last tick, so standing on it adds up exactly. */
 function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motion'] {
   const by = vec(...(m.by ?? [0, 0, 0])), at = (time: number): Vec => {
@@ -156,7 +165,7 @@ export function compile(stack: Stack, level: LevelData): Program {
       mover: moves ? movers++ : -1, loose: isLoose ? loose : -1, motion: moves ? motionOf(d.motion!, dt) : null, path: d.shape === 'rail' && d.path ? d.path.map((p) => vec(p[0] + d.at[0], p[1] + d.at[1], p[2] + d.at[2])) : null,
       look: { flow, yaw: (d.yaw ?? 0) * rad, pitch: (d.pitch ?? 0) * rad, exitPitch: (d.exit?.pitch ?? 0) * rad },
     });
-    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(r, rules.length, `p${i}.${j}`, u, 1, {}, i)));
+    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
   });
   return {
     dt, controls: compileControls(controls, units), sets, things, pieces, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',

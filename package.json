@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:browser": "playwright test",
-    "lint": "eslint src tests tools experiments",
+    "lint": "eslint --no-error-on-unmatched-pattern src tests tools experiments",
     "check:names": "tsx tools/check-names.ts",
     "check": "npm run lint && npm run check:names && npm run test && npm run build"
   },

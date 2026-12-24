@@ -1,0 +1,25 @@
+[
+ { "id": "booster", "name": "Booster", "plain": "Pushes you along its arrow, up to a limit.", "tags": ["booster"], "rules": [{ "form": "pull", "tag": "boost", "slot": "force", "measure": { "vec": [0, 0, -1] }, "limit": 45, "baseBelow": 45 }] },
+ { "id": "bounce-pad", "name": "Bounce pad", "plain": "Throws you up at a fixed speed.", "tags": ["bouncy"], "rules": [{ "form": "kick", "tag": "pad", "when": "enter", "axis": "up", "keep": 0, "add": 14 }] },
+ { "id": "launcher", "name": "Launcher", "plain": "Throws you up and along its arrow.", "tags": ["bouncy"], "rules": [{ "form": "kick", "tag": "pad", "when": "enter", "parts": [{ "axis": "up", "keep": 0, "add": 13 }, { "axis": { "vec": [0, 0, -1] }, "keep": 0, "add": 22 }] }] },
+ { "id": "ice", "name": "Ice", "plain": "Almost no friction.", "tags": ["ice"], "friction": 0.04 },
+ { "id": "conveyor", "name": "Conveyor", "plain": "The belt moves you while you stand on it.", "tags": ["conveyor"], "rules": [{ "form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1 }] },
+ { "id": "platform", "name": "Moving platform", "plain": "Carries you along. It does not give you its speed unless a block says so.", "tags": ["mover"], "rules": [{ "form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1, "up": 1, "down": 1 }] },
+ { "id": "water", "name": "Water", "plain": "Carries your weight and slows you. Space swims up, Ctrl dives.", "zone": true, "tags": ["water"], "rules": [
+   { "form": "pull", "tag": "buoyancy", "slot": "force", "measure": "up", "push": "up", "baseBelow": 19 },
+   { "form": "pull", "tag": "water drag", "slot": "force", "measure": "speed", "limit": 0, "shareAbove": 1.6 },
+   { "form": "pull", "tag": "swim", "slot": "force", "if": ["key:jump"], "measure": "up", "limit": 6, "baseBelow": 26 },
+   { "form": "pull", "tag": "swim", "slot": "force", "if": ["key:crouch"], "measure": "down", "limit": 6, "baseBelow": 20 },
+   { "form": "pull", "tag": "swim", "slot": "force", "if": ["keys pressed"], "measure": "keys", "limit": 7, "baseBelow": 22, "verticalChanges": 0 } ] },
+ { "id": "wind", "name": "Wind", "plain": "Air that moves along its arrow and drags you with it.", "zone": true, "tags": ["wind"], "rules": [{ "form": "pull", "tag": "wind", "slot": "force", "measure": { "vec": [0, 0, -1] }, "limit": 30, "shareBelow": 1.2 }] },
+ { "id": "updraft", "name": "Updraft", "plain": "Air that lifts you.", "zone": true, "tags": ["wind"], "rules": [{ "form": "pull", "tag": "wind", "slot": "force", "measure": "up", "push": "up", "limit": 14, "baseBelow": 34 }] },
+ { "id": "low-gravity", "name": "Low gravity", "plain": "Three quarters of the pull down are cancelled.", "zone": true, "tags": ["gravity"], "rules": [{ "form": "pull", "tag": "lift", "slot": "force", "if": ["!standing"], "measure": "up", "push": "up", "baseBelow": "0.75 * [gravity]" }] },
+ { "id": "slow", "name": "Slow zone", "plain": "Drags everything down to walking speed.", "zone": true, "tags": ["slow"], "rules": [{ "form": "pull", "tag": "slow", "slot": "force", "measure": "flat", "limit": 5, "shareAbove": 6 }] },
+ { "id": "portal", "name": "Portal", "plain": "Comes out at its exit; your speed turns with it.", "zone": true, "tags": ["portal"], "rules": [{ "form": "place", "tag": "portal", "when": "enter", "to": "exit", "turned": 1 }] },
+ { "id": "checkpoint", "name": "Checkpoint", "plain": "Must be passed before the goal counts. You come back here after a fall.", "zone": true, "tags": ["checkpoint"] },
+ { "id": "goal", "name": "Goal", "plain": "Ends the run.", "zone": true, "tags": ["goal"] },
+ { "id": "crate", "name": "Crate", "plain": "A loose box that you can push, stand on or be thrown by.", "size": [1.2, 1.2, 1.2], "tags": ["crate"], "loose": { "mass": 40, "rules": [
+   { "form": "ground", "probe": 0.03, "snapDown": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit", "bounce": 1.1 },
+   { "form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 3, "lowest": 1, "verticalChanges": 0 } ] } }
+]
