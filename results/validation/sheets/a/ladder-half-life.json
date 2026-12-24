@@ -1,0 +1,85 @@
+{
+ "id": "ladder-half-life",
+ "trick": "Ladder and ladder boost",
+ "game": "Half-Life, Source games",
+ "sources": [
+  "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c",
+  "https://github.com/Matherunner/hldoc/blob/master/source/ladder.rst"
+ ],
+ "alsoOn": [
+  "Comfortable walking (Movementum)"
+ ],
+ "units": {},
+ "tick": 0.008333333333333333,
+ "seconds": 1.5,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   -1
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 55,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    2000,
+    10,
+    2000
+   ]
+  },
+  {
+   "at": [
+    0,
+    20,
+    -2
+   ],
+   "size": [
+    20,
+    40,
+    1
+   ]
+  },
+  {
+   "at": [
+    0,
+    20,
+    -1.1
+   ],
+   "size": [
+    20,
+    40,
+    1
+   ],
+   "zone": true,
+   "tags": [
+    "ladder"
+   ]
+  }
+ ],
+ "measured": "up speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "forward",
+    "right"
+   ],
+   "yaw": 54.997559,
+   "pitch": 45,
+   "ticks": 180
+  }
+ ]
+}

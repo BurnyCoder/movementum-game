@@ -2,7 +2,7 @@
  * Experiment 3: do tricks with different causes combine better than tricks that share one? This file chooses the 32 blocks and runs every search;
  * the statistics are in analysis/. All rules are in reports/preregistration.md, "Experiment 3".
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { keysUsed, play, randomPlan, random, score, search, type Plan, type Result, type Task } from '../src/finder/bot';
 import { FORMS } from '../src/forms/vocabulary';
@@ -61,9 +61,9 @@ export async function eligible(reg: Registry, folder: string, only?: (b: Block) 
 
 /** Stage 2: takes four blocks per cause in random order, by the rules of the preregistration. Every refusal is written down. */
 export async function choose(folder: string, good: Block[]): Promise<Block[]> {
-  const file = join(root, 'research', 'second-labels.json'), second = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>) : null;
+  const file = join(root, 'research', 'second-labels.json'), second = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>;
   const notes: { block: string; why: string }[] = [], refused = new Set<string>();
-  const labelled = good.filter((b) => { const same = !second || second[b.id] === b.cause; if (!same) notes.push({ block: b.id, why: `second label "${second![b.id]}" instead of "${b.cause}"` }); return same; }), order = drawn(labelled, (b) => b.id);
+  const labelled = good.filter((b) => { const same = second[b.id] === b.cause; if (!same) notes.push({ block: b.id, why: `second label "${second[b.id]}" instead of "${b.cause}"` }); return same; }), order = drawn(labelled, (b) => b.id);
   for (;;) {
     const taken: Block[] = [], round: typeof notes = [];
     for (const b of order) {

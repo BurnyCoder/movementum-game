@@ -1,0 +1,84 @@
+{
+ "id": "climb-out-of-water-quake-3",
+ "trick": "Climb out of water (Quake III)",
+ "game": "Quake III Arena",
+ "sources": [
+  "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c"
+ ],
+ "alsoOn": [
+  "Quake III walking (Quake III Arena)",
+  "Swim (Quake III) (Quake III Arena)"
+ ],
+ "units": {},
+ "tick": 0.008,
+ "seconds": 1.5,
+ "start": {
+  "position": [
+   0,
+   -1,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -7,
+    0
+   ],
+   "size": [
+    200,
+    4,
+    200
+   ]
+  },
+  {
+   "at": [
+    0,
+    -2.6,
+    -12
+   ],
+   "size": [
+    40,
+    5,
+    20
+   ]
+  },
+  {
+   "at": [
+    0,
+    -2.5,
+    8
+   ],
+   "size": [
+    40,
+    5,
+    20
+   ],
+   "zone": true,
+   "tags": [
+    "water"
+   ]
+  }
+ ],
+ "measured": "height",
+ "counts": "most",
+ "unit": "m",
+ "inputs": [
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 188
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "rl-flip-reset",
+ "trick": "Flip reset",
+ "game": "Rocket League",
+ "sources": [
+  "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp"
+ ],
+ "alsoOn": [
+  "Rocket League car (Rocket League)",
+  "Flip (dodge) (Rocket League)"
+ ],
+ "units": {},
+ "tick": 0.008333333333333333,
+ "seconds": 3.5,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   -9.5
+  ],
+  "velocity": [
+   0,
+   0,
+   -10
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    40,
+    10,
+    20
+   ]
+  },
+  {
+   "at": [
+    0,
+    -80,
+    0
+   ],
+   "size": [
+    4000,
+    10,
+    4000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 360
+  },
+  {
+   "keys": [
+    "forward",
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 3
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 57
+  }
+ ]
+}

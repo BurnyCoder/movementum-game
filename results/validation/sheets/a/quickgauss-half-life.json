@@ -1,0 +1,95 @@
+{
+ "id": "quickgauss-half-life",
+ "trick": "Quickgauss",
+ "game": "Half-Life",
+ "sources": [
+  "https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp",
+  "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst",
+  "https://www.jwchong.com/hl/"
+ ],
+ "alsoOn": [
+  "Half-Life walking (Half-Life)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 4.9,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 400
+  },
+  {
+   "keys": [
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 10
+  },
+  {
+   "keys": [
+    "alt",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 2
+  },
+  {
+   "keys": [
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 40
+  },
+  {
+   "keys": [
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 37
+  }
+ ]
+}

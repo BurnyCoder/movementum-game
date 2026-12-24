@@ -1,0 +1,80 @@
+{
+ "id": "train-boost-half-life",
+ "trick": "Train boost",
+ "game": "Half-Life",
+ "sources": [
+  "https://github.com/ValveSoftware/halflife/blob/master/dlls/plats.cpp",
+  "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp"
+ ],
+ "alsoOn": [
+  "Half-Life walking (Half-Life)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 0.9,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "at": [
+    0,
+    1,
+    6
+   ],
+   "size": [
+    3,
+    2,
+    4
+   ],
+   "tags": [
+    "train"
+   ],
+   "motion": {
+    "by": [
+     0,
+     0,
+     -20
+    ],
+    "every": 4,
+    "shape": "saw"
+   }
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 90
+  }
+ ]
+}

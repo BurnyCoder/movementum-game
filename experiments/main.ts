@@ -1,6 +1,6 @@
 /**
  * Runs the experiments of reports/preregistration.md. Build and start with
- *   npm run experiment -- <cause | eligible | pairs | map | pilot | bench>
+ *   npm run experiment -- <cause | eligible | pairs | map | pilot | bench | sheets | compare>
  * Results go to results/, one folder per experiment. Trial runs before the forms are frozen go to results/pilot and use other blocks.
  */
 import { isMainThread } from 'node:worker_threads';
@@ -11,6 +11,7 @@ import { choose, courseWork, eligible, pairExperiment } from './pairs';
 import { bench } from './bench';
 import { pilot } from './pilot';
 import { log, serve, type Job } from './pool';
+import { compare, sheets } from './validate';
 
 const reg = loadAll(), WORK: Record<string, (job: Job) => Record<string, unknown>> = { cause: (j) => causeWork(reg, j), course: (j) => courseWork(reg, j), map: (j) => mapWork(reg, j) };
 const COMMANDS: Record<string, () => Promise<void>> = {
@@ -19,6 +20,7 @@ const COMMANDS: Record<string, () => Promise<void>> = {
   pairs: async () => pairExperiment('results/pairs', await choose('results/pairs', await eligible(reg, 'results/pairs'))),
   map: () => mapExperiment(reg, 'results/map'),
   pilot: () => pilot(reg), bench,
+  sheets: async () => sheets(reg), compare: () => compare(reg),
 };
 if (!isMainThread) serve((job) => WORK[job.kind]!(job));
 else {

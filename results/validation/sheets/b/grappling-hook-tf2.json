@@ -1,0 +1,68 @@
+{
+ "id": "grappling-hook-tf2",
+ "trick": "Grappling hook",
+ "game": "Team Fortress 2",
+ "sources": [
+  "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp",
+  "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grapplinghook.cpp"
+ ],
+ "alsoOn": [
+  "Team Fortress 2 walking (Team Fortress 2)"
+ ],
+ "units": {},
+ "tick": 0.0149999999999925,
+ "seconds": 1.8,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "at": [
+    0,
+    30,
+    -45
+   ],
+   "size": [
+    40,
+    60,
+    10
+   ]
+  }
+ ],
+ "measured": "speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "use"
+   ],
+   "yaw": 0,
+   "pitch": 20.00061,
+   "ticks": 120
+  }
+ ]
+}

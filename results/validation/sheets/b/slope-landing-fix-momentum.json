@@ -1,0 +1,54 @@
+{
+ "id": "slope-landing-fix-momentum",
+ "trick": "Slope landing fix",
+ "game": "Momentum Mod",
+ "sources": [
+  "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp"
+ ],
+ "alsoOn": [
+  "Counter-Strike: Source walking (Counter-Strike: Source)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 0.6,
+ "start": {
+  "position": [
+   0,
+   2.32,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    2000,
+    10,
+    2000
+   ],
+   "pitch": -20
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 60
+  }
+ ]
+}

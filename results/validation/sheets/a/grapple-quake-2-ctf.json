@@ -1,0 +1,68 @@
+{
+ "id": "grapple-quake-2-ctf",
+ "trick": "Grapple",
+ "game": "Quake II CTF",
+ "sources": [
+  "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.c",
+  "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.h"
+ ],
+ "alsoOn": [
+  "Comfortable walking (Movementum)"
+ ],
+ "units": {},
+ "tick": 0.008333333333333333,
+ "seconds": 1.5,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    400,
+    10,
+    400
+   ]
+  },
+  {
+   "at": [
+    0,
+    30,
+    -45
+   ],
+   "size": [
+    40,
+    60,
+    10
+   ]
+  }
+ ],
+ "measured": "speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "use"
+   ],
+   "yaw": 0,
+   "pitch": 20.00061,
+   "ticks": 180
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "left-right-zelda-2",
+ "trick": "Left and right together",
+ "game": "Zelda II: The Adventure of Link",
+ "sources": [
+  "https://github.com/FiendsOfTheElements/z2disassembly",
+  "https://tasvideos.org/Forum/Topics/15047"
+ ],
+ "alsoOn": [
+  "2D runner (Movementum)"
+ ],
+ "units": {
+  "w": 0.05625,
+  "t": 0.016666666666666666
+ },
+ "tick": 0.016666666666666666,
+ "seconds": 0.2,
+ "start": {
+  "position": [
+   0,
+   4000,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "left",
+    "right"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 12
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "line-rider-fling",
+ "trick": "Stacked lines (fling)",
+ "game": "Line Rider",
+ "sources": [
+  "https://github.com/conundrumer/lr-core",
+  "https://iridethelines.forumotion.com/t1684-full-list-of-easter-eggs-and-glitches-in-line-rider"
+ ],
+ "alsoOn": [
+  "Comfortable walking (Movementum)"
+ ],
+ "units": {},
+ "tick": 0.025,
+ "seconds": 0.2,
+ "start": {
+  "position": [
+   0,
+   1.2,
+   -0.5
+  ],
+  "velocity": [
+   0,
+   0,
+   -20
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    200,
+    10,
+    200
+   ]
+  },
+  {
+   "at": [
+    0,
+    4.275,
+    -4
+   ],
+   "size": [
+    20,
+    6.65,
+    6
+   ],
+   "zone": true,
+   "tags": [
+    "lines"
+   ]
+  }
+ ],
+ "measured": "up speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  }
+ ]
+}

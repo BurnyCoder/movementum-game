@@ -1,0 +1,79 @@
+{
+ "id": "hyper-celeste",
+ "trick": "Hyper dash and wavedash",
+ "game": "Celeste",
+ "sources": [
+  "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs",
+  "https://web.archive.org/web/2025/https://celeste.ink/wiki/Tech",
+  "https://tasvideos.org/6555S"
+ ],
+ "alsoOn": [
+  "Celeste running (Celeste)",
+  "Dash (Celeste)"
+ ],
+ "units": {
+  "w": 0.1,
+  "t": 0.016666666666666666
+ },
+ "tick": 0.016666666666666666,
+ "seconds": 0.35,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 3
+  },
+  {
+   "keys": [
+    "back",
+    "right",
+    "dash"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "dash"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 12
+  }
+ ]
+}

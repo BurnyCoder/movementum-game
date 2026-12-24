@@ -1,0 +1,867 @@
+{
+ "id": "superswim",
+ "trick": "Superswim",
+ "game": "The Legend of Zelda: The Wind Waker",
+ "sources": [
+  "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_swim.inc",
+  "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_main.cpp",
+  "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_HIO_data.inc",
+  "https://www.zeldaspeedruns.com/tww/techniques/superswim"
+ ],
+ "alsoOn": [
+  "Wind Waker walking and swimming (The Legend of Zelda: The Wind Waker)"
+ ],
+ "units": {
+  "w": 0.01,
+  "t": 0.0333333333333
+ },
+ "tick": 0.03333333333333333,
+ "seconds": 3.3334,
+ "start": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   1.2
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -15,
+    0
+   ],
+   "size": [
+    2000,
+    10,
+    2000
+   ]
+  },
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    2000,
+    12,
+    2000
+   ],
+   "zone": true,
+   "tags": [
+    "water"
+   ]
+  }
+ ],
+ "measured": "drive",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "back"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  }
+ ]
+}

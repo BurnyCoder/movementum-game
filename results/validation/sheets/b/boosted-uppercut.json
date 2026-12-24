@@ -1,0 +1,65 @@
+{
+ "id": "boosted-uppercut",
+ "trick": "Slippery edges",
+ "game": "Jak and Daxter",
+ "sources": [
+  "https://wiki.jakspeedruns.com/Boosted_Uppercut",
+  "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc"
+ ],
+ "alsoOn": [
+  "Comfortable walking (Movementum)"
+ ],
+ "units": {},
+ "tick": 0.008333333333333333,
+ "seconds": 0.2584,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -10
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -0.5,
+    -20
+   ],
+   "size": [
+    0.2,
+    1,
+    80
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "forward",
+    "sprint"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "fire"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 30
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "sidestep-boost-mirrors-edge",
+ "trick": "Sidestep boost (Mirror's Edge)",
+ "game": "Mirror's Edge",
+ "sources": [
+  "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md",
+  "https://speeddemosarchive.com/MirrorsEdge.html"
+ ],
+ "alsoOn": [
+  "Mirror's Edge running (Mirror's Edge)"
+ ],
+ "units": {
+  "w": 0.01
+ },
+ "tick": 0.008333333333333333,
+ "seconds": 0.6,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 3
+  },
+  {
+   "keys": [
+    "right",
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 3
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -90,
+   "pitch": 0,
+   "ticks": 66
+  }
+ ]
+}

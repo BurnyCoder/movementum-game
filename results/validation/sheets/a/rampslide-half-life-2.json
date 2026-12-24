@@ -1,0 +1,54 @@
+{
+ "id": "rampslide-half-life-2",
+ "trick": "Rampslide (Half-Life 2, Counter-Strike: Source)",
+ "game": "Half-Life 2, Counter-Strike: Source",
+ "sources": [
+  "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"
+ ],
+ "alsoOn": [
+  "Half-Life 2 walking (Half-Life 2)"
+ ],
+ "units": {},
+ "tick": 0.0149999999999925,
+ "seconds": 0.5,
+ "start": {
+  "position": [
+   0,
+   0.4705,
+   0
+  ],
+  "velocity": [
+   0,
+   6.4275,
+   -17.6625
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    2000,
+    10,
+    4000
+   ],
+   "pitch": 20
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 33
+  }
+ ]
+}

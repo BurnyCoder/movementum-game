@@ -1,0 +1,71 @@
+{
+ "id": "gauss-boost-half-life",
+ "trick": "Gauss boost",
+ "game": "Half-Life",
+ "sources": [
+  "https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp",
+  "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"
+ ],
+ "alsoOn": [
+  "Half-Life walking (Half-Life)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 4.3,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 400
+  },
+  {
+   "keys": [
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 29
+  }
+ ]
+}
