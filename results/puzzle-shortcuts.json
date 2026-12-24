@@ -1,0 +1,512 @@
+[
+ {
+  "puzzle": "puzzle-blast",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-blast",
+  "blocks": "rocket-jump-tf2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-cap",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-cap",
+  "blocks": "hop-cap",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-floor",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-floor",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-floor",
+  "blocks": "prop-flying-hl2-2004",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "drift",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "drift+reverse-boost",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "gate-launch-gta5-wild",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "gate-launch-gta5-wild+drift",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "gate-launch-gta5-wild+reverse-boost",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "glider",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "glider+drift",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "glider+reverse-boost",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-flying-car",
+  "blocks": "reverse-boost",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-gap",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-gap",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-gap",
+  "blocks": "wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-gate",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-gate",
+  "blocks": "gate-launch-gta5",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-ghost",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-ghost",
+  "blocks": "embedded-jump-openmw",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-ghost",
+  "blocks": "wall-climb-celeste",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "coil-mirrors-edge+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "double-jump-titanfall-2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "double-jump-titanfall-2+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "double-jump-titanfall-2+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "oil-slide-ultrakill",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "oil-slide-ultrakill+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "oil-slide-ultrakill+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill-and-jump",
+  "blocks": "wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill",
+  "blocks": "double-jump-titanfall-2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hill",
+  "blocks": "turn-dash-warsow",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "rocket-jump-quake-3",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "rocket-jump-quake-3+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "rocket-jump-quake-3+turn-dash-warsow",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "strafe-jump-quake-3",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "strafe-jump-quake-3+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "strafe-jump-quake-3+turn-dash-warsow",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "turn-dash-warsow",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hop-and-blast",
+  "blocks": "turn-dash-warsow+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hover",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-hover",
+  "blocks": "hover-cushion",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-inside",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-inside",
+  "blocks": "charge-jump",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-inside",
+  "blocks": "wall-climb-celeste",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-load",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-load",
+  "blocks": "embedded-jump-openmw",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-load",
+  "blocks": "ground-dash",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-long-jump",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-long-jump",
+  "blocks": "backwards-long-jump",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-order",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-order",
+  "blocks": "backwards-long-jump",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-order",
+  "blocks": "backwards-long-jump+platform-jump-galaxy",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-order",
+  "blocks": "platform-jump-galaxy",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-side",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-side",
+  "blocks": "ground-dash",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-side",
+  "blocks": "roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-ski",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-ski",
+  "blocks": "skiing-tribes",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-stuck",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-stuck",
+  "blocks": "charge-jump",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-stuck",
+  "blocks": "embedded-jump-openmw",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-swing",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-swing",
+  "blocks": "double-jump-titanfall-2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-swing",
+  "blocks": "glider",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-thin",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-thin",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-thin",
+  "blocks": "ground-dash",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "coil-mirrors-edge+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "double-jump-titanfall-2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "double-jump-titanfall-2+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "double-jump-titanfall-2+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "platform-boost",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "platform-boost+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "platform-boost+wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-train",
+  "blocks": "wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "coil-mirrors-edge+roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "rocket-jump-tf2",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "rocket-jump-tf2+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "rocket-jump-tf2+roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "wallrun-momentum+coil-mirrors-edge",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-up-and-along",
+  "blocks": "wallrun-momentum+roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-wall",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-wall",
+  "blocks": "roll-odyssey",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-wall",
+  "blocks": "wallrun-momentum",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-window",
+  "blocks": "",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-window",
+  "blocks": "charge-jump",
+  "time": null
+ },
+ {
+  "puzzle": "puzzle-window",
+  "blocks": "wallrun-momentum",
+  "time": null
+ }
+]
