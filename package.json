@@ -1,0 +1,41 @@
+{
+  "name": "movementum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A movement game built on a general movement framework: every technique and speed glitch is a row of slider values.",
+  "license": "MIT",
+  "repository": "github:BurnyCoder/movementum",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "playwright test",
+    "lint": "eslint src tests tools experiments",
+    "check:names": "tsx tools/check-names.ts",
+    "check": "npm run lint && npm run check:names && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

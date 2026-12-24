@@ -1,0 +1,122 @@
+[
+ {
+  "family": "fps",
+  "newGlitches": [
+   {
+    "name": "Echo strafe",
+    "setting": "Air-strafe LIMIT with its two axes split in time: B = current wish, A = the wish of 0.2 s ago (LEAK of the wish axis, duration 0.2 s); limit 30 u/s, lower side only, step 300 u/s^2 * dt.",
+    "whyInteresting": "The game checks your old key direction but pushes along the new one. Hold sideways for 0.2 s, then forward for 0.2 s, and the forward push is not blocked. It is a rhythm skill with a resonance. In a small simulation (8 s, start 320 u/s) half-periods of 0.1, 0.2 and 0.3 s gained 24, 1182 and 374 u/s. Ideal normal strafing gained 169, and the same input without the delay gained 6. The delay is one slider, so 0 gives ordinary strafing back."
+   },
+   {
+    "name": "Overflow hop",
+    "setting": "The ABH LIMIT moved from jump to land and from facing to the contact normal: measure horizontal speed, limit 320 u/s, gain 1, correction = +excess along the ground normal, applied after the contact clip.",
+    "whyInteresting": "Speed above the cap is not taken away, it is paid out in the direction the ground faces, so terrain becomes the steering wheel. Flat ground gives height and keeps speed, a downhill face multiplies the excess, an uphill face brakes. Simulated from 400 u/s over 6 landings: flat 400, 10 deg downhill 705 (401 without the kick), 10 deg uphill 327. The skill is choosing which face to land on. Downhill growth is exponential, so it needs an outer limit."
+   },
+   {
+    "name": "Coil landing",
+    "setting": "STORE source = speed removed by ground LOSS (linear, 4 per s), decay 8 per s, release on jump along FACING with gain 2.5.",
+    "whyInteresting": "It reverses bunny hopping: the perfect hop is no longer the shortest contact. By the formula the best ground time is 0.089 s and returns 1.225 times the landing speed if facing along velocity. An instant hop returns 1.0, and staying too long loses the bank. Because the bank is released along facing, a short contact is also a sharp turn. The release gain morphs it: at 1 or below the best contact time is 0, which is ordinary bunny hopping."
+   },
+   {
+    "name": "Skewed terminal fall",
+    "setting": "Fall-speed LIMIT (measure speed along up, limit -600 u/s, lower side only) with a second correction axis: gain 1 along up and gain tan(35 deg) along facing.",
+    "whyInteresting": "The brake that holds you at terminal speed also pushes you where you face, so nothing happens until you reach terminal speed and then height turns steadily into speed. Simulated 1200 u drop from 200 u/s: facing forward ends at 1107 u/s, with no skew 200, facing backwards -707. Players look for ways to reach terminal speed early, aim during the fall, and then need a landing that keeps the speed. The skew angle is one continuous slider."
+   },
+   {
+    "name": "Ghost surf",
+    "setting": "LEAK the last contact normal through contact end, kept 1, duration 0.8 s; the contact LIMIT (normal, limit 0, lower side only, gain 1) keeps using it in the air.",
+    "whyInteresting": "The last ramp or wall you touched stays with you as an invisible plane. Gravity keeps turning into sideways speed in empty air, and wall strafing works without a wall. Simulated after leaving a 50 deg ramp at 300 u/s horizontal: 615 u/s after 0.8 s with the leak, 458 with 0.4 s, 300 without. The skill is routing, meaning which surface to touch last. A wrong touch leaves you with a plane that blocks your path. The nearest rule in this data set is Crysis, where the leaked normal changes the wish direction and not the velocity."
+   }
+  ]
+ },
+ {
+  "family": "vehicles",
+  "newGlitches": [
+   {
+    "name": "Nose-drag spiral",
+    "setting": "Replace quadratic drag with THRUST along facing, a = -k*|v|^2, k = 0.01 per metre (drag pushes back along the nose, not against the motion). Fade it out beyond about 120 deg of slip and cap total speed, because facing fully backwards runs away.",
+    "whyInteresting": "Holding the nose at slip angle phi multiplies speed by e^(-turn*cot(phi)), whatever the speed or k. In a check, a 90 deg corner gave x0.76 at 80 deg, x1.00 at 90, x1.32 at 100 and x1.77 at 110. At 90 deg the car circles at a fixed 100 m radius without losing speed. Every corner becomes a boost you earn by oversteering just past sideways, with the nose pointing out of the turn. I know of no game with this; for all five ideas that is from memory, not a web search."
+   },
+   {
+    "name": "Overspeed hop",
+    "setting": "LIMIT on landing: total speed read before the impact is absorbed, upper only, limit L = 30 m/s, gain 1, allowOvershoot, corrected along the contact normal instead of facing or view.",
+    "whyInteresting": "The limiter turns speed over the limit into jump height. On flat ground the take-off speed settles at (v^2-L^2)/(2L): 19 m/s at 1.5L and 45 m/s at 2L, so it does not blow up. Slopes and walls aim the kick, so landing spot matters. It gives height and skips ground drag, not free speed: on a 5 deg slope it did not beat a frictionless slide in my check."
+   },
+   {
+    "name": "Speed terraces",
+    "setting": "CLOCK 10 ms tick with substeps set by travel (0.3 m each). GAIN on every substep, J = 0.135 m/s along facing. LOSS linear 0.5 per second, applied once per tick. Needs the travel-based CLOCK change.",
+    "whyInteresting": "The car has ten steady speeds, 27, 54, ... 270 m/s, instead of one top speed (checked from start speeds 0 to 330 m/s). Moving up from step n needs an outside push of 3n m/s; losing more than 30-3n m/s drops you a step. High steps are harder to reach and easier to lose, so boosts, dives and clean lines act like a gear change without a gearbox."
+   },
+   {
+    "name": "Aimed ejection",
+    "setting": "PUSH out of overlap with direction rule = view instead of contact normal, stiffness 0.3 to 0.6 per tick, no damping, max 30 m/s per tick, keepVelocity on, and no other wall response.",
+    "whyInteresting": "Any wall becomes a cannon you aim. Speed gained along the wall is about 2*v_into_wall/tan(aim angle), almost independent of stiffness. Entering at 40 m/s along and 10 m/s into the wall: aim 90 deg leaves 41, 30 deg gives 75, 15 deg gives 115, and aiming back at 135 deg brakes to 22. Shallow aim sinks deeper (about 0.6 m at 15 deg), so thin walls let you fall through: a clear risk for the reward."
+   },
+   {
+    "name": "Slow-field charging",
+    "setting": "CLOCK per-object time scale 0.5 for the body inside a field, while STORE charges in world time (10 m/s per second held) and releases along facing after the field.",
+    "whyInteresting": "You drive slowly on purpose to charge more per metre. A 20 m field at 50 m/s stores 8 m/s instead of 4 but costs 0.4 s, so it pays back only if the next straight is longer than about 310 m (loss ignored). Scale 0.25 stores 16 m/s and needs about 360 m. That makes a route choice, not a free boost. The data notes that Trackmania 2020 divides turbo time by the slow-motion factor, which closes this gap; here it is left open."
+   }
+  ]
+ },
+ {
+  "family": "platformers",
+  "newGlitches": [
+   {
+    "name": "Spill cap",
+    "setting": "LIMIT measured along view, upper only 8 m/s, corrected along right instead of back along view, gain 3 per s. Technique ANGLE: look to the left of where you are moving. Pure setting of existing parameters.",
+    "whyInteresting": "The speed limiter pushes you sideways, so curving one way gains speed and curving the other way loses it. Simulated from 10 m/s for 2 s: looking 25 deg to the correct side gives 20.6 m/s, straight ahead stays near 10 (10.06) and just curves, 20 deg to the wrong side gives 8.7. The control (correction back along view) gives 8.8. The best look angle widens with speed (21 deg at 10 m/s, 37 deg at 24 m/s), so there is a skill curve, and routes gain a good and a bad turning direction. The gain grows with speed, so it needs drag or a second cap."
+   },
+   {
+    "name": "Late bill",
+    "setting": "STORE copies the velocity above the cap (8 m/s) when you first exceed it, releases on a timer end 0.5 s later, gain -1, along the stored direction. Technique TIMING plus ANGLE: turn round before the bill arrives. Needs the 'stored direction' axis from the change list.",
+    "whyInteresting": "The limiter punishes the direction you had half a second ago. Going straight it is a normal cap (12 falls to 8). If you have reversed when it arrives, by a wall bounce or a tight carve, it pushes you forward and doubles your excess: 12, 16, 24, 40, 72 m/s. A 90 deg turn gains a little (17.8 after five bills), 45 deg gains nothing in the end. With a one-tick delay it stays at 8. It is a rhythm game whose beat is the delay slider, and it needs a top speed or a larger turn cost at high speed."
+   },
+   {
+    "name": "Bank shot",
+    "setting": "STORE source = speed lost into a surface at contact start, gain 0.8, lifetime 0.5 s, release on the next contact with a different surface, along THAT surface's normal. Technique POSITION plus TIMING. Pure setting.",
+    "whyInteresting": "The impact one surface absorbs is paid out by the next one, so rooms play like billiards. Calculated: a 5 m drop loses 14.1 m/s on the floor; touching a wall within 0.5 s fires you off it at 11.3 m/s, and hitting the wall at 8 m/s makes the floor pay 6.4 m/s up (about 1 m). It differs from corner boost, which gives speed back on the same axis. With gain 0.8 only 64% of the energy survives each pair of hits, so it stays bounded without a cap."
+   },
+   {
+    "name": "Plunge pump",
+    "setting": "The backwards long jump turned on its side: GAIN on air jump press, k=1.5 on signed vertical speed, cooldown 0.2 s, with LIMIT along up, upper only. Then REDIRECT from down to surface tangent on a ramp. Technique CHAIN plus POSITION. Pure setting.",
+    "whyInteresting": "The cap only watches upward speed, so each press while falling multiplies the fall. Height becomes the fuel: more presses need more air, and you must still meet a ramp to turn the fall into run speed. Simulated at gravity 20: a 10 m drop lands at 31.7 m/s instead of 20.0 (3 presses), a 20 m drop at 52.3 instead of 28.3 (4 presses). Pressing too early or missing the ramp wastes it. It rewards high routes, unlike most speed glitches, which reward staying low."
+   },
+   {
+    "name": "Lift cap",
+    "setting": "LIMIT checked on landing: measure horizontal speed, upper only 8 m/s, corrected along the contact normal with gain 1 instead of back along velocity. Technique POSITION: choose the surface you land on. Pure setting.",
+    "whyInteresting": "Being too fast does not slow you, it throws you off the surface, so excess speed is your jump height. Calculated on flat ground at 14 m/s: every landing gives a 0.9 m hop and no speed change; below 8 m/s nothing happens. On a 15 deg downhill the hops feed themselves (14, 15.6, 17.5, 20.0, 23.1, 27.0 m/s), and the same slope uphill brakes you smoothly (14 to 9.3). It is close to accelerated back hopping, but the terrain, not the view angle, decides the direction, and staying grounded becomes the hard part."
+   }
+  ]
+ },
+ {
+  "family": "exploits",
+  "newGlitches": [
+   {
+    "name": "Crab hop",
+    "setting": "LIMIT on jump: A=wish, B=view, limit 30 u/s, upper only, gain 1, no floor. Both parents are kept: air strafe's measured axis with back hop's correction axis. Input: at takeoff look sideways to your travel and hold the strafe key that points along it.",
+    "whyInteresting": "The excess speed is paid out sideways, so each hop speeds you up and turns you. In my simulation 320 u/s became 432, 590, 813, 1129 in four hops, turning about 43 deg per hop. Holding one key curls you in a circle; alternating left and right gives a fast zigzag. Looking about 32 deg off gives the best gain, tending to 1.618x per hop, against 2x for back hop. With the floor at 0 (control) speed stays at 320. A growth trick with steering built in. I know of no game with it, but I did not search the web."
+   },
+   {
+    "name": "Backfall drive",
+    "setting": "LIMIT every tick: A=downward speed, limit 20 m/s (terminal fall), B=view, gain 3 per second, upper only, gravity 20 m/s^2. Input: while falling, look backwards and slightly down.",
+    "whyInteresting": "The fall-speed cap pushes along the view instead of up. Looking straight down is a normal parachute; looking back and level turns the fall into forward thrust. Once settled, forward acceleration is g/tan(pitch), so a shallower look gives more thrust but a faster fall. Simulated from 100 m: 45 deg gives 56 m/s forward and 29 down, 20 deg gives 102 forward and 38 down; plain free fall gives 63 in total. You fly blind and must turn round before landing."
+   },
+   {
+    "name": "Echo straddle",
+    "setting": "CARRY where the frame is your own velocity 0.5 s ago (source=self, memory=0.5 s read as a delay), gain 0.25, subtracted on landing and added on jump; walls use REDIRECT with speed kept.",
+    "whyInteresting": "You gain only if your past self changed speed while you were on the ground. Bounce off a wall, then be on the ground for the instant 0.5 s later when your echo turns round, and you leave with 1+2*gain = 1.5x speed. Simulated in a 40 m corridor: 10 to 113 m/s in 15 s with correct timing, while evenly spaced hops stayed between 6 and 11. It stops growing once you cross the corridor faster than the echo delay (about 80 m/s), so room size sets the top speed. Every move is also a plan for half a second later."
+   },
+   {
+    "name": "Radius pump",
+    "setting": "LEAK value=spin, transition=body swap between a small and a large solid ball, fraction 1, scale error 0 (spin rate kept, not rim speed); normal rolling friction on the ground. Input: swap to large in the air, land and roll, swap to small in the air, land, repeat.",
+    "whyInteresting": "The same spin on a larger ball means a faster rim, and friction turns that into speed. For radius ratio R one full cycle multiplies speed by (5+2R)(5+2/R)/49: 1.10x at ratio 2, 1.46x at ratio 4, 1.85x at ratio 6. If rim speed is kept instead (control), the factor is 1. If angular momentum is kept, the cycle factor is the same but the gain comes on shrinking, so one slider moves the good moment from growing to shrinking. It gives body swapping a rhythm."
+   },
+   {
+    "name": "Beacon spiral",
+    "setting": "Backwards long jump with the axis changed: GAIN on jump k=1.2; LIMIT A=B=direction toward a point (beacon, goal or the player you chase), signed, upper only, limit 10 m/s, gain 1.",
+    "whyInteresting": "Only speed toward the point is capped, so running straight at it is the slowest way to arrive. Aiming off by angle a raises your allowed speed to 10/cos(a): 20 m/s at 60 deg, 39 at 75 deg. Simulated from 80 m out with 360 deg/s turning: head-on arrives after 7.2 s at 10 m/s, 60 deg off after 7.9 s at 20 m/s, 70 deg off after 8.6 s at 33 m/s. At 80 deg you miss and fly away, so steering sets the limit. With an opponent as the point, chasers must swing wide to catch up."
+   }
+  ]
+ }
+]

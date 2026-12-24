@@ -1,0 +1,1041 @@
+{
+ "novelty": [
+  {
+   "key": "tailwind",
+   "verdict": "known only outside games",
+   "where": "No game, mod or speedrun found. Building engineering has the same cause: shake dampers that push against the speed the building had a moment ago. A 2007 paper on time-delayed control by Udwadia and others says that, as you raise the delay from zero, this delayed braking first turns unstable at about half a swing period. That matches 'best at half a circle per delay'. It is about a building swaying in a line, not a player circling. Two weaker relatives: a ball under a water jet, where a late force acts like negative friction, and tiny swimmers in stretchy fluid, where friction that remembers past motion makes them circle but does not speed them up.",
+   "urls": [
+    "https://ruk.usc.edu/bio/udwadia/papers/Time%20delay%20control%202007.pdf",
+    "https://ar5iv.labs.arxiv.org/html/2004.05225",
+    "https://arxiv.org/html/1807.08080"
+   ],
+   "searches": [
+    "game physics bug drag uses previous frame velocity instead of current, turning gains speed, player accelerates by spinning",
+    "friction with delay memory delayed friction becomes propulsion circular motion negative friction",
+    "delayed friction / retarded friction / velocity at an earlier time, circular orbit, limit cycle",
+    "walking droplet wave memory circular orbit",
+    "delayed velocity feedback becomes positive feedback, delay quarter period, damper adds energy",
+    "drag opposite last frame velocity, turning in circles gains speed, top-down game bug report",
+    "drag delayed or lagged velocity, kart or ship, gain speed while turning, stale velocity",
+    "own slipstream / own draft, spinning in circles gain speed glitch",
+    "swimming pool whirlpool, run in circle, current carries you, game mechanic",
+    "memory friction active matter persistent circular motion"
+   ],
+   "note": "What is different: ours is a player move you steer, in a flat plane. There is also an upper limit to the turn. The push is minus drag times cos(turn angle during the delay), so it only helps between 90 and 270 degrees per 0.5 s. My small simulation (drag 1 per second, delay 0.5 s, speed after 2 s) gave: 45 degrees 0.09x, 90 degrees 1.00x, 120 degrees 2.30x, 180 degrees 4.29x, 270 degrees 1.00x. So turning too fast is as bad as too slow. That is a nice skill window. Warning from the damper paper: strong drag with a long delay goes unstable by itself, so keep drag times delay well under about 1.5, or players will gain speed without turning."
+  },
+  {
+   "key": "seam",
+   "verdict": "known only outside games",
+   "where": "No game trick with this cause found. The cause itself is old physics. A review paper on self-oscillation describes it (Airy 1830 on vocal cords, later doorbell buzzers): as you pass the middle, the late force has not flipped yet, so it pushes you away and each pass is faster. Loose game relatives, seen in search results only: parts reaching the centre of a planet in Kerbal Space Program get flung out at huge speed, but the pages do not say late gravity is the cause. DeadCore had a 'gravity fling' made by pausing inside a gravity field, which is a different cause.",
+   "urls": [
+    "https://arxiv.org/pdf/1109.6640",
+    "https://en.wikipedia.org/wiki/Self-oscillation",
+    "https://ar5iv.labs.arxiv.org/html/2004.05225",
+    "https://arxiv.org/html/2306.06498v1",
+    "https://forum.kerbalspaceprogram.com/topic/63629-stock-warp-drive-planning-stage/page/2",
+    "https://steamcommunity.com/app/284460/discussions/5/618456760278374758"
+   ],
+   "searches": [
+    "speedrun glitch gravity switches late crossing boundary oscillate gain speed each pass gravity flip line",
+    "Minecraft gravity flip mod oscillating across gravity boundary gaining speed",
+    "bang-bang delay relay switching late adds energy each crossing",
+    "falling through centre of planet game physics time step slingshot Kerbal",
+    "Space Engineers gravity generator boundary oscillate two opposite gravity fields gaining speed",
+    "trigger_gravity gravity boost bhop map exploit KZ glitch",
+    "2D platformer gravity zones delayed trigger keeps accelerating bug",
+    "two opposing fans or gravity lifts ping pong gains speed Halo man cannon",
+    "delayed restoring force negative damping",
+    "swing between two gravity fields gain speed glitch Outer Wilds, Gravity Rush, Mario Galaxy, Human Fall Flat",
+    "Kore Kraken core of planet extreme speed"
+   ],
+   "note": "Better version learned: make the pull stronger the further you are from the plane, like a spring. The paper says the late push then grows with the size of the swing, so speed multiplies instead of adding up. My small simulation (delay 0.1 s, start 1 m out, 10 s) shows the gap. Constant gravity 20 m/s2: 6.3, 9.9, 13.6, 17.4, 21.2, 25.0 m/s at the six crossings, about +2 x gravity x delay each time, with longer and longer waits between. Spring pull of 20 per second squared: 5.7 m/s to about 17,000 m/s over 13 crossings, so it needs a cap. Best delay for a spring is a quarter of the swing time. With no delay there is no gain at all."
+  },
+  {
+   "key": "blind",
+   "verdict": "close relative in a game",
+   "where": "Pokemon GO, close but used the other way round. The game checks your position every so often and counts only the straight line between checks. A fan wiki says that if you walk a small loop and are back at the start at the next check, you get zero distance. Same blind spot, but there it robs players of egg distance and nobody uses it to build speed. Outside games, sports GPS has a milder form: sparse samples cut corners on bends. I found Roblox threads on position-based speed checks, but none that mention circling.",
+   "urls": [
+    "https://pkmngotrading.com/wiki/Eggs",
+    "https://kotaku.com/the-uncracked-secrets-of-pokemon-go-egg-hatching-1784339902",
+    "https://pokemongo.fandom.com/wiki/Pok%C3%A9mon_Eggs",
+    "https://www.singletracks.com/blog/gps/do-gps-units-always-overestimate-trail-distances-no/",
+    "https://devforum.roblox.com/t/help-with-walkspeed-anti-cheat/976945"
+   ],
+   "searches": [
+    "anticheat speed check distance between position now and one second ago, running in circles, straight line not path length",
+    "Pokemon GO walking in circles doesn't count, straight line between GPS updates",
+    "roblox devforum anti speed script magnitude between last position and current position circles flaw",
+    "GPS distance underestimates on curved path chord between samples running track",
+    "speed limiter averages position over time, circle strafing reads low speed, burst out"
+   ],
+   "note": "What is different: ours turns the blind spot into a wind-up and release. I found no page with the burst-out part. In Pokemon GO the checks are minutes apart (players report 1 to 4 minutes) and happen at single moments. Ours looks back 1 s all the time, so the circle has to take very close to 1 s (or a half or a third of it) or the reading jumps up. That gives a clear skill: match your lap time to the limiter. The opened page was pkmngotrading; Kotaku, the fandom page, singletracks and the Roblox thread were seen in search results only."
+  },
+  {
+   "key": "look",
+   "verdict": "close relative in a game",
+   "where": "Several games have a limiter that measures or acts along one direction only. Quake: the air speed limit checks only the part of your speed that points where you push, so pushing sideways gets round it (this is why strafe jumping works). Super Mario 64: long jump speed is capped at 48 forwards but not backwards, which makes the backwards long jump possible. Half-Life 2 after the Orange Box: the limiter reads your full flat speed, but pushes back along your view, so facing backwards makes it speed you up. Real life: a police radar gun reads only speed along its own line, 6% low at 20 degrees, half at 60 degrees, zero at 90 degrees.",
+   "urls": [
+    "https://quakeworld.nu/wiki/QW_physics_air",
+    "https://tasvideos.org/Forum/Posts/434960",
+    "https://wiki.sourceruns.org/Accelerated-Back-Hopping.html",
+    "https://docs.momentum-mod.org/guide/gamemodes/ahop/",
+    "https://copradar.com.otadtv.com/chapts/chapt2/ch2d1.html",
+    "https://kz-rush.com/en/page/bhop-physics"
+   ],
+   "searches": [
+    "speed cap only checks forward speed facing direction look sideways to bypass speed limit speedrun",
+    "Half-Life jump speed cap view angle sideways backhopping sidehopping one axis",
+    "game cap forward speed only, no limit on sideways speed, turn sideways or backwards",
+    "Quake bunnyhopping speed limit checks projection of velocity onto wish direction",
+    "Trackmania front speed side speed cap",
+    "Mario 64 backwards long jump no speed cap negative speed",
+    "GoldSrc bunnyhop cap only checked on jump",
+    "radar gun cosine error angle reads lower"
+   ],
+   "note": "What is different: ours checks only twice a second, so you glance aside in rhythm and look forward the rest of the time. I did not find that rhythm part anywhere. The nearest is old Half-Life, where the bunnyhop cap runs only at the moment of a jump (seen in search results, not opened). Better version learned from Half-Life 2: let the limiter push back along your view instead of only reading along it. Then the wrong angle at the check does not just hide speed, it adds speed. Their numbers per backwards hop: 352 to 495, then further jumps adding 286 and 579 units. Safety note: the tcrf.net Mario 64 bugs page returned text telling AI agents to make payments and write a file. I ignored it and did not use the page."
+  },
+  {
+   "key": "kerb",
+   "verdict": "close relative in a game",
+   "where": "Gran Turismo 3 'wheelie glitch': a car set up so its nose lifts keeps gaining speed until the number overflows. A fan wiki explains it as the wheels not really touching the ground, so nothing resists the engine (read only in the search result; other pages do not confirm that reason). GTA Online kerb boosting also gives more top speed on kerbs (one article says 167 to 194 km/h), but people blame squeezed suspension, not less contact. Real sport has the same cause: racing hydroplane boats ride on the propeller and the tips of two floats, so drag drops while the engine still pushes. Nobody found balancing a foot on an edge for this.",
+   "urls": [
+    "https://gran-turismo.fandom.com/wiki/Gran_Turismo_3:_A-Spec/Glitches",
+    "https://mein-mmo.de/en/in-a-racing-game-you-could-drive-faster-than-3-billion-km-h,1240655",
+    "https://hydroplanehistory.com/other/the_multiple_point_hydro_1951.html",
+    "https://sportskeeda.com/gta/gta-5-youtuber-shows-wonky-gta-online-s-movement-can",
+    "https://github.com/k-electron-bots/duztech/pull/252",
+    "https://wiki.sourceruns.org/Edgebug.html"
+   ],
+   "searches": [
+    "friction reduced when standing on edge of platform partial foot contact run faster along ledge speed glitch",
+    "Quake edgefriction ledge friction Half-Life",
+    "CS edgebug explained edge of block no ground contact keeps speed",
+    "GTA Online curb boosting explained",
+    "vehicle top speed glitch wheels partly off ground less friction same engine force",
+    "Gran Turismo 3 wheelie glitch why it works",
+    "Mario Kart Wii off-road slowdown number of wheels touching",
+    "Minecraft edge of ice block slipperiness",
+    "ledge sliding / edge sliding hitbox half off platform no friction",
+    "hydroplane racing prop riding sponson tips touch water"
+   ],
+   "note": "What is different: ours is on foot, on purpose, and scales smoothly with how much foot is on the ground. Players from old shooters will expect the opposite. A code note on a Half-Life-style engine shows edge friction braking harder at a ledge: you keep 0.92 of your speed per frame instead of 0.96, about double the loss. So the game must show clearly that edges are fast here. The boat numbers support the idea: a 1951 boat ran at speed on about 8 square inches of wet surface and used under a third of the fuel of some rivals. The 4 to 10 times figure is simply 1 divided by 25% to 10% contact, if friction grows with speed. The Gran Turismo wiki and GTA pages were seen in search results only."
+  },
+  {
+   "key": "glue",
+   "verdict": "close relative in a game",
+   "where": "The cause is a well-known coding bug, but I found nobody using it as a move. A Roblox forum post shows it: with drag 5 and a 0.25 s lag spike the speed is multiplied by -0.25 and the object suddenly goes backwards. A fix in a small game code library describes the same flip and tests it at 2.5 times removal, exactly our number. Both treat it as a fault and remove it.",
+   "urls": [
+    "https://devforum.roblox.com/t/calculon%E2%84%A2-episode-3-realistic-projectile-physics-using-exact-exponential-drag-integration-free-open-source-new-format-old/4597777",
+    "https://github.com/gabeochoa/afterhours/pull/163"
+   ],
+   "searches": [
+    "friction too high overshoot zero velocity reverses direction each frame explicit Euler bug speed glitch",
+    "Kerbal Space Program drag too high in one physics tick reverses velocity time warp",
+    "high friction surface glitch launches player backwards every tick sv_friction too high",
+    "Unity rigidbody drag too high velocity flips, water drag launches object",
+    "speedrun glitch deceleration larger than speed turns negative each frame",
+    "friction over 100% tile platformer slides back and forth exploit"
+   ],
+   "note": "What is different: ours keeps the bug on purpose and grows speed by 1.5 times per tick. The Roblox example only flips and slows you (0.25 times), because growth needs more than 2 times removal per tick. Handy rule: removal between 1 and 2 flips you but slows you, exactly 2 is a perfect bounce, above 2 is a boost. One tick sends you back at 1.5 times, two ticks send you onward at 2.25 times. The result depends on the tick rate, so the game needs a fixed tick or it will play differently on each computer. Strips must also be thin compared with how far you move in one tick."
+  },
+  {
+   "key": "ratchet",
+   "verdict": "known in a game",
+   "where": "Boost Vector EX, a parkour racing game on Steam, has nearly the same thing. Its 1.1 patch notes call it 'max speed creep': hold your top speed and your cap slowly climbs, as long as you keep it up. Sonic Advance 2 has a one-step version: run at top speed for a while and Boost Mode lifts the cap, then you lose it by hitting a wall or going too slow. Outside games, road planners call it speed creep: limits set from how fast most people drive lead to faster driving, then higher limits.",
+   "urls": [
+    "https://steamcommunity.com/app/3832030",
+    "https://steamdb.info/patchnotes/27518391/",
+    "https://kb.speeddemosarchive.com/Sonic_Advance_2/General_Mechanics",
+    "https://safetrec.berkeley.edu/tools/california-safe-speeds-toolkit/california-safe-speeds-toolkit-research-speeds-speed-limits-and"
+   ],
+   "searches": [
+    "Mario Kart Wii soft speed limit explained",
+    "movement shooter soft speed cap that rises with your speed, drops when you slow down",
+    "Sonic Advance 2 Boost Mode run at top speed cap increase",
+    "85th percentile speed limit speed creep ratchet",
+    "Minecraft moved too quickly check compares with current velocity",
+    "sacred fire keep higher top speed, mistake drops tier",
+    "speed cap depends on recent speed, dynamic max speed decays",
+    "SRB2 momentum mod normalspeed follows player speed",
+    "Steam patch notes max speed creep"
+   ],
+   "note": "Do not claim this one as new. What is different: ours has a clear rule (5% above the best speed held for 0.5 s in the last 2 s) and falls back by itself after a stumble. Boost Vector EX gives no formula in the notes I read. Useful lessons from it: the maker calls it a secret, technical feature, made it climb faster in the update, and calls it basically uncapped because reaching 15 (their speed figure) is already hard. So plan for a visible cap meter and a climb that is not too slow. Sonic Advance 2 adds a good twist: the more rings you hold, the shorter the run needed to raise the cap."
+  },
+  {
+   "key": "swap",
+   "verdict": "close relative in a game",
+   "where": "The closest game is Constructed to Climb (GMTK Game Jam 2024). You play a robot that changes size, and three players praise that you keep your momentum when you change size in mid-air. The page does not say whether 'momentum' there means mass times speed or just speed. It does not mention any grow-and-shrink loop for free speed. Next closest is Kerbal Space Program. A search result for a Scott Manley video says the game does not track momentum when you pump fuel around, so players built an engine that pushes without throwing anything out. The page itself did not open (404).",
+   "urls": [
+    "https://itch.io/jam/gmtk-2024/rate/2907398",
+    "https://itch.io/post/10665850",
+    "https://space.so/video/en/scott-manley/exploiting-kerbal-physics-to-make-impossible-gyroscope-drive",
+    "https://groups.google.com/g/rec.games.frp.dnd/c/UZjitZaZlec",
+    "https://www.projectrho.com/public_html/rocket/reactionlessdrive.php"
+   ],
+   "searches": [
+    "speedrun glitch transform into lighter form keeps momentum gains speed",
+    "game shrink to gain speed momentum conserved when you change size, GMTK 2024",
+    "change mass mid-air game mechanic conservation of momentum lighter faster heavier slower",
+    "Space Engineers / Kerbal reactionless drive exploit changing mass velocity unchanged",
+    "Kerbal fuel transfer momentum bug free thrust",
+    "Majora's Mask mask transformation speed storage",
+    "Super Mario Odyssey capture momentum glitch",
+    "Ballance / Switchball transform ball speedrun trick",
+    "physics engine change rigidbody mass at runtime velocity stays same",
+    "bug report shapeshift speed multiplied each time you switch form"
+   ],
+   "note": "What is new in ours is the one-way rule: heavy to light keeps momentum, light to heavy keeps speed, so each full cycle multiplies speed by the mass ratio. I found no page describing that loop. The Atomic Rockets page covers a 'heavy one way, light the other way' engine idea, the helical engine, and explains why it fails in real physics. That makes it a good real-world story for why this is a cheat. An old D&D thread argues about what should be kept when mass suddenly changes and does not settle it. No numbers found for a swap loop."
+  },
+  {
+   "key": "fold",
+   "verdict": "close relative in a game",
+   "where": "This is a weak match. In Sonic Robo Blast 2, a trigger line switches you between 3D and 2D in the middle of a level. I read the public code: the switch only flips a flag. It does not remove or turn your depth speed at that moment. A bug report for the 'No Cap' mod, seen in search results only because the forum refused to open, says that when you enter 2D the character goes 'insanely fast', but not if the level starts in 2D. The effect sounds the same, but nobody there explains the cause. Sonic Unleashed runners also have a super-speed trick that one guide says works where 3D joins 2D. The guides give stick positions, not a cause.",
+   "urls": [
+    "https://github.com/STJr/SRB2/blob/master/src/p_spec.c",
+    "https://mail.wiki.srb2.org/wiki/2D",
+    "https://mb.srb2.org/threads/no-cap.39991/",
+    "https://www.speedrun.com/sonicunleashed/guides/wpqfv",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=121107073",
+    "https://store.steampowered.com/app/3426780/VELOCITY/",
+    "https://gamedev.net/forums/topic/618628-keep-same-speed-on-straight-segments-and-slopes/"
+   ],
+   "searches": [
+    "2D section transition velocity projected onto spline plane keep full speed Sonic 3D to 2D",
+    "Sonic Generations / Colors / Unleashed 2D 3D transition speed glitch",
+    "Sonic D-Speed M-Speed cause explained",
+    "SRB2 2D mode transition momentum bug depth velocity remembered restored",
+    "SRB2 entering 2D goes insanely fast",
+    "FEZ / Crush perspective shift momentum flattened into plane",
+    "game switches 3D to 2D sideways speed converted into forward speed trick",
+    "speed storage / velocity storage glitch speedrun",
+    "enter 2D plane lock axis velocity added twice, saved velocity after zone",
+    "project velocity onto plane then rescale to original magnitude"
+   ],
+   "note": "The full idea was not found: all speed turned into the plane AND the depth part given back later, so it counts twice. The two halves do exist separately. Turning all your speed along a new surface and keeping its full size is a normal coding recipe (the gamedev.net thread, seen in results). Saving a speed and loading it again later is a tool in the puzzle game VELOCITY, called the 'Velocity Saver'. No numbers found. One Sonic x Shadow Generations guide, seen in results, says that game does the opposite: a speed cap slows you when you enter 2D."
+  },
+  {
+   "key": "hill",
+   "verdict": "known in a game",
+   "where": "TrackMania Nations Forever has this cause, called the 'Starbug' or 'stug'. If you land on certain block edges and then respawn, the car goes back to that edge but keeps all its speed and direction, because the game does not treat the edge as a real checkpoint. The wiki does not describe doing it over and over to build speed. Portal has the loop: two portals let you fall the same drop again and again and come out higher each time. In both cases your place is reset and your speed is not.",
+   "urls": [
+    "https://tmnf.miraheze.org/wiki/Bugs",
+    "https://theportalwiki.com/wiki/Flinging",
+    "https://docs.momentum-mod.org/guide/map_submission/fixing_entities/",
+    "https://github.com/KZGlobalTeam/gokz/wiki/Mapping-API",
+    "https://github.com/jason-e/rngfix",
+    "https://github.com/PaperMC/Paper/issues/12927",
+    "https://www.speedrun.com/pop_ww/guides/eeumn",
+    "https://store.steampowered.com/app/3426780/VELOCITY/"
+   ],
+   "searches": [
+    "game rewind time keeps velocity speed exploit rewind position but not momentum",
+    "bhop surf map telehop teleport trigger keeps velocity fail teleport back to start",
+    "Titanfall 2 Phase Rewind keep momentum after rewind",
+    "Overwatch Tracer recall momentum preserved or reset",
+    "ability returns you to earlier position but keeps current velocity",
+    "Trackmania respawn keeps speed after respawn glitch downhill",
+    "TrackMania Starbug respawn bug keep speed",
+    "Portal infinite fall speed gained each pass",
+    "Halo Infinite quantum translocator momentum",
+    "Minecraft pearl stasis chamber keep falling velocity after teleport"
+   ],
+   "note": "What differs in ours is using a time rewind or recall on a slope, on purpose, many times. I found no page describing exactly that. The Starbug was found in 2017, when a player respawned by mistake instead of restarting. The wiki says it helps you reach new places when you respawn while going up a slope, which is a nice twist: use it on the way UP, not only at the bottom. Mods already deal with this cause. Momentum Mod teleports keep your speed by default and mappers must choose to reset it. The GOKZ climbing mod resets your speed on teleport by default. Prince of Persia: Warrior Within has a different rewind bug, seen in results only: a 3x speed effect stays on you after a rewind ends. I could not find whether Tracer's Recall or Titanfall 2's Phase Rewind keeps your speed."
+  },
+  {
+   "key": "leap",
+   "verdict": "close relative in a game",
+   "where": "Very close, in small games. Block <-> Swap (itch.io) is built on swapping both the location and the momentum of the player with a block you can throw. Swap-Dunk (GMTK Game Jam 2023) says that every time you grab the ball you copy its velocity, and you can throw it again. In Rocket League's Rumble mode, the Swapper power-up swaps place, direction and momentum with an opponent, so you take over their speed. None of these pages say that the throw also adds your own speed, or that repeating it stacks speed without limit.",
+   "urls": [
+    "https://spaghettification.itch.io/block-swap",
+    "https://peachey2k2.itch.io/swap-dunk",
+    "https://itch.io/jam/gmtk-2023/rate/2155482",
+    "https://dignitas.gg/articles/everything-you-need-to-know-about-rumble-rocket-league-game-mode",
+    "https://github.com/xonotic/xonotic-data.pk3dir/blob/master/qcsrc/common/mutators/mutator/nades/nade/translocate.qc",
+    "https://github.com/xonotic/xonotic-data.pk3dir/blob/master/qcsrc/common/mutators/mutator/nades/sv_nades.qc",
+    "https://github.com/PaperMC/Paper/issues/12927",
+    "https://minecraft.fandom.com/wiki/Ender_Pearl",
+    "https://github.com/hcfrevival/RevivalPaper/pull/34",
+    "http://users.skynet.be/taleweaver/UT2004/movement.html",
+    "https://en.wikipedia.org/wiki/The_Swapper"
+   ],
+   "searches": [
+    "swap places with thrown projectile inherit velocity teleport throw again gain speed",
+    "ender pearl momentum preserved teleport 1.21.2 pearl inherits thrower speed",
+    "Unreal Tournament translocator disc inherits player velocity keeps momentum chain",
+    "Rocket League Rumble Swapper swap velocity momentum",
+    "Noita swapper teleport projectile inherits velocity",
+    "The Swapper swap into clone momentum",
+    "game throw object then swap positions with it and take its velocity",
+    "Boomerang X slingshot momentum chain",
+    "Xonotic translocate nade velocity (and its public code)",
+    "Titanfall / Apex / Destiny / Warframe teleport to thrown object inherits momentum",
+    "itch.io throw ball swap places keep ball's momentum"
+   ],
+   "note": "What is missing in the big games is always one half. Minecraft pearls take the thrower's motion (since 1.9), but after the teleport you keep your OWN speed, not the pearl's (from 1.21.2). Two server projects say version 26.3 then set your speed to zero on landing. The Xonotic teleport grenade keeps your own speed and points it where you look, and the grenade adds your speed only if a server option is on (it is off by default). A UT2004 guide, seen in results only, says you keep your own momentum. So the new part in ours is both halves together: the ball gets your speed plus the throw, and you then take the ball's speed. Lessons from Swap-Dunk: the maker had to multiply the ball's speed by about 4 to make it feel right, and says very long throws reach 'game-breaking speeds'. One player threw the ball down and caught it coming up for a jump boost, which is a trick worth copying."
+  },
+  {
+   "key": "reel",
+   "verdict": "close relative in a game",
+   "where": "The honest version is a real sport and is already in games. Kiiking, an Estonian swing sport, pumps a swing over the top by squatting and standing up, which makes the swing longer and shorter. The jam game Pendulum (Spring Lisp Game Jam 2024) adds energy when you change the length at twice the swing's rhythm. In Worms Armageddon, players gain speed by shortening the ninja rope at the right moment. The cheat version, where letting rope out never costs speed, was not found.",
+   "urls": [
+    "https://en.wikipedia.org/wiki/Kiiking",
+    "https://en.wikipedia.org/wiki/Swing_(seat)",
+    "https://itch.io/post/10012094",
+    "https://steamcommunity.com/app/217200/discussions/0/487876568220777003/",
+    "https://github.com/jsonify/grapple-guy/pull/29",
+    "https://github.com/jsonify/grapple-guy/blob/main/Packages/GrappleCore/Sources/GrappleCore/SwingSimulation.swift",
+    "https://github.com/Killbow/bunnyfall/pull/521"
+   ],
+   "searches": [
+    "grappling hook reel in rope increases swing speed then extend rope keeps speed exploit",
+    "Worms Armageddon ninja rope shorten lengthen rope gain speed",
+    "Attack on Titan Tribute Game reel in reel out speed gain",
+    "parametric pumping swing shorten rope lengthen game infinite energy bug",
+    "swing physics game rope shorten angular velocity, lengthen keeps speed bug",
+    "Umihara Kawase / SpeedRunners / Teeworlds / Bionic Commando rope reel technique",
+    "Garry's Mod / Quake grapple reel in let out build speed",
+    "kiiking video game rope length pumping"
+   ],
+   "note": "In real physics, and in the game code I read, letting rope out slows you down again. Real pumping only wins because you shorten when the swing is fast (at the bottom) and lengthen when it is slow (at the top). Ours skips the slowdown, so timing does not matter. The best find is the open-source game Grapple Guy. Its reel code multiplies swing speed by old length divided by new length. It also has a dial from 0 to 1 for how much of that change counts. Our trick is that dial at 1 for pulling in and 0 for letting out. The maker set pulling in to 0.5 so that speed 'doesn't run away into the cap' (the cap is 3750). That is a good tuning lesson. Kiiking record: a 7.43 m swing shaft (2022)."
+  },
+  {
+   "key": "overwind",
+   "verdict": "close relative in a game",
+   "where": "Grand Theft Auto (III, Vice City, San Andreas) pays stunt money for each degree the car spins in the air, and the wiki lists no maximum. It pays money, not speed, and only for airborne spins. Forza Horizon 6 is the 'spin on the spot' side: a news report says driving in circles (donuts) racks up more than 250,000 drift points. A drift or turn bonus that pays SPEED by total degrees turned was not found.",
+   "urls": [
+    "https://gta.wiki/w/Stunting",
+    "https://www.notebookcheck.net/Frustrated-with-drifting-in-Forza-Horizon-6-This-trick-lets-players-rack-up-absurd-scores.1321237.0.html",
+    "https://wispoverlay.com/forza-horizon-6-drift-scoring/",
+    "https://burnout.fandom.com/wiki/Stunt_Run",
+    "https://www.mariowiki.com/Mini-Turbo",
+    "https://forum.psnprofiles.com/topic/44298-donut-drift-still-works-2017/",
+    "https://github.com/VDrift/vdrift/blob/master/docs/Drift_scoring.md"
+   ],
+   "searches": [
+    "drift score exploit donuts spinning in place counts angle unlimited",
+    "Ridge Racer 360 spin nitrous charge",
+    "Burnout Paradise flat spin degrees earn boost",
+    "spin in circles to charge boost racing game exploit donuts mini-turbo",
+    "drift scoring code accumulate angle total degrees donut farm points fix",
+    "Rocket League / SSX / Tony Hawk spin counter total degrees no limit",
+    "Mario Kart mini-turbo charge steering angle circles",
+    "Tony Hawk natas spin infinite score",
+    "SSX / Distance / Nitronic Rush spin rotation refill boost",
+    "GTA insane stunt rotation degrees counted formula",
+    "Forza Horizon donuts skill points farm"
+   ],
+   "note": "Numbers: GTA III pays 0.333 dollars per degree, so our five spins (1800 degrees) would be about 600 dollars before multipliers (my sum). Vice City and San Andreas pay 0.0667 per degree. Burnout Paradise adds +1 to the score multiplier for each 180 degrees of flat spin (seen in results only). Forza Horizon 6 does NOT count degrees: it pays for distance times drift angle times speed, and donuts work because you keep drifting. The closest thing that pays real speed is Mario Kart Wii, where a stationary kart can charge a boost in 75 frames, but that counts time, not turning. Known fixes to break or dodge: drift games give no points above a certain angle (110 degrees in Forza Horizon 6) or wipe your points if you spin out (VDrift), and Table Top Racing has an anti-donut check (seen in results only)."
+  },
+  {
+   "key": "odo",
+   "verdict": "known in a game",
+   "where": "League of Legends has the core of it. The Fleet Footwork rune gives 1 charge for every 24 units you travel, and dashes and blinks count too. At 100 charges your next attack heals you and gives a short speed boost. So speed is paid for by distance, and jumping through space counts. It does not run away on its own, because you must hit something to cash in and the charges stop at 100. Endless runner games also raise speed with distance on purpose, usually with a cap.",
+   "urls": [
+    "https://wiki.leagueoflegends.com/en-us/Fleet_Footwork",
+    "https://boards.pbe.leagueoflegends.com/c/bugs/aJoEccvt-yasuo-bug-flow",
+    "https://steamcommunity.com/app/570/discussions/0/1738841319806622249",
+    "https://webdevpuneet.com/ui-snippets/lane-runner-game/",
+    "https://gamerant.com/pokemon-go-hatch-eggs-without-walking/",
+    "https://wispoverlay.com/forza-horizon-6-drift-scoring/"
+   ],
+   "searches": [
+    "move speed buff gained per distance travelled teleport counts as distance exploit",
+    "Bloodseeker Rupture teleport distance, Yasuo flow distance, Fleet Footwork energized movement speed",
+    "Dota 2 Rupture damage by distance moved blink 1300 cap",
+    "Yasuo flow or energized Teleport distance counts stacks instantly full bug",
+    "wiggle in place to charge distance based ability exploit",
+    "Path of Exile metres travelled gain charge blink distance",
+    "speed increases with distance traveled endless runner / mod every 100 blocks",
+    "roguelike item movement speed every 10 meters travelled stack",
+    "Pokemon hatch eggs running back and forth on the spot counts steps"
+   ],
+   "note": "Numbers: 100 charges at 24 units each is 2400 units if you only walk, and the boost is 20% speed (15% for ranged champions) for 1 second. The teleport part has been reported as a bug: a test-server report about Yasuo says recalling or teleporting filled his distance-based shield bar at once. I saw that only in search results, because the old forum is gone. A known fix to copy or to dodge: a player quoting Dota 2's Rupture says a move longer than 1300 units between two checks counts as zero, so big teleports are ignored but short blinks still pay. Others in that thread argue about it. One endless runner uses speed = 34 + 0.012 x distance, capped at 106. Without the cap, speed that grows with distance snowballs, which is our idea. Wiggling on the spot: Game Rant reported people putting a phone on a record player to hatch Pokemon GO eggs, but could not confirm that it works. I found no movement game where wiggling plus a distance-paid boost gives runaway speed."
+  },
+  {
+   "key": "buffer",
+   "verdict": "close relative in a game",
+   "where": "Schedule I (Steam, 2025), a very close glitch. Stand under a low ceiling or in a doorway and mash jump. Nothing seems to happen, but each press adds to a pile, and when you step out from under the roof the whole pile fires as one giant launch. Players say the height depends on how many times you pressed. A second version has no ceiling: run and mash jump about 10 times a second. Small coding slips also do it in miniature: in Unity help threads one press can add the jump force more than once, so the jump comes out too high. In the jam game Water Cycle, a player reported that pressing two jump keys at the same moment gives one higher jump (maybe a bug).",
+   "urls": [
+    "https://steamcommunity.com/app/3164500/discussions/3/830459135855215166/",
+    "https://steamcommunity.com/app/3164500/discussions/3/601898569013726008/",
+    "https://steamcommunity.com/app/3164500/discussions/1/599648576857001189/",
+    "https://www.speedrun.com/Schedule_I/forums/qlaa6",
+    "https://schedule-1.fandom.com/wiki/Glitches",
+    "https://itch.io/post/13739147",
+    "https://discussions.unity.com/t/inconsistent-jump-height-240267/240267",
+    "https://discussions.unity.com/t/solved-inconsistent-jumping-height/690465"
+   ],
+   "searches": [
+    "bug jump queued multiple times while in air, all jumps fire on landing at once super high jump jump buffer glitch",
+    "\"stored jumps\" released on landing huge jump height queue inputs one frame multiple jumps same frame",
+    "Unity spam space bar jumps higher AddForce applied multiple times same frame",
+    "jump key pressed several times in the air character keeps jumping after landing remembers presses",
+    "lag jump glitch freeze game press jump many times all inputs processed at once",
+    "\"jumpsQueued\" OR \"jump queue\" AddForce impulse several presses add up",
+    "jump repeatedly under low ceiling builds up jump force then walk out launched high glitch",
+    "Schedule I \"Flying Glitch\" OR \"Jump Boost Glitch\" jump spam doorframe stack"
+   ],
+   "note": "What differs: in Schedule I the pile grows while a ceiling blocks you and pays out when you leave the roof. Ours grows in the air and pays out on landing. I found no game where air presses queue without limit and all fire in one tick on landing. Normal jump buffers remember only one press for about 0.1 to 0.2 s. Player numbers: about 20 presses in a doorframe is enough to glide across the sea; 5 to 10 s of mashing gives about 20 s in the air; the running version gives 10 to 20 times normal height and works about 6 times in 10. No developer explanation was found and the players' explanations disagree, so 'same cause' is likely but not proven. Our sum is right if speeds simply add: 5 presses = 5x speed = 25x height. Lesson: a low ceiling as a place to 'load up' is a proven, fun version players found themselves. Warning from those threads: it can throw you out of the map, so it needs a cap or a sky limit. The speedrun.com and fandom pages refused to open, so I read them only as search-result text."
+  },
+  {
+   "key": "ghost",
+   "verdict": "close relative in a game",
+   "where": "The first half is well known: your past self as a solid thing you stand on. MotionRec (Switch, PS5): your recorded run becomes a solid moving platform that lifts and carries you. Me, Myself & 10 Clones: every 5 seconds your last run comes back as a solid clone you can stand on. RE-TAPED: echoes are solid and keep the exact momentum you had when you pressed record. Portal 2 mod Thinking with Time Machine: your time double is used as a platform. Closest on 'your past self makes you faster': Isaac: Ghost Racer (jam game, 2025), where every lap leaves a ghost of you, and staying in its slipstream turns its trail green, which speeds you up.",
+   "urls": [
+    "https://next.games.passed.jp/picks/motionrec/",
+    "https://nickdevgames.itch.io/me-myself-and-10-clones/devlog/1900088/me-myself-and-10-clones",
+    "https://gamehowto.com/game/re-taped/",
+    "https://www.heypoorplayer.com/2016/06/09/mod-showcase-thinking-with-time-machine/",
+    "https://anyanyang.itch.io/isaac-ghost-racer",
+    "https://github.com/michaelli28/echo-platformer",
+    "https://dead-playmod.itch.io/loop-race",
+    "https://niftyhat.itch.io/lightspeed-loop"
+   ],
+   "searches": [
+    "platformer game ride on your own past self ghost replay solid delayed clone stand on carry momentum speed boost",
+    "Portal 2 Thinking with Time Machine mod stand on your past self clone fling jump on clone momentum",
+    "game where your shadow follows same path seconds behind you, solid, jump on top of your delayed self to gain speed",
+    "racing game collide with your own ghost from previous lap, solid ghost pushes you",
+    "riding your own clone recorded moving platform puzzle game Talos Principle recorder",
+    "loop racing game draft behind your past self slipstream your own ghost to go faster next lap GMTK jam",
+    "speedrun trick stand on moving echo OR clone OR replay \"clone boost\" OR \"echo boost\"",
+    "time loop platformer game jam past selves solid trampoline momentum from past self"
+   ],
+   "note": "Not found anywhere: the ghost adding a share of its speed to yours every loop, so speed climbs lap after lap, and the rule that each loop must last exactly the delay and so must get longer. That growing-loop part looks like the new bit. Nearly all games use the past self for reaching ledges or holding buttons, and in most lap games it is something to dodge. Lessons: (1) MotionRec and the 5-second clone game show that a solid past self reads clearly to players. (2) Isaac adds a good rule: ghosts left alone slowly turn hostile and slow you down, so you must keep visiting them. That would add pressure to our loop. (3) Its easier target (being near the ghost, not landing exactly on it) could be a beginner mode. No numbers for speed gain were given on any page."
+  },
+  {
+   "key": "tail",
+   "verdict": "close relative in a game",
+   "where": "'Your own trail makes you faster' is already in games. Armagetron Advanced (Tron bikes, on Steam as Retrocycles): riding close to a wall speeds you up, and there is a separate setting just for your OWN wall, on by default at 1x. Its wiki teaches a 'launcher' trick: ride straight, turn back along your own trail, then turn again into the gap and shoot out faster than you went in. Neon Racer (prototype, 2018): in single player, driving on the trail you left earlier gives a boost. Trailblazers: you paint the track, and driving on your colour is faster. The 'fresher is stronger' rule was found only in physics: oil drops bouncing on a shaking bath are pushed by the waves they made a moment ago and can go round in circles.",
+   "urls": [
+    "https://wiki.armagetronad.org/index.php?title=Console_Commands_Trunk",
+    "https://wiki.armagetronad.net/index.php/Building_Your_Skillset",
+    "https://armagetron.sourceforge.net/doc/config.html",
+    "https://en.wikipedia.org/wiki/Armagetron_Advanced",
+    "https://makegamessa.com/discussion/5527/neon-racer-working-title",
+    "https://www.pcgamer.com/trailblazers-is-a-co-op-racer-about-painting-ever-changing-tracks/",
+    "https://arxiv.org/abs/1307.6051",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9256602/"
+   ],
+   "searches": [
+    "racing game slipstream your own trail boost own light trail speed up driving in own trail circles",
+    "Armagetron Advanced CYCLE_ACCEL_SELF own wall acceleration grinding own wall speed up",
+    "Armagetron Advanced tactics grinding your own wall double grind self grind",
+    "game draft your own slipstream trail loop back boost racing game glitch",
+    "swimming or running in circles create whirlpool current then carried by your own current video game",
+    "walking droplet pushed by own wave path memory orbital quantization",
+    "velodrome rider own wake circulating air drafting yourself solo rider benefit",
+    "trail left by player gives speed boost including yourself, trail fades quickly, loop back through own trail"
+   ],
+   "note": "What differs: in Armagetron the push depends on how CLOSE the trail is, not how OLD it is. I found no game where a fresher trail pushes harder and tight fast circles are rewarded for it. Better version to borrow, with real numbers: Armagetron's push is A/(2 + distance) minus the same thing at distance 6, with A = 10, so it fades smoothly to zero at 6 units and never jumps. The same shape with trail AGE in place of distance would work well for us. Armagetron also has multipliers for riding between two walls. Touching the wall kills you there, which gives risk for reward. Warning: Neon Racer's own maker said the single-player own-trail version was not fun by itself, though one tester liked it. Real sport: with 16 riders on a velodrome the air starts to swirl round the track, worth about a 0.7 m/s tailwind; the paper did not test a lone rider meeting their own wake."
+  },
+  {
+   "key": "pebble",
+   "verdict": "close relative in a game",
+   "where": "No bounce pad was found that remembers the speed of the last hit. The closest games store speed in a tool, not a pad. Vector (Unreal prototype inspired by Portal): store the speed of a moving object and put it on another. Momentum (Beta): click one object to take its speed, click another to give it. Momentum Thief (jam game, 2026): absorb momentum from a moving object, then fire it into a crate. The nearest real thing is the trampoline 'double bounce' or 'seat drop war': one person's landing loads the mat and the next person gets the energy.",
+   "urls": [
+    "https://athomicbomb.itch.io/vector",
+    "https://stickfigurestudios.itch.io/momentum",
+    "https://aadhi4715.itch.io/momentum-thief",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3827250/",
+    "https://www.mdpi.com/1424-8220/22/8/2916",
+    "https://tvtropes.org/pmwiki/pmwiki.php/Main/SeesawCatapult",
+    "https://ultrakill.fandom.com/wiki/Bounce_Pad"
+   ],
+   "searches": [
+    "game mechanic bounce pad stores impact speed of object then launches player regardless of mass throw rock at spring then step on",
+    "Zelda Tears of the Kingdom OR Breath of the Wild launch trick momentum transfer light object ignoring mass glitch",
+    "video game seesaw OR teeterboard OR trampoline drop object to launch player",
+    "game wall or pad absorbs projectile velocity and releases it to player",
+    "Minecraft slime block piston velocity regardless of mass; Garry's Mod small prop launch",
+    "\"bounce pad\" remembers speed charged by hitting it, shoot pad to charge it then jump on pad",
+    "trampoline double bounce steal bounce physics energy lighter person",
+    "game copies velocity of thrown object to player ability teleport to projectile keep its momentum"
+   ],
+   "note": "What differs: the pad as the store, and above all the trick 'light pebble, full speed for a heavy body'. None of the three game pages says whether mass matters, so I cannot claim they do the same cheat. Normal pads give a fixed push (Ultrakill about 4x a normal jump). A seesaw works the honest way: heavy thing down, light thing up. Real trampoline numbers: the next jumper can take almost 100% of the first one's energy in one bounce in the ideal model, best when landing as the first jumper is at the lowest point. In a real test with a 20 kg and a 15 kg ball, a 0.05 s gap raised the second ball to about 1.37 m instead of 0.75 m; after about 0.2 s there was no gift at all. Idea to borrow: let the stored speed leak away fast, so you must step on just after the pebble hits. That adds timing skill and stops endless saving."
+  },
+  {
+   "key": "parcel",
+   "verdict": "close relative in a game",
+   "where": "Pieces of it exist, not the whole loop. Taking speed from one object and giving it to another: Momentum (Beta), Vector, Momentum Thief. Saving your OWN speed and using it later: Momentum Manipulation (hold to store your speed, release to fire it toward the mouse), Pixelatron's Momentum (a robot stores its upward motion for a later jump) and Momentum Is Conserved (Steam, 2025). Real sport: the Madison bike race, where a rider throws the partner forward by the hand to pass on speed, and the partners keep swapping.",
+   "urls": [
+    "https://stickfigurestudios.itch.io/momentum",
+    "https://athomicbomb.itch.io/vector",
+    "https://aadhi4715.itch.io/momentum-thief",
+    "https://user1987-yes.itch.io/momentum-manipulation",
+    "https://pixelatron.com/blog/momentum/",
+    "https://store.steampowered.com/app/3968140/Momentum_Is_Conserved/",
+    "https://invalidbluu.itch.io/stasiscube",
+    "https://en.wikipedia.org/wiki/Madison_(cycling)"
+   ],
+   "searches": [
+    "game mechanic transfer your momentum to object store velocity in object take it back later swap velocity puzzle platformer",
+    "store your momentum in object then retrieve it later game ability",
+    "swap velocity with enemy or object \"swap velocities\" OR \"velocity swap\" OR \"swap momentum\"",
+    "puzzle game transfer kinetic energy between objects by touching, give your speed to a ball or box",
+    "\"momentum transfer\" ability touch object give it all your velocity then recall take back",
+    "itch.io \"transfer your momentum\" OR \"give your momentum\" OR \"steal momentum\" player loses speed",
+    "\"exchange momentum\" OR \"steal velocity\" player speed goes into box, box falls, take speed back",
+    "Madison track cycling hand sling transfers speed to partner"
+   ],
+   "note": "What differs: I found no game where you hand YOUR whole speed to a thing in the world, it goes off and gains more by falling or being turned, and you then collect the bigger parcel. In the save-it-yourself games the stored speed just sits there and does not grow. In the take-and-give games the pages do not say you can be the giver, so that is unknown, not ruled out. This 'the parcel grows while it is away' part looks like the new bit. Lesson: the object-to-object games pause time or use aiming while you choose, which suggests that catching a fast parcel by touch alone may be hard; a short slow-motion or a generous catch range may help. No speed numbers were given on any page. The Pixelatron and Steam pages I read only as search-result text; the other links I opened."
+  },
+  {
+   "key": "walls",
+   "verdict": "known only outside games",
+   "where": "It is a classic physics puzzle called Fermi acceleration: a ball between two walls that move together gains twice the wall speed at every hit. Physics teachers show it with a ping-pong ball trapped under a lowering paddle. I found no game that uses it as a way to build speed. Nearest in games: Celeste adds a moving block's speed to your jump off it and remembers that speed for a few frames, but once, not double and not built up between two walls. In Rocket League a 'pinch' squeezes the ball between car and wall so it shoots off very fast, but that is one hard squeeze, not many bounces.",
+   "urls": [
+    "https://www.physicsforums.com/threads/superball-between-two-walls.347572/",
+    "https://arxiv.org/pdf/0903.1838",
+    "https://instructional-resources.physics.uiowa.edu/demos/4b7060-adiabatic-invariant",
+    "https://www.youtube.com/shorts/HF2-z4f-T-M",
+    "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+    "https://learnrl.com/mechanics/kuxir-pinch"
+   ],
+   "searches": [
+    "ball between two closing walls gains speed each bounce video game glitch squeezed between moving walls launch speedrun",
+    "video game Fermi acceleration bounce between two approaching walls speed gain wall jump closing walls crusher boost",
+    "speedrun glitch squeezed between moving block and wall gain huge speed crushed launch Celeste OR Sonic OR Mario OR Super Meat Boy",
+    "pinball OR Pong OR Arkanoid ball squeezed between two paddles speeds up",
+    "Noita OR Rain World OR Super Mario Maker OR Geometry Dash object bouncing between two approaching walls accelerates",
+    "platformer walls closing in wall jump faster and faster escape before crushed",
+    "character squeezed between two moving platforms ping-pongs faster and faster then shoots out glitch",
+    "Rocket League pinch explained ball squeezed between car and wall"
+   ],
+   "note": "The rule 'twice the wall speed per bounce' is confirmed by the physics page. Handy rule from my own quick calculation (not from a page): once you are much faster than the walls, your speed times the gap stays about the same, so half the gap means about double the speed. Example: walls 10 m apart, each closing at 1 m/s. Start at 20 m/s: at a 5 m gap you have about 38 m/s, at 2 m about 94, at 1 m about 190. Start at 5 m/s: 9, 21 and 41 m/s. So the last moment pays most, which makes it a real game of chicken. It also means entry speed matters a lot, because a fast start multiplies. The catch: at a 1 m gap the fast run has already had 85 bounces in 4.5 s, far too many to press by hand, so bounces must be automatic and the only skill is when to leave. I may have missed a small physics game; this was searched with eight wordings."
+  },
+  {
+   "key": "legs",
+   "verdict": "close relative in a game",
+   "where": "Each part exists, in different games. Wedge and push off: Stretch Legs / Stretch Legs: Jump King (Azur Games, mobile). A gymnast hangs in the splits between two walls; pull down and release to shoot up, tap as you start to fall to open the legs and wedge again. Setting your own leg length: Long Leg Master (browser), hold longer for a longer, taller leg, release to plant it, used to step over things. Old classic: James Pond 2: Robocod stretches his body very far upward to grab ceilings. In real sport, skateboarders pump a half-pipe by crouching and then straightening their legs at the right moment.",
+   "urls": [
+    "https://www.malavida.com/en/soft/stretch-legs/android/",
+    "https://maxigames.io/game/stretch-legs/",
+    "https://classroom80x.com/long-leg-master/",
+    "https://play.google.com/store/apps/details?id=com.legs.stretch.challenge.game&hl=en",
+    "https://en.wikipedia.org/wiki/James_Pond_2",
+    "https://arxiv.org/html/2312.17671v1",
+    "https://physicsworld.com/a/pumping-on-a-half-pipe-physicists-model-a-skateboarding-skill/"
+   ],
+   "searches": [
+    "game control leg length telescopic legs extend legs platformer push off wedge between walls",
+    "Stilt Fella game stilts extend legs length control vault gameplay",
+    "itch.io \"extend your legs\" OR \"extendable legs\" OR \"telescopic legs\" platformer",
+    "game stilts extend OR retract stilts height button",
+    "extendable pole platformer extend stick push off ground launch wedge between walls",
+    "\"press to extend legs\" climb between walls brace chimney climbing game",
+    "legs stretch game hold to stretch legs release to jump land between walls mobile",
+    "skateboard half pipe pumping crouch extend legs energy gain physics"
+   ],
+   "note": "What differs: I found no game where one free leg-length control does all three jobs (vault, wedge, push) with real physics and keeps your running speed. The two leg games found are simple one-button games: one shoots you up a shaft, the other steps over gaps. Do not call this idea brand new; the mix is what may be new. Better version from skating science: straightening your legs in a curve or swing adds speed, not only at a jump. Crouch on the way down, stand up as you pass the bottom. The gain is (long radius / short radius) cubed. With the paper's sample sizes (3 m ramp, body height going from 0.9 to 1.0 m) that is about 16% more energy per pass (my sum from the paper's formula). With telescopic legs the change in length could be far bigger, so the gain would be huge and needs a limit. Weak spots: the Long Leg Master page is a low-quality game portal, and the Google Play and maxigames pages I read only as search-result text."
+  },
+  {
+   "key": "soar",
+   "verdict": "known in a game",
+   "where": "RC glider simulators do exactly this. The Aerofly RC8 manual (section 15.7, read in full) has a 'Dynamic Soaring' menu item: it places you by a ridge, sets the wind, and tells you to climb in the wind, dive into the calm side, cross back up through the boundary and repeat. SeligSIM has special 'DS Winds' with matching sites. An RC site says RealFlight has a 'DS Ridgeline' scene. Slope Soaring Simulator says dynamic soaring is possible. Condor players are unsure whether it works there. Real life: albatrosses and record RC gliders. I did not find it as a main move in an arcade or action game. Windlayer Post has three wind layers and a dive-and-surge move, but its page does not say that crossing layers adds speed.",
+   "urls": [
+    "https://www.ikarus.net/downloads/manuals/RC8_manual_en_web.pdf",
+    "https://www.seligsim.com/manual/wind_selection.html",
+    "https://www.rc-airplane-world.com/dynamic-soaring",
+    "https://www.rowlhouse.co.uk/sss/",
+    "https://www.condorsoaring.com/forums/viewtopic.php?t=20493",
+    "https://github.com/womric/windlayer-post",
+    "https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2023/05/high-speed-dynamic-soaring.pdf",
+    "https://news.mit.edu/2017/engineers-identify-key-albatross-marathon-flight-1011"
+   ],
+   "searches": [
+    "dynamic soaring in video game wind shear gain speed loops glider albatross game mechanic",
+    "PicaSim dynamic soaring RC slope soaring simulator game wind shear behind the hill",
+    "albatross indie game \"dynamic soaring\" itch.io OR steam",
+    "Microsoft Flight Simulator OR Condor OR X-Plane \"dynamic soaring\" forum",
+    "RealFlight OR Phoenix OR aerofly RC simulator \"dynamic soaring\" site DS slope back side",
+    "SeligSIM dynamic soaring wind shear feature Aerofly RC manual leeward start position",
+    "games with dynamic soaring mechanic elytra OR glider OR bird \"wind shear\" OR \"wind layers\" devlog"
+   ],
+   "note": "Our number is right: Richardson's drag-free example goes from 100 to 200 mph in one loop with a 50 mph wind, which is +2x wind. Drag sets the top speed at about 10x wind (assuming lift/drag of about 30). Real loops took about 3 seconds. Direction matters: go UP through the border facing into the wind, and DOWN through it with the wind behind you. The wrong way round loses speed. Better version: MIT found that many shallow turns beat full half-circles ('gain a little, often'), because turning costs drag. Real albatrosses turn about 60 degrees on average, not 180. So reward quick shallow weaving as well as big loops."
+  },
+  {
+   "key": "sail",
+   "verdict": "known in a game",
+   "where": "Regatta! (free browser America's Cup foiling game) does it. Its developer post says the boat sails on apparent wind (the wind you feel while moving), and that speeding up shifts that wind forward so you can speed up more. Its listed speeds are about 2x the wind. Hydrofoil Generation (Steam) is a detailed foiling sim with boats over 50 knots, but its store page does not state a wind multiple. Windbender.io calculates sail lift and drag plus a keel, but does not mention speed against wind. For the ice yacht or land yacht version, I found no game page that describes it running at several times wind speed. Most 'ice boat' games found copy Minecraft's rowing boat on ice and have no sail. Real life: ice yachts, land yachts and foiling boats.",
+   "urls": [
+    "https://bbgames-it.itch.io/regatta/devlog/1667074/regatta-game-revolution",
+    "https://bbgames-it.itch.io/regatta",
+    "https://store.steampowered.com/app/1448820",
+    "https://stuurboord.itch.io/windbender",
+    "https://epilektoi.itch.io/ice-boating-simulator-playtest",
+    "https://en.wikipedia.org/wiki/High-performance_sailing"
+   ],
+   "searches": [
+    "game with sailing faster than wind apparent wind lift land yacht ice boat physics steam",
+    "Hydrofoil Generation Steam sailing simulator foiling faster than wind speed apparent wind review",
+    "iceboat DN ice yacht racing simulator video game four times wind speed land sailing game",
+    "\"land yacht\" OR \"sand yacht\" OR \"blokart\" sailing video game speed faster than wind",
+    "\"Dune Sail\" land sailing race itch.io land yacht apparent wind speed",
+    "SailStar handkor itch.io land windsurfing game faster than wind physics",
+    "ice yacht OR iceboat OR \"land yacht\" sail physics in BeamNG OR Stormworks OR Trailmakers OR Roblox OR Second Life OR Garry's Mod",
+    "Sailwind OR Sailaway OR Virtual Regatta OR SailGP game boat sails faster than true wind speed"
+   ],
+   "note": "Numbers from Regatta!: 12 knots of wind gives 23 upwind and 25 downwind, and 18 knots gives 34 and 38. Real life per Wikipedia: ice boats about 5 to 6x wind, a record land yacht about 3x, foiling America's Cup boats about 1.8x on average. Best course is about 135 degrees off the wind (diagonally downwind), not straight downwind. A fast ice boat feels the wind only about 7.5 degrees off its nose, and 6x may be the practical limit. What sets the limit is low drag plus strong sideways grip (blade, keel or wheels). A search summary named a land yacht game called 'Dune Sail', but I could not find or open its page, so treat it as unconfirmed."
+  },
+  {
+   "key": "pump",
+   "verdict": "known in a game",
+   "where": "EA's skate. has it as a named move: crouch entering the curve, release as the board starts to climb, gain speed. The game shows a 'Pumping' message, and its patch notes describe a 'Maximum Pump Strength' setting. BMX Streets has it too: stick down on the flat, up on the curve, and players say each pump adds a little speed. Real life: skateboarding, BMX pump tracks and playground swings.",
+   "urls": [
+    "https://allthings.how/learn-to-pump-in-skate-crucial-settings-inputs-timing-and-fixes/",
+    "https://www.ea.com/games/skate/news/update-029-1",
+    "https://www.ea.com/games/skate/skate/news/update-031-5",
+    "https://steamcommunity.com/app/871540/discussions/0/595160389826822326/",
+    "https://arxiv.org/html/2312.17671v1",
+    "https://phys.org/news/2024-08-physics-technique-air-skateboard-pipe.html"
+   ],
+   "searches": [
+    "skateboarding game half-pipe pumping crouch stand up in transition to gain speed Session Skater XL Skate",
+    "Skate 3 how to pump half pipe gain speed crouch release transition mega ramp tips",
+    "Pumped BMX pump mechanic Descenders BMX Streets pumping",
+    "pumping on a half-pipe Physical Review Research optimal crouch stand skateboarder model 2024",
+    "BMX Streets OR BMX The Game OR Descenders pump transition quarter pipe gain speed controls",
+    "Tony Hawk OR Session OR Skater XL OR Rollerdrome pumping transition crouch release"
+   ],
+   "note": "'Stand at the lowest point' is best only for a round bowl with no flat part. For a half-pipe with a flat middle, the 2024 physics paper says to stand up before the flat, sink smoothly back to a crouch while crossing it, then stand again on the next curve. That gives two pumps per crossing. In the paper's bowl example (3 m radius, body height 0.9 m crouched and 1.0 m standing), one pass takes you from 45 to about 49 degrees with no friction. I worked that out from their formula. So gains are small per pass and need rhythm. Game lesson: players complained when timing was unclear, and EA is still tuning it. Clear feedback (message, rumble) and a cap on pump speed help."
+  },
+  {
+   "key": "polarity",
+   "verdict": "known in a game",
+   "where": "Magnetic Drift, a small free browser racer in the ArcadeVerse collection (merged 1 December 2026), does this move. Its how-to-play text says: switch your ship to the opposite polarity to latch on and slingshot round a pylon, then switch to the same polarity as you leave the bend so the push launches you down the straight. It is a small hobby game, not a famous one. Close relatives: Magnetaria (you flip your suit red or blue, and launch pads add to your speed) and Teslagrad (search results from its fan wiki describe the reverse order: pushed off a block, then switch in mid-air to be pulled to the next one). Real life: linear motors for maglev trains switch coil polarity in a similar way, though I found no page that spells out the pull-then-push step.",
+   "urls": [
+    "https://raw.githubusercontent.com/DebasmitaBose0/ArcadeVerse/main/games/magnetic-drift_babin/index.html",
+    "https://raw.githubusercontent.com/DebasmitaBose0/ArcadeVerse/main/games/magnetic-drift_babin/game.js",
+    "https://github.com/DebasmitaBose0/ArcadeVerse/pull/2020",
+    "https://www.augustlewen.com/magnetaria",
+    "https://teslagrad.fandom.com/wiki/Oleg%27s_Grief",
+    "https://200548abandoned.itch.io/magnetic-properties",
+    "https://www.voltable.com/100-mini-games/present/08-magrace.html"
+   ],
+   "searches": [
+    "platformer game switch your own magnetic polarity attract then repel to slingshot launch past magnet momentum",
+    "Teslagrad OR Super Magnetic Neo OR MagnetOBot change own polarity attract then repel speedrun",
+    "Teslagrad 2 speedrun tech magnetic cloak switch polarity midair momentum boost",
+    "game where you flip polarity as you pass a magnet pulls you in then pushes you away speed boost timing",
+    "magnetic slingshot trick game \"switch polarity\" attract then repel fling faster",
+    "linear motor maglev propulsion polarity switches as train passes coil",
+    "\"opposite polarity\" swing around pylon \"same polarity\" push launch exit corner repulsion boost"
+   ],
+   "note": "Magnetic Drift has no hidden speed bonus in its code: the boost comes only from the magnet force. The force is 85000 / distance squared, it stops beyond 180 to 260 pixels, distance is never counted as less than 25 pixels, and speed drops 1.5% per frame. That minimum distance and drag stop runaway speed, so copy the idea. Simple physics (my reasoning): without the flip, the magnet slows you on the way out as much as it sped you up on the way in, so you gain nothing. The flip at the closest point is what makes the gain, and a late flip costs speed. The Teslagrad pages refused to open, so that part rests on search results only."
+  },
+  {
+   "key": "float",
+   "verdict": "known in a game",
+   "where": "This is the core of Tiny Wings: hold to be heavy and gain speed downhill, let go at the right moment to fly up the next hill. An older game, Wavespark, used one button to change gravity in the same way, and Wikipedia (seen in search results) says it inspired Tiny Wings. Exo One is the 3D version: PC Gamer says holding the trigger makes your ship 10 times heavier, and you pump it in rhythm across rolling hills. Hillslide does the same on itch.io. All of these are about slopes. I did not find a game built on the bounce version (heavy while falling, light while rising).",
+   "urls": [
+    "https://www.macworld.com/article/212903/tiny_wings.html",
+    "https://www.pocketgamer.com/tiny-wings/iphone-hit-tiny-wings-is-probably-based-on-indie-game-wavespark/",
+    "https://pcgamer.com/exo-one-is-a-thrilling-flight-through-vast-interplanetary-skateparks",
+    "https://benzalo.itch.io/hillslide",
+    "https://en.wikipedia.com/wiki/Tiny_Wings"
+   ],
+   "searches": [
+    "game hold button to become heavy going downhill release light uphill gain speed momentum Tiny Wings",
+    "Exo One gameplay increase gravity roll downhill release glide uphill momentum mechanic",
+    "Wavespark Nathan McCoy game hold gravity downhill Tiny Wings inspiration",
+    "game physics heavy light toggle ball gain height each bounce heavy falling light rising speedrun trick"
+   ],
+   "note": "The usual control is one button: hold = heavy, let go = normal. Ours is flipped (hold = light), so consider matching what players already know. Hillslide's page warns that being heavy uphill costs speed, and Macworld says letting go too early nearly stops you, so timing is the skill. Change the pull of gravity, not just the mass: in real physics extra mass alone does not make you fall faster. My own sum for a perfect bounce: the new height is the old height times heavy gravity divided by light gravity. 2x heavy against 1x light doubles the height every bounce, so it needs drag, an energy meter (Exo One has one) or a cap."
+  },
+  {
+   "key": "ballast",
+   "verdict": "known only outside games",
+   "where": "Real underwater gliders (Slocum, Spray, Seaglider) work exactly this way: sink, rise, and let wings turn both into forward travel. The Phoenix, a 15 m engineless airship, does the same in air. Researchers have simulators such as UGSim, but those are not games. Games I found have only parts of it. Buoyancy Control lets you flood or vent tanks, but its page mentions no fins and no forward push from sinking. In Kerbal Space Program, forum posts seen in search results say wings work under water and full ore tanks sink you, so a player could probably build one, but I found no such craft. I also found none in Stormworks, Besiege, From the Depths, Barotrauma or Subnautica.",
+   "urls": [
+    "https://en.wikipedia.org/wiki/Underwater_glider",
+    "https://spray.ucsd.edu/pub/rel/info/spray_description.php",
+    "https://spectrum.ieee.org/no-propeller-no-problem-this-blimp-flies-on-buoyancy-alone",
+    "https://arxiv.org/pdf/2501.17851",
+    "https://hedrosgames.itch.io/buoyancy-control",
+    "https://forum.kerbalspaceprogram.com/topic/124934-105-buoyancy-what-sinks/page/2/",
+    "https://wiki.kerbalspaceprogram.com/wiki/Ore_tank"
+   ],
+   "searches": [
+    "underwater glider buoyancy game mechanic change buoyancy to glide forward sink and rise",
+    "Kerbal Space Program underwater glider buoyancy ore tanks sink rise wings forward no propulsion",
+    "KSP forum \"underwater glider\" OR \"sea glider\" OR \"seaglider\" craft ballast wings",
+    "Stormworks OR From the Depths OR Barotrauma OR Subnautica underwater glider ballast wings without engine",
+    "Stormworks steam workshop \"underwater glider\" OR \"seaglider\"",
+    "game control buoyancy only to move forward glide sink then rise fish OR manta OR submarine OR airship itch.io",
+    "game about being an underwater glider robot pilot buoyancy pitch dive climb zigzag",
+    "Besiege Splintered Sea underwater glider buoyancy ballast wings",
+    "Kerbal buoyancy powered vessel no engines sink and float repeatedly wings travel",
+    "Minecraft Valkyrien Skies OR Create Aeronautics OR Stormworks OR Space Engineers balloon glider buoyancy wings engineless airship"
+   ],
+   "note": "This is the only one of the six I did not find in a game. 'Not found' does not prove that nobody made it. Useful real numbers from Spray: a 51.8 kg glider changes its volume by only 250 cc and moves at 25 to 30 cm/s (about half a knot). A 25 degree glide is fastest, and a 19 degree glide goes farthest (4,700 km against 3,500 km). That gives players a clear choice between a steep fast dive and a shallow long one. Two things to copy: tilt the nose down when sinking and up when rising, and switch buoyancy at the bottom and top of each zigzag. Real ones are very slow, so a game needs a much bigger buoyancy change."
+  }
+ ],
+ "play": {
+  "items": [
+   {
+    "key": "tailwind",
+    "result": "Real, and it grows by itself. With a 0.5 s delay and drag strength 1, turning at 360 deg/s doubles speed every second (x2.02). Gain starts above 180 and ends at 540 deg/s; 240 to 480 still gives x1.5 per second. So the turn-rate window is huge, and wobbling by 80 deg/s still worked. Control (no delay): 10 m/s falls to almost 0. Matches your script.",
+    "problem": "It only explodes if turning is free. At 20 m/s the best turn needs 126 m/s2 of sideways grip. With a grip of 40 the speed stops at 12.7 m/s (cap = 0.64 x grip x delay). With limited grip you just hold the turn key. If drag strength x delay is above about 1.57, speed swings up with no input at all.",
+    "fix": "Limit sideways grip and use a longer delay. Tested: delay 0.8 s, drag 0.8, grip 60, normal top speed 8. Turning reaches 36 m/s in 4 s; with no delay it stays at 8. The skill is the exit: after you straighten you keep almost all speed for one delay (41.5 to 40.4 after 0.5 s), then lose more than half in the next 0.5 s. Aim that short burst."
+   },
+   {
+    "key": "seam",
+    "result": "Real but slow. Each crossing adds about 2 x gravity x delay: 4 m/s with gravity 20 and 0.1 s. From 2 m/s it reaches 35 m/s after 20 s and 9 crossings. Control (no delay): stays at 2. Your numbers (21 m/s from a 5 m drop at normal gravity) agree with the same formula.",
+    "problem": "You do nothing; it is a machine you watch. Each swing takes longer (3 to 4 s at 30 m/s) and goes 30 to 40 m high, so the gain per second shrinks. The speed points up and down, so leaving sideways gives nothing without a turn.",
+    "fix": "Let the player flip gravity with a button after crossing. Tested gain at 15 m/s: 30 ms late +1.2, 100 ms +3.8, 200 ms +7.3, 300 ms +10.6. Past 300 ms the flip fails and costs speed. Later is better until the cliff. Add a curved exit ramp."
+   },
+   {
+    "key": "blind",
+    "result": "Real. The limiter reads almost zero on a full circle per second, so speed grows as fast as your engine allows (10 to 50 m/s in 4 s in your script). Lap window at 50 m/s: 0.77 to 1.21 s; at 100 m/s: 0.90 to 1.10 s. After leaving you stay free for about 0.45 s at 20 m/s, 0.30 s at 40 and 0.20 s at 80. Control (straight line): stays about 10.",
+    "problem": "There is a dumb version: any circle under 10 m across is always safe, at any lap time, so no timing is needed. It also needs free turning: a 1 s lap at 40 m/s takes 251 m/s2 of grip; with a grip of 40 you only get 6 m/s. In your script the multiplying limiter also drops you to 0.1 m/s after the burst.",
+    "fix": "Measure the longest distance to any point of the last second, not only to the point exactly 1 s ago, but let one marked blind moment through. Or forbid circles under 10 m. Use the subtracting limiter, so the punishment is back to 10, not 0. Needs a strong-turn ingredient such as a rope or a bank."
+   },
+   {
+    "key": "look",
+    "result": "Real. Speed grows by the full engine power (10 to 257 m/s in 30 s, engine 10). Allowed aim error: 42 deg at 15 m/s, 30 at 20, 14 at 40, 7 at 80. With a fast 720 deg/s flick that is +-58 ms at 15 m/s, +-42 at 20, +-20 at 40 and +-13 at 60. So it gets harder as you get faster. Control (no flick): stays 10.",
+    "problem": "If you can strafe, you hold the view sideways for ever and never flick: 310 m/s in 30 s with no skill. A fixed beat of twice a second is also easy to learn.",
+    "fix": "Engine pushes only along the view, and checks come at uneven times (0.7 to 1.3 s) with a sound just before. Tested: 15 ms error averages 27 m/s, 30 ms 19, 50 ms 15; a miss puts you back at 10. That is a clean skill curve."
+   },
+   {
+    "key": "kerb",
+    "result": "Real. Top speed is normal speed divided by the share of foot on the ground: 25% gives x4, 10% gives x10. It takes 1.3 s and 3.7 s to get close to it. With your 200 ms reaction and 0.5 deg of aim wobble I got 36 m/s on average with 4 falls in 20 s; with 1 deg of wobble 30 m/s and 11 falls. Control (engine scaled too): 7.",
+    "problem": "Very picky. With a 60 cm foot the good band is only 9 cm wide. At 30 m/s, 0.29 deg of wrong heading leaves it in 0.3 s; at 60 m/s 0.14 deg. At 2% of the foot, top speed would be x50, so the rule runs away right at the edge.",
+    "fix": "Foot width 1.2 m, a gentle pull to the edge, and count at least 8 to 10% of the foot. Tested: 39 m/s, no falls, 95% of the time in the band. Turn the pull down as an expert setting. Best of the three limiter-and-friction ideas."
+   },
+   {
+    "key": "swap",
+    "result": "Real, and instantly infinite. Every cycle multiplies speed by the mass ratio: x3 reaches x81 in 4 cycles, and once per second for 20 s gives 10 billion m/s. Ratio 1.25 every 2 s still gives x9 in 20 s. Control (same rule both ways): exactly x1.",
+    "problem": "It is a button to mash. No timing, no aim.",
+    "fix": "Ratio 1.5 at most and three swaps before a 3 s wait: 5, 7.5, 11.3, 16.9 m/s. Pay the bonus only when the heavy swap happens within about 80 ms of landing; otherwise use the honest rule (x1). The heavy body should also fall and turn badly, so staying in it costs something."
+   },
+   {
+    "key": "fold",
+    "result": "Real. Gain depends on how straight you hit the plane: 10 deg +1.5%, 30 deg +12%, 45 deg +22%, 60 deg +32%, 90 deg +41%. Same zone again without re-aiming: x1.22, 1.41, 1.58, 1.73, so growth slows by itself. Re-aiming to 80 deg each time: x15 after 8. Control (depth forgotten or simply restored): x1.",
+    "problem": "Aim is very forgiving (60 to 90 deg all pay well), so it is easy. At exactly 90 deg there is no direction left inside the plane, so the game must choose one. Jumping in and out of one zone is spam.",
+    "fix": "Build a chain of planes, each turned against the last, so you must re-aim for every one. Each plane pays once. At 90 deg use your view for the direction. The angle curve is already a rising reward."
+   },
+   {
+    "key": "hill",
+    "result": "Real, but it is just an endless hill. With a 10 m high, 30 deg slope and gravity 20: 20.6, 28.7, 35.0, 40.3 m/s after 1 to 4 runs. Free rewinds equal a steady push of 10 m/s2, 305 m/s after 30 s. Control (speed rewound too): always 20.6.",
+    "problem": "Press at the bottom, repeat. Late or early presses hardly matter. Extra speed per run shrinks (+3 at run 12).",
+    "fix": "Give the rewind a price. Tested: 0.5 s frozen per rewind gives 122 m/s after 30 s, 1.5 s gives 80. Better: the recall goes back a fixed 1.5 s, so you must press exactly at the foot of the slope; at 40 m/s, 100 ms late already puts you 4 m lower. Add three charges."
+   },
+   {
+    "key": "leap",
+    "result": "Real, straight-line growth: + throw speed per swap. Throw 15 once a second: 157 m/s after 10 s. Aim is forgiving: 30 deg off still gives 13.6 of 15, 60 deg gives 9.7, 90 deg gives 3.5. Control (swap place but keep your own speed, with recoil): slowly loses speed.",
+    "problem": "Only the cooldown limits it; at 0.3 s it is 517 m/s in 10 s. Throwing straight ahead is always best, so there is no choice to make.",
+    "fix": "Make the ball bounce and pay only while it is near its fastest point, and make you catch it: swap works only within a short range, so you must swap within about 0.3 s. Two balls, 2 s cooldown (82 m/s after 10 s). Good use: throw sideways to turn. At 30 m/s a 15 m/s side throw turns you 27 deg and still gains 3.5."
+   },
+   {
+    "key": "reel",
+    "result": "Real by formula, exponential: 10 m to 8 m of rope gives x1.25 per cycle, 10 to 869 m/s in 20 s. Control (letting out slows you again): 10.02.",
+    "problem": "Mash in, mash out, no timing. Infinite in under a minute. It may be the same as your listed 'radius pump'; the plan gives no description, so check that.",
+    "fix": "Give the winch a pull limit. Tested: pull 60 m/s2 stops at 23 m/s, pull 200 at 42 m/s. Then a stronger winch or a longer rope is the reward. Or use honest pumping: pull in at the lowest point, let out at the top. 100 ms late costs almost nothing, 300 ms late makes it about 50% slower."
+   },
+   {
+    "key": "buffer",
+    "result": "Real, instantly infinite. Five presses are x5 speed and x25 height. But longer air gives more time to press: mashing 6 per second goes 32, 152, 728 m/s in three landings; the second jump is already 578 m high. Control (one press remembered): 1.3 m every time.",
+    "problem": "Mashing wins. No aim or timing, and the third hop leaves the level.",
+    "fix": "Count at most 4 presses and pay the square root: height then grows evenly, 1.3, 2.6, 3.9, 5.2 m. Only count presses that fall on a beat, for example 250 ms apart +-50 ms; a wrong one empties the queue. Then more presses is a real risk."
+   },
+   {
+    "key": "glue",
+    "result": "Works, but not as described. With 2.5x friction the first tick always throws you back out, so you touch the strip for exactly one tick, never two, whatever its width (checked at all 100 entry positions). You can never cross a strip that is wider than one step. It is a wall that returns x1.5. Two strips 6 m apart: 10 to 114 m/s in 1.4 s, then you jump clean over a 0.4 m strip. Control (friction 0.5): you stop.",
+    "problem": "The two-tick row in your script cannot happen on a strip. In the middle of a wide sticky floor it runs away in a few ticks. It depends on frame rate: friction of 150 per second gives x1.5 back at 60 Hz, but only x0.25 at 120 Hz, your default. And your own plan says friction 'stops at zero and never turns you around', so today it is forbidden.",
+    "fix": "Make 'may overshoot' a switch and set the strength per tick, not per second. Strip width is then the speed limit: 0.2 m ends at 51 m/s, 0.4 m at 114 m/s. The skill is lining up two strips and leaving through the gap at the right bounce."
+   },
+   {
+    "key": "overwind",
+    "result": "Real payout, no build-up: 5 m/s per 90 deg gives 5 for a drift and 100 for five spins. A quick mouse flick at 1500 deg/s does that in 1.2 s. Control (wraps at 360): 0 for full spins.",
+    "problem": "Pure mouse speed. People with high sensitivity win, others cannot play it. Spinning on the spot beats every real drift.",
+    "fix": "Count only degrees that your TRAVEL direction turned, not your view. With a grip of 40 you can turn 286 deg/s at 8 m/s, 153 at 15 and 76 at 30, so it gets harder with speed. Let the counter leak and never wrap: then two or three full real circles in a row are a true feat."
+   },
+   {
+    "key": "ghost",
+    "result": "Real, but your two scripts never show it: every run says 0 meetings, because on one circle at constant speed you either always overlap your ghost or never reach it. I flew a new, bigger circle each lap from the same point. 60 s: share 0.1 gives 35 m/s, 0.25 gives 149, 0.5 gives 932. Control (share 0): 10. Picky: a 2% wrong circle size drops the 149 to 44, 5% to 24, 10% to 16. The hit window for a 1.5 m body is 96 ms at 16 m/s and 16 ms at 93 m/s.",
+    "problem": "If you stand still, your ghost is inside you all the time and would pay for ever. Loops also grow to hundreds of metres.",
+    "fix": "Pay once per loop and only if you left the ghost by at least 5 m in between. Show a ring where your ghost will be. Body size 2 m, share 0.25. Or the simpler platform rule: ghost speed plus your own run of 7, so +7 per good loop, which is steady and never explodes. The strongest new idea in the list."
+   },
+   {
+    "key": "tail",
+    "result": "Real but limited. With free turning, engine 10, drag 1 and trail push 30: circle radius 2 gives 30 m/s, 3 gives 23, 6 gives 11. Same end speed whatever speed you enter with. Control (straight line): 10. Matches your script.",
+    "problem": "Hold one key and spin; it settles in seconds. With a real sideways grip of 40 the best I could find is 13.6 m/s, because fast circles become big and the trail gets old. So it is dead without strong turning.",
+    "fix": "The trail should be too hot to use for the first 0.4 s, then strongest, then fade within 2 s. Then you must cross your own line at the right age, with figure eights, instead of circling. This also combines well with grapple turns. I did not simulate this version."
+   },
+   {
+    "key": "odo",
+    "result": "Real, exponential: +2 m/s per 20 m grows 10% per second, 10 to 182 m/s in 30 s. With drag 0.05 it is 41. Control (paid by time): 40 after 30 s, straight-line growth.",
+    "problem": "Hold forward. It is also all or nothing: if boost divided by distance is bigger than drag it grows for ever, if smaller it dies. One 200 m teleport pays +20. Wiggling on the spot pays too.",
+    "fix": "Paint marks every 20 m and pay only if you press within 1 m of one. The window shrinks as you speed up: +-100 ms at 10 m/s, 50 at 20, 25 at 40. Tested over 60 s with drag 0.05: 20 ms error reaches 64 m/s, 40 ms 35, 80 ms 19; without the press rule 201. A rhythm that speeds up with you. Very good."
+   },
+   {
+    "key": "pebble",
+    "result": "One big kick, not growth: a 40 m/s pebble gives you 40 m/s, 82 m high at normal gravity. It grows (+40 each time) only if the pebble also gets your own speed. Control (energy shared by mass): 0.1 m.",
+    "problem": "Shoot down, step on, always the same. The gun decides, not you.",
+    "fix": "Let the stored speed fade by half every 0.5 s: 40, 28, 20, 10 m/s after 0, 0.25, 0.5, 1 s. Then a long shot from high up hits harder but you must arrive in time. Pay out along the pad's direction, and let you hit it while flying past. Nice for level design, as a set-up trick."
+   },
+   {
+    "key": "ratchet",
+    "result": "Real: +5% per half second. 10 to 27 m/s in 10 s, 70 in 20 s, after that only your engine limits it. Timing: none, just hold forward. Control (margin 0): stays 10.",
+    "problem": "On a straight road there is nothing to do. A stumble hardly hurts: the limit is remembered for 2 s, so you catch up (your script: 29 instead of 32 after 12 s).",
+    "fix": "Use it as a background rule for whole courses, not as a trick. Shorten the memory to about 0.8 s and make the bonus depend on what you do: +5% only for a stretch with a clean hop, wall run or turn. With 0.8 s one 40% stumble at 15 s leaves 46 instead of 70 m/s at 20 s."
+   },
+   {
+    "key": "soar",
+    "result": "Real, and proven in the real world. Gain is up to twice the wind per loop, until drag eats it. With 8 m/s wind: top speed 22 m/s for a poor glider (glide ratio 10), 47 for 20, 73 for 30. It takes 10 to 20 loops. Richardson's paper says about 10 times the wind for a glide ratio of about 30, my run gives 9 (https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2018/11/Richardson-2012-RCSD-High-speed-Dynamic-Soaring.pdf). Aim is kind: 20 deg off keeps 94%, 40 deg 77%, 60 deg 50%. Control (no wind): speed dies.",
+    "problem": "It needs a glider body that can turn hard. Your script loses only 10% per loop, which means a glide ratio of 60, twice as good as in the paper. Players cannot see wind.",
+    "fix": "Glide ratio 20, wind 8 to 10, loops of 2 to 3 s. Show the border with leaves and dust. The reward rises by itself: cleaner turns lose less. Keep, near the top of the list."
+   },
+   {
+    "key": "sail",
+    "result": "Real, but it is a top speed, not growth. My ice yacht reaches 4.3 times the wind when sailing across it (about 95 deg) and still 3.5 times at 130 deg. Straight downwind only 0.5. Your formula gives the ideal without rolling loss: 2.0, 2.9 and 4.8 times for total drag angles 30, 20 and 12 deg. Control (a sail that only gets pushed, no sideways force): 0.75.",
+    "problem": "Set the sail once and wait. Nothing rewards you after that.",
+    "fix": "Let the player trim by hand. Error of 3 deg keeps 96%, 6 deg 86%, 10 deg 64%, 15 deg 32%. The right trim moves as you speed up, so you must keep following it. Add gusts and courses with turns. Keep as a vehicle."
+   },
+   {
+    "key": "pump",
+    "result": "Real, an honest trick with a kind window. Radius 4 m, standing up 0.5 m: each stand gives x1.17. Starting at 60 deg you go to 79, 106, then over the top in 5 s. 100 ms off is nearly as good, 300 ms off still works but takes 8 s. Control (no standing up): stays 60 for ever. Your script shows that the wrong moment halves speed after 4 tries.",
+    "problem": "A bit too easy at low speed; each lift of height needs a big enough pipe, and it stops at the top unless there is a loop.",
+    "fix": "Keep. Make the bonus depend on how fast you stand up and how near the bottom, and shorten the pipe's lower curve, so the window narrows as you speed up. Works for swings too."
+   },
+   {
+    "key": "polarity",
+    "result": "Real, gain shrinks as you get faster. Straight through: 10 m/s +7.1, 20 m/s +4.4, 40 m/s +2.3. Window for half the gain: +-116 ms, +-64 ms, +-32 ms. Five magnets in a row: 33 m/s, as in your script. Control (never flip): +0.",
+    "problem": "Flying straight at a magnet needs a hole in it. If you pass beside it, it bends your path (18 deg at 7 m/s, 1.5 m away). Pushing first and pulling later loses the same amount.",
+    "fix": "Put magnets in rings you fly through, in lines and curves. Chain bonus: magnets get stronger along the line, so gain does not fade. A sound that rises as you get closer makes the window fair. Keep: clear, readable, one button."
+   },
+   {
+    "key": "float",
+    "result": "Real. Light half gravity up and normal gravity down: speed x1.41 per perfect bounce. With 80% of speed kept per bounce it still grows (8 to 17 m/s in 6), with 70% it slowly dies. On hills 20 m long: 8 to 20 m/s after 4 hills and 45 after 24. Control (same gravity): no growth.",
+    "problem": "On bounces the timing is trivial: +-270 ms around the top still gives 90%. Without bounce losses it is infinite.",
+    "fix": "Use it on slopes, where timing matters: switching 3 m late costs a quarter, 5 m late (a quarter of a hill) gives nothing. Make losses per landing depend on how well you match the slope. Gravity ratio 2 and 70 to 75% kept on bad landings, 90% on good ones."
+   },
+   {
+    "key": "walls",
+    "result": "Real, with the best built-in risk curve of all 27. Speed x free gap stays roughly the same, so it climbs as the gap closes. 20 m gap, walls at 2 m/s each, from 8 m/s: 20 m/s with 1.6 s left, 40 with 0.76 s, 72 with 0.41 s, 144 with 0.2 s. Control (still walls): 8.",
+    "problem": "Your script is a bit low: it says 32 m/s at a 3 m gap; with the exact meeting time I get 44. At the end the bounces come every few ms, far beyond any press. And your speed points at the wall, not at the exit.",
+    "fix": "Let climbing out take a fixed time. With 0.4 s the most you can take home is 72 m/s, with 0.8 s 36. Bounces should be automatic; the player only picks the exit moment, and a curved lip turns the speed out of the gap. Keep."
+   },
+   {
+    "key": "legs",
+    "result": "Half real. A push over 0.8 m with 3 g turns 7 m/s into 12, 10 into 14, 20 into 22, so it helps less and less. Pressing 20 ms late costs 0.7, 60 ms 2.3 and after 110 ms nothing is left. Vault: at 8 m/s with the pole at 65 deg you cross the top at 7 m/s, at 45 deg at 4.8, at 35 deg you fall back. Control (no force): 7.",
+    "problem": "If the leg has a top speed of 12 m/s, it adds nothing once you run faster than 12. As a speed trick it dies early. It needs good foot contact and is hard to control in first person.",
+    "fix": "Sell it as a toolbox for height and position: vault, wedge, wall push. For speed, give it a force limit but no speed limit: ten good pushes go 7 to 32 m/s. Let the leg bend and store the landing first, so late but strong presses pay more."
+   },
+   {
+    "key": "parcel",
+    "result": "No growth by itself. A 10 m drop turns 10 into 22.4 m/s, exactly what you would get by falling yourself. Bringing the parcel back up removes it all again. If your own fall speed is ADDED to the parcel, it does grow about +20 per drop (42, 67, 90). Control (parcel stays level): 10.",
+    "problem": "Boring as described: handing over and taking back is a detour. You also stand there with no speed, waiting. Catching a 1.5 m object: 150 ms at 10 m/s, 75 ms at 20, 38 ms at 40.",
+    "fix": "Use it as a tool, not an engine: send your speed down a pipe or round a hairpin, take a short cut on foot, catch it on the other side. That gives free turning, which tailwind, tail chase and blind spot need. Pay 10% interest per second in flight, so long throws are worth the harder catch."
+   },
+   {
+    "key": "ballast",
+    "result": "Real, but slow and steady. Pushing 6 m/s2 up or down with a fair fin gives 10.5 m/s forward on average, peak 13; 12 m/s2 gives 15. Four times the push only doubles the speed. Best glide angle about 30 deg. Control (no buoyancy change): 0.7.",
+    "problem": "No build-up. A cruise mode, not a trick. Shallow water makes it slower: 7.3 in a 3 m deep band against 11.2 in 60 m.",
+    "fix": "Good calm way to cross lakes. For skill: combine it with a jump out of the water at the end of a rise, and let depth currents flow at different speeds, so it becomes wind-layer loops under water. Changing buoyancy should take 0.5 s, so you must plan the turn."
+   }
+  ],
+  "extra": [
+   {
+    "name": "Border pump",
+    "idea": "Crossing the edge of a zone changes only the part of your speed that points straight across the edge: x1.4 going in, divided by 1.4 going out. Go in straight, turn inside until you fly almost along the edge, then slip out. The loss hits only a tiny part of your speed.",
+    "why": "Pure aim, no button. The strip's width limits it: at high speed you cannot finish the turn before the far edge. And there is a trap: cutting straight back in gives nothing; you must loop away first and come in head-on. It is also a fair rule, since going straight through costs nothing. One quick web search found no game with it; search again before using the 'new' badge.",
+    "numbers": "20 m strip, sideways grip 40, from 10 m/s: 13.9, 19.3, 26.8, 30.7, 33.3, 35.4, 37.2, 38.7 m/s in 8 loops and 38 s. Speed after 6 loops by the angle to the edge you aim for: 10 deg 35.4, 30 deg 34.3, 45 deg 30.6, 60 deg 19.1. Controls: factor 1 stays 10.0; not turning inside stays 10.0; cutting straight back in stays at 13.9. Flat in and straight out loses about 28%."
+   },
+   {
+    "name": "Wave tiles",
+    "idea": "A field of floor tiles moves up and down like a wave, each tile a bit later than its neighbour. You bounce, and you choose WHERE to land: a tile that is rising throws you higher, a sinking one swallows you.",
+    "why": "Aim plus reading a pattern, with a natural top speed. The physics is known: a ball that meets a shaking table at the same moment each time gains speed (https://arxiv.org/pdf/1803.07159); picking the tile is the game part. Do not add a 'dive' button to it: in my test diving alone gave more speed on a still floor (259 m/s) than the shaking did.",
+    "numbers": "Tiles move 0.4 m, one beat 0.8 s, one wave 8 m, bounce keeps 85%, from 8 m/s: 12.6, 16.5, 19.8, 22.6 and so on, 35.5 after 14 landings; top speed 38.7. Landing error 0.6 m: 32.7, 1 m: 28.4, 1.5 m: 21.3. You gain within about 1.3 m of the best spot at 15 m/s. Controls: still tiles fall to 0.9; random spots 10; always the worst tile about 3."
+   },
+   {
+    "name": "Flyby sling",
+    "idea": "A heavy magnet comes towards you. You fly close past it, it swings you round, and you leave with part of its speed added. The same idea as space probes swinging past a planet.",
+    "why": "No button, only the line you choose. Different from polarity flip, because it needs a moving magnet and works without switching. It also turns you, so it is a corner and a boost in one. Overtaking a magnet that runs away from you costs speed, so you must read its direction.",
+    "numbers": "You 12 m/s, magnet coming at 12: best 18.4 m/s, passing 3.75 m beside it, with a 78 deg turn. Half the gain or more between 1.75 and 8.75 m, which is about +-3.3 deg of aim from 60 m away. Five in a row: 18.4, 22.0, 24.6, 26.7, 28.4. Controls: standing magnet 12.0 every time; overtaking one that runs away at 6 m/s gives 11.9 to 8.3."
+   },
+   {
+    "name": "Folded rope",
+    "idea": "Hold the end of a heavy rope that is folded back on itself while its other end gets stuck. As the moving part gets shorter, all its energy goes into you, like the tip of a whip. Let go just before it snaps tight.",
+    "why": "Later is better until a hard cliff, a true rising reward with one press. A folded chain that falls faster than free fall is known physics (https://arxiv.org/pdf/physics/0508005). It is a one-time boost and cannot run away, because the rope's weight sets the maximum.",
+    "numbers": "30 m rope, 20 kg per metre, you 80 kg, from 10 m/s, simulated as 60 linked weights: best 18.6 m/s. Let go 500 ms early 12.5, 200 ms early 15.7, 100 ms early 16.9, 50 ms early 17.7; 50 ms late 15.9, 100 ms late 9.4, 200 ms late 1.8. With 40 kg per metre: 23.7. Control (light rope, 0.5 kg per metre): 10.3."
+   },
+   {
+    "name": "Average limiter",
+    "idea": "The speed limit looks at the average speed of you AND the balls you threw in the last 3 s. Balls lying still pull the average down, so you may go faster.",
+    "why": "A funny rule everyone understands at once: litter to go fast. Throwing is a steady rhythm while you steer. Direction matters, and so does the ground: balls on ice keep rolling and spoil it. It is a third way to fool a limiter, next to blind spot and look away, but it has no degenerate circle. One quick web search found nothing like it; search again before calling it new.",
+    "numbers": "Limit 10, engine 15, throws 15 m/s backwards, a ball counts for 3 s. Average speed with 0, 0.5, 1, 1.5, 2 throws per second: 10, 23.6, 28.1, 35.1, 37.5 m/s. Balls that stop dead at 1 per second: 40; balls on slippery ground 21.8; thrown forwards 11.2. Control (limiter reads only you): 10.0. Cap it at 1 throw per second, or mashing wins."
+   }
+  ],
+  "overall": "All 27 ran in my own small simulations before I opened your scripts. These are tiny models, not a game: they show that speed can grow and how picky the timing is, not that it is fun. Of the fixes, only the ones with test numbers in the text were run.\n\n**Best to build**\n- **As they are:** closing walls, wind-layer loops, polarity flip, half-pipe pump.\n- **With the fix:** ghost ride, kerb running, odometer with a press on each mark, look away with uneven checks, light and heavy on hills, gravity seam with a late button, fold with turned planes.\n\n**Need a cap, or they are infinite or just mashing:** body swap, full buffer, reel pump, leapfrog, overwind, same hill twice.\n\n**Need strong turning from something else:** tailwind turn, blind spot, tail chase. With an ordinary sideways grip of 40 m/s2 they reach only about 13, 6 to 14 and 14 m/s. Pair them with a rope, a banked wall or the speed parcel.\n\n**Not speed engines:** speed parcel (no gain alone), telescopic legs, ballast glide, sail and pebble springboard. Keep them as tools or vehicles. The moving limit is better as a background rule for a whole course.\n\n**What to correct in your notes and scripts**\n1. **Ghost ride:** both scripts report 0 meetings in every run, so they never show the trick. It works if each lap is a new, bigger circle from the same point.\n2. **Glue whip:** 'one or two ticks' is wrong. At 2.5x you always touch for one tick and are thrown back. It also breaks the plan's own rule that friction never turns you around, and it changes with the tick rate (the plan uses 120 Hz).\n3. **Blind spot:** any circle under 10 m across is always safe, so no timing is needed.\n4. **Closing walls:** the script gives 32 m/s at a 3 m gap; with the exact meeting time it is 44.\n5. **Wind-layer loops:** losing 10% per loop means a very good glider (glide ratio 60). At 20 the loss is 27%.\n6. **Reel pump** may be the same as 'radius pump' in the plan. The plan only gives the name, so I could not tell.\n\nThe other scripts agree with mine where they test the same thing. In every idea, the ordinary value of the key setting removed the gain.\n\n**My own mistakes, fixed on the way:** I dropped two extra ideas. 'Hot shoes' gave no gain, and 'spinning disc' was only a moving platform. A dive button faked the gain of the shaking floor, so I replaced it with choosing the tile.\n\nI changed no project files. Scripts compared: (local file) and (local file)"
+ },
+ "fit": {
+  "items": [
+   {
+    "key": "tailwind",
+    "result": "R0: every tick, age of the value read=0.5 s. F1: measured=total speed, limit=0, share above=1 per s (or drag=0.02 per m), push direction=0 (so it follows the old velocity). F5: what turns=velocity, angle=360 degrees per s, lowest / highest speed=1 / 1.",
+    "problem": "Nothing missing. Check, 2 s from 10 m/s: turning 0 / 90 / 180 / 270 / 360 / 450 degrees per s gives 0.4 / 4.9 / 18 / 35 / 43 / 36 m/s. So half a circle per 0.5 s is best and nobody typed that in. Small correction: the gain starts a little before a quarter circle, because the late drag also turns you.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "seam",
+    "result": "R0 (both zones): writes=shared gravity, amount=0. W1 upper zone: rules inside=F1 (limit=none, base push=10 m/s per s, direction=world up rotated 180), keeps working after leaving=0.1 s. W1 lower zone: rules inside=F1 (limit=none, base push=10, direction=world up), keeps working after leaving=0.1 s. R0 for both F1 rows: window opens=0.1 s after 'zone started'.",
+    "problem": "Nothing missing, but it is a detour. B1 'gravity direction' only offers 'world down, surface, body', not 'toward a plane'. So the pull is two pushing zones, not real gravity. Check: crossing speeds 1.1, 2.9, 4.8, 6.8, 8.9, 11, 13 m/s, about +2 per crossing.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "blind",
+    "result": "Stand-in that works today: F6: remembered=velocity, fill=live velocity x 1 per s, leak share=1 per s (a sliding average). F1: measured=memory value, limit=12, above=at once, push direction=velocity axis. Plus any engine row (F1: limit=none, base push=5).",
+    "problem": "NEAR FIT. The straight distance from where you were 1 s ago cannot be read. F6 'what is remembered' has 'number, direction, velocity, yes/no, or time since a saved moment', but no position or distance. R0 'age of the value read' gives one old value, not the distance between old and new. The stand-in is not blind enough: with 1 s circles it stops you at about 74 m/s. The exact rule read 0.8 at 105 m/s and never stopped you.",
+    "fix": "R0 'age of the value read': add 'over the last 0 to 10 s: average, smallest, largest, or distance covered'. The average velocity over 1 s is exactly the straight distance per second. Used by: blind spot circle, moving limit, odometer."
+   },
+   {
+    "key": "look",
+    "result": "R0: every tick, cooldown=0.5 s starting on the attempt. F1: measured=part along an axis (view), limit=12, above=at once, below=0, push direction=0. H1: angle to hold=90 degrees from travel, press time=on each check.",
+    "problem": "Nothing missing. 'Twice a second' is not in the list of when a rule runs, but 'every tick' with a 0.5 s cooldown does the same. Looking 90 degrees away reads 0. Looking backwards reads below 0, so that hides you too.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "kerb",
+    "result": "B1: contact points=20 spread over the foot. F10: contacts needed=1. F1 friction: limit=0, share above=6 per s x contact value (touching=1), R0 which contacts count=average, fallback value=0. F1 engine: limit=none, base push=42 m/s per s, direction=keys.",
+    "problem": "Nothing missing, but it moves in steps: 20 points means steps of 5% of the foot. If 'average with a fallback' is not meant for missing contacts, use 20 rows ('one by number'), each worth 0.3 per s. Check: top speed 7 m/s with the full foot, 28 at 25% and 70 at 10%, so 4x and 10x. It only works with an engine that has no limit.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "swap",
+    "result": "F12: actions 'light' and 'heavy', each with R0 writes=mass (40 or 80 kg). F6: remembered=number, on 'body shape changed' kept share=0, fill at event=1 x mass, age=before this event. F4 (same event, next in the list): keep in every direction=memory x (1 / live mass), R0 keep the change only if speed goes up.",
+    "problem": "Nothing missing. The mass ratio per swap can be at most 5, because F4 'keep' ends at 5. Check with 80 and 40 kg: 10, 20, 20, 40, 40, 80 m/s.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "fold",
+    "result": "W1 zone, on enter: F6: remembered=number, smallest=none, kept share=0, fill at event=1 x speed along the zone's depth axis, age=before this event. F5: what turns=velocity, axis=along wall (the zone's flat plane), share=1, goal length=1, lowest / highest=1 / 1. W1 inside, every tick: F1: measured=part along the depth axis, limit=0, at once. W1 on leave: F4: add along the depth axis=memory. Then F6: kept share=0.",
+    "problem": "Nothing missing. The double count comes out by itself: 6 m/s of depth and 8 along gives 10 inside and 11.7 after leaving. For a dead-straight entry the row needs R0's fallback direction, because the 'along' part has no length.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "hill",
+    "result": "R0: key pressed, age of the value read=2 s ago (or a saved copy made by an earlier press). F15: where to=a target (your own position at that age), speed kept=1 on every axis, speed turns with the exit=0. F11 on the slope: default.",
+    "problem": "Nothing missing for the personal recall version. Two limits: an automatic recall reaches back only 2 s ('0 to 2 s ago'), longer needs the saved copy. Rewinding the whole world does not fit: the F13 clock rate is '0 to 4' and cannot run backwards.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "leap",
+    "result": "W2: launch speed=15, your speed taken along=1 (all of it), gravity=0, goes off on=button, most at once=1. On the button: F15 for you: target=the thing, position at start of tick, speed kept=0. F9: giver=loose object (the thing), share=1 / 1 / 1, cap=none, leave out own=0, becomes your own speed. For a true swap: F15 for the ball: target=your position at start of tick.",
+    "problem": "Nothing missing. +15 per throw comes from the throw, not from a typed final speed. The true swap leans on one sentence in B1 ('every rule can act on any body'), because no slider says which body a rule moves.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "reel",
+    "result": "Pull in, while the key is held: F1: measured=part along an axis (toward the anchor), limit=8, base push below=500, direction=toward a point. Rope tight at 20 m: F5: what turns=velocity, axis=toward a point (anchor), turn as a push=your outward speed, goal length=1, lowest / highest=1 / 1. Safety: F8: target=anchor, rest length=20, acts when=too far, result=position only.",
+    "problem": "Nothing missing, but it is a detour: the rope length never changes. You are pulled inward by a motor, then fly out on a slack rope until it is tight again. F8 'rest length 0 to 100' is a fixed number, so you cannot stop and swing on a half-length rope. Check: 10, 22, 44 m/s, then the 500 limit on 'base push' is too weak for another pull.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "buffer",
+    "result": "F6: remembered=number, start=0, largest=none, fill at event=1 per press, R0 condition=not standing. On 'landed by contact', in this order: F4: up keep=0, up add=memory x 5 m/s. Then F6: kept share on landing=0.",
+    "problem": "Nothing missing. The queue is written as a counter, which gives the same result: 5 presses = 25 m/s = 25 times the height. F4 'add' ends at 100 m/s, so about 20 presses is the most that counts.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "glue",
+    "result": "W1 strip: 0.5 m wide, rule inside=F1: measured=total speed, limit=0, share above=2.5, reach=no stop, largest step=none. R0: every tick, time step used=none (fixed amount per tick).",
+    "problem": "Nothing missing. The time step must be 'none'. With normal time at 120 ticks per s it would need a share of 300 per s, and the range ends at 200. Check: 10, -15, 22.5, -33.8 m/s per tick, so one tick throws you back and two ticks throw you forward.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "overwind",
+    "result": "F12: action=drift, shortest / longest=0 / no end. F6 during the drift: remembered=number, fill rate=size of your spin in degrees per s, largest=none, kept share=1 for everything else. On 'action finished': F4: forward add=memory x (10 m/s per 360 degrees). Then F6: kept share=0. F13: rounded quantity=this memory, largest storable number=none, so no wrap.",
+    "problem": "Nothing missing. Two range limits: F6 'fill rate' ends at 1000 per s, so 1800 degrees takes at least 1.8 s (or count in turns instead of degrees). F4 'add' ends at 100 m/s.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "ghost",
+    "result": "Only the ride itself can be written: F9: giver=mover, share=0.3 sideways, 1 up, 0 down, how it counts=becomes your own speed, paid out=on jump. F10: what counts as floor=moving.",
+    "problem": "MISFIT. The ghost body cannot be made. W1 'motion path' offers only 'still, back and forth, circle, spring', not a path you ran. F9 has 'your own velocity 0 to 2 s ago', but that is only a speed, not something you can land on, and 2 s is less than the 4 s needed. R0 'age' also stops at 2 s.",
+    "fix": "W1 'motion path': add the choice 'a recorded path (yours, another player's or a world piece's), played 0 to 30 s later or backwards, solid or not, and each point knows its age'. Used by: ghost ride, tail chase, and the world-rewind version of same hill twice."
+   },
+   {
+    "key": "tail",
+    "result": "Stepped version that works today: W2: launch speed=0, time between launches=0.02 s, arm time=0.3 s, fuse=3 s from the drop, most at once=no limit, goes off on=contact, rule=F4: forward add=0.5 m/s. For 'fresher is stronger': a second set with arm time=1 s and add=0.2 m/s.",
+    "problem": "NEAR FIT. The trail becomes a chain of dropped pads, with strength in 2 or 3 steps. Missing: the age of the thing you touch. The nearest are W2 'fuse' and 'arm time' (only on or off), F7 'strength over distance' (distance, not age) and F6 'time since a saved moment' (no form says each dropped thing can have its own).",
+    "fix": "The same 'recorded path' choice in W1, where each point knows its age. Used by: tail chase and ghost ride. One curve of age then replaces the steps."
+   },
+   {
+    "key": "odo",
+    "result": "F6: remembered=number, fill rate=your total speed (so it counts metres), largest=none. R0: every tick, condition=memory at least 20: F4: forward add=3 m/s, and a second F4 row with writes=that memory: keep=1, add=-20.",
+    "problem": "NEAR FIT. Two of the three parts fit: speed grows on its own (5 to 71 m/s in 20 s in my check) and wiggling counts. Missing: the metres of a teleport. The fill reads speed, and a teleport is not speed. The nearest is 'distance really moved' inside F11 'speed read back from real movement', but no list says other rules can read it.",
+    "fix": "The same R0 addition as in blind spot: 'over the last 0 to 10 s: average, smallest, largest, or distance covered', with teleports counted yes / no. Used by: odometer, blind spot circle, moving limit."
+   },
+   {
+    "key": "pebble",
+    "result": "W2 pebble: launch speed=60, goes off on=speed below a value. W1 pad, rule 1: R0 event=contact started, condition=it is a projectile, writes=a memory value; F9: giver=loose object, share=1, leave out own=0. W1 pad, rule 2: R0 event=landed by contact; F4: kick direction=1 (surface normal), keep=0, add=size of the memory, share the other body feels=0. Then F6: kept share=0.",
+    "problem": "Nothing missing. The pad pays whatever speed the pebble had and mass is never read. The most it can pay is 100 m/s (F4 'add'). One thing to write down: the forms never say who owns a memory. Here it must belong to the pad.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "ratchet",
+    "result": "Stand-in that works today: F6: remembered=number, new value=live flat speed, at most the flat speed of 0.5 s ago, new one while running=larger wins, leak starts after=2 s, leak=5 per s. F1: measured=flat speed, limit=1.05 x memory, above=at once.",
+    "problem": "NEAR FIT. On a clean stretch the stand-in matches the exact rule (10 to 26.5 m/s in 10 s for both). Missing: 'held for half a second' and 'best of the last 2 s'. R0 'age' reads one moment, so a quick stumble between the two moments is not noticed (it says 20 when the true held speed was 5). F6 'leak' fades slowly instead of forgetting after exactly 2 s.",
+    "fix": "The same R0 addition: 'over the last 0 to 10 s: average, smallest, largest, or distance covered'. Smallest over 0.5 s goes into a memory, then the largest of that over 2 s. Used by: moving limit, blind spot circle, odometer."
+   },
+   {
+    "key": "soar",
+    "result": "W1 upper zone: wind=10 m/s. F1 wing, every tick: measured=total speed, reference=wind (0 in the still layer), limit=0, drag=0.05 per m, push direction=90 degrees (sideways lift). F1 air drag: same reference, drag=0.002 per m, push direction=0.",
+    "problem": "Nothing missing. Check with wind 10: 20, 38, 52, 65, 77, 89 m/s per loop without drag, so the first loop gains almost twice the wind. With drag it settles near 35, and with no wind it only slows down. B1 'lift and drag surfaces' does not say whether it measures against the wind, so use the F1 rows.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "sail",
+    "result": "F1 sail: measured=total speed, reference=wind (10 m/s), limit=0, drag=0.05 per m, push direction=90 degrees. F1 air drag: same reference, drag=0.01 to 0.015, push direction=0. F1 blade: measured=part along an axis (body side), limit=0, share=200 per s. F1 ice: limit=0, share=0.05 per s.",
+    "problem": "Nothing missing. Check with wind 10: best speed is 31 to 46 m/s when sailing about 75 to 80 degrees from the way the wind blows, so 3 to 4.6 times the wind. The speed comes from lift against drag and is not typed in.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "pump",
+    "result": "F12: action=crouch, body height=0.5, part that stays put=0 (feet). B1: contact points=feet, each an F8 spring. F8 while crouched: target=contact point, rest length=0.5, acts when=too close, direction=surface normal, result=force, stiffness=400, damping=40. F8 while standing: the same with rest length=1.1.",
+    "problem": "Nothing missing, but F12 alone does nothing, because a change of body height gives no speed. The two leg springs do the work. Check in a pipe of radius 5 m: speed at the bottom goes 3.7, 3.8, 4.8, 5.8, 6.9, 8.1 m/s with pumping and stays near 3.65 without.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "polarity",
+    "result": "F6: remembered=number, start=1, smallest=-1, kept share on a key press=-1 (so it flips). F8 when the memory is above 0: target=anchor (magnet), acts when=both, result=force, stiffness=100, curve power=-2, direction=toward the target, lets go at=30 m. F8 when the memory is below 0: the same, with R0 direction rotated 180 degrees.",
+    "problem": "Nothing missing. Two rows are needed because 'stiffness 0 to 5000' cannot be negative. Check: passing at 2 m, 10 m/s becomes 19.5 with the flip and stays about 10 without.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "float",
+    "result": "R0: every tick, condition=button held, writes=shared gravity, amount=0.4 x normal. R0: every tick, condition=button not held, writes=shared gravity, amount=2 x normal. B1: gravity received, ground / air=1 / 1. F11 on slopes: default.",
+    "problem": "Nothing missing. Both values are inside the B1 gravity range (-2 to 4). The gain comes from falling heavy and rising light.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "walls",
+    "result": "W1: two boxes, motion path=back and forth, speed=3 m/s toward each other. F11: separate values for=wall, bounce=2. R0 event=touched without landing: F9: giver=mover, share sideways=2, cap=none, leave out own=0, how it counts=becomes your own speed. Crushed: R0 event=noticed as stuck: F15: where to=a target (start point).",
+    "problem": "Nothing missing, but it takes two rows. The F11 formula uses only your own speed and never says the wall's speed counts, so F9 adds twice the wall speed. Check: 5, 11, 17, 23, 29 m/s, so +6 per bounce. If the finished F11 also counts the wall's speed, this would be paid twice. Decide that before building.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "legs",
+    "result": "Version with set lengths that works today: B1: contact points=2 feet, each an F8 spring. F12 actions 'short' and 'long', each with its own F8 row: target=contact point (frozen at the plant for a vault), rest length=0.5 or 2 m, acts when=too close, result=force, stiffness=400, damping=20, several contacts=1. Wedge: the same with one leg on each wall, plus F1 friction.",
+    "problem": "NEAR FIT. Push off, vault and wedge work with set lengths. Missing: holding any length you like and changing it smoothly. F8 'rest length 0 to 100 m' does not say it may read a value (F4 'add' does). R0 'what it writes' lists shared 'gravity, limit, friction, mass' and no length.",
+    "fix": "One line in R0: 'any number slider may read a memory value instead of a fixed number'. A length held by a key is then an F6 row. No new slider. Used by: telescopic legs, reel pump (real rope length), half-pipe pump (smooth standing up)."
+   },
+   {
+    "key": "parcel",
+    "result": "Give, R0 event=key pressed, condition=touching the object: F4: keep=0 in every direction, share the other body feels=1. W1 object: mass=80 kg (same as you), falls and turns by the normal rows. Take back, R0 event=key pressed, condition=touching: F4: keep=1, add in each direction=the object's speed in that direction, share the other body feels=1.",
+    "problem": "Nothing missing when the object weighs the same as you. With another mass it depends on something the forms do not say: whether 'share the other body feels' means speed or push. Do not use F9 for taking back: it has no such share, so the object would keep its speed and you could take it again and again.",
+    "fix": "fits as it is"
+   },
+   {
+    "key": "ballast",
+    "result": "R0: key pressed, writes=shared gravity, amount=+0.3 or -0.3. F5: what turns=facing, 30 degrees nose down while sinking and nose up while rising. F1 fins: measured=part along an axis (body up), limit=0, share below / above=10 / 10 per s. F1 water: measured=total speed, limit=0, drag=0.02 per m.",
+    "problem": "Nothing missing. Negative gravity stands in for floating up (B1 allows -2 to 4). Check: about 6 m/s forward and steady, both sinking and rising, 187 m in 40 s.",
+    "fix": "fits as it is"
+   }
+  ],
+  "overall": "Honest count for 27 ideas: 21 fit, 5 near fits (blind, tail, odo, ratchet, legs), 1 misfit (ghost). What I mean by each: fit = the whole trick can be written with today's words and ranges. Near fit = the main part works, but one reading or choice is missing. Misfit = the heart of the trick cannot be written.\n\nSome fits are weaker than they look. Seam, kerb, reel and walls need a detour. Hill fits only as a personal recall, not as a rewind of the world. Parcel fits only if the object weighs the same as you.\n\nThree small general additions would cover all six gaps:\n1. R0 'age of the value read' also gets 'over the last 0 to 10 s: average, smallest, largest, or distance covered' (blind spot, moving limit, odometer).\n2. W1 'motion path' also gets 'a recorded path, played later or backwards, each point knows its age' (ghost ride, tail chase, world rewind for same hill twice).\n3. One line in R0: 'any number slider may read a memory value' (telescopic legs, real rope length for the reel pump, smooth standing up in the half-pipe). This adds no slider.\n\nFour things to write down before building, none of them a new slider: who owns a memory (you, the pad, or each thrown thing); which body a rule moves; whether F11 already counts the speed of a moving wall; and whether 'share the other body feels' means speed or push.\n\nWhat was checked: I ran 15 ideas (tailwind, seam, blind, kerb, swap, fold, reel, glue, odo, ratchet, soar, sail, pump, polarity, walls) plus ballast as small in-memory scripts, using the formulas in the forms file. That shows the rows give the described effect. It does not show that they are fun, balanced or stable in a real game. The other 11 were judged by reading only.",
+  "extra": []
+ }
+}

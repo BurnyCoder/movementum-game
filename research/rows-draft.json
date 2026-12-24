@@ -1,0 +1,6228 @@
+[
+ {
+  "family": "shooters",
+  "name": "Walk (Quake 1, HL1)",
+  "game": "Quake 1, Half-Life",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1 on ground: measure=wish, apply=wish, limit=320, up=10*320*dt, down=0, sideways=0; F2: linear=4/s, control=100",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Walk (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F1",
+   "F2",
+   "F10",
+   "I1"
+  ],
+  "values": "F1: limit=320, up=10*limit*dt; F2: linear=6/s, control=100, stop below=1 (horizontal only); I1: plane=ground, up key counts; F10 grounded: give-back=1, over-clip=1.001",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Walk (CPM)",
+  "game": "Quake 3 CPM",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1: limit=320, up=15*320*dt; F2: linear=8/s, control=100",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Walk and sprint (HL2)",
+  "game": "Half-Life 2",
+  "forms": [
+   "F1",
+   "F2",
+   "F6",
+   "F12"
+  ],
+  "values": "F1: limit=190 (walk key 150, sprint state 320), up=10*limit*dt; F2: linear=4/s, control=100; F6 sprint energy: 100, drain 12.5/s, refill 12.5/s; sprint cannot start while crouched",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Sprint (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1: limit=243; F2: linear=4/s, control=100; ground step unknown (model: 10*limit*dt)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Sprint (Apex)",
+  "game": "Apex Legends (measured)",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1: limit=299; F2: linear=4/s, control=100; ground step unknown (model: 10*limit*dt)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Run with built-up speed (Mirror's Edge)",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F1",
+   "F6"
+  ],
+  "values": "F1: measure=each body axis, limit=400+E, share=7*dt forward and 10*dt sideways; F1: total limit 720; F6 E: 0..320, filled by sprinting, leak 5.5/s straight ahead to 107/s sideways",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Walk (Tribes)",
+  "game": "Starsiege: Tribes",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on ticks after a contact: measure=wish, limit=11 m/s, sideways=1, up=down=40*normal.up*dt (at most 1.28 m/s per 32 ms tick)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Walk (Karlson tutorial)",
+  "game": "Karlson",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1: measure=each view axis, limit=20 m/s, up=4500*dt^2/mass (air x0.25 forward, x0.5 side); F2 per view axis: 0.175*4500*dt/mass per s, only when that key is released or reversed; mass unknown (model: 1)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Crouch and crouch jump (HL1)",
+  "game": "Half-Life",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "F12 crouch: hull 72 to 36, 0.4 s on ground, instant in air, anchor=feet on ground, 0.5 in air (feet +18); F4 wish x0.333 on ground",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Crouch and crouch jump (HL2)",
+  "game": "Half-Life 2",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "F12 crouch: hull 72 to 36, anchor=feet on ground, 1 in air (feet +36), 0.2 to 0.4 s on ground by build; F4 wish x0.333 on ground",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Crouch (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F12",
+   "F1"
+  ],
+  "values": "F12: hull 56 to 40, anchor=0 always (feet never lift); F1 walk limit x0.25",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Crouch and coil (Mirror's Edge)",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F12",
+   "F15"
+  ],
+  "values": "F12 crouch on ground: speed x0.2; crouch in air: F15 lifts the body at 240 u/s up to 60 u, lasts until landing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump, stair and ramp jump (Quake 1)",
+  "game": "Quake 1, QuakeWorld, Defrag Vintage",
+  "forms": [
+   "F4",
+   "F10",
+   "H1"
+  ],
+  "values": "F4 on jump: up keep=1, add=270, no floor; gravity 800; grounded only while rising below 180 (QuakeWorld); fresh press needed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump (Quake 2)",
+  "game": "Quake 2",
+  "forms": [
+   "F4",
+   "F14"
+  ],
+  "values": "F4: up keep=1, add=270, floor=270; F14: jump blocked for 18 timer units (144 ms at 8 ms ticks; 25 units above 400) after a hard probe landing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump and held-jump penalty (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F4",
+   "I1"
+  ],
+  "values": "F4: up keep=0, add=270; gravity 800; I1: up key counts, scale=largest key/length of all keys (x0.71 with one key, x0.82 with two) while jump is held",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump (HL1)",
+  "game": "Half-Life",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: up keep=0, add=268.3 (45 u at gravity 800); hop cap runs first",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump (HL2)",
+  "game": "Half-Life 2",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: up keep=1 standing, 0 crouched, add=160; gravity 600; two half gravity steps around the move",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump (CS:S, Climb)",
+  "game": "Counter-Strike: Source, Momentum Climb",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: up keep=1 standing, 0 crouched, add=302 (57 u at gravity 800)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump and landing limit (Mirror's Edge)",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F4",
+   "F1"
+  ],
+  "values": "F4: up keep=0, add=630, forward add=100 if already moving forward; gravity 1600; F1 on landing from a normal jump: measure=2D speed, apply=velocity, limit=speed stored at take-off-65, down=all",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump, double jump and quick-jump penalty (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F4",
+   "F5",
+   "F1"
+  ],
+  "values": "F4: 60 u height at gravity 750, flight gravity x0.75; within 0.1 s of landing: height x0.75 and F1 above 450: limit=450, down=12; double jump: 1 use, refilled on landing or wall; F5 swaps up to 180 u/s toward the keys, no fade",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air jump (Momentum parkour)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F4",
+   "F5"
+  ],
+  "values": "F4: up keep=0, add=300, forward add=0.5*key speed (0.1 crouched or sprinting); F5: aim=keys plus up, push=125, rescale=only if faster; 1 use, coyote 0.2 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jump fatigue and hop penalty (Apex)",
+  "game": "Apex Legends (measured)",
+  "forms": [
+   "F4",
+   "F1"
+  ],
+  "values": "F4: height x curve(time since landing: 0.30 up to 0.14 s, 1 at 0.735 s); F1 on jump within 1 s of landing: measure=2D speed, apply=velocity, limit=299, down=100",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wall climb with stamina (Celeste)",
+  "game": "Celeste",
+  "forms": [
+   "F12",
+   "F1",
+   "F6"
+  ],
+  "values": "F12 climb: gravity off, needs wall within 2 px; F1: axis=up, limit=45 px/s up or 80 down, up=down=900*dt; F6 stamina 110: -45.5/s climbing, -10/s holding, -27.5 per climb jump, refill on landing, tired below 20",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wall climb (Mirror's Edge)",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F12",
+   "F4",
+   "F2"
+  ],
+  "values": "Sensor: wall within 120 u, view within 33 deg, rising; F4 on contact: up keep=0, add=sqrt(3200*H), H=60*clamp((v-400)/250,0,1)+130*clamp(vz/320,0,1); gravity 1600; F2 horizontal 12/s; ends when falling",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ladder and ladder boost",
+  "game": "Half-Life, Source games",
+  "forms": [
+   "F12",
+   "I1",
+   "F1",
+   "F5",
+   "H1"
+  ],
+  "values": "F12 ladder: gravity off, friction off; I1: 200 per key, not normalised, 3D view, x0.333 crouched; F1: limit=wish, up=down=all, sideways=1; F5: part=into the wall, aim=up, share=1; boost = H1 hold two keys and a diagonal view",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ladder jump and ladder hop",
+  "game": "Half-Life, Source games, Climb",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "Jump key: F4 axis=wall normal, keep=0 in every direction, add=270; leaving without jump: ladder velocity kept, keep=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Mantle (scramble)",
+  "game": "Momentum Mod 0.8.7 parkour",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "During a wallrun, view within 15 deg of the wall; sensors: wall within 24 u, free 28 u above the eyes, walkable floor there; F4: up keep=0, add=200 every tick, up to 2 s; else the wallrun sinks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Climb out of water",
+  "game": "Source games",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "Sensors: solid 24 u ahead at the waist, free above the eyes, floor normal.z >= 0.7 below; not falling faster than 180; F4: up keep=0, add=256; horizontal held at 50 into the wall for up to 2 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Climb out of water (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "Sensors: solid 30 u ahead, free 16 u higher; F4: axis=view, keep=0, add=200; up keep=0, add=350; no control until falling (at most 2 s)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Swim (HL1, Source)",
+  "game": "Half-Life, Half-Life 2",
+  "forms": [
+   "F1",
+   "F2",
+   "I1",
+   "F4"
+  ],
+  "values": "I1: 3D view, sinks at 60 with no keys; F1: measure=whole 3D speed, apply=wish, limit=0.8*max speed, up=10*limit*dt; F2: linear=4/s; F4 jump key: up keep=0, add=100",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Swim (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F1",
+   "F2",
+   "I1"
+  ],
+  "values": "I1: 3D view plus up key, sinks at 60; F1: measure=wish (so strafing works), limit=160, up=4*limit*dt; F2: linear=1/s per water depth level (1 to 3)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air strafe (Quake 1, HL1)",
+  "game": "Quake 1, Half-Life",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 in air: measure=wish, apply=wish, limit=30, up=10*320*dt, side=below; H1: alternate sides, wish near 90 deg to travel",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air strafe (Source)",
+  "game": "HL2, CS:S",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 in air: limit=30, up=A*wish speed*dt*k, A=10 stock (150 surf, 1000 bhop maps); k=0.25 while 0<vz<=140, else 1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air strafe (Portal 1)",
+  "game": "Portal",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 in air: limit=60, up=15*wish speed*dt*k, k as in Source; wish speed unknown (model: 190)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air limit (Portal 2)",
+  "game": "Portal 2",
+  "forms": [
+   "F1",
+   "I1"
+  ],
+  "values": "F1 in air: limit=60; I1: above 300 horizontal, on each world axis where |v|>150 the opposing wish part is x0; forward key x cos(pitch) from 30 deg; air acceleration unknown (model: 15)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air strafe (Titanfall 2)",
+  "game": "Titanfall 2 (data files)",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 in air: limit=60, air acceleration=500 (unit unclear; model: 500 u/s^2)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Strafe jump (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F1",
+   "F13",
+   "H1"
+  ],
+  "values": "F1 in air: limit=320 x key scale, up=1*limit*dt (2.56 per 8 ms), side=below; H1: hold two keys, angle just past acos((320-2.56)/v)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "A/D strafe and air stop (CPM)",
+  "game": "Quake 3 CPM",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 in air, only A or D held: limit=30, up=70*30*dt; otherwise limit=320, up=1*320*dt, or 2.5*320*dt while v.wish<0",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air control (CPM)",
+  "game": "Quake 3 CPM",
+  "forms": [
+   "F5"
+  ],
+  "values": "F5 in air, only W or S held, v.wish>0: aim=wish, push=32*150*cos^2(angle)*dt, rescale=always, horizontal only",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Double jump (CPM)",
+  "game": "Quake 3 CPM, Defrag Vintage",
+  "forms": [
+   "F4",
+   "F14"
+  ],
+  "values": "F4 on jump while the timer runs: up add=100 on top of 270; timer=0.4 s, restarted by every jump",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Bhop (Quake 1)",
+  "game": "Quake 1 (NetQuake)",
+  "forms": [
+   "F2",
+   "H1"
+  ],
+  "values": "F2: linear=4/s, runs before the jump, so at least 1 friction tick per hop; H1: time the press",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Bhop (QuakeWorld, Quake 3)",
+  "game": "QuakeWorld, Quake 3",
+  "forms": [
+   "F2",
+   "H1"
+  ],
+  "values": "F2: skipped when the jump fires on the first ground tick (jump runs before friction); H1: release and press again in the air, buffer=whole flight",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Bhop (HL1, HL2, CS:S, Portal)",
+  "game": "Half-Life and Source games",
+  "forms": [
+   "F2",
+   "H1"
+  ],
+  "values": "F2: skipped when the jump fires on the first ground tick; H1: fresh press while grounded, buffer=0, each late tick pays friction; auto-hop is a separate switch",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Bhop and back hop (Half-Life: Source)",
+  "game": "Half-Life: Source",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "Source air strafe and bhop rows, no HL1 hop cap; back-hop row on or off unknown (model: off)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Hop cap (HL1)",
+  "game": "Half-Life (Steam)",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump only: measure=3D speed, apply=velocity, starts above=1.7*max speed, limit=0.65*1.7*max speed, down=all",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Hop cap (CS:S)",
+  "game": "Counter-Strike: Source",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump: measure=3D speed, apply=velocity, limit=1.1*max speed (reported), down=all",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "No hop cap",
+  "game": "Quake 1, Quake 3, HL1 before the patch, surf and bhop maps",
+  "forms": [
+   "F1"
+  ],
+  "values": "same row with limit=none",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Surf",
+  "game": "CS:S, HL1, HL2",
+  "forms": [
+   "F10",
+   "F1",
+   "H1"
+  ],
+  "values": "F10: walkable normal.z=0.7, push-out along normal, over-clip=1, give-back=0; F1 in air: limit=30, up=150*wish speed*dt (surf servers); H1: press into the ramp",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Forward jump boost (HL2, 2004)",
+  "game": "Half-Life 2 (2004 and 2006 engine)",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump: measure=2D speed, apply=flat view x sign of forward key, limit=none, up=p*forward key speed, p=0.5 (0.1 sprinting or crouched)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Accelerated back hop",
+  "game": "Half-Life 2 (later engine), Episodes",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 on jump: measure=2D speed, apply=flat view x sign of forward key, limit=(1+p)*max speed of the stance (150, 190 or 320), up=p*key speed, down=all, share=1; H1: face away from travel, no forward key",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Accelerated forward hop",
+  "game": "Half-Life 2 (later engine)",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "same F1 row; H1: face forward and hold S at the jump tick, which flips the push along the view",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Accelerated side hop",
+  "game": "Half-Life 2 (later engine)",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "same F1 row; H1: view 90 deg to travel, so the push also turns you",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Accelerated back hop (Portal)",
+  "game": "Portal",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "same back-hop row with Portal's air row (60, 15); stance speed unknown (model: 190)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Circle jump and prestrafe (Quake 1, HL1)",
+  "game": "Quake 1, Half-Life",
+  "forms": [
+   "F1",
+   "F2",
+   "H1"
+  ],
+  "values": "walk rows (up 10*320*dt against friction 4/s); H1: hold the wish off your travel direction while turning on the ground, then jump",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Circle jump (Quake 3, CPM)",
+  "game": "Quake 3, CPM",
+  "forms": [
+   "F1",
+   "F2",
+   "H1"
+  ],
+  "values": "same technique; ratio acceleration/friction 10/6 (Quake 3) or 15/8 (CPM) sets how much it gives",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Straferun (Doom)",
+  "game": "Doom",
+  "forms": [
+   "I1",
+   "F2"
+  ],
+  "values": "I1: forward=50, side=40 (SR40) or 50 (SR50), combine=not normalised; F2: speed x0.906 per tic at 35 tics/s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wallstrafe",
+  "game": "HL1, HL2, Portal, Climb",
+  "forms": [
+   "F1",
+   "F10",
+   "H1"
+  ],
+  "values": "air-strafe row; F10: push-out along normal, over-clip=1; H1: press into the wall, wish tilted so |v|*sin(angle) stays below the limit",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jumpbug (HL1)",
+  "game": "Half-Life",
+  "forms": [
+   "F12",
+   "F10",
+   "H1"
+  ],
+  "values": "F12: uncrouch in air moves the feet 18 u down; F10: probe=2 u, ground checked again after the hull change, landing effects only at tick end; H1: release crouch and press jump in the same tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Jumpbug (CS:GO, KZTimer)",
+  "game": "CS:GO, Climb KZT",
+  "forms": [
+   "F12",
+   "F10",
+   "H1"
+  ],
+  "values": "same row with feet 9 u down (8.5 u with the older CS hulls in Momentum 0.8.7)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Edgebug",
+  "game": "HL1, HL2, CS:S",
+  "forms": [
+   "F10",
+   "F13",
+   "H1"
+  ],
+  "values": "F10: contact zeroes fall speed, landing decided only at tick end, probe=2 u; F13: tick 15 ms (HL2), 10 ms (HL1); H1: touch the floor closer to an edge than one tick of travel",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ramp bug",
+  "game": "HL2, CS:S",
+  "forms": [
+   "F11"
+  ],
+  "values": "F11: contacts per tick=4, planes=5, retries=0, speed kept when the move fails=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ramp bug fix",
+  "game": "Momentum Mod",
+  "forms": [
+   "F11"
+  ],
+  "values": "F11: contacts per tick=8, nudge=0.2 u in 27 directions, then as before",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ducktap and double duck",
+  "game": "Half-Life, Climb 1.6",
+  "forms": [
+   "F12",
+   "F10",
+   "H1"
+  ],
+  "values": "F12 crouch released before 0.4 s on ground: body shift +18 u, velocity kept; F10 probe=2 u finds no floor, so airborne without a jump: no friction, hop cap not run",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Overbounce, vertical and horizontal",
+  "game": "Quake 3, CPM",
+  "forms": [
+   "F10",
+   "F2",
+   "F13"
+  ],
+  "values": "F10: probe=0.25 u, probe landing keeps all fall speed, over-clip=1.001, give-back=1; F2: stop below 1 u/s zeroes horizontal only (then the bounce is vertical); F13: tick 8 ms",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slope bounce (CoD4)",
+  "game": "Call of Duty 4",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10 on landing after a jump, normal.z>=0.3: push-out=straight up (1), give-back=1, only if it does not add upward speed from nothing (z'<0, vz>0 or factor<1)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slope landing",
+  "game": "HL2, CS:S",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10: contact landing: push-out along normal, give-back=0; probe landing: fall speed kept=0; probe=2 u",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slope landing fix",
+  "game": "Momentum Mod",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10: probe landing is treated like contact, applied only if horizontal speed grows; stays airborne if the result rises faster than 140",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Keep speed through walls after a landing or blast (skimming)",
+  "game": "Quake 3, Quake 2",
+  "forms": [
+   "F11",
+   "F14"
+  ],
+  "values": "F11: write-back=speed from before the move while the timer>0; timer: 250 ms on landing faster than 200, clamp(2*points,50,200) ms on a blast",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Rampslide (QuakeWorld, HL1, Quake 2)",
+  "game": "QuakeWorld, Half-Life, Quake 2",
+  "forms": [
+   "F10",
+   "F2"
+  ],
+  "values": "F10: lift-off speed=180 along up; above it airborne, so F2 is skipped",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Rampslide (Source)",
+  "game": "HL2, CS:S",
+  "forms": [
+   "F10",
+   "F2"
+  ],
+  "values": "F10: lift-off speed=140 along up (250 in TF2)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ramp contact (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10: lift-off speed=10 along the ground normal while rising, so sliding along a slope stays grounded and pays friction",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Telehop (Source)",
+  "game": "CS:S, Momentum Mod",
+  "forms": [
+   "F15"
+  ],
+  "values": "F15: factor 1 per axis, re-aim=0 (view turns, velocity does not), ground state cleared",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Teleport stop (HL1)",
+  "game": "Half-Life",
+  "forms": [
+   "F15"
+  ],
+  "values": "F15: same row with velocity factor=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Portal fling",
+  "game": "Portal",
+  "forms": [
+   "F15"
+  ],
+  "values": "F15: re-aim=1 with a half turn, factor=1, minimum exit speed from a floor portal=300, maximum=1000",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Velocity rounding (Quake 3)",
+  "game": "Quake 3",
+  "forms": [
+   "F13"
+  ],
+  "values": "F13: velocity x, y, z rounded to nearest 1 u/s at tick end; tick 8 ms (gravity 800 then acts as 750)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Velocity storage (Quake 2)",
+  "game": "Quake 2",
+  "forms": [
+   "F13"
+  ],
+  "values": "F13: velocity grid=1/8 u/s toward zero, wraps at 4096",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Long jump (Climb)",
+  "game": "Climb KZT and 1.6",
+  "forms": [
+   "F4",
+   "F12",
+   "H1"
+  ],
+  "values": "302 jump row + a prestrafe row + air strafe row (acceleration 100 KZT, 10 in 1.6); crouch before landing lifts the feet 9 u (KZT)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Count jump",
+  "game": "Climb 1.6",
+  "forms": [
+   "F12",
+   "F1",
+   "H1"
+  ],
+  "values": "H1 chain: double duck x n with air strafes, then jump on landing; stamina not filled by the ducks; F1 cap (300 to 240) still checked at the jump",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Perfect bhop (KZTimer)",
+  "game": "Climb KZT",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 on a perfect hop: measure=2D speed, apply=velocity, limit=380, share=1, down=all; H1 window: no ground tick before the jump",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Perfect bhop (SimpleKZ)",
+  "game": "SimpleKZ",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1: measure=2D landing speed, limit=250, share=0.8, down=all, result x prestrafe factor; H1 window: 1 tick after landing, or 3 with a buffered press",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Bhop limit (Climb 1.6)",
+  "game": "Climb 1.6",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump: measure=3D speed, starts above=300, limit=240, down=all",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Prestrafe, natural",
+  "game": "Climb 1.6, HL1",
+  "forms": [
+   "F1",
+   "F2",
+   "H1"
+  ],
+  "values": "F1 on ground: limit=250, up=5*250*dt; F2: linear=4/s; H1: turn into the held strafe key (acceleration 5 is a model value)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Prestrafe (KZTimer)",
+  "game": "Climb KZT",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 factor on max speed: 1 to 1.104, +0.0018 per tick (+0.002 above 1.04) while turning with the matching key above 248.9 u/s; when full drop 0.007; after 75 ticks -0.0045 per tick; wrong way -0.04; reset after 0.2 s without turning",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Prestrafe (SimpleKZ)",
+  "game": "SimpleKZ",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 bonus speed: max 26.54, fill 0.35*min(turn/0.703 deg,1) per ground tick, leak 0.2824 per air tick, 3 grace ticks after landing, reversing resets",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Prekeep",
+  "game": "Climb KZT",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "same F6 row: leak in air=0, idle clock runs in the air; H1: turn with A or D on the first ground tick or the factor resets",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Multi bhop",
+  "game": "Climb, Bhop",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "the ruleset's hop-limit row at every hop; H1: chain, each take-off within 5 ticks of landing",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Weird jump",
+  "game": "Climb 1.6, Climb KZT",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "H1 chain: walk off, then bhop; stamina is filled only by jumps, so the hop has full height; cap row still applies",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Drop bhop",
+  "game": "Climb 1.6, Climb KZT",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "H1 chain: jump off, then bhop; pays the stamina that has not yet leaked away",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Ladder jump in Climb",
+  "game": "Climb",
+  "forms": [
+   "F4",
+   "F12",
+   "H1"
+  ],
+  "values": "ladder rows; H1: leave with ladder velocity kept (ladder jump) or with the 270 push (ladder hop); ladder contact 2 u, 10 u while climbing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Stand-up bhop",
+  "game": "Climb 1.6",
+  "forms": [
+   "F12",
+   "H1"
+  ],
+  "values": "F12: leaving crouch is refused until the hull fits (feet less than 18 u above the floor), so you stand on the landing tick; H1: normal bhop timing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Stamina (1.6)",
+  "game": "Climb 1.6",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "F6 debt: set to 25 by every jump, leak 19/s; F4 jump speed x(1-debt/100); ground speed x(1-debt/100) every tick (100 Hz)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Stamina (CS:S maps in Momentum)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "same row; ground factor to the power 70*dt, so it does not depend on tick rate",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Edge friction and high jump",
+  "game": "QuakeWorld, Climb 1.6 (KZT uses x1)",
+  "forms": [
+   "F2"
+  ],
+  "values": "Sensor: hull 16 u ahead along travel, 34 u down, finds no floor; F2: friction x2 (x1 in KZT)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Rocket jump (Defrag)",
+  "game": "Quake 3 VQ3",
+  "forms": [
+   "F7",
+   "W1",
+   "H1"
+  ],
+  "values": "W1: speed=900, 50 ms head start, 0.8 s reload; F7: 100 points, radius=120 to nearest box point, linear, whole points, 5 u/s per point (max 200 points), origin 24 u lower; H1: jump first, then blast",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Rocket jump (CPM)",
+  "game": "Quake 3 CPM",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "same row with rocket speed=1000 and push x1.2",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Grenade jump (Defrag)",
+  "game": "Quake 3",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "W1: speed=700, aim up +0.2, gravity on, bounce keeps 0.65, fuse=2.5 s, 0.8 s reload; F7: 100 points, radius=150, 5 u/s per point",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Plasma climb",
+  "game": "Quake 3",
+  "forms": [
+   "F7",
+   "W1",
+   "H1"
+  ],
+  "values": "W1: speed=2000, every 0.1 s; F7: 15 points, radius=20, 5 u/s per point, origin 24 u lower; H1: press into the wall, aim just below",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "BFG boost",
+  "game": "Quake 3",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "W1: speed=2000, every 0.2 s; F7: 100 points, radius=120, 5 u/s per point",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Haste",
+  "game": "Quake 3",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14: shared max speed x1.3 and weapon interval /1.3 (whole ms) while the pickup lasts",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slick surface",
+  "game": "Quake 3",
+  "forms": [
+   "W1",
+   "F2",
+   "F1",
+   "F10"
+  ],
+  "values": "Surface rule: F2 linear=0; F1 up=1*limit*dt instead of 10; gravity applied on ground; F10 give-back=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Groundboost",
+  "game": "Quake 3",
+  "forms": [
+   "F2",
+   "F1",
+   "F14"
+  ],
+  "values": "Timer on blast: clamp(2*points,50,200) ms, restart=ignore if running; while on: F2 skipped, F1 up=1*limit*dt, gravity applied on ground",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Hard-landing slide",
+  "game": "Quake 3",
+  "forms": [
+   "F14",
+   "F2"
+  ],
+  "values": "Same shared timer: a landing faster than 200 sets it to 250 ms (restart) and keeps the running blast effect, so F2 stays skipped; H1: land within 200 ms of the blast",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slide hop (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F12",
+   "F1",
+   "F2",
+   "F14",
+   "H1"
+  ],
+  "values": "F12 slide: starts from 200, ends below 125; F1 on entry: measure=2D speed, apply=velocity, limit=400, up=150; cooldown 2 s, starts on every attempt; F2: base=50, linear=0.36/s; boost taken back if you jump within 0.2 s",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slide hop (Momentum parkour)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F12",
+   "F1",
+   "F2"
+  ],
+  "values": "F12: starts above 167.5; F1 on entry: limit=400, up=all in one tick, cooldown about 0; F2: linear=0.4/s, control=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slide hop (Apex)",
+  "game": "Apex Legends (measured)",
+  "forms": [
+   "F12",
+   "F1",
+   "F14"
+  ],
+  "values": "F1 on entry from a grounded sprint: limit=460, up=172.5; cooldown 2 s, starts only when a boost is given; boost taken back if you jump within 0.206 s above 350",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slide hop (Deadlock)",
+  "game": "Deadlock",
+  "forms": [
+   "F12",
+   "F2"
+  ],
+  "values": "F12: starts from 350 or on a slope; F2 linear=0.1875 for 0.75 s (1.0 s after a dash jump), then 3.19 (0.69 after a dash jump); unit unclear (model: 1/s)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wallrun (Titanfall 2)",
+  "game": "Titanfall 2 (data files, fan re-creation)",
+  "forms": [
+   "F12",
+   "F1",
+   "F2",
+   "F4"
+  ],
+  "values": "F12: up to 1.75 s, gravity x ramp 0 to 1 over 1 s; F1: axis=along wall, limit=340, up=1400*dt; F1: axis=up, limit=225, up=360*dt; F2: linear=4/s; first touch raises up speed to 250; refills double jump",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wallrun (Momentum parkour)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F12",
+   "F4",
+   "F1",
+   "F2"
+  ],
+  "values": "F12: up to 2 s, gravity off, steep wall only (normal.z<0.5); F4 on entry: up set to 0, +60 along travel; F1: axis=along wall, limit=300, up=4.25*300*dt; F2: ground friction; leaving adds 16 along the normal (46 by crouch)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wallrun (Mirror's Edge)",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F12",
+   "F5",
+   "F4",
+   "F2"
+  ],
+  "values": "F5 every tick: aim=wall tangent, share=1, rescale=always; F4 on entry: speed floor=300 if rising; gravity 820 up, 500 down, x(1+n) for n wallruns in a row; F2: linear=0.05/s; no time limit, ends below -500",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wall kick (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "F4 on jump: axis=wall normal, keep=1, add=205*(1-0.8*look into wall*press into wall); up floor=230, largest change=345; +75 along the keys; falling off first adds 70 along the normal, kick still allowed for 0.2 s",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Crouch kick (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F4",
+   "H1"
+  ],
+  "values": "same rows; leaving by crouch gives the 70, but the kick must follow within 1 tick (7.8 ms), in either order",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wall kick (Momentum parkour)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 in order: up keep=1, add=300; view +min(0.15*forward key speed,45); +60 along travel; +221 along the normal; air jump refilled",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Lurch, tap strafe (Titanfall 2)",
+  "game": "Titanfall 2 (fan re-creation)",
+  "forms": [
+   "F5",
+   "H1"
+  ],
+  "values": "F5 on each new direction key: aim=all held keys, share=0.7*fade (1 until 0.2 s after a jump, 0 at 0.5 s), largest change=0.7*243, rescale=never",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Lurch, tap strafe (Apex)",
+  "game": "Apex Legends (measured)",
+  "forms": [
+   "F5",
+   "H1"
+  ],
+  "values": "same row: share=0.70, full until 0.196 s, largest change=0.7*299, off above 1100 u/s",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Lurch (Momentum parkour)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F5"
+  ],
+  "values": "F5: aim=1.5*keys-travel direction, push=0.7*242.5*min(time left/0.3 s,1) in a 0.5 s window, rescale=only if faster",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Superglide",
+  "game": "Apex Legends (measured)",
+  "forms": [
+   "F12",
+   "F1",
+   "H1"
+  ],
+  "values": "F12 mantle: jump allowed in its last 0.15 s; slide entry grace=1 tick after take-off; slide boost row (limit=460, up=172.5); H1: jump, then crouch exactly 1 tick later (0 or 2 fail)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Mantle boost",
+  "game": "Apex Legends (one measured sample)",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "F4 on a late mantle jump without crouch: speed floor=1.3*299 along facing, jump height 90 u; lurch muted until landing",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Grapple",
+  "game": "Titanfall 2 (data files; combination is a model)",
+  "forms": [
+   "F1",
+   "F2",
+   "F4",
+   "W1"
+  ],
+  "values": "F1: axis=toward hook, limit 50 to 800 over 1.5 s, up=1000*dt; F2 across the rope: base=425; F4 on attach +350, on detach up +200 (ceiling 200); air limit 420 while attached; pull starts after 0.2 s",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Skiing",
+  "game": "Starsiege: Tribes",
+  "forms": [
+   "F4",
+   "F1",
+   "F10",
+   "F3",
+   "F6",
+   "H1"
+  ],
+  "values": "F4 on jump: axis=ground normal when steering downhill, keep=1, add=8.33 m/s, coyote 256 ms; F1 traction row only on the tick after contact; F10 over-clip about 1; F3 jet 26.2 m/s^2; F6 energy 60, -25/s, +8/s",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Corner boost and edge boost",
+  "game": "Deadlock",
+  "forms": [
+   "F4",
+   "F10"
+  ],
+  "values": "F10: contact normal from the body's rounded shape, share=0.6 (0 off, 1 raw); F4 on wall jump: keep=0 to a fixed base, add along that normal; push size unknown (model: 205 u/s)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Air hop",
+  "game": "Fallen Times",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: jump allowed in the air, uses=no limit, cooldown=0, up keep=0, add unknown (model: 5 m/s), forward add unknown (model: 0)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slam into slide",
+  "game": "Bloodthief",
+  "forms": [
+   "F6",
+   "F12",
+   "H1"
+  ],
+  "values": "F6: filled by fall speed at landing (share unknown, model: 0.5), paid out along facing when a slide starts; window unknown (model: 0.2 s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Karlson slide",
+  "game": "Karlson (tutorial script)",
+  "forms": [
+   "F4",
+   "F3",
+   "F1",
+   "F2",
+   "F10"
+  ],
+  "values": "F4 on each crouch press, grounded, above 0.5 m/s: +400*dt/mass along facing, cooldown=0; F3 down 3000*dt/mass on slopes; F1 limit=20 and F2 counter force skipped in the air, while sliding, or while jump is held; grounded lasts 3 ticks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Karlson jump",
+  "game": "Karlson (tutorial script)",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: up keep=0.5 if rising, axis=75% up and 25% ground normal, add=1100*dt/mass, cooldown 0.25 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Rail boost",
+  "game": "Doom Eternal",
+  "forms": [
+   "F4",
+   "F13",
+   "H1"
+  ],
+  "values": "F4 per jump press in coyote time: up keep=1, uses=no limit; F13: slow motion for the body, input in real time; add, coyote time and time scale unknown (model: 5 m/s, 0.2 s, 0.05)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Slope boost (dash into a ramp)",
+  "game": "Doom Eternal",
+  "forms": [
+   "F5"
+  ],
+  "values": "F5 on slope contact during a dash: part=horizontal, aim=up, rescale=always; share unknown (model: 1)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Recoil boost (ballista, gauss cannon)",
+  "game": "Doom 2016, Doom Eternal",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 on fire in the air: keep=1, add=K against the view, K unknown (model: 10 m/s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Circle-jump flying",
+  "game": "Crysis 1.0 and 1.1",
+  "forms": [
+   "I1",
+   "F1",
+   "F2",
+   "F14"
+  ],
+  "values": "I1: length raised to current speed (min 1.5 m/s), follows the last slope with share 0.7, vertical share kept=1 (patched=0); F14: slope normal survives take-off; F1: each world axis, limit=wish, up=9*|wish|*dt; F2: linear=0.5/s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Kick glitch",
+  "game": "Mirror's Edge (decompiled; link to the glitch inferred)",
+  "forms": [
+   "F12",
+   "F5",
+   "F4",
+   "H1"
+  ],
+  "values": "F5+F4 on wallrun kick: turn 33 deg off the wall, x1.2; F12: kick ends by forcing Walking, correction delay=1 tick, jump allowed by state; H1: press jump in that tick (guides say 1 to 3 frames)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Wall boost",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F4",
+   "H1"
+  ],
+  "values": "F4 on wallrun jump, p=normal.view with no minimum: normal keep=0, add=120+400p; along wall keep=1-0.9p; up keep=0, add=2*sqrt(800*(100+60p))/(1+n); H1: look into the wall (the view stops near p=-0.34)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Sidestep boost",
+  "game": "Mirror's Edge (decompiled)",
+  "forms": [
+   "F4",
+   "H1"
+  ],
+  "values": "F4 on jump with a side key held: keep=0.3, add=600 along facing-right saved at the press, up keep=0, add=300; H1: turn the view to the travel direction before landing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Pause launch",
+  "game": "Dark Messiah",
+  "forms": [
+   "F6",
+   "F13"
+  ],
+  "values": "F6: contact pushes keep filling while paused, paid out along the contact normal on unpause; fill rate and maximum unknown (model: 1000 u/s per s, 2000)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "shooters",
+  "name": "Pause boost",
+  "game": "Half-Life 2 (2004 and 2006 engine)",
+  "forms": [
+   "F4",
+   "H1"
+  ],
+  "values": "F4 on each pause while standing on a physics object: speed keep about 2 (community figure, cause unknown); H1: chain pauses while running",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Rocket blast (base row for all TF2 rockets below)",
+  "game": "TF2 Soldier",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "W1: speed=1100, gravity=0, start=23.5 fwd / 12 side / -3 up (+8 crouched), every=0.8 s, inherit=0. F7: damage=90, edge=0.5, radius=121, distance to=nearer of feet and centre, from=1 u off wall and 10 u down, perPoint=6 air | 5 ground | 10 in water, crouch x1.491, at most 1000 per blast, add, through=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Basic rocket jump",
+  "game": "TF2",
+  "forms": [
+   "F4",
+   "F7",
+   "H1"
+  ],
+  "values": "F4: jump=add 289 up (283 after half a tick of gravity). F7: TF2 rocket, air row, crouch x1. H1: blast at least 1 tick after the jump; window=slider",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crouched rocket jump",
+  "game": "TF2",
+  "forms": [
+   "F4",
+   "F7",
+   "F12"
+  ],
+  "values": "As basic, crouch x1.491; F12: anchor=1 (feet rise 20 u in the air)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "C-tap",
+  "game": "TF2",
+  "forms": [
+   "F12",
+   "F4",
+   "F7",
+   "H1"
+  ],
+  "values": "F12: anchor=0 (feet do not rise, body 20 u nearer the blast), crouch change=0.2 s. F4: jump=SET 289 during the change. F7: crouch x1.491. H1: tap crouch just before jump",
+  "basis": "source-code",
+  "gap": "The feet-stay reading comes from code, not tested in game"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Pogo",
+  "game": "TF2",
+  "forms": [
+   "F7",
+   "H1"
+  ],
+  "values": "F7: TF2 rocket, air row, crouched. H1: chain, one shot per 0.8 s below you; gravity 800 takes 640 u/s between shots",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Wall pogo and wall climb",
+  "game": "TF2",
+  "forms": [
+   "F7",
+   "F1",
+   "H1"
+  ],
+  "values": "F7: TF2 rocket fired at a wall; from=1 u off the wall, 10 u down gives the lift. F1: wish=wish, limit=30, press into the wall. H1: chain every 0.8 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Synced double and triple rocket",
+  "game": "TF2",
+  "forms": [
+   "F7",
+   "F13",
+   "H1"
+  ],
+  "values": "F7: count=2 or 3 in one tick, each at most 1000, limitWindow=0 (no shared limit). H1: fall faster than 1100 to catch your own rocket",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Speedshot",
+  "game": "TF2",
+  "forms": [
+   "F10",
+   "F7",
+   "F2",
+   "H1"
+  ],
+  "values": "F10: lift-off=250, tested before friction. F7: ground row 5 per point (crouch x1.491). F2: friction=4 never runs that tick. H1: blast on the landing tick, 1-tick window",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Bounce",
+  "game": "TF2",
+  "forms": [
+   "F10",
+   "F13",
+   "W1",
+   "H1"
+  ],
+  "values": "F10: probe=2 u, lands by probe. F13: tick=15 ms. W1: teleport layer on the floor, thickness 0 to 2 u. H1: be at a height whose tick ends between layer top and 2 u",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Edge shot (edgebug)",
+  "game": "TF2",
+  "forms": [
+   "F10",
+   "F11",
+   "F7"
+  ],
+  "values": "F11: hit clips fall speed to 0. F10: probe=2 u only at the end of the move finds nothing, so 'touched but did not land'. F7: next rocket still uses the air row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Blast air strafe",
+  "game": "TF2 Soldier",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1: measure=wish, apply=wish, limit=30, stepUp=10*240*dt (36 per tick), side=below",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Blast air strafe with Mantreads",
+  "game": "TF2 Soldier",
+  "forms": [
+   "F1",
+   "F12"
+  ],
+  "values": "F1: limit=90 while state 'blasted', stepUp stays 36 per tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Puddle jump",
+  "game": "TF2",
+  "forms": [
+   "F7",
+   "F12"
+  ],
+  "values": "F7: perPoint=10 when feet are wet and you are off the ground. F12: crouch key blocked in water while airborne, so crouch factor x1; state 'blasted' ends on any water",
+  "basis": "source-code",
+  "gap": "The wet reading is one command old; crouched wet shots are rare"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sharking",
+  "game": "TF2",
+  "forms": [
+   "W1",
+   "F4",
+   "F2",
+   "F1"
+  ],
+  "values": "W1 water, waist deep, jump held: F4 SET up=100 each tick (80 in slime), ground=off. F2: friction on whole speed. F1: limit=0.8 x class speed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Flat sharking",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "As sharking, bobbing off (switch, default off); extra rocket-jump lift while sharking=unknown (model: +0)",
+  "basis": "documented",
+  "gap": "The amount of the extra lift is not published"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Jurf",
+  "game": "TF2",
+  "forms": [
+   "F10",
+   "F1",
+   "F7"
+  ],
+  "values": "F10: walkable=0.7. F1: stepUp x0.25 while on a steep face and rising at 250 or less. F7: TF2 rocket, air row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Market-gardener flight",
+  "game": "TF2",
+  "forms": [
+   "F12",
+   "F4",
+   "H1"
+  ],
+  "values": "F12: state 'blasted' starts on own blast (or a foe's blast if up speed > 250), ends on ground or water. F4: on hit in this state, damage x3 (65 to 195). H1: land on the target",
+  "basis": "source-code",
+  "gap": "Changes damage, not motion"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky jump, single",
+  "game": "TF2 Demoman",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "F7: damage=120 x0.75, edge=0.5, radius=146, perPoint=9 air and ground, crouch x1.491, at most 1000 per blast, from 10 u down, add. W1: sticks, arm=0.8 s, inherit=0",
+  "basis": "source-code",
+  "gap": "Damage 120 is from the wiki"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Multi-sticky jump",
+  "game": "TF2",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "As single, count=2 to 8 on one press, limit per blast (limitWindow=0)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky charge shot",
+  "game": "TF2",
+  "forms": [
+   "F6",
+   "W1"
+  ],
+  "values": "F6: hold fills launch speed 900 to 2400 in 4.0 s, fires at the end. W1: extra up=200, spread=+-10",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky air pogo",
+  "game": "TF2",
+  "forms": [
+   "W1",
+   "F7",
+   "H1"
+  ],
+  "values": "W1: detonates in mid-air too, arm=0.8 s, inherit=0. F7: sticky row. H1: shoot ahead, press when you pass it",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky wall climb",
+  "game": "TF2",
+  "forms": [
+   "W1",
+   "F7",
+   "H1"
+  ],
+  "values": "W1: stickies on the wall, all fire on one press. F7: sticky row, from 1 u off the wall, 10 u down. H1: place every 0.6 s, chain",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky pre-jump",
+  "game": "TF2",
+  "forms": [
+   "F4",
+   "F7",
+   "H1"
+  ],
+  "values": "F4: jump add 289 first. F7: sticky row (9 per point in both states, so the order costs nothing). H1: jump, crouch, press",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky limit and arm time",
+  "game": "TF2 stock",
+  "forms": [
+   "W1"
+  ],
+  "values": "W1: maxOut=8, extra: oldest fires at its next check (every 0.2 s), arm=0.8 s, every=0.6 s, early press not remembered",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky limit and arm time",
+  "game": "TF2 Scottish Resistance",
+  "forms": [
+   "W1"
+  ],
+  "values": "W1: maxOut=14, arm=1.6 s, which fire=aim cone (cos 0.975) or near you",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sticky limit and arm time",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: maxOut=3 (zones 2 to 20), extra: oldest vanishes, arm=0.8 s. F7: perPoint=6.75 after damage 120",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Shield-charge trimp",
+  "game": "TF2 Demoman",
+  "forms": [
+   "F12",
+   "F10",
+   "F1"
+  ],
+  "values": "F12: 1.5 s, input=forced forward 750, other keys blocked, ends below 300 u/s. F10: lift-off=250, hit clips along the slope",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Shield-charge air strafe",
+  "game": "TF2 Demoman",
+  "forms": [
+   "F1",
+   "F12"
+  ],
+  "values": "F1: measure=wish, apply=wish, limit=750, stepUp=10*750*dt (112.5 per tick). F12: view turn at most 0.45 deg per frame (scaled by frame time); recharge 8.3 % per s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Scout air dash",
+  "game": "TF2",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4: on jump press in air: sideways SET to wish (nothing held = 0), up SET 268.3. Uses=1, refill=landing. Atomizer: uses=2, 0.7 s after switching to it",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Force-A-Nature recoil",
+  "game": "TF2 Scout",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "F4: part along view SET to -300, then add 50 up; only in air, uses=1, refill=landing. F12: input lock 0.3 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Soda Popper jumps",
+  "game": "TF2 Scout",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "F6: meter fills from damage dealt, paid out as air-dash uses=5 while active. F4: same dash as Scout air dash",
+  "basis": "source-code",
+  "gap": "Fill rate and duration not in the research"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Detonator jump",
+  "game": "TF2 Pyro",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "W1: speed=2000, gravity x0.3. F7: damage=30, edge=0.5, radius=100, perPoint=8.5, crouch x1.491, at most 1000",
+  "basis": "source-code",
+  "gap": "Damage 30 is from the wiki"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Scorch Shot jump",
+  "game": "TF2 Pyro",
+  "forms": [
+   "F7",
+   "W1"
+  ],
+  "values": "As Detonator, then x0.65 after the limit",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Caber jump",
+  "game": "TF2 Demoman",
+  "forms": [
+   "F7"
+  ],
+  "values": "F7: damage=75 x0.75, edge=0.75, radius=100, distance from=eyes, direction from=own centre 10 u down (so always straight up), perPoint=9, crouch x1.491",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Thermal thruster",
+  "game": "TF2 Pyro",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "F4 on press: up at least 0, then add 350. After 0.65 s: old speed x0, add 810 along aim, add 112.5 up (315 if from ground and aim within 15 deg of level). F12: 0.5 s lock, refire 1.2 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Airblast push",
+  "game": "TF2 Pyro on foes",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 along the Pyro's aim: part coming at him is mirrored, then at least 600; if not coming at him, add 600. On ground: up at least 100, taken from sideways speed; ground off, 0.5 s low friction",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Reflected-rocket jump",
+  "game": "TF2 Pyro",
+  "forms": [
+   "W1",
+   "F5",
+   "F7"
+  ],
+  "values": "F5: rocket turned fully to your aim. W1: owner=you. F7: damage=90, perPoint=9, radius=121, crouch x1.491, at most 1000",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Sentry jump",
+  "game": "TF2 Engineer",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: placed shooter you aim, speed=1100, every 2.25 s (3 s alone), owner=builder. F7: damage=100, edge=0.5, radius=121, perPoint=9, crouch x1.491, at most 1000",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Grappling hook",
+  "game": "TF2 Mannpower",
+  "forms": [
+   "W1",
+   "F8",
+   "F4"
+  ],
+  "values": "W1: hook speed=1500, range=2000. F8: target=hook, out=speed 750 (Agility 950, Heavy x0.7), falling to 0 from 100 to 80 u, ground off. F4: jump lets go, add 375 up",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Parachute",
+  "game": "TF2 B.A.S.E. Jumper",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1: up limit=-100, side=below, share=1. F1 on world x and y each: limit=300, side=above, share=2/3, then stepDown=10 per tick. Air limit 30 to 75. Push received x1.5 sideways",
+  "basis": "source-code",
+  "gap": "Two rows differ from the code by at most 10 u/s, only within 30 u/s of the limit"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Hop cap 1.2x",
+  "game": "TF2",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1: on ground jump, measure=whole speed, apply=velocity, startsAt=limit=1.2 x class speed, side=above, share=1. Not on air dash or blast lift-off",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Quick-Fix shared jump",
+  "game": "TF2 Medic",
+  "forms": [
+   "F9"
+  ],
+  "values": "F9: when the healed player's own blast jump pushes him: add his velocity, share=1, at most 900, once; ground off",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Blast push (base row for HL1 below)",
+  "game": "Half-Life 1",
+  "forms": [
+   "F7"
+  ],
+  "values": "F7: edge=0, radius=2.5 x damage, perPoint=5 standing | 10 fully crouched, after armour, at most 1000, direction from=10 u down, strength point=0.6*(damage-24) off the hit surface, add. F10: lift-off=180, probe=2",
+  "basis": "source-code",
+  "gap": "Head hits raise damage; our game fixes the aim point"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Hand grenade boost, cooked",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F7",
+   "H1"
+  ],
+  "values": "W1: fuse=3.0 s from pin pull (checked every 0.1 s, so 3.1 to 3.2), inherit=1. F7: HL1 row, damage=100. H1: pull, wait, throw at feet, jump, crouch",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Hand grenade boost, thrown",
+  "game": "Half-Life 1 (old SDK)",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: speed factor=4, at most 500, inherit=1, gravity x0.5, floor touch x0.8, spawn 16 ahead of the eye. F7: HL1 row, damage=100",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Hand grenade boost, thrown",
+  "game": "Half-Life 1 (2024 SDK)",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "As old SDK but speed factor=6.5, at most 1000",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Hand grenade boost, dropped",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: less than 0.1 s of fuse left at release gives speed=0, inherit=0, blast 0.1 s later at the hand. F7: HL1 row, damage=100",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Contact grenade boost",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: speed=800, inherit=0, gravity x0.5, fires on touch, every=1 s. F7: HL1 row, damage=100 (multiplayer)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Satchel boost",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: speed=274, inherit=1, next action after 0.5 to 1.0 s, all fire on one press within 4096 u. F7: HL1 row, damage=150 (120 multiplayer), each its own limit",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Tripmine boost",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: placed within 128 u, 8 u off the wall, arm=2.5 s, beam 2048 u checked every 0.1 s, delay=0.2 s, spread=+-0.1. F7: HL1 row, damage=150",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "RPG boost",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F1",
+   "F7"
+  ],
+  "values": "W1: speed=250 at 30 deg above view, inherit=1 along view only, gravity x0.5 to 0.4 s, then every 0.1 s v=0.2v+aim*(0.8|v|+400), at most 2000. F7: HL1 row, damage=120 (multiplayer)",
+  "basis": "source-code",
+  "gap": "Single-player damage unknown (model: 120)"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Gauss boost",
+  "game": "Half-Life 1 single player",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "F6: hold fills 50 damage per s, at least 0.5 s, max 200 at 4 s. F4 on release: add 5 per point along minus view, sideways share=1, up share=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Gauss boost",
+  "game": "Half-Life 1 multiplayer",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "As single player but full in 1.5 s and up share=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Quickgauss",
+  "game": "Half-Life 1",
+  "forms": [
+   "F14",
+   "F6",
+   "F4"
+  ],
+  "values": "F14: charge start time does not survive a load (kept=0), so 'time held' reads as very long. F6: pays full after 0.5 s for one cell. F4: gauss row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Snark climbing",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F10",
+   "F7",
+   "H1"
+  ],
+  "values": "W1: solid 8 u body, throw=200, inherit=1, adds 300 toward its target every 2 s, lives 15 s. F10: floorFrom includes it. F7: bite 5 per point, every 0.5 s, damage unknown (model: 10). H1: throw every 0.3 s, jump off each",
+  "basis": "model",
+  "gap": "Numbers are code; how the climb works is inferred"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Monster boost",
+  "game": "Half-Life 1 bullsquid",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 when thrown: add 300 along ITS forward and 300 along its up; no damage push",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Monster boost",
+  "game": "Half-Life 1 alien grunt",
+  "forms": [
+   "F4",
+   "F7"
+  ],
+  "values": "F4: add 250 along its right (left punch) or -250; plus HL1 damage push from the hit",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Train boost",
+  "game": "Half-Life 1",
+  "forms": [
+   "F4",
+   "F9"
+  ],
+  "values": "F4 when the train is blocked by you: SET, axis=away from train origin, amount=map value 'dmg'. Rider: add min(train speed, 50) up if up speed is 0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Object boost",
+  "game": "Half-Life 1 (old SDK)",
+  "forms": [
+   "F4",
+   "F9",
+   "F1"
+  ],
+  "values": "While use is held on ground, each tick: F4 your speed x0.3; F9 box takes you, share=1, add; F9 you take the box, share=1, set. Not scaled by dt. F1: each world axis limit=2000",
+  "basis": "source-code",
+  "gap": "Growth about x1.3 per tick is derived"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Push-zone toggling",
+  "game": "Half-Life 1",
+  "forms": [
+   "W1",
+   "F9",
+   "H1"
+  ],
+  "values": "W1 zone push=100 (map value). F9: moves you while inside; on leaving add sideways share=1+dt/2, up share=0; up part inside acts as F3 (push minus gravity). H1: alternate crouch in the air",
+  "basis": "source-code",
+  "gap": "Gain depends on tick rate; add a cooldown slider"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Push-zone toggling",
+  "game": "Half-Life 2",
+  "forms": [
+   "W1",
+   "F9",
+   "F12",
+   "H1"
+  ],
+  "values": "Same F9 values. F12: ground crouch change takes 0.2 to 0.4 s, instant in air. F13: tick=15 ms",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Grapple",
+  "game": "Opposing Force",
+  "forms": [
+   "F8",
+   "F1"
+  ],
+  "values": "F8: target=tip, share=1 u/s per u of distance on every call, calls every 0.01 s (every frame in CTF), gravity 0 while attached. F1: whole speed limit=450. Fire delay 0.35 s, cooldown 1 s",
+  "basis": "documented",
+  "gap": "Values from a community rebuild of the code"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Displacer",
+  "game": "Opposing Force",
+  "forms": [
+   "F15",
+   "F14"
+  ],
+  "values": "F15: after 1 s, to a fixed point (+37 up), speed kept=0, view turned to the exit. F14: gravity x0.6 stays on afterwards (single player)",
+  "basis": "documented",
+  "gap": "Values from a community rebuild of the code"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Grenade blast, standing and doing nothing",
+  "game": "Half-Life 2",
+  "forms": [
+   "F7",
+   "F10",
+   "F2"
+  ],
+  "values": "F7: damage before armour, edge=0, perPoint=5 | 10 crouched, at most 1000, then upward part at most 250, from 10 u down, add. F10: lift-off must be MORE than 250, so you only slide",
+  "basis": "source-code",
+  "gap": "Grenade damage unknown (model: 100, radius 250)"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Grenade boost with jump",
+  "game": "Half-Life 2",
+  "forms": [
+   "F7",
+   "F4",
+   "H1"
+  ],
+  "values": "F7: HL2 row. F4: jump standing=add 160, crouched=SET 160 (throws the push away). H1: jump on the same tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Grenade boost with unduck",
+  "game": "Half-Life 2",
+  "forms": [
+   "F7",
+   "F12",
+   "F10"
+  ],
+  "values": "F7: HL2 row. F12: finishing a crouch or uncrouch runs the ground check again. F10 at that moment: lift-off=140 instead of 250",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Double-blast boost",
+  "game": "Half-Life 2",
+  "forms": [
+   "F7",
+   "F10"
+  ],
+  "values": "F7: HL2 row, count=2 in one tick, each upward part at most 250, limitWindow=0. F10: lift-off=250 is now passed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc, dropped",
+  "game": "Fortress Forever",
+  "forms": [
+   "F7"
+  ],
+  "values": "F7: mode=SET, power=d*(8.4-0.015d) (grows with distance), up share=1.5, 16 < d < 280, distance to=body origin, crouch x1, through=1. After a jump pad: at most 1024 sideways, 768 up for 3 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc, dropped",
+  "game": "QuakeWorld Team Fortress",
+  "forms": [
+   "F7"
+  ],
+  "values": "F7: mode=SET, power=d*(12-0.025d), up share=1, d <= 280, distance to=body centre, through=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc, thrown",
+  "game": "Fortress Forever, Momentum",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: speed=660, 18.5 deg above view, inherit=0, gravity x0.8, bounce=0.7, floor friction=0.3, water x0.5 every 0.2 s. F7: dropped-conc row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc, hand-held in the air",
+  "game": "Fortress Forever, Momentum",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 at fuse end, if held or closer than 16 u: multiply sideways x2.74, up x4.10",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc, hand-held on the ground",
+  "game": "Fortress Forever",
+  "forms": [
+   "F4"
+  ],
+  "values": "As in the air, but on ground and slower than 550: x0.95 and up +90",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc prime timer",
+  "game": "Fortress Forever",
+  "forms": [
+   "W1",
+   "H1"
+  ],
+  "values": "W1: fuse=3.81 s from the key press, earliest throw=0.5 s, next prime after 0.5 s, 1 in hand. H1: beeps about every 1 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc prime timer",
+  "game": "QuakeWorld Team Fortress",
+  "forms": [
+   "W1"
+  ],
+  "values": "W1: fuse=3.8 s, earliest throw=0.8 s, hand checked every 0.1 s (so 3.9 to 4.0 s)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Double conc",
+  "game": "Fortress Forever",
+  "forms": [
+   "F7",
+   "F4",
+   "H1"
+  ],
+  "values": "First: dropped row (SET). Then, same moment or later: hand-held row (multiply). Order in the 'blasts' slot decides; the reverse order loses the first. H1: prime no. 2 on beep 2",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Triple conc",
+  "game": "Fortress Forever",
+  "forms": [
+   "F7",
+   "F4",
+   "H1"
+  ],
+  "values": "Two dropped (the last SET wins), third held. H1: primes on beep 2 and 3, crouch over the first (F12 anchor=0.5 lowers you 18 u)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Conc juggling",
+  "game": "Fortress Forever",
+  "forms": [
+   "F7",
+   "W1",
+   "H1"
+  ],
+  "values": "F7: dropped row each time (replaces your speed). H1: throw the next one below you just after you begin to fall",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Trimp",
+  "game": "Fortress Forever",
+  "forms": [
+   "F1",
+   "F4"
+  ],
+  "values": "On jump, floor within 60 u, speed > 550, uphill share > 0.15: F1 soft and mid cap first; F4 up SET 268.6 + 1.4 x uphill share x speed (at most 5000), sideways x1/1.4; hard cap skipped",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Down-trimp",
+  "game": "Fortress Forever",
+  "forms": [
+   "F4"
+  ],
+  "values": "On jump, speed > 50, downhill share > 0.15: sideways x1.2, jump 268.6/1.2",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Jump caps",
+  "game": "Fortress Forever",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump, above 1.5 x class speed: share=0.35 of the excess removed (0.6 above 2.0x). Second F1: startsAt=limit=2.125x, share=1, not on a trimp",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Jump cap",
+  "game": "Half-Life 1, Team Fortress Classic",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on jump: measure=whole speed, startsAt=1.7 x max speed, limit=1.105 x, share=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Pipe jump",
+  "game": "Fortress Forever",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "W1: maxOut=6, extra: oldest goes, arm=0.7 s, life=120 s. F7: damage=108-0.5d, perPoint=5.33, at least 450 per pipe, add",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Pipe jump",
+  "game": "QuakeWorld Team Fortress",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "F7: damage=120-0.5d, perPoint=6, radius=160, no lower limit, armour ignored, add",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Detpack jump",
+  "game": "Fortress Forever",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "F7: fixed 3000 inside radius=700, edge=1 (no falloff), through=0, add",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Detpack jump",
+  "game": "QuakeWorld Team Fortress",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "F7: damage=1500-0.5d, perPoint=6, radius=1540, add",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Stuck launch, blasts saved up",
+  "game": "Half-Life 2 (2013, single player)",
+  "forms": [
+   "F7",
+   "F11",
+   "F15"
+  ],
+  "values": "1 push: F7 HL2 row. 2 hold: F11 overlap, noticeEvery=0.2 s, staysNoticed=1. 3 meanwhile: keepBefore=0 (4.5 u/s left from half a gravity tick), keepAfter=1, only pushes run. 4 free: geometry moves or F15 nudge table every 0.05 s. 5 pay: stored velocity, share=1, limit 3500 per axis",
+  "basis": "source-code",
+  "gap": "Read from code, not tested in game"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Stuck launch, blasts saved up",
+  "game": "Half-Life 2 (2004 to 2006 engine)",
+  "forms": [
+   "F7",
+   "F11"
+  ],
+  "values": "Same chain, noticeEvery=0.4 s, staysNoticed=0: the ticks between checks wipe the speed, so little builds up",
+  "basis": "source-code",
+  "gap": "Code read for Episode One only"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Stuck launch by repeated hops",
+  "game": "Half-Life 2, Portal (Orange Box)",
+  "forms": [
+   "F4",
+   "F1",
+   "F11"
+  ],
+  "values": "1 push: F4 jump add 160 + F1 back hop (limit=stance, along flat view, share=1) per press. 2 hold: tilted prop in your hull. 3: keepBefore=1 (model). 4 free: punt the prop, or it slides off. 5: stored velocity, no limit but 3500 per axis",
+  "basis": "model",
+  "gap": "Technique documented; why speed survives is not"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Brute launch",
+  "game": "Half-Life 1",
+  "forms": [
+   "F6",
+   "F4",
+   "F11",
+   "F15"
+  ],
+  "values": "1 push: gauss rows, one per 4 s charge. 2 hold: F11 overlap, noticeEvery=0 (every tick). 3: keepAfter=1, no gravity or friction. 4 free: F15 up to 54 small nudges. 5: stored velocity, limit=2000 per axis",
+  "basis": "source-code",
+  "gap": "Adding up between ticks is inferred from the code"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Stuck jump",
+  "game": "Half-Life 2 (2004 engine), Portal 2",
+  "forms": [
+   "F8",
+   "F11",
+   "F4"
+  ],
+  "values": "1 push: F8 overlap of a prop in a closing door, out=speed, share=unknown (model: 0.2), limit none. 2 hold: door path keeps squeezing. 3: speed grows. 4 free: you touch the prop. 5: along contact normal, all to you (reaction=0). H1: crouch-jump into its diagonal",
+  "basis": "documented",
+  "gap": "No numbers published"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crushed-object launch",
+  "game": "Half-Life 2, Episode Two, Portal (2007 engine)",
+  "forms": [
+   "F8",
+   "F6",
+   "F14"
+  ],
+  "values": "1 push: F8 mover against prop. 2 hold: prop between two solids. 3: F6 stores the push, leak=0. 4 free: any later touch. 5: contact normal, limit none. F14: the store survives being freed and pays out again on every touch",
+  "basis": "model",
+  "gap": "The cause is an unconfirmed theory on the SourceRuns wiki"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Gate launch",
+  "game": "GTA V",
+  "forms": [
+   "F3",
+   "F8",
+   "F9",
+   "F11"
+  ],
+  "values": "1 push: F3 engine + gate path. 2 hold: car pressed in the gate, breakaway=unknown (model). 3: overlap deepens. 4 free: push wins; tap brake to adjust. 5: F8 out=speed, share=0.2 (model), dead=0.005 m, relative to the gate, all to the car, limit none (model)",
+  "basis": "model",
+  "gap": "The engine is closed; technique documented"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Gate launch",
+  "game": "Need for Speed Heat",
+  "forms": [
+   "F8"
+  ],
+  "values": "As GTA V with an unseen collider: share=0.3, limit=30 m/s (both model)",
+  "basis": "model",
+  "gap": "Cause not documented"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Swing set",
+  "game": "GTA IV",
+  "forms": [
+   "F3",
+   "F8",
+   "F11",
+   "W1"
+  ],
+  "values": "1 push: reverse in, then only overlap. 2 hold: handbrake (F2) and the frame. 3: overlap stays, speed held near 0. 4 free: let go of all controls and wait. 5: F8 as gate, limit none (model). W1: loose or hinged swing",
+  "basis": "documented",
+  "gap": "Numbers unknown (model: gate values)"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Tree launch",
+  "game": "GTA 6",
+  "forms": [
+   "F3",
+   "F8"
+  ],
+  "values": "Gate values with a fixed tree: launches only if closing speed > 10 m/s and depth > 0.1 m, limit=50 m/s (all model)",
+  "basis": "model",
+  "gap": "Nothing published but clips"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Scooter launch",
+  "game": "GTA 6",
+  "forms": [
+   "F8",
+   "W1"
+  ],
+  "values": "Gate values, but between two loose bodies: reaction by mass, combine=1 (two wheels and frame push), W1 tippable scooter (all model)",
+  "basis": "model",
+  "gap": "Nothing published but clips"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crushed and tilted tanks",
+  "game": "World of Tanks",
+  "forms": [
+   "F3",
+   "F8"
+  ],
+  "values": "F3: track drive along the tilted hull, 0.8 x weight. F8: hull overlap, share=0.2, limit=10 m/s, reaction by mass (all model)",
+  "basis": "model",
+  "gap": "Cause unknown"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Partner-and-cube launch",
+  "game": "Portal 2 co-op",
+  "forms": [
+   "F8",
+   "F4",
+   "F11"
+  ],
+  "values": "1 push: F4 partner's jumps. 2 hold: cube between two players. 3: F11 keepBefore=1. 4 free: partner steps away. 5: F8 out=speed, share=0.2, reaction=0.5 between the two players (all model)",
+  "basis": "model",
+  "gap": "I found no source for this one"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Long-tick launch",
+  "game": "Euro Truck Simulator 2",
+  "forms": [
+   "F13",
+   "F8"
+  ],
+  "values": "F13: longestTick=0.25 s once (model). Overlap = closing speed x long tick. F8: out=speed, share=0.2, divided by the next NORMAL tick, limit none. Payout grows with long tick / normal tick",
+  "basis": "model",
+  "gap": "Cause unknown; if the long tick itself is used to divide, nothing is gained"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Ragdoll cannon",
+  "game": "PEAK",
+  "forms": [
+   "F12",
+   "F4",
+   "F8"
+  ],
+  "values": "W1 cannon shot, then on each 'go limp' press: F4 add along velocity, amount=unknown (model: 5 m/s), rate at most N per s. F8: backpack overlap, combine=1 over body parts. H1: mash until the title shows",
+  "basis": "model",
+  "gap": "Only the input pattern is documented"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Kraken drive",
+  "game": "Kerbal Space Program",
+  "forms": [
+   "F8"
+  ],
+  "values": "F8: leg pressed into the craft's own part, stiffness=20000 N/m, damping unknown (model: 0), reaction=0, depth held (depth is the throttle), letsGo=100 kN. Off-centre line also spins it",
+  "basis": "model",
+  "gap": "Missing reaction is documented; numbers are not"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Pause launch",
+  "game": "Dark Messiah",
+  "forms": [
+   "F13",
+   "F8",
+   "F6"
+  ],
+  "values": "1 push: F8 contact. 2 hold: F13 clocks move=0, pushes=1 while paused. 3: F6 adds up, limit=2000 u/s (model). 4 free: unpause. 5: contact normal",
+  "basis": "model",
+  "gap": "Only the name is confirmed; rate unknown"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Pause boost",
+  "game": "Half-Life 2 (2004 engine)",
+  "forms": [
+   "F13",
+   "F9"
+  ],
+  "values": "Stand on a loose prop, run, tap pause. F13: while paused, the prop's target for you is drawn 0.1 s ahead, not one tick. F9: you take that speed, share=1, minusOwn=1 (model)",
+  "basis": "model",
+  "gap": "Wiki says about x2 per pause; the model does not derive that number"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Spin while paused",
+  "game": "El Matador",
+  "forms": [
+   "F13",
+   "F8"
+  ],
+  "values": "2 hold: F13 clocks move=0, collide=0, turn=1. 1 push: turning a long body 380 deg into a wall. 4 free: unpause. 5: F8 out=speed, share=0.2, limit=50 m/s (all model)",
+  "basis": "model",
+  "gap": "Cause not documented"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Jumping while embedded",
+  "game": "OpenMW (Morrowind)",
+  "forms": [
+   "F10",
+   "F4",
+   "F11"
+  ],
+  "values": "F10: floorFrom includes 'stuck', only when not rising. F4: jump again once per rise time. F11: gives up pushing you out after 10 ticks; speed kept=0 while it counts as standing",
+  "basis": "source-code",
+  "gap": "The repeat jump is inferred, not tested"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Plain push-out",
+  "game": "Super Mario 64",
+  "forms": [
+   "F8"
+  ],
+  "values": "F8: out=position, share=1, keep=0, reach=50 (24 low), direction=front side of the wall, combine=1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Plain push-out",
+  "game": "Bullet physics (default)",
+  "forms": [
+   "F8"
+  ],
+  "values": "F8: out=speed, share=0.2, keep=1 while depth < 0.04 m, keep=0 when deeper, limit none",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Plain push-out",
+  "game": "Box2D v3",
+  "forms": [
+   "F8"
+  ],
+  "values": "F8: soft spring, out=speed, limit=3 m/s, keep near 0 (a later step removes it)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Plain push-out",
+  "game": "Unity (PhysX)",
+  "forms": [
+   "F8"
+  ],
+  "values": "F8: out=speed, limit=10 m/s, share=unknown (model: 0.2), keep=1",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Prop boost",
+  "game": "Half-Life 2",
+  "forms": [
+   "F8",
+   "F9",
+   "H1"
+  ],
+  "values": "F8: prop to a point ahead of your eyes, out=speed, limit=1000, reaction on you=0. F9: prop to you, share=1, minusOwn=1, if speed error >= 10 u/s or distance >= 2 u. H1: grab as you jump over it",
+  "basis": "model",
+  "gap": "Both rules are code; that they cause the boost is inferred"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Prop flying",
+  "game": "Half-Life 2 (2004 engine)",
+  "forms": [
+   "F8",
+   "F10",
+   "F4"
+  ],
+  "values": "F8: as prop boost. F10: floorFrom includes held prop. F4: jump add 160, again each time you stand on it. H1: look down, hold forward, jump",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Prop flying",
+  "game": "Half-Life 2 (Orange Box)",
+  "forms": [
+   "F8",
+   "F10"
+  ],
+  "values": "As above, letsGo at 12 u error (counted from 1 s after pickup), and held prop is floor only for a few shapes",
+  "basis": "documented",
+  "gap": "Which shapes work is not explained"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Riding a held object",
+  "game": "Half-Life: Alyx",
+  "forms": [
+   "F8",
+   "F10",
+   "F15"
+  ],
+  "values": "F8: object follows the hand, reaction=0. F10: floorFrom includes held. F15: feet moved to its top, at most 18 u per tick, speed kept=0 (all model)",
+  "basis": "model",
+  "gap": "No source found"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Gravity-gun jump",
+  "game": "Half-Life 2",
+  "forms": [
+   "F4",
+   "F9",
+   "H1"
+  ],
+  "values": "F4 on the prop: punt = 15000 x ratio + mass x 600 x ratio, prop at most 250 kg; you get 0 recoil. Prop bounces off the floor (F10 bounce unknown, model: 0.3). F9: prop to you, share=1, minusOwn=1",
+  "basis": "documented",
+  "gap": "Technique documented, bounce unknown"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Energy-orb jump",
+  "game": "Half-Life 2",
+  "forms": [
+   "W1",
+   "F9",
+   "H1"
+  ],
+  "values": "W1: orb hits the prop you stand on. F9: orb to prop by mass, then prop to you, share=1. H1: stand on a small part of a big heavy object",
+  "basis": "documented",
+  "gap": "Orb speed and mass unknown (model: 1000 u/s, 150 kg)"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crouch-spam in water",
+  "game": "Half-Life 1 and 2",
+  "forms": [
+   "W1",
+   "F9",
+   "F12",
+   "H1"
+  ],
+  "values": "Push-zone row with the current as the zone's push. F12: crouching lifts you out of the current. Current=unknown (model: 50 u/s per depth level)",
+  "basis": "model",
+  "gap": "Current strength not researched"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crouch-spam out of bounds",
+  "game": "Half-Life 2",
+  "forms": [
+   "F12",
+   "F15",
+   "H1"
+  ],
+  "values": "F12: air crouch anchor=1 (origin up by the 36 u size difference). F15 after each crouch: search up, step=1, 36 tries, on failure go back. H1: alternate crouch",
+  "basis": "source-code",
+  "gap": "The two rules are code; the trick itself is from the wiki"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Frozen-time impulses",
+  "game": "Breath of the Wild (Stasis)",
+  "forms": [
+   "F13",
+   "F6"
+  ],
+  "values": "1 push: hits. 2 hold: F13 clocks for the object move=0, pushes=1. 3: F6 adds every hit, leak=0. 4 free: timer=unknown (model: 10 s). 5: total push / mass, along the last hit (model)",
+  "basis": "model",
+  "gap": "Limit and direction rule not in the research"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Bullet-time bounce",
+  "game": "Breath of the Wild",
+  "forms": [
+   "F13",
+   "F9"
+  ],
+  "values": "F13: clocks move=0.05, contact pushes=1. On leaving slow time, speeds are read in normal time, so the push counts 1/0.05 times. H1: end slow time right at the contact",
+  "basis": "documented",
+  "gap": "0.05 is inferred from 'about 20 times stronger'"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Void clip",
+  "game": "Half-Life 2 (2009 engine on)",
+  "forms": [
+   "F11",
+   "F13",
+   "F15"
+  ],
+  "values": "F11: overlap, keepBefore=0, so 4.5 u/s of fall is left. F13 on load: collide clock resumes late, delay=unknown (model: 1 tick). Distance per load = speed x delay",
+  "basis": "model",
+  "gap": "4.5 u/s documented and in code; the window length is not published"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Void clip, tick-perfect loads",
+  "game": "Half-Life 2 (2009 engine on)",
+  "forms": [
+   "F14",
+   "F13",
+   "F11"
+  ],
+  "values": "As void clip, but saved before the first wiping tick. F14: speed survives the load, kept=1. H1: save and load inside the same window",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Void clip",
+  "game": "Half-Life 2 (2004 engine)",
+  "forms": [
+   "F11",
+   "F13"
+  ],
+  "values": "F11: keepBefore=1 in the void, so your own moves steer the clip; F13 as above",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Save/load clip, standing",
+  "game": "Half-Life 2 (new engine)",
+  "forms": [
+   "F15"
+  ],
+  "values": "F15 on load while stuck: moves down about 2 u per load, on failure stay",
+  "basis": "documented",
+  "gap": "2 u is a wiki figure; the code read covers only crouched loads"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crouched-load elevator",
+  "game": "Half-Life 2 (2013)",
+  "forms": [
+   "F15",
+   "F12"
+  ],
+  "values": "F15 on load, crouched and stuck: search up, step=1, 18 tries, on failure go back; then down, step=1, 18 tries, on failure STAY",
+  "basis": "source-code",
+  "gap": "My run: 5 loads through a 64 u floor"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Crouched-load elevator",
+  "game": "Half-Life 2 (2004 to 2006 engine)",
+  "forms": [
+   "F15"
+  ],
+  "values": "F15 on load, crouched and stuck: up only, step=1, 18 tries, on failure STAY",
+  "basis": "source-code",
+  "gap": "The public Half-Life 1 code has the same search, but its call is switched off"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Blast-assisted clip",
+  "game": "Half-Life 2",
+  "forms": [
+   "F7",
+   "F11",
+   "F13"
+  ],
+  "values": "F7: HL2 row fired while stuck (F11 keepAfter=1). F13: late walls after the load. Distance per load = blast speed x delay",
+  "basis": "model",
+  "gap": "Delay unknown (model: 1 tick)"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Prop clip",
+  "game": "Half-Life 2 (Orange Box)",
+  "forms": [
+   "F8",
+   "W1",
+   "F15"
+  ],
+  "values": "F8: held prop, reaction on you=0, pressed against a wall until it overlaps you. Or W1: prop wedged between two others is not solid for a time=unknown (model: 0.5 s). Then F15 load search",
+  "basis": "documented",
+  "gap": "No numbers published"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Terrain clip",
+  "game": "Half-Life 2 (old engine), CS:S",
+  "forms": [
+   "W1",
+   "F12",
+   "H1"
+  ],
+  "values": "W1: terrain thickness=0, pushes you out only if you fall on it from above. F12: air crouch anchor=1 moves you through. H1: alternate crouch",
+  "basis": "documented",
+  "gap": "Cause not published"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Wall clip on load",
+  "game": "Oblivion",
+  "forms": [
+   "F13",
+   "H1"
+  ],
+  "values": "F13 on load: move clock starts at once, collide clock after k ticks, k=unknown (model: 3, spread +-2). H1: hold a direction while loading",
+  "basis": "model",
+  "gap": "Late wall loading is documented, its length is not"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Tunnelling",
+  "game": "Morrowind",
+  "forms": [
+   "F13",
+   "F14"
+  ],
+  "values": "F13: sampling=end points, substeps=1. Pass is possible when speed x dt > wall thickness + body width. Speed comes from stacked buffs without a limit (F14)",
+  "basis": "model",
+  "gap": "Best-supported guess, not a confirmed cause"
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Tunnelling",
+  "game": "Super Mario 64",
+  "forms": [
+   "F13",
+   "F8",
+   "W1"
+  ],
+  "values": "F13: sampling=end points, substeps=4. W1: wall thickness=0. F8: reach=50 on the front side, so a substep over 100 u passes; it must end above a floor, else it is refused",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "blasts-stuck",
+  "name": "Noclip",
+  "game": "Half-Life 2 and others",
+  "forms": [
+   "F15",
+   "F1",
+   "F2"
+  ],
+  "values": "F15: solids ignored without end. Gravity=0, no ground check. F1: wish in 3D along the view, limit=server max speed x factor (model: 5), stepUp from accel (model: 5). F2: friction=4 in air too",
+  "basis": "source-code",
+  "gap": "Rule is code; the two factors are from memory"
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards long jump, low ceiling",
+  "game": "Super Mario 64 (JP/US)",
+  "forms": [
+   "F4",
+   "F1",
+   "F3",
+   "F13",
+   "W1",
+   "H1"
+  ],
+  "values": "F4 on jump press, landing ticks 1-5, crouch held: facing x1.5, up set 30; F1 same event: measure=facing signed, apply=facing, limit=48, above share=1, below share=0; F3 air per tick: 0.35 toward 0, +2 if < -16, stick back -1.5; gravity 2 after the move; F13: 30 Hz, 4 substeps, end-point test; W1: headroom < 7.5 u; H1: start near -16, press every 2nd tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards long jump, stairs or slope",
+  "game": "Super Mario 64 (JP/US)",
+  "forms": [
+   "F4",
+   "F1",
+   "F3",
+   "F10",
+   "W1",
+   "H1"
+  ],
+  "values": "same F4, F1, F3; F10: snap up max=78 u; W1: floor at the end of the first quarter step is 7.5 to 78 u higher, no ceiling; H1: match press rhythm to hop length",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards long jump, lift",
+  "game": "Super Mario 64 (JP/US)",
+  "forms": [
+   "F4",
+   "F1",
+   "F3",
+   "F9",
+   "W1",
+   "H1"
+  ],
+  "values": "same F4, F1, F3; W1: platform rises at least 7.5 u per tick (basic lift tops out at 10); F9: sideways share=1, up share=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards long jump, patched",
+  "game": "Super Mario 64 (Shindou, iQue)",
+  "forms": [
+   "F4",
+   "F1"
+  ],
+  "values": "same F4, F1; extra F1 on land: measure=facing, limit=0, below share=1, above share=0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards jump loop, blocked",
+  "game": "Super Mario Sunshine",
+  "forms": [
+   "F4",
+   "F1",
+   "F13"
+  ],
+  "values": "F4 on jump: facing x0.8; F1 air: measure=horizontal speed, limit=80 (code default, shipped value unknown), above share=1, writes=move only; F1 in run state: limit=0, below share=1; F13: 120 Hz, 1 substep",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Hyper speed walking",
+  "game": "Super Mario 64",
+  "forms": [
+   "F3",
+   "F1",
+   "F11",
+   "F12",
+   "F5",
+   "W1"
+  ],
+  "values": "F3: +1.1 per tick along facing while speed <= 0; F3 slope: 1.7 / 2.7 / 5.3 x sin(slope) along facing, sign from downhill; F1: limit=48, above only; F11: refused step keeps stored speed; F12 slide state: starts at 38 / 20 / 10 deg, muted when feet are 40-100 u under water; F5: facing 11.25 deg per tick; W1: slope above 40.3 / 24.0 / 12.0 deg",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Pedro spot",
+  "game": "Super Mario 64",
+  "forms": [
+   "F11",
+   "F4",
+   "F1",
+   "W1",
+   "H1"
+  ],
+  "values": "F11: step refused if gap at its end <= 160 u; sideways share=0, height still snaps, counts as landing, stored speed kept; plus the long jump F4 and F1; W1: a pocket that low; H1: press every 2nd tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Parallel universes",
+  "game": "Super Mario 64",
+  "forms": [
+   "F13",
+   "F11"
+  ],
+  "values": "F13 grid: position, copy=floor and ceiling lookup only, step=1 u toward zero, range=65,536 u, beyond=wrap; walls, water and moving floors not wrapped; 4 substeps; F11: no floor refuses the step, stored speed kept. Suggested wrap in our game: about 4,000 u",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall kick, first tick and later",
+  "game": "Super Mario 64",
+  "forms": [
+   "F5",
+   "F4",
+   "F12"
+  ],
+  "values": "F5 on contact (speed > 16, wall within 45 deg of facing): facing mirrored in wall normal, speed kept; F4 on jump press, late window=5 ticks: up set 62, facing raise to 24; F12: from tick 2 a knockback state sets speed to -16 or -8, so only tick 1 keeps your speed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall kick",
+  "game": "Super Mario Sunshine",
+  "forms": [
+   "F12",
+   "F4"
+  ],
+  "values": "F12 wall slide: entered at speed 16-50; F4 on jump press, any tick of the slide: facing set 24, up set 62; incoming speed not read",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall kick",
+  "game": "Super Mario Odyssey",
+  "forms": [
+   "F4",
+   "F12"
+  ],
+  "values": "F4: set 8.6 along wall normal, up 23 (u per tick, 60 Hz, code defaults); F12: stick ignored for 25 ticks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Dive and rollout",
+  "game": "Super Mario 64",
+  "forms": [
+   "F4",
+   "F1"
+  ],
+  "values": "F4 on press: facing +15; from the ground also up set 20 (needs about 29); F1 same event: limit=48, above share=1; rollout F4: up set 30, forward x1, so negative speed is kept too",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Dive",
+  "game": "Super Mario Sunshine",
+  "forms": [
+   "F4",
+   "F1"
+  ],
+  "values": "F4: facing +15; F1: limit=48, above share=1; jump press in the dive slide above 30: facing set 60, up set 20 (code defaults)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Dive",
+  "game": "Super Mario Odyssey",
+  "forms": [
+   "F4",
+   "F3"
+  ],
+  "values": "F4: facing set 20, up add 28 on top of rising speed; F3: gravity 2 per tick (code defaults)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Broad jump",
+  "game": "Super Mario Sunshine",
+  "forms": [
+   "F6",
+   "F4",
+   "F1"
+  ],
+  "values": "F6 dash timer: fills while running at 32, full after 120 ticks, then F4 each tick: facing set 60; F4 on jump press if speed > 59: facing set 80, up set 30; F1: limit=80, move only; the landing keeps the dash flag, so it repeats (code defaults, shipped values unknown)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Superswim",
+  "game": "The Legend of Zelda: The Wind Waker",
+  "forms": [
+   "F5",
+   "F3",
+   "F1",
+   "F2",
+   "F6",
+   "F11",
+   "H1"
+  ],
+  "values": "F5: turns facing only, snapBeyond=135 deg, else gap/17 per tick held to 6.6-27.5 deg; F3: 3 x stick x cos(new facing, facing before the turn) per tick; F1: limit=18 x stick^2, above only; F2 stick released: 2% per tick, min 0.5, max 2; moveFactor=(0.6 + 0.4|cos(phase)|)/(1 + 0.35 x air used), its animation part written into speed on release; F6 air: 900 ticks, drains only if floor >= 175 u deep; H1: flip the stick each tick; 30 Hz",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Superslide",
+  "game": "Ocarina of Time",
+  "forms": [
+   "F12",
+   "F4",
+   "F2",
+   "H1"
+  ],
+  "values": "F12 'put away' state: mutes F1, F2 and F3, lasts while shield is held; F4 on blast hitting the shield: facing set -18; F12 recoil state (F2 base 8 per tick) is refused while the invulnerability timer is negative; moveFactor=1.5; 20 Hz; H1: roll, grab, take the hit, hold shield",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "ESS turning",
+  "game": "Ocarina of Time, Majora's Mask",
+  "forms": [
+   "F12",
+   "F5",
+   "H1"
+  ],
+  "values": "F12 turn-in-place state: entered if stick < 20 and more than 4.4 deg to turn, ends when the turn ends, mutes F1, F2 and F3; F5: facing only, 9.89 deg per tick (4.94 in water); one idle tick costs 8; H1: hold a slight tilt",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Bomb hover",
+  "game": "Ocarina of Time, Majora's Mask",
+  "forms": [
+   "F12",
+   "F15",
+   "F14",
+   "F4",
+   "W1"
+  ],
+  "values": "F12 shield-recoil state: entered by a blocked hit in the air, countsAsGrounded=always; F15 every tick after the ground check, if in the air and the sword flag is on: position = own position 1 tick ago, sideways speed 0; F14: sword flag kept=1 through an interrupted swing; F4 new flip: up 5.8, gravity 1 per tick; W1 blast: radius 80 growing 8 per tick, 10 ticks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Item sliding",
+  "game": "The Wind Waker HD",
+  "forms": [
+   "F2",
+   "H1"
+  ],
+  "values": "F2 per tick: linear=-0.2 (feeds speed), base=9 toward 0; with negative speed and a tilted stick base=6 x stick, so break-even drops from 45 to 30 x stick; no limit; H1: slight tilt against the motion, let go past -45",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Bullet-time bounce",
+  "game": "Breath of the Wild",
+  "forms": [
+   "F13",
+   "F9",
+   "F14"
+  ],
+  "values": "F13: body time scale=0.05, recovers by about doubling each tick (0.05 to 1 in 5 ticks); F9 on contact with a body moved by target position: speed = its step / (scale x dt), so x20, along the contact normal, no cap; F14: velocity kept=1 when slow time ends. Roughly x20 is documented, the cause is a model",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Freeze and store",
+  "game": "Breath of the Wild (Stasis)",
+  "forms": [
+   "F13",
+   "F6"
+  ],
+  "values": "F13 on the target: time scale=0, gravity 0, mass x1000 (or x20); F6: fill=impulse of each hit while frozen, leak 0, max unknown (model: none), pay on timer end: add store / mass along the hit direction; old velocity given back only if asked for. Link to Stasis is a model",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Zigzag",
+  "game": "Crash Bandicoot",
+  "forms": [
+   "F3",
+   "F1",
+   "F5",
+   "F11",
+   "H1"
+  ],
+  "values": "F3: 2.083 limits per s x cos(stick, facing); F1: limit=1 (walk speed), above only; F5: facing 11.16 deg per 1/30 s in air (337.5 deg/s), instant on ground, stopBeyond=90 deg; moveFactor=1.277 while two direction keys are held, after the limit; H1: alternate the two forward diagonals every 1-3 ticks in air",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Zip-zag",
+  "game": "Crash Bandicoot",
+  "forms": [
+   "F3",
+   "F1",
+   "F5",
+   "H1"
+  ],
+  "values": "exactly the zigzag row, other hands: H1: point about 174 deg away from facing every tick, so F3 is negative and F1 has no lower side; F1 with no key held: limit=0, below share=1, which wipes the charge",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Cruise boost",
+  "game": "SpongeBob: Battle for Bikini Bottom",
+  "forms": [
+   "F11",
+   "F3",
+   "F12",
+   "F1",
+   "H1"
+  ],
+  "values": "F11 on entering the bowl state: stored speed along facing = 1 x distance moved last tick / dt, min 0.1, no max; F3 running: a separate channel of 7 u/s that velocity does not include; F12: the bowl state is replaced, so its exit event is skipped; F1 while falling: limit=18.9 u/s, move only; H1: both buttons on one tick, repeat. Partly decompiled",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Hyper jump",
+  "game": "SpongeBob: Battle for Bikini Bottom",
+  "forms": [
+   "F4"
+  ],
+  "values": "F4 on jump: up add share x (horizontal speed above walk speed); share unknown (model: 0.5), horizontal cost unknown (model: the part that was used). Only 'speed becomes height above walk speed' is documented",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Kick with cooldown reset",
+  "game": "Sonic Heroes",
+  "forms": [
+   "F4",
+   "F14",
+   "H1"
+  ],
+  "values": "F4 kick: facing add unknown (model: 1 per tick unit), cooldown=32 ticks at 60 Hz, cleared by event=character swapped; light dash F4: set 15; F14: speed kept=1 through the swap; H1: kick, swap, swap back",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Spindash re-charge",
+  "game": "Sonic Adventure DX",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 on press, also while rolling: start=max(2.0, 1 x current speed); fill 0.4 per tick and max 10 (from fan re-creations); pay on release: set along facing; H1: start the next charge before the roll slows",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Bullet jump",
+  "game": "Warframe",
+  "forms": [
+   "F4",
+   "F3"
+  ],
+  "values": "F4 on press: set 14.5 m/s along view, plus share of slide speed unknown (model: 0.5); uses=1, refilled by ground or wall latch; F3 aim glide: gravity x unknown (model: 0.2) for up to 3 s",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Dash",
+  "game": "Celeste",
+  "forms": [
+   "F12",
+   "F13",
+   "F4"
+  ],
+  "values": "F12 dash state: 0.15 s, mutes gravity, friction and run limit; F13: freeze 0.05 s first; F4 on start: set 240 px/s along stick snapped to 8 directions, x raise only if you were faster that way; F4 on end, if the saved dash direction is not downward: set 160 along it, then up x0.75; uses=1, refill on ground after 0.1 s, cooldown 0.2 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Dash",
+  "game": "Hollow Knight",
+  "forms": [
+   "F12",
+   "F4",
+   "F1"
+  ],
+  "values": "F12: 0.25 s, gravity off; F4 every tick: set 20 along facing; uses=1 per jump, cooldown 0.6 s; F1 otherwise: measure=right, limit=8.3 x stick, both sides share=1 per tick, so nothing carries over; 50 Hz",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Super",
+  "game": "Celeste",
+  "forms": [
+   "F4",
+   "F9"
+  ],
+  "values": "F4 on jump press in a dash state, late window=0.1 s after ground: set 260 px/s along facing, up set 105, held up to 0.2 s; F9: lift share=1 added",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Hyper",
+  "game": "Celeste",
+  "forms": [
+   "F4",
+   "F9"
+  ],
+  "values": "the super row, then F4 if the hull is ducked: facing x1.25, up x0.5, after the lift is added",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Ultra and delayed ultra",
+  "game": "Celeste",
+  "forms": [
+   "F14",
+   "F4",
+   "F3"
+  ],
+  "values": "F14: the down-diagonal dash direction is kept=1 after the dash, a jump, wall jump or climb; ends=used once or new dash; F4 on landing by contact while falling: x x1.2, vertical 0, uses it up; F3: speed above 90 px/s falls by 260 px/s^2 in air; no limit. Delayed = land later",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Grounded ultra",
+  "game": "Celeste",
+  "forms": [
+   "F4",
+   "F12",
+   "H1"
+  ],
+  "values": "ultra F4 (x1.2) and hyper F4 (set 260, x1.25) each loop: 325 to 390 px/s; bounded, because hyper sets speed instead of multiplying it; H1: jump out of the dash each time",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wallbounce",
+  "game": "Celeste",
+  "forms": [
+   "F4",
+   "F9",
+   "F12"
+  ],
+  "values": "F4 on jump press in an upward dash with a wall within 3 px (about 5 in the released game): set 170 along wall normal, up 160, held up to 0.25 s; F9: lift added; F12: stick ignored 0.16 s if a direction was held",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Corner boost",
+  "game": "Celeste",
+  "forms": [
+   "F6",
+   "F4",
+   "H1"
+  ],
+  "values": "F6 on wall contact: copy 1 x lost sideways speed, keep first, lifetime 0.06 s, emptied by opposite speed; pay on contact end: set; F4 climb jump: +40 along stick; H1: climb jump within 3 px before the wall, so the +40 is stored too",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Lift boost",
+  "game": "Celeste",
+  "forms": [
+   "F9"
+  ],
+  "values": "F9 on jump, dash start and wall release: share sideways=1 (cap 250 px/s), up=1 (cap 130), down=0; memory=10 ticks, not used up; walking off a rising platform: up set, not added",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Platform jump",
+  "game": "Super Mario Galaxy",
+  "forms": [
+   "F9",
+   "F1"
+  ],
+  "values": "F9 on jump: share by facing angle (1.00 aligned, 0.65 at 45 deg, 0.15 from 90 deg), down=0, memory 0; F1 air: measure=horizontal speed, limit=32 per tick, above share=1; no limit on the upward part",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Slope physics",
+  "game": "Sonic the Hedgehog (1991; numbers from Sonic 2 code)",
+  "forms": [
+   "F3",
+   "F2",
+   "F5",
+   "F4",
+   "F1",
+   "F12"
+  ],
+  "values": "px per tick, 60 Hz. F3 downhill x sin(slope): run 0.125, roll 0.3125 down, 0.078125 up; F3 stick: 0.047 up to 6; F2 roll: base 0.0234; F5 landing: fall speed turned along the slope by projection; F4 jump: 6.5 along surface normal; F1 roll: limit=16, move only; F12 slip: below 2.5 on steep ground speed 0, stick off 30 ticks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Direction-held air limit",
+  "game": "Sonic the Hedgehog (1991; numbers from Sonic 2 code)",
+  "forms": [
+   "F1",
+   "F2"
+  ],
+  "values": "F1 air: measure=stick, apply=stick, limit=6 px per tick, above share=1, only while a direction is held and not after a jump out of a roll; F2: linear 1/32 per tick while rising slower than 4; H1: let go of the stick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Spindash",
+  "game": "Sonic the Hedgehog 2",
+  "forms": [
+   "F6",
+   "F13"
+  ],
+  "values": "F6: +2 per press, leak 1/32 per tick, max 8; pay on releasing down: set 8 + 0.5 x store along facing; F13 grid on the store at pay-out: step=1, round down; then the roll row of Slope physics",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Drop dash",
+  "game": "Sonic Mania",
+  "forms": [
+   "F6",
+   "F4"
+  ],
+  "values": "F6: fills while jump is held in air, full at 22 ticks; F4 on land if full: set 8 + 0.25 x ground speed, max 12; if moving against facing: 8 + 0.5 x speed on slopes, 8 on flat; super form 12, max 13",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Shinespark",
+  "game": "Super Metroid",
+  "forms": [
+   "F6",
+   "F12",
+   "F4",
+   "F3",
+   "F1"
+  ],
+  "values": "F6 stage: +1 at ticks 25, 50, 70, 85 of a dash run, 4 = boosted; crouching stores one spark for 180 ticks; F12: 30 ticks windup, then gravity and stick off; F4: set 8 px per tick along one of 5 directions; F3: 0.109 per tick^2 sideways, faster upward; F1: limit=15; energy -1 per tick, ends on contact or below 30",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Mockball",
+  "game": "Super Metroid",
+  "forms": [
+   "F6",
+   "F1",
+   "F12",
+   "F14"
+  ],
+  "values": "F6 extra speed: +0.0625 px per tick, only running with dash held, max 2 (7 with Speed Booster); F1: limit = pose base + extra, base 2.75 running, 3.25 ball; F12: standing or crouching sets extra 0; F14: extra kept=1 when a ball made in air lands with forward held",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backwards take-off",
+  "game": "Super Mario Bros.",
+  "forms": [
+   "F3",
+   "F5",
+   "F1",
+   "H1"
+  ],
+  "values": "F3: x2 while facing differs from motion (0.0371 px per tick^2 walking, 0.0557 running, before x2); F5: facing turn=0 in air; F1 air: limit=1.5 px per tick if below 1.56 at take-off, else 2.5; H1: jump facing backwards, land, jump again to reach 2.5",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall ejection",
+  "game": "Sonic the Hedgehog 2",
+  "forms": [
+   "F8",
+   "F4",
+   "H1"
+  ],
+  "values": "F8 on ground: depth measured 1 tick ahead, share=1 per tick (1 px deep = 1 px per tick), along wall normal, writes velocity; F4: stored ground speed set 0, so the push is lost next tick unless in air; H1: jump on the next tick (this step is a reading of the call order, not tested)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall ejection and wall jump",
+  "game": "Super Mario Bros.",
+  "forms": [
+   "F8",
+   "F10"
+  ],
+  "values": "F8: constant 1 px per tick, writes position, against the stick; the first side probe that answers wins; F10: contactDepth about 4 px (model), a foot that deep into a block's top counts as ground",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wall ejection",
+  "game": "Super Mario Bros. 3",
+  "forms": [
+   "F8",
+   "F4"
+  ],
+  "values": "F8: constant 1 px per tick, writes position, away from the tile's centre; F4: speed set 0 only if it opposes the push",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wavedash",
+  "game": "Super Smash Bros. Melee",
+  "forms": [
+   "F4",
+   "F2",
+   "F12",
+   "H1"
+  ],
+  "values": "F4 on air dodge: set 3.1 u per tick along stick; F2 air: linear 0.1 per tick for 29 ticks, gravity off; on land: sideways x1, vertical 0; F12 landing state: 10 ticks; F2 ground: base about 0.08 per tick, differs per character (model), x2 above walk speed; H1: aim about 17 deg below level",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Wavedash",
+  "game": "Celeste",
+  "forms": [
+   "F4",
+   "F12",
+   "H1"
+  ],
+  "values": "dash row aimed down-diagonal; on landing: x x1.2, hull ducked; jump press then runs the hyper row; ground refills the dash 0.1 s after its start; H1: dash down-diagonal, jump once refilled",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Coyote time",
+  "game": "Celeste, Hollow Knight",
+  "forms": [
+   "F4"
+  ],
+  "values": "window 'late' on 'ground left' for the jump rule: Celeste 0.1 s (6 ticks, 5 usable), Hollow Knight 2 ticks at 50 Hz; neutral 0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Jump buffer",
+  "game": "Celeste, Hollow Knight, Quake 3, Source",
+  "forms": [
+   "F4"
+  ],
+  "values": "window 'early' on the jump press: Celeste 5 ticks at 60 Hz; Hollow Knight 2 ticks (landing 5, double jump 10) at 50 Hz; Quake 3 and QuakeWorld server unlimited while held after an air press; Source and Half-Life 0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Mega jump",
+  "game": "GTA 3",
+  "forms": [
+   "F14",
+   "F13",
+   "F4",
+   "H1"
+  ],
+  "values": "F13 grid on the jump animation weight's saved copy: 0-2 stored as one byte, x127.5, round down; F14 on replay restore: kept share=127.5 (never divided back); F4: jump velocity change x weight; H1: start a replay while the jump animation blends in. The link from weight to velocity is reported in a chat quote, not shown in code",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Mega jump, fixed",
+  "game": "GTA: Vice City",
+  "forms": [
+   "F14",
+   "F13"
+  ],
+  "values": "same row with kept share=1 (the byte is divided by 127.5 again)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Horse tilt",
+  "game": "Skyrim",
+  "forms": [
+   "F14",
+   "F12",
+   "H1"
+  ],
+  "values": "F14: velocity kept=1 through loading a second save made on foot; ends=first-person view or power attack; F12 after the load: friction and limits muted; speed unknown (model A: throw speed; model B: distance from saved spot to horse / T, T unknown); H1: load in the moment you are thrown",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Ghost tilt",
+  "game": "Skyrim",
+  "forms": [
+   "F14",
+   "F12"
+  ],
+  "values": "horse tilt row, and F14 also keeps two flags of the thrown state: gravity x0 and solid=off, until the same ending events. Cause unknown (model); seen only in a video",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Stacked speed buffs",
+  "game": "Oblivion",
+  "forms": [
+   "F14",
+   "F1"
+  ],
+  "values": "F14 Speed stat: +60 per drink for 20 s, two separate pools of 4 (world, inventory menu) = +480; F1 run: limit = (90 + 0.4 x Speed) x (3 + Athletics/100), so 520 becomes 1288 u/s at Speed 100, Athletics 100",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Stacked speed buffs",
+  "game": "Morrowind (OpenMW rules)",
+  "forms": [
+   "F14",
+   "F1",
+   "F4",
+   "F13"
+  ],
+  "values": "F14: copies unlimited, no stat maximum; F1 run: limit = (100 + Speed) x (1.75 + 0.01 x Athletics), unencumbered; F4 jump: height grows with Acrobatics^4 term; F1 fall: limit=4005.5 u/s; wall pass: F13 end-point test, 1 substep, once step > wall + body (model; OpenMW itself sweeps)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Lost bonus removal",
+  "game": "Morrowind 1.0",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14: item bonus, addCount=1, removeCount=0 when swapped quickly with another item in the same slot; copies unlimited, so base + n x bonus; swap window unknown (model: 0.1 s)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Doubled bonus, speed cripple",
+  "game": "Fallout: New Vegas",
+  "forms": [
+   "F14",
+   "H1"
+  ],
+  "values": "F14: leg penalty of about -0.5 x base speed, removeCount=2 when a load falls between penalty and healing, so +0.5 remains; copies max=1; ends=legs crippled again, exit or main menu",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Doubled bonus on load",
+  "game": "Skyrim (characters other than the player)",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14: perk bonus, addCount=2 on load, removeCount=1, so one copy stays; fixed by a mod whose code was read",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Stale speed after a stat change",
+  "game": "Skyrim",
+  "forms": [
+   "F1",
+   "F14"
+  ],
+  "values": "F1 run limit reads SpeedMult with age=copy, refreshed only when carried weight or carry capacity changes; H1: gain a speed buff, refresh, let it run out without refreshing (the last step is a model)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "State kept over load",
+  "game": "Half-Life 2 (2013 single-player code)",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14 through load: velocity kept=1, base velocity kept=1 (turned into real velocity on the next tick), stuck state kept",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "State kept over load",
+  "game": "Morrowind (OpenMW)",
+  "forms": [
+   "F14",
+   "F6"
+  ],
+  "values": "F14 through load: velocity kept=0, F6 fall-height store kept=1, so a mid-air load stops the fall but keeps its damage distance",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Animation-locked dash (reload dash)",
+  "game": "Fallout: New Vegas",
+  "forms": [
+   "F12",
+   "F14",
+   "F3",
+   "H1"
+  ],
+  "values": "F12 reload state: its last part forces a move; unequipping replaces the state and its exit event is skipped; F14: extra speed kept=1 for the rest of the animation, about 1 s, only on the ground with a move key held; re-aimed along the stick every tick; extra unknown (model: 600 u/s)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Infinite dash and flight",
+  "game": "Fallout: New Vegas",
+  "forms": [
+   "F12",
+   "F14",
+   "H1"
+  ],
+  "values": "reload dash row with no time limit; ends=stop, fall state or weapon swap; F14 through load: the animation state is kept and fall speed kept=0; H1: quicksave and quickload before the fall state starts",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Number overflow (speed sign flip)",
+  "game": "Quake 2",
+  "forms": [
+   "F13"
+  ],
+  "values": "F13 grid: velocity per axis, copy=saved between ticks, step=1/8 u/s toward zero, range=-4096 to 4095.875 u/s, beyond=wrap; no speed clamp for walking players. 4096 gives -4096, 5000 gives -3192. Not seen in the running game",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Slow-fall tapping",
+  "game": "Morrowind (OpenMW rules)",
+  "forms": [
+   "F2",
+   "F6",
+   "H1"
+  ],
+  "values": "F2 in air while the effect is on: linear 0.005 x magnitude per tick, whatever the tick length, on sideways speed and on falling speed; F6 fall-height store: set 0 every tick; H1: switch it on only just before landing, which avoids the range loss (model)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Frame-rate physics: jump and strafe",
+  "game": "Quake 3",
+  "forms": [
+   "F13",
+   "F1"
+  ],
+  "values": "F13: dt in whole ms, velocity grid=1 u/s, nearest, at the end of the tick; position moves by the mean of old and new vertical speed; gravity 800. Apex 48.5 u at 125 fps, 54.6 at 333, 36.5 at 1000; F1 air step of 0.32 rounds away at 1000 fps",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Frame-rate physics: slowed time",
+  "game": "Half-Life (older engine builds)",
+  "forms": [
+   "F13"
+  ],
+  "values": "F13: dt used = elapsed rounded down to 1 ms, the rest is lost; 72 fps runs at 0.936 speed",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Frame-rate physics: speed-up",
+  "game": "Fallout 4",
+  "forms": [
+   "F13"
+  ],
+  "values": "F13: dt used never below about 8 ms (1/125 s), so speed = fps/125 above 125 fps: 1.10, 1.34, 1.60 against 1.10, 1.36, 1.58 measured at 137, 168, 200 fps; the 8 ms is inferred from those timings",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Frame-rate physics: slow swimming",
+  "game": "GTA San Andreas",
+  "forms": [
+   "F2",
+   "F3"
+  ],
+  "values": "F3 stroke: push x elapsed dt; F2 water: fixed share per tick instead of per second, so steady speed falls about as 1/fps; share unknown (model: 0.05). One published pair of timings: 28.8 s at 25 fps, 33.9 s at 30 fps",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Frame-rate physics: landing lock",
+  "game": "Quake 2",
+  "forms": [
+   "F13",
+   "F12"
+  ],
+  "values": "F12 landing lock: 18 units after a fall above 200 u/s, 25 above 400, jump muted; F13 on this timer: units of 8 ms, at least 1 per command; so 18 ms at 1000 fps, 144 ms at 125, 270 ms at 67",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Overflow hop",
+  "game": "New (person); same row: Overspeed hop (car), Lift cap (platformer)",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 on landing by contact, after the clip: measure=horizontal speed, apply=surface normal, pays out +1 x excess above limit=320 u/s, below 0. Car: total speed before impact, limit=30 m/s. Platformer: limit=8 m/s",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Ghost surf",
+  "game": "New",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1 in air: measure and apply=last surface normal, age=copy from contact end, lifetime 0.8 s; limit=0, below share=1, above 0",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Crab hop",
+  "game": "New",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 on jump: measure=wish, apply=view, limit=30 u/s, above share=1 (no maximum step), below 0; H1: look about 32 deg off sideways, away from your motion, hold the strafe key pointing along it. My re-run from 320: 492, 771, 1223, 1953; the earlier 432, 590, 813, 1129 fits looking exactly sideways",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Beacon spiral",
+  "game": "New",
+  "forms": [
+   "F4",
+   "F1",
+   "H1"
+  ],
+  "values": "F4 on jump: x1.2 along velocity; F1: measure and apply=toward a point, limit=10 m/s, above share=1, below 0; H1: aim off by angle a, which allows 10/cos(a)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Bank shot",
+  "game": "New",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 on contact: copy 0.8 x speed lost into the surface, replace, lifetime 0.5 s; pay on contact with a different surface: add along its normal",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Pressure launch",
+  "game": "New",
+  "forms": [
+   "F8",
+   "F11",
+   "F6",
+   "F7",
+   "H1"
+  ],
+  "values": "F8: two walls push with share 0.2 per tick; F11 while stuck: stored speed kept, checked every 0.2 s; F6: fill=every rocket (F7), hop (F4) and wind (F3), leak 0.2 per s, max 60 m/s; pay when free: along view. All numbers model",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Echo strafe",
+  "game": "New",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 in air: measure=wish 0.2 s ago, apply=wish now, limit=30 u/s, below step=300 x dt, above 0; H1: sideways 0.2 s, forward 0.2 s, repeat. My re-run gained about 1,197 u/s in 8 s at 0.2 s, 374 at 0.3 s, 6 without the delay",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Coil landing",
+  "game": "New",
+  "forms": [
+   "F2",
+   "F6",
+   "H1"
+  ],
+  "values": "F2 ground: linear 4 per s; F6: fill=1 x speed lost to it, leak 8 per s; pay on jump: add 2.5 x store along facing; H1: stay down about 0.09 s (best 1.23x)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Late bill",
+  "game": "New",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 when speed crosses 8 m/s: copy the part above it with its direction; pay 0.5 s later: add -1 x along the saved direction; H1: turn round before it arrives (12, 16, 24, 40, 72 m/s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Radius pump",
+  "game": "New",
+  "forms": [
+   "B1",
+   "F14",
+   "F2",
+   "H1"
+  ],
+  "values": "B1: solid ball, radius 1 or R (2 to 6); F14: spin rate kept=1 through the size swap; F2: rolling grip relative to the ground at the contact point; H1: grow in air, land, shrink in air, land; one cycle = (5+2R)(5+2/R)/49",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Aimed ejection",
+  "game": "New",
+  "forms": [
+   "F8",
+   "F11"
+  ],
+  "values": "F8: share 0.3 to 0.6 of depth per tick, apply=view, damping 0, max 30 m/s per tick, writes velocity; F11: no clip, stored speed kept",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Skewed terminal fall",
+  "game": "New",
+  "forms": [
+   "F1"
+  ],
+  "values": "F1: measure=up, limit=-600 u/s, below share=1, apply=up + tan(35 deg) x facing, above 0",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Nose-drag spiral",
+  "game": "New (car)",
+  "forms": [
+   "F2",
+   "H1"
+  ],
+  "values": "F2: quadratic 0.01 per m, along facing instead of velocity, fades out beyond 120 deg of slip; total speed limit; H1: hold the nose 95 to 110 deg off the motion",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Speed terraces",
+  "game": "New (car)",
+  "forms": [
+   "F13",
+   "F4",
+   "F2"
+  ],
+  "values": "F13: 10 ms tick, substeps = 1 per 0.3 m travelled; F4 each substep: +0.135 m/s along facing; F2 once per tick: linear 0.5 per s. Steady speeds 27, 54, 81 ... 270 m/s",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Slow-field charging",
+  "game": "New",
+  "forms": [
+   "F13",
+   "F6",
+   "W1"
+  ],
+  "values": "W1 zone of 20 m: F13 body time scale=0.5; F6 fill on the world clock: 10 m/s per s held; pay on leaving: add along facing",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Spill cap",
+  "game": "New",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1: measure=view, limit=8 m/s, above share=3 per s, apply=sideways of view (left, so the correction pushes right), below 0; H1: look 20 to 37 deg to one side, wider when faster",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Plunge pump",
+  "game": "New",
+  "forms": [
+   "F4",
+   "F1",
+   "F5",
+   "H1"
+  ],
+  "values": "F4 on air jump press: vertical x1.5 (signed), cooldown 0.2 s; F1: measure=up, above only, limit unknown (model: jump speed); F5 on touching a ramp: fall speed turned along it; H1: press while falling",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Backfall drive",
+  "game": "New",
+  "forms": [
+   "F1",
+   "H1"
+  ],
+  "values": "F1 in air: measure=down, limit=20 m/s, above share=3 per s, apply=view, below 0; gravity 20 m/s^2; H1: look back and slightly down",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "platformers",
+  "name": "Echo straddle",
+  "game": "New",
+  "forms": [
+   "F9",
+   "F10",
+   "H1"
+  ],
+  "values": "F9: source=own velocity 0.5 s ago, share=0.25, subtracted on landing, added on jump; F10: walls bounce with speed kept; H1: be on the ground when your echo turns round",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Drift (handbrake car)",
+  "game": "generic car",
+  "forms": [
+   "B1",
+   "F1",
+   "F2"
+  ],
+  "values": "F1 side grip per axle: measure=apply=wheel side, limit 0, both sides, stiffness 5/rad, max step 1.0*load*dt; shared grip budget 1; load transfer 1; handbrake rear grip x0.4; F2 12.8*v + 0.4257*v^2 (N)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Drift (Stadium car)",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "B1",
+   "F1",
+   "F12"
+  ],
+  "values": "F1 side grip: limit 0, asked 20*side speed, max 80/75/67/60/55 m/s^2 at 0-100/200/300/400/500 km/h; dirt x0.25, grass x0.15; shared budget 0; brake over its cap sets state slipping",
+  "basis": "source-code",
+  "gap": "grip while slipping unknown (model: x0.5)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Donut tyre (base row)",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F8",
+   "F1",
+   "F12",
+   "F13",
+   "F14"
+  ],
+  "values": "F8 law=product, base v_t^2/r, k=1/m, c=0.2 s/m, rest 5.27 m, target frozen at entry sideways of velocity on steer side, no max; F1 speed along circle limit 8.33 m/s, rate 2/s; enter: gas, brake >0.1, steer, nose speed 3 to 20.83 m/s, ground normal y>=0.75; cancel: body hit, wheel hit >=45 deg sideways, normal turned >0.35 rad, steer flip; F14 grip x0.01 for 500 ms, back in 150 ms; F13 100 Hz, 0.3 m per substep",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Bug slide",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F8",
+   "H1"
+  ],
+  "values": "donut tyre row, no hit; H1 hold slip 75.5 to 87.9 deg at 300 km/h. My run: 300 -> 298.6, 400 -> 400.4 km/h per pull",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Uberbug",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F8",
+   "F10",
+   "H1"
+  ],
+  "values": "donut tyre row + F10 wheel hit b=0.2 per contact, not merged, in the substep between entry and pull; H1 window 1 substep (3.3 ms at 324 km/h). Pull grows x7 / x55 / x121 at 10 / 20 / 24 m/s outward",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Nosebug",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F8",
+   "B1",
+   "H1"
+  ],
+  "values": "donut tyre row with facing pitched 83 to 88 deg down, so nose speed stays in the gate; pull every 2nd substep; break-even about 391, dead zone 432 to 440 km/h follow from F13",
+  "basis": "source-code",
+  "gap": "what balances the car on its nose is unknown (model: balance assist 0 to 1)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Nose slide / noseboost",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F8",
+   "F3",
+   "H1"
+  ],
+  "values": "nosebug row + F3 facing-flat 2.0 m/s^2 from squashed front suspension; H1 steer flips almost every tick, gas about 96 %, brake about 51 %",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Sunrise-style uber slide",
+  "game": "TrackMania Sunrise / United (Island, Coast, Bay)",
+  "forms": [
+   "F8",
+   "B1",
+   "C1"
+  ],
+  "values": "donut tyre row; gravity ground/air Island 25/40, Coast 20/17.5, Bay 30/30 m/s^2; C1 steer change per tick 0.1 / instant / 0.2",
+  "basis": "model",
+  "gap": "body values are from code; the pull law on these cars is unproven"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Speedslide",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F3"
+  ],
+  "values": "F3 facing: s*10 + (1-s)*curve(speed) m/s^2; curve 16/11/7/5.5/1 below 101/201/401/801/above km/h; s = clamp(over-limit ratio of side grip / 1, 0, 1)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Speedslide",
+  "game": "Trackmania 2020",
+  "forms": [
+   "F3"
+  ],
+  "values": "same row, ratio divided by a target; off on ice-type ground or low grip; target unknown (model: 1)",
+  "basis": "model",
+  "gap": "numbers sit in the game's data files"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wall bang",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F10",
+   "F2",
+   "F13"
+  ],
+  "values": "F10 b=0.5 body or steep wheel, 0.2 wheel (only when suspension is out of travel); tangential cut up to 0.8x the normal part, metal 0.4; F2 base 48 m/s^2 from 200, 70 from 400 km/h for 0.5 s after a steep wheel hit; F13 one impulse raising v^2 by >10000 resets v to 0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wall hit penalty",
+  "game": "Trackmania 2020",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14 drive x curve(speed) after a hit; time from impact, re-trigger=add up to a cap; time and factor unknown (model: 0.5 s cap, x0.5)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Seam boost",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10 contacts not merged, each b=0.2: total cut 1-0.8^n; n=11 measured +5.4 m/s up at 249 km/h",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wiggle (grass, dirt, plastic)",
+  "game": "Trackmania 2020 / Forever",
+  "forms": [
+   "F3",
+   "H1"
+  ],
+  "values": "speedslide row; H1 alternate slip side, above about 200 km/h",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wiggle (ice, water)",
+  "game": "Trackmania 2020",
+  "forms": [
+   "F3",
+   "H1"
+  ],
+  "values": "F3 3 m/s^2 along velocity while slip is 3 to 12 deg; H1 flip every 0.25 s",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Bobsleigh",
+  "game": "Trackmania 2020 (before Oct 2022)",
+  "forms": [
+   "F3",
+   "F1"
+  ],
+  "values": "F3 along velocity 2 m/s^2 * max(0, 1-|steer-0.375|/0.1) on banked ice; side grip 0",
+  "basis": "model",
+  "gap": "only steer 35 to 40 % is documented"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wall dash",
+  "game": "Kirby Air Ride",
+  "forms": [
+   "F10",
+   "F3",
+   "F1"
+  ],
+  "values": "wall touch AND spin AND charge: F10 b=1, F3 60 m/s^2 along the wall, F1 total speed above 201 km/h limited; window 0.5 s; entry about 45 deg",
+  "basis": "model",
+  "gap": "strength unknown; 201 is only the display maximum"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wheel-on-wall climb",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F10"
+  ],
+  "values": "F10 slope test reads only the car's left-right axis, limit 0.707, so a wall ahead counts as ground for drive and grip",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wheel-on-wall drive",
+  "game": "Rocket League (RocketSim)",
+  "forms": [
+   "F3",
+   "F10"
+  ],
+  "values": "F3 toward the touched surface (0.5 + 1-|up.z|)*650 uu/s^2 while wheels touch and the car moves; F10 3 of 4 wheels = landed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ice slide",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "W1",
+   "F1"
+  ],
+  "values": "surface factors: top speed x1, drive x0.1, brake x0, side grip x0",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ice slide (icy tyres)",
+  "game": "Trackmania 2020",
+  "forms": [
+   "F6",
+   "F1"
+  ],
+  "values": "F6 per wheel fills on ice, leaks by ground / air / standing timers, floor = min(iciness, wetness when leaving ice); scales side grip; times unknown (model: fill 1 s, leak 2 s, lowest grip 0.1)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Turbo pads",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "W1",
+   "F3",
+   "F14"
+  ],
+  "values": "F3 facing 5x drive curve for 0.25 s (yellow), 20x for 0.10 s (red) after last touch; x cos(facing, pad arrow); needs a wheel down; re-trigger=replace; roulette x1/x1.5/x2 by phase of a 1 s clock (0-57, 58-85, 86-99 ticks)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Reactor",
+  "game": "Trackmania 2020",
+  "forms": [
+   "F3",
+   "F8",
+   "F2",
+   "F14"
+  ],
+  "values": "F3 body up at each wheel, + or -; F3 facing * (gas-brake); F2 side axis in air; super up adds F8 hover from a ground ray; F14 timer restarts on touch, reset block clears; sizes unknown (model: 40 m/s^2, 6 s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Air control",
+  "game": "TrackMania Nations/United Forever",
+  "forms": [
+   "F1",
+   "F2",
+   "B1"
+  ],
+  "values": "F1 nose-down spin limit 0, share 1 while brake and <30 s since wheel contact; F2 spin loss x3 when steer opposes spin; air gravity 25 m/s^2; F2 3 %/s, plus 1.0+0.30*v without gas",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Reverse-speed glitch",
+  "game": "Big Rigs",
+  "forms": [
+   "F3",
+   "F1",
+   "F4",
+   "F13"
+  ],
+  "values": "F3 facing 5*(1+|v|/20) m/s^2, two reverse keys add; F1 signed facing speed, side=above only, limit 36 m/s; F4 no key: set 0; solids tested at end points only",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Backwards boost",
+  "game": "Burnout (video reading)",
+  "forms": [
+   "F3"
+  ],
+  "values": "F3 reverse min(0.45/s*speed, 17 m/s^2); my fit: 26 to 395 mph in 10.8 s (clip: 11 s)",
+  "basis": "model",
+  "gap": "constants unknown, fitted to two readings"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Snaking",
+  "game": "F-Zero GX",
+  "forms": [
+   "F6",
+   "F3",
+   "H1"
+  ],
+  "values": "GX body row; F6 drain x(1-min(1, slip*sin^2(velocity to thrust angle))), slip 0.4 stock to 2.0 (cap 2.3) at full acceleration, 0 below 10 km/h; thrust axis = facing turned by steer*10+slide*35, max 45 deg; H1 alternate every 15 to 31 frames",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Snaking",
+  "game": "Mario Kart DS",
+  "forms": [
+   "F6",
+   "F14",
+   "F3",
+   "H1"
+  ],
+  "values": "F6 4 counted presses, order away-toward-away-toward, lockout 10 frames, only while drifting on ground; pays F14 limit x1.3, rises at once, returns x0.951 per frame, longer time wins; F3 0x1000 per frame",
+  "basis": "source-code",
+  "gap": "boost frames per kart unknown (model: 20 to 40)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Snaking",
+  "game": "Mario Kart Double Dash",
+  "forms": [
+   "F6",
+   "F14",
+   "H1"
+  ],
+  "values": "F6 2 outward stick reversals; F14 raised limit for 30 frames (light karts); factor unknown (model: x1.2)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Coasting",
+  "game": "F-Zero GX",
+  "forms": [
+   "F6",
+   "H1"
+  ],
+  "values": "F6 drain x(0.05 + 0.95*accelerator); H1 release above about 1100 to 1300 km/h",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Slide-charge release",
+  "game": "F-Zero X",
+  "forms": [
+   "F6",
+   "F3"
+  ],
+  "values": "F6 +1 per frame while side speed >8 units (173 km/h) on ground, max 100, reset below 8; pays out as a factor on F3 while it drains; factor unknown (model: x1.5)",
+  "basis": "source-code",
+  "gap": "factor loads from ROM"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Mini-turbo",
+  "game": "Mario Kart Wii",
+  "forms": [
+   "F6",
+   "F14",
+   "F3"
+  ],
+  "values": "F6 +2 per frame, +3 if stick into turn >0.4, tiers 270 and +300; pays F14 limit x1.2, returns 3 units per frame or at once on a wall hit, longer time wins; F3 3.0 units/frame; frames = vehicle stat, x3 tier 2",
+  "basis": "source-code",
+  "gap": "vehicle stat values unknown (model: 30)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Mushroom, pad, trick boost",
+  "game": "Mario Kart Wii",
+  "forms": [
+   "F14",
+   "F3"
+  ],
+  "values": "mushroom/pad: limit x1.4, at least 115, F3 7.0; trick/zipper: x1.3, F3 6.0; pad 60 frames; tie rule = last in the list wins",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Mini-turbo",
+  "game": "Mario Kart 64",
+  "forms": [
+   "F6",
+   "F3",
+   "F14"
+  ],
+  "values": "F3 bonus toward 580: F14 rises 20 % of the gap per tick for 31 ticks, returns 1 % per tick; left out while a mushroom runs",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Mini-turbo tiers",
+  "game": "Mario Kart 8 Deluxe",
+  "forms": [
+   "F6",
+   "F14"
+  ],
+  "values": "three tiers pay 0.621 / 1.674 / 2.633 s; limit and charge numbers unknown (model: as Mario Kart Wii)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Boost reserve",
+  "game": "Crash Team Racing",
+  "forms": [
+   "F6",
+   "F14"
+  ],
+  "values": "F6 reserve in ms: slide adds by meter, hang time and start +960, super engine raises to at least 120, drains with time; F14 limit base+8*level only while reserve >0, only if higher or reserve empty; above top level any normal boost lowers it",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Immunity carry",
+  "game": "Mario Kart DS",
+  "forms": [
+   "F14"
+  ],
+  "values": "F14 flag 'ignore off-road slowdown' set by item or pad boost, removed only when the shared boost timer reaches 0; a mini-turbo extends that timer (longer wins) but not the flag",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Flip / speedflip",
+  "game": "Rocket League (RocketSim)",
+  "forms": [
+   "F4",
+   "F12",
+   "F2"
+  ],
+  "values": "F4 add 500 uu/s along stick in flat facing frame: forward x1, side x(1+0.9r), against travel x(16/15)(1+1.5r), r=|v_fwd|/2300; F12 0.65 s spin push 260 roll, 224 pitch x(1-|pitch input|); F2 up axis x0.65 per 1/120 s from 0.15 s, to 0.21 s always, to 0.65 s only falling; window 1.25 s after the jump hold ends",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wavedash",
+  "game": "Rocket League (RocketSim)",
+  "forms": [
+   "F4",
+   "F12",
+   "H1"
+  ],
+  "values": "flip row; 3 or more wheels touching ends the state and refills it, the push stays; H1 land within 18 ticks",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Stall",
+  "game": "Rocket League (RocketSim)",
+  "forms": [
+   "F12",
+   "F2",
+   "H1"
+  ],
+  "values": "flip row with stick yaw + roll = 0: push 0, state still runs, F2 up axis x0.65 per tick (falls about 10 to 15 uu/s)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Lift/drag plane",
+  "game": "generic plane",
+  "forms": [
+   "B1",
+   "F3"
+  ],
+  "values": "wing: lift slope 6.28/rad cut by aspect ratio 6, drag 0.03 + CL^2/(pi*0.8*6), wing loading 500 N/m^2; thrust 0.6 g; control spin ~ speed^2 with cap; nose turns into the airflow",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Stall",
+  "game": "generic plane",
+  "forms": [
+   "B1"
+  ],
+  "values": "lift curve bends at 15 deg and blends over 5 to 15 deg into sin(2*angle)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Elytra glide",
+  "game": "Minecraft Java",
+  "forms": [
+   "F3",
+   "F1",
+   "F5",
+   "F2",
+   "F13"
+  ],
+  "values": "20 Hz, in order: F3 up -0.08+0.06*cos^2 p; F1 measure=up, limit 0, side=below, share 0.1*cos^2 p, apply=up+facing; F3 (3.2 up - facing)*0.04*h*sin(pitch up); F5 share 0.1 toward facing, keep nothing; F2 1 % flat, 2 % up. My 400 tick check: equal to 3e-16",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Elytra rocket",
+  "game": "Minecraft Java",
+  "forms": [
+   "F1",
+   "F3"
+  ],
+  "values": "F3 0.1 along look + F1 toward 1.5 blocks/tick along look, share 0.5 (from memory; my run 33.7, documented 33.5 blocks/s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wingsuit",
+  "game": "generic",
+  "forms": [
+   "B1"
+  ],
+  "values": "plane row, thrust 0, area 1.5 m^2, mass 80 kg, lift/drag 2.5, stall 35 deg",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Space flying",
+  "game": "F-Zero GX",
+  "forms": [
+   "F3",
+   "F2",
+   "F6",
+   "B1",
+   "H1"
+  ],
+  "values": "GX body row in air: F3 x clamp(3.4*(0.3+back.n),0,1)^2; gravity along -track normal 0.09*k per frame^2 (k 1.8 to 2), x0.6 with no road below; F2 x(1+forward.n) nose-down; pitch -50 to +60 deg; H1 keep thrust yawed as in snaking",
+  "basis": "source-code",
+  "gap": "not simulated yet"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Hover",
+  "game": "own model",
+  "forms": [
+   "B1",
+   "F8",
+   "F5"
+  ],
+  "values": "4 rays, F8 rest 1.5 m, one-sided, 2 Hz, damping 0.7; F5 1.5/s toward facing, keep nothing",
+  "basis": "model",
+  "gap": "WipEout numbers not used: that repo derives from leaked code"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Wedge",
+  "game": "own model",
+  "forms": [
+   "W1",
+   "F8"
+  ],
+  "values": "two solids closing at 10 to 30 deg, gap from 1.2x to 0.8x hull width; F8 max push-out 0 to unlimited",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Crusher",
+  "game": "own model",
+  "forms": [
+   "W1",
+   "F8"
+  ],
+  "values": "box on a path, speed 1 m/s, mass infinite or finite; F8 share 0.2, dead zone 0.005 m, max 3 to unlimited",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Blocked train",
+  "game": "Half-Life",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "on blocked by a non-rider: F4 set velocity = away from the train's centre * its damage value",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Closing door / gate",
+  "game": "GTA V model",
+  "forms": [
+   "W1",
+   "F8"
+  ],
+  "values": "mass infinite, 1 m/s; F8 separation speed min(0.2*max(0,depth-0.005)/dt, max), max unknown (model: 50 m/s), velocity kept",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Swing set",
+  "game": "GTA IV model",
+  "forms": [
+   "W1",
+   "F8"
+  ],
+  "values": "seat on 2 hard one-sided ropes (F8, reaction 1) + crusher contact row on the seat; car parked in it with all controls released",
+  "basis": "model",
+  "gap": "mass and stiffness unknown"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Tippable scooter",
+  "game": "GTA 6 model",
+  "forms": [
+   "W1",
+   "B1",
+   "F8"
+  ],
+  "values": "small body, 2 wheels, about 100 kg, spin free; F8 max push-out 50 m/s, only if closing speed >10 m/s and depth >0.1 m",
+  "basis": "model",
+  "gap": "no numbers published"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Void",
+  "game": "Half-Life 2 (2013 code, single player)",
+  "forms": [
+   "W1",
+   "F12",
+   "F11"
+  ],
+  "values": "solid everywhere: F11 blocked move zeroes speed each tick (leaves 4.5 u/s of half gravity); F12 stuck test every 0.2 s, once stuck skips the move and keeps speed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Low ceiling",
+  "game": "Super Mario 64 values",
+  "forms": [
+   "W1"
+  ],
+  "values": "headroom above the 160 body: <7.5 u for one-frame hops (up speed 30 in 4 steps); 0 or less blocks the step but keeps speed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Stairs",
+  "game": "Super Mario 64 / Source",
+  "forms": [
+   "W1",
+   "F10"
+  ],
+  "values": "riser 7.5 to 78 u gives a one-frame hop (endless stairs: 25.6 high, 51.2 deep); Source body steps up 18 u",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Portals",
+  "game": "Portal",
+  "forms": [
+   "F15",
+   "F1"
+  ],
+  "values": "F15 to linked opening, turn by relative frame, keep all; exit speed out of a floor portal at least 300 u/s (objects 50), at most 1000",
+  "basis": "source-code",
+  "gap": "the hole in the wall is world code, see needsOwnCode"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Teleporter",
+  "game": "Source / Half-Life / Momentum Mod",
+  "forms": [
+   "F15"
+  ],
+  "values": "Source: keep velocity; Half-Life without landmark: 0; Momentum: per-axis factor then keep, zero, keep only downward, all along exit facing, or landmark offset",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Booster (push trigger)",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "W1",
+   "F4",
+   "F9"
+  ],
+  "values": "set; add; set if lower; add if lower else set; zone velocity; or p*bias curve(0.5) per tick over 1 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Push zone",
+  "game": "Half-Life",
+  "forms": [
+   "W1",
+   "F9"
+  ],
+  "values": "F9 zone velocity 100 (default) as a hidden channel each tick; flat part paid out on leaving x(1+dt/2); up part acts as acceleration, lifts only if already airborne",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Conveyor",
+  "game": "Half-Life / Source",
+  "forms": [
+   "W1",
+   "F9"
+  ],
+  "values": "share 1 of belt velocity: Half-Life pays it on the jump press; Source adds a hidden channel each tick and never stores it while standing",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Moving platform",
+  "game": "Source",
+  "forms": [
+   "W1",
+   "F9"
+  ],
+  "values": "share 1, paid on leaving x(1+dt/2)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Moving platform (lift boost)",
+  "game": "Celeste",
+  "forms": [
+   "W1",
+   "F9",
+   "F14"
+  ],
+  "values": "share 1, limit 250 sideways, 130 up, no downward; added on any jump, dash or wall release; memory 10 frames, not used up",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Moving platform",
+  "game": "Super Mario 64 / Galaxy",
+  "forms": [
+   "W1",
+   "F9"
+  ],
+  "values": "64: position only (x, z, yaw), velocity share 0; Galaxy: platform step added on jump x 0 to 1 by facing, no downward",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Water",
+  "game": "Source / TF2",
+  "forms": [
+   "W1",
+   "F2",
+   "F1",
+   "F3",
+   "F7"
+  ],
+  "values": "F2 friction on total speed; F1 limit 0.8*max speed; sink 60, swim up 100 u/s; TF2: jump held sets up speed 100 each tick, blast push in air x10 instead of x6",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Water (shallow band)",
+  "game": "Super Mario 64",
+  "forms": [
+   "W1",
+   "F12"
+  ],
+  "values": "feet 40 to 100 u below the surface: sliding state never starts; deeper: speed / 4 and swim state",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Water and blasts",
+  "game": "Half-Life / Fortress Forever",
+  "forms": [
+   "W1",
+   "F7",
+   "F2"
+  ],
+  "values": "Half-Life: blast does not cross the surface; Fortress Forever conc x0.5 on entry and every 0.2 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ground surface table",
+  "game": "TrackMania Forever",
+  "forms": [
+   "W1",
+   "F10"
+  ],
+  "values": "top speed/drive/brake/grip: ice 1/.1/0/0, wet grass .1/.5/1/.5, sand .2/.4/1/.5, snow .2/.6/.1/.1, wet road 1/1/.85/.85; first three read from the front-left wheel only, none = road",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Gravity zone",
+  "game": "Momentum Mod / Opposing Force",
+  "forms": [
+   "W1",
+   "F14"
+  ],
+  "values": "gravity x any number incl. 0 and negative, until leaving or kept; Opposing Force displacer x0.6",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Slow-motion zone",
+  "game": "Trackmania 2020",
+  "forms": [
+   "W1",
+   "F13",
+   "F14"
+  ],
+  "values": "time scale multiplied per NEW block with a floor, until reset or checkpoint; factor unknown (model: 0.5, floor 0.1)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Slow motion (bullet time)",
+  "game": "Breath of the Wild",
+  "forms": [
+   "F13",
+   "F9"
+  ],
+  "values": "time scale 1/20 (inferred); chosen contacts use real time and are divided by the scale on exit",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Engine-off, no-brake, no-steer, cruise blocks",
+  "game": "TrackMania / Trackmania 2020",
+  "forms": [
+   "W1",
+   "C1"
+  ],
+  "values": "C1 scale 0 for gas, brake or steer; forced gas 1; cruise gas = 1 if speed < ceil(entry km/h) else 0; until reset block or checkpoint",
+  "basis": "source-code",
+  "gap": "no-grip base value unknown (model: 0.1)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Bounce pad",
+  "game": "own model",
+  "forms": [
+   "W1",
+   "F10",
+   "F4"
+  ],
+  "values": "F10 b=2; F4 raise outward speed to at least 10 m/s",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Cannon",
+  "game": "PEAK model",
+  "forms": [
+   "W1",
+   "F4",
+   "F8"
+  ],
+  "values": "F4 add 25 m/s along barrel per body inside; F8 backpack overlap max 20 m/s; player repeats ragdoll state in flight, F4 +unknown per switch (model: 2 m/s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Tube (hypertube)",
+  "game": "Satisfactory",
+  "forms": [
+   "W1",
+   "F4",
+   "F8",
+   "F3",
+   "F2"
+  ],
+  "values": "entrance F4 x1.189 +1.11 km/h (or x1.203), lock 0.5 s per entrance; inside F8 to path, F1 lowest 3 m/s, F3 1.1 m/s^2, friction 0.05, gravity 15 m/s^2, eject 1 m",
+  "basis": "documented",
+  "gap": "frame-rate dependence has no published rule"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Rope (swing)",
+  "game": "generic",
+  "forms": [
+   "W1",
+   "F8"
+  ],
+  "values": "F8 to anchor, one-sided, hard, rest = length; best release from horizontal 35.3 deg for equal height",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Rope (hook pull)",
+  "game": "Quake II CTF / TF2 / Opposing Force",
+  "forms": [
+   "F1",
+   "F8",
+   "F10"
+  ],
+  "values": "Quake II: velocity along hook set to 650 each tick; TF2: 750 (Agility 950), fades to 0 from 100 to 80 u, release +375 up; Opposing Force: +distance per call, total limit 450",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Rail",
+  "game": "own model",
+  "forms": [
+   "W1",
+   "F8",
+   "F5",
+   "F2"
+  ],
+  "values": "on touch F5 full turn to path, keep speed; F8 hard to nearest path point; F2 0.1/s; leave on jump or end",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Catapult",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "F4 set toward target, aimed for gravity (low or high arc), 450 u/s; optional entry speed -15 % to +30 % and direction",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Jump pad",
+  "game": "Quake 3 / Fortress Forever",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "Quake 3: F4 set, aimed for gravity to the target; Fortress Forever: jump held, once per second, set 768 along view yaw + 512 up",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Shootable booster",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "on shot: F4 add 300 along the piece's axis to the shooter; optional: must stand inside a zone",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Set-speed zone",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "flat and up parts separately: set (turn or keep direction), only raise, only lower; old defaults 500 / 100; once, every tick or interval",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Reverse-speed zone",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "W1",
+   "F4"
+  ],
+  "values": "F4 flat x-1 and/or up x-1, repeat 1.0 s",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Slide surface",
+  "game": "Momentum Mod func_slide",
+  "forms": [
+   "W1",
+   "F10",
+   "C1"
+  ],
+  "values": "never counts as ground (no friction); switches: hold body on surface, jump allowed, gravity on",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Slick surface",
+  "game": "Quake 3 / Source",
+  "forms": [
+   "W1",
+   "F2",
+   "F1",
+   "F10"
+  ],
+  "values": "friction 0; Quake 3: ground accel 1, gravity stays on, speed kept when turned along the slope; Source: friction 0 only",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "One-hop / multi-hop / bhop block",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "F15"
+  ],
+  "values": "standing longer than 0.5 s, or 2nd touch on a one-hop: F15 to last progress point; uses 1 (refill: reset zone) / unlimited",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Key-limiting zone",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1",
+   "C1"
+  ],
+  "values": "C1 scale 0 for any of forward, back, left, right, jump, crouch, walk, sprint inside; bhop: cooldown or speed cap",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "No-explosive zone",
+  "game": "Momentum Mod",
+  "forms": [
+   "W1"
+  ],
+  "values": "removes charges on: detonation (default), only airborne or held, landing, or entering; sibling zones: sticky limit 2 to 20 (3), stickies bounce, stick or explode",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Haste, damage boost, flight, double jump, ammo",
+  "game": "Momentum Mod / Quake 3",
+  "forms": [
+   "W1",
+   "F14",
+   "F1",
+   "F2",
+   "F4"
+  ],
+  "values": "haste: speed limit x1.3, shot interval /1.3; damage: blast x unknown (model: 3); flight: gravity 0, F1 3D limit 320, accel 8, F2 3/s; double jump: uses +1; ammo: refill F6",
+  "basis": "source-code",
+  "gap": "durations are map settings"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: person",
+  "game": "Half-Life / Source",
+  "forms": [
+   "B1",
+   "F10"
+  ],
+  "values": "upright box 32x32x72, crouched 36; spin inertia 0, facing = view; step 18; push taken x hull volume ratio (x2 crouched); probe 2 u, walkable normal 0.7, lift-off 180 (Half-Life) or 140",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: person",
+  "game": "TF2",
+  "forms": [
+   "B1",
+   "F10"
+  ],
+  "values": "box 48x48x82, crouched 62 (blast uses 55: x1.49); lift-off 250; probe 2 u; crouched in air lifts feet 20 u",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: person",
+  "game": "Quake 3",
+  "forms": [
+   "B1",
+   "F10",
+   "F13"
+  ],
+  "values": "box 30x30x56 (from memory); probe 0.25 u; airborne if up >0 and >10 off the surface; whole-number speeds each tick",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: person (stepped)",
+  "game": "Super Mario 64",
+  "forms": [
+   "B1",
+   "F11",
+   "F13"
+  ],
+  "values": "height 160, wall radius 50 (24 low); 30 Hz, 4 substeps, end points only; speed = signed number along facing; gravity 4 (long jump 2), fall limit 75; blocked step keeps speed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: 2D runner",
+  "game": "Celeste / Sonic 2 / SMB3 grids",
+  "forms": [
+   "B1",
+   "F13"
+  ],
+  "values": "locked to a plane, spin inertia 0, 60 Hz; position grid 1 px with rest kept (Celeste), speed 1/16 px (SMB3), whole px (generic); air drag above cap by game",
+  "basis": "model",
+  "gap": "hull sizes not in the research"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: car",
+  "game": "tutorial car",
+  "forms": [
+   "B1",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "values": "box, 4 wheels on 2 axles, mass 1500 kg (model), engine 8000 N, steer 35 deg, grip 1.0, shared budget 1, load transfer 1, spin inertia from box; below 3 m/s steer sets the turn directly",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: Trackmania car",
+  "game": "TrackMania Forever Stadium",
+  "forms": [
+   "B1",
+   "F1",
+   "F2",
+   "F3",
+   "F13"
+  ],
+  "values": "mass 1, 4 wheels, gravity 30 ground / 25 air, drive curve 16/11/7/5.5/1, side grip 80 to 55, shared budget 0, no-gas loss 1.0+0.30*v also in air, total cap 277.8 m/s before the pull, 100 Hz with 0.3 m substeps",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: Rocket League car",
+  "game": "Rocket League (RocketSim)",
+  "forms": [
+   "B1",
+   "F3",
+   "F6",
+   "F1",
+   "F4",
+   "F13"
+  ],
+  "values": "120 Hz, gravity 650 uu/s^2, total cap 2300 after the move, spin cap 5.5; boost 991.7 ground / 1058.3 air, store 100, use 33.3/s; jump +291.7 body up, +1458 held up to 0.2 s; spin push 130/95/400, loss 30/20/50; 3 wheels = landed",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: kart",
+  "game": "Mario Kart Wii / DS / 64",
+  "forms": [
+   "B1",
+   "F1",
+   "F13"
+  ],
+  "values": "60 fps; speed = number along facing, turned by slide angle; soft limit row + hard limit 120 (Wii); air: no drive; 64: force base v_target^2/25, cap 108 km/h; steering costs about 12 % unless drifting (DS)",
+  "basis": "source-code",
+  "gap": "per-vehicle base speeds unknown (model: 84)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: F-Zero machine",
+  "game": "F-Zero GX",
+  "forms": [
+   "B1",
+   "F6",
+   "F2",
+   "F13"
+  ],
+  "values": "60 fps, v in m/frame: F6 fill 40*A*ap/348, pays (E-v_fwd)*1000/mass (x0.15 if negative), drain flow*E/(36+40*tsf)*4*ap*(0.6+ap)+side part+0.01; F2 8*v^2/mass; above 9990 km/h resets to 46.25/mass; Blue Falcon mass 1260, ap 0.45, tsf 0.1",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: F-Zero machine",
+  "game": "F-Zero X",
+  "forms": [
+   "B1",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "values": "F2 x0.997 forward, x0.996 side per frame; lean F1: measure=apply=body side, push 1.0 falling to 0 at 8 units; two-state side grip; drive off at 2000, cap about 3000 km/h total",
+  "basis": "source-code",
+  "gap": "drive and grip constants load from ROM"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: plane",
+  "game": "generic",
+  "forms": [
+   "B1"
+  ],
+  "values": "box, 1000 kg (model), 3 surfaces (wing, tail, fin) with the lift/drag plane row, 1 thruster 0.6 g, 3 wheels; full spin inertia",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: hover",
+  "game": "own model",
+  "forms": [
+   "B1",
+   "F8",
+   "F5"
+  ],
+  "values": "box, 4 hover rays (hover row), thruster 1 g, no wheels, gravity 1 g",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: ball",
+  "game": "own model",
+  "forms": [
+   "B1",
+   "F1"
+  ],
+  "values": "sphere r 0.5 m, inertia 0.4*m*r^2; F1 slip at the contact point limit 0, max step 0.8*g*dt; drive = spin push; no facing (uses velocity)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Body: tank",
+  "game": "World of Tanks model",
+  "forms": [
+   "B1",
+   "F3",
+   "F8"
+  ],
+  "values": "box, 2 tracks of 6 contacts, drive along the hull (not the ground) min(0.8 g, power/speed) per contact; turns by track difference; two tanks: F8 masses 1:1, max 10 m/s",
+  "basis": "model",
+  "gap": "flying cause unknown"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Tank recoil flight",
+  "game": "GTA III Rhino",
+  "forms": [
+   "F4"
+  ],
+  "values": "on shot F4 add J/m against the barrel at the turret; J/m unknown (model: 3 m/s)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Rocket",
+  "game": "TF2 / Momentum RJ",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "1100 u/s, gravity 0, start 23.5/12/-3 (+8 crouched), refire 0.8 s, clip 4; F7 90 dmg to 50 % at 121 u, distance to nearer of feet and centre, from 10 u below; x5 ground, x6 dry air, x10 wet air, x1.49 crouched, max 1000 each, add",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Sticky",
+  "game": "TF2 / Momentum SJ",
+  "forms": [
+   "W1",
+   "F6",
+   "F7"
+  ],
+  "values": "900 to 2400 u/s over 4 s charge + 200 up; gravity 0.5; sticks; arm 0.8 s; button; max 8 (Momentum 3), oldest goes first; refire 0.6 s; F7 120*0.75, x9, to 50 % at 146 u, max 1000",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Pipe, flare, caber",
+  "game": "TF2",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "pipe: fuse 2.0 s, 146 u, x9*0.75; flare: 2000 u/s, gravity 0.3, 30 dmg, 100 u, x8.5; caber: at the player, 75*0.75, x9, 75 % at 100 u, direction up",
+  "basis": "source-code",
+  "gap": "pipe damage not in the research (model: 100)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Sentry rocket / static bomb",
+  "game": "TF2 / Momentum Mod",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "sentry: 1100 u/s, 100 dmg, 121 u, x9, refire 2.25 s aimed; bomb: trigger = shot, 50 dmg, 100 u, rocket push row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Hand grenade",
+  "game": "Half-Life",
+  "forms": [
+   "W1",
+   "F7",
+   "F10"
+  ],
+  "values": "throw (90-pitch')*4 max 500 (2024: *6.5 max 1000), thrower share 1, gravity 0.5, bounce b=1.2, x0.8 on ground, fuse 3.0 s (blast at 3.1 to 3.2); F7 100 dmg, reach 2.5*dmg, linear to 0, x5 standing x10 crouched, max 1000, pull-out 0.6*(dmg-24)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Contact grenade, satchel, tripmine",
+  "game": "Half-Life",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "contact: 800 u/s, share 0, gravity 0.5, refire 1 s; satchel: 274 u/s, share 1, button within 4096 u, 150 dmg; tripmine: 8 u off wall, arm 2.5 s, beam 2048 u read every 0.1 s, blast +0.1 to 0.3 s, 150 dmg; push row as hand grenade",
+  "basis": "source-code",
+  "gap": "single-player contact damage unknown (model: 100)"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "RPG, explosive bolt",
+  "game": "Half-Life",
+  "forms": [
+   "W1",
+   "F3",
+   "F7"
+  ],
+  "values": "RPG: 250 u/s, 30 deg above view, thrower share only along view, from 0.5 s: v=0.2v+t*(0.8|v|+400) each 0.1 s, limit 2000; bolt (multiplayer): 2000 u/s, 40 dmg, 128 u, pull-out 12",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Spore, displacer ball",
+  "game": "Opposing Force",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "spore: 2400 u/s straight, or 800 + thrower share 1, gravity 1, fuse 2.0 s; radius 200; displacer ball 500 u/s",
+  "basis": "source-code",
+  "gap": "damage is a skill setting"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "SMG grenade, frag",
+  "game": "Half-Life 2",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "SMG: 1000 u/s, share 0, gravity 400, contact; frag: 1200 (lob 350+50 up, roll 700), share 1, fuse 3.0 s; F7 x5 / x10 crouched, max 1000, up part max 250, armour ignored",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Rocket, grenade, plasma, BFG",
+  "game": "Quake 3 (Defrag VQ3)",
+  "forms": [
+   "W1",
+   "F7",
+   "F14"
+  ],
+  "values": "900 / 700 +0.2 up, bounce b=2 then x0.65, fuse 2.5 s / 2000 / 2000 u/s; prestep 50 ms; dmg 100/100/15/100, radius 120/150/20/120, to 0 at edge of box, from +24 u, x5, refire 800/800/100/200 ms; F14 friction off 2 ms per point (50 to 200)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Conc, thrown or dropped",
+  "game": "Fortress Forever / Momentum Conc",
+  "forms": [
+   "W1",
+   "F7",
+   "F10"
+  ],
+  "values": "660 u/s 18.5 deg up, share 0, gravity 0.8, b=1.7 then x0.7 on floors, fuse 3.81 s; F7 mode=set, along offset: flat d*(8.4-0.015d), up d*(12.6-0.0225d), radius 280, through walls",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Conc, held",
+  "game": "Fortress Forever / Momentum Conc",
+  "forms": [
+   "F4"
+  ],
+  "values": "on fuse end or closer than 16 u: multiply flat 2.74, up 4.10; on ground below 550 u/s: flat 2.603, (up+90)*4.10",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Conc",
+  "game": "QuakeWorld Team Fortress",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "600 + 200 up, fuse 3.8 s; F7 set, d*(12-0.025d) on all axes, radius 280",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Pipe pack, detpack",
+  "game": "Fortress Forever",
+  "forms": [
+   "W1",
+   "F7"
+  ],
+  "values": "pipes: max 6, arm 0.7 s, each at least 450, 5.33*(108-0.5d); detpack: flat 3000 u/s away within 700 u, needs line of sight",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Surf",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4",
+   "F10"
+  ],
+  "values": "66.67 Hz, gravity 800, max 260, accel 5, friction 4, air accel 150, air limit 30, jump 302, 3500 per axis; hold-to-hop only where allowed; slope-landing keeps the better speed",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Trick Surf",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F13",
+   "F1"
+  ],
+  "values": "Surf row with 100 Hz, air accel 1000, accel 10",
+  "basis": "source-code",
+  "gap": "zone sequences are mode code"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Bhop CSS",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4"
+  ],
+  "values": "100 Hz, max 260, air accel 1000, air limit 30, 100000 per axis, hold-to-hop, no hop cap, jump 65.5 u with crouch",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Bhop HL1",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4",
+   "F10"
+  ],
+  "values": "100 Hz, ducktap with reduced landing friction, slope-landing on; rest unknown (model: gravity 800, accel 10, air accel 10, friction 4, jump 268.3)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Climb (Momentum)",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1"
+  ],
+  "values": "128 Hz, run 250, air accel 100, 3500 per axis; hop cap and edge friction unknown (model: as KZT)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Climb KZT",
+  "game": "Momentum Mod / KZTimer",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4",
+   "F6"
+  ],
+  "values": "128 Hz, accel 6.5, friction 5, air accel 100, 2000 per axis; good hop above 380 set to 380; F6 prestrafe x1.0 to about 1.104 while turning; edge friction x1, no stamina",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Climb 1.6",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4",
+   "F6",
+   "F10"
+  ],
+  "values": "100 Hz, air accel 10; F6 stamina 1.316 s cuts jump and ground speed; hop above 300 becomes 240; friction x2 when no floor 16 u ahead; double duck +18 u",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset old KZ",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F13",
+   "F1",
+   "F2"
+  ],
+  "values": "100 Hz, accel 6.5, friction 5.2, air accel 100, max 320, CS:S stamina, no hold-to-hop",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Rocket Jump",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4",
+   "F10"
+  ],
+  "values": "66.67 Hz, max 240, accel 10, air accel 10, stop speed 100, jump 289, on jump total limited to 1.2*max, lift-off 250, probe 2 u, no ladders; rocket row",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Sticky Jump",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4",
+   "F10"
+  ],
+  "values": "Rocket Jump row with max 280, sticky row, 3 out at once, no charge in the start zone",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Ahop",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F4"
+  ],
+  "values": "66.67 Hz, gravity 600, jump 160, walk/run/sprint 150/190/320, air accel 10, hold-to-hop; on jump F1 measure=flat speed, limit max*1.5 (x1.1 sprint or crouch), apply=view (the back-hop row)",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Conc",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4"
+  ],
+  "values": "100 Hz, max 320, accel 14, friction 5, air accel 10, 2000 per axis, jump 268.6, hold-to-hop, hop cap off, crouch 0.4 s, instant stand-up; conc rows",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Defrag VQ3",
+  "game": "Momentum Mod / Quake 3",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4"
+  ],
+  "values": "125 Hz, whole-number speeds (gravity 800 acts as 750), max and air limit 320, accel 10, air accel 1, friction 6, stop 100, jump 270 set",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Defrag CPM",
+  "game": "Momentum Mod / promode copy",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4",
+   "F5"
+  ],
+  "values": "VQ3 row; accel 15, friction 8, air accel 2.5 when braking, only A or D: limit 30, accel 70; only W or S: F5 toward wish, strength 32*150*cos^2*dt, keep flat speed; 2nd jump within 0.4 s +100",
+  "basis": "source-code",
+  "gap": "Momentum lists 135 / 2.5 / 6.7, formula unpublished"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Defrag Vintage",
+  "game": "Momentum Mod",
+  "forms": [
+   "F13",
+   "F1",
+   "F2",
+   "F4",
+   "F10"
+  ],
+  "values": "125 Hz, accel 10, friction 4, air limit 30, jump adds 270 (not set), lift-off 180, double jump +100",
+  "basis": "documented",
+  "gap": "switch defaults unpublished"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Ruleset Parkour",
+  "game": "Momentum Mod 0.8.7",
+  "forms": [
+   "F13",
+   "F1",
+   "F12"
+  ],
+  "values": "66.67 Hz, gravity 600, accel 15, air accel 8, run 162.5, sprint 242.5, jump 300; states wallrun 2 s, slide, air jump, lurch, scramble",
+  "basis": "source-code",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style Normal",
+  "game": "Momentum Mod",
+  "forms": [
+   "C1"
+  ],
+  "values": "all scales 1",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style Sideways",
+  "game": "Momentum Mod",
+  "forms": [
+   "C1"
+  ],
+  "values": "A and D scale 0",
+  "basis": "model",
+  "gap": "key rule is the usual community meaning"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style Half-sideways",
+  "game": "Momentum Mod",
+  "forms": [
+   "C1"
+  ],
+  "values": "allowed pairs only W+A and W+D, S scale 0",
+  "basis": "model",
+  "gap": "key rule is the usual community meaning"
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style W-only / A/D-only / S-only",
+  "game": "Momentum Mod",
+  "forms": [
+   "C1"
+  ],
+  "values": "every other movement key scale 0 (S-only is listed but unused)",
+  "basis": "documented",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style Backwards",
+  "game": "Momentum Mod (surf, unofficial)",
+  "forms": [
+   "C1",
+   "H1"
+  ],
+  "values": "rule unpublished (model: forward scale 0, view must stay over 90 deg from travel)",
+  "basis": "model",
+  "gap": ""
+ },
+ {
+  "family": "vehicles-world",
+  "name": "Style Low gravity",
+  "game": "Momentum Mod (bhop)",
+  "forms": [
+   "B1"
+  ],
+  "values": "gravity factor unpublished (model: 0.5)",
+  "basis": "model",
+  "gap": ""
+ }
+]

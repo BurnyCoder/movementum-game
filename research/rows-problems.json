@@ -1,0 +1,1331 @@
+[
+ {
+  "family": "shooters",
+  "checked": 134,
+  "problems": [
+   {
+    "name": "Overbounce, vertical and horizontal",
+    "problem": "As written the row bounces from 80.6% of 1211 drop heights; the research says about 5.8%. Two steps are missing. (1) Quake 3 does not move a grounded body whose horizontal speed is 0 (early return at the end of PM_WalkMove). Without it, small bounces feed themselves. (2) Friction measures horizontal speed but shrinks all three parts, fall speed included. From 100 sideways and 300 down the bounce is 301, not 314.7.",
+    "fix": "Add to F10 or F11: 'at rest: no move while grounded below horizontal speed x' (neutral: off; Quake 3: x=0). Split F2 into 'part measured' and 'part shrunk' (Quake 3 ground: measured=horizontal, shrunk=all). With (1) my run gives 5.0%, and probe / (fall speed x tick) predicts 5.1% for my heights. It stays 0% with give-back 0 or over-clip 1."
+   },
+   {
+    "name": "Lurch, tap strafe (Titanfall 2) and (Apex)",
+    "problem": "'share=0.7, rescale=never' loses speed the game keeps. A 60 degree press at 260 gives 231 u/s instead of 260; a 90 degree press gives 186 instead of 227.8. Reading the share as an angle also misses (60 degrees turns 42.0 instead of 43.0). In the code, the blended goal is stretched back to the old speed BEFORE the largest change is applied. The F5 slider only rescales afterwards.",
+    "fix": "Add an F5 slider 'goal length' 0..1 (0 = straight blend, 1 = goal stretched to the old speed) that acts before 'largest change'. Lurch rows: share=0.7*fade, goal length=1, largest change=0.7*sprint speed, no rescale after. This gives 21.1/43.0/51.1/54.2 degrees and 260/260/227.8/177.4 u/s, all within tolerance. The published numbers use a largest change of 212.3 (0.7*299 plus one tick of air acceleration)."
+   },
+   {
+    "name": "Straferun",
+    "problem": "The row has a wish rule and friction but nothing that pushes, so the player never moves (0 units per tic).",
+    "fix": "Add F3 drive: axis=wish, acceleration=wish length/32 units per tic per tic, no limit, applied before the move, with friction x0.90625 after it. Result: 16.67, 21.34 (SR40, x1.28) and 23.57 (SR50, x1.41) units per tic."
+   },
+   {
+    "name": "Run with built-up speed (Mirror's Edge)",
+    "problem": "It is stuck at 400 u/s. The limit is 400+E, but the game sets E to speed-400 on every sprint tick, so neither can grow first. 'Filled by sprinting' has no rate and hides the missing engine curve.",
+    "fix": "Sprint: F3 acceleration by speed: 1000 up to 288, 674.8 at 360, 200 at 432 and 504, 52 at 576, 44.6 at 648, 0 at 720. Add F5 steering toward the input at up to 30/s, and a loss of 10*(yaw input/180 degrees)*v per s. E=max(speed-400,0) while sprinting. The F1 row (400+E, 7*dt and 10*dt) and the leak apply only when walking. This gives 521 at 1 s and 666 at 3.5 s; the design curve says 520 and 650."
+   },
+   {
+    "name": "Perfect bhop (SimpleKZ)",
+    "problem": "The rule uses the remembered landing velocity, but F1 corrects the current one. One friction tick late, landing at 300 gives 248.3 instead of 260, so the forgiving window is lost. There is also no upper limit: landing at 255 with factor 1.106 gives 277.6 instead of 255, which is free speed.",
+    "fix": "Use F4, not F1: horizontal keep=0, axis=remembered landing direction, add=min(landing speed, (0.2*landing speed+200)*prestrafe factor). At or below 250, add=landing speed. This needs landing velocity and the landing factor as remembered values. All three cases then match."
+   },
+   {
+    "name": "Circle-jump flying (Crysis)",
+    "problem": "'Length raised to current speed' is the wrong way round. The researched rule LOWERS the wish: if it is longer than current speed, it becomes max(1.5, current speed). With a 6 m/s wish at 20 m/s, the row steers with 20 and the rule with 6. The angle rule is missing as well.",
+    "fix": "I1: wish length CEILING=max(1.5, 1.0*current speed), no floor. Multiplier by angle, with d=cosine between travel and keys: d>=0 gives max(0.5, 1-d). For d<0 the wish is (keys-velocity)*max(0.3|d|, 0.1). Slope share=0.7, rising to 1 when the steepened normal is nearly horizontal. The remembered normal follows the ground at dt/0.15 s."
+   },
+   {
+    "name": "Prestrafe (KZTimer)",
+    "problem": "'-0.0045 per tick after 75 ticks' loses the bonus 3.6 times too fast. The game also takes 2 off the counter, so loss and gain ticks alternate: about -0.00125 per tick, not -0.0045. The division of air wish speed by the factor is missing too.",
+    "fix": "Counter +1 per turning tick. Below 75: fill 0.0018 (0.002 above 1.04). At 75: value -0.0045 and counter -2. Counter=0 when the key is released or speed is below 248.9, while the factor itself is kept. In the air, wish speed / factor. Simulated: -0.00125 per tick."
+   },
+   {
+    "name": "Skiing",
+    "problem": "'axis=ground normal when steering downhill' is an on/off case. The Tribes code adds two amounts, so steering 45 degrees across gives 7.79 m/s in a different direction, while the row gives 8.33 along the full normal. When not steering downhill, the upward part must also be scaled by normal.up. The jet lacks its side and up shares.",
+    "fix": "F4 with two parts: up add=8.33*normal.up; along the keys add=8.33*max(0, normal.keys). Jet as two F3 rows: side 26.2*p and up 26.2*(1-p), with p=clamp(1-(speed along keys)/22, 0, 0.8). p=0 without a move key, or within 256 ms of contact unless a jump was just made. Straight downhill, row and fix both match (46.1 against 45.8, 49.9 against 50.2)."
+   },
+   {
+    "name": "Walk (Tribes)",
+    "problem": "Separate limits along and across the keys allow 1.81 m/s of change per tick when the key is 45 degrees off travel. The game limits the whole correction to 1.28.",
+    "fix": "F1 slider 'step limit applies to: each part / the whole correction' (0..1), with a target vector (key direction x 11 m/s). Use the whole correction here."
+   },
+   {
+    "name": "Accelerated back hop (and every Source or Half-Life speed row)",
+    "problem": "The first four hops match exactly (495, 781, 1353, 2497), but the fifth gives 4785. The game stops at 3500. The top speed per world axis is named under form changes but has no row, so growth never ends.",
+    "fix": "Add the row 'Top speed per axis (Source)': F1 every tick, measure=each world axis, apply=same axis, limit=3500, down=all. The fifth hop then gives 3500."
+   },
+   {
+    "name": "Jump (HL2) and Jump (CS:S, Climb)",
+    "problem": "'Keep=1 standing, 0 crouched' changes nothing on flat ground in the plan's order, because vertical speed is 0 when the jump runs. In Source, half a tick of gravity is applied before the jump, so the crouched jump is 4.5 u/s stronger (15 ms, gravity 600). The row gives a difference of 0.",
+    "fix": "Schedule for Source and HL1 presets: half gravity, jump, then a second half inside the jump tick, move, half gravity. In the plan's order the same result comes from a standing add of 160-gravity*dt/2 (CS:S 302-gravity*dt/2). The row must also state the extra half step in the jump tick, or the apex is about v*dt/2 too high."
+   },
+   {
+    "name": "Karlson slide and Walk (Karlson)",
+    "problem": "While crouched on the ground the script applies a constant brake of moveSpeed*dt*0.2 against travel, which is 18 m/s^2 at mass 1. The row leaves it out and also skips all other braking, so one crouch press slides forever on flat ground. With the brake, the 8 m/s push is gone in 0.44 s. The walk row also lacks the total limit of 20, so diagonal running can reach about 28.",
+    "fix": "Slide: F2 base=4500*dt*0.2/mass, control=0, along travel, while crouched, grounded and jump not held. Walk: a second F1 with measure=2D speed, apply=velocity, limit=20, down=all, skipped in the air, while crouched, or while jump is held."
+   },
+   {
+    "name": "Wallrun and wall kick (Titanfall 2), wall rows (Mirror's Edge)",
+    "problem": "Nothing stops you from kicking the same wall forever: each touch refills up speed to 230-250. Titanfall 2 lets the same wall be used again only from the last start height or lower, and then with full gravity. Mirror's Edge bans the wall just left for 2 s, for climbing, grabbing and forward wallrunning. No form can say 'same surface'.",
+    "fix": "General field 'surface memory': a state or jump is refused on a surface within x degrees of the last one, for T seconds, or unless h lower than the last use, cleared by a named state. Titanfall 2: height rule, retry 0.07 s, weak repeat with gravity x1. Mirror's Edge: 11.5 degrees, 2 s, cleared by Walking."
+   },
+   {
+    "name": "Wallrun (Mirror's Edge)",
+    "problem": "The upward start is missing. While rising, and not straight after a wall jump, up speed is set to reach 170 u above the take-off point.",
+    "fix": "F4 on entry: up keep=0, add=sqrt(2*820*max(0, min(170, headroom)-height gained since take-off)), only while rising and if the last state was not a wallrun jump. From take-off height that is 528 u/s."
+   },
+   {
+    "name": "Superglide",
+    "problem": "'0 or 2 ticks fail' stands under hands, but no rule makes 0 fail: 'entry grace=1 tick after take-off' also accepts the same tick. The mantle has no exit speed either, so the 460 result needs a start speed the row never gives.",
+    "fix": "Give windows a start and an end: slide entry allowed from 1 to 1 ticks after take-off, crouch press not buffered. Add a base row 'Mantle (Apex)': pull phase 0.3 s, jump accepted in the last 0.15 s, exit speed 299 along facing (sprint speed; the research gives +161 from 299 to 460)."
+   },
+   {
+    "name": "Bhop rows, KZTimer and SimpleKZ perfect hop, Crouch kick, Kick glitch",
+    "problem": "What the GAME accepts is written under H1, which is only what the player's hands do. Examples: fresh press needed, buffer=0 or whole flight, 'window 1 tick, or 3 with a buffered press'. An engine that reads the rule forms would not have these rules.",
+    "fix": "Move them to the 'when' and 'windows' fields of the jump row. HL1 and Source: an airborne press marks the key as held (latch=yes), buffer=0. Quake 3 and QuakeWorld: latch=no, buffer=whole flight. SimpleKZ: late 1 tick, or 3 if pressed within the last 3 ticks. Crouch kick: early 1 tick, late 1 tick. H1 keeps only what the bot presses."
+   },
+   {
+    "name": "Jump, double jump and quick-jump penalty (Titanfall 2)",
+    "problem": "The double jump has no upward value, so the row gives no height. A slide jump uses height 50, not 60 (launch 274 against 300). An air jump while already rising fast adds half its speed instead of replacing it.",
+    "fix": "Double jump: mark the up value unknown (model: height 60, launch 300). While rising fast: up keep=1, add=0.5*launch. Height factor 50/60 when leaving a slide. The double jump restarts the lurch timer."
+   },
+   {
+    "name": "Sprint (Titanfall 2) and Air strafe (Titanfall 2)",
+    "problem": "Both rows call known values unknown. The 5xp code gives ground acceleration 2500 and air 500 toward 60. The Apex measurement, 2.48 x 199.5 = 495, supports reading them as u/s^2.",
+    "fix": "Sprint: F1 up=2500*dt. Air: limit=60, up=500*dt. Badge: 'fan re-creation'."
+   },
+   {
+    "name": "Slide hop (Titanfall 2)",
+    "problem": "Steps are missing: a grounded start needs sprint and mostly forward input, standing up is blocked above 350, and a boosted jump between 297.5 and 350 is raised to 350.",
+    "fix": "F12 entry: when=sprinting and forward>=0.6 of max speed (not needed on landing); exit by standing blocked above 350. F4 on jump while the boost is active: speed floor=350, when speed is between 297.5 and 350."
+   },
+   {
+    "name": "Grapple",
+    "problem": "The detach loss is missing: 300 u/s off, never below 430. From 800 you keep 500, but the row keeps 800. The initial pull's vertical factor of 0.4 is missing too.",
+    "fix": "F4 on detach: along travel, add=-300, floor=430 (only when above 430). On attach: vertical factor 0.4. Detach when closer than 33-50 u or when moving away faster than 500 u/s."
+   },
+   {
+    "name": "Keep speed through walls after a landing or blast (skimming)",
+    "problem": "The old speed is not put back when the body is fully inside a solid, hits too many planes or hits a third plane. The row restores it always, so you would also skim out of a corner that should stop you dead. A teleport starts the same timer (160 ms), which is missing.",
+    "fix": "F11 order: 'move failed' results come before write-back. The write-back value is the velocity including this tick's gravity. Add teleport as a third start event with 160 ms."
+   },
+   {
+    "name": "Stamina (1.6) and all rows with several changes on one event",
+    "problem": "The jump must read the debt before it is refilled to 25. In the other order every jump has x0.75. The same goes for HL1's 'hop cap, then set up speed'. The rows give this order only in words, or not at all.",
+    "fix": "Make the list order in a row binding, and add 'read values: before / after the changes of this event' (neutral: before). Stamina: 1. up speed x(1-debt/100), 2. debt=25."
+   },
+   {
+    "name": "Walk and sprint (HL2)",
+    "problem": "The refill delay is missing: energy starts to refill only 0.5 s after all suit devices are off.",
+    "fix": "F6: refill 12.5/s, starts 0.5 s after the last drain."
+   }
+  ],
+  "disguisedCode": [
+   {
+    "what": "F6 'when full: drop by x', plus the KZTimer numbers for 75 ticks, wrong way and reset",
+    "why": "Only KZTimer drops a full meter by a fixed 0.007. The other uses named (cooked grenade, gauss) release or cancel, which is an ordinary event.",
+    "generalVersion": "Fill rate = product of curves of any readable value (stored value, turn rate, time turning, key match). The drop is an ordinary F1 on the stored value: starts above 1.104, down 0.007. A counter is a second stored value."
+   },
+   {
+    "what": "F10 slope bounce: 'only if it does not add upward speed from nothing (z'<0, vz>0 or factor<1)'",
+    "why": "It is Call of Duty 4's exact test written as an option.",
+    "generalVersion": "Conditions as an OR of AND groups over the shared list of values, here before-and-after values of the same change. CoD4 is three groups with one test each."
+   },
+   {
+    "what": "Slope landing fix: 'applied only if horizontal speed grows; stays airborne if the result rises faster than 140'",
+    "why": "A one-off test. 'Only if faster' in F5 is the same idea stored a second time.",
+    "generalVersion": "One field on every rule: 'keep the change only if quantity Q goes up / goes down / always', with Q any readable value. The 140 is just the lift-off slider, checked again after the change."
+   },
+   {
+    "what": "F12 'body shift on exit' = 18 u (ducktap, double duck)",
+    "why": "It types in the result of the ducktap. In Half-Life the 18 u follows from the hull: leaving crouch on the ground applies the full hull offset even if the crouch never finished.",
+    "generalVersion": "Shift = hull height change x anchor difference x share of entry progress that is counted. Slider 'counts progress' 0..1: 0 = full shift always (Half-Life), 1 = only what was really crouched (no ducktap)."
+   },
+   {
+    "what": "I1 'factor per axis with a condition' (Portal 2)",
+    "why": "Zeroing the opposing key part on world axes above 300 and 150 u/s is one game's rule.",
+    "generalVersion": "Braking factor: scale the part of the wish that opposes your motion by b (0..1 and above), above speed s, measured on an axis set that turns from world axes to travel direction. Portal 2: b=0 on world axes. The CPM air stop is the same slider on acceleration with b=2.5."
+   },
+   {
+    "what": "F11 'restore the speed from before the move' while a named timer runs",
+    "why": "As an on/off option tied to one timer it is only Quake skimming.",
+    "generalVersion": "'Share of the speed lost at a contact that is given back' 0..1, any curve or condition. Quake 3: 1 while the timer runs. Mario 64 blocked step: 1 always. Source: 0."
+   },
+   {
+    "what": "F14 'a change may be taken back if its state ends too early'",
+    "why": "Only the slide boosts (Titanfall 2, Apex) use it here, as a yes/no switch.",
+    "generalVersion": "Vesting: a payout becomes yours over T seconds along a curve, and leaving the state removes the unvested share. Step at 0.2 s = slide boost. T=0 = normal. Linear = a new effect."
+   },
+   {
+    "what": "F2 'stop below, with the parts it zeroes: horizontal only, or all'",
+    "why": "'Horizontal only' exists for the vertical overbounce, and it misses that friction also shrinks fall speed.",
+    "generalVersion": "Two weights for vertical speed on every loss: how much it counts in the measurement and how much it is reduced, plus a separate choice for the stop. Quake 3 ground: measure 0, reduce 1, stop 0."
+   },
+   {
+    "what": "F5 rescale choice: always / only if faster / never",
+    "why": "Three named modes, one per game, and none of them can express the lurch.",
+    "generalVersion": "Lowest and highest result as shares of the old speed (always = 1 and 1, only if faster = 0 and 1, never = 0 and no limit), plus 'goal length' 0..1 applied before the largest change."
+   },
+   {
+    "what": "Rows that set the outcome directly: Mantle boost 'speed floor=1.3*299', Pause launch 'fill 1000, maximum 2000', Pause boost 'speed keep about 2', Slam into slide 'share 0.5'",
+    "why": "The final speed is typed in, from one sample, a community figure or a guess. By the plan's own fit rule ('without directly setting the final speed') these do not count as fitting.",
+    "generalVersion": "Keep them as rows, but badge them model and leave them out of the fit count. Pause launch: let F8 push-out keep filling a stored push while the body's clock is stopped, so the result follows from depth, stiffness and pause length."
+   }
+  ],
+  "missingEntries": [
+   "No catalogue name in these five families is without a row. What is missing are base rows and game variants that existing rows depend on:",
+   "Top speed per axis (Source 3500): named under form changes, no row",
+   "Mantle (Apex): superglide and mantle boost start from it",
+   "Air strafe (Apex) and the base jump height and gravity (Apex): slide hop and jump fatigue only scale them",
+   "Walk speeds and jump for Portal 1 and Portal 2: the plan promises a 'bhop with the Portal 2 air limit' preset, but only the air rule has a row",
+   "Backwards circle jump (Half-Life 2, later engine): named in the plan's combinations, reported over 700 u/s on the first jump",
+   "Ground movement and jump for Crysis, Deadlock, Doom Eternal, Fallen Times, Dark Messiah and Bloodthief: only the trick has a row, so a preset has nothing to stand on. Mark unknown values as model",
+   "In the research but in neither the catalogue nor these rows: Deadlock strafe dash, Deadlock edge boost and Quake 3 flight powerup. The Half-Life 1 long jump module is also absent here; check the Half-Life part"
+  ],
+  "ran": [
+   {
+    "name": "Accelerated back hop, row as written: speed after hops 1 to 4 (from 352, limit 209)",
+    "expected": "495, 781, 1353, 2497",
+    "got": "495, 781, 1353, 2497",
+    "ok": true
+   },
+   {
+    "name": "Accelerated back hop, row as written: hop 5",
+    "expected": "3500 (top speed per axis)",
+    "got": "4785",
+    "ok": false
+   },
+   {
+    "name": "Accelerated back hop, fixed (top speed row added): hop 5",
+    "expected": "3500",
+    "got": "3500",
+    "ok": true
+   },
+   {
+    "name": "SimpleKZ perfect hop, row: landing 300, on time",
+    "expected": "260",
+    "got": "260.0",
+    "ok": true
+   },
+   {
+    "name": "SimpleKZ perfect hop, row: landing 300, one friction tick late",
+    "expected": "260",
+    "got": "248.3",
+    "ok": false
+   },
+   {
+    "name": "SimpleKZ perfect hop, row: landing 255, factor 1.106",
+    "expected": "255",
+    "got": "277.6",
+    "ok": false
+   },
+   {
+    "name": "SimpleKZ perfect hop, fixed: the same three cases",
+    "expected": "260, 260, 255",
+    "got": "260, 260, 255",
+    "ok": true
+   },
+   {
+    "name": "Lurch, row (share of the gap): 60 degree press",
+    "expected": "43.0 degrees, 260 u/s",
+    "got": "43.0 degrees, 231.1 u/s",
+    "ok": false
+   },
+   {
+    "name": "Lurch, row (share of the gap): 90 degree press",
+    "expected": "51.1 degrees, 227.8 u/s",
+    "got": "53.8 degrees, 186.0 u/s",
+    "ok": false
+   },
+   {
+    "name": "Lurch, row (share of the gap): 30 and 120 degree presses",
+    "expected": "21.1 degrees at 260; 54.2 degrees at 177.4",
+    "got": "21.1 at 252.6; 54.3 at 130.6",
+    "ok": false
+   },
+   {
+    "name": "Lurch, row read as a share of the angle: 30, 60, 90, 120 degrees",
+    "expected": "21.1/43.0/51.1/54.2 degrees; 260/260/227.8/177.4 u/s",
+    "got": "21.0/42.0/50.5/53.2 degrees; 260/260/234.5/197.0 u/s (only the 30 degree press passes fully)",
+    "ok": false
+   },
+   {
+    "name": "Lurch, fixed (goal length 1): 30, 60, 90, 120 degrees",
+    "expected": "21.1/43.0/51.1/54.2 degrees; 260/260/227.8/177.4 u/s",
+    "got": "21.1/43.0/51.1/54.2 degrees; 260.0/260.0/227.8/177.4 u/s",
+    "ok": true
+   },
+   {
+    "name": "Mirror's Edge wall boost, row: look p=0, -0.2, -0.3, 1 from 720",
+    "expected": "730, 851, 914, 525",
+    "got": "729.9, 850.5, 914.4, 525.0",
+    "ok": true
+   },
+   {
+    "name": "Titanfall 2 wall kick, row: plain, after falling off, up speed from -50",
+    "expected": "463, 498, 230",
+    "got": "462.9, 497.8, 230.0",
+    "ok": true
+   },
+   {
+    "name": "Overbounce, row: share of 1211 drop heights that bounce",
+    "expected": "about 5.8% (the research does not say which heights; mine are 40 to 645 u)",
+    "got": "80.6%",
+    "ok": false
+   },
+   {
+    "name": "Overbounce, fixed ('body at rest is not moved', added after the miss above and checked in the Quake 3 code)",
+    "expected": "5.8% +/- 1; an independent count of first landings gives 5.04%",
+    "got": "5.04%",
+    "ok": true
+   },
+   {
+    "name": "Overbounce controls, row and fixed: give-back 0, and over-clip exactly 1",
+    "expected": "0% and 0%",
+    "got": "0% and 0%",
+    "ok": true
+   },
+   {
+    "name": "Sideways overbounce from 100 and -300, row (friction on the horizontal part only)",
+    "expected": "301.0",
+    "got": "314.7",
+    "ok": false
+   },
+   {
+    "name": "Sideways overbounce, fixed (friction shrinks all three parts)",
+    "expected": "301.0",
+    "got": "301.0",
+    "ok": true
+   },
+   {
+    "name": "Skiing 30 degrees, 5 s, straight downhill, traction on and off (row and fixed agree)",
+    "expected": "45.8 and 50.2 m/s",
+    "got": "46.1 and 49.9 m/s",
+    "ok": true
+   },
+   {
+    "name": "Skiing, upright jump, traction off, against the research tick model",
+    "expected": "21.1 m/s",
+    "got": "24.9 m/s; difference not explained. It matches the research's exact event model (25.0, half of the ideal)",
+    "ok": false
+   },
+   {
+    "name": "No jump, traction on, 30 degrees",
+    "expected": "13.1 m/s",
+    "got": "13.1 m/s",
+    "ok": true
+   },
+   {
+    "name": "Ski jump size, steering 45 degrees across, row",
+    "expected": "7.79 m/s (my calculation from the Tribes code)",
+    "got": "8.33 m/s; fixed version 7.79",
+    "ok": false
+   },
+   {
+    "name": "Tribes traction per tick, key 45 degrees off travel, row",
+    "expected": "1.28 m/s",
+    "got": "1.81 m/s; fixed version 1.28",
+    "ok": false
+   },
+   {
+    "name": "Straferun, row: forward, side 40, side 50",
+    "expected": "16.67, 21.34, 23.57 units per tic",
+    "got": "0, 0, 0",
+    "ok": false
+   },
+   {
+    "name": "Straferun, fixed (F3 added)",
+    "expected": "16.67, 21.34, 23.57",
+    "got": "16.67, 21.34, 23.57",
+    "ok": true
+   },
+   {
+    "name": "Extra check: Mirror's Edge run, row, after 0.4, 1 and 3.5 s",
+    "expected": "400, 520, 650",
+    "got": "380, 400, 400",
+    "ok": false
+   },
+   {
+    "name": "Extra check: Mirror's Edge run, fixed",
+    "expected": "400, 520, 650 (tolerance 15)",
+    "got": "378, 521, 666: two of three miss my tolerance, by 22 and 16",
+    "ok": false
+   },
+   {
+    "name": "Extra check: KZTimer prestrafe loss per tick after tick 75, row",
+    "expected": "-0.00125 to -0.00135",
+    "got": "-0.0045; fixed version -0.00125",
+    "ok": false
+   },
+   {
+    "name": "Extra check: HL2 crouched minus standing take-off speed, row in the plan's order",
+    "expected": "4.5 u/s",
+    "got": "0; fixed version 4.5",
+    "ok": false
+   }
+  ]
+ },
+ {
+  "family": "blasts-stuck",
+  "checked": 132,
+  "problems": [
+   {
+    "name": "Quickgauss (Half-Life 1)",
+    "problem": "The row says the stored charge is lost on load, so 'time held' reads as very long. But F6 is a value that fills up. Losing it gives 0, not full. My run: 0 u/s instead of 1000.",
+    "fix": "Add one F6 slider, counts by: 'adding up' or 'time since a saved moment'. Quickgauss: saved moment, F14 resets that moment to 0 on load, rate 50 per s, max 200, pay 5 per point. My run then gives 1000. Condition: world clock above 4 s."
+   },
+   {
+    "name": "Stuck launch by repeated hops (Half-Life 2, Portal)",
+    "problem": "As written it cannot stack. After the first hop you are in the air inside the prop and never count as standing again. Four hops from 352 gave 495, not 2497. If standing is allowed but friction still runs, only 54 is left. With the values of the row two lines above (check every 0.2 s, keep 0) it gives 0. The 2497 is the known free-ground back-hop series, not a measured stuck launch.",
+    "fix": "Row needs: F11 keep=1, this overlap is never noticed as stuck, F10 the overlapped prop counts as floor, friction muted while overlapping. My run with those values gives 2497. Badge: model."
+   },
+   {
+    "name": "Stuck launch, blasts saved up (2004 to 2006) against Void clip (2004 engine)",
+    "problem": "Two rows give the same engine opposite values: speed is wiped in one (keep 0) and kept in the other (keepBefore 1). A body can only have one value. The 2013 pair (blasts keep 0, hops keep 1) has the same conflict.",
+    "fix": "Do not set keep per game. In the public Source code speed is zeroed only when the whole path of the tick lies inside a solid. Make that the F11 slider, wipe when: 'whole path inside', 'any overlap', 'never'. Add which kinds of overlap count as stuck: fixed world, mover, loose prop, void. For 2004, mark the void value 'documented' and the solid value 'source code, Episode One'."
+   },
+   {
+    "name": "Bullet-time bounce (Breath of the Wild)",
+    "problem": "F9 passes on the giver's speed, so a 2 m/s shove gives 2, not 40. The x20 exists only in the sentence 'counts 1/0.05 times on leaving', which no slider does.",
+    "fix": "Add one F9 (and F8) slider, speed measured in: giver's time or your time. In your time, speed = giver's speed / your clock rate. With clock 0.05 my run gives 40. That is also how the decompiled physics divides by the body's own scaled tick."
+   },
+   {
+    "name": "Pause boost (Half-Life 2, 2004)",
+    "problem": "The row says the prop's target is drawn 0.1 s ahead while you stand on it. The corrected claim says the 0.1 s step is skipped when you stand on a loose prop. The code also does not explain the x2.",
+    "fix": "Remove 'drawn 0.1 s ahead'. Use an openly free value: F4 on unpause, multiply speed x2, only while standing on a loose prop. Badge: technique documented, factor from the wiki, cause unknown."
+   },
+   {
+    "name": "Gravity-gun jump (Half-Life 2)",
+    "problem": "The row lets the prop bounce off the floor with an invented bounce of 0.3. The research has the real rule: a punt aimed down is reflected, its up part is multiplied by -0.65.",
+    "fix": "F4 on the prop, axis = view, up share = -0.65 when the view points down (1 when it points up), prop at most 250 kg, you get 0 recoil. Delete the floor bounce. The push of the prop on you (F9) stays a model."
+   },
+   {
+    "name": "Crouch-spam in water (Half-Life 1 and 2)",
+    "problem": "The row calls the current unknown, but 50 u/s x water level is in the public code of both games. The row also pays out only when you leave. Water sets no 'still inside' flag, so as I read the code the current becomes real speed every tick, without leaving.",
+    "fix": "F9: push = 50 x water level (1 feet, 2 waist, 3 eyes), pays every tick while in the water, sideways share 1+dt/2. Crouching changes the water level, not inside or outside. Badge: source code for the 50, model for the trick."
+   },
+   {
+    "name": "Triple conc, and the 'anchor' change (Fortress Forever)",
+    "problem": "anchor=0.5 means the centre stays put, so crouching would change nothing. The row claims it lowers you 18 u. My run for a conc under your feet: standing 424 up, anchor 0.5 still 424, anchor 0 gives 220.",
+    "fix": "Anchor needs two values, on the ground and in the air. Fortress Forever: ground 0 (feet stay, centre drops 18 u), air unknown. TF2: ground 0, air 1. Correct the 'used by' text too."
+   },
+   {
+    "name": "Parachute (TF2)",
+    "problem": "The rule applies only while falling and out of water. The row has no such condition, so opening it on the way up brakes you. One tick at 800 sideways while still rising: 457 as written, 800 in the game.",
+    "fix": "Add 'only while up speed < 0 and out of water' to the fall limit and to both sideways rows."
+   },
+   {
+    "name": "Train boost (Half-Life 1)",
+    "problem": "Only the first of two steps is there. After speed is SET to the map's damage value, you also take that damage, and the normal damage push is added. With dmg=100 that is 100 set plus 500 added, not 100.",
+    "fix": "Add a second row in the same event: F7 HL1 row, damage = the same map value, 5 per point standing, 10 crouched, after armour, source = the train."
+   },
+   {
+    "name": "Rocket blast base row (TF2)",
+    "problem": "Reach and strength use different tests. Reach needs only the nearest point of your box within 121 u. Strength uses the nearer of feet and centre. With the row, a blast 130 u from your centre and 106 u from your box gives 0; the game gives 270 (half of 540, in the air).",
+    "fix": "Add a third point to F7, reach measured to: feet, centre or hull surface. TF2: hull surface for reach, nearer of feet and centre for strength, never below the edge share."
+   },
+   {
+    "name": "Blast push base rows (Half-Life 1 and 2)",
+    "problem": "The rows do not say distance runs to the hull surface, so the default 'body centre' makes a 100-damage blast at your feet about 14% too weak in a 250 u radius. HL1 also misses this rule: if the pulled-out blast point ends inside anything solid, everything in the radius takes full damage. That happens when you stand on the grenade.",
+    "fix": "Set distance to = hull surface in both. Add F7 slider 'blast point inside a solid counts as distance 0' (HL1 on, others off)."
+   },
+   {
+    "name": "F7 Blast, slider mark 'strength at the edge'",
+    "problem": "The mark 'more than 1 = conc' cannot work. A conc has strength 0 at its centre and follows d*(8.4-0.015d), a curve. No centre-to-edge line gives that.",
+    "fix": "Make strength a curve over distance with movable points (default: two points, centre and edge). Conc = 0 at 0, 690 at 100, 1080 at 200, 1176 at 280. Remove the wrong mark."
+   },
+   {
+    "name": "Jump-pad limit for concs, and 'limitWindow' (Fortress Forever)",
+    "problem": "limitWindow adds up pushes over some seconds. Fortress Forever does not do that. For 3 s after a jump pad each conc result is limited to 1024 sideways and 768 up, and touching ground or water ends it.",
+    "fix": "Use F12: state 'used pad', 3 s, ends on ground or water. In F7: at most 1024 sideways and 768 up while in that state. Remove this game from limitWindow."
+   },
+   {
+    "name": "Push-zone toggling (Half-Life 1)",
+    "problem": "The payout moment is missing. Paid on the tick you leave, 20 frames at 100 fps give 2010 u/s; the research says 1809.",
+    "fix": "Add delay = 1 tick to the leave event. My run then gives 1809 after 20 frames and the tenth exit on frame 21."
+   },
+   {
+    "name": "All jump rows, with the plan's default order",
+    "problem": "The default order takes half a tick of gravity after the jump. The Source and Half-Life order takes one before it and one inside it. Results: Half-Life 2 jump 155.5 instead of 151, grenade plus jump 405.5 instead of 401, TF2 rocket jump peak 381 instead of 376.",
+    "fix": "Make gravity a normal F3 row with a list of slots. Source games: before jump, on jump, after move. Default: around the move."
+   },
+   {
+    "name": "Thermal thruster (TF2)",
+    "problem": "The 0.65 s wind-up is a parachute state, and the row leaves it out. The 315 launch also drops the downward part of the aim.",
+    "fix": "F12: state 'parachute' for 0.65 s, using the parachute rows (fall limit 100, sideways brake above 300, air limit x2.5). In the 315 row: downward aim part x0."
+   },
+   {
+    "name": "Airblast (TF2)",
+    "problem": "'0.5 s low friction' has no numbers, and the first step on the ground is missing: speed into the floor is mirrored before the lift to 100.",
+    "fix": "F12 0.5 s: ground friction x0.1, ground speed limit off, air acceleration x0.25. On the ground first mirror the downward part, then up at least 100, taken from sideways speed."
+   },
+   {
+    "name": "Conc, thrown (one row for Fortress Forever and Momentum)",
+    "problem": "The two games differ: bounce is 0.7 in Fortress Forever and 0.6 in Momentum.",
+    "fix": "Split into two rows. Momentum: bounce 0.6, tick 0.01 s."
+   },
+   {
+    "name": "Crouched-load elevator (Half-Life 2, 2013)",
+    "problem": "The start depth is missing. If you are 17 u deep or less, the first load puts you back on top. '5 loads for 64 u' holds only from 18 to 27 u deep; from 28 u it is 4.",
+    "fix": "Add H1: be in position, feet at least 18 u inside the floor. Put the start depth on the loads-needed display."
+   },
+   {
+    "name": "Void clip (Half-Life 2, 2009 engine on)",
+    "problem": "With 4.5 u/s and a delay of 1 tick you move 0.07 u per load, so a 64 u floor takes 949 loads. The model does not produce a usable glitch.",
+    "fix": "Let F15 do the travel (about 2 u per load standing, 18 crouched). Keep speed x delay only for tick-perfect or blast loads. Offer the delay as 1 to 30 ticks and mark it as our guess."
+   },
+   {
+    "name": "Gate, tree and scooter launches (GTA V, GTA 6)",
+    "problem": "With share 0.2 at 60 Hz, 0.5 m of overlap gives 6 m/s (22 km/h). The GTA 6 limit of 50 m/s would need 4.17 m of overlap. So the rows give a nudge, not the launches in the clips.",
+    "fix": "Range share 0 to 3. For the 'goes flying' preset use share about 1.7 (50 m/s at 0.5 m), limit none, dead zone 0.005 m. Keep 0.2 as the 'mild' mark. Badge: model."
+   },
+   {
+    "name": "Crushed and tilted tanks (World of Tanks)",
+    "problem": "A drive of 0.8 x weight can never lift the tank. Even straight up it gives 0.8 of the weight.",
+    "fix": "Count drive per contact and add them up (combine=1). Two contacts at 0.8 lift from about 39 degrees of tilt. Or raise drive above 1 x weight. Badge: model."
+   },
+   {
+    "name": "Kraken drive (Kerbal Space Program)",
+    "problem": "The link breaks at 100 kN. The wiki's 15 to 60 g would then need a craft under 680 kg and 170 kg.",
+    "fix": "Use values per mass: 3000 m/s2 per metre of overlap (0.05 m = 15 g, 0.2 m = 60 g), break at 70 x own weight. Badge: model."
+   },
+   {
+    "name": "Tunnelling (Super Mario 64)",
+    "problem": "'Refused if there is no floor at the end' is written as text, but no slider does it.",
+    "fix": "Add F11 slider, step that ends with no floor below: allowed, refused, or keep only the up/down part. Super Mario 64: refused on the ground, up/down part only in the air."
+   }
+  ],
+  "disguisedCode": [
+   {
+    "what": "F11 hold values: noticeEvery, staysNoticed, keepBefore, keepAfter, runsWhileHeld, breakaway",
+    "why": "Six sliders that together are the Half-Life stuck routine. This keeps the five-link chain as a separate system under another name.",
+    "generalVersion": "Three normal rows. A check row (every N s, if overlapping, enter state 'held'). An F12 state 'held' with a list of what it mutes and when it ends. An F11 row that multiplies stored speed by a share while the path is inside a solid. The same rows then give freeze, wall cling and parking brake."
+   },
+   {
+    "what": "F13 longestTick, and 'divided by the next NORMAL tick'",
+    "why": "Only Euro Truck Simulator 2 uses it. The second half is no slider at all, yet the row says nothing is gained without it.",
+    "generalVersion": "Tick length is an amount like any other (number, curve over time, seeded spread). F8 gets 'divide by': the tick that made the overlap, the current tick, or a fixed time."
+   },
+   {
+    "what": "RPG row: v = 0.2v + aim*(0.8|v| + 400)",
+    "why": "A formula typed into a row is code. The Opposing Force grapple tip uses the same formula and its row leaves it out.",
+    "generalVersion": "F5 blend toward aim, share 0.8, straight mix instead of rotation; then F4 add 400 along aim; then F1 at most 2000 (tip: 1600 or 2000). Every 0.1 s, or 0.02 s for the tip."
+   },
+   {
+    "what": "F7 limitWindow",
+    "why": "Fortress Forever does not work that way, and Deadlock's weaker repeat wall jumps are a factor over time. What is left is one optional TF2 setting.",
+    "generalVersion": "A stored value 'push received lately' that fills with each push and leaks (F6). Any limit or factor can read it."
+   },
+   {
+    "what": "F10 floorFrom option 'whatever you are stuck in'",
+    "why": "Among the rows given, only OpenMW uses it, and it is a word in a list, not a number.",
+    "generalVersion": "'Standing' becomes a value any rule may write. Row: while overlapping and not rising, set standing = yes. The hop launch, bomb hover and Mirror's Edge forced walking tick can use the same row."
+   },
+   {
+    "what": "Bullet time: 'on leaving slow time the push counts 1/0.05 times'",
+    "why": "It writes the x20 result straight into the row.",
+    "generalVersion": "F9 and F8 slider 'speed measured in: giver's time or your time'."
+   },
+   {
+    "what": "GTA 6 rows: launches only if closing speed > 10 m/s and depth > 0.1 m, limit 50 m/s",
+    "why": "The first two decide when a launch happens, the third decides how fast it is.",
+    "generalVersion": "F8 dead zone, share as a curve of depth or closing speed, and no limit. The launch then follows from the overlap."
+   },
+   {
+    "what": "Ragdoll cannon: add 5 m/s along velocity per 'go limp' press",
+    "why": "Speed is simply presses x 5, so the slider is the result.",
+    "generalVersion": "Going limp changes the body shape (F12), body parts then overlap the backpack, and F8 with combine=1 turns that into speed. Keep the direct add only if that fails, and label it as our guess."
+   },
+   {
+    "what": "F7 crouch factor (1.49, 2)",
+    "why": "It only makes sense for a person. In Half-Life and TF2 it is really body volume.",
+    "generalVersion": "Size factor = (reference size / current size) ^ power. Power 0 = Quake 3 and Fortress Forever, 1 = Half-Life. TF2: 1, with 55 u as its crouched force height. It then works for cars and balls too."
+   }
+  ],
+  "missingEntries": [
+   "No catalogue name in this part is without any row. These are narrower gaps.",
+   "Concussion for Team Fortress Classic itself: the catalogue names it, but every row says Fortress Forever or QuakeWorld. Add a row with the Fortress Forever numbers, badge: a fit to TFC, not TFC code.",
+   "Conc prime timer for Momentum Mod: 3.81 s, earliest throw 0.8 s (not 0.5).",
+   "Plain push-out, two of the plan's six ways have no row under that name: speed read back from the distance moved, and Source's physics push.",
+   "Chain link 1 (what pushes): no row in this part uses wind or a conveyor as the push. Add at least one test row for each, or drop them from the table."
+  ],
+  "ran": [
+   {
+    "name": "1 Speedshot (TF2): upward push, standing / crouched",
+    "expected": "416.3 / 591.3 u/s (published by the bcheck calculator)",
+    "got": "416.317 / 591.316",
+    "ok": true
+   },
+   {
+    "name": "1 Speedshot: sideways speed lost to the ground on that tick",
+    "expected": "0",
+    "got": "0",
+    "ok": true
+   },
+   {
+    "name": "2 Rocket jump (TF2), peak height: blast one tick after the jump / on the jump tick, Source slot order",
+    "expected": "about 376 / 108 u",
+    "got": "375.3 / 108.3",
+    "ok": true
+   },
+   {
+    "name": "2 Rocket jump, blast one tick after the jump, the plan's default slot order",
+    "expected": "about 376 u",
+    "got": "381.2",
+    "ok": false
+   },
+   {
+    "name": "3 Caber (TF2): up speed, standing / crouched",
+    "expected": "472 / 728 u/s",
+    "got": "472.1 / 728.4",
+    "ok": true
+   },
+   {
+    "name": "4 Grenade (Half-Life 2), Source order: do nothing rise / plain jump / with standing jump / with crouched jump",
+    "expected": "0 / 151 / 401 / 155",
+    "got": "0 / 151 / 401 / 155.5",
+    "ok": true
+   },
+   {
+    "name": "4 Grenade (Half-Life 2): finishing an uncrouch lifts you; two blasts in one tick lift you",
+    "expected": "yes; yes",
+    "got": "uncrouch: yes, in both slot orders; two blasts: yes, in a first version of the script only, the final version does not repeat that check",
+    "ok": true
+   },
+   {
+    "name": "4 Grenade (Half-Life 2), the plan's default slot order: plain jump / with standing jump",
+    "expected": "151 / 401",
+    "got": "155.5 / 405.5",
+    "ok": false
+   },
+   {
+    "name": "5 Double conc (Fortress Forever): set then multiply / wrong order, up only",
+    "expected": "(1822, 2454) / 599",
+    "got": "(1822.3, 2454.1) / 598.6",
+    "ok": true
+   },
+   {
+    "name": "6 Push zone (Half-Life 1), 200 u/s field, 20 frames at 100 fps, row as written",
+    "expected": "1809 u/s, tenth exit on frame 21 or 22",
+    "got": "2010, tenth exit on frame 20",
+    "ok": false
+   },
+   {
+    "name": "6 Push zone, payout delayed by 1 tick (fixed row)",
+    "expected": "1809, frame 21 or 22",
+    "got": "1809, frame 21",
+    "ok": true
+   },
+   {
+    "name": "7 Trimp with jump caps (Fortress Forever), 1000 u/s into 30 degrees, class speed 400 / 320 (up, sideways)",
+    "expected": "(801, 543) / (750, 491)",
+    "got": "(800.6, 542.9) / (750.2, 491.4)",
+    "ok": true
+   },
+   {
+    "name": "8 Blast lift-off (Half-Life 1): rise from 37 damage at 100 / 1000 fps, 38 damage at 100 fps, and whether 37 lifts at 90 fps",
+    "expected": "1.81 / 1.28 / 22.6 u, yes",
+    "got": "1.81 / 1.275 / 22.56, yes",
+    "ok": true
+   },
+   {
+    "name": "Break test: quickgauss, row as written",
+    "expected": "1000 u/s",
+    "got": "0 (1000 with 'time since a saved moment')",
+    "ok": false
+   },
+   {
+    "name": "Break test: stuck launch by four hops from 352, row as written",
+    "expected": "2497 u/s (free-ground series, not a stuck-launch measurement)",
+    "got": "495 (54 with standing allowed but friction on, 0 with the 2013 stuck values, 2497 with the fixed row)",
+    "ok": false
+   },
+   {
+    "name": "Break test: bullet-time bounce, 2 m/s shove, clock 0.05, row as written",
+    "expected": "40 m/s",
+    "got": "2 (40 with speed measured in your time)",
+    "ok": false
+   },
+   {
+    "name": "Break test: stuck launch with saved-up blasts, five +250 pushes, 2013 / 2004 to 2006 values",
+    "expected": "1245.5 / -4.5 u/s",
+    "got": "1245.5 / -4.5 (this one works as rows)",
+    "ok": true
+   },
+   {
+    "name": "Break test: crouched-load elevator (Half-Life 2, 2013), 64 u floor",
+    "expected": "5 loads",
+    "got": "5 from 18 to 27 u deep, 4 from 28 u, back on top from 17 u or less",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "family": "platformers",
+  "checked": 93,
+  "problems": [
+   {
+    "name": "Bomb hover (Ocarina of Time)",
+    "problem": "The row freezes position 'every tick, if in the air and the sword flag is on'. The flag stays on during the next flip, so the flip is frozen too. In my run 5 flips rise 0 u instead of 105. The game code (z_player.c 5843-5851) exempts the flip, jump-attack and knocked-back states. The slot is also wrong: in the plan's default order the ground check comes before the move, so restoring there lets the body fall (it dropped 100 u in 30 ticks). The row also omits that the recoil state starts only if Link is not invulnerable; otherwise the hit gives an aerial slide.",
+    "fix": "F15 condition = in air, flag on, state = shield recoil (any grounded state). Slot = after the move. F12 recoil entry condition = invulnerability timer at or above 0. The new flip replaces the state."
+   },
+   {
+    "name": "Zip-zag (Crash Bandicoot)",
+    "problem": "It is not 'exactly the zigzag row'. The code has two more turning rules: facing snaps to the stick when speed is at or below 0.000625 x limit, and does not turn at all beyond 175 deg. Without them, the documented hands (opposite diagonals every tick) give -0.06 limits after 90 ticks instead of -6.2. The row's own hands (174 deg off facing every tick) need an analog stick and make you spin; the game has an 8-way pad.",
+    "fix": "Make F5 turn rate a curve of angle and speed: at once at or below 0.0006 x limit, 0 beyond 175 deg, else 11.16 deg per tick. H1: alternate opposite diagonals every tick, then hold away from the goal to travel. The same F5 values still give zigzag 1.265, 1.241, 1.202 and 1.148."
+   },
+   {
+    "name": "Backwards long jump (all four SM64 rows)",
+    "problem": "The landing-tick loss is missing: with the stick held, each landing tick without a new jump multiplies speed by 0.98 on floors that are not slopes. Without it, 15 presses with the stick back give -6,264 instead of -4,603, and 10 presses give -826 instead of -546.5. Stick-neutral runs were already right (-4,953 and -656.3).",
+    "fix": "Add F2 on landing ticks: linear 0.02 per tick, only while the stick is held and the floor is not a slope. State in H1 whether the press is on landing tick 1 or 2. At 10 u headroom that is -244 or -97, which explains the plan's '100 to 240'."
+   },
+   {
+    "name": "Backwards long jump, stairs or slope",
+    "problem": "The 7.5 to 78 u range holds only for slopes. On a vertical riser the wall probe sits 37.5 u above the start height, so a taller step pushes you back. The row also leaves out that steep floors end the chain.",
+    "fix": "Two ranges: riser 7.5 to about 37.5 u, slope 7.5 to 78 u. Add F12: slide starts at 38 / 20 / 10 deg when speed is -1 or lower. Facing uphill at 30 / 20 / 15 deg or more gives a steep jump instead."
+   },
+   {
+    "name": "Wall kick, first tick and later (Super Mario 64)",
+    "problem": "The signs contradict each other. If contact already turns facing away from the wall, a knockback of -16 along facing drives you into the wall. In the code, facing after contact still points into the wall (approach at 20 deg gives 340), and the jump press adds the half turn (160, the mirrored direction).",
+    "fix": "On contact: F5 mirror facing in the wall, then turn 180 deg, speed kept. On press, tick 1 or later: turn facing 180 deg, then raise speed to 24. Add: contact at speed 16 or less sets speed to 0 and gives no kick."
+   },
+   {
+    "name": "Wall kick (Super Mario Sunshine)",
+    "problem": "The row sets 24 along facing but never turns facing, so it kicks into the wall. The research says the approach angle is mirrored about the wall normal.",
+    "fix": "Add F5 on the press: facing mirrored in the wall normal, before facing is set to 24."
+   },
+   {
+    "name": "Late bill (new)",
+    "problem": "The trigger 'when speed crosses 8 m/s' fires once. Speed never drops below 8 again, so the run stops at 16 instead of 12, 16, 24, 40, 72.",
+    "fix": "Trigger = every tick while the store is empty and speed is above 8. This gives 16, 24, 40, 72, and still 8 when going straight."
+   },
+   {
+    "name": "Echo strafe (new)",
+    "problem": "'Sideways 0.2 s, forward 0.2 s' gains about 1 u/s if the view is fixed. The 1,197 appears only when both directions are relative to your current motion, so the view must follow the velocity.",
+    "fix": "H1: keep looking along your motion; alternate sideways and forward relative to it every 0.2 s. The saved wish is a world direction. That gives 1,197 at 0.2 s, 374 at 0.3 s and 6 without the delay."
+   },
+   {
+    "name": "Overflow hop (new; also Lift cap and Overspeed hop)",
+    "problem": "F1 corrects by share x (limit - measured), which is negative above the limit. A share of +1 along the surface normal therefore pushes you into the ground. Crab hop and Spill cap use the normal sign, so the rows disagree on what +1 means.",
+    "fix": "Write above share = -1 along the surface normal, and fix one sign rule for F1 in the forms file."
+   },
+   {
+    "name": "Stacked speed buffs (Morrowind)",
+    "problem": "'Height grows with an Acrobatics^4 term' fails for exactly this glitch. In npc.cpp the fourth power applies only up to skill 50; above that it is linear. It also sets jump speed, not height. At Acrobatics 1000 the real value is 7,491 u/s; a pure fourth power gives about 12.3 million.",
+    "fix": "F4 jump speed = ((128 + (min(A,50)/15)^4 + 12 x max(0, A-50) + 64 x Jump) x (1.5 - load) x fatigue + 627.2) / 3. For a moving jump, 0.707 of it goes up and 0.707 forward."
+   },
+   {
+    "name": "Wall ejection and wall jump (Super Mario Bros.)",
+    "problem": "The push is not 'against the stick'. The code (ImpedePlayerMove) pushes 1 px away from the side probe that answered, or against the direction of motion when a foot is 5 px or deeper. It works with no stick held, sets sideways speed to 0, and does nothing if you already move that way. The row has none of this. Contact depth is in the code, so it is not a model value.",
+    "fix": "F8 axis = away from the probe that answered, constant 1 px per tick, writes position, skipped if already moving that way. F4 same event: sideways speed set 0. F10: a foot 0 to 4 px deep counts as ground, 5 or more does not (source code)."
+   },
+   {
+    "name": "Superslide (Ocarina of Time)",
+    "problem": "Nothing in the row creates the negative invulnerability timer or fixes the order. Grabbing first sets speed to 0, so the grab must come before the blast. Without the timer, recoil stops -18 in 3 ticks.",
+    "fix": "Add F4 on entering the put-away state: speed set 0. Add F6 timer: the roll sets -10 at its 8th tick (Nayru's Love -100), rising 1 per tick. The recoil state is refused while it is below 0."
+   },
+   {
+    "name": "ESS turning (Ocarina, Majora's Mask)",
+    "problem": "'Hold a slight tilt' keeps speed for at most 19 ticks (about 1 s): at 9.89 deg per tick the turn finishes, the state ends, and idle braking of 8 per tick begins.",
+    "fix": "H1: keep the wanted direction ahead of your facing, so the turn never finishes (keep turning the stick, or let the camera follow). The state ends when the angle left is 0 or the stick passes 20."
+   },
+   {
+    "name": "Mega jump (GTA 3) and fixed version (Vice City)",
+    "problem": "The row has x127.5 in the grid and again as the kept share. Applied literally that is x16,256 instead of 127. The Vice City version is also not exactly 1.",
+    "fix": "One conversion: write scale 127.5, whole numbers 0 to 255 rounded down, read scale 1 (GTA 3) or 1/127.5 (Vice City). Weight 1 then gives 127 and 0.996."
+   },
+   {
+    "name": "Bullet-time bounce (Breath of the Wild)",
+    "problem": "The row puts x20 in F9 and keeps 1 in F14, but the F14 slider mark says 'about 20 = Breath of the Wild'. Using both gives x400.",
+    "fix": "Keep x20 only in F9 (step divided by the slowed time step) and remove the 20 mark from F14. Add the documented loss of forward speed on entering bullet time."
+   },
+   {
+    "name": "Freeze and store (Breath of the Wild)",
+    "problem": "Time scale 0 makes the mass x1000 meaningless, and the code does not scale time here: it saves the velocity, sets it to 0, raises mass, and turns gravity off. The payout is also overwritten if it comes before the saved velocity is restored, and it is 1000 times too small if mass is not restored first.",
+    "fix": "Drop time scale 0. On freeze: save and zero velocity, gravity x0, mass x1000 or x20, damping 1. On timer end, in this order: restore mass, gravity and velocity, then add store / normal mass."
+   },
+   {
+    "name": "Mockball (Super Metroid)",
+    "problem": "'Extra kept = 1 when a ball made in air lands with forward held' is a written exception for this one trick. The limits for the poses in between are missing, so the speed drop on jumping cannot appear.",
+    "fix": "Extra is kept by default. It is wiped by events: stand, crouch, wall hit, turn round, or falling as a ball with no direction held. F1 bases: run 2.75, spin jump 1.375, normal jump 1.25, falling 1.0, ground ball 3.25. The mockball then follows by itself (4.75 to 5.25)."
+   },
+   {
+    "name": "Ultra and delayed ultra (Celeste)",
+    "problem": "'Uses it up' must mean that the downward part of the saved dash direction becomes 0, because the dash end reads the same value to decide whether to reset to 160. A separate 'used' flag would skip that reset. The air loss above 90 px/s is also written as F3, which has nothing to stop it at 90.",
+    "fix": "On landing: saved direction made level, hull ducked, x x1.2, vertical 0. Write the air loss as F1: limit 90 along the held direction, step down 260 px/s^2 in air, 400 on ground."
+   },
+   {
+    "name": "Super and Wallbounce (Celeste)",
+    "problem": "The conditions are too loose. A super needs the saved dash direction to be exactly level, and a wallbounce needs it straight up. An up-diagonal dash at a wall gives the ordinary wall jump (130), not 170.",
+    "fix": "Super: condition saved dash direction level. Wallbounce: condition straight up, else the wall jump row."
+   },
+   {
+    "name": "Slope physics (Sonic)",
+    "problem": "The roll limit of 16 has no axis. The game limits only the world-sideways part after projection, not ground speed and not vertical speed, so steep slopes carry more than 16.",
+    "fix": "F1 roll: measure = apply = world sideways, limit 16, move only, after projection."
+   },
+   {
+    "name": "Direction-held air limit (Sonic)",
+    "problem": "The hand 'let go of the stick' is only half true: a full level jump keeps just 57% (1,309 of 2,304). A jump out of a roll loses the same. The air drive is missing too.",
+    "fix": "Add F3 air drive 0.094 px per tick^2 along the stick. H1: let go and fall off a ledge or keep the jump short; full speed is kept only while falling or rising faster than 4."
+   },
+   {
+    "name": "Cruise boost (SpongeBob)",
+    "problem": "Two parts of the bowl flag are missing: velocity turns with facing at one tenth of the normal turn, and stored speed must survive on the ground, or 7, 14, 21, 28 cannot build up. Running is also a set speed in its own channel, not a drive.",
+    "fix": "Add F5: velocity rotated with facing, share 0.1. F2 on stored speed off while the flag is on (model). Running channel: F4 set to 7 x stick each tick."
+   },
+   {
+    "name": "Superswim (Wind Waker)",
+    "problem": "The move factor uses an animation phase, but nothing says how it advances, so the release frame cannot be reproduced. The 0.75 on entering water is also missing.",
+    "fix": "Add an F6 phase filled at 0.6 + |speed| x 0.5/18 (plus the air term) per tick, wrapping. Add F4 on entering water: x0.75, limited to 18 on the positive side only."
+   },
+   {
+    "name": "Hyper speed walking (Super Mario 64)",
+    "problem": "The world part lists only a slope. Without something blocking you, you leave the 60 u water band within a few ticks, and dropping 100 u under the surface divides speed by 4. Dry, not-slippery floors give no pull.",
+    "fix": "W1: slope plus a wall, low gap or missing floor behind you, feet 40 to 100 u under water. Add F4 below 100 u: speed x0.25."
+   },
+   {
+    "name": "Frame-rate physics: landing lock (Quake 2)",
+    "problem": "The lock does not start on every fall above 200 u/s. A contact in the same tick already removes the fall speed, so it starts only when a tick ends inside the 0.25 u ground probe (about 11% of landings at 8 ms).",
+    "fix": "F12 event = landing by probe, not landing by contact."
+   },
+   {
+    "name": "Infinite dash and flight (New Vegas)",
+    "problem": "'No time limit' sets the result directly. The documented start is also missing: grenade timing, opening the menu with forward held, and saving and loading at the explosion.",
+    "fix": "Same row as the reload dash, with F14 through load: animation state kept 1, its end timer kept 0 (model). Add the start steps to H1."
+   },
+   {
+    "name": "Badges that claim too much",
+    "problem": "Some rows are marked source-code or documented although the corrected research does not support that. Hollow Knight dash (20, 0.25 s, 0.6 s) is an unsupported model there; only the 8.3 run speed has a source. Sonic Adventure DX: only the starting value was read. Odyssey dive: constants only, the way they combine is not decompiled. A text search of the research files found nothing for the Super Mario Bros. 3 ejection or the Hollow Knight late and early press windows.",
+    "fix": "Badge each number, not the whole row: Hollow Knight dash and windows = model, Sonic Adventure DX charge and maximum = model, Odyssey 'add on top of rising speed' = model, Super Mario Bros. 3 = model until a source is added."
+   }
+  ],
+  "disguisedCode": [
+   {
+    "what": "F14 addCount and removeCount",
+    "why": "They state the answer. 'Removed twice' is the New Vegas glitch and 'never removed' is the Morrowind one. The real cause is that a change and its pending undo survive an event differently.",
+    "generalVersion": "Store each change as a pair: the applied part and the pending undo. Each has its own kept share per clearing event. New Vegas: load clears the applied part and keeps the undo, giving 1.5. Morrowind: the swap drops the undo. Skyrim: load keeps the applied part and applies it again."
+   },
+   {
+    "what": "F14 kept share of 127.5",
+    "why": "Only GTA 3 can use this number, and it is the final multiplier itself.",
+    "generalVersion": "A stored copy has a write scale, a number grid and a read scale. The glitch is a read scale that does not undo the write scale. It also covers unit and byte errors in other games."
+   },
+   {
+    "what": "F14 'several pools'",
+    "why": "Made only for Oblivion potions (4 + 4).",
+    "generalVersion": "Two F14 rows with the same effect, each with its own copy limit and trigger (hotkey, menu). Limits per rule already exist."
+   },
+   {
+    "what": "F14 row value 'kept when a ball made in air lands with forward held'",
+    "why": "A sentence that describes the mockball, not a slider.",
+    "generalVersion": "Stored values are kept by default, with a list of wiping events per value, each with a condition."
+   },
+   {
+    "what": "F11 'counts as landing' for each refused step",
+    "why": "Used only by the Pedro spot.",
+    "generalVersion": "One choice for all contact tests: read the accepted position or the attempted one. In Super Mario 64 the ground test reads the attempted position, so height snaps and landing fires while the sideways step is refused."
+   },
+   {
+    "what": "F10 stuckIsGround",
+    "why": "Used only by stuck actors in OpenMW, which is not a catalogue row. An on/off switch also misses its condition (not while rising).",
+    "generalVersion": "Use F12 countsAsGrounded with any condition, here 'stuck and not moving up'."
+   },
+   {
+    "what": "F10 contactDepth",
+    "why": "Fits only the Super Mario Bros. wall jump. Celeste corner forgiveness, listed as a second user, is a sideways search of up to 4 px, not ground contact.",
+    "generalVersion": "A list of probes: position, reach, accepted depth range, and what a hit counts as (floor, wall, ceiling). It also covers the Quake 0.25 u probe, the Mario 64 floor search of 78 u and the Sonic sensors. Corner forgiveness is F15 with a search pattern."
+   },
+   {
+    "what": "F8 axis 'against the stick' and 'the first side probe that answers wins'",
+    "why": "Written for Super Mario Bros. only, and the axis is wrong.",
+    "generalVersion": "Axis 'away from the probe that answered', with an order on the probe list and a skip if already moving out."
+   },
+   {
+    "what": "F12 onReplaced (does the exit event still run)",
+    "why": "It repeats what events already say, and the two glitches using it are only rules attached to the wrong event.",
+    "generalVersion": "Keep separate events: state finished, interrupted, replaced, left. A clearing rule listens to one or more. Cruise boost: the clear listens only to 'finished'."
+   },
+   {
+    "what": "F5 snapBeyond and stopBeyond",
+    "why": "Fixed cases of one curve. stopBeyond has one user (Crash) and is really a speed change. They also cannot express the zip-zag snap at low speed or the dead zone beyond 175 deg.",
+    "generalVersion": "Turn rate = curve of angle x curve of speed. Stopping = F4 set 0 when the angle is above 90 deg."
+   },
+   {
+    "what": "F6 start value 'max(minimum, seed share x reading)'",
+    "why": "Made for the Sonic Adventure DX spindash.",
+    "generalVersion": "An ordinary F4 on a stored value: on press, set to 1 x speed, minimum 2. Amounts already have minimums."
+   }
+  ],
+  "missingEntries": [],
+  "ran": [
+   {
+    "name": "Backwards long jump, row as given: 15 presses in 30 ticks, stick back",
+    "expected": "-4,603",
+    "got": "-6,264",
+    "ok": false
+   },
+   {
+    "name": "Backwards long jump, row as given: 10 presses, stick back",
+    "expected": "-546.5",
+    "got": "-826.3",
+    "ok": false
+   },
+   {
+    "name": "Backwards long jump, row as given: stick neutral, 15 and 10 presses",
+    "expected": "-4,953 and -656.3",
+    "got": "-4,952.9 and -656.3",
+    "ok": true
+   },
+   {
+    "name": "Backwards long jump, fixed (x0.98 on landing ticks): all four runs",
+    "expected": "-4,603, -4,953, -546.5, -656.3",
+    "got": "-4,603.2, -4,952.9, -546.5, -656.3",
+    "ok": true
+   },
+   {
+    "name": "Backwards long jump, fixed: headroom 10 and 20, press on landing tick 1 (the research wording)",
+    "expected": "-97 and -58",
+    "got": "-244.3 and -93.9",
+    "ok": false
+   },
+   {
+    "name": "Backwards long jump, fixed: headroom 10 and 20, press on landing tick 2 (added after seeing the miss above)",
+    "expected": "-97 and -58",
+    "got": "-97.0 and -57.9",
+    "ok": true
+   },
+   {
+    "name": "Backwards long jump, patched build, stick neutral",
+    "expected": "0",
+    "got": "0",
+    "ok": true
+   },
+   {
+    "name": "Superswim: 100 reversals; then from -300, 60 ticks steady or 60 ticks neutral",
+    "expected": "-300; -120; -180",
+    "got": "-300; -120; -180",
+    "ok": true
+   },
+   {
+    "name": "Zigzag in air, switch every 1, 2, 3, 4 ticks (as given and with the fixed turn curve)",
+    "expected": "1.265, 1.241, 1.202, 1.148",
+    "got": "1.265, 1.241, 1.202, 1.148",
+    "ok": true
+   },
+   {
+    "name": "Zigzag on the ground, switch every tick",
+    "expected": "0.903",
+    "got": "0.903",
+    "ok": true
+   },
+   {
+    "name": "Zip-zag, row as given, documented hands (opposite diagonals every tick, 90 ticks)",
+    "expected": "-6.2 x limit",
+    "got": "-0.06 x limit",
+    "ok": false
+   },
+   {
+    "name": "Zip-zag, row as given, its own hands (174 deg off facing): analog stick, then 8-way pad",
+    "expected": "-6.2 x limit",
+    "got": "-6.19 analog; -5.93 on an 8-way pad",
+    "ok": false
+   },
+   {
+    "name": "Zip-zag, fixed turn curve, documented hands, facing lined up with a diagonal at the start (from another start facing: -6.10)",
+    "expected": "-6.2 x limit",
+    "got": "-6.225 x limit",
+    "ok": true
+   },
+   {
+    "name": "Bomb hover, row as given: height after 5 flips (expected value derived by hand from the row's numbers; the research gives none)",
+    "expected": "105 u",
+    "got": "0 u",
+    "ok": false
+   },
+   {
+    "name": "Bomb hover, freeze limited to the recoil state but placed before the move: height after 5 flips; fall in 30 hover ticks",
+    "expected": "105 u; 0 u",
+    "got": "78 u; 100 u (reached the floor)",
+    "ok": false
+   },
+   {
+    "name": "Bomb hover, fixed (recoil state only, after the move)",
+    "expected": "105 u; 0 u",
+    "got": "105 u; 0 u",
+    "ok": true
+   },
+   {
+    "name": "Late bill, row as given: turn round before each bill, from 12 m/s",
+    "expected": "16, 24, 40, 72",
+    "got": "16, then nothing",
+    "ok": false
+   },
+   {
+    "name": "Late bill, fixed trigger: turning round; going straight",
+    "expected": "16, 24, 40, 72; 8",
+    "got": "16, 24, 40, 72; 8",
+    "ok": true
+   },
+   {
+    "name": "Quake 3 jump height at 8, 4, 3, 2 and 1 ms ticks",
+    "expected": "48.53, 48.56, 54.59, 36.50, 36.48 u",
+    "got": "48.53, 48.56, 54.59, 36.50, 36.48 u",
+    "ok": true
+   },
+   {
+    "name": "Sonic 2 air limit: full jump with nothing held; falling with nothing held; falling with the direction held",
+    "expected": "1,309; 2,304; 1,536 (1/256 px)",
+    "got": "1,309; 2,304; 1,536",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "family": "vehicles-world",
+  "checked": 141,
+  "problems": [
+   {
+    "name": "Donut tyre (base row), and so Bug slide, Uberbug, Nosebug, Nose slide, Sunrise",
+    "problem": "The step that makes the glitch pay is missing. In the code the state ends in the same substep as its first pull when speed along the circle is above 20.83 m/s, and the car may re-enter on the next substep. The cancel list does not say this. In my run from 600 km/h over 0.25 s, the mapped row falls to 483 km/h; with the exit rule it climbs to the 1000 km/h cap. The row also leaves out: at least 1 wheel down, centre direction -45 to +100 deg from the nose, and that drive, brake and side grip are skipped while the state runs.",
+    "fix": "Add to the row: F12 'leave after acting when across-speed > 20.83 m/s; re-entry allowed on the next substep' (one pull every second substep). Mute F3 drive, F2 brake and F1 side grip while active. Conditions: wheels >= 1, angle to centre -45 to 100 deg. Cancel flags are read from the previous substep."
+   },
+   {
+    "name": "Uberbug",
+    "problem": "A hit of b=0.2 on the car's own velocity cannot produce it. The research has a 276 -> 696 km/h run, which needs about 20 m/s outward. With the best allowed surface angle, one hit gives 274, two give 316, three 565, four 1049 km/h. One such hit adds at most b*v/2 = 7.7 m/s. The window is also wrong: at 324 km/h the tick has 4 substeps, so 2.5 ms; 3.3 ms holds from 216 to 324 km/h.",
+    "fix": "F10 must act on the speed of the contact point, spin included, and split each impulse into speed and spin. Hits are solved one after another. The row must also state the number of hits (3 to 4 equal ones in my simplified run) and window = 1 substep = 10 ms / (floor(v*0.01/0.3)+1)."
+   },
+   {
+    "name": "Every form that measures at a wheel or contact (Drift, Wall bang, Uberbug, Ball, Tank, cars)",
+    "problem": "formChanges adds 'acts at' (where a change is applied) but no 'measured at'. Tyre slip, a rolling ball and wheel impulses all need speed at a point: v + spin x arm. Without it, a spinning car or ball has no slip.",
+    "fix": "One slider 'point' with two values: measured at and applied at. Neutral: centre of mass for both."
+   },
+   {
+    "name": "Elytra rocket",
+    "problem": "Wrong form. The source rule is v += look*0.1 + (look*1.5 - v)*0.5, a blend of the whole vector. F1 along the look only corrects one component. My run at level look: mapped row 32.1 blocks/s, sinking 2.99 blocks/s, and still 17.4 deg off 0.5 s after a 90 deg turn. Source rule: 33.7 blocks/s, sinking 0.32, 0.0 deg off. The basis 'from memory' is also wrong: the rule is in the research review note.",
+    "fix": "Row: F2 linear loss 0.5 per tick relative to the reference velocity 1.5*look, plus F3 0.1 along look. No new slider is needed; F2 already has a reference velocity. Basis: documented."
+   },
+   {
+    "name": "Elytra glide",
+    "problem": "The row does not say that horizontal speed h is the value from the start of the tick. Read live, the level glide ratio is 11.22 instead of 10.10.",
+    "fix": "Write h = start-of-tick value in the climb F3 and in the F5 length."
+   },
+   {
+    "name": "Flip / speedflip",
+    "problem": "r = |v_fwd|/2300 must be read before the push. If the side push reads the speed the forward push just changed, a diagonal flip at 2200 uu/s gives 790 instead of 747. The pitch lock until 0.95 s is also missing.",
+    "fix": "r = start-of-tick value. Add: pitch control muted until 0.95 s. The backward factor uses the travel direction once speed is at least 100 uu/s."
+   },
+   {
+    "name": "Body: F-Zero GX, Snaking (F-Zero GX), Space flying",
+    "problem": "The slip angle must be read before the engine pushes. Read live, speed stops at 1947 km/h (after 10 s) and does not run away. With a start-of-tick read it keeps rising: 2437 km/h after 2 s, past 2600 after 2.5 s (research: past 2600 in 2 s; its start speed is not given).",
+    "fix": "Row order: fill -> gap = E - v_fwd -> slip from start-of-tick velocity -> drive -> drain. Give the strength of the side-speed part, which is not in the row. Also note that 45 deg was held in both runs; alternating sides and side grip are still untested."
+   },
+   {
+    "name": "Stall (Rocket League)",
+    "problem": "'About 10 to 15 uu/s' hides an undecided order. Damping before gravity gives 15.5; after gravity gives 10.1. The deep check gives 15.5.",
+    "fix": "State the slot: F2 up axis x0.65, then gravity. Expected fall speed 15.5 uu/s."
+   },
+   {
+    "name": "Crouch factor: Rocket, Sticky, Hand grenade, SMG grenade together with Body: person",
+    "problem": "The crouch factor is in both the body row ('push taken x hull volume ratio') and the blast row ('x1.49 crouched', 'x5 / x10'). With both active, a crouched rocket gives 1000 instead of 805, and a 50 damage grenade gives 1000 instead of 500.",
+    "fix": "Keep it only in the body: push taken = standing volume / blast hull volume (82/55 in TF2, 2 in Half-Life). Blast rows hold only the standing factor. Same for wet air: x10 replaces x6, never on top of it, and lives in the Rocket row; the Water row only sets the 'wet' condition."
+   },
+   {
+    "name": "Wall bang",
+    "problem": "The tangential cut (0.8x, metal 0.4) is from an older note. The later code check gives up to 0.3 of the approach speed, 0.2 on metal, for body contacts. The row also ignores that part of each hit becomes spin.",
+    "fix": "F10 body: b=0.5, tangential up to 0.3 of the approach speed (metal 0.2). Wheel: b=0.2, no tangential cut listed. Apply at the contact point with spin share."
+   },
+   {
+    "name": "Seam boost",
+    "problem": "1-0.8^n only removes approach speed. The research says each contact also adds its own push, with no published formula. The row claims no gap.",
+    "fix": "Set gap: 'extra push per contact unpublished; +5.4 m/s at 249 km/h is a measurement, not a result of this row'."
+   },
+   {
+    "name": "Speedslide (both games)",
+    "problem": "s*10 + (1-s)*curve(speed) is a sum, but F3 is written as a product of curves. The condition 'only if the car slid this tick' is missing, and so is the fact that this replaces the normal engine force.",
+    "fix": "Two F3 rules: 10*s and curve(speed)*(1-s), both with gas and 'slid this tick', in place of the body's drive. s sums asked and allowed side force over all wheels. My run gives the best slip at 3.1 and 2.3 deg, as in the research."
+   },
+   {
+    "name": "Drift (handbrake car)",
+    "problem": "Side force depends on slip ANGLE (stiffness per radian). The proposed measure list only has an axis, total, horizontal or each world axis.",
+    "fix": "Add 'angle between two axes' as a measured quantity of F1. Row: measured = angle between wheel heading and contact point speed, limit 0, share 5 per rad, maximum 1.0*load."
+   },
+   {
+    "name": "Backwards boost (Burnout)",
+    "problem": "The row says it is fitted to two readings; the plan says 12 readings within 1.4 mph. Two free numbers on two readings always fit, so this proves nothing. The clip was also made with a mod menu open.",
+    "fix": "Fit on 6 of the 12 readings and test on the other 6, report both errors, badge 'model'. Use the same reverse-drive row shape as Big Rigs: curve of speed with a maximum."
+   },
+   {
+    "name": "Tube (hypertube)",
+    "problem": "x1.189 + 1.11 km/h is the NET gain from one entrance to the next, measured by players. Adding F3 1.1 m/s^2, friction and gravity inside the tube counts the inside twice.",
+    "fix": "Preset 'cannon': net gain on the entrance, F3 and F2 inside set to 0. Preset 'long tube': inside rules on, entrance gain recalibrated so the five measured speeds (54 to 113.9 km/h) still come out."
+   },
+   {
+    "name": "Cannon (PEAK)",
+    "problem": "+2 m/s per switch is a guess that directly sets the result.",
+    "fix": "See disguisedCode. Until then badge it 'model' and do not list it as explained."
+   },
+   {
+    "name": "Ground surface table",
+    "problem": "The two most common surfaces, grass and dirt, are missing, plus dirt road. The front-left wheel also sets the steering limit, not just the first three columns.",
+    "fix": "Add (top speed/drive/brake/grip): grass .5/.4/.05/.15, dirt .9/.9/.4/.25, dirt road .7/1/1/.5, wet dirt road .9/1/1/1. Side grip uses each wheel's own surface."
+   },
+   {
+    "name": "Ruleset Ahop",
+    "problem": "Only the correction above the limit is written. The normal jump boost and the sign flip with the back key are missing, so forward and side hops cannot appear. The Portal variant promised in the plan has no row.",
+    "fix": "F1: measure flat speed, limit max*(1+p), step up = |forward input|*p, step down no limit, apply = flat view, sign -1 while back is held; p = 0.5, or 0.1 when sprinting or crouched. Portal row: same, with air limit 60 and air accel 15."
+   },
+   {
+    "name": "Ruleset Defrag CPM",
+    "problem": "F5 is defined as turning 'by a fraction or rate'. The CPM rule adds 32*150*cos^2*dt u/s toward the pressed direction and then restores the length, so the turn depends on speed. A turn rate in degrees would be wrong.",
+    "fix": "Let the F5 amount be 'speed pushed toward the axis, then length restored'. The same setting gives the lurch: rescale only if faster."
+   },
+   {
+    "name": "RPG, explosive bolt",
+    "problem": "The RPG has no damage, gravity or burn end, so F7 cannot run. Its flight law is written as F3 but is a blend.",
+    "fix": "Gravity 0.5 until 0.4 s; from 0.5 s, for 1 s, every 0.1 s: F5 share 0.8 toward heading * old speed (keep nothing) plus F4 +400 along heading, limit 2000; then x0.798 per 0.1 s. Multiplayer damage 120, radius 300, single player unknown."
+   },
+   {
+    "name": "SMG grenade, frag (Half-Life 2)",
+    "problem": "No damage and no radius, but the gap field is empty.",
+    "fix": "Put damage and radius in the gap field and use a marked model value."
+   },
+   {
+    "name": "Body: person (Half-Life / Source), Body: 2D runner, Body: kart",
+    "problem": "One row holds two or three games ('180 or 140', 'Celeste / Sonic / SMB3'). A row must load as one body. The Surf, Bhop and Climb rulesets also need the CS hull (62 standing, 45 crouched), which is missing. The 2D runner has no hull, gravity or run speed.",
+    "fix": "One row per game: Half-Life (lift-off 180), Half-Life 2 (250 at the start of a move, 140 elsewhere), CS (62/45, lift-off 140), Celeste, Sonic, SMB3, SMB, Mario Kart Wii, DS, 64."
+   },
+   {
+    "name": "Reactor, Speedslide, Icy tyres, Wall hit penalty (Trackmania 2020)",
+    "problem": "They need a Trackmania 2020 car, and there is only the Forever Stadium body. Its numbers are not published.",
+    "fix": "Add a body row 'Trackmania 2020 (model)', copied from Stadium, with every number marked as a guess."
+   },
+   {
+    "name": "Immunity carry, Body: kart, Snaking (F-Zero GX)",
+    "problem": "I could not find these numbers or claims in the research files: the DS flag being removed only by the shared timer (the files only say item and pad boosts ignore off-road), steering costing 12 %, Mario Kart 64 v^2/25 and 108 km/h, alternating every 15 to 31 frames.",
+    "fix": "Give a file and line for each, or change the badge to 'model'."
+   },
+   {
+    "name": "Ruleset Parkour",
+    "problem": "It names wallrun, slide, air jump, lurch and scramble but gives no values except 2 s.",
+    "fix": "Point to the rows of those techniques by id, or list them: wallrun +60 then limit 300 at 4.25, kick +300 up and 205 out, air jump 300 up with 125 push, lurch maximum 169.75, slide limit 400."
+   },
+   {
+    "name": "needsOwnCode: Portal opening",
+    "problem": "Overstated. 'Which solids collide' is already in the list of things a rule can write.",
+    "fix": "W1 volume in front of the opening: that wall does not collide with the body while inside, and F15 fires when its centre crosses the plane. Only the drawing and a body that is half through need world code."
+   }
+  ],
+  "disguisedCode": [
+   {
+    "what": "F8 'product' law: base * exp(k*stretch + c*outward speed)",
+    "why": "Only the Trackmania tyre uses it. It is that glitch's formula behind a menu option.",
+    "generalVersion": "Delete the law choice. Every amount is already 'a product of curves of readable values'; add the curve shapes power, exponential and points. The tyre is then across-speed^2 * distance^-1 * e^(stretch) * e^(0.2*outward speed). Tested: 298.6, 400.4, 616.4 and 1366.5 km/h against 298.6, 400.4, 616 and 1366."
+   },
+   {
+    "what": "F6 'continuous payout by difference', with its own drain rule",
+    "why": "F-Zero GX is the only sourced user. The other two uses are models.",
+    "generalVersion": "No new mode. F1 whose limit is a stored value, plus F2 loss on that stored value whose amount reads how far that F1 was from its limit. Tested: coasting pays above 1275 km/h (research 1200 to 1300)."
+   },
+   {
+    "what": "F13 'past the largest value: reset to a value', and the Trackmania guard that sets speed to 0 after a too strong hit",
+    "why": "Each fits one game and directly sets the final speed.",
+    "generalVersion": "F13 keeps only clamp and wrap. Both cases become F4 'set' on the existing event 'threshold crossed' (speed > 9990 km/h; v^2 gained in one hit > 10000)."
+   },
+   {
+    "what": "Cannon: +2 m/s per ragdoll switch in flight",
+    "why": "The number is the result. Nothing causes it.",
+    "generalVersion": "F12 state switch changes the hull; F8 push-out then acts on the new overlap with the backpack and barrel, with the usual maximum push-out speed. The gain per switch comes out of overlap depth."
+   },
+   {
+    "what": "Burnout: min(0.45/s*speed, 17 m/s^2)",
+    "why": "The curve is drawn through the clip, so matching the clip is automatic.",
+    "generalVersion": "The reverse drive curve every car has (value at 0, growth with speed, maximum). Big Rigs is another row of the same sliders."
+   },
+   {
+    "what": "F10 'one chosen contact' for the front-left wheel",
+    "why": "As written it serves one quirk of one game.",
+    "generalVersion": "A contact selector used everywhere: all, any, mean, one by number, at least n, or a probe ahead, plus the value to use when none is found. It covers the front-left rule, 3 wheels = landed, all four wheels on dirt, and edge friction."
+   },
+   {
+    "what": "F10 'which axes the slope test reads'",
+    "why": "Only the Trackmania wall climb uses it in this form.",
+    "generalVersion": "Ground test = contact normal along any axis from the common list, compared with a limit. World up >= 0.7 is Source; |car side| < 0.707 is Trackmania; body up covers cars on walls and ceilings."
+   },
+   {
+    "what": "F14 'may be removed only by another value's timer'",
+    "why": "Written for the Mario Kart DS immunity carry.",
+    "generalVersion": "Every temporary change has an end condition built from any readable value or event. 'Own timer reaches 0' is the neutral choice; 'shared boost timer reaches 0' is the DS row."
+   },
+   {
+    "what": "Cruise in C1 (gas on or off against a saved speed)",
+    "why": "A small controller hidden in 'forced value'.",
+    "generalVersion": "A forced value may be a curve of readable values, including a saved one: gas = step(saved speed - forward speed)."
+   },
+   {
+    "what": "Nosebug 'balance assist 0 to 1'",
+    "why": "It would hold the exact angle that makes the glitch work, for this glitch only.",
+    "generalVersion": "One hand assist in H1 for every body: hold an angle to any axis with a chosen strength, maximum spin push and tolerance."
+   },
+   {
+    "what": "Wall dash: 60 m/s^2 along the wall, only when wall, spin and charge are all true",
+    "why": "Three joined conditions and an invented force that only this trick uses.",
+    "generalVersion": "F10 'share of speed into the surface that is turned along it' (0 = lost, 1 = total speed kept), as used for landings. Test first whether it gives a gain at 45 deg; add F3 only if it does not."
+   }
+  ],
+  "missingEntries": [
+   "Ruleset: Portal accelerated hops. The plan's Ahop line says 'Half-Life 2 and Portal accelerated hops'; only the Half-Life 2 one has a row",
+   "World piece: ice for any body. Only Trackmania ice exists; a person or a ball on ice has no row",
+   "Snark: its thrown body and bite push. The plan has 'snark climbing' and projectiles belong to this part",
+   "Not catalogue names, but needed by rows here: Body: Trackmania 2020 car",
+   "Not catalogue names, but needed by rows here: Body: CS person (62/45 hull) for Surf, Bhop and Climb",
+   "Not catalogue names: rockets of original Quake (about 4 u/s per point), QuakeWorld Team Fortress (6) and Fortress Forever (5.33, at least 450). They appear only as slider marks",
+   "Not a catalogue name: flip reset (Rocket League). formChanges uses it as an example but no row exists; its window has no time limit if the car never jumped"
+  ],
+  "ran": [
+   {
+    "name": "Bug slide: one pull at 300 / 400 / 600 / 1000 km/h (F8 as product of curves, F13)",
+    "expected": "298.6 / 400.4 / 616 / 1366 km/h",
+    "got": "298.6 / 400.4 / 616.4 / 1366.5",
+    "ok": true
+   },
+   {
+    "name": "Uberbug: worked example with 24.4 m/s outward",
+    "expected": "78 -> 311 m/s",
+    "got": "311.0",
+    "ok": true
+   },
+   {
+    "name": "Nosebug: break-even and dead zone (flat model, not a car on its nose)",
+    "expected": "392.1 km/h; 432.0 to 438.9",
+    "got": "392.8; 432 to 439.7",
+    "ok": true
+   },
+   {
+    "name": "Donut tyre as mapped, without the exit rule, 0.25 s from 600 km/h",
+    "expected": "1000 km/h (same row with the exit rule)",
+    "got": "483 km/h",
+    "ok": false
+   },
+   {
+    "name": "Uberbug as mapped: one hit of b=0.2, from 276 km/h",
+    "expected": "696 km/h",
+    "got": "274 (2 hits 316, 3 hits 565, 4 hits 1049)",
+    "ok": false
+   },
+   {
+    "name": "Speedslide: best slip angle and gain at 400 and 500 km/h (F3 reading F1)",
+    "expected": "3.1 deg, +3; 2.3 deg, +4.5 m/s^2",
+    "got": "3.1 deg, +3; 2.3 deg, +4.5",
+    "ok": true
+   },
+   {
+    "name": "Coasting, F-Zero GX: beats throttle after 1 s above",
+    "expected": "1200 to 1300 km/h",
+    "got": "1275 km/h",
+    "ok": true
+   },
+   {
+    "name": "Snaking, F-Zero GX: 45 deg held for 2 s, slip factor 2.0, from 1000 km/h",
+    "expected": "over 2600 km/h, still rising",
+    "got": "2437 km/h, still rising, 2600 passed at 2.5 s. The research gives no start speed",
+    "ok": false
+   },
+   {
+    "name": "Same with the stock slip factor 0.4",
+    "expected": "near 1000 km/h",
+    "got": "1076 km/h (side-speed loss unknown, set to 0)",
+    "ok": true
+   },
+   {
+    "name": "Elytra glide: glide ratio, and air speed at 30 deg up",
+    "expected": "10.10; 7.2 blocks/s",
+    "got": "10.10; 7.22",
+    "ok": true
+   },
+   {
+    "name": "Elytra glide with h read live",
+    "expected": "10.10",
+    "got": "11.22",
+    "ok": false
+   },
+   {
+    "name": "Elytra rocket as mapped (F1 along look)",
+    "expected": "33.5 blocks/s; 0.0 deg off 0.5 s after a 90 deg turn",
+    "got": "32.1 blocks/s; 17.4 deg off",
+    "ok": false
+   },
+   {
+    "name": "Elytra rocket fixed (F2 with a reference velocity)",
+    "expected": "33.5 blocks/s",
+    "got": "33.7 blocks/s",
+    "ok": true
+   },
+   {
+    "name": "Flip at 2200 uu/s: forward, side, diagonal, backward (start-of-tick read)",
+    "expected": "500, 930, 747, 1299",
+    "got": "500, 930, 747, 1299",
+    "ok": true
+   },
+   {
+    "name": "Diagonal flip with a live read",
+    "expected": "747",
+    "got": "790",
+    "ok": false
+   },
+   {
+    "name": "Stall fall speed: damping before / after gravity",
+    "expected": "15.5 uu/s",
+    "got": "15.5 / 10.1",
+    "ok": true
+   },
+   {
+    "name": "Mario Kart DS charge: a press every 10, 11, 12, 15, 5, 9 frames (F6)",
+    "expected": "30, 33, 36, 45, 45, 81 frames",
+    "got": "30, 33, 36, 45, 45, 81",
+    "ok": true
+   },
+   {
+    "name": "Mario Kart Wii charge at 5 and 2 per frame",
+    "expected": "55, 136 frames",
+    "got": "55, 136",
+    "ok": true
+   },
+   {
+    "name": "Mario Kart 64 bonus after 5, 10, 20, 31 ticks, and half-life (F1 on a stored value)",
+    "expected": "67, 89, 98.8, 99.9 %; 69 ticks",
+    "got": "67.2, 89.3, 98.8, 99.9 %; 69",
+    "ok": true
+   },
+   {
+    "name": "Conc: set at offset 100/60, then held (F7, F4)",
+    "expected": "665, 599 then 1822, 2454",
+    "got": "665, 599 then 1822, 2454",
+    "ok": true
+   },
+   {
+    "name": "TF2 rocket in air, air crouched, ground, ground crouched; sticky, crouched (F7)",
+    "expected": "540, 805, 450, 671; 810, 1000",
+    "got": "540, 805, 450, 671; 810, 1000",
+    "ok": true
+   },
+   {
+    "name": "Crouch factor in both the body row and the blast row, as mapped",
+    "expected": "rocket 805; 50 damage grenade 500",
+    "got": "1000; 1000",
+    "ok": false
+   },
+   {
+    "name": "Half-Life push zone 200, in and out at 100 fps, after 20 and 21 frames (F9)",
+    "expected": "1809, 2010",
+    "got": "1809, 2010",
+    "ok": true
+   },
+   {
+    "name": "Ahop: back hops from 352, limit 209 (F1)",
+    "expected": "495, 781, 1353, 2497",
+    "got": "495, 781, 1353, 2497",
+    "ok": true
+   }
+  ]
+ }
+]

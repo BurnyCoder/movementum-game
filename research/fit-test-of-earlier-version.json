@@ -1,0 +1,345 @@
+{
+ "agreement": {
+  "same": 20,
+  "total": 26
+ },
+ "ratings": [
+  {
+   "half": 1,
+   "rater": 1,
+   "fits": [
+    "C01:exact",
+    "C02:exact",
+    "C03:needs-core-feature",
+    "C04:needs-core-feature",
+    "C05:needs-parameter",
+    "C06:needs-core-feature",
+    "C07:needs-parameter",
+    "C08:needs-parameter",
+    "C09:needs-core-feature",
+    "C10:exact",
+    "C11:exact",
+    "C12:needs-core-feature",
+    "C13:needs-core-feature"
+   ]
+  },
+  {
+   "half": 1,
+   "rater": 2,
+   "fits": [
+    "C01:exact",
+    "C02:needs-parameter",
+    "C03:needs-core-feature",
+    "C04:needs-core-feature",
+    "C05:needs-parameter",
+    "C06:needs-core-feature",
+    "C07:needs-parameter",
+    "C08:needs-parameter",
+    "C09:needs-core-feature",
+    "C10:needs-parameter",
+    "C11:needs-parameter",
+    "C12:needs-core-feature",
+    "C13:needs-core-feature"
+   ]
+  },
+  {
+   "half": 2,
+   "rater": 1,
+   "fits": [
+    "C14:needs-core-feature",
+    "C15:needs-core-feature",
+    "C16:needs-parameter",
+    "C17:needs-core-feature",
+    "C18:needs-parameter",
+    "C19:exact",
+    "C20:needs-parameter",
+    "C21:needs-parameter",
+    "C22:needs-core-feature",
+    "C23:needs-parameter",
+    "C24:needs-core-feature",
+    "C25:needs-parameter",
+    "C26:needs-core-feature"
+   ]
+  },
+  {
+   "half": 2,
+   "rater": 2,
+   "fits": [
+    "C14:needs-core-feature",
+    "C15:needs-core-feature",
+    "C16:needs-parameter",
+    "C17:needs-core-feature",
+    "C18:needs-parameter",
+    "C19:needs-parameter",
+    "C20:needs-core-feature",
+    "C21:needs-parameter",
+    "C22:needs-core-feature",
+    "C23:needs-core-feature",
+    "C24:needs-core-feature",
+    "C25:needs-parameter",
+    "C26:needs-core-feature"
+   ]
+  }
+ ],
+ "synthesis": {
+  "agreed": [
+   {
+    "id": "C01",
+    "fit": "exact",
+    "note": "Both were slightly generous. It relies on the axis 'world up', the condition 'airborne' and a walkable-slope limit (0.7 in Source), and the plan names none of them. By the rule rater 2 used on C10, this would be needs-parameter and no chain would be exact today. Additions 1 and 2 remove the doubt."
+   },
+   {
+    "id": "C03",
+    "fit": "needs-core-feature",
+    "note": "The probe finds the floor without contact and must leave velocity alone. The 1.001 over-clip needs no setting of its own if a Limit step can be a fraction of the excess. A clean clip of a vertical fall gives zero and cannot be rescaled; 1.001 returns the full 500 from -500 (recomputed). Needs 1, 2."
+   },
+   {
+    "id": "C04",
+    "fit": "needs-core-feature",
+    "note": "Contact landing and probe landing must be two events, plus 'touched but did not land' for the edgebug. Needs 2."
+   },
+   {
+    "id": "C05",
+    "fit": "needs-parameter",
+    "note": "The chain text is partly wrong and both raters caught it. 250 ms is for hard landings only; knockback gives 2 x knockback, held between 50 and 200 ms (checked: Quake III g_combat.c lines 920-931, bg_pmove.c 1184-1187). It is cleanest as the write-back rule in addition 3, because the old velocity returns after the whole move, not per contact (bg_slidemove.c 220-221). Needs 1, 2, 3."
+   },
+   {
+    "id": "C06",
+    "fit": "needs-core-feature",
+    "note": "Checked in Valve's code: the push is capped at 250 upward (player.cpp 1634-1636) and the player leaves the ground only above 250 (gamemovement.cpp 4688). With the plan's order, a 200 u/s upward blast rises about 2.9 u in one 0.015 s tick, past the 2 u probe, so the glitch would vanish. Needs 1, 2, 5."
+   },
+   {
+    "id": "C07",
+    "fit": "needs-parameter",
+    "note": "Needs an offset on the push origin, a product of conditional factors, and a cap that can sit before the weapon factor. The code confirms that last order (tf_player.cpp 10276, 10280). Whether a weak grounded blast survives also depends on 2 and 5, but that is outside the chain as written. Needs 1."
+   },
+   {
+    "id": "C08",
+    "fit": "needs-parameter",
+    "note": "One Gain with separate horizontal and vertical factors is enough. That also avoids rater 1's problem with two concs in one tick. The 2.74, 4.10 and 280 figures were not checked here. Needs 1."
+   },
+   {
+    "id": "C09",
+    "fit": "needs-core-feature",
+    "note": "Checked: base velocity is added before the move and removed after it, and is paid out as 1 + dt/2 (player_command.cpp 115-119). Its vertical part goes into real velocity every tick (gamemovement.cpp 1259). Needs 1, 3."
+   },
+   {
+    "id": "C12",
+    "fit": "needs-core-feature",
+    "note": "Rater 2 named the sharper reason. In a small test of 20 reversals, a signed speed along facing reached -60, while a world-space velocity cancelled to 0. 'Stored number x facing' as a motion channel solves this and the animation factor together. Needs 1, 3."
+   },
+   {
+    "id": "C13",
+    "fit": "needs-core-feature",
+    "note": "The active state must be able to mute speed-writing blocks it does not own. A condition on one Loss block copies the result but fails as soon as another block is stacked. Needs 1, 4."
+   },
+   {
+    "id": "C14",
+    "fit": "needs-core-feature",
+    "note": "Needs a state that can disagree with ground contact, last tick's position, and a restore step placed after the ground check. Needs 1, 4, 5."
+   },
+   {
+    "id": "C15",
+    "fit": "needs-core-feature",
+    "note": "Rater 1's test shows that running outside velocity is what drives the growth. The public decompilation of this function is marked non-matching, so 'divided by dt' stays a model. Needs 1, 3, 4."
+   },
+   {
+    "id": "C16",
+    "fit": "needs-parameter",
+    "note": "Same label, different mechanism; see the disagreements. Needs 1."
+   },
+   {
+    "id": "C17",
+    "fit": "needs-core-feature",
+    "note": "The gain comes from one coarse explicit step, so operators must run inside each substep. Contacts must say wheel or body. Needs 1, 2, 5."
+   },
+   {
+    "id": "C18",
+    "fit": "needs-parameter",
+    "note": "Rater 1 matched the published formula using only stored values. The two real gaps are an axis turned by input and numbers that multiply two curves. Rater 2's 'continuous read' for Store is not a gap, because the plan already lets any number be a curve of a stored value. Needs 1."
+   },
+   {
+    "id": "C21",
+    "fit": "needs-parameter",
+    "note": "Same label, but rater 2 asked for a special mode that is not needed; see the disagreements. Needs 1."
+   },
+   {
+    "id": "C22",
+    "fit": "needs-core-feature",
+    "note": "Same label, but rater 2 asked for more than is needed; see the disagreements. Needs 1, 4."
+   },
+   {
+    "id": "C24",
+    "fit": "needs-core-feature",
+    "note": "The forced Walking state must be read by the jump before the ground check corrects it. The one-tick explanation rests on a single decompile-based source, so badge it as a model. Needs 1, 4."
+   },
+   {
+    "id": "C25",
+    "fit": "needs-parameter",
+    "note": "Rater 2 was more precise: 'no undo' applies only to the last direction tried; otherwise the net move would not be -18. Collision on/off becomes a writable value. The stepped search needs its own small setting. Needs 1, 7."
+   },
+   {
+    "id": "C26",
+    "fit": "needs-core-feature",
+    "note": "Really three glitches; split it into three catalogue entries. Rater 2 was too strict in asking for an 'apply once, remove later' mode: rater 1's Gain add and Gain subtract on a stored stat does it, once each stored value says whether a save keeps it. The mixed clocks are the real core gap. Needs 1, 5."
+   }
+  ],
+  "disagreements": [
+   {
+    "id": "C02",
+    "ratings": "rater 1 exact, rater 2 needs-parameter",
+    "resolution": "needs-parameter. Rater 1 was too generous: the settings use a flattened view direction, the sign of the forward key and a cap chosen by stance, and the plan lists none of these. Valve's code uses all three (gamemovement.cpp 2478-2493). One Limit is still the right shape, so addition 1 is enough."
+   },
+   {
+    "id": "C10",
+    "ratings": "rater 1 exact, rater 2 needs-parameter",
+    "resolution": "needs-parameter. Rater 1 took 'fresh press', 'frames since landing' and 'the last action was a long jump' for granted. Rater 2 is also right that the chain text is wrong: Super Mario 64 only counts a press after a released frame (game_init.c 542-545), so normal input gives at most one hop every second frame, not every frame. The one-sided cap is confirmed (mario.c 870-872). Addition 1 is enough."
+   },
+   {
+    "id": "C11",
+    "ratings": "rater 1 exact, rater 2 needs-parameter",
+    "resolution": "needs-parameter. Rater 1 was inconsistent: it said Leak lacks fields in C05 but treated the same Leak as complete here. What is needed is 'a blocked step leaves stored speed unchanged' (addition 3) and a downhill axis (addition 1). Rater 1's correction holds: the sliding check is off only below the water line (mario.c 1340, mario_actions_moving.c 467-478), so on dry slippery ground sliding starts instead. The game also scales each ground step by the floor normal without changing speed (mario_step.c 328), one more use of addition 3."
+   },
+   {
+    "id": "C19",
+    "ratings": "rater 1 exact, rater 2 needs-parameter",
+    "resolution": "needs-parameter, for a smaller reason than rater 2 gave. Rater 1 was too generous: it uses 'on a left press' here but lists the same per-direction key event as missing in C23. Rater 2 was too strict on the rest: combine rules, tiers and hold-then-decay on Store are all plain Limits acting on stored values. I rebuilt that version and it matched hand-written code on 200,000 random ticks with 0 mismatches. Addition 1 is enough."
+   },
+   {
+    "id": "C20",
+    "ratings": "rater 1 needs-parameter, rater 2 needs-core-feature",
+    "resolution": "needs-parameter. My rule: core means new simulation state, a different tick order or a different integration. A wheel count and separate pitch, yaw and roll inputs only expose what a car with wheels and air control must already have. Rater 2's key point still stands: 'some input is held' and 'the inputs add to zero' must both be readable, or the stall cannot happen. The stall then appears by itself, settling near 10 uu/s (recomputed). Additions 1 and 2."
+   },
+   {
+    "id": "C23",
+    "ratings": "rater 1 needs-parameter, rater 2 needs-core-feature",
+    "resolution": "needs-parameter. Per-key press events and a 'wall contact ended' event with its reason only expose existing information; a stored flag covers 'fell off, did not jump'. The action state (addition 4) makes the reason cleaner but is not required. Redirect needs a blend fraction and a maximum change per use (addition 6). Rater 1 found a workaround without them, but it muddies the speed ledger and cannot be morphed."
+   },
+   {
+    "id": "C16",
+    "ratings": "both needs-parameter, different mechanisms",
+    "resolution": "Rater 2's version is simpler: a Limit whose cap rises to 1.277 on diagonals, plus a slow turn. I ran it and got 1.265, 1.201 and 0.990, against 1.265, 1.202 and 0.990 in the research data. Rater 1's displacement-only version gives the same three averages, so these numbers cannot tell them apart. The turn rate is itself a Limit on a stored heading (same results), so only addition 1 is needed. Zigzag should move from Thrust to Limit in the operator table."
+   },
+   {
+    "id": "C21",
+    "ratings": "both needs-parameter, different additions",
+    "resolution": "Rater 2's 'transfer with efficiency' mode on Redirect is too special. Two Thrusts that read the same saved speed do it, and rater 1 matched the published update to 3e-15 that way. What matters is reading the value from before the change, either from a stored copy or with the 'read tick-start values' choice in addition 5."
+   },
+   {
+    "id": "C22",
+    "ratings": "both needs-core-feature, different features",
+    "resolution": "Rater 2 was too strict: two speed stores are not needed. One velocity with limit = pose cap + stored extra is the same by algebra. My test of 3,000 random runs, including wall hits that clear both, differed by at most 4e-15. The real gap is poses as states with ordered transitions, as rater 1 said."
+   }
+  ],
+  "additions": [
+   {
+    "name": "1. One closed list of named values, events and number rules",
+    "what": "Not a new operator. It writes down what the four shared parts (axes, events, conditions, curves) may contain. (a) Values are typed: number, flag, vector or point, label. Readable: velocity, position, facing, view, raw input per key and as pitch/yaw/roll, last tick's position and actual displacement, contact normal, stance, water, tick length, any stored value. Writable: velocity, position, facing, spin, wish, gravity, which solids collide, and stored values. (b) An axis is any vector value, optionally flattened, projected, rotated by an angle, offset or sign-flipped; world up and downhill are included. (c) A number is a product of curves of any values, with minimum and maximum; a factor may differ for horizontal and vertical; a Limit step may be a fraction of the excess. (d) Conditions compare a value with a number or another value, or test the time since an event. (e) Events: key press and release, landing, contact start and end, volume enter and leave, hit, load, value crosses a threshold. Each carries its numbers, such as strength, impact speed, distance and reason. (f) Each stored value says whether an in-game save keeps it. Alone it takes the count from 1 to 9 of 26 (C02, C07, C08, C10, C16, C18, C19, C21).",
+    "neededBy": [
+     "C02",
+     "C03",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C20",
+     "C21",
+     "C22",
+     "C23",
+     "C24",
+     "C25",
+     "C26"
+    ],
+    "cost": "medium: mostly schema and lookup code, but it must be complete and frozen before any block is written"
+   },
+   {
+    "name": "2. Ground and contact rule as data",
+    "what": "One record per body or preset: probe distance (0.25 u Quake III, 2 u Source), steepest walkable slope, the upward speed that breaks ground contact (140 or 250 in Source), and what becoming grounded does to vertical speed (keep, wipe, convert). Three separate events: landed by contact during the move, landed by probe, touched but did not land, each with the speed from before the tick. Every contact says which part touched (wheel, body) and how many. With addition 1: 12 of 26 (adds C03, C04, C20). It also settles the slope limit that surf in C01 relies on.",
+    "neededBy": [
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C17",
+     "C20"
+    ],
+    "cost": "low to medium: the solver already does this work; it has to be made settable and reported"
+   },
+   {
+    "name": "3. Motion separate from stored velocity",
+    "what": "The move uses a sum of channels. A channel is a vector, or a stored number times an axis, with a factor on the distance moved. Each channel says whether friction, caps and air acceleration can see it. After the solver, a write-back rule decides what happens to the stored speed: take the clipped velocity (Quake), keep it (blocked step in Super Mario 64, Quake III skimming), zero it, or set it to actual displacement / dt (cruise boost). The plan already has that last option, but only as one of five push-out styles. With 1 and 2: 16 of 26 (adds C05, C09, C11, C12). Write-back also replaces Leak in C05 and C11.",
+    "neededBy": [
+     "C05",
+     "C09",
+     "C11",
+     "C12",
+     "C15"
+    ],
+    "cost": "medium to high: it touches the solver, every speed cap and the speed ledger, so it belongs in the first version of the core"
+   },
+   {
+    "name": "4. Action state as data",
+    "what": "One exclusive named state per body, separate from ground contact. Each state has a length, a hull, a jump permission, a cap, allowed next states, a priority when two are requested in one tick, and a list of speed-writing block types it mutes. Events: entered, finished, interrupted, replaced, left (with reason and previous state). One setting says when a state that disagrees with ground contact is corrected: before the jump, after it, some ticks later, or never. Gain sets the state, as it sets any stored value. With 1 to 3: 20 of 26 (adds C13, C15, C22, C24).",
+    "neededBy": [
+     "C13",
+     "C14",
+     "C15",
+     "C22",
+     "C24"
+    ],
+    "cost": "medium: a small state table, but every body and every speed-writing block needs a type tag that the state can mute"
+   },
+   {
+    "name": "5. A schedule on every operator, force and core step",
+    "what": "Four choices each: where in the tick it runs (including before the ground check and after the move), once per tick or once per substep, which clock's dt it uses (or none, for a fixed impulse), and whether it reads live or tick-start values. Gravity becomes two halves around the move, which covers both the average-velocity move of Quake III and Source's start and finish gravity. This replaces separate requests for a blast phase, an integration switch and named clocks. With 1 to 4: 24 of 26 (adds C06, C14, C17, C26). The plan's own 4.5 u/s void test also needs it: one gravity step before a move that wipes speed leaves 0, while a half step after it leaves 4.5.",
+    "neededBy": [
+     "C06",
+     "C14",
+     "C17",
+     "C26"
+    ],
+    "cost": "medium now, high later: the fixed tick becomes an ordered list, and changing it after replays exist would break them"
+   },
+   {
+    "name": "6. Blend fraction and maximum change on Redirect",
+    "what": "Redirect turns by a fraction (which can be a curve of time) and has a limit on the size of the velocity change per use. With 1 to 5: 25 of 26. A workaround exists, so this is the first one to drop.",
+    "neededBy": [
+     "C23"
+    ],
+    "cost": "low: two numbers on one operator"
+   },
+   {
+    "name": "7. Ordered search as a push-out style",
+    "what": "A list of directions, a step size, a maximum distance, and what to do when a direction fails (go back or stay). The solver's shortest way out is not the same: rater 1 found different answers in 0.3 to 1.7% of cases with several slabs. With 1 to 6: 26 of 26, on paper.",
+    "neededBy": [
+     "C25"
+    ],
+    "cost": "low: one short routine; helps the fewest chains here"
+   }
+  ],
+  "eleventhOperator": "Strongest case for yes: all 10 operators change quantities, but five chains (C13, C14, C15, C22, C24) turn on a discrete switch between states. A switch does what no operator does: it picks one state out of several, settles two requests in one tick, fires 'left' and 'replaced' events, and silences blocks it does not own. Calling that 'Gain sets a value' hides most of the work, and Leak cannot stand in, because in C14 and C24 there is no earlier value to survive. An operator called Switch would make this visible.\n\nVerdict: no eleventh operator, but the plan's current reason for saying so is too weak. This follows the standard split in hybrid automata: control modes, flow conditions that act inside a mode, and jump conditions that say when to switch and what the switch changes ([Henzinger 1996](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/ERL-96-28.pdf); I read search excerpts, not the paper). The operators are the flows and the changes made at a switch. What is missing is the set of modes, which is structure the operators run inside, so it belongs in the core. The write itself is a plain Gain on a label. The other candidates also fall away: 'transfer' is two Thrusts reading one saved value, and combine, tier and decay rules are Limits on stored values.\n\nIf anything, the list may shrink. Leak names a result, not a mechanism. In every chain where a rater used it, write-back, a timer, a stored flag, a lost end event or a save flag does the work. Give Leak defined fields or fold it into addition 3. I checked this only on these 26 chains, not on mega jump or the New Vegas dash.\n\nThe honest claim is '10 operators plus five shared core features', not '10 operators are enough'. After reconciling, 1 chain is exact, 13 need parameters and 12 need core features.",
+  "risks": [
+   "The coverage counts (1, 9, 12, 16, 20, 24, 25, 26 of 26) are a paper analysis. Only small pieces were run (C16, C19, C22, the C03 clip, the C20 fall speed, the C12 sign flip, the void gravity step). Each chain still has to match a direct copy of its rule in code.",
+   "The additions were chosen to fit these 26 chains, so fitting them proves nothing about generality. The preregistered test must use games nobody has looked at, with the operators, addition 1's list and the core features all frozen first.",
+   "The plan's 80% test would probably fail as it stands. Even if every needs-parameter chain counts as fitting, only 14 of 26 (54%) fit without new simulation code. The 26 may be harder than average, so this is a warning, not an estimate for the whole catalogue.",
+   "Addition 1 is the largest and could become a hiding place. If anything can be added to the list later, the claim cannot fail. Publish it with a version number and count every later entry as a miss.",
+   "The raters agree on 20 of 26 labels (Cohen's kappa 0.61). In all six splits rater 2 was exactly one step stricter, so the gap is mostly a different reading of what the plan leaves unsaid. Write the exact / parameter / core rule down before the next rating round.",
+   "Additions 2 to 5 change the core. The plan calls the core 'final shape' in build step 2, so they belong in that step. Adding them later would break replays, snapshots and hashes.",
+   "Motion channels and muted blocks make the speed ledger harder. Each channel, the write-back and each muted block needs its own line, or credits will not add up. Strength k also needs a rule for blocks that only switch a state.",
+   "Stacking gets more complicated. A state that mutes friction, or an operator that writes facing, affects every block on the body, so the UI must show who muted what. Otherwise blocks will look broken.",
+   "Correct the traced rules before importing them: C05 (knockback is 50 to 200 ms, not 250), C10 (one hop every second frame at most), C11 (needs a slope below the water line), C25 ('no undo' only for the last direction). C15 and C24 rest on weak sources and should carry the model badge.",
+   "I checked Source, TF2, Quake III and Super Mario 64 rules in public code. The other games' numbers (Wind Waker, Ocarina of Time, Super Metroid, Trackmania, F-Zero GX, Rocket League, Titanfall, Crash, SpongeBob, Elytra) were taken from the raters and the chain texts."
+  ]
+ }
+}

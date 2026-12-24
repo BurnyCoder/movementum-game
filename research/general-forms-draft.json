@@ -1,0 +1,2305 @@
+{
+ "forms": [
+  {
+   "id": "R0",
+   "name": "Rule card (the settings every rule has)",
+   "sentence": "Every rule says when it runs, what it reads, what it changes, in which direction, by how much and how strongly; the forms below only fill in the 'by how much'.",
+   "formula": "if the event happens AND (test group A OR test group B ...) AND the window is open AND uses are left AND no cooldown: new value = old + strength x (form result - old), kept only if the chosen quantity moves the chosen way",
+   "sliders": [
+    {
+     "name": "When it runs",
+     "unit": "choice",
+     "range": "every tick, every substep, or an event: key pressed or released, landed by contact, landed by probe, touched without landing, contact / overlap / zone started or ended, noticed as stuck, hit, blast, load, clock stopped or resumed, timer ended, threshold crossed, action finished / interrupted / replaced, body shape changed",
+     "neutral": "no rule listens"
+    },
+    {
+     "name": "Conditions",
+     "unit": "tests",
+     "range": "groups of tests joined by AND, groups joined by OR, on any readable value, also before and after a change",
+     "neutral": "none (always true)"
+    },
+    {
+     "name": "What it writes",
+     "unit": "choice",
+     "range": "stored velocity, this tick's move only, a motion channel, position, facing, spin, held-key direction, a memory value, a shared value (gravity, limit, friction, mass), 'standing', which solids collide",
+     "neutral": "stored velocity"
+    },
+    {
+     "name": "Which contacts count",
+     "unit": "choice, number",
+     "range": "any, all, average, one by number, at least n, or a probe ahead, plus a fallback value",
+     "neutral": "any"
+    },
+    {
+     "name": "Probe",
+     "unit": "m, degrees",
+     "range": "start point, direction, length 0 to 5 m, wanted result (hit or free), slope range",
+     "neutral": "none"
+    },
+    {
+     "name": "Age of the value read",
+     "unit": "s or ticks",
+     "range": "live, before this event, start of tick, 0 to 2 s ago, or a saved copy",
+     "neutral": "live, in list order"
+    },
+    {
+     "name": "Direction",
+     "unit": "0 to 1 blend",
+     "range": "blend of two axes: keys, facing, view, velocity, surface normal, along wall, world up, downhill, toward a point, another body's axes, a saved direction; with a fallback when the axis has no length",
+     "neutral": "the one chosen axis"
+    },
+    {
+     "name": "Direction tools",
+     "unit": "degrees, share, count",
+     "range": "flatten 0 to 1, rotate -180 to 180, mirror in a surface, snap to 2 to 16 directions, aim over for gravity (off, low arc, high arc)",
+     "neutral": "0, 0, off, off, off"
+    },
+    {
+     "name": "Point on the body",
+     "unit": "m from centre",
+     "range": "one point for measuring, one for applying; off-centre also changes spin",
+     "neutral": "centre of mass for both"
+    },
+    {
+     "name": "Amount",
+     "unit": "ordered list",
+     "range": "steps of plus, times, at most, at least; each step is a number or a curve of any readable value",
+     "neutral": "one plain number"
+    },
+    {
+     "name": "Random spread",
+     "unit": "plus or minus, same unit as the amount",
+     "range": "0 to 100 % of the amount, seeded so replays match",
+     "neutral": "0"
+    },
+    {
+     "name": "Window opens / closes",
+     "unit": "ticks or s after the event",
+     "range": "0 to 1 s each",
+     "neutral": "opens at 0, never closes"
+    },
+    {
+     "name": "Early press (buffer) / late press",
+     "unit": "s or ticks",
+     "range": "0 to 0.5 s, or the whole flight",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Needs a fresh press",
+     "unit": "yes / no",
+     "range": "no, or yes (a press in the air is used up)",
+     "neutral": "no"
+    },
+    {
+     "name": "Cooldown",
+     "unit": "s",
+     "range": "0 to 30, starting on the attempt or only on success; any event can clear it",
+     "neutral": "0"
+    },
+    {
+     "name": "Uses",
+     "unit": "count",
+     "range": "1 to 10 or unlimited, with a list of events that refill them",
+     "neutral": "unlimited"
+    },
+    {
+     "name": "Same surface again",
+     "unit": "degrees, s, m",
+     "range": "refuse a surface within 0 to 180 degrees of the last one, for 0 to 10 s, or unless 0 to 5 m lower; cleared by a named action",
+     "neutral": "off"
+    },
+    {
+     "name": "Keep the change only if",
+     "unit": "choice",
+     "range": "always, or only if a chosen quantity goes up or down",
+     "neutral": "always"
+    },
+    {
+     "name": "Vesting time",
+     "unit": "s",
+     "range": "0 to 1 with a curve; leaving the action early takes back the part not yet earned",
+     "neutral": "0"
+    },
+    {
+     "name": "Slot in the tick",
+     "unit": "list",
+     "range": "one or more named slots, for example before jump, on jump, after move; rules in one slot run in list order",
+     "neutral": "the form's usual slot"
+    },
+    {
+     "name": "Time step used",
+     "unit": "choice",
+     "range": "elapsed time, normal tick, the tick that made the overlap, or none (fixed amount per tick)",
+     "neutral": "elapsed time"
+    },
+    {
+     "name": "Strength",
+     "unit": "x",
+     "range": "0 to 3 (1 = as in the original)",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Core 1: shared list of values, axes, events, conditions and curves",
+    "Core 5: schedule",
+    "Works on top of all 10 operators"
+   ],
+   "specialCases": [
+    {
+     "name": "Superglide window (Apex)",
+     "values": "slide may start from 1 to 1 ticks after the jump out of a mantle; jump only in the last 0.15 s of the mantle; same tick refused"
+    },
+    {
+     "name": "Perfect hop window (SimpleKZ)",
+     "values": "late press 1 tick, or 3 ticks if pressed within the last 3; reads the saved landing speed, not the live one"
+    },
+    {
+     "name": "Jump key while airborne (Quake 3 against Half-Life)",
+     "values": "Quake 3: early press = whole flight. Half-Life: early press 0, fresh press needed on the ground"
+    },
+    {
+     "name": "Coyote time and jump buffer (Celeste)",
+     "values": "late 0.1 s, early 0.083 s"
+    },
+    {
+     "name": "No second kick off the same wall (Mirror's Edge)",
+     "values": "same surface within 11.5 degrees refused for 2 s, cleared by walking"
+    },
+    {
+     "name": "Scorch Shot against Half-Life 2 grenade",
+     "values": "order of steps: 'at most 1000, then x0.65' against 'at most 1000 total, then at most 250 upward'"
+    },
+    {
+     "name": "Diagonal flip (Rocket League)",
+     "values": "forward speed read at tick start: +747 uu/s at 2200; read live it would be 790"
+    },
+    {
+     "name": "Slope landing fix (Momentum Mod)",
+     "values": "keep the change only if sideways speed goes up"
+    }
+   ]
+  },
+  {
+   "id": "I1",
+   "name": "Controls (what your keys ask for)",
+   "sentence": "Turns held keys and stick into the direction and speed you are asking for, before any physics happens.",
+   "formula": "wish = combine(key x speed per key x key's axis), then length limited between floor share x speed and ceiling, then the part that opposes your motion x braking factor",
+   "sliders": [
+    {
+     "name": "Speed per key (forward, back, side, up)",
+     "unit": "m/s",
+     "range": "0 to 30 each",
+     "neutral": "equal to the body's run speed, up 0"
+    },
+    {
+     "name": "How keys combine",
+     "unit": "choice",
+     "range": "normalised, not normalised, scaled by the largest key",
+     "neutral": "normalised"
+    },
+    {
+     "name": "Up or jump key counts in the total",
+     "unit": "yes / no",
+     "range": "no, yes",
+     "neutral": "no"
+    },
+    {
+     "name": "Direction bonus",
+     "unit": "x",
+     "range": "0 to 2, a curve of the key angle",
+     "neutral": "1"
+    },
+    {
+     "name": "Plane of movement",
+     "unit": "0 to 1",
+     "range": "0 = flat, 1 = along the ground; or along the 3D view",
+     "neutral": "0"
+    },
+    {
+     "name": "Which ground normal",
+     "unit": "s",
+     "range": "current, or remembered and blending over 0 to 2 s",
+     "neutral": "current"
+    },
+    {
+     "name": "Upward part kept in the air",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Shortest wish",
+     "unit": "share of current speed",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Longest wish",
+     "unit": "m/s or x current speed",
+     "range": "0 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Braking factor",
+     "unit": "x on the part that opposes motion",
+     "range": "0 to 5, above a set speed, along world axes or travel direction",
+     "neutral": "1"
+    },
+    {
+     "name": "Per control: scale and forced value",
+     "unit": "x, or a curve",
+     "range": "0 to 1, or a fixed or computed value",
+     "neutral": "1, nothing forced"
+    },
+    {
+     "name": "Allowed keys and key pairs",
+     "unit": "list",
+     "range": "any subset",
+     "neutral": "all"
+    },
+    {
+     "name": "Change per second and delay",
+     "unit": "1/s, s",
+     "range": "0.5 to instant, 0 to 0.5",
+     "neutral": "instant, 0"
+    }
+   ],
+   "uses": [
+    "Core 1: shared list",
+    "No operator of the plan covers this; it feeds Limit and Thrust"
+   ],
+   "specialCases": [
+    {
+     "name": "Straferun (Doom)",
+     "values": "not normalised, forward 50 with side 40 or 50: x1.28 or x1.41. It also needs an F1 engine and friction x0.90625 per tic"
+    },
+    {
+     "name": "Holding jump (Quake 3)",
+     "values": "scaled by the largest key, jump key counts: one key gives 226 instead of 320 u/s"
+    },
+    {
+     "name": "Air limit lock (Portal 2)",
+     "values": "above 300 u/s flat speed: braking factor 0 on each world axis faster than 150"
+    },
+    {
+     "name": "Air stop (CPM)",
+     "values": "key against motion: acceleration x2.5"
+    },
+    {
+     "name": "Zigzag bonus (Crash)",
+     "values": "direction bonus x1.277 on diagonals"
+    },
+    {
+     "name": "Circle-jump flying (Crysis)",
+     "values": "plane 0.7 rising to 1, remembered normal over 0.15 s, longest wish = max(1.5 m/s, current speed)"
+    },
+    {
+     "name": "Cruise block (Trackmania 2020)",
+     "values": "gas forced: on below the saved speed, off at or above it"
+    },
+    {
+     "name": "Run styles (Momentum Mod)",
+     "values": "allowed keys only: W only, A and D only, sideways, backwards"
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "name": "Pull toward a speed (limit, friction and engine in one)",
+   "sentence": "Measures a speed and moves it toward a target; a target of 0 is friction, no target is an engine, anything else is a speed limit.",
+   "formula": "gap = limit - measured part of (v - reference). step = min(largest step, (base + share x max(|gap|, lowest speed) + drag x gap^2) x dt). v moves by min(step, reach x |gap|) toward the limit, along the push direction. No limit: v += push direction x step",
+   "sliders": [
+    {
+     "name": "What is measured",
+     "unit": "choice",
+     "range": "part along an axis, each axis of a set, flat speed, total speed, angle between two axes, or a memory value",
+     "neutral": "part along the axis"
+    },
+    {
+     "name": "Limit",
+     "unit": "m/s (or the unit of the value)",
+     "range": "-1000 to 1000, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Starts above / starts below",
+     "unit": "x limit",
+     "range": "0 to 3",
+     "neutral": "1 / 1"
+    },
+    {
+     "name": "Base push below / above the limit",
+     "unit": "m/s per s",
+     "range": "0 to 500, or at once",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Share per second below / above",
+     "unit": "1/s",
+     "range": "-15 to 200 (negative feeds speed)",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Drag (grows with speed squared)",
+     "unit": "1/m",
+     "range": "-0.1 to 0.1",
+     "neutral": "0"
+    },
+    {
+     "name": "Lowest speed used for the share",
+     "unit": "m/s",
+     "range": "0 to 5",
+     "neutral": "0"
+    },
+    {
+     "name": "Largest step",
+     "unit": "m/s per use",
+     "range": "0 to 50, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Reach",
+     "unit": "x gap",
+     "range": "0 to 2, or no stop (1 = stops exactly at the limit)",
+     "neutral": "1"
+    },
+    {
+     "name": "Push direction against measured direction",
+     "unit": "degrees or an axis",
+     "range": "-180 to 180, or any axis (view, normal, sideways)",
+     "neutral": "0 (same direction)"
+    },
+    {
+     "name": "Sideways share",
+     "unit": "share",
+     "range": "0 to 1.5: how much of the crosswise speed is also corrected",
+     "neutral": "0"
+    },
+    {
+     "name": "Largest step applies to",
+     "unit": "0 to 1",
+     "range": "0 = each part on its own, 1 = the whole correction",
+     "neutral": "0"
+    },
+    {
+     "name": "Reference velocity",
+     "unit": "m/s vector",
+     "range": "ground, platform, wind, or a multiple of an axis",
+     "neutral": "0 (the world)"
+    },
+    {
+     "name": "Vertical speed counts in the measurement / in the change",
+     "unit": "share",
+     "range": "0 to 1 each",
+     "neutral": "1 / 1"
+    },
+    {
+     "name": "Stop below",
+     "unit": "m/s",
+     "range": "0 to 1, for flat speed or all speed",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Operator: Limit",
+    "Operator: Loss",
+    "Operator: Thrust",
+    "Core 1",
+    "Core 3 (each channel says if limits see it)",
+    "Core 5"
+   ],
+   "specialCases": [
+    {
+     "name": "Air strafe (Quake 1, Half-Life, Source; Portal)",
+     "values": "measured along the keys, limit 30 (Portal 60) u/s, base 10 x wish speed (Portal 15), nothing above the limit"
+    },
+    {
+     "name": "Accelerated back hop (Half-Life 2, later engine)",
+     "values": "on jump, flat speed, limit 209 crouched to 352 sprinting, above: at once, push direction = view. Facing backwards: 352, 495, 781, 1353, 2497, then 3500 with the top-speed row"
+    },
+    {
+     "name": "Backwards long jump limit (Super Mario 64)",
+     "values": "along facing, limit 48, at once above, nothing below, so backward speed has no limit"
+    },
+    {
+     "name": "Friction (Quake 3)",
+     "values": "limit 0, share 6 per s, lowest speed 100 u/s, vertical counts 0 but shrinks 1"
+    },
+    {
+     "name": "Hop cap (Half-Life 1; TF2)",
+     "values": "starts above 1.7, limit 1.105 x top speed, 3D; TF2: 1.2 and 1.2"
+    },
+    {
+     "name": "Superswim (Wind Waker)",
+     "values": "signed speed, push 3 x cos(turn) per tick, limit 18 above only, no lower limit"
+    },
+    {
+     "name": "Firework rocket on elytra (Minecraft)",
+     "values": "limit 0 against reference 1.5 x look, share 0.5 per tick, plus an engine of 0.1 along look: about 33.7 blocks/s"
+    },
+    {
+     "name": "Speedslide (Trackmania)",
+     "values": "engine 10 x s + (1-s) x normal curve, s = how far side grip is over its cap (best at 1)"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "name": "Kick (a change at one moment)",
+   "sentence": "On an event, each direction of your speed is kept in part, added to, raised to a minimum or cut to a maximum.",
+   "formula": "for each direction (forward, back, side, up, down): new = clamp(keep x old + add, floor, ceiling), changed by at most the largest change. Set is keep 0; add is keep 1",
+   "sliders": [
+    {
+     "name": "Keep, per direction",
+     "unit": "x old speed",
+     "range": "-3 to 5",
+     "neutral": "1"
+    },
+    {
+     "name": "Add, per direction",
+     "unit": "m/s",
+     "range": "-100 to 100, may read any value (run speed, angle, charge)",
+     "neutral": "0"
+    },
+    {
+     "name": "Floor, per direction and total",
+     "unit": "m/s",
+     "range": "-100 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Ceiling, per direction and total",
+     "unit": "m/s",
+     "range": "0 to 1000, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Largest change",
+     "unit": "m/s",
+     "range": "0 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Kick direction, straight up to surface normal",
+     "unit": "0 to 1",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Delay",
+     "unit": "s",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Spread over time",
+     "unit": "s",
+     "range": "0 (at once) to 2, with a curve",
+     "neutral": "0"
+    },
+    {
+     "name": "Share the other body feels",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Operator: Gain",
+    "Core 1",
+    "Core 5 (jump before friction)"
+   ],
+   "specialCases": [
+    {
+     "name": "Jump (Quake 1; Quake 3; Half-Life 2)",
+     "values": "up: keep 1 add 270; keep 0 add 270; add 160 with keep 1 standing and 0 crouched"
+    },
+    {
+     "name": "Backwards long jump (Super Mario 64)",
+     "values": "forward keep 1.5, up set to 30, on a fresh press in the 5 landing ticks"
+    },
+    {
+     "name": "Ultra (Celeste)",
+     "values": "sideways keep 1.2, vertical keep 0, once per down-diagonal dash"
+    },
+    {
+     "name": "Held conc (Fortress Forever)",
+     "values": "sideways keep 2.74, up keep 4.10; grounded below 550 u/s: 2.603, and up (old + 90) x 4.10"
+    },
+    {
+     "name": "Wall boost (Mirror's Edge)",
+     "values": "p = look into the wall: along keep 0.1 + 0.9 x (1-p), out = 120 + 400p. From 720: 730 at p=0, 914 at p=-0.3"
+    },
+    {
+     "name": "Wall kick (Titanfall 2 re-creation)",
+     "values": "up: floor 230, largest change 345; out +205, plus 70 if you fell off first; keys +75. From 340: 463 or 498 u/s"
+    },
+    {
+     "name": "Flip (Rocket League)",
+     "values": "add 500 uu/s forward, side x(1+0.9r), backward x1.067 x (1+1.5r), r = speed at tick start / 2300"
+    },
+    {
+     "name": "Tube cannon (Satisfactory)",
+     "values": "along keep about 1.203 per entrance: 54, 65, 79, 95, 114 km/h (players' measurements)"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "Turn (steer without paying speed)",
+   "sentence": "Turns your speed, your facing or a saved direction toward another direction, and decides how much speed survives the turn.",
+   "formula": "goal = straight blend of v and axis x |v| by the share (or v + push x axis), stretched to the old length by 'goal length'. v moves toward the goal by at most the largest change. Then |v| is held between lowest and highest share of the old speed",
+   "sliders": [
+    {
+     "name": "What turns",
+     "unit": "choice",
+     "range": "velocity, facing, or a saved direction",
+     "neutral": "velocity"
+    },
+    {
+     "name": "Part that turns",
+     "unit": "choice",
+     "range": "all of it, or only the part along an axis",
+     "neutral": "all"
+    },
+    {
+     "name": "Turn amount as a share",
+     "unit": "share of the gap",
+     "range": "0 to 1 per use or per tick",
+     "neutral": "0"
+    },
+    {
+     "name": "Turn amount as an angle",
+     "unit": "degrees per s",
+     "range": "0 to 1000, or at once; a curve of angle and speed",
+     "neutral": "0"
+    },
+    {
+     "name": "Turn amount as a push",
+     "unit": "m/s",
+     "range": "0 to 100",
+     "neutral": "0"
+    },
+    {
+     "name": "Goal length",
+     "unit": "0 to 1",
+     "range": "0 = straight blend (cuts the corner), 1 = stretched to the old speed",
+     "neutral": "0"
+    },
+    {
+     "name": "Largest change",
+     "unit": "m/s per use",
+     "range": "0 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Lowest / highest speed after the turn",
+     "unit": "x old speed",
+     "range": "0 to 1 / 1 to none (1 and 1 = always keep speed)",
+     "neutral": "0 / none"
+    },
+    {
+     "name": "Efficiency",
+     "unit": "x, curve of angle",
+     "range": "0 to 1.5",
+     "neutral": "1"
+    }
+   ],
+   "uses": [
+    "Operator: Redirect",
+    "Core 1"
+   ],
+   "specialCases": [
+    {
+     "name": "Lurch, tap strafe (Titanfall 2 re-creation)",
+     "values": "on each new key: share 0.7 (fading), goal length 1, largest change about 212 u/s. At 260: 60 degrees turns 43.0 free, 90 degrees turns 51.1 and leaves 227.8"
+    },
+    {
+     "name": "Air control (Quake 3 CPM)",
+     "values": "push 32 x 150 x cos^2 x dt toward W or S held alone, speed after = 1 and 1"
+    },
+    {
+     "name": "Zigzag (Crash)",
+     "values": "facing turns 337.5 degrees per s in the air, at once on the ground"
+    },
+    {
+     "name": "Superswim flip (Wind Waker)",
+     "values": "facing at once beyond 135 degrees, smooth below; the signed speed stays"
+    },
+    {
+     "name": "Wall kick (Super Mario 64)",
+     "values": "facing mirrored in the wall, then 180 degrees on the press; speed kept on the first tick, at least 24"
+    },
+    {
+     "name": "Wallrun kick (Mirror's Edge)",
+     "values": "velocity turned 32.96 degrees away from the wall, then an F4 row of x1.2"
+    },
+    {
+     "name": "Elytra steering (Minecraft)",
+     "values": "flat velocity, share 0.1 per tick toward look, goal length 0"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "name": "Memory (charge, timer, buff, leftover)",
+   "sentence": "A number or direction the game remembers: it fills, leaks, gets wiped by some events and not others, and other rules read it.",
+   "formula": "m = clamp(m + (fill - leak - leak share x m) x dt, smallest, largest). At a listed event: m = kept share x m + gain x reading. Others read: round(m x write scale) x read scale",
+   "sliders": [
+    {
+     "name": "What is remembered",
+     "unit": "choice",
+     "range": "number, direction, velocity, yes/no, or 'time since a saved moment'",
+     "neutral": "number"
+    },
+    {
+     "name": "Start value",
+     "unit": "value",
+     "range": "smallest to largest, or a share of a reading with a minimum",
+     "neutral": "0"
+    },
+    {
+     "name": "Smallest / largest",
+     "unit": "value",
+     "range": "any, or none",
+     "neutral": "0 / none"
+    },
+    {
+     "name": "Fill rate",
+     "unit": "value per s",
+     "range": "0 to 1000, a curve of any reading",
+     "neutral": "0"
+    },
+    {
+     "name": "Fill at an event",
+     "unit": "share of a reading",
+     "range": "-2 to 2 (from a press, damage, lost speed)",
+     "neutral": "0"
+    },
+    {
+     "name": "Counts only above",
+     "unit": "value",
+     "range": "any threshold",
+     "neutral": "0"
+    },
+    {
+     "name": "Leak / leak share",
+     "unit": "value per s, 1/s",
+     "range": "0 to 1000, 0 to 60",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Leak starts after",
+     "unit": "s",
+     "range": "0 to 10",
+     "neutral": "0"
+    },
+    {
+     "name": "Kept share, per wiping event",
+     "unit": "x",
+     "range": "-2 to 2 for landing, wall, load, death, swap, pose change and so on",
+     "neutral": "1 (nothing wipes it)"
+    },
+    {
+     "name": "Pending undo: kept share, per wiping event",
+     "unit": "x",
+     "range": "0 to 1; a buff and its later removal are stored as two parts",
+     "neutral": "1"
+    },
+    {
+     "name": "New one while running",
+     "unit": "choice",
+     "range": "ignore, replace, longer wins, larger wins, add",
+     "neutral": "replace"
+    },
+    {
+     "name": "Copies that add up",
+     "unit": "count",
+     "range": "1 to no limit",
+     "neutral": "1"
+    },
+    {
+     "name": "Rises / returns over",
+     "unit": "s, or share per tick",
+     "range": "at once to 5 s",
+     "neutral": "at once"
+    },
+    {
+     "name": "Steps (tiers)",
+     "unit": "list of thresholds",
+     "range": "0 to 5",
+     "neutral": "none"
+    },
+    {
+     "name": "Which clock",
+     "unit": "choice",
+     "range": "game time, real time, the body's own time; runs in the air or not",
+     "neutral": "game time, always"
+    },
+    {
+     "name": "Write scale / read scale",
+     "unit": "x",
+     "range": "0.001 to 1000",
+     "neutral": "1 / 1"
+    },
+    {
+     "name": "Number step and largest storable number",
+     "unit": "value",
+     "range": "0 to 1, 0 to none",
+     "neutral": "0 / none"
+    }
+   ],
+   "uses": [
+    "Operator: Store",
+    "Operator: Leak (no longer needs its own operator)",
+    "Core 1",
+    "Core 3"
+   ],
+   "specialCases": [
+    {
+     "name": "Mini-turbo (Mario Kart Wii)",
+     "values": "fills 2 per frame, 5 when steering in; ready above 270 (136 or 55 frames); pays out as limit x1.2 for a time"
+    },
+    {
+     "name": "Spindash (Sonic 2)",
+     "values": "0 to 8, fills per tap, leaks; pays out 8 + half the charge rounded down, px per frame"
+    },
+    {
+     "name": "Quickgauss (Half-Life 1)",
+     "values": "time since a saved moment x 50 per s, largest 200, pays 5 u/s per point; a load sets the moment to 0, so it reads full: 1000 u/s"
+    },
+    {
+     "name": "Mega jump (GTA 3; fixed in Vice City)",
+     "values": "write scale 127.5, step 1, largest 255, read scale 1 against 1/127.5: 1 comes back as 127 or 0.996"
+    },
+    {
+     "name": "Lost-leg speed (Fallout: New Vegas)",
+     "values": "penalty -0.5 with undo +0.5; load keeps 0 of the penalty and 1 of the undo: speed x1.5"
+    },
+    {
+     "name": "Endless item buffs (Morrowind 1.0)",
+     "values": "swap keeps 0 of the undo, copies without limit"
+    },
+    {
+     "name": "Mockball (Super Metroid)",
+     "values": "extra run speed kept 1 by default, wiped by stand, crouch and wall; a ball landing with forward held is not on the list"
+    },
+    {
+     "name": "Wall speed kept (Celeste)",
+     "values": "copy of the speed lost at a wall, 0.06 s, first one wins, given back when the wall clears"
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "name": "Blast",
+   "sentence": "An explosion or hit gives every body in reach a push that depends on distance, direction and what it hit.",
+   "formula": "push = direction(blast point to aim point) x limits(strength curve(distance) x push per point x the body's 'push received') x final factor; then it changes velocity like F4 (keep, add)",
+   "sliders": [
+    {
+     "name": "Strength at the centre",
+     "unit": "damage points",
+     "range": "0 to 500",
+     "neutral": "0"
+    },
+    {
+     "name": "Strength over distance",
+     "unit": "curve with movable points",
+     "range": "0 to 5 x centre strength, rising or falling, may be negative",
+     "neutral": "1 everywhere"
+    },
+    {
+     "name": "Reach",
+     "unit": "m",
+     "range": "0 to 20",
+     "neutral": "0"
+    },
+    {
+     "name": "Reach is measured to",
+     "unit": "choice",
+     "range": "feet, centre, nearer of both, body surface",
+     "neutral": "centre"
+    },
+    {
+     "name": "Strength is measured to",
+     "unit": "choice",
+     "range": "feet, centre, nearer of both, body surface",
+     "neutral": "centre"
+    },
+    {
+     "name": "Push is aimed at",
+     "unit": "choice plus offset in m",
+     "range": "feet, centre, body surface; -1 to 1 m up or down",
+     "neutral": "centre, 0"
+    },
+    {
+     "name": "Blast point pulled off the surface",
+     "unit": "m",
+     "range": "0 to 3",
+     "neutral": "0"
+    },
+    {
+     "name": "Blast point inside a solid counts as distance 0",
+     "unit": "yes / no",
+     "range": "no, yes",
+     "neutral": "no"
+    },
+    {
+     "name": "Gets through cover",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "1"
+    },
+    {
+     "name": "Push per point: ground, air, wet air",
+     "unit": "m/s per point",
+     "range": "0 to 0.5 each",
+     "neutral": "0"
+    },
+    {
+     "name": "Smallest push",
+     "unit": "m/s",
+     "range": "0 to 50",
+     "neutral": "0"
+    },
+    {
+     "name": "Largest push, total and upward",
+     "unit": "m/s",
+     "range": "0 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Factor after the limits",
+     "unit": "x",
+     "range": "0 to 5",
+     "neutral": "1"
+    },
+    {
+     "name": "Old speed kept",
+     "unit": "x",
+     "range": "0 (sets speed) to 5 (multiplies)",
+     "neutral": "1"
+    },
+    {
+     "name": "Who is pushed",
+     "unit": "choice",
+     "range": "owner, others, props, projectiles",
+     "neutral": "everyone"
+    }
+   ],
+   "uses": [
+    "Operator: Push",
+    "Operator: Gain (applies the result)",
+    "Core 1",
+    "Core 5 (tick order decides if a jump and a blast add up)"
+   ],
+   "specialCases": [
+    {
+     "name": "Rocket jump (TF2 Soldier)",
+     "values": "90 damage, reach 121 u to the body surface, half strength at the edge, 5 ground / 6 air / 10 wet u/s per point, largest 1000: 450, 540, 805 crouched in air"
+    },
+    {
+     "name": "Sticky jump (TF2)",
+     "values": "120 damage x0.75, 9 per point, largest 1000 each: 810 standing, 1000 crouched"
+    },
+    {
+     "name": "Rocket jump (Quake 3)",
+     "values": "100 damage, reach 120 u to the body surface, 5 per point, aimed 24 u higher"
+    },
+    {
+     "name": "Hand grenade boost (Half-Life 1)",
+     "values": "5 per point standing, 10 crouched, largest 1000, reach 2.5 x damage, inside a solid counts as distance 0"
+    },
+    {
+     "name": "Grenade boost (Half-Life 2)",
+     "values": "5 per point, largest 1000 total and 250 upward, 0.75 gets past most cover"
+    },
+    {
+     "name": "Dropped conc (Fortress Forever)",
+     "values": "old speed kept 0, strength = d x (8.4 - 0.015d), upward x1.5, reach 280 u: 690 at 100 u, 1176 at 280 u"
+    },
+    {
+     "name": "Pipe jump (Fortress Forever)",
+     "values": "5.33 per point, smallest 450, up to 576 per pipe, 6 pipes"
+    },
+    {
+     "name": "Shield bounce kick (Zelda, Ocarina of Time)",
+     "values": "no distance curve: a hit on the shield sets speed to -18 along facing"
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "name": "Spring and push-out",
+   "sentence": "Pulls or pushes you toward a point, path or surface, and turns overlap or stretch into force, speed or just a new position.",
+   "formula": "x = depth or stretch - dead zone. Force = strength curves(x, speed, distance) - damping x speed. Or speed = min(share x x / dt, largest). Or position only. Several contacts add between 'strongest only' and 'full sum'",
+   "sliders": [
+    {
+     "name": "Target",
+     "unit": "choice, m",
+     "range": "contact point, nearest point of a path, anchor, point beside or in front of the body; live or frozen at an event",
+     "neutral": "contact point, live"
+    },
+    {
+     "name": "Rest length",
+     "unit": "m",
+     "range": "0 to 100",
+     "neutral": "0"
+    },
+    {
+     "name": "Acts when",
+     "unit": "choice",
+     "range": "too close, too far, both",
+     "neutral": "both"
+    },
+    {
+     "name": "Direction",
+     "unit": "axis",
+     "range": "toward the target, surface normal, shortest way out, away from the probe that answered, view",
+     "neutral": "toward the target"
+    },
+    {
+     "name": "Result",
+     "unit": "choice",
+     "range": "force, speed to reach, position only",
+     "neutral": "position only"
+    },
+    {
+     "name": "Stiffness",
+     "unit": "m/s^2 per m",
+     "range": "0 to 5000",
+     "neutral": "0"
+    },
+    {
+     "name": "Curve shape",
+     "unit": "power, or product of curves",
+     "range": "-2 to 3, or curves of stretch, crosswise speed and outward speed",
+     "neutral": "1 (plain spring)"
+    },
+    {
+     "name": "Damping",
+     "unit": "1/s",
+     "range": "0 to 100",
+     "neutral": "0"
+    },
+    {
+     "name": "Share of the overlap turned into speed",
+     "unit": "per tick",
+     "range": "0 to 3",
+     "neutral": "0"
+    },
+    {
+     "name": "Dead zone",
+     "unit": "m",
+     "range": "0 to 0.1",
+     "neutral": "0"
+    },
+    {
+     "name": "Largest push-out speed",
+     "unit": "m/s",
+     "range": "0 to 50, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Share of that speed you keep",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "1"
+    },
+    {
+     "name": "Look ahead",
+     "unit": "ticks",
+     "range": "0 to 2",
+     "neutral": "0"
+    },
+    {
+     "name": "Share the other side feels",
+     "unit": "share",
+     "range": "0 to 1 (1 = real physics)",
+     "neutral": "1"
+    },
+    {
+     "name": "Several contacts",
+     "unit": "0 to 1",
+     "range": "0 = strongest only, 1 = full sum",
+     "neutral": "0"
+    },
+    {
+     "name": "Lets go at",
+     "unit": "m, force, s",
+     "range": "distance or force, with a delay",
+     "neutral": "never"
+    }
+   ],
+   "uses": [
+    "Operator: Push",
+    "Core 2 (overlap depth and direction)",
+    "Core 3",
+    "Core 5 (inside every substep)"
+   ],
+   "specialCases": [
+    {
+     "name": "Donut tyre: uberbug, bug slide, nosebug (Trackmania Forever)",
+     "values": "force = crosswise speed^2 / r x e^(r - 5.27) x e^(0.2 x outward speed), target frozen beside the car, inside each substep, share the ground feels 0"
+    },
+    {
+     "name": "Gate and scooter launch (GTA 5, GTA 6; model)",
+     "values": "speed, share about 1.7, dead zone 0.005 m, no largest: 0.5 m overlap gives about 50 m/s at 60 Hz. Mild mark: share 0.2 gives 6 m/s"
+    },
+    {
+     "name": "Soft push-out (Box2D v3; Unity default)",
+     "values": "speed, largest 3 m/s; largest 10 m/s"
+    },
+    {
+     "name": "Wall push-out (Super Mario 64)",
+     "values": "position only, no speed gained"
+    },
+    {
+     "name": "Wall ejection (Sonic 2)",
+     "values": "speed, share 1 px per px, look ahead 1 tick, away from the wall"
+    },
+    {
+     "name": "Held prop flying (Half-Life 2)",
+     "values": "speed toward a point in front of the eyes, other side feels 0, lets go at 12 u"
+    },
+    {
+     "name": "Kraken drive (Kerbal Space Program; model)",
+     "values": "3000 m/s^2 per m of overlap with its own part, other side feels 0, breaks at 70 x own weight"
+    },
+    {
+     "name": "Hover craft (wipEout type)",
+     "values": "power -1 or 1 against the ground, damping, one spring per corner"
+    }
+   ]
+  },
+  {
+   "id": "F9",
+   "name": "Carried along",
+   "sentence": "You take on some of the speed of a platform, zone, prop, other player or your own past self.",
+   "formula": "for each axis: dv = share x min(cap, giver's speed - minus own x your speed), given now, every tick, or when you leave",
+   "sliders": [
+    {
+     "name": "Giver",
+     "unit": "choice",
+     "range": "mover, zone, conveyor, wind, held or loose object, another body, your own velocity 0 to 2 s ago",
+     "neutral": "none"
+    },
+    {
+     "name": "Share: sideways, up, down",
+     "unit": "x",
+     "range": "-1 to 3 each",
+     "neutral": "0"
+    },
+    {
+     "name": "Cap: sideways, up, down",
+     "unit": "m/s",
+     "range": "0 to 100, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Leave out what you already have",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "How it counts",
+     "unit": "choice",
+     "range": "only moves you while in contact, or becomes your own speed",
+     "neutral": "only moves you"
+    },
+    {
+     "name": "Paid out",
+     "unit": "choice",
+     "range": "every tick, on jump, on leaving",
+     "neutral": "every tick"
+    },
+    {
+     "name": "Payout delay",
+     "unit": "ticks",
+     "range": "0 to 10",
+     "neutral": "0"
+    },
+    {
+     "name": "Remembered after contact",
+     "unit": "s",
+     "range": "0 to 1, used up or not",
+     "neutral": "0"
+    },
+    {
+     "name": "Speed measured in",
+     "unit": "0 to 1",
+     "range": "0 = the giver's time, 1 = your own (slowed) time",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Operator: Carry",
+    "Operator: Clock (when time differs)",
+    "Core 3 (motion separate from stored speed)"
+   ],
+   "specialCases": [
+    {
+     "name": "Push zone exit (Half-Life 1)",
+     "values": "only moves you inside; on leaving sideways share 1 + dt/2, up 0, delay 1 tick. 200 u/s zone, in and out at 100 fps: 1809 u/s after 20 frames"
+    },
+    {
+     "name": "Lift boost (Celeste)",
+     "values": "added on jump, caps 250 sideways and 130 up, remembered 10 frames, not used up"
+    },
+    {
+     "name": "Platform jump (Super Mario Galaxy)",
+     "values": "share 0 to 1 by facing angle, up 1, down 0"
+    },
+    {
+     "name": "Conveyor jump (Half-Life 1)",
+     "values": "on jump, share 1"
+    },
+    {
+     "name": "Prop push (Half-Life 2)",
+     "values": "becomes your speed, leave out own 1"
+    },
+    {
+     "name": "Water current (Half-Life 1 and 2)",
+     "values": "50 u/s x water level (1 to 3), every tick"
+    },
+    {
+     "name": "Bullet-time bounce (Breath of the Wild; factor inferred)",
+     "values": "measured in your own time at clock rate 0.05: a 2 m/s shove counts as 40"
+    },
+    {
+     "name": "Blast follower (TF2 Quick-Fix)",
+     "values": "share of the patient's blast push, cap 900 u/s"
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "name": "Ground check",
+   "sentence": "Decides when you count as standing, which is separate from actually touching something.",
+   "formula": "standing = something allowed within the probe distance AND normal along the test axis >= limit AND speed away from it <= lift-off speed AND enough contacts; any rule may also write 'standing' directly",
+   "sliders": [
+    {
+     "name": "Probe distance",
+     "unit": "m (u in presets)",
+     "range": "0 to 0.2 m (0 to 8 u)",
+     "neutral": "0 (only real contact)"
+    },
+    {
+     "name": "List of probes",
+     "unit": "points, order",
+     "range": "1 to 8 points; what a hit counts as (floor, wall, ceiling)",
+     "neutral": "one under the body"
+    },
+    {
+     "name": "Accepted depth",
+     "unit": "m",
+     "range": "0 to 0.5",
+     "neutral": "0"
+    },
+    {
+     "name": "Steepest slope you can stand on",
+     "unit": "normal part, 0 to 1",
+     "range": "0 to 1",
+     "neutral": "0.7"
+    },
+    {
+     "name": "Slope is measured along",
+     "unit": "axis",
+     "range": "world up, body up, body side, gravity",
+     "neutral": "world up"
+    },
+    {
+     "name": "Lift-off speed",
+     "unit": "m/s (u/s in presets)",
+     "range": "0 to 10 m/s, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Lift-off is measured along",
+     "unit": "0 to 1",
+     "range": "0 = world up, 1 = ground normal",
+     "neutral": "0"
+    },
+    {
+     "name": "Contact normal from",
+     "unit": "0 to 1",
+     "range": "0 = the face, 1 = the body's rounded shape",
+     "neutral": "0"
+    },
+    {
+     "name": "What counts as floor",
+     "unit": "list of tags",
+     "range": "fixed, moving, loose, held by you, projectiles, other bodies",
+     "neutral": "fixed, moving, loose"
+    },
+    {
+     "name": "Contacts needed",
+     "unit": "count",
+     "range": "1 to 8",
+     "neutral": "1"
+    },
+    {
+     "name": "When it is checked",
+     "unit": "list of slots",
+     "range": "tick start, after a shape change, after the move, each with its own numbers",
+     "neutral": "after the move"
+    },
+    {
+     "name": "Snap down",
+     "unit": "m",
+     "range": "0 to 0.5",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Core 2: ground and contact rules as data",
+    "Core 5"
+   ],
+   "specialCases": [
+    {
+     "name": "Overbounce setup (Quake 3)",
+     "values": "probe 0.25 u, lift-off 10 u/s along the normal, slope 0.7"
+    },
+    {
+     "name": "Jumpbug, edgebug, ducktap (Source, Half-Life)",
+     "values": "probe 2 u, checked again after a crouch change, lift-off 140 u/s (Half-Life 180)"
+    },
+    {
+     "name": "Blast lift-off (TF2, Half-Life 2)",
+     "values": "at tick start, lift-off 250 u/s"
+    },
+    {
+     "name": "Rampslide (QuakeWorld)",
+     "values": "lift-off 180 u/s: going up a ramp faster counts as flying, so no friction"
+    },
+    {
+     "name": "Wavedash and flip reset (Rocket League)",
+     "values": "contacts needed 3 wheels, any surface the wheels face"
+    },
+    {
+     "name": "Wall jump on a brick (Super Mario Bros.)",
+     "values": "foot 0 to 4 px deep counts as ground"
+    },
+    {
+     "name": "Prop flying (Half-Life 2)",
+     "values": "'held by you' counts as floor"
+    },
+    {
+     "name": "Climbing while stuck (OpenMW)",
+     "values": "a row writes 'standing' while overlapping and not rising"
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "name": "Hit response",
+   "sentence": "Decides what happens to your position and your stored speed when something blocks you.",
+   "formula": "c = v - bounce x (v . n) x n, minus a tangential cut. v' = c + given back x [(1 - old way) x (c stretched to |v|) + old way x v - c]. Then an optional share of v' is replaced by distance really moved / dt",
+   "sliders": [
+    {
+     "name": "Bounce",
+     "unit": "x speed into the surface",
+     "range": "0 to 2 (1 = slide along, 2 = full bounce)",
+     "neutral": "1"
+    },
+    {
+     "name": "Push direction, surface normal to straight up",
+     "unit": "0 to 1",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Speed lost along the surface",
+     "unit": "share of approach speed",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Lost speed given back",
+     "unit": "share",
+     "range": "0 to 1, a curve or only while a timer runs",
+     "neutral": "0"
+    },
+    {
+     "name": "Given back along",
+     "unit": "0 to 1",
+     "range": "0 = along the surface, 1 = the old velocity",
+     "neutral": "0"
+    },
+    {
+     "name": "Separate values for",
+     "unit": "list",
+     "range": "floor by contact, floor by probe, wall, ceiling, wheel, body part, angle range",
+     "neutral": "same for all"
+    },
+    {
+     "name": "Speed read back from real movement",
+     "unit": "share",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Blocked step",
+     "unit": "0 to 1",
+     "range": "0 = stay where you were, 1 = move up to the contact and slide on",
+     "neutral": "1"
+    },
+    {
+     "name": "Refused step, per reason",
+     "unit": "share of sideways / of up-down step still taken",
+     "range": "0 to 1 for wall, low gap, no floor at the end",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Contact tests read",
+     "unit": "choice",
+     "range": "accepted position or attempted position",
+     "neutral": "accepted"
+    },
+    {
+     "name": "Wall test compares the wall with",
+     "unit": "choice, degrees",
+     "range": "motion, or facing within an angle",
+     "neutral": "motion"
+    },
+    {
+     "name": "Collision tested",
+     "unit": "choice",
+     "range": "along the path, or only at end points",
+     "neutral": "along the path"
+    },
+    {
+     "name": "Contacts per tick",
+     "unit": "count",
+     "range": "1 to 16; contacts on one plane merged or not",
+     "neutral": "4, merged"
+    },
+    {
+     "name": "Retries and nudge",
+     "unit": "count, m",
+     "range": "0 to 16, 0 to 0.01 m",
+     "neutral": "0"
+    },
+    {
+     "name": "Speed kept when the move fails",
+     "unit": "share",
+     "range": "0 to 1, for whole path inside a solid, any overlap, too many planes",
+     "neutral": "1"
+    },
+    {
+     "name": "Step height",
+     "unit": "m",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "No move while standing slower than",
+     "unit": "m/s",
+     "range": "off, 0 to 1",
+     "neutral": "off"
+    }
+   ],
+   "uses": [
+    "Core 2",
+    "Core 3",
+    "Operator: Redirect (speed turned along a surface)",
+    "Operator: Limit (a clip is a limit of 0 along the normal)"
+   ],
+   "specialCases": [
+    {
+     "name": "Overbounce (Quake 3)",
+     "values": "floor by probe: bounce 1.001, given back 1 along the surface; no move while standing at 0 speed. -500 becomes +500"
+    },
+    {
+     "name": "Skimming (Quake 3)",
+     "values": "walls: given back 1, old way 1, while the timer runs (250 ms after a hard landing, 50 to 200 ms after a blast). A failed move comes first"
+    },
+    {
+     "name": "Surf and slope landing (Source)",
+     "values": "bounce 1, given back 0, 4 contacts"
+    },
+    {
+     "name": "Slope bounce (Call of Duty 4)",
+     "values": "given back 1 along the surface on steep slopes"
+    },
+    {
+     "name": "Hyper speed walking (Super Mario 64)",
+     "values": "blocked step 0, given back 1 the old way; only forward speed above 6 is cut"
+    },
+    {
+     "name": "Pedro spot (Super Mario 64)",
+     "values": "low gap: sideways 0, up-down 1, tests read the attempted position"
+    },
+    {
+     "name": "Cruise boost (SpongeBob; partly model)",
+     "values": "speed read back 1, at least 0.1 per s, no ceiling: 7, 14, 21, 28"
+    },
+    {
+     "name": "Wall bang (Trackmania)",
+     "values": "wheel bounce 0.2 (only when the spring is fully in), body 0.5, at the contact point so part becomes spin"
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "name": "Action (what your body is doing)",
+   "sentence": "One action at a time, such as slide, dash, kick, shield or held in a wall, that switches parts of the normal movement down or off and changes your shape.",
+   "formula": "enter if allowed; while active: other rules x their mute factor, shape and controls changed; on finished / interrupted / replaced: run that event's rules",
+   "sliders": [
+    {
+     "name": "Shortest / longest time",
+     "unit": "s",
+     "range": "0 to 10, or no end",
+     "neutral": "0 / no end"
+    },
+    {
+     "name": "Which actions may replace it",
+     "unit": "list, priority 0 to 10",
+     "range": "all, some, none",
+     "neutral": "all, newest wins"
+    },
+    {
+     "name": "Refused while",
+     "unit": "condition",
+     "range": "any test, for example a timer below 0",
+     "neutral": "never"
+    },
+    {
+     "name": "Mute factor per own rule",
+     "unit": "x",
+     "range": "0 to 1 for friction, drive, limits, gravity, ground check, move; other blocks only if named",
+     "neutral": "1"
+    },
+    {
+     "name": "Standing counts as",
+     "unit": "choice",
+     "range": "as measured, always, never",
+     "neutral": "as measured"
+    },
+    {
+     "name": "Jump is allowed by",
+     "unit": "choice",
+     "range": "ground contact, or the action itself",
+     "neutral": "ground contact"
+    },
+    {
+     "name": "Correction delay",
+     "unit": "ticks",
+     "range": "0 to 30: how long a wrong action survives the ground check",
+     "neutral": "0"
+    },
+    {
+     "name": "Body height",
+     "unit": "x standing height",
+     "range": "0.1 to 2",
+     "neutral": "1"
+    },
+    {
+     "name": "Part that stays put, on ground / in air",
+     "unit": "0 to 1",
+     "range": "0 = feet, 0.5 = centre, 1 = head",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "Shape change counts progress",
+     "unit": "0 to 1",
+     "range": "0 = always the full shift, 1 = only what was really crouched",
+     "neutral": "1"
+    },
+    {
+     "name": "Time to change shape",
+     "unit": "s",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Controls while active",
+     "unit": "I1 row",
+     "range": "any I1 values, plus largest view turn in degrees per s",
+     "neutral": "unchanged"
+    }
+   ],
+   "uses": [
+    "Core 4: action states as data",
+    "Core 1",
+    "Operator: Loss (when friction is muted)"
+   ],
+   "specialCases": [
+    {
+     "name": "Kick glitch (Mirror's Edge; one-tick link inferred)",
+     "values": "the kick ends in 'walking' even in mid-air, correction delay 1 tick, jump allowed by the action"
+    },
+    {
+     "name": "Superslide (Zelda, Ocarina of Time)",
+     "values": "put-away action: friction and drive muted to 0; shield recoil refused while the safety timer is below 0; speed stays -18"
+    },
+    {
+     "name": "Ducktap (Half-Life, Source)",
+     "values": "height 0.5, feet stay, counts progress 0: letting go early still lifts the feet 18 u"
+    },
+    {
+     "name": "Air crouch (TF2)",
+     "values": "height 62/82, in air the head stays: feet rise 20 u"
+    },
+    {
+     "name": "Shield charge (TF2)",
+     "values": "1.5 s, forward forced, air limit 750 instead of 30, ends below 300 u/s, view turn capped"
+    },
+    {
+     "name": "Slide hop (Titanfall 2 re-creation; Apex differs)",
+     "values": "starts above 200 u/s, friction muted, boost up to +150 toward 400 with 2 s cooldown, ends below 125"
+    },
+    {
+     "name": "Reload dash (Fallout: New Vegas)",
+     "values": "dash action ends only on 'finished'; a reload replaces it, so its stop rule never runs"
+    },
+    {
+     "name": "Speed saved up while stuck (Half-Life 2, 2013)",
+     "values": "a check every 0.2 s enters 'held', which mutes gravity, friction and move. Five +250 blasts then add up to 1245.5 u/s"
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "name": "Clock and number grid",
+   "sentence": "Sets how often the game thinks, how fast time runs for each part, and how coarsely numbers are stored.",
+   "formula": "substeps = max(fixed count, floor(travel per tick / largest travel) + 1). dt of a channel = tick x its clock rate, kept between shortest and longest step. Stored number = round(value / step) x step, then clamped or wrapped",
+   "sliders": [
+    {
+     "name": "Tick rate",
+     "unit": "Hz",
+     "range": "10 to 1000",
+     "neutral": "120"
+    },
+    {
+     "name": "Fixed substeps",
+     "unit": "count",
+     "range": "1 to 16",
+     "neutral": "1"
+    },
+    {
+     "name": "Largest travel per substep",
+     "unit": "m",
+     "range": "0.05 to 5, or none",
+     "neutral": "none"
+    },
+    {
+     "name": "Shortest / longest step",
+     "unit": "ms",
+     "range": "0 to 100, may be a curve or a seeded spike",
+     "neutral": "0 / normal tick"
+    },
+    {
+     "name": "Clock rate: moving, turning, colliding, being pushed, gravity, timers",
+     "unit": "x",
+     "range": "0 to 4 each",
+     "neutral": "1"
+    },
+    {
+     "name": "Channel restarts late",
+     "unit": "s",
+     "range": "0 to 2 after a pause or load",
+     "neutral": "0"
+    },
+    {
+     "name": "Move uses",
+     "unit": "0 to 1",
+     "range": "0 = old speed, 0.5 = average, 1 = new speed",
+     "neutral": "0.5"
+    },
+    {
+     "name": "Rounded quantity",
+     "unit": "choice",
+     "range": "velocity, position, floor lookup only, saved velocity, a memory value",
+     "neutral": "none"
+    },
+    {
+     "name": "Number step",
+     "unit": "unit of the quantity",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Rounding",
+     "unit": "choice",
+     "range": "nearest, down, toward zero",
+     "neutral": "nearest"
+    },
+    {
+     "name": "Largest storable number, and beyond it",
+     "unit": "value, choice",
+     "range": "any; clamp or wrap around",
+     "neutral": "none"
+    }
+   ],
+   "uses": [
+    "Operator: Clock",
+    "Core 5: schedule"
+   ],
+   "specialCases": [
+    {
+     "name": "Jump height by frame rate (Quake 3)",
+     "values": "velocity rounded to nearest 1 u/s, average speed move: 48.5 u at 8 ms, 54.6 at 3 ms, 36.5 at 2 ms"
+    },
+    {
+     "name": "Substeps by travel (Trackmania Forever)",
+     "values": "100 Hz, 0.3 m: 4 substeps at 324 km/h, so an uberbug window is 2.5 ms"
+    },
+    {
+     "name": "Parallel universes (Super Mario 64)",
+     "values": "floor lookup only, wraps every 65,536 u; 4 substeps, end points only"
+    },
+    {
+     "name": "Speed sign flip (Quake 2)",
+     "values": "saved velocity, step 1/8 toward zero, range -4096 to 4096, wraps"
+    },
+    {
+     "name": "Freeze and store (Breath of the Wild)",
+     "values": "velocity saved and set to 0, gravity 0, mass x1000 or x20; on release mass, gravity and speed return, then the stored push / normal mass"
+    },
+    {
+     "name": "Faster above a frame rate (Fallout 4)",
+     "values": "shortest step 8 ms: about fps / 125 above 125 fps"
+    },
+    {
+     "name": "Long-tick launch (Euro Truck Simulator 2; model)",
+     "values": "one long step deepens the overlap, F8 divides by a normal tick"
+    },
+    {
+     "name": "Tunnelling (Morrowind and others)",
+     "values": "end points only, chance to skip a gap g at step v = 1 - g / v"
+    }
+   ]
+  },
+  {
+   "id": "F15",
+   "name": "Move to a place",
+   "sentence": "Puts you somewhere else in one step, or searches for a free spot, and decides what happens to your speed.",
+   "formula": "p = target, or p + offset, or the first free spot found by the search. v = clamp(turn share x (exit frame / entry frame) applied to keep x v, smallest, largest)",
+   "sliders": [
+    {
+     "name": "Where to",
+     "unit": "m",
+     "range": "a target, an offset, last tick's position, or a search",
+     "neutral": "offset 0"
+    },
+    {
+     "name": "Search directions, in order",
+     "unit": "list",
+     "range": "up, down, away from wall, any axis",
+     "neutral": "none"
+    },
+    {
+     "name": "Search step / furthest",
+     "unit": "m",
+     "range": "0.01 to 0.5 / 0 to 2",
+     "neutral": "0 / 0"
+    },
+    {
+     "name": "If a direction fails",
+     "unit": "choice",
+     "range": "go back, or stay there",
+     "neutral": "go back"
+    },
+    {
+     "name": "Speed kept, per axis and direction",
+     "unit": "x",
+     "range": "0 to 3",
+     "neutral": "1"
+    },
+    {
+     "name": "Speed turns with the exit",
+     "unit": "0 to 1",
+     "range": "0 = world direction, 1 = turned with the exit; or all of it along the exit",
+     "neutral": "0"
+    },
+    {
+     "name": "Smallest / largest exit speed",
+     "unit": "m/s",
+     "range": "0 to 100, or none",
+     "neutral": "0 / none"
+    },
+    {
+     "name": "Time the move takes",
+     "unit": "s",
+     "range": "0 to 2",
+     "neutral": "0"
+    },
+    {
+     "name": "Ignore solids for",
+     "unit": "s or ticks",
+     "range": "0 to 2, all solids or by tag",
+     "neutral": "0"
+    },
+    {
+     "name": "Same entrance locked for",
+     "unit": "s",
+     "range": "0 to 5",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Core 1",
+    "Core 2",
+    "Core 3",
+    "No operator of the plan covers this; only the exit speed uses Redirect and Gain"
+   ],
+   "specialCases": [
+    {
+     "name": "Portal fling (Portal)",
+     "values": "turned with the exit 1, floor exit at least 300, largest 1000 u/s"
+    },
+    {
+     "name": "Telehop (Source)",
+     "values": "speed kept 1, not turned, standing cleared"
+    },
+    {
+     "name": "Crouched-load elevator (Half-Life 2, Orange Box and later)",
+     "values": "on load while crouched and stuck: up to 18 u up, else 18 u down and stay. A 64 u floor takes 5 loads from 18 to 27 u deep"
+    },
+    {
+     "name": "Crouch unstuck (Half-Life 1)",
+     "values": "1 u steps up, furthest 36, go back if nothing is free"
+    },
+    {
+     "name": "Bomb hover (Zelda, Ocarina of Time)",
+     "values": "after the move: back to last tick's position, only in the shield recoil action with the sword flag on; flat speed 0"
+    },
+    {
+     "name": "Displacer (Opposing Force)",
+     "values": "speed kept 0, then gravity x0.6"
+    },
+    {
+     "name": "Bounce-floor teleport (Momentum Mod modes)",
+     "values": "keep all / keep 0 / keep only downward speed / all of it along the exit"
+    },
+    {
+     "name": "Hypertube (Satisfactory)",
+     "values": "position follows a path, same entrance locked 0.5 s, at least 3 m/s"
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "Body",
+   "sentence": "Describes the thing you control as a shape with mass, contact points, wings and engines, so every rule can act on any body.",
+   "formula": "velocity change = sum of pushes x push received / mass; spin change = offset x push / spin inertia; push received = (standing volume / current volume)^size power",
+   "sliders": [
+    {
+     "name": "Shape",
+     "unit": "m",
+     "range": "box, upright hull, ball or parts, 0.1 to 10 m per side",
+     "neutral": "1.8 m person hull"
+    },
+    {
+     "name": "Mass",
+     "unit": "kg",
+     "range": "1 to 100,000",
+     "neutral": "80"
+    },
+    {
+     "name": "Spin inertia",
+     "unit": "x that of the shape",
+     "range": "0 (facing follows the keys) to 10",
+     "neutral": "1"
+    },
+    {
+     "name": "Gravity received, ground / air, and its direction",
+     "unit": "x, choice",
+     "range": "-2 to 4; world down, surface, body",
+     "neutral": "1 / 1, world down"
+    },
+    {
+     "name": "Push received, sideways / up",
+     "unit": "x",
+     "range": "0 to 5",
+     "neutral": "1"
+    },
+    {
+     "name": "Size power",
+     "unit": "exponent",
+     "range": "0 to 2: how much a smaller shape is thrown harder",
+     "neutral": "0"
+    },
+    {
+     "name": "Contact points",
+     "unit": "count, positions",
+     "range": "0 to 20 feet, wheels, skids, each an F8 spring",
+     "neutral": "0"
+    },
+    {
+     "name": "Grip per point",
+     "unit": "x load, curve of slip angle",
+     "range": "0 to 3",
+     "neutral": "0"
+    },
+    {
+     "name": "Shared grip budget for drive and side grip",
+     "unit": "0 to 1",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Load transfer",
+     "unit": "0 to 1",
+     "range": "0 to 1",
+     "neutral": "0"
+    },
+    {
+     "name": "Drive and steering per point",
+     "unit": "m/s^2, degrees",
+     "range": "0 to 100, 0 to 60",
+     "neutral": "0"
+    },
+    {
+     "name": "Lift and drag surfaces",
+     "unit": "curves of angle",
+     "range": "0 to 8 surfaces",
+     "neutral": "0"
+    },
+    {
+     "name": "Thrusters",
+     "unit": "m/s^2, direction, fuel",
+     "range": "0 to 8",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Core 1",
+    "Core 2 (which part touched)",
+    "Operator: Thrust",
+    "Operator: Push"
+   ],
+   "specialCases": [
+    {
+     "name": "Soldier (TF2)",
+     "values": "48 x 48 x 82 u, crouched 62 (counts as 55 for blasts), size power 1, 240 u/s"
+    },
+    {
+     "name": "Gordon (Half-Life 1)",
+     "values": "32 x 32 x 72 u, crouched 36, size power 1: twice the blast push when crouched"
+    },
+    {
+     "name": "CS person (Surf, Bhop, Climb)",
+     "values": "62 u standing, 45 crouched, lift-off 140 u/s"
+    },
+    {
+     "name": "Stadium car (Trackmania Forever)",
+     "values": "4 wheels, speed clamp 1000 km/h before the tyre pull, coasting loss 1 + 0.30v m/s^2, top speed and drive read from the front-left wheel"
+    },
+    {
+     "name": "Blue Falcon (F-Zero GX)",
+     "values": "mass 1260, drag 8v^2 / mass, engine speed is a memory value the drive follows; sliding cuts its loss"
+    },
+    {
+     "name": "Octane-type car (Rocket League)",
+     "values": "total cap 2300 uu/s, 4 wheels, flip lock on pitch until 0.95 s"
+    },
+    {
+     "name": "Glider (Minecraft elytra)",
+     "values": "gravity 0.08 blocks per tick^2 less 0.06 cos^2, dive x0.1, climb pays back x3.2, drag x0.99 and x0.98"
+    },
+    {
+     "name": "Small and big ball (new: Radius pump)",
+     "values": "two ball sizes, spin rate kept on a swap, rolling friction turns it into speed"
+    }
+   ]
+  },
+  {
+   "id": "W1",
+   "name": "World piece",
+   "sentence": "A shape in the level that carries its own surface values, rules for whoever is inside, and a path it moves along.",
+   "formula": "piece = shape + surface (F1, F10, F11 values) + rules on entering / inside / leaving + motion path + limits on controls",
+   "sliders": [
+    {
+     "name": "Shape, size, angle",
+     "unit": "m, degrees",
+     "range": "box, wedge, tube, loop, free block; 0.1 to 1000 m",
+     "neutral": "none"
+    },
+    {
+     "name": "Thickness and solid sides",
+     "unit": "m, list",
+     "range": "0 to full; all sides, one side, none",
+     "neutral": "full, all"
+    },
+    {
+     "name": "Surface friction and grip",
+     "unit": "x the body's own",
+     "range": "0 to 3",
+     "neutral": "1"
+    },
+    {
+     "name": "Surface drive and top speed",
+     "unit": "x",
+     "range": "0 to 3",
+     "neutral": "1"
+    },
+    {
+     "name": "Rules inside",
+     "unit": "list of rule rows",
+     "range": "any form, on enter, inside or leave",
+     "neutral": "none"
+    },
+    {
+     "name": "Entry condition",
+     "unit": "speed, angle, key, look",
+     "range": "any test",
+     "neutral": "none"
+    },
+    {
+     "name": "Keeps working after leaving",
+     "unit": "s, or until an event",
+     "range": "0 to 10",
+     "neutral": "0"
+    },
+    {
+     "name": "Repeats every",
+     "unit": "s",
+     "range": "every tick to 10",
+     "neutral": "every tick"
+    },
+    {
+     "name": "Motion path and speed",
+     "unit": "m, m/s",
+     "range": "still, back and forth, circle, spring; 0 to 50",
+     "neutral": "still"
+    },
+    {
+     "name": "Mass",
+     "unit": "kg",
+     "range": "10 to 100,000, or fixed",
+     "neutral": "fixed"
+    },
+    {
+     "name": "Controls inside",
+     "unit": "I1 row",
+     "range": "any",
+     "neutral": "unchanged"
+    },
+    {
+     "name": "Tested along the whole path",
+     "unit": "yes / no",
+     "range": "no, yes",
+     "neutral": "yes"
+    }
+   ],
+   "uses": [
+    "Core 1",
+    "Core 2",
+    "Operator: any, through its rule rows"
+   ],
+   "specialCases": [
+    {
+     "name": "Low ceiling for backwards long jumps (Super Mario 64)",
+     "values": "less than 7.5 u above his 160 u height gives one-tick hops; stairs 7.5 to about 37.5 u, slopes to 78 u"
+    },
+    {
+     "name": "Turbo pads (Trackmania)",
+     "values": "yellow: engine x5 for 0.25 s after contact; red: x20 for 0.10 s; times the angle to the arrow"
+    },
+    {
+     "name": "Slick floor (Quake 3)",
+     "values": "friction 0, ground acceleration 1, gravity still pulls along it"
+    },
+    {
+     "name": "Booster (Momentum Mod)",
+     "values": "F4 row: set, add, only if faster, carry, or spread over time"
+    },
+    {
+     "name": "Jump pad (Fortress Forever)",
+     "values": "with jump held: 768 along the view and 512 up, once per s; for 3 s conc results at most 1024 sideways and 768 up"
+    },
+    {
+     "name": "Engine-off block (Trackmania)",
+     "values": "gas and brake forced to 0 until reset or checkpoint; boosters still push"
+    },
+    {
+     "name": "Push zone (Half-Life 1)",
+     "values": "F9 row, 200 u/s, paid on leaving"
+    },
+    {
+     "name": "Gate, crusher, swing set, tippable scooter (GTA 4, 5, 6)",
+     "values": "moving or loose body with mass and path; F8 decides the launch"
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "name": "Thrown or placed thing",
+   "sentence": "Launches a new small body, says how much of your speed it takes along, and what makes it go off.",
+   "formula": "new body at muzzle point + prestep; its velocity = aim x launch speed + up part + share x your velocity. When a trigger fires after the arm time: its F7 blast or other rule",
+   "sliders": [
+    {
+     "name": "Launch speed",
+     "unit": "m/s",
+     "range": "0 to 100, may read a charge",
+     "neutral": "0"
+    },
+    {
+     "name": "Extra upward part or aim angle",
+     "unit": "m/s, degrees",
+     "range": "0 to 20, -30 to 60",
+     "neutral": "0"
+    },
+    {
+     "name": "Your speed taken along",
+     "unit": "share",
+     "range": "0 to 1, all of it or only along the aim",
+     "neutral": "0"
+    },
+    {
+     "name": "Start point and prestep",
+     "unit": "m, ms",
+     "range": "0 to 1, 0 to 100",
+     "neutral": "0"
+    },
+    {
+     "name": "Gravity, bounce, friction",
+     "unit": "x",
+     "range": "0 to 2 each",
+     "neutral": "0, 0, 0"
+    },
+    {
+     "name": "Arm time",
+     "unit": "s",
+     "range": "0 to 5",
+     "neutral": "0"
+    },
+    {
+     "name": "Fuse, and when it starts",
+     "unit": "s",
+     "range": "0.1 to 10, from the press or the release",
+     "neutral": "none"
+    },
+    {
+     "name": "Goes off on",
+     "unit": "list",
+     "range": "contact, fuse, button, beam, being shot, speed below a value",
+     "neutral": "contact"
+    },
+    {
+     "name": "Sticks",
+     "unit": "yes / no",
+     "range": "no, yes",
+     "neutral": "no"
+    },
+    {
+     "name": "Most at once, and what happens to one too many",
+     "unit": "count, choice",
+     "range": "1 to 20; oldest fires, oldest vanishes, new one refused",
+     "neutral": "no limit"
+    },
+    {
+     "name": "Which go off on a press",
+     "unit": "choice",
+     "range": "all, in the aim cone, nearby",
+     "neutral": "all"
+    },
+    {
+     "name": "Time between launches",
+     "unit": "s",
+     "range": "0.02 to 5",
+     "neutral": "0"
+    },
+    {
+     "name": "Owner can change",
+     "unit": "yes / no",
+     "range": "no, yes (reflected)",
+     "neutral": "no"
+    }
+   ],
+   "uses": [
+    "Core 1",
+    "Operator: Push (its blast)",
+    "Operator: Clock (fuse)"
+   ],
+   "specialCases": [
+    {
+     "name": "Rocket (TF2; Quake 3)",
+     "values": "1100 u/s, no gravity, 0.8 s between shots; Quake 3: 900 u/s, prestep 50 ms. Speed taken along 0"
+    },
+    {
+     "name": "Sticky (TF2)",
+     "values": "900 to 2400 u/s over 4 s of charge, up +200, spread +-10, arm 0.8 s, sticks, 8 at once, oldest fires"
+    },
+    {
+     "name": "Hand grenade (Half-Life 1)",
+     "values": "up to 500 u/s (2024 version 1000), your speed taken along 1, gravity 0.5, goes off about 3.1 s after the pin"
+    },
+    {
+     "name": "Conc (Fortress Forever; Momentum Mod)",
+     "values": "660 u/s, 18.5 degrees up, fuse 3.81 s from the press, bounce 0.7; Momentum 0.6"
+    },
+    {
+     "name": "Satchel (Half-Life 1)",
+     "values": "274 u/s plus all of your speed, button, all within 4096 u"
+    },
+    {
+     "name": "Tripmine (Half-Life 1)",
+     "values": "placed within 128 u, arm 2.5 s, beam 2048 u, goes off 0.1 to 0.3 s later (seeded)"
+    },
+    {
+     "name": "Plasma climb (Quake 3)",
+     "values": "2000 u/s, one per 0.1 s, 15 damage, reach 20 u: up to 750 u/s per second"
+    },
+    {
+     "name": "Portal pair (Portal)",
+     "values": "2 at once, oldest replaced, F15 on touching"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "name": "Hands (what the player does)",
+   "sentence": "Describes a technique as seven simple actions with timing, so assists, bots, lessons and puzzles can use the same description.",
+   "formula": "technique = ordered list of: hold an angle, alternate, time a press, chain, cancel, press into a surface, be in position; each with target, window and tolerance. Only what the hands do; what the game accepts stands in R0",
+   "sliders": [
+    {
+     "name": "Angle to hold",
+     "unit": "degrees to an axis, or a formula",
+     "range": "-180 to 180",
+     "neutral": "none"
+    },
+    {
+     "name": "Alternate every",
+     "unit": "s or ticks",
+     "range": "1 tick to 2 s, or on an event",
+     "neutral": "never"
+    },
+    {
+     "name": "Press time relative to an event",
+     "unit": "s or ticks",
+     "range": "-0.5 to 0.5",
+     "neutral": "none"
+    },
+    {
+     "name": "Order and gap in a chain",
+     "unit": "ticks",
+     "range": "0 to 60",
+     "neutral": "no chain"
+    },
+    {
+     "name": "Hold length",
+     "unit": "s",
+     "range": "1 tick to 5 s",
+     "neutral": "none"
+    },
+    {
+     "name": "Place to be",
+     "unit": "m",
+     "range": "box or height range",
+     "neutral": "anywhere"
+    },
+    {
+     "name": "Tolerance",
+     "unit": "degrees, ticks, m",
+     "range": "0 to wide",
+     "neutral": "wide"
+    },
+    {
+     "name": "Assist strength",
+     "unit": "0 to 1",
+     "range": "0 = you do it, 1 = done for you; largest turn or spin push",
+     "neutral": "0"
+    }
+   ],
+   "uses": [
+    "Core 1",
+    "Core 5 (keys are read per tick)"
+   ],
+   "specialCases": [
+    {
+     "name": "Air strafe (Quake, Source)",
+     "values": "hold the keys at arccos((limit - step) / speed) from travel, alternate sides with the mouse"
+    },
+    {
+     "name": "Backwards long jump (Super Mario 64)",
+     "values": "press A every 2nd tick at most, Z held, under a low ceiling: 15 presses in 1 s give -4603 with the stick back, -4953 neutral"
+    },
+    {
+     "name": "Accelerated back hop (Half-Life 2)",
+     "values": "face backwards, no forward key, jump on each landing, crouch after the first sprint jump"
+    },
+    {
+     "name": "C-tap and rocket jump (TF2)",
+     "values": "jump, crouch and shoot in order; a rocket one tick after the jump lifts about 376 u, on the jump tick about 108"
+    },
+    {
+     "name": "Snaking (Mario Kart DS)",
+     "values": "4 alternating presses, at least 10 frames apart"
+    },
+    {
+     "name": "Zigzag (Crash)",
+     "values": "alternate the two forward diagonals every tick in the air: x1.265 on average"
+    },
+    {
+     "name": "Speedslide (Trackmania)",
+     "values": "hold the slide angle that asks for twice the side grip"
+    },
+    {
+     "name": "Echo strafe (new)",
+     "values": "look along your motion, alternate sideways and forward every 0.2 s; the limit reads the keys of 0.2 s ago"
+    }
+   ]
+  }
+ ],
+ "outside": [
+  {
+   "name": "The engine that runs the rows",
+   "why": "Collision solver, probes, schedule, event queue, curve evaluation and replays are code. They know no game or glitch name; F10, F11 and F13 only set their numbers."
+  },
+  {
+   "name": "Seeing through a portal, and a body that is half through it",
+   "why": "Drawing the view and splitting the body at the plane is world code. The movement is not: F15 moves you, and a W1 zone switches off the wall behind the opening."
+  },
+  {
+   "name": "Trick Surf sequences, timers, stages, records, checkpoints",
+   "why": "These recognise the order of zones and time. They belong to the game modes. The ruleset itself is a plain row."
+  },
+  {
+   "name": "Save, load, pause and body swap as functions",
+   "why": "Doing them is game code. The forms only see the events and a kept share per value, which is enough for quickgauss, void clip and lost bonuses."
+  },
+  {
+   "name": "Assists, bots and the glitch finder",
+   "why": "They play from an H1 row, but choosing the best input is a search or controller, not a slider."
+  },
+  {
+   "name": "Seam boost size (Trackmania), reactor strength (Trackmania 2020), drop timing of a held prop (Half-Life 2)",
+   "why": "The rows exist, but no public source gives the numbers. A measured +5.4 m/s at 249 km/h for the seam is shown as a measurement, not as a result."
+  },
+  {
+   "name": "NFS Heat, GTA 5, GTA 6, World of Tanks, PEAK, El Matador, Dark Messiah and Euro Truck Simulator 2 launches",
+   "why": "The forms can express a launch like the ones in the clips, but the real cause is unpublished. They stay marked 'model'."
+  },
+  {
+   "name": "Rows that type in their own result: Apex mantle boost (1.3 x 299), pause launch fill, pause boost x2, Bloodthief slam into slide 0.5, PEAK +2 or +5 m/s per ragdoll switch, Burnout curve drawn through the clip",
+   "why": "They play fine as rows, but they do not explain anything, so they must not count as 'the framework fits this glitch'. PEAK should get a shape change (F12) plus push-out (F8) instead. Burnout should be fitted on 6 readings and tested on the other 6."
+  }
+ ],
+ "openProblems": [
+  "Tick order. The plan's default puts half of gravity after the jump, which makes Source and Half-Life jumps 4.5 to 6 u/s too strong. Gravity should be an ordinary F1 row with a list of slots, so presets can use before jump, on jump and after move.",
+  "List order must be binding. 'Set, then multiply' and 'limit, then factor' give different results, and stamina, conc and Scorch Shot depend on it. Replays must store the order.",
+  "Value age must be a required field. Elytra, flips and F-Zero GX only match when a value is read at the start of the tick.",
+  "Trackmania tyre. The state must end in the same substep as its first pull above 20.83 m/s crosswise and may start again in the next one; cancel flags come from the previous substep. Without this the glitch loses speed (600 to 483 km/h in an earlier test).",
+  "Hits on wheels and body corners must use the speed of the contact point including spin, solve several contacts one after another, and split each hit into speed and spin. One 0.2 hit alone gives 274 km/h where 696 is documented.",
+  "Result order for blocked moves: a failed move (inside a solid, third plane) must win over 'give the old speed back', or skimming escapes from corners that should stop you.",
+  "Stuck chain as ordinary rows: a check row, a 'held' action and 'speed kept when the move fails'. My small test gives 1245.5 and -4.5 u/s as expected, but the real solver must report whole path inside, any overlap, and the ways out.",
+  "Strength on the merged F1. Friction and ordinary limits must never reverse your direction, but the back hop needs to push past the limit along the view. The rule must follow the push direction, not the form name.",
+  "Speed ledger. Give-back, turns with rescaling, motion channels and muted rules each need their own line, or the credits stop adding up.",
+  "Choices do not morph. Axis blends and numbers slide smoothly; event lists, 'position only or speed', and rounding modes can only switch halfway.",
+  "Rules that trigger themselves. An event caused by a rule can start the same rule again in one tick. A fixed order and a limit on repeats per tick are needed.",
+  "Very stiff springs and power or exponential curves must give the same result in every browser, and stay below the 10^6 m/s safety limit without hiding the glitch.",
+  "Shared presets can contradict each other, for example 'speed wiped' and 'speed kept' in the void of the same 2004 engine. One body can hold only one value, so presets need a conflict check.",
+  "Too many sliders for one screen. A card should show only values that differ from neutral, plus the few that matter, with the rest behind 'all sliders'.",
+  "A test must enforce the rule 'rows only': no game or glitch name anywhere in the form code, and every catalogue entry loads as plain data.",
+  "The slider list must be frozen with a version number before the fit test on unseen games. Every slider added later counts as a miss, otherwise the claim cannot fail.",
+  "Place change (F15) and controls (I1) are not covered by any of the plan's 10 operators. Either add them openly or say '10 operators plus core features'.",
+  "Known mismatches still open from the earlier tests: Mirror's Edge run curve (378, 521, 666 against 400, 520, 650), F-Zero GX snaking (2437 against over 2600 km/h, start speed unknown, only a fixed angle tested), Tribes upright jumps (24.9 against 21.1 m/s).",
+  "Rows still to write: top speed per axis (Source, 3500), Apex mantle, jump and air strafe, Portal 1 and 2 walking, Portal back hop, Trackmania 2020 car, CS person, one body row per 2D and kart game, ice for any body, Half-Life snark, grass and dirt surfaces, Team Fortress Classic conc, and base movement for Crysis, Deadlock, Doom Eternal, Fallen Times, Dark Messiah and Bloodthief.",
+  "About 60 row faults found by the attackers still have to be fixed in the rows themselves. Badges must be set per number, not per row."
+ ],
+ "summary": "Version 1 has 18 parts: one rule card that every rule shares, 12 movement forms, one form for controls, one for bodies, two for the world and one for the player's hands. No catalogued technique or glitch needs its own code in this version. That is a design result; only a sample has been run.\n\n**Merged because the maths is the same**\n- F2 friction and F3 engine are now part of F1. Friction is a pull toward speed 0, and an engine is a pull with no limit.\n- F14 leftover value is now part of F6 Memory. The Leak operator no longer needs to exist on its own.\n- 'Wish rule' and 'input rule' became I1 Controls.\n- F10 now only decides whether you stand. Everything about bouncing, sliding and keeping speed is in F11. Overbounce, skimming and Mario 64's blocked step use the same two sliders there.\n- Thrown and placed things moved out of the world piece form into W2.\n- F-numbers are unchanged, so existing rows can still be matched.\n\n**Rejected as one-off code, with the general version**\n- Special tyre law, and 'payout by difference' for F-Zero GX: curves multiplied together, and F1 with a memory value as its limit.\n- 'Removed twice' and 'never removed': a buff and its undo are stored as two parts, each with its own kept share.\n- The x127.5 kept share: write scale and read scale.\n- Six 'stuck' sliders: a check row, a 'held' action and one F11 slider.\n- Snap angle and stop angle: a turn curve, plus F4.\n- 'Stuck is ground' and 'counts as landing': 'standing' is a value any rule can write, and contact tests may read the attempted position.\n- Reset to a value at top speed: F4 on 'threshold crossed'.\n- Crouch factor in blasts: 'size power' on the body, so it is never counted twice.\n- Limit over a time window: a memory value.\n\n**What I checked:** I ran the merged formulas in one small script with no game names. All 32 checks passed, and so did 6 further groups. They include back hops (495 to 3500), lurch angles, overbounce, blasts, conc, Quake 3 jump heights, flips, coasting and blasts saved up while stuck.\n\n**Limits of that check:** some of these are simple arithmetic, and a few only confirm my own formula. The other expected numbers come from the same research as the rules. So this shows the forms can express the rules, not that they match the real games. I did not re-run every row, and about 60 known row faults are still to be fixed. Plan mode was on, so I wrote no files and the scripts are not saved.\n\n**Decide before building:** the tick order for gravity, a required 'when is this value read' field, and a frozen slider list before the test on unseen games."
+}
