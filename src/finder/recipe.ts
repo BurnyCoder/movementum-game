@@ -15,8 +15,8 @@ const pick = <T>(d: Dice, l: readonly T[]): T => l[Math.floor(d() * l.length)]!;
 const MOST_BLOCKS = 6;
 
 /** One slider of one rule of a block, with its place in the row ("0.limit", "2.parts.1.add"). */
-interface Spot { path: string; s: Slider; v: unknown; rule: RuleData; name: string }
-function spots(b: Block): Spot[] {
+export interface Spot { path: string; s: Slider; v: unknown; rule: RuleData; name: string }
+export function spots(b: Block): Spot[] {
   const out: Spot[] = [];
   b.rules.forEach((r, i) => {
     for (const [k, s] of Object.entries(FORMS[r.form].sliders)) if (s.kind === 'number' || s.kind === 'choice' || s.kind === 'direction') out.push({ path: `${i}.${k}`, s, v: r[k], rule: r, name: k });

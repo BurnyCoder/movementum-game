@@ -4,7 +4,8 @@ import type { Body, World } from '../sim/types';
 import type { Vec } from '../sim/vec';
 import type { FormId, Slot } from './vocabulary';
 
-export type Num = (c: Ctx) => number;
+/** A number that a rule asks for. "fixed" marks one that is always the same. */
+export interface Num { (c: Ctx): number; fixed?: true }
 export type Dir = (c: Ctx) => Vec;
 export type Test = (c: Ctx) => boolean;
 
@@ -46,6 +47,8 @@ export interface Controls {
 export class RuleSet {
   private slots: Record<string, Map<Slot, Rule[]>> = { tick: new Map(), substep: new Map() }; private events = new Map<string, Rule[]>();
   readonly settings: Record<'ground' | 'hit' | 'clock', Rule[]>;
+  /** Room for settings() to keep what it has worked out. */
+  readonly questions = { ground: new Map<string, unknown>(), hit: new Map<string, unknown>(), clock: new Map<string, unknown>() };
   /** Rules without a limit that pull because they play the part of gravity, for the reading of that name. */
   readonly gravity: Rule[];
   constructor(readonly all: Rule[]) {

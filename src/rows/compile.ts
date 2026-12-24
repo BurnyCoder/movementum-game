@@ -23,14 +23,14 @@ const reader: Reader<Ctx> = {
   reading,
   history: (name, how, span) => { longest = Math.max(longest, 6); return history(name, how, span); },
 };
-const constant = (x: number): Num => () => x;
+const constant = (x: number): Num => Object.assign(() => x, { fixed: true as const });
 export function num(v: Value | undefined, units: Units = {}, fallback = 0): Num {
   if (v === undefined) return constant(fallback);
   if (typeof v === 'number') return constant(v);
   if (v === 'none') return constant(Infinity);
   if (v === '-none') return constant(-Infinity);
-  const f = parse(v, reader, units);
-  return (c) => { const x = f(c); return x === Infinity || x === -Infinity ? Math.sign(x) * AMOUNT_LIMIT : tame(x); };
+  const f = parse(v, reader, units), read = (c: Ctx): number => { const x = f(c); return x === Infinity || x === -Infinity ? Math.sign(x) * AMOUNT_LIMIT : tame(x); };
+  return /[[(]/.test(v) ? read : constant(read(undefined as unknown as Ctx)); // without a reading or a function it is a number with a unit
 }
 const plain = (v: Value | undefined, units: Units, fallback: number): number => num(v, units, fallback)(undefined as unknown as Ctx);
 const dir = (d: DirData, units: Units): Dir => { if (typeof d === 'object' && 'past' in d) longest = Math.max(longest, 6); return direction(d, (x) => num(x, units)); };
