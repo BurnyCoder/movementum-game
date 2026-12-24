@@ -188,7 +188,7 @@ export const FORMS: Record<FormId, FormInfo> = {
     formula: 'stretch = distance - rest; force = stiffness x stretch^power - damping x speed, or speed = share x stretch / time',
     slot: 'force',
     sliders: {
-      target: pick(['overlap', 'anchor', 'height', 'path', 'tilt'], 'What it works on: depth inside a solid, a point, height above ground, a rail, or your tilt.'),
+      target: pick(['overlap', 'anchor', 'height', 'path', 'tilt', 'held'], 'What it works on: depth inside a solid, a point, height above ground, a rail, your tilt, or the thing you hold.'),
       rest: num('length', 0, 0, 100, 'Length or height at which it does nothing.'),
       acts: pick(['both', 'too far', 'too close'], 'When it acts.'),
       direction: axis(null, 'Direction of the push. Empty means toward the target or out of the solid.'),
@@ -306,12 +306,14 @@ export const FORMS: Record<FormId, FormInfo> = {
     formula: 'position = target + offset, or the first free spot of a search; v = keep x v, turned with the exit',
     slot: 'after move',
     sliders: {
-      to: pick(['here', 'last place', 'exit', 'anchor', 'saved', 'search', 'thrown'], 'Where to.'),
+      what: pick(['you', 'anchor', 'saved place', 'held thing'], 'What is put there: you, the anchor of a rope, a remembered spot, or a loose thing you grab.'),
+      to: pick(['here', 'last place', 'exit', 'anchor', 'saved', 'search', 'thrown', 'aim', 'nowhere'], 'Where to. "aim" is the first surface in the given direction; "nowhere" lets go.'),
+      direction: axis('view', 'Direction of "aim".'),
       offset: list('Extra distance, as a direction and a length.'),
       search: list('Directions to try, in order.'),
       step: num('length', 0.025, 0.005, 1, 'Step size of the search.'),
-      furthest: num('length', 0, 0, 50, 'How far each direction is searched.'),
-      onFail: pick(['go back', 'stay there'], 'If a direction finds nothing.'),
+      furthest: num('length', 0, 0, 50, 'How far each direction is searched, or how far the aim reaches.'),
+      onFail: pick(['go back', 'stay there'], 'If nowhere is free: be where you were, or stay where the last direction ended.'),
       keep: num('factor', 1, 0, 3, 'Share of your speed that stays.'),
       turned: num('factor', 0, 0, 1, '1 turns your speed with the exit.'),
       smallest: num('speed', 0, 0, 100, 'Leave at least this fast.'),
@@ -403,6 +405,9 @@ export const FACTS: Record<string, string> = {
 };
 export const FACT_PREFIXES = ['key', 'action', 'in', 'on'] as const;
 
-/** Buttons. The names say what the player presses, not what happens; rules decide that. */
-export const KEYS = ['forward', 'back', 'left', 'right', 'jump', 'crouch', 'sprint', 'dash', 'fire', 'alt', 'use', 'swap'] as const;
+/**
+ * Buttons. The names say what the player presses, not what happens; rules decide that. "load" stands for saving and loading at once, and "pause"
+ * for opening and closing a menu: both leave you where you are, but rules can listen to them (events load, pause and resume).
+ */
+export const KEYS = ['forward', 'back', 'left', 'right', 'jump', 'crouch', 'sprint', 'dash', 'fire', 'alt', 'use', 'swap', 'load', 'pause'] as const;
 export type Key = (typeof KEYS)[number];

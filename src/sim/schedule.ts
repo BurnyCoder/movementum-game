@@ -69,7 +69,7 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
   b.p0 = b.p; b.v0 = b.v; b.carry = ZERO; b.impact = 0; b.lost = 0;
   if (P.memory > 0) { b.past.push(b.p.x, b.p.y, b.p.z, b.v.x, b.v.y, b.v.z); if (b.past.length > 6 * P.memory) b.past.splice(0, b.past.length - 6 * P.memory); }
   for (const slot of SLOTS) {
-    if (slot === 'input') { readControls(c, input); keyEvents(c); }
+    if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); }
     if (slot === 'timers') timers(c);
     if (slot === 'blast') blasts(c);
     if (slot === 'stuck') stuckCheck(c);
@@ -84,7 +84,7 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
   safety(c);
 }
 
-/** Bodies that store one signed speed get their flat velocity rebuilt from it just before moving. */
+/** Bodies that store one signed speed get their flat velocity rebuilt from it when they turn and just before moving. */
 function rebuild(c: Ctx): void {
   if (!c.P.signed || c.b.id > 0) return;
   const f = forwardOf(c.b.face);
@@ -93,7 +93,13 @@ function rebuild(c: Ctx): void {
 
 function keyEvents(c: Ctx): void {
   const change = c.b.keys ^ c.b.keysBefore;
-  if (change) KEYS.forEach((k, i) => { if (change & (1 << i)) c.raise(`${c.b.keys & (1 << i) ? 'press' : 'release'}:${k}`); });
+  if (change) KEYS.forEach((k, i) => {
+    if (!(change & (1 << i))) return;
+    const down = (c.b.keys & (1 << i)) !== 0;
+    c.raise(`${down ? 'press' : 'release'}:${k}`);
+    if (k === 'load' && down) c.raise('load');
+    if (k === 'pause') c.raise(down ? 'pause' : 'resume');
+  });
 }
 function timers(c: Ctx): void {
   const a = c.b.action;
@@ -203,9 +209,10 @@ function fire(c: Ctx, r: Rule): void {
   if (!run || c.w.time < st.readyAt - 1e-9 || st.usesLeft <= 0) return;
   const k = r.k(c) * (b.action?.mutes[r.tag] ?? 1);
   if (k === 0) return;
-  const before = len(b.v), old = b.v, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
+  const before = len(b.v), old = b.v, drive = b.drive, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
   const was = r.keepIf ? r.keepIf[0](c) : 0;
   for (let i = 0; i < count; i++) run(c, r, k);
+  if (c.P.signed && b.id === 0) { if (b.drive !== drive) rebuild(c); else if (b.v !== old) b.drive = dot(b.v, forwardOf(b.face)); }
   if (r.keepIf && (r.keepIf[1] === 'up' ? r.keepIf[0](c) < was : r.keepIf[0](c) > was)) { b.v = old; return; }
   if (!isFinite3(b.v)) b.v = old;
   if (len(b.v) > SPEED_LIMIT) { b.v = mul(b.v, SPEED_LIMIT / len(b.v)); c.w.runaway ??= r.key; }

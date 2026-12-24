@@ -13,8 +13,9 @@
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 0.12, "late": 0.1, "keep": 0, "add": 6.8, "then": ["jump"] },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "6 * [surface friction]", "lowest": 2, "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "12 * [wish speed] * max(0.15, [surface friction])", "verticalChanges": 0 },
+   { "form": "memory", "tag": "air cap", "slot": "accelerate", "name": "air start", "set": "[flat speed]" },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "3 * [wish speed]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air cap", "slot": "force", "if": ["!standing"], "measure": "flat", "limit": "max([flat speed before], [wish speed])", "baseAbove": "none", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air cap", "slot": "accelerate", "if": ["!standing"], "measure": "flat", "limit": "max([mem:air start], [wish speed])", "baseAbove": "none", "verticalChanges": 0 },
    { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 }
   ]
  },

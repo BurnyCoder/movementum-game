@@ -21,8 +21,11 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 - **plain, how, why** are shown to players. Short, everyday words, no jargon without explanation.
 - **units**: `w` = metres per length unit of the game, `t` = seconds per tick of the game. Then write `"4 w/t"` for 4 units per tick and `"1.5 w/t/t"` for 1.5 units per tick per tick (use `t` once per tick). Without them use the built-in units: `m/s`, `m/s2`, `u/s`, `u/s2`, `u` (0.025 m), `km/h`, `deg`, `ms`.
 - **exclusive**: blocks with the same word replace each other (`base` for whole walking rulesets, `air` for air control).
-- **replaces**: factor on rules of other blocks, by tag. The default base has these tags: `ground`, `wall`, `push out`, `crouch`, `jump`, `friction`, `walk`, `air`, `air cap`, `gravity`. A trick that gains speed in the air on the default base needs `"replaces": { "air cap": 0 }`.
+- **replaces**: factor on rules of other blocks, by tag. The default base has these tags: `ground`, `wall`, `push out`, `crouch`, `jump`, `friction`, `walk`, `air`, `air cap`, `gravity`. The default base's `air cap` limits only what its own air steering adds, so speed from other blocks survives; switch off `air`, `gravity`, `friction` or `push out` only if the trick really needs it.
 - **rate**: ticks per second, only if the trick depends on it.
+- **cause** and **rivals** (for tricks that gain speed, height or a way through a wall): `cause` is one of
+  `one-way limit` (the limit looks at only part of your speed), `missing limit` (no limit in one direction or state), `skipped loss` (friction, wiping or a penalty is avoided, or lost speed is given back), `misdirected correction` (what is measured and where it pushes differ), `repeated bonus` (a bonus can be taken again, multiplied or stacked), `height into speed` (falling or a slope is turned into speed and kept), `uncapped push` (a blast, a solver, a mover or a held thing pushes without a limit), `stale or coarse number` (an old value, a coarse step, rounding or overflow).
+  `demo.control` must set that cause to its ordinary value. `rivals` are two other explanations somebody might believe, each as one changed slider: `{ "rule": 2, "set": { "limit": 5 }, "why": "Maybe it is just the high acceleration." }`. Write them **without running them**: they are tested later, in the experiment.
 
 ## Rules
 
@@ -51,7 +54,7 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 | `hit` | what walls and floors do: `bounce`, `givenBack`, `lossAlong`, `stepUp`, `collide` |
 | `action` | slide, dash, held: `name`, `longest`, `mutes` by tag, `height`, `standing`; end with `"end": true` |
 | `clock` | tick rate, substeps, time factors, rounding, wrap-round |
-| `place` | move to a place: `offset`, `search`, `exit`, `anchor`, `thrown` |
+| `place` | move to a place: `offset`, `search`, `exit`, `anchor`, `thrown`, `aim`; with `what` it sets the anchor of a rope, a saved spot, or grabs a loose thing |
 
 Ground, hit and clock rules are settings: later ones win, slider by slider.
 
@@ -60,6 +63,16 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 **Vehicles** are the same upright body with a facing: `controls` with `"faces": "steering", "turnRate": ...`; the engine is a pull along `facing`; tyre grip is a pull of the `side` speed to 0.
 
 **Thrown things** (`things`): `speed`, `up`, `inherits`, `aim`, `from` (share of body height), `gravity` (m/s2), `bounce`, `fuse`, `arm`, `goesOff` (`contact`, `body`, `fuse`, `button`), `sticks`, `most`, `reach`, `size`, `look`, `rules`. A rule throws one with `"then": ["throw:rocket"]` and sets them off with `"then": ["x:fire rocket"]`.
+
+**Ropes and hooks**: `{ "form": "place", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60 }` sets the anchor, `"when": "release:use", "to": "nowhere"` lets go, and a `spring` with `target: anchor`, `acts: "too far"` pulls. **Grabbing**: `what: "held thing"` with `to: "aim"`, then a `spring` with `target: held`.
+
+**Being in water, on a ladder, in a slide**: start an `action` while the condition holds and let it mute the usual rules by tag, for example `{ "form": "action", "if": ["in:water"], "name": "swim", "mutes": { "gravity": 0, "air": 0 } }` plus an `end` rule on `leave:water`.
+
+**Being stuck**: a body that overlaps a solid is `stuck`. The default base pushes it out at once (tag `push out`). Without that rule it can move freely inside the solid; `{ "form": "hit", "whenStuck": 0 }` holds it, as many engines do.
+
+**Saving, loading, pausing**: the keys `load` (save and load at once) and `pause` (held = paused) raise the events `load`, `pause` and `resume`; rules decide what goes wrong then.
+
+**Crouching in the air** pulls the feet up on the default base (`headStays` 1), which moves a body that starts inside a floor.
 
 **2D games** use `"body": { "lock": "sideways" }`: movement stays in the plane of the picture, right is +x.
 

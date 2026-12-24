@@ -15,6 +15,9 @@ export interface ThingData { speed?: Value; up?: Value; inherits?: Value; aim?: 
 export interface ControlsData { forward?: Value; back?: Value; side?: Value; up?: Value; combine?: string; plane?: string; opposite?: string; upCounts?: boolean; diagonal?: Value; keepUp?: Value; shortest?: Value; longest?: Value; against?: Value; snap?: number; faces?: string; turnRate?: Value; allowed?: string[] }
 export interface BodyData { id?: string; name?: string; half?: Value; height?: Value; mass?: number; stores?: 'velocity' | 'drive'; lock?: 'none' | 'sideways'; look?: string; camera?: string; eye?: number }
 export type Badge = 'source code' | 'documented' | 'model';
+/** Why speed (or height, or a way through a wall) can grow at all. Used to compare tricks that share a cause with tricks that do not. */
+export const CAUSES = ['one-way limit', 'missing limit', 'skipped loss', 'misdirected correction', 'repeated bonus', 'height into speed', 'uncapped push', 'stale or coarse number'] as const;
+export type Cause = (typeof CAUSES)[number];
 
 /** Everything needed to run a trick. The first group is shown to people only; the simulation receives the second group. */
 export interface Block {
@@ -26,6 +29,8 @@ export interface Block {
   replaces?: Record<string, number>;
   /** What the hands do to perform it, and what must come out. */
   demo?: Demo;
+  /** The predicted root cause; demo.control sets it to its ordinary value. Rivals are other explanations: changing them should not remove the gain. */
+  cause?: Cause; rivals?: { rule: number; set: Record<string, unknown>; why: string }[];
 }
 /** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
 export interface Demo {
@@ -68,7 +73,11 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
     if (CARD_VALUES.has(key)) value(key, v); else slider(key, s, v);
   }
   for (const e of [r.when ?? [], r.then ?? [], r.refill ?? [], r.reset ?? []].flat() as string[])
-    if (!isEvent(e) && !(e.split(':')[0]! in EVENTS) && !EVENT_PREFIXES.includes(e.split(':')[0] as 'x')) bad.push(`unknown event "${e}"`);
+    {
+    const [head, arg] = e.split(':');
+    if (!isEvent(e) && !(head! in EVENTS) && !EVENT_PREFIXES.includes(head as 'x')) bad.push(`unknown event "${e}"`);
+    if ((head === 'press' || head === 'release') && !KEYS.includes(arg as 'jump')) bad.push(`unknown key in event "${e}"`);
+  }
   for (const t of ((r.if ?? []) as (string | string[])[]).flat()) attempt(`if "${t}"`, () => (/[<>=]/.test(t) ? parse(t, reader, units) : fact(t)));
   for (const s of [r.slot ?? []].flat() as string[]) if (!SLOTS.includes(s as 'move')) bad.push(`unknown slot "${s}"`);
   for (const p of (r.parts ?? []) as Record<string, unknown>[]) for (const [k, v] of Object.entries(p)) {
@@ -84,7 +93,13 @@ export function checkBlock(b: Block): string[] {
   for (const k of ['id', 'name', 'game', 'family', 'badge', 'plain'] as const) if (!b[k]) bad.push(`"${k}" is missing`);
   if (!['source code', 'documented', 'model'].includes(b.badge)) bad.push(`badge "${b.badge}" is unknown`);
   if (b.badge !== 'model' && !b.idea && !b.sources?.length) bad.push('needs a source');
+  const steps = b.demo?.hands?.steps ?? [];
+  for (const k of steps.flatMap((s) => [...(s.hold ?? []), ...(s.tap ?? []), ...(s.when ?? []).flatMap((w) => w.hold), ...(s.seek?.keys ?? []).flat()])) if (!KEYS.includes(k)) bad.push(`demo presses an unknown key "${k}"`);
+  if (b.demo && (b.demo.room as { spawn?: unknown[] } | undefined)?.spawn?.some((x) => typeof x !== 'number')) bad.push('demo: spawn takes plain numbers');
   for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
+  if (b.cause && !CAUSES.includes(b.cause)) bad.push(`cause "${b.cause}" is unknown`);
+  for (const r of b.rivals ?? []) if (!b.rules[r.rule] || !r.why) bad.push('a rival needs an existing rule and a reason');
+  else bad.push(...checkRule({ ...b.rules[r.rule]!, ...r.set }, b.units).map((p) => `rival: ${p}`));
   for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);
   return bad;
 }

@@ -1,0 +1,24 @@
+[
+ { "id": "blj", "name": "Backwards long jump", "game": "Super Mario 64", "family": "3D platformer", "badge": "source code", "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c"], "plain": "x", "units": { "w": 0.01, "t": 0.03333333333 }, "exclusive": "base", "body": { "stores": "drive", "half": 0.5, "height": 1.6 }, "rate": 30,
+   "rules": [
+    { "form": "ground", "probe": 0.04, "liftOff": 1, "wipeUp": true }, { "form": "hit" },
+    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "axis": "facing", "keep": 1.5, "ceiling": "48 w/t" },
+    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "axis": "up", "keep": 0, "add": "30 w/t", "then": ["jump"] },
+    { "form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "2 w/t/t" } ],
+   "demo": { "room": { "pieces": [{ "at": [0, -5, 0], "size": [20000, 10, 20000] }, { "at": [0, 6.65, 0], "size": [20000, 10, 20000] }], "spawn": [0, 0.001, 0] }, "start": { "speed": "-16 w/t" }, "seconds": 1, "hands": { "steps": [{ "tap": ["jump"], "tapEvery": 1 }] }, "read": "flat speed", "expect": [2000, 2200], "control": { "rule": 2, "set": { "floor": "-48 w/t" }, "expect": [null, 15] } } },
+ { "id": "gate", "name": "Gate launch", "game": "GTA V", "family": "Stuck launches", "badge": "model", "sources": [], "plain": "x",
+   "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "largest": "none" } ], "replaces": { "push out": 0 },
+   "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 1, 0], "size": [6, 2, 1] }], "spawn": [0, 0.001, -0.4] }, "seconds": 0.5, "hands": { "steps": [{}] }, "take": "most", "expect": [8, 13], "control": { "rule": 0, "set": { "result": "position" }, "expect": [null, 0.01] } } },
+ { "id": "rope", "name": "Rope swing", "game": "Many", "family": "Modern first person", "badge": "model", "sources": [], "plain": "x", "replaces": { "air cap": 0 },
+   "rules": [
+    { "form": "place", "tag": "hook", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60 }, { "form": "place", "tag": "hook", "when": "release:use", "what": "anchor", "to": "nowhere" },
+    { "form": "memory", "when": "press:use", "slot": "end", "name": "rope", "set": "[distance]" },
+    { "form": "spring", "tag": "rope", "if": ["anchored"], "target": "anchor", "acts": "too far", "rest": "0.8 * [mem:rope]", "stiffness": 40, "damping": 2 } ],
+   "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 60, -20], "size": [40, 2, 10] }], "spawn": [0, 30, 0] }, "seconds": 2, "hands": { "steps": [{ "pitch": "55 deg", "hold": ["use"] }] }, "take": "most", "expect": [8, 40], "control": { "rule": 0, "set": { "furthest": 5 }, "expect": [null, 0.1] } } },
+ { "id": "dash", "name": "Dash", "game": "Celeste", "family": "2D", "badge": "source code", "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"], "plain": "x", "units": { "w": 0.1 },
+   "rules": [
+    { "form": "action", "when": "press:dash", "name": "dash", "longest": 0.15, "mutes": { "gravity": 0, "walk": 0, "friction": 0 } },
+    { "form": "kick", "when": "start:dash", "parts": [{ "axis": { "vec": [1, 0, 0] }, "keep": 0, "add": "[steer] * 240 w/s" }, { "axis": "up", "keep": 0, "add": "[throttle] * 240 w/s" }], "total": "240 w/s" },
+    { "form": "pull", "when": "end:dash", "measure": "speed", "limit": "160 w/s", "baseAbove": "none" } ],
+   "demo": { "on": "base-2d", "seconds": 0.12, "hands": { "steps": [{ "for": 0.03 }, { "hold": ["right", "dash"] }] }, "expect": [23.9, 24.1], "control": { "off": true, "expect": [null, 8] } } }
+]

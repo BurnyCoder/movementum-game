@@ -75,7 +75,7 @@ function slopeTravel(c: Ctx): Vec {
 export function giverVelocity(c: Ctx, who: string): Vec {
   const b = c.b;
   switch (who) {
-    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : ZERO;
+    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : b.airSince === c.w.time && b.giverAt === c.w.time ? b.giver : ZERO;
     case 'touched': return solidOf(c, b.touched)?.velocity ?? ZERO;
     case 'held': return b.held >= 0 ? c.w.bodies[b.held]?.v ?? ZERO : ZERO;
     case 'wind': return c.P.wind;

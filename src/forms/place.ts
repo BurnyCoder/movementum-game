@@ -3,7 +3,7 @@
  * The search (directions tried in order, a step at a time, with "stay there" on failure) generalizes the unstuck search of
  * Valve's crouched-load code (research/reports/engine-exploits.md).
  */
-import { overlaps } from '../sim/collide';
+import { overlaps, sweep } from '../sim/collide';
 import { cross, dot, len, mad, mul, unit, vec, UP, add, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
 import { forwardOf, rightOf } from './readings';
@@ -11,10 +11,13 @@ import { forwardOf, rightOf } from './readings';
 export function place(c: Ctx, r: Rule): void {
   const b = c.b, n = r.n;
   const free = (p: Vec): boolean => overlaps(c.P.grid, p, b.half, b.height).length === 0;
+  if (r.s.what !== 'you') { put(c, r); return; }
   switch (r.s.to) {
     case 'last place': b.p = b.p0; break;
     case 'anchor': if (!b.anchor) return; b.p = b.anchor; break;
-    case 'saved': if (!b.saved) { b.saved = b.p; return; } b.p = b.saved; break;
+    case 'saved': if (!b.saved) return; b.p = b.saved; break;
+    case 'aim': { const t = aim(c, r); if (!t) return; b.p = t.at; break; }
+    case 'nowhere': return;
     case 'thrown': { if (!swap(c, r)) return; break; }
     case 'exit': { if (!through(c, r)) return; break; }
     case 'search': {
@@ -25,7 +28,7 @@ export function place(c: Ctx, r: Rule): void {
         const from = b.p, dir = d(c), tries = Math.min(4000, Math.floor(most / step + 1e-9));
         for (let i = 1; i <= tries && !done; i++) { b.p = mad(from, dir, step * i); done = free(b.p); }
         if (done) break;
-        if (r.s.onFail === 'go back') b.p = from;
+        if (d !== r.search[r.search.length - 1]) b.p = from; // only the last direction may leave you where the search ended
       }
       if (!done && r.s.onFail === 'go back') { b.p = start; return; }
       break;
@@ -38,6 +41,30 @@ export function place(c: Ctx, r: Rule): void {
   b.v = v;
   if (n.throughFor!(c) > 0) b.ghostUntil = c.w.time + n.throughFor!(c);
   c.raise('place');
+}
+
+/** First surface in the chosen direction, seen from the eyes. The end point keeps your body's distance from the surface. */
+function aim(c: Ctx, r: Rule): { at: Vec; hit: Vec; piece: number } | null {
+  const b = c.b, d = r.d.direction!(c), eye = mad(b.p, UP, b.height * 0.85), far = r.n.furthest!(c);
+  const t = sweep(c.P.grid, eye, mul(d, far), 0.01, 0.02, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
+  if (!t.solid || t.startsInside) return null;
+  return { at: mad(b.p, d, far * t.fraction), hit: mad(eye, d, far * t.fraction), piece: t.solid.piece };
+}
+
+/** Put an anchor, a remembered spot or a loose thing somewhere, or let go of it. */
+function put(c: Ctx, r: Rule): void {
+  const b = c.b, thing = r.s.what, to = r.s.to;
+  if (to === 'nowhere') { if (thing === 'anchor') b.anchor = null; else if (thing === 'held thing') b.held = -1; else b.saved = null; return; }
+  if (thing === 'held thing') { const t = aim(c, r), id = t ? c.P.pieces[t.piece]!.loose : -1; if (id > 0) b.held = c.w.bodies.findIndex((q) => q.id === id); return; }
+  let at: Vec | null = b.p;
+  if (to === 'aim') at = aim(c, r)?.hit ?? null;
+  else if (to === 'thrown') at = [...c.w.projectiles].reverse().find((x) => x.owner === b.id)?.p ?? null;
+  else if (to === 'saved') at = b.saved;
+  else if (to === 'anchor') at = b.anchor;
+  else if (to === 'last place') at = b.p0;
+  if (!at) return;
+  if (r.offset) at = mad(at, r.offset.dir(c), r.offset.length(c));
+  if (thing === 'anchor') b.anchor = at; else b.saved = at;
 }
 
 const exitWay = (c: Ctx): Vec => { for (const i of c.b.inside) { const e = c.P.pieces[i]!.exit; if (e) return forwardOf(e.yaw); } return UP; };

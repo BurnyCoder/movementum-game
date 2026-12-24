@@ -21,8 +21,10 @@ export function pull(c: Ctx, r: Rule, k: number): void {
   const limit = r.given.has('limit') ? n.limit!(c) : Infinity;
 
   let step: number, way = 1;
-  if (limit >= AMOUNT_LIMIT) { // an engine: no gap to close, so the share reads the speed itself
-    step = Math.min(n.largest!(c), (n.baseBelow!(c) + n.shareBelow!(c) * Math.max(Math.abs(m), n.lowest!(c)) + n.drag!(c) * m * m) * use) * k;
+  if (Math.abs(limit) >= AMOUNT_LIMIT) { // an engine: no gap to close, so the share reads the speed itself; a limit of minus infinity pushes the other way
+    const [base, share] = limit > 0 ? [n.baseBelow!(c), n.shareBelow!(c)] : [n.baseAbove!(c), n.shareAbove!(c)];
+    step = Math.min(n.largest!(c), (base + share * Math.max(Math.abs(m), n.lowest!(c)) + n.drag!(c) * m * m) * use) * k;
+    if (limit < 0) way = -1;
   } else {
     if (r.s.test === 'only exactly here' && m !== limit) { // the limit is only noticed when it is hit exactly
       step = (m < limit || n.baseAbove!(c) === 0 ? n.baseBelow!(c) : n.baseAbove!(c)) * use * k;

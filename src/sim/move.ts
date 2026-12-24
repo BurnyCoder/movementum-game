@@ -56,7 +56,10 @@ export function groundCheck(c: Ctx, slot: Slot): void {
     if (!was) c.raise('land');
   } else if (was) leaveGround(c);
 }
+/** Leaving the ground remembers how the floor moved, so that the jump of this very tick can still take that speed along. */
 export function leaveGround(c: Ctx): void {
+  const floor = c.P.solids[c.b.floorSolid]?.velocity;
+  if (floor && len(floor) > 0) { c.b.giver = floor; c.b.giverAt = c.w.time; }
   c.b.standing = false; c.b.airSince = c.w.time; c.b.peak = c.b.p.y; c.b.floorSolid = -1; c.raise('takeoff');
 }
 

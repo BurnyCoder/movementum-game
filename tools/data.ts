@@ -11,5 +11,5 @@ export const loadAll = (): Registry => new Registry({ blocks: all('tricks'), bod
 /** Only some trick files, so that people working on different families do not trip over each other's unfinished files. */
 export function loadSome(files: string[]): Registry {
   const read = (f: string): never[] => JSON.parse(readFileSync(join(root, 'data', 'tricks', `${f}.json`), 'utf8')) as never[];
-  return new Registry({ blocks: [...new Set(['base', 'essentials', ...files])].flatMap(read), bodies: all('bodies'), levels: [], kinds: all('world') });
+  return new Registry({ blocks: [...new Set(['base', 'bodies', 'essentials', ...files])].flatMap(read), bodies: all('bodies'), levels: [], kinds: all('world') });
 }

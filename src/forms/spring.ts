@@ -9,20 +9,33 @@ import { pow } from '../sim/dmath';
 import { add, dot, len, mad, mul, sub, unit, UP, vec, ZERO, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
 import { tame } from './formula';
-import { middle, reading } from './readings';
+import { forwardOf, middle, reading } from './readings';
 
-const aboveGround = reading('above ground');
+const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 
 export function spring(c: Ctx, r: Rule, k: number): void {
   const b = c.b;
   switch (r.s.target) {
     case 'overlap': return pushOut(c, r, k);
     case 'tilt': b.tiltRate += k * c.dt * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
-    case 'height': return stretch(c, r, k, r.n.rest!(c) - aboveGround(c), UP);
+    case 'height': return stretch(c, r, k, aboveGround(c) - r.n.rest!(c), DOWN);
     case 'path': { const q = nearestOnPath(c, r.n.letsGoAt!(c)); if (!q) return; b.anchor = q.at; ride(c, r, k, q); return; }
+    case 'held': return hold(c, r, k);
     default: if (b.anchor) { const d = sub(b.anchor, middle(c)); stretch(c, r, k, len(d) - r.n.rest!(c), unit(d)); }
   }
 }
+
+/** Bring the held thing to a point in front of the eyes, "rest" metres away. "other" is the share of the push that you feel in return. */
+function hold(c: Ctx, r: Rule, k: number): void {
+  const b = c.b, q = c.w.bodies[b.held];
+  if (!q || b.held <= 0) return;
+  const goal = mad(mad(b.p, UP, b.height * 0.85), forwardOf(b.yaw, b.pitch), r.n.rest!(c)), d = sub(goal, middleOf(q)), x = len(d), way = unit(d);
+  if (x > r.n.letsGoAt!(c)) { b.held = -1; c.raise('x:drop'); return; }
+  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / c.dt)), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), c.dt);
+  q.v = mad(q.v, want, k);
+  b.v = mad(b.v, want, (-k * r.n.other!(c) * q.mass) / b.mass);
+}
+const middleOf = (b: Ctx['b']): Vec => mad(b.p, UP, b.height / 2);
 
 /** x is the stretch: positive pulls along dir, negative pushes back. */
 function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
