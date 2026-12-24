@@ -152,4 +152,4 @@ scene.resize();
 requestAnimationFrame(frame);
 void openLink();
 // For checks in the browser console and automated play tests.
-Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode, share: shareLink, edit: editBlock, ghost } });
+Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode, share: shareLink, edit: editBlock, ghost, settings } });

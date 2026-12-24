@@ -13,7 +13,7 @@ function endsOf(P: Program, w: World): Map<string, number> {
   if (known === P) return ends;
   known = P; ends = new Map(); fuses = new Map();
   const c: Ctx = { P, w, b: w.bodies[0]!, dt: P.dt, raise: () => undefined };
-  for (const r of P.sets[0]!.all) if (r.form === 'memory' && r.given.has('largest') && !r.s.name!.startsWith('#')) { const x = r.n.largest!(c); if (Number.isFinite(x) && x > 0) ends.set(r.s.name!, x); }
+  for (const r of P.sets[0]!.all) if (r.form === 'memory' && r.given.has('largest') && !r.s.name!.startsWith('#')) { const x = r.n.largest!(c); if (x > 0 && x < 1000) ends.set(r.s.name!, x); } // larger ends belong to clocks and open numbers, not to charges
   return ends;
 }
 

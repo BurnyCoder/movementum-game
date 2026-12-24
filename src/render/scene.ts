@@ -182,8 +182,16 @@ export class Scene {
   /** A see-through runner that shows a recorded run. */
   setGhost(i: number, at: { x: number; y: number; z: number } | null, look = 'person', color = 0x24ffc2): void {
     let g = this.ghosts[i];
-    if (!g) { g = avatar(look); g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); }); this.ghosts[i] = g; this.scene.add(g); }
-    if (at) g.position.set(at.x, at.y, at.z);
+    if (!g || g.userData.look !== look) {
+      if (g) this.scene.remove(g);
+      g = avatar(look); g.userData.look = look; this.ghosts[i] = g; this.scene.add(g);
+      g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); });
+    }
+    if (at) { // a recording holds places only: the ghost looks where it goes, and is as big as you
+      const dx = at.x - g.position.x, dz = at.z - g.position.z, me = this.avatars.get(0);
+      if (dx * dx + dz * dz > 1e-6) g.rotation.y = Math.atan2(-dx, -dz);
+      g.position.set(at.x, at.y, at.z); if (me) g.scale.copy(me.scale);
+    }
     g.visible = at !== null && g.position.distanceTo(this.camera.position) > 2.5; // from inside, a ghost would only cover the view
   }
 }
