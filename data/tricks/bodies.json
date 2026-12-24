@@ -71,7 +71,7 @@
    { "form": "pull", "tag": "air drag", "slot": "friction", "measure": "speed", "limit": 0, "drag": "if([key:back], 0.02, 0.0035)" },
    { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 22 }
   ],
-  "demo": { "on": null, "room": "air", "start": { "speed": 50 }, "seconds": 4, "hands": { "steps": [{ "hold": ["forward"], "pitch": 0 }] }, "read": "speed", "expect": [60, 78], "control": { "rule": 4, "set": { "baseBelow": 0 }, "expect": [null, 45] } }
+  "demo": { "on": null, "room": "air", "start": { "speed": 50 }, "seconds": 4, "hands": { "steps": [{ "hold": ["forward"], "pitch": 0 }] }, "read": "speed", "expect": [60, 78], "control": { "rule": 3, "set": { "baseBelow": 0 }, "expect": [null, 45] } }
  },
  {
   "id": "base-ball", "name": "Ball", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game. The ball is moved as an upright box; only the picture rolls.",

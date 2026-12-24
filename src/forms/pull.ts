@@ -33,6 +33,7 @@ export function pull(c: Ctx, r: Rule, k: number): void {
   let way = signedStep < 0 ? -1 : 1;
   if (step === 0) return;
   if (signed && !r.d.push) { b.drive += way * step; return; }
+  if (r.f.wholeShrinks && signedStep < 0 && !r.d.push && m > 0) { b.v = mul(b.v, Math.max(0, 1 + signedStep / m)); return; }
   if (r.d.push) way = limit >= AMOUNT_LIMIT || way === 1 ? 1 : -1;
   const dir: Vec = r.d.push ? r.d.push(c) : along;
   const dv = mul(dir, way * step);

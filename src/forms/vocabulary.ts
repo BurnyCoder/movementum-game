@@ -105,6 +105,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       verticalChanges: num('factor', 1, 0, 1, 'How much of the correction reaches your up and down speed.'),
       test: pick(['from here on', 'only exactly here'], 'Whether the limit stops you beyond it, or only when hit exactly.'),
       stopBelow: num('speed', 0, 0, 1, 'Slower than this becomes a full stop.'),
+      wholeShrinks: flag('A loss shrinks your whole speed by the same share, up and down included, even if only the flat part is measured.'),
       eachAxis: flag('Every direction of the world is handled on its own, as if they were separate speeds.'),
     },
   },
@@ -286,6 +287,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       standing: pick(['as measured', 'always', 'never'], 'Force the ground check while it lasts.'),
       height: num('factor', 1, 0.1, 2, 'Body height while it lasts.'),
       headStays: num('factor', 0, 0, 1, 'In the air: 0 keeps your feet in place, 1 keeps your head in place.'),
+      beside: flag('Runs next to other actions instead of taking their place. Only its mutes count then.'),
     },
   },
   clock: {
@@ -349,7 +351,7 @@ export const READINGS: Record<string, { dim: Dimension; help: string }> = {
   'speed before': { dim: 'speed', help: 'total speed at the start of the tick' },
   'flat speed before': { dim: 'speed', help: 'flat speed at the start of the tick' },
   'giver speed': { dim: 'speed', help: 'speed of the thing you stand on or touch' },
-  'gravity': { dim: 'accel', help: 'strength of gravity here' },
+  'gravity': { dim: 'accel', help: 'pull of all gravity rules here' },
   'dt': { dim: 'time', help: 'length of this step' },
   'time': { dim: 'time', help: 'time since the start' },
   'air time': { dim: 'time', help: 'time since you last stood' },
@@ -404,7 +406,7 @@ export const EVENTS: Record<string, string> = {
   'tick': 'every step', 'jump': 'a jump rule ran', 'takeoff': 'you stopped standing', 'land': 'you started standing',
   'wall': 'you touched a wall', 'ceiling': 'you touched a ceiling', 'hit': 'you touched anything',
   'stuck': 'you are inside a solid', 'unstuck': 'you got free', 'blast': 'a blast reached you',
-  'place': 'you were moved to a place', 'throw': 'you threw something', 'catch': 'you touched your thrown thing',
+  'place': 'you were moved to a place', 'throw': 'you threw something',
   'pause': 'the game was paused', 'resume': 'the game went on', 'load': 'a saved state was loaded', 'reset': 'you respawned',
 };
 export const EVENT_PREFIXES = ['press', 'release', 'enter', 'leave', 'start', 'end', 'x'] as const;

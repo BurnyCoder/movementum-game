@@ -39,7 +39,7 @@ export function differences(a: RuleData, b: RuleData, ua: Units = {}, ub: Units 
       if (p && q) {
         const m = p.x * p.size, n = q.x * q.size, most = Math.max(Math.abs(m), Math.abs(n));
         if (Math.abs(m - n) > 1e-9 * Math.max(1, most)) out.push({ key, a: x, b: y, size: Math.abs(m - n) / most, blends: true });
-      } else if (!same(x, y) || (!same(ua, ub) && typeof x === 'string' && !/none$/.test(x))) out.push({ key, a: x, b: y, size: 1, blends: !/none$/.test(String(x)) && !/none$/.test(String(y)) });
+      } else if (!same(x, y) || (!same(ua, ub) && typeof x === 'string' && !/none$/.test(x))) out.push({ key, a: x, b: y, size: 1, blends: x !== undefined && y !== undefined && !/none$/.test(String(x)) && !/none$/.test(String(y)) }); // a value that is missing or endless has no middle
     } else if (!same(x, y)) out.push({ key, a: x, b: y, size: 1, blends: kind === 'direction' && canTurn(x, y) });
   }
   return out;

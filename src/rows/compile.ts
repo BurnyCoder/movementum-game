@@ -158,7 +158,7 @@ export function compile(stack: Stack, level: LevelData): Program {
   let movers = 0, loose = 0;
   level.pieces.forEach((d, i) => {
     const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false;
-    const flow = d.flow ? mul(unit(vec(...d.flow.dir)), plain(d.flow.speed, u, 0)) : undefined;
+    const flow = d.flow ? mul(unit(vec(...turned({ vec: d.flow.dir }, ((d.yaw ?? 0) * PI) / 180).vec)), plain(d.flow.speed, u, 0)) : undefined;
     const shapes = shapesOf(isLoose ? { ...d, at: [0, (d.size?.[1] ?? 1) / 2, 0], yaw: 0 } : d);
     const brushes: Solid[] = shapes.map((s, j) => {
       const brush: Brush = makeBrush(isZone ? -1 - j : solids.length + j, s);
@@ -189,7 +189,7 @@ function newBody(id: number, set: number, at: Vec, yaw: number, d: BodyData, rul
   return {
     id, set, p: at, v: ZERO, carry: ZERO, p0: at, v0: ZERO, yaw, pitch: 0, yawBefore: yaw, face: yaw, drive: 0, tilt: 0, tiltRate: 0, half, height, full: height, mass: d.mass ?? 80,
     keys: 0, keysBefore: 0, wish: ZERO, standing: false, floorN: vec(0, 1, 0), floorSolid: -1, touchWall: false, touchCeiling: false, wallN: ZERO, hitN: vec(0, 1, 0), touched: -1, contacts: 0,
-    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
+    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, also: {}, anchor: null, saved: null, held: -1,
     inside: [], ghostUntil: -1, ghostPiece: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastHit: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
     rules: rules.map((r) => ({ due: [], windowEnd: -1e5, readyAt: 0, usesLeft: r.uses ?? Infinity, clock: 0, okAt: -1e5 })),
   };

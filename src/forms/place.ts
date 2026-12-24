@@ -62,6 +62,7 @@ function put(c: Ctx, r: Rule): void {
   else if (to === 'saved') at = b.saved;
   else if (to === 'anchor') at = b.anchor;
   else if (to === 'last place') at = b.p0;
+  else if (to === 'exit') at = c.P.pieces[exitFrom(c, r)]?.exit?.at ?? null;
   if (!at) return;
   if (r.offset) at = mad(at, r.offset.dir(c), r.offset.length(c));
   if (thing === 'anchor') b.anchor = at; else b.saved = at;
@@ -69,9 +70,12 @@ function put(c: Ctx, r: Rule): void {
 
 const exitWay = (c: Ctx): Vec => { for (const i of c.b.inside) { const e = c.P.pieces[i]!.exit; if (e) return forwardOf(e.yaw); } return UP; };
 
+/** The piece whose exit counts: the one the rule belongs to, or the first one you are in that has an exit. */
+const exitFrom = (c: Ctx, r: Rule): number => (r.piece >= 0 ? r.piece : c.b.inside.find((j) => c.P.pieces[j]!.exit) ?? -1);
+
 /** Go to the exit of the piece you are in. "turned" 1 maps speed into the entrance to speed out of the exit. */
 function through(c: Ctx, r: Rule): boolean {
-  const b = c.b, i = r.piece >= 0 ? r.piece : b.inside.find((j) => c.P.pieces[j]!.exit) ?? -1, piece = c.P.pieces[i];
+  const b = c.b, piece = c.P.pieces[exitFrom(c, r)];
   if (!piece?.exit) return false;
   const e = piece.exit, t = Math.min(1, r.n.turned!(c));
   if (t > 0) {

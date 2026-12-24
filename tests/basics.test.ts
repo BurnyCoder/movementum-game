@@ -170,10 +170,15 @@ describe('thrown things and blasts', () => {
     expect(speed(0.5)).toBeGreaterThan(25);
   });
   it('lets a wall protect you if the blast says so', () => {
-    const cover: ReturnType<typeof flat> = { ...flat([], [0, 100, 0]), pieces: [{ at: [0, 100, -1.5], size: [20, 20, 0.5] }] };
-    // The head start of 0.1 s puts the shell four metres ahead: behind the wall, where it goes off at once.
-    const push = (walls: string): number => { const v = after(thrower({ walls }, { prestep: 0.1, goesOff: ['fuse'], fuse: 0 }), cover, 0.1).bodies[0]!.v; return Math.hypot(v.x, v.z); };
-    expect(push('do not matter')).toBeGreaterThan(5);
+    // A shell flies four metres ahead and waits there while a wall comes down in between.
+    const gate: ReturnType<typeof flat> = flat([{ at: [0, 24, -2], size: [20, 20, 0.5], motion: { by: [0, -14, 0], every: 1, shape: 'triangle' } }]);
+    const push = (walls: string): number => { const v = after(thrower({ walls }, { speed: 8, goesOff: ['fuse'], fuse: 0.5 }), gate, 0.52).bodies[0]!.v; return Math.hypot(v.x, v.z); };
+    expect(push('do not matter')).toBeGreaterThan(4);
     expect(push('block it')).toBeCloseTo(0, 6);
+  });
+  it('stops a shell at a surface that its head start would skip', () => {
+    const wall: ReturnType<typeof flat> = { ...flat([], [0, 100, 0]), pieces: [{ at: [0, 100, -1.5], size: [20, 20, 0.5] }] };
+    const q = after(thrower({}, { prestep: 0.1, goesOff: ['button'] }), wall, 0.05).projectiles[0]!;
+    expect(q.p.z).toBeGreaterThan(-1.25);
   });
 });

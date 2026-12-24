@@ -54,6 +54,11 @@ function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
   if (other && share > 0) other.v = mad(other.v, way, (-dv * share * b.mass) / other.mass);
 }
 
+/** The direction of the world that this one follows most. */
+const mainAxis = (d: Vec): Vec => { const x = Math.abs(d.x), y = Math.abs(d.y), z = Math.abs(d.z); return x >= y && x >= z ? vec(d.x < 0 ? -1 : 1, 0, 0) : y >= z ? vec(0, d.y < 0 ? -1 : 1, 0) : vec(0, 0, d.z < 0 ? -1 : 1); };
+/** From a place on a ruler to the next line ahead. A line closer than a thousandth of a millimetre counts as reached. */
+const toNextLine = (at: number, grid: number): number => { const far = grid - (at - grid * Math.floor(at / grid)); return far < 1e-6 ? far + grid : far; };
+
 /** Being squeezed out of solids; false if there was nothing to do. "sum" goes from the deepest overlap only (0) to all of them added (1). */
 function pushOut(c: Ctx, r: Rule, k: number): boolean {
   const b = c.b, n = r.n, found = overlaps(c.P.grid, b.p, b.half, b.height, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
@@ -64,11 +69,7 @@ function pushOut(c: Ctx, r: Rule, k: number): boolean {
   list.forEach((o, i) => {
     const depth = Math.max(0, o.depth - n.dead!(c)), w = i === 0 ? 1 : sum;
     let out = r.d.direction ? r.d.direction(c) : o.out, far = depth;
-    if (r.s.snapTo === 'grid line ahead') { // old tile games move you to the next tile edge in the direction you face
-      const g = n.grid!(c) || 1, side = out.x !== 0 || b.v.x === 0 ? Math.sign(b.v.x) || 1 : Math.sign(b.v.x);
-      far = side > 0 ? g - (b.p.x - g * Math.floor(b.p.x / g)) : b.p.x - g * (Math.ceil(b.p.x / g) - 1);
-      out = vec(side, 0, 0);
-    }
+    if (r.s.snapTo === 'grid line ahead') { out = r.d.direction ? mainAxis(out) : vec(b.v.x < 0 ? -1 : 1, 0, 0); far = toNextLine(dot(b.p, out), n.grid!(c) || 1); } // old tile games move you to the next tile edge
     if (r.s.result === 'position') move = mad(move, out, (far + (depth > 0 && !r.s.snapTo?.startsWith('grid') ? SKIN : 0)) * w * k); // a hair further, so that you touch it from outside
     else if (r.s.result === 'speed') speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / c.dt) * w * k);
     else speed = mad(speed, out, tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * c.dt) * w * k);
@@ -90,15 +91,21 @@ interface OnPath { at: Vec; along: Vec }
 function nearestOnPath(c: Ctx, reach: number): OnPath | null {
   let best: OnPath | null = null, bestD = Math.min(reach, 1e3);
   for (const piece of c.P.pieces) if (piece.path) for (let i = 0; i + 1 < piece.path.length; i++) {
-    const a = piece.path[i]!, ab = sub(piece.path[i + 1]!, a), t = Math.max(0, Math.min(1, dot(sub(c.b.p, a), ab) / dot(ab, ab)));
+    const a = piece.path[i]!, ab = sub(piece.path[i + 1]!, a), at = dot(sub(c.b.p, a), ab) / dot(ab, ab), t = Math.max(0, Math.min(1, at));
+    if ((i === 0 && at < 0 && dot(c.b.v, ab) < 0) || (i + 2 === piece.path.length && at > 1 && dot(c.b.v, ab) > 0)) continue; // you have run off its end
     const q = mad(a, ab, t), d = len(sub(q, c.b.p));
     if (d < bestD) { bestD = d; best = { at: q, along: unit(ab) }; }
   }
   return best;
 }
-/** Stay on the rail: feet on the line, speed turned along it (nothing is lost, so rails pay like slopes without friction). */
+/**
+ * Stay on the rail: feet on the line. When you get on, all your speed is turned along it. After that only the part along the piece you were on
+ * counts, so gravity pays as on a slope without friction, and bends turn your speed without costing any.
+ */
 function ride(c: Ctx, r: Rule, k: number, q: OnPath): void {
-  const b = c.b, s = len(b.v), way = dot(b.v, q.along) < 0 ? mul(q.along, -1) : q.along;
+  const b = c.b, m = b.mem, riding = c.w.tick - (m['#rail'] ?? -10) <= 1, before = riding ? vec(m['#rail x'], m['#rail y'], m['#rail z']) : unit(b.v);
+  const way = dot(before, q.along) < 0 ? mul(q.along, -1) : q.along, s = dot(b.v, before);
+  m['#rail'] = c.w.tick; m['#rail x'] = way.x; m['#rail y'] = way.y; m['#rail z'] = way.z;
   if (r.s.result === 'position') b.p = mad(b.p, sub(q.at, b.p), Math.min(1, k));
   b.v = add(mul(b.v, 1 - Math.min(1, k)), mul(way, s * Math.min(1, k)));
 }

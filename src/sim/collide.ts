@@ -70,18 +70,24 @@ export function sweep(grid: SolidGrid, a: Vec, d: Vec, half: number, height: num
   const max = vec(Math.max(a.x, b.x) + pad, Math.max(a.y, b.y) + height + SKIN * 2, Math.max(a.z, b.z) + pad);
   grid.near(min, max, (s) => {
     if (skip?.(s)) return;
-    let enter = -1, leave = 1, startsOut = false, hit: Vec | null = null;
-    for (const pl of s.planes) {
+    let enter = -1, leave = 1, startsOut = false, hit: Vec | null = null, last = -1, real = -1, realN = ZERO, realLeft = 0, shallow = -Infinity, shallowN = ZERO, goesIn = false;
+    for (let i = 0; i < s.planes.length; i++) {
+      const pl = s.planes[i]!;
       const r = reach(pl.n, half, height), base = pl.d + dot(pl.n, s.offset);
       const da = dot(pl.n, a) + r - base, db = dot(pl.n, b) + r - base;
       if (da > 0) startsOut = true;
+      else if (da > shallow) { shallow = da; shallowN = pl.n; goesIn = db < da - 1e-9; }
       // In front of this plane all the way: no contact. The tiny margin is for motion along the plane, which rounding turns into a hit otherwise.
       if (da > 0 && (db >= SKIN || db >= da - 1e-9)) return;
       if (da <= 0 && db <= 0) continue;
-      if (da > db) { const f = Math.max(0, (da - SKIN) / (da - db)); if (f > enter) { enter = f; hit = pl.n; } }
+      if (da > db) { const f = Math.max(0, (da - SKIN) / (da - db)); if (f > enter) { enter = f; hit = pl.n; last = i; } if (i < s.faces.length && f >= real) { real = f; realN = pl.n; realLeft = da - db; } }
       else { const f = Math.min(1, (da + SKIN) / (da - db)); if (f < leave) leave = f; }
     }
-    if (!startsOut) { if (!s.oneSided) out.startsInside = true; return; }
+    if (!startsOut) {
+      if (shallow <= -SKIN * 1.5) { if (!s.oneSided) out.startsInside = true; return; }
+      if (!goesIn) return;
+      enter = 0; hit = shallowN; // less than a hair inside, for example because the solid moved: that still counts as touching it
+    } else if (last >= s.faces.length && real >= 0 && (enter - real) * realLeft < SKIN * 2) { enter = real; hit = realN; } // at the seam of two plates the slanted face is what you slide on, not the invisible plane that rounds off its edge
     if (hit && enter < leave && enter > -1 && enter < out.fraction) {
       if (s.oneSided && dot(hit, d) >= 0) return;
       out.fraction = enter; out.normal = hit; out.solid = s;

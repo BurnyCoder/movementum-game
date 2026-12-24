@@ -28,7 +28,7 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'speed before': (c) => len(c.b.v0),
   'flat speed before': (c) => flatLen(c.b.v0),
   'giver speed': (c) => len(giverVelocity(c, 'ground')) || len(giverVelocity(c, 'touched')),
-  'gravity': (c) => c.b.mem['gravity'] ?? 9.81,
+  'gravity': (c) => gravityHere(c),
   'dt': (c) => c.dt,
   'time': (c) => c.w.time,
   'air time': (c) => (c.b.standing ? 0 : c.w.time - c.b.airSince),
@@ -62,6 +62,22 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'random': (c) => { const [s, x] = nextRandom(c.w.random); c.w.random = s; return x; },
 };
 
+/** All rules that play the part of gravity, added up whether or not they act in this very moment. A gravity rule may itself ask for gravity: then it gets 0. */
+let summing = false;
+function gravityHere(c: Ctx): number {
+  if (summing) return 0;
+  summing = true;
+  let sum = 0;
+  for (const r of c.P.sets[c.b.set]!.gravity) if (r.piece < 0 || c.b.inside.includes(r.piece)) sum -= r.k(c) * r.n.baseBelow!(c) * r.slots.size * (r.d.push ?? r.d.measure ?? (() => ZERO))(c).y;
+  summing = false;
+  return sum;
+}
+/** How far below your feet the floor is at a point that far ahead along your motion; at most 5 m. Edge friction and ledge warnings ask for it. */
+function dropAhead(c: Ctx, ahead: number): number {
+  const at = mad(mad(c.b.p, unit(flat(c.b.v)), ahead), UP, 0.02), t = sweep(c.P.grid, at, vec(0, -5.02, 0), 0.01, 0.02);
+  return Math.max(0, t.fraction * 5.02 - 0.02);
+}
+
 /** Middle of the body, where ropes attach. */
 export const middle = (c: Ctx): Vec => mad(c.b.p, UP, c.b.height / 2);
 
@@ -84,7 +100,7 @@ function shareIn(c: Ctx, tag: string): number {
   return Math.max(0, most) / c.b.height;
 }
 function slopeTravel(c: Ctx): Vec {
-  const n = c.b.standing ? c.b.floorN : UP, t = flat(c.b.v);
+  const n = c.b.standing || c.b.airSince === c.w.time ? c.b.floorN : UP, t = flat(c.b.v); // the jump of this tick still knows its slope
   return unit(mad(t, n, -dot(t, n)));
 }
 /** Velocity of whatever may carry you. Kept for a moment after contact so that late jumps still profit. */
@@ -126,6 +142,7 @@ const DIRS: Record<string, Dir> = {
 export function reading(name: string): Num {
   if (AIR[name] && READINGS[name]) return AIR[name]!;
   if (name.startsWith('share in:')) { const tag = name.slice(9); return (c) => shareIn(c, tag); }
+  if (name.startsWith('drop ahead:')) { const far = Number(name.slice(11)); if (!(far >= 0)) throw new Error('"drop ahead:" takes a distance in metres'); return (c) => dropAhead(c, far); }
   if (name.startsWith('mem:')) { const k = name.slice(4); return (c) => c.b.mem[k] ?? 0; }
   if (name.startsWith('since:')) { const k = name.slice(6); return (c) => c.w.time - (c.b.seen[k] ?? -1e5); }
   if (name.startsWith('along ')) { const d = direction(name.slice(6)); return (c) => dot(c.b.v, d(c)); }
@@ -190,7 +207,7 @@ export function fact(name: string): Test {
   const [head, ...rest] = name.split(':'), arg = rest.join(':');
   if (rest.length) switch (head) {
     case 'key': { const i = KEYS.indexOf(arg as Key); if (i < 0) throw new Error(`Unknown key "${arg}"`); return (c) => (c.b.keys & (1 << i)) !== 0; }
-    case 'action': return (c) => c.b.action?.name === arg;
+    case 'action': return (c) => c.b.action?.name === arg || arg in c.b.also;
     case 'in': return (c) => c.b.inside.some((i) => c.P.pieces[i]!.tags.includes(arg));
     case 'on': return (c) => c.b.standing && (solidOf(c, c.b.floorSolid)?.tags.includes(arg) ?? false);
   }

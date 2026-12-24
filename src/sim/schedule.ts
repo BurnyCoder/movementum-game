@@ -3,7 +3,7 @@
  * Rules never call each other; they raise events, and rules that listen run at once or in their own slot.
  */
 import type { Ctx, Program, Rule } from '../forms/context';
-import { action, endAction, fitHeight } from '../forms/action';
+import { action, endAction, endBeside, fitHeight, muted } from '../forms/action';
 import { blast } from '../forms/blast';
 import { carry } from '../forms/carry';
 import { kick } from '../forms/kick';
@@ -109,6 +109,10 @@ function keyEvents(c: Ctx): void {
 }
 function timers(c: Ctx): void {
   const a = c.b.action;
+  for (const [name, x] of Object.entries(c.b.also)) {
+    if (c.w.time - x.since >= x.longest) endBeside(c, name);
+    else for (const [tag, f] of c.P.sets[c.b.set]!.all[x.rule]?.mutes ?? []) x.mutes[tag] = f(c);
+  }
   if (a && c.w.time - a.since >= a.longest) { endAction(c); return; }
   if (a) for (const [tag, f] of c.P.sets[c.b.set]!.all.find((r) => r.index === a.rule)?.mutes ?? []) a.mutes[tag] = f(c);
   fitHeight(c);
@@ -131,14 +135,14 @@ function payments(c: Ctx): void {
   const b = c.b;
   if (!b.payments.length) return;
   for (const p of b.payments) { const before = len(b.v); b.v = add(b.v, p.dv); credit(c, p.source, before); }
-  b.payments = b.payments.filter((p) => p.until > c.w.tick);
+  b.payments = b.payments.flatMap((p) => (p.left > 1 ? [{ ...p, left: p.left - 1 }] : []));
 }
 
 /** Which zones the body is inside of, and which solid pieces it touches. Raises enter and leave events with the pieces' tags. */
 function zones(c: Ctx): void {
   const b = c.b, now: number[] = [];
   for (const i of c.P.zoned) if (c.P.pieces[i]!.zone.some((z) => meets(c, z))) now.push(i);
-  for (const j of [b.floorSolid, b.contacts > 0 ? b.touched : -1]) if (j >= 0) { const i = c.P.solids[j]!.piece; if (!now.includes(i)) now.push(i); }
+  for (const j of [b.floorSolid, b.contacts > 0 || b.stuck ? b.touched : -1]) if (j >= 0) { const i = c.P.solids[j]!.piece; if (!now.includes(i)) now.push(i); }
   const old = b.inside;
   for (const i of old) if (!now.includes(i)) { raisePiece(c, 'leave', i); }
   b.inside = now;
@@ -216,7 +220,7 @@ function attempt(c: Ctx, r: Rule): void {
 function fire(c: Ctx, r: Rule): void {
   const b = c.b, st = b.rules[r.index]!, run = RUN[r.form];
   if (!run || c.w.time < st.readyAt - 1e-9 || st.usesLeft <= 0) return;
-  const k = r.k(c) * (b.action?.mutes[r.tag] ?? 1);
+  const k = r.k(c) * muted(b, r.tag);
   if (k === 0) return;
   const before = len(b.v), old = b.v, drive = b.drive, face = b.face, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
   const was = r.keepIf ? r.keepIf[0](c) : 0;

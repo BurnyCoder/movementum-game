@@ -2,9 +2,18 @@
 import { overlaps } from '../sim/collide';
 import { mad, UP } from '../sim/vec';
 import type { Ctx, Rule } from './context';
+export { muted } from './mute';
 
 export function action(c: Ctx, r: Rule): void {
   const now = c.b.action, name = r.s.name!;
+  if (r.f.end && name in c.b.also) { endBeside(c, name); return; }
+  if (r.f.beside) { // runs next to whatever you are doing: only its mutes count, not shape or standing
+    if (name in c.b.also && r.s.again !== 'start over') return;
+    const fresh = !(name in c.b.also);
+    c.b.also[name] = { since: c.w.time, longest: r.n.longest!(c), rule: r.index, mutes: Object.fromEntries(r.mutes.map(([tag, f]) => [tag, f(c)])) };
+    if (fresh) c.raise(`start:${name}`);
+    return;
+  }
   if (r.f.end) { if (now && now.name === name && c.w.time - now.since >= now.shortest) endAction(c); return; }
   const priority = r.n.priority!(c);
   if (now && now.name === name && r.s.again === 'start over') now.since = c.w.time;
@@ -18,6 +27,8 @@ export function action(c: Ctx, r: Rule): void {
   fitHeight(c);
   c.raise(`start:${name}`);
 }
+
+export function endBeside(c: Ctx, name: string): void { delete c.b.also[name]; c.raise(`end:${name}`); }
 
 export function endAction(c: Ctx): void {
   const old = c.b.action;

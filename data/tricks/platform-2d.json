@@ -1,0 +1,1331 @@
+[
+ {
+  "id": "base-celeste",
+  "name": "Celeste running",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Quick to start and stop. Above run speed you slow down only gently. A jump rises as long as you hold the button, up to a fifth of a second.",
+  "how": "A and D run, Space jumps (hold it for height), S ducks.",
+  "note": "1 pixel is 0.1 m, so the body is 1.1 m tall, like the 2D runner of this game. Not copied: falling faster with down held, wall slides, climbing, holding things. The small push of each jump, wall jumps and dashes are blocks of their own.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rate": 60,
+  "controls": {"forward": 0, "side": "90 w/s", "faces": "keys"},
+  "body": {"half": 0.4, "height": 1.1, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.03, "liftOff": 0.01},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:back", "standing"], "name": "crouch", "height": "6 / 11"},
+   {"form": "action", "tag": "crouch", "if": ["!key:back", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": "5 t", "late": 0.1, "keep": 0, "add": "105 w/s", "then": ["jump"]},
+   {"form": "memory", "tag": "jump hold", "when": "jump", "slot": "state", "name": "jump hold", "set": "[up speed]"},
+   {"form": "memory", "tag": "jump hold", "when": ["release:jump", "ceiling"], "name": "jump hold", "set": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": [["!keys pressed", "action:crouch"]], "measure": "flat", "limit": 0, "baseAbove": "if([action:crouch], 500, if([standing], 1000, 650)) * 1 w/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "walk", "if": ["keys pressed", "!action:crouch"], "measure": "keys", "limit": "90 w/s", "baseBelow": "if([standing], 1000, 650) * 1 w/s2", "baseAbove": "if([standing], 400, 260) * 1 w/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "accelerate", "if": ["!standing"], "measure": "down", "push": "down", "limit": "160 w/s", "baseBelow": "if([key:jump] * (abs([up speed]) < 40 w/s), 450, 900) * 1 w/s2", "baseAbove": "900 w/s2"},
+   {"form": "kick", "tag": "jump hold", "slot": "force", "when": "tick", "if": ["key:jump", "[mem:jump hold] > 0", "[since:jump] < 0.195"], "axis": "up", "floor": "[mem:jump hold]"}
+  ],
+  "demo": {"on": null, "seconds": 0.8, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "jump"]}]}, "read": "height", "take": "most", "expect": [2.62,2.74], "control": {"rule": 11, "set": {"strength": 0}, "expect": [null,1]}}
+ },
+ {
+  "id": "dash",
+  "name": "Dash",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Shoot off at full speed in one of eight directions, without gravity, for a sixth of a second. If you were already faster that way, you keep it. You get the next dash on the ground. If you duck when it starts, you stay low.",
+  "how": "Shift, with the keys you hold as direction: W is up and S is down. In first person hold a side key as well to aim up or down.",
+  "why": "The run limit sleeps while you dash.",
+  "note": "1 pixel is 0.1 m, so the body is 1.1 m tall, like the 2D runner of this game. The game also stops for 0.05 seconds at the start and reads the direction after that; left out here.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "dash start", "when": "press:dash", "if": ["[mem:dashes used] < 1", "[since:start:celeste dash] > 0.2"], "name": "celeste dash", "longest": 0.166, "priority": 1, "height": "if([crouched], 6 / 11, 1)", "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump hold": 0, "jump cut": 0, "wall slide": 0}},
+   {"form": "memory", "tag": "dash", "when": "start:celeste dash", "name": "dash aim", "smallest": -1, "set": "[throttle] * if([wish speed] * (1 - abs([steer])) > 0, 0, 1)"},
+   {"form": "kick", "tag": "dash", "when": "start:celeste dash", "parts": [{"axis": {"blend": [["keys",1],["facing",0.001]]}, "keep": "if([wish speed] + 1 - abs([mem:dash aim]) > 0, 1, 0)", "floor": "if([wish speed] + 1 - abs([mem:dash aim]) > 0, 1, 0) * if([wish speed] * abs([mem:dash aim]) > 0, 0.7071, 1) * 240 w/s"}, {"axis": {"of": {"blend": [["keys",1],["facing",0.001]]}, "rotate": "90 deg"}, "keep": 0}, {"axis": "up", "keep": 0, "add": "[mem:dash aim] * if([wish speed] * abs([mem:dash aim]) > 0, 0.7071, 1) * 240 w/s"}]},
+   {"form": "kick", "tag": "dash", "when": "end:celeste dash", "if": ["[since:start:celeste dash] > 0.16", "[up speed] > -1 w/s"], "parts": [{"axis": "travel", "keep": "160 / 240", "ceiling": "160 w/s"}, {"axis": "up", "keep": "0.75 * 160 / 240"}]},
+   {"form": "memory", "tag": "dash", "name": "dashes used", "set": "if([since:start:celeste dash] < 0.1, 1, if([standing], 0, [mem:dashes used]))"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"mutes": {"gravity": 1, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump hold": 0, "jump cut": 0, "wall slide": 0}}, "why": "Maybe it is so fast because gravity is off."},
+   {"rule": 0, "set": {"longest": 0.05}, "why": "Maybe the speed comes from how long the dash lasts."}
+  ],
+  "demo": {"on": "base-2d", "seconds": 0.12, "hands": {"steps": [{"for": 0.03}, {"hold": ["right", "dash"]}]}, "expect": [23.9,24.1], "control": {"rule": 2, "set": {"total": "90 w/s"}, "expect": [null,9.1]}}
+ },
+ {
+  "id": "super-celeste",
+  "name": "Super dash",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Jump during a level dash along the ground. You leave faster than the dash, and the braking at its end never comes.",
+  "how": "Dash along the ground, then press Space before the dash is over. A moment after the edge of a ledge still counts.",
+  "why": "The dash slows you down when it ends by itself. The jump ends it first and sets a speed of its own.",
+  "note": "It sets your speed, so it costs something if you were faster than 260 pixels per second.",
+  "needs": ["dash"],
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "super", "when": "jump", "if": ["action:celeste dash", "[mem:dash aim] = 0", "!crouched"], "parts": [{"axis": "facing", "keep": 0, "add": "260 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0, "add": "105 w/s"}], "then": ["x:super"]},
+   {"form": "action", "tag": "super", "when": "x:super", "name": "celeste dash", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "facing", "keep": 0, "add": "240 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0, "add": "105 w/s"}]}, "why": "Maybe it is the little extra speed of the jump, 260 instead of 240."},
+   {"rule": 0, "set": {"parts": [{"axis": "facing", "keep": 0, "add": "260 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0, "add": "60 w/s"}]}, "why": "Maybe it is the height of the jump."}
+  ],
+  "demo": {"on": "base-celeste", "with": ["dash"], "seconds": 0.35, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "dash"], "for": 0.1}, {"hold": ["right", "dash", "jump"]}]}, "expect": [20.1,21.3], "control": {"rule": 1, "set": {"delay": 1}, "expect": [null,15.5]}}
+ },
+ {
+  "id": "hyper-celeste",
+  "name": "Hyper dash and wavedash",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://web.archive.org/web/2025/https://celeste.ink/wiki/Tech", "https://tasvideos.org/6555S"],
+  "plain": "Dash down and forward into the ground, then jump. The dash turns into a crouched slide, and a crouched dash jump is a quarter faster and only half as high.",
+  "how": "Hold S and a side key, press Shift, then Space. Started a little above the ground it is called a wavedash: wait a tenth of a second on the ground and you have your dash back.",
+  "why": "Crouching multiplies the speed of the dash jump, and the braking at the end of the dash is skipped as well.",
+  "note": "With the ultra block on you can repeat this on flat ground for ever, but never above 390 pixels per second, because the jump sets the speed anew.",
+  "needs": ["dash"],
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "hyper", "when": "jump", "if": ["action:celeste dash", "[mem:dash aim] <= 0",["[mem:dash aim] < 0", "crouched"]], "parts": [{"axis": "facing", "keep": 0, "add": "260 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0, "add": "105 w/s"}], "then": ["x:hyper"]},
+   {"form": "kick", "tag": "hyper", "when": "x:hyper", "parts": [{"axis": "facing", "keep": 1.25}, {"axis": "up", "keep": 0.5}]},
+   {"form": "action", "tag": "hyper", "when": "x:hyper", "name": "celeste dash", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "facing", "keep": 0, "add": "260 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0, "add": "60 w/s"}]}, "why": "Maybe the flat jump alone makes it fast."},
+   {"rule": 2, "set": {"delay": 0.05}, "why": "Maybe the exact moment the dash ends decides."}
+  ],
+  "demo": {"on": "base-celeste", "with": ["dash"], "seconds": 0.35, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "back", "dash"], "for": 0.1}, {"hold": ["right", "dash", "jump"]}]}, "expect": [26.6,27.8], "control": {"rule": 1, "set": {"strength": 0}, "expect": [null,21.3]}}
+ },
+ {
+  "id": "ultra-celeste",
+  "name": "Ultra, also delayed",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://web.archive.org/web/2024/https://celeste.ink/wiki/Ultradash"],
+  "plain": "Dash down and forward from a height, let the dash end in the air, and land. The landing makes you a fifth faster, however fast you are.",
+  "how": "Hold S and a side key and press Shift about three body lengths above the ground. Land, and jump at once. You may do other things before you land; the bonus waits (that is the delayed ultra).",
+  "why": "The bonus was meant for sliding out of a dash. The game asks which way your last dash went, not whether you still dash. There is no limit.",
+  "note": "One landing per dash. On flat ground the chain breaks: a jump is 1.5 pixels too low for the next dash to end in the air. Stairs or slopes down keep it going.",
+  "needs": ["dash"],
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "ultra", "when": "start:celeste dash", "slot": "state", "name": "ultra waits", "set": "([mem:dash aim] < 0) * ([flat speed] > 1 w/s)"},
+   {"form": "kick", "tag": "ultra", "when": "land", "if": ["[mem:ultra waits] > 0"], "axis": "travel", "keep": 1.2, "then": ["x:ultra"]},
+   {"form": "memory", "tag": "ultra", "when": "x:ultra", "name": "ultra waits", "set": 0}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"set": "([mem:dash aim] < 0) * ([flat speed] > 200 w/s)"}, "why": "Maybe it only works when you are already very fast."},
+   {"rule": 1, "set": {"cooldown": 1}, "why": "Maybe it is paid several times per landing."}
+  ],
+  "demo": {"on": "base-celeste", "with": ["dash"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}], "spawn": [0,3.2,0]}, "start": {"yaw": -90, "speed": 32.5}, "seconds": 0.35, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["right", "back", "dash"], "for": 0.1}, {"hold": ["right"]}]}, "take": "most", "expect": [37,38.6], "control": {"rule": 1, "set": {"if": ["[mem:ultra waits] > 0", "action:celeste dash"]}, "expect": [null,32.6]}}
+ },
+ {
+  "id": "wallbounce-celeste",
+  "name": "Wallbounce",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"],
+  "plain": "Dash straight up along a wall and jump. It is a much stronger wall jump and carries you far up.",
+  "how": "Touch the wall, hold only W and press Shift, then press Space before the dash ends.",
+  "why": "The strong jump comes on top of the height of the dash, before the dash slows down.",
+  "note": "The game wants you within 3 pixels of the wall (about 5 in the finished game). Here you must have touched it when the dash began. The jump is held for 0.2 seconds, not 0.25.",
+  "needs": ["dash"],
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "wallbounce", "when": "press:jump", "slot": "jump", "if": ["action:celeste dash", "[mem:dash aim] > 0", "touching wall"], "late": 0.16, "parts": [{"axis": "wall", "keep": 0, "add": "170 w/s"}, {"axis": "up", "keep": 0, "add": "160 w/s"}], "then": ["x:wallbounce", "jump"]},
+   {"form": "action", "tag": "wallbounce", "when": "x:wallbounce", "name": "celeste dash", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"late": 0.12}, "why": "Maybe the generous time after touching the wall gives the height."},
+   {"rule": 1, "set": {"delay": 0.05}, "why": "Maybe ending the dash early gives the height."}
+  ],
+  "demo": {"on": "base-celeste", "with": ["dash"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [2,10,0], "size": [2,20,6]}], "spawn": [0.55,0.001,0]}, "seconds": 1, "hands": {"steps": [{"hold": ["right"], "for": 0.1}, {"hold": ["forward", "dash"], "for": 0.1167}, {"hold": ["forward", "dash", "jump"]}]}, "read": "height", "take": "most", "expect": [7,8], "control": {"rule": 0, "set": {"parts": [{"axis": "wall", "keep": 0, "add": "130 w/s"}, {"axis": "up", "keep": 0, "add": "105 w/s"}]}, "expect": [null,6]}}
+ },
+ {
+  "id": "corner-boost-celeste",
+  "name": "Corner boost",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "variantOf": "corner-boost-deadlock",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://web.archive.org/web/2025/https://celeste.ink/wiki/Tech", "https://TASVideos.org/Forum/Posts/489731"],
+  "plain": "Fly at the top edge of a wall and jump just before you touch it. The wall stops you, but if you clear it in time you get all your speed back, jump push included.",
+  "how": "In the air, hold F and press Space less than three pixels before the wall, close under its top edge.",
+  "why": "The game remembers the speed you hit the wall with for 0.06 seconds and returns it when the way is free. That is meant to be kind to near misses.",
+  "note": "1 pixel is 0.1 m, so the body is 1.1 m tall, like the 2D runner of this game. A jump after the touch adds nothing: the older, slower speed is what is handed back.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "climb jump", "when": "press:jump", "slot": "jump", "if": ["key:use", "!standing", "[ledge] > 0"], "parts": [{"axis": "up", "keep": 0, "add": "105 w/s"}, {"axis": "keys", "add": "40 w/s"}], "then": ["x:climb jump", "jump"]},
+   {"form": "memory", "tag": "corner", "when": "wall", "if": ["[since:x:wall speed kept] > 0.06", "[impact speed] > 1 w/s"], "name": "speed at the wall", "set": "[impact speed]", "then": ["x:wall speed kept"]},
+   {"form": "kick", "tag": "corner", "slot": "timers", "if": ["[since:x:wall speed kept] < 0.06", "[mem:speed at the wall] > 0", "[ledge] < 0.02"], "axis": "-wall", "floor": "[mem:speed at the wall]", "then": ["x:wall speed back"]},
+   {"form": "memory", "tag": "corner", "when": "x:wall speed back", "name": "speed at the wall", "set": 0}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"parts": [{"axis": "up", "keep": 0, "add": "105 w/s"}, {"axis": "keys", "add": "20 w/s"}]}, "why": "Maybe the push of the jump is all there is to it."},
+   {"rule": 1, "set": {"cooldown": 1}, "why": "Maybe the wall pays more than once."}
+  ],
+  "demo": {"on": "base-celeste", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [12,1.5,0], "size": [20,3,6]}], "spawn": [0.2,2.85,0]}, "start": {"yaw": -90, "speed": 24}, "seconds": 0.15, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["right", "use"], "for": 0.05}, {"hold": ["right", "use", "jump"]}]}, "expect": [24,26.5], "control": {"rule": 1, "set": {"set": 0}, "expect": [null,12]}}
+ },
+ {
+  "id": "lift-boost-celeste",
+  "name": "Lift boost",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://web.archive.org/web/2025/https://celeste.ink/wiki/Tech", "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"],
+  "plain": "Jump off a moving block and take its speed along. It is added to whatever you have, and it still counts for a sixth of a second after the block has stopped.",
+  "how": "Stand on a moving platform and press Space while it is fastest, or just after it stops.",
+  "why": "Each gift is limited (250 sideways, 130 up), but your total is not, and nothing uses the gift up.",
+  "note": "Down speed is never passed on. The game also gives it when you start a dash or let go of a wall; here only jumps do.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "carry", "tag": "lift boost", "when": "jump", "giver": "ground", "as": "your speed", "sideways": 1, "capSideways": "250 w/s", "up": 1, "capUp": "130 w/s", "remembered": "10 t"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"remembered": 0}, "why": "Maybe it only works through the memory of ten ticks."},
+   {"rule": 0, "set": {"up": 0}, "why": "Maybe the upward part matters."}
+  ],
+  "demo": {"on": "base-celeste", "room": {"pieces": [{"at": [0,-5,0], "size": [40,10,6], "kind": "platform", "motion": {"by": [2000,0,0], "every": 100, "shape": "saw"}}], "spawn": [0,0.001,0]}, "seconds": 0.35, "hands": {"steps": [{"for": 0.25}, {"hold": ["right", "jump"]}]}, "take": "most", "expect": [19.4,20.1], "control": {"rule": 0, "set": {"capSideways": 0}, "expect": [null,9.1]}}
+ },
+ {
+  "id": "throw-recoil-celeste",
+  "name": "Backward throw",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Throw something the other way than you fly. The throw pushes you forward, on top of any speed.",
+  "how": "While moving, tap the opposite direction so that you face backwards, then press the mouse button.",
+  "why": "The push goes against the way you face, and nothing checks how fast you already are.",
+  "note": "In the game you must carry something first. Here you always have a ball. Run speed is 90, a dash 240 and the push 80 pixels per second.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "throw", "when": "press:fire", "cooldown": 0.35, "axis": "-facing", "add": "80 w/s", "then": ["throw:ball"]}
+  ],
+  "things": {"ball": {"speed": 16, "up": 4, "gravity": 40, "bounce": 0.3, "goesOff": [], "most": 3, "size": 0.8, "look": "ball"}},
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0}, "why": "Maybe you can simply throw very often."},
+   {"rule": 0, "set": {"slot": "jump"}, "why": "Maybe the moment inside the tick matters."}
+  ],
+  "demo": {"on": "base-celeste", "room": "air", "start": {"yaw": -90, "speed": 24, "face": 90}, "seconds": 0.1, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["fire"]}]}, "take": "most", "expect": [30.5,32.1], "control": {"rule": 0, "set": {"ceiling": "max(90 w/s, [flat speed])"}, "expect": [null,24.1]}}
+ },
+ {
+  "id": "hop-push-celeste",
+  "name": "Low ceiling hops",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "variantOf": "low-ceiling-hops-minecraft",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Each jump pushes you a little forward. Under a very low ceiling you land so quickly that you never lose it again, and you get faster and faster.",
+  "how": "Run into a passage that is barely higher than you and keep pressing Space.",
+  "why": "The push is added without looking at your speed, and above run speed you slow down only a little in the air.",
+  "note": "The numbers are from the code. That it grows without end was only found in a copy of the rules (968 pixels per second after 4 seconds with 2 pixels of room), not in the game. In the open you gain nothing: a hop must be shorter than 0.154 seconds.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "hop push", "when": "jump", "if": ["keys pressed", "!action:celeste dash", "[since:x:wall jump] > 0.01", "[since:x:climb jump] > 0.01"], "axis": "keys", "add": "40 w/s"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"largest": "30 w/s"}, "why": "Maybe the push only has to be very big."},
+   {"rule": 0, "set": {"cooldown": 0.12}, "why": "Maybe it is only the number of jumps per second."}
+  ],
+  "demo": {"on": "base-celeste", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,6.3,0], "size": [20000,10,6]}], "spawn": [0,0.001,0]}, "seconds": 4, "hands": {"steps": [{"hold": ["right"], "tap": ["jump"], "tapEvery": 1}]}, "expect": [60,112], "control": {"rule": 0, "set": {"ceiling": "max(90 w/s, [flat speed])"}, "expect": [null,13.1]}}
+ },
+ {
+  "id": "neutral-jump-celeste",
+  "name": "Neutral jump",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"],
+  "plain": "Climb a single wall for ever without getting tired: jump off it with no direction held, then steer straight back.",
+  "how": "At a wall press Space with no direction, then hold toward the wall until you touch it. Again and again.",
+  "why": "After a wall jump the game carries you away from the wall for 0.16 seconds, but only if you held a direction.",
+  "note": "1 pixel is 0.1 m, so the body is 1.1 m tall, like the 2D runner of this game. While you are carried away your speed stays the same here; in the game it eases down to run speed.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "replaces": {"wall kick": 0},
+  "rules": [
+   {"form": "kick", "tag": "wall jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "touching wall"], "early": "5 t", "late": 0.03, "parts": [{"axis": "wall", "keep": 0, "add": "130 w/s"}, {"axis": "up", "keep": 0, "add": "105 w/s"}], "then": ["x:wall jump", "jump"]},
+   {"form": "action", "tag": "wall jump", "when": "x:wall jump", "if": ["keys pressed"], "name": "carried off the wall", "longest": 0.158, "mutes": {"walk": 0, "friction": 0, "air": 0}}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 0, "set": {"late": 0}, "why": "Maybe it is the late press that still counts."},
+   {"rule": 0, "set": {"early": 0}, "why": "Maybe it is the early press that still counts."}
+  ],
+  "demo": {"on": "base-celeste", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [2,25,0], "size": [2,50,6]}], "spawn": [0.55,1,0]}, "seconds": 2.5, "hands": {"steps": [{"hold": ["right"], "until": "touching wall"}, {"hold": ["jump"], "for": 0.0167}, {"hold": ["right", "jump"], "for": 0.2}, {"hold": ["right", "jump"], "until": "touching wall"}, {"hold": ["right"], "for": 0.0167}], "loop": 1}, "read": "height", "take": "most", "expect": [11,17.5], "control": {"rule": 1, "set": {"if": []}, "expect": [null,7]}}
+ },
+ {
+  "id": "demodash-celeste",
+  "name": "Crouched dash",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://web.archive.org/web/2025/https://celeste.ink/wiki/Tech"],
+  "plain": "Dash forward while still ducked, through gaps that are far too low for you.",
+  "how": "Duck, press Shift with a side key held, and let go of S at once.",
+  "why": "The game looks whether you duck when the dash starts, but which way you dash only 0.05 seconds later. In between you can change your mind.",
+  "note": "This block also adds the short stop at the start of every dash, which the dash block leaves out. Later versions of the game have a key for the crouched dash.",
+  "needs": ["dash"],
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "replaces": {"dash start": 0},
+  "rules": [
+   {"form": "action", "tag": "demodash", "when": "press:dash", "if": ["[mem:dashes used] < 1", "[since:start:celeste dash] > 0.2"], "name": "dash wind-up", "longest": 0.1, "priority": 1, "height": "if([crouched], 6 / 11, 1)", "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump hold": 0, "jump cut": 0, "wall slide": 0, "jump": 0}},
+   {"form": "kick", "tag": "demodash", "when": "start:dash wind-up", "total": 0},
+   {"form": "action", "tag": "demodash", "when": "start:dash wind-up", "delay": 0.05, "name": "celeste dash", "longest": 0.166, "priority": 2, "height": "if([crouched], 6 / 11, 1)", "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump hold": 0, "jump cut": 0, "wall slide": 0}}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"delay": 0.08}, "why": "Maybe the pause just has to be long enough."},
+   {"rule": 1, "set": {"total": 5}, "why": "Maybe the full stop at the start matters."}
+  ],
+  "demo": {"on": "base-celeste", "with": ["dash"], "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [3,2.7,0], "size": [2,4,6]}, {"at": [6,1,0], "size": [3,2,6], "zone": true, "tags": ["far side"]}], "spawn": [0.5,0.001,0]}, "seconds": 0.5, "hands": {"steps": [{"hold": ["back"], "for": 0.1}, {"hold": ["back", "right", "dash"], "for": 0.03}, {"hold": ["right"]}]}, "read": "in:far side", "expect": [1,1], "control": {"rule": 2, "set": {"height": 1}, "expect": [0,0]}}
+ },
+ {
+  "id": "base-sonic-2",
+  "name": "Sonic running",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm", "https://tasvideos.org/GameResources/Genesis/SonicTheHedgehog"],
+  "plain": "Slow to start, very fast in the end. Slopes push you, jumps go straight away from the slope, and speed above the running limit stays.",
+  "how": "A and D run, Space jumps (hold it for height).",
+  "note": "1 pixel is 0.045 m, so that Sonic is 1.8 m tall. Rolling, the spindash and the drop dash are blocks of their own. Left out: running through loops, and the half second without control after slipping off a steep slope. Not checked again in the code: letting go of jump cuts the rise to 4 pixels per frame.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "rate": 60,
+  "controls": {"forward": 0, "side": "6 w/t", "faces": "keys"},
+  "body": {"half": 0.4, "height": 1.8, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "1 w", "snapDown": "14 w", "steepest": "if([speed] >= 2.5 w/t, 0.05, 0.7071)"},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "axis": "normal", "add": "6.5 w/t", "then": ["jump"]},
+   {"form": "kick", "tag": "jump cut", "when": "release:jump", "if": ["!standing", "[since:jump] < 1"], "axis": "up", "ceiling": "max(4 w/t, 0)"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "speed", "limit": 0, "baseAbove": "0.046875 w/t/t"},
+   {"form": "pull", "tag": "walk", "if": ["standing", "keys pressed"], "measure": "keys", "limit": "6 w/t", "baseBelow": "if([along keys] < 0, 0.5, 0.046875) * 1 w/t/t"},
+   {"form": "pull", "tag": "slope pull", "if": ["standing", "[slope] < 0.9999", "moving"], "measure": "downhill", "push": "downhill", "baseBelow": "0.125 * sqrt(1 - [slope]^2) * 1 w/t/t"},
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed", "!action:sonic roll"], "measure": "keys", "limit": "6 w/t", "baseBelow": "0.09375 w/t/t", "verticalChanges": 0},
+   {"form": "pull", "tag": "air cap", "slot": "force", "if": ["!standing", "!action:sonic roll", "[along keys] > 0.01"], "measure": "flat", "limit": "6 w/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "pull", "tag": "air drag", "slot": "friction", "if": ["!standing", "[up speed] > 0", "[up speed] < 4 w/t"], "measure": "flat", "limit": 0, "shareAbove": "0.03125 / t", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "0.21875 w/t/t"}
+  ],
+  "demo": {"on": null, "seconds": 1, "hands": {"steps": [{"hold": ["right"]}]}, "expect": [7.4,7.7], "control": {"rule": 6, "set": {"baseBelow": 0}, "expect": [0,0.01]}}
+ },
+ {
+  "id": "roll-sonic-2",
+  "name": "Rolling downhill",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm", "https://tasvideos.org/GameResources/Genesis/SonicTheHedgehog"],
+  "plain": "Curl up before a slope. Down the hill you gain two and a half times as much as on foot, and up the next hill you lose much less.",
+  "how": "Run, then hold S (or the crouch key) before the slope goes down. A jump out of a roll cannot be steered.",
+  "why": "Rolling uses a strong pull downhill and a weak one uphill, so every hill pays more than it costs.",
+  "note": "The limit of 16 pixels per frame is only on the sideways part of the speed, as in the game.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "roll", "if": ["[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0", "standing", "[flat speed] > 0.5 w/t"], "name": "sonic roll", "height": "28 / 38", "mutes": {"walk": 0, "friction": 0, "slope pull": 0}},
+   {"form": "pull", "tag": "roll", "if": ["action:sonic roll", "standing", "[slope] < 0.9999"], "measure": "downhill", "push": "downhill", "baseBelow": "if([climb] < 0, 0.3125, 0.078125) * sqrt(1 - [slope]^2) * 1 w/t/t"},
+   {"form": "pull", "tag": "roll", "slot": "friction", "if": ["action:sonic roll", "standing"], "measure": "speed", "limit": 0, "baseAbove": "0.0234375 w/t/t"},
+   {"form": "pull", "tag": "roll cap", "slot": "force", "if": ["action:sonic roll", "standing"], "measure": "flat", "limit": "16 w/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "action", "tag": "roll", "if": ["action:sonic roll", "standing",["[flat speed] < 0.5 w/t", "[since:land] < 0.5 t"]], "name": "sonic roll", "end": true}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 2, "set": {"baseAbove": "0.046875 w/t/t"}, "why": "Maybe the ball simply has less friction."},
+   {"rule": 3, "set": {"limit": "40 w/t"}, "why": "Maybe the higher limit of the ball matters."}
+  ],
+  "demo": {"on": "base-sonic-2", "room": {"pieces": [{"at": [0,-0.532088886237956,0], "size": [6,1,400], "yaw": -90, "pitch": -20}], "spawn": [0,0.05,0]}, "start": {"yaw": -90, "speed": "6 w/t"}, "seconds": 1, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["back"]}]}, "read": "speed", "expect": [28.5,30], "control": {"rule": 1, "set": {"baseBelow": "0.125 * sqrt(1 - [slope]^2) * 1 w/t/t"}, "expect": [null,20]}}
+ },
+ {
+  "id": "slope-jump-sonic",
+  "name": "Jump away from the slope",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm"],
+  "plain": "A jump on a slope does not go straight up but away from the ground. Running downhill, it throws you forward.",
+  "how": "Run down a slope and jump on it. Uphill it throws you back.",
+  "why": "The push of the jump is added along the direction the ground faces, on top of the speed you have.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "replaces": {"jump": 0},
+  "rules": [
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "axis": "normal", "add": "6.5 w/t", "then": ["jump"]}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"add": "4 w/t"}, "why": "Maybe any strong jump throws you forward."},
+   {"rule": 0, "set": {"late": 0.1}, "why": "Maybe it is the late press that still counts."}
+  ],
+  "demo": {"on": "base", "room": "slope", "seconds": 1.2, "hands": {"steps": [{"hold": ["forward"], "for": 1}, {"hold": ["forward", "jump"]}]}, "expect": [12.4,13.2], "control": {"rule": 0, "set": {"axis": "up"}, "expect": [null,7.2]}}
+ },
+ {
+  "id": "air-limit-sonic",
+  "name": "Let go in the air",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm", "https://tasvideos.org/GameResources/Genesis/SonicTheHedgehog"],
+  "plain": "In the air, holding forward cuts you back to running speed. Let go of the key and you keep almost everything.",
+  "how": "When you are faster than you can run, jump and take your finger off the direction key.",
+  "why": "The limit in the air is only checked while you press the way you fly.",
+  "note": "While a jump rises slowly you also lose a little speed; that part is in the Sonic base.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "replaces": {"air": 0, "air cap": 0},
+  "rules": [
+   {"form": "pull", "tag": "air", "if": ["!standing", "keys pressed", "!action:sonic roll"], "measure": "keys", "limit": "6 w/t", "baseBelow": "0.09375 w/t/t", "verticalChanges": 0},
+   {"form": "pull", "tag": "air cap", "slot": "force", "if": ["!standing", "!action:sonic roll", "[along keys] > 0.01"], "measure": "flat", "limit": "6 w/t", "baseAbove": "none", "verticalChanges": 0}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": 0}, "why": "Maybe the push of the keys matters."},
+   {"rule": 1, "set": {"limit": "8 w/t"}, "why": "Maybe the exact height of the limit matters."}
+  ],
+  "demo": {"on": "base-sonic-2", "room": "air", "start": {"yaw": -90, "speed": "12 w/t"}, "seconds": 0.5, "hands": {"steps": [{"view": {"vec": [0,0,-1]}}]}, "expect": [32.3,32.5], "control": {"rule": 1, "set": {"if": ["!standing"]}, "expect": [16.1,16.3]}}
+ },
+ {
+  "id": "spindash-sonic-2",
+  "name": "Spindash",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "source code",
+  "variantOf": "spindash-recharge",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm"],
+  "plain": "Wind up on the spot and shoot off faster than you can run.",
+  "how": "Stand still and hold S (or the crouch key), tap Space again and again, then let go of S.",
+  "why": "The charge sets your speed above the running limit, and then only the weak friction of a ball slows you.",
+  "note": "Each tap adds 2, up to 8, and the charge leaks away all the time. Only every full 1 counts, for half a pixel per frame. Not checked again in the code: the leak comes before the tap, and there is none in the frame you let go.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "spindash", "if": ["action:spindash", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "name": "revs", "leakShare": "0.03125 / t"},
+   {"form": "memory", "tag": "spindash", "when": "press:jump", "slot": "timers", "if": ["action:spindash", "[since:start:spindash] > 0.5 t"], "name": "revs", "add": 2, "largest": 8},
+   {"form": "memory", "tag": "spindash", "when": "start:spindash", "name": "revs", "set": 0},
+   {"form": "action", "tag": "spindash", "when": "press:jump", "if": ["[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0", "standing", "[flat speed] < 0.5 w/t"], "name": "spindash", "priority": 1, "height": "28 / 38", "mutes": {"jump": 0, "walk": 0}},
+   {"form": "kick", "tag": "spindash", "slot": "state", "if": ["action:spindash", "1 - ([key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0) > 0"], "axis": "facing", "keep": 0, "add": "(8 + 0.5 * floor([mem:revs])) * 1 w/t", "then": ["x:spun"]},
+   {"form": "action", "tag": "spindash", "when": "x:spun", "name": "sonic roll", "priority": 1, "longest": 1.5, "height": "28 / 38", "mutes": {"walk": 0, "friction": 0.5}}
+  ],
+  "demo": {"on": "base-sonic-2", "seconds": 1.1, "hands": {"steps": [{"hold": ["right"], "for": 0.02}, {"for": 0.1}, {"hold": ["back"], "tap": ["jump"], "tapEvery": 2, "for": 0.85}, {}]}, "take": "most", "expect": [30.9,32.5], "control": {"rule": 1, "set": {"add": 0}, "expect": [21.3,21.7]}}
+ },
+ {
+  "id": "drop-dash-sonic-mania",
+  "name": "Drop dash",
+  "game": "Sonic Mania",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/RSDKModding/Sonic-Mania-Decompilation/blob/master/SonicMania/Objects/Global/Player.c"],
+  "plain": "Charge in the air and roll off at high speed the moment you land.",
+  "how": "Jump, press Space again in the air and hold it until you land.",
+  "why": "Landing sets your speed to 8 pixels per frame plus a quarter of what you had, but never above 12.",
+  "note": "Anyone faster than 12 loses speed. Landing against your facing is simplified: always exactly 8.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "drop dash", "when": "press:jump", "if": ["!standing", "[air time] > 0.5 t"], "name": "drop dash"},
+   {"form": "kick", "tag": "drop dash", "when": "land", "if": ["action:drop dash", "[since:start:drop dash] >= 22 t"], "axis": "facing", "keep": "if([along facing] > 0, 0.25, 0)", "add": "8 w/t", "ceiling": "12 w/t"},
+   {"form": "action", "tag": "drop dash", "when": ["release:jump", "land"], "name": "drop dash", "end": true}
+  ],
+  "demo": {"on": "base-sonic-2", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}], "spawn": [0,4,0]}, "start": {"yaw": -90, "speed": "6 w/t"}, "seconds": 0.55, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "for": 0.05}, {"hold": ["jump"]}]}, "take": "most", "expect": [25.3,25.7], "control": {"rule": 1, "set": {"add": 0}, "expect": [null,16.3]}}
+ },
+ {
+  "id": "wall-ejection-sonic-2",
+  "name": "Thrown out of a wall",
+  "game": "Sonic the Hedgehog 2",
+  "family": "2D",
+  "badge": "model",
+  "variantOf": "push-out-unity",
+  "sources": ["https://github.com/sonicretro/s2disasm/blob/master/s2.asm"],
+  "plain": "Get stuck a little inside a wall. The game throws you out, and the deeper you were, the faster you go. Jump at that moment to keep it.",
+  "how": "End up inside a solid, then press Space at once.",
+  "why": "Every pixel of depth becomes a pixel per frame of speed. On the ground the next step forgets it, in the air nothing does.",
+  "note": "The push is from the code. That the jump keeps it is worked out from the order of the steps, not seen in the game.",
+  "units": {"w": 0.045, "t": 0.016666666666666666},
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 1, "then": ["x:thrown out"]},
+   {"form": "kick", "tag": "push out", "slot": "friction", "if": ["standing", "[since:x:thrown out] > 0.5 t", "[since:x:thrown out] < 3.5 t"], "axis": "travel", "keep": 0}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 1, "set": {"strength": 0}, "why": "Maybe the jump is not needed at all."},
+   {"rule": 0, "set": {"cooldown": 1}, "why": "Maybe it takes several pushes in a row."}
+  ],
+  "demo": {"on": "base-sonic-2", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [-5,5,0], "size": [10,10,6]}], "spawn": [0.04,0.001,0]}, "seconds": 0.1, "hands": {"steps": [{"hold": ["jump"]}]}, "expect": [21,21.8], "control": {"rule": 0, "set": {"result": "position"}, "expect": [0,0.1]}}
+ },
+ {
+  "id": "base-super-metroid",
+  "name": "Samus running",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://tasvideos.org/GameResources/SNES/SuperMetroid"],
+  "plain": "Your speed has two parts: one that depends on what you are doing, and extra speed that slowly builds up while you run with the run key.",
+  "how": "A and D run, Shift is held for extra speed, Space jumps, S crouches. The extra speed is gone when you crouch, stop or hit a wall.",
+  "note": "1 pixel is 0.043 m, so that Samus is 1.8 m tall. How fast the first part is reached and lost is guessed, and that letting go of jump stops the rise is not checked again in the code. Turning round only stops you, the turning move is left out.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "rate": 60,
+  "controls": {"forward": 0, "side": "2.75 w/t", "faces": "keys"},
+  "body": {"half": 0.215, "height": 1.8, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.03, "snapDown": "4 w"},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "action", "tag": "crouch", "if": ["key:back", "standing", "!action:morph ball"], "name": "crouch", "height": "32 / 42", "mutes": {"walk": 0}},
+   {"form": "action", "tag": "crouch", "if": ["!key:back", "action:crouch"], "name": "crouch", "end": true},
+   {"form": "memory", "tag": "extra run", "if": ["standing", "keys pressed", "key:sprint", "!action:morph ball"], "name": "extra run", "fill": "0.0625 w/t/t", "largest": "2 w/t"},
+   {"form": "memory", "tag": "extra wipe", "if": [["action:crouch", "touching wall", "!keys pressed", "[along keys] < -0.1"]], "name": "extra run", "keep": 0},
+   {"form": "pull", "tag": "walk", "if": ["keys pressed"], "measure": "keys", "limit": "if([standing], 2.75, if([since:jump] < [air time] + 1 t, 1.375, 1)) * 1 w/t + [mem:extra run]", "baseBelow": "0.1875 w/t/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": [["!keys pressed", "action:crouch"]], "measure": "flat", "limit": 0, "baseAbove": "0.5 w/t/t", "verticalChanges": 0},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "4.875 w/t", "then": ["jump"]},
+   {"form": "kick", "tag": "jump cut", "when": "release:jump", "if": ["rising"], "keep": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "5 w/t", "baseBelow": "0.109375 w/t/t"}
+  ],
+  "demo": {"on": null, "seconds": 1, "hands": {"steps": [{"hold": ["right", "sprint"]}]}, "expect": [12.2,12.3], "control": {"rule": 5, "set": {"fill": 0}, "expect": [7,7.2]}}
+ },
+ {
+  "id": "speed-booster-super-metroid",
+  "name": "Speed Booster",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://wiki.supermetroid.run/Short_Charge"],
+  "plain": "Keep running with the run key and you get faster and faster for almost two seconds. Your jumps get higher as well.",
+  "how": "Hold a direction and Shift on a long, straight run. Do not stop, crouch or touch a wall.",
+  "why": "The extra speed is counted apart from the running speed, so the limit of running does not touch it.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "replaces": {"extra run": 0, "extra wipe": 0},
+  "rules": [
+   {"form": "memory", "tag": "extra run", "if": ["standing", "keys pressed", "key:sprint", "!crouched"], "name": "extra run", "fill": "0.0625 w/t/t", "largest": "7 w/t"},
+   {"form": "memory", "tag": "extra wipe", "if": [["action:crouch", "touching wall", "!keys pressed", "[along keys] < -0.1"]], "name": "extra run", "keep": 0},
+   {"form": "kick", "tag": "extra run", "slot": "force", "when": "tick", "if": ["standing", "keys pressed", "!crouched", "[mem:extra run] > 0"], "axis": "keys", "floor": "2.75 w/t + [mem:extra run]"},
+   {"form": "kick", "tag": "extra run", "when": "jump", "axis": "up", "add": "(floor([mem:extra run] / 1 w/t) / 2 + [mem:extra run] / 1 w/t - floor([mem:extra run] / 1 w/t)) * 1 w/t"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"fill": "0.2 w/t/t"}, "why": "Maybe it only has to build up quickly."},
+   {"rule": 3, "set": {"strength": 0}, "why": "Maybe the higher jumps matter."}
+  ],
+  "demo": {"on": "base-super-metroid", "seconds": 2.2, "hands": {"steps": [{"hold": ["right", "sprint"]}]}, "expect": [25,25.3], "control": {"rule": 0, "set": {"largest": "2 w/t"}, "expect": [null,12.4]}}
+ },
+ {
+  "id": "shinespark",
+  "name": "Shinespark",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://patrickjohnston.org/bank/91", "https://tasvideos.org/GameResources/SNES/SuperMetroid"],
+  "plain": "Store a long run by crouching, then fly off like a rocket, sideways or straight up, until you hit something.",
+  "how": "Run with Shift for a second and a half, press S (or the crouch key), and within three seconds press Space. Hold a direction to fly that way; without one you go up.",
+  "why": "Running only fills a counter. The launch has its own speed, so it works even from a standstill.",
+  "note": "It costs one energy per frame in the game; here it lasts as long as one full tank. Diagonal flight is left out.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "boost run", "name": "boost run", "set": "if([standing] * [keys pressed] * [key:sprint] > 0, [mem:boost run] + [dt], 0)"},
+   {"form": "memory", "tag": "shinespark", "when": ["press:back", "press:crouch"], "if": ["standing", "[mem:boost run] > 84.5 t", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "name": "spark ready", "set": 1, "then": ["x:spark stored"]},
+   {"form": "action", "tag": "shinespark", "when": "press:jump", "if": ["[mem:spark ready] > 0", "[since:x:spark stored] < 180 t"], "name": "shinespark", "priority": 3, "longest": "100 t", "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump": 0, "air drag": 0}, "standing": "never"},
+   {"form": "kick", "tag": "shinespark", "when": "start:shinespark", "lasts": "29 t", "total": 0},
+   {"form": "kick", "tag": "shinespark", "when": "start:shinespark", "delay": "30 t", "axis": {"blend": [["keys",1],["up",0.001]]}, "keep": 0, "add": "8 w/t", "then": ["x:spark off"]},
+   {"form": "pull", "tag": "shinespark", "if": ["action:shinespark", "[since:x:spark off] < 2"], "measure": "motion", "limit": "15 w/t", "baseBelow": "0.109375 w/t/t"},
+   {"form": "memory", "tag": "shinespark", "when": "x:spark off", "name": "spark ready", "set": 0}
+  ],
+  "demo": {"on": "base-super-metroid", "seconds": 3.4, "hands": {"steps": [{"hold": ["right", "sprint"], "for": 1.5}, {"hold": ["back"], "for": 0.2}, {"hold": ["right", "jump"]}]}, "take": "most", "expect": [38.3,38.8], "control": {"rule": 5, "set": {"baseBelow": 0}, "expect": [20.5,20.8]}}
+ },
+ {
+  "id": "short-charge",
+  "name": "Short charge",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://wiki.supermetroid.run/Short_Charge"],
+  "plain": "Charge the shinespark in half the space: tap the run key only at four exact moments, so that the charge fills up while you stay slow.",
+  "how": "Run without Shift and tap it at 0.42, 0.83, 1.17 and 1.42 seconds. Press S with the last tap.",
+  "why": "The game looks at the run key only when a cycle of the running picture ends, that is on frames 25, 50, 70 and 85.",
+  "needs": ["shinespark"],
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "replaces": {"boost run": 0},
+  "rules": [
+   {"form": "memory", "tag": "boost run", "name": "boost run", "set": "if([standing] * [keys pressed] * max([key:sprint], (abs([mem:boost run] - 24 t) > 0.5 t) * (abs([mem:boost run] - 49 t) > 0.5 t) * (abs([mem:boost run] - 69 t) > 0.5 t) * (abs([mem:boost run] - 84 t) > 0.5 t)) > 0, [mem:boost run] + [dt], 0)"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"set": "if([standing] * [keys pressed] * max([key:sprint], abs([mem:boost run] - 84 t) > 0.5 t) > 0, [mem:boost run] + [dt], 0)"}, "why": "Maybe only the last tap counts."},
+   {"rule": 0, "set": {"set": "if([standing] * [keys pressed] > 0, [mem:boost run] + [dt], 0)"}, "why": "Maybe the run key does not matter at all."}
+  ],
+  "demo": {"on": "base-super-metroid", "with": ["shinespark"], "seconds": 1.6, "hands": {"steps": [{"hold": ["right"], "for": 0.39}, {"hold": ["right", "sprint"], "for": 0.05}, {"hold": ["right"], "for": 0.36}, {"hold": ["right", "sprint"], "for": 0.06}, {"hold": ["right"], "for": 0.27}, {"hold": ["right", "sprint"], "for": 0.06}, {"hold": ["right"], "for": 0.18}, {"hold": ["right", "sprint"], "for": 0.08}, {"hold": ["back"]}]}, "read": "mem:spark ready", "expect": [1,1], "control": {"rule": 0, "set": {"set": "if([standing] * [keys pressed] * [key:sprint] > 0, [mem:boost run] + [dt], 0)"}, "expect": [0,0]}}
+ },
+ {
+  "id": "mockball",
+  "name": "Mockball",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://wiki.supermetroid.run/Mockball"],
+  "plain": "Roll through low tunnels at running speed instead of crawling.",
+  "how": "Run with Shift, make a small jump, press S (or the crouch key) in the air to curl up, and keep holding the direction when you land. W uncurls you.",
+  "why": "Extra speed is wiped when you crouch down. Curling up in the air skips the crouch, so nothing wipes it.",
+  "note": "Without a source of extra speed, such as the Super Metroid run or the Speed Booster, it is just a slow ball.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "ball", "when": ["press:back", "press:crouch"], "if": ["!standing", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "name": "morph ball", "priority": 1, "height": "14 / 42", "mutes": {"walk": 0, "friction": 0}},
+   {"form": "memory", "tag": "extra wipe", "when": "start:morph ball", "name": "extra run", "keep": 1},
+   {"form": "pull", "tag": "ball", "if": ["action:morph ball", "standing"], "measure": "keys", "limit": "3.25 w/t + [mem:extra run]", "baseBelow": "0.1875 w/t/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "action", "tag": "ball", "when": ["press:forward", "press:jump"], "if": ["action:morph ball", "[since:start:morph ball] > 0.1"], "name": "morph ball", "end": true}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 2, "set": {"limit": "3.75 w/t + [mem:extra run]"}, "why": "Maybe the ball is just faster by nature."},
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being small makes it fast."}
+  ],
+  "demo": {"on": "base-super-metroid", "seconds": 2.2, "hands": {"steps": [{"hold": ["right", "sprint"], "for": 0.8}, {"hold": ["right", "jump"], "for": 0.1}, {"hold": ["right", "back"], "for": 0.1}, {"hold": ["right"]}]}, "expect": [13.4,13.7], "control": {"rule": 1, "set": {"keep": 0}, "expect": [8.2,8.5]}}
+ },
+ {
+  "id": "arm-pumping",
+  "name": "Arm pumping",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/91", "https://wiki.supermetroid.run/Arm_Pumping"],
+  "plain": "Wave your arm cannon while you run. Every change of pose moves you one pixel further, whatever your speed.",
+  "how": "Run along the ground and tap E and the right mouse button in turn, as fast as you can.",
+  "why": "Before the pose changes, the game tests whether the new pose would hit a wall. The test really moves you.",
+  "note": "The game changes pose at most 30 times per second.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "place", "tag": "arm pump", "when": ["press:use", "press:alt"], "if": ["standing", "moving"], "cooldown": "1.5 t", "to": "here", "offset": ["travel", "1 w"]}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"if": ["standing"]}, "why": "Maybe it has nothing to do with running."},
+   {"rule": 0, "set": {"cooldown": 0}, "why": "Maybe the limit of 30 per second is what matters."}
+  ],
+  "demo": {"on": "base-super-metroid", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [10.015,1,0], "size": [4,2,6], "zone": true, "tags": ["goal"]}], "spawn": [0,0.001,0]}, "start": {"yaw": -90, "speed": "2.75 w/t"}, "seconds": 1, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["right"], "tap": ["use"], "tapEvery": 1}]}, "read": "in:goal", "expect": [1,1], "control": {"rule": 0, "set": {"offset": ["travel",0]}, "expect": [0,0]}}
+ },
+ {
+  "id": "moonfall",
+  "name": "Moonfall",
+  "game": "Super Metroid",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://patrickjohnston.org/bank/90", "https://wiki.supermetroid.run/Moonfall"],
+  "plain": "Step off a ledge in a broken jump and fall faster and faster, without the usual limit.",
+  "how": "Hold the right mouse button (aim), press Space on the ground, and walk off the edge.",
+  "why": "The turning jump forgets to say \"I am going up\". The rule for \"not falling\" pulls you down without a limit, because it was made to slow a rise.",
+  "note": "In the game you do it while walking backwards, and you fall right through floors. Here floors stop you. The default walking has no limit for falling, so with it you will not notice much.",
+  "units": {"w": 0.043, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "moonfall", "when": "press:jump", "if": ["key:alt", "standing"], "name": "moonfall", "priority": 2, "mutes": {"gravity": 0, "jump": 0}},
+   {"form": "pull", "tag": "moonfall", "slot": "after move", "if": ["action:moonfall", "!standing"], "measure": "down", "push": "down", "limit": "none", "baseBelow": "0.109375 w/t/t"},
+   {"form": "action", "tag": "moonfall", "when": "land", "name": "moonfall", "end": true}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 1, "set": {"baseBelow": "0.2 w/t/t"}, "why": "Maybe gravity itself is stronger."},
+   {"rule": 0, "set": {"mutes": {"gravity": 0}}, "why": "Maybe it is the missing jump."}
+  ],
+  "demo": {"on": "base-super-metroid", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,199.5,0], "size": [0.6,1,6]}], "spawn": [0,200.001,0]}, "seconds": 2.6, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "alt", "jump"]}]}, "read": "fall speed", "expect": [39.5,41.4], "control": {"rule": 1, "set": {"limit": "5 w/t"}, "expect": [12.7,13.2]}}
+ },
+ {
+  "id": "base-smb1",
+  "name": "Mario running",
+  "game": "Super Mario Bros. (NES)",
+  "family": "2D",
+  "badge": "source code",
+  "exclusive": "base",
+  "sources": ["https://gist.github.com/1wErt3r/4048722", "https://tasvideos.org/GameResources/NES/SuperMarioBros"],
+  "plain": "Heavy running with a run key. In the air you can only go as fast as you left the ground allows, and you keep looking the way you looked when you jumped.",
+  "how": "A and D walk, Shift runs, Space jumps (hold it for height).",
+  "note": "1 pixel is 0.056 m, so that big Mario is 1.8 m tall. The game pushes twice as hard while you look the wrong way; that is a block of its own. Left out: the 10 frames in which running speed survives without the run key. Not checked again in the code: the fall limit of 4 pixels per frame, and that nothing slows you in the air without a key.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "rate": 60,
+  "controls": {"forward": 0, "side": "if([key:sprint], 2.5, 1.5) * 1 w/t", "faces": "keys", "turnRate": "if([standing], 100000 deg, 0.001 deg)"},
+  "body": {"half": 0.35, "height": 1.8, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.03, "liftOff": 0.5},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "pull", "tag": "walk", "if": ["keys pressed"], "measure": "keys", "limit": "if([standing], [wish speed], if([flat speed] < 1.5625 w/t, 1.5, 2.5) * 1 w/t)", "baseBelow": "if([key:sprint], 0.0557, 0.0371) * 1 w/t/t", "baseAbove": "if([standing] * (1 - [key:sprint]) > 0, 0.0557 w/t/t, 0)", "verticalChanges": 0},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "baseAbove": "0.0557 w/t/t", "verticalChanges": 0},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "if([flat speed] >= 1.5625 w/t, 5, 4) * 1 w/t", "then": ["jump"]},
+   {"form": "memory", "tag": "jump", "when": "jump", "name": "smb1 take-off", "set": "[flat speed]"},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "limit": "4 w/t", "baseBelow": "if([key:jump] * ([up speed] > 0), if([mem:smb1 take-off] >= 1.5625 w/t, 0.156, if([mem:smb1 take-off] >= 1 w/t, 0.117, 0.125)), if([mem:smb1 take-off] >= 1.5625 w/t, 0.5625, if([mem:smb1 take-off] >= 1 w/t, 0.375, 0.4375))) * 1 w/t/t"}
+  ],
+  "demo": {"on": null, "seconds": 0.85, "hands": {"steps": [{"hold": ["right", "sprint"]}]}, "expect": [8.35,8.5], "control": {"rule": 3, "set": {"baseBelow": 0}, "expect": [0,0.01]}}
+ },
+ {
+  "id": "backwards-takeoff-smb1",
+  "name": "Backwards take-off",
+  "game": "Super Mario Bros. (NES)",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://gist.github.com/1wErt3r/4048722", "https://tasvideos.org/GameResources/NES/SuperMarioBros"],
+  "plain": "Jump while you look the wrong way and you speed up twice as fast.",
+  "how": "Tap left and Space together, then hold right in the air.",
+  "why": "The game pushes twice as hard while you look one way and go the other. It is meant for braking, but in the air you cannot turn round, so you keep the bonus.",
+  "note": "Works in the air only with a base that does not let you turn there.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "pull", "tag": "braking bonus", "if": ["keys pressed", "[keys to facing] > 1.6"], "measure": "keys", "limit": "if([flat speed] < 1.5625 w/t, 1.5, 2.5) * 1 w/t", "baseBelow": "if([key:sprint], 0.0557, 0.0371) * 1 w/t/t", "verticalChanges": 0}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "if([key:sprint], 0.0278, 0.0186) * 1 w/t/t"}, "why": "Maybe any small extra push is enough."},
+   {"rule": 0, "set": {"limit": "2.5 w/t"}, "why": "Maybe the limit in the air matters."}
+  ],
+  "demo": {"on": "base-smb1", "seconds": 0.45, "hands": {"steps": [{"for": 0.05}, {"hold": ["left", "jump"], "for": 0.0167}, {"hold": ["right", "jump"]}]}, "expect": [4.95,5.1], "control": {"rule": 0, "set": {"if": ["keys pressed", "[keys to facing] > 1.6", "standing"]}, "expect": [null,3]}}
+ },
+ {
+  "id": "wall-ejection-smb1",
+  "name": "Walking through walls",
+  "game": "Super Mario Bros. (NES)",
+  "family": "2D",
+  "badge": "source code",
+  "variantOf": "push-out-unity",
+  "sources": ["https://gist.github.com/1wErt3r/4048722", "https://tasvideos.org/GameResources/NES/SuperMarioBros"],
+  "plain": "Once you are inside a wall it carries you to the right, one pixel per frame. If you walk right yourself, it does nothing and you simply pass.",
+  "how": "Get inside a wall. Stand still to be carried, or walk to the right.",
+  "why": "The left side of the body is tested first, and its answer ends the test. The right side never gets to say no.",
+  "note": "Moves you only, your speed is set to zero.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck", "[along keys] < 0.0625 w/t"], "to": "here", "offset": [{"of": "view", "flat": true, "rotate": "-90 deg"}, "[dt] * 1 w/t"], "keep": 0}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"keep": 1}, "why": "Maybe it is speed you still have."},
+   {"rule": 0, "set": {"cooldown": 0.05}, "why": "Maybe one push is enough."}
+  ],
+  "demo": {"on": "base-smb1", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [8,5,0], "size": [18,10,6]}, {"at": [5.35,1,0], "size": [4,2,6], "zone": true, "tags": ["goal"]}], "spawn": [0,0.001,0]}, "seconds": 1, "hands": {"steps": [{"view": {"vec": [0,0,-1]}}]}, "read": "in:goal", "expect": [1,1], "control": {"rule": 0, "set": {"offset": [{"of": "view", "flat": true, "rotate": "-90 deg"},0]}, "expect": [0,0]}}
+ },
+ {
+  "id": "p-meter-smb3",
+  "name": "P-meter run",
+  "game": "Super Mario Bros. 3",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/captainsouthbird/smb3/blob/master/PRG/prg008.asm", "https://tasvideos.org/GameResources/NES/SuperMarioBros3"],
+  "plain": "Run at full speed for a second and you get a second, higher running speed. In the air nothing takes it away.",
+  "how": "Hold Shift and a direction on the ground for about two seconds.",
+  "note": "The meter has 7 steps of 8 frames and empties three times as slowly. Full speed here means whatever your keys ask for.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "p-meter", "name": "p-meter", "set": "clamp([mem:p-meter] + if([standing] * [key:sprint] * ([flat speed] > 0.95 * [wish speed]) * [keys pressed] > 0, [dt] / 8 t, -[dt] / 24 t), 0, 7)"},
+   {"form": "memory", "tag": "p-meter", "if": ["standing"], "name": "p-speed", "set": "if([mem:p-meter] * [key:sprint] * [keys pressed] > 6.9, min(1 w/t, [mem:p-speed] + 0.0557 w/t/t * [dt]), 0)"},
+   {"form": "kick", "tag": "p-meter", "slot": "force", "when": "tick", "if": ["standing", "[mem:p-speed] > 0"], "axis": "keys", "floor": "[wish speed] + [mem:p-speed]"}
+  ],
+  "demo": {"on": "base-smb1", "seconds": 2.4, "hands": {"steps": [{"hold": ["right", "sprint"]}]}, "expect": [11.65,11.9], "control": {"rule": 1, "set": {"largest": 0}, "expect": [null,8.6]}}
+ },
+ {
+  "id": "cape-pull-up-smw",
+  "name": "Dive and pull up",
+  "game": "Super Mario World",
+  "family": "2D",
+  "badge": "model",
+  "sources": ["https://github.com/IsoFrieze/SMWDisX/blob/master/bank_00.asm", "https://tasvideos.org/GameResources/SNES/SuperMarioWorld"],
+  "plain": "Fall as fast as you can, then pull back: almost the whole fall comes back as height. A slightly slower fall gives almost nothing.",
+  "how": "Fall for a moment, then press E.",
+  "why": "The game does not compute the bounce, it looks it up in a list with big steps. The last step is more than three times the one before.",
+  "note": "The list is from the code: falls of 1.5, 3, 3.5 and 4 pixels per frame give 0.5, 0.75, 1 and 3.5. The key and doing it without a cape or a gliding fall are simplifications.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "pull up", "when": "press:use", "if": ["!standing", "[fall speed] >= 1.5 w/t"], "cooldown": 0.2, "axis": "up", "keep": 0, "add": "if([fall speed] >= 3.99 w/t, 3.5, if([fall speed] >= 3.5 w/t, 1, if([fall speed] >= 3 w/t, 0.75, 0.5))) * 1 w/t"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 1}, "why": "Maybe you just do it more often."},
+   {"rule": 0, "set": {"early": 0.1}, "why": "Maybe it is the early press that still counts."}
+  ],
+  "demo": {"on": "base-smb1", "room": "air", "seconds": 0.5, "hands": {"steps": [{"for": 0.3}, {"hold": ["use"]}]}, "read": "up speed", "take": "most", "expect": [10.2,11.9], "control": {"rule": 0, "set": {"add": "0.25 * [fall speed]"}, "expect": [null,3.5]}}
+ },
+ {
+  "id": "wavedash-melee",
+  "name": "Wavedash",
+  "game": "Super Smash Bros. Melee",
+  "family": "2D",
+  "badge": "documented",
+  "sources": ["https://github.com/doldecomp/melee/blob/master/src/melee/ft/kinds/ftCommon/ftCo_EscapeAir.c", "https://github.com/schmooblidon/meleelight/blob/master/src/characters/shared/moves/ESCAPEAIR.js", "https://www.ssbwiki.com/Wavedash"],
+  "plain": "Dodge from the air into the ground at a flat angle, and slide along it standing up.",
+  "how": "Jump, and at once press the right mouse button with a side key and down (S or the crouch key).",
+  "why": "The dodge sets a high speed. Landing cuts it short but keeps the sideways part, and only weak friction slows you.",
+  "note": "1 unit is 0.15 m. The stick is always held at the best angle, 17 degrees below level. The numbers of the dodge come from a fan-made copy, the friction (0.08) is a middle value between the characters.",
+  "units": {"w": 0.15, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "air dodge", "when": "press:alt", "if": ["!standing"], "uses": 1, "refill": ["land"], "name": "air dodge", "priority": 1, "longest": "29 t", "mutes": {"gravity": 0, "air": 0, "air cap": 0, "walk": 0, "friction": 0, "jump cut": 0}},
+   {"form": "kick", "tag": "air dodge", "when": "start:air dodge", "parts": [{"axis": "keys", "keep": 0, "add": "3.1 w/t * cos(17.1 deg)"}, {"axis": {"of": "keys", "rotate": "90 deg"}, "keep": 0}, {"axis": "up", "keep": 0, "add": "3.1 w/t * sin(17.1 deg) * max(-1, [throttle] * if([wish speed] * (1 - abs([steer])) > 0, 0, 1) - [key:crouch])"}]},
+   {"form": "pull", "tag": "air dodge", "slot": "before move", "if": ["action:air dodge"], "measure": "speed", "limit": 0, "shareAbove": "0.1 / t"},
+   {"form": "action", "tag": "air dodge", "when": "land", "if": ["action:air dodge"], "name": "melee landing", "priority": 1, "longest": "10 t", "mutes": {"walk": 0, "jump": 0, "friction": 0}},
+   {"form": "pull", "tag": "landing slide", "slot": "friction", "if": ["action:melee landing", "standing"], "measure": "flat", "limit": 0, "baseAbove": "0.16 w/t/t"}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 4, "set": {"baseAbove": "0.08 w/t/t"}, "why": "Maybe the ground is simply slippery."},
+   {"rule": 2, "set": {"shareAbove": 0}, "why": "Maybe the dodge does not slow down enough."}
+  ],
+  "demo": {"on": "base-2d", "seconds": 0.2, "hands": {"steps": [{"hold": ["jump"], "for": 0.03}, {"hold": ["right", "back", "alt"]}]}, "take": "most", "expect": [22.5,25.9], "control": {"rule": 1, "set": {"parts": [{"axis": "up", "keep": 0, "add": "-3.1 w/t"}]}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "super-wavedash",
+  "name": "Super wavedash",
+  "game": "Super Smash Bros. Melee",
+  "family": "2D",
+  "badge": "model",
+  "variantOf": "wavedash-melee",
+  "sources": ["https://github.com/doldecomp/melee", "https://www.ssbwiki.com/Super_wavedash"],
+  "plain": "Roll over the ground, and in its very last moment turn the stick round. You shoot off across the whole stage.",
+  "how": "Hold a side key and press the right mouse button on the ground. After 0.7 seconds, at the end of the roll, switch to the other side key.",
+  "why": "The limit on the ground is not checked in a tick in which you push against your motion. The last tick of the roll then gives one push without a limit.",
+  "note": "The size of the push was not found. It is worked out backwards from the length of the slide, about 170 units, and the friction. In the game only Samus can do it, on two exact frames.",
+  "units": {"w": 0.15, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "bomb roll", "when": "press:alt", "if": ["standing", "keys pressed"], "name": "bomb roll", "longest": "42 t", "mutes": {"jump": 0}},
+   {"form": "kick", "tag": "super wavedash", "when": "end:bomb roll", "if": ["keys pressed", "[keys to travel] > 1.6"], "axis": "keys", "keep": 0, "add": "sqrt(2 * 0.16 * 170) * 1 w/t", "then": ["x:super wavedash"]},
+   {"form": "action", "tag": "super wavedash", "when": "x:super wavedash", "name": "long slide", "longest": "46 t", "mutes": {"walk": 0, "friction": 0}},
+   {"form": "pull", "tag": "super wavedash", "slot": "friction", "if": ["action:long slide"], "measure": "flat", "limit": 0, "baseAbove": "0.16 w/t/t", "verticalChanges": 0}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 3, "set": {"baseAbove": "0.08 w/t/t"}, "why": "Maybe the slide just has little friction."},
+   {"rule": 0, "set": {"longest": "60 t"}, "why": "Maybe a longer roll stores more speed."}
+  ],
+  "demo": {"on": "base-2d", "seconds": 1, "hands": {"steps": [{"hold": ["right"], "for": 0.1}, {"hold": ["right", "alt"], "for": 0.67}, {"hold": ["left"]}]}, "take": "most", "expect": [63,66.5], "control": {"rule": 1, "set": {"ceiling": "max(1.5 w/t, [flat speed])"}, "expect": [null,14]}}
+ },
+ {
+  "id": "moonwalk-melee",
+  "name": "Moonwalk",
+  "game": "Super Smash Bros. Melee",
+  "family": "2D",
+  "badge": "documented",
+  "sources": ["https://github.com/doldecomp/melee"],
+  "plain": "Slide backwards while you still look forward.",
+  "how": "Tap a direction to dash and pull over to the other one at once.",
+  "why": "A dash pushes you where the stick points, but where you look stays fixed until the dash is over.",
+  "note": "The dash lasts 20 frames here, a guess; it differs between characters. Works in side views, where your keys turn you.",
+  "units": {"w": 0.15, "t": 0.016666666666666666},
+  "controls": {"turnRate": "if([action:first dash], 0.001 deg, 100000 deg)"},
+  "rules": [
+   {"form": "action", "tag": "first dash", "when": ["press:left", "press:right"], "if": ["standing", "[since:start:first dash] > 0.5"], "delay": 0.02, "name": "first dash", "longest": "20 t"}
+  ],
+  "demo": {"on": "base-2d", "seconds": 0.3, "hands": {"steps": [{"hold": ["right"], "for": 0.06}, {"hold": ["left"]}]}, "read": "along facing", "expect": [-10.1,-9], "control": {"rule": "controls", "set": {"turnRate": "100000 deg"}, "expect": [9,10.1]}}
+ },
+ {
+  "id": "left-right-zelda-2",
+  "name": "Left and right together",
+  "game": "Zelda II: The Adventure of Link",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/FiendsOfTheElements/z2disassembly", "https://tasvideos.org/Forum/Topics/15047"],
+  "plain": "Hold left and right at once. Your speed jumps wildly up and down, up to five times walking speed. Let go in the air at a good moment and you keep it.",
+  "how": "Jump, press A and D together for a few frames, and let go of both.",
+  "why": "The two keys together read past the end of a short list: a push 24 times too strong, and a limit that is only noticed if you hit it exactly. Past the largest number, right turns into left.",
+  "note": "1 pixel is 0.056 m, so that Link is 1.8 m tall. The speed is a whole number from -128 to 127, 16 of them are one pixel per frame. Most starting speeds never settle; from a standstill it stops after six frames.",
+  "units": {"w": 0.05625, "t": 0.016666666666666666},
+  "rate": 60,
+  "rules": [
+   {"form": "pull", "tag": "both keys", "slot": "force", "if": ["key:left", "key:right"], "clock": "tick", "repeat": 2, "measure": {"of": "view", "flat": true, "rotate": "-90 deg"}, "limit": "0.5 w/t", "baseBelow": "1.5 w/t", "test": "only exactly here"},
+   {"form": "clock", "tag": "both keys", "if": ["key:left", "key:right"], "gridSpeed": "0.0625 w/t", "largestSpeed": "8 w/t", "beyond": "wrap"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 1, "set": {"largestSpeed": "6 w/t"}, "why": "Maybe the size of the number matters."},
+   {"rule": 0, "set": {"baseBelow": "1.25 w/t"}, "why": "Maybe only a push this strong can do it."}
+  ],
+  "demo": {"on": "base-2d", "room": "air", "seconds": 0.2, "hands": {"steps": [{"hold": ["left", "right"]}]}, "take": "most", "expect": [23.5,23.8], "control": {"rule": 0, "set": {"test": "from here on"}, "expect": [1.6,1.8]}}
+ },
+ {
+  "id": "zip-mega-man-2",
+  "name": "Zip",
+  "game": "Mega Man 2",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/plasticsmoke/megaman2-disassembly-ca65", "https://tasvideos.org/GameResources/NES/Rockman"],
+  "plain": "Inside a wall, stand still with your back to where you want to go. You shoot through the whole wall, twelve times as fast as you walk.",
+  "how": "Get deep into a wall, let go of all keys, and look away from your goal.",
+  "why": "The game looks for a wall in front of you and moves you back to the next tile. Inside a thick wall that tile is solid too, so it does it again in every frame.",
+  "note": "1 pixel is 0.075 m, so that Mega Man is 1.8 m tall. In the game it only works while looking left; looking right you are stuck. Your speed stays zero.",
+  "units": {"w": 0.075, "t": 0.016666666666666666},
+  "rate": 60,
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck", "!keys pressed"], "to": "here", "offset": ["-facing", "16 w"], "keep": 0}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"keep": 1}, "why": "Maybe it is speed you still have."},
+   {"rule": 0, "set": {"if": ["stuck"]}, "why": "Maybe standing still has nothing to do with it."}
+  ],
+  "demo": {"on": "base-2d", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [48,5,0], "size": [100,10,6]}, {"at": [37,1,0], "size": [6,2,6], "zone": true, "tags": ["goal"]}], "spawn": [0,0.001,0]}, "start": {"face": 90}, "seconds": 0.5, "hands": {"steps": [{}]}, "read": "in:goal", "expect": [1,1], "control": {"rule": 0, "set": {"cooldown": 1}, "expect": [0,0]}}
+ },
+ {
+  "id": "hoik",
+  "name": "Hoik",
+  "game": "Terraria",
+  "family": "2D",
+  "badge": "documented",
+  "sources": ["https://terraria.wiki.gg/wiki/Hoik"],
+  "plain": "A row of sharp teeth hands you on from one to the next, one tile per tick. No running needed.",
+  "how": "Step into a row of saw teeth.",
+  "why": "Every tooth pushes you out into the next tile, and there the next tooth is waiting.",
+  "note": "A tile is 0.625 m, so that the player, 3 tiles tall, is 1.9 m. 60 tiles per second against 48 for a minecart. It works along one direction only here, and only the position moves. In the game your own speed is lost.",
+  "units": {"w": 0.625, "t": 0.016666666666666666},
+  "rate": 60,
+  "replaces": {"push out": 0},
+  "rules": [
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "snapTo": "grid line ahead", "grid": "1 w"}
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   {"rule": 0, "set": {"rounds": 2}, "why": "Maybe it needs several pushes per tick."},
+   {"rule": 0, "set": {"sum": 1}, "why": "Maybe all teeth together push you."}
+  ],
+  "demo": {"on": "base-2d", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,0.2,0], "size": [0.3,0.4,6]}, {"at": [0.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [1.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [1.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [2.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [3.125,0.2,0], "size": [0.3,0.4,6]}, {"at": [3.75,0.2,0], "size": [0.3,0.4,6]}, {"at": [4.375,0.2,0], "size": [0.3,0.4,6]}, {"at": [5,0.2,0], "size": [0.3,0.4,6]}, {"at": [5.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [6.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [6.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [7.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [8.125,0.2,0], "size": [0.3,0.4,6]}, {"at": [8.75,0.2,0], "size": [0.3,0.4,6]}, {"at": [9.375,0.2,0], "size": [0.3,0.4,6]}, {"at": [10,0.2,0], "size": [0.3,0.4,6]}, {"at": [10.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [11.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [11.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [12.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [13.125,0.2,0], "size": [0.3,0.4,6]}, {"at": [13.75,0.2,0], "size": [0.3,0.4,6]}, {"at": [14.375,0.2,0], "size": [0.3,0.4,6]}, {"at": [15,0.2,0], "size": [0.3,0.4,6]}, {"at": [15.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [16.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [16.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [17.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [18.125,0.2,0], "size": [0.3,0.4,6]}, {"at": [18.75,0.2,0], "size": [0.3,0.4,6]}, {"at": [19.375,0.2,0], "size": [0.3,0.4,6]}, {"at": [20,0.2,0], "size": [0.3,0.4,6]}, {"at": [20.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [21.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [21.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [22.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [23.125,0.2,0], "size": [0.3,0.4,6]}, {"at": [23.75,0.2,0], "size": [0.3,0.4,6]}, {"at": [24.375,0.2,0], "size": [0.3,0.4,6]}, {"at": [25,0.2,0], "size": [0.3,0.4,6]}, {"at": [25.625,0.2,0], "size": [0.3,0.4,6]}, {"at": [26.25,0.2,0], "size": [0.3,0.4,6]}, {"at": [26.875,0.2,0], "size": [0.3,0.4,6]}, {"at": [27.5,0.2,0], "size": [0.3,0.4,6]}, {"at": [20,1,0], "size": [3,2,6], "zone": true, "tags": ["goal"]}], "spawn": [0,0.001,0]}, "seconds": 0.5, "hands": {"steps": [{}]}, "read": "in:goal", "expect": [1,1], "control": {"rule": 0, "set": {"snapTo": "nearest way out"}, "expect": [0,0]}}
+ },
+ {
+  "id": "red-lines-line-rider",
+  "name": "Stacked red lines",
+  "game": "Line Rider",
+  "family": "2D",
+  "badge": "source code",
+  "variantOf": "line-rider-fling",
+  "sources": ["https://github.com/conundrumer/lr-core"],
+  "plain": "Red lines speed you up a little. A hundred of them on one spot throw you off in a single frame.",
+  "how": "Go through a red line.",
+  "why": "Every line adds its own push, six times per frame, and nobody counts how many there are.",
+  "note": "One line adds 0.1 pixels per frame and hit. 1 pixel is 0.1 m, 40 frames per second. There are 100 lines on one spot here.",
+  "units": {"w": 0.1, "t": 0.025},
+  "rules": [
+   {"form": "kick", "tag": "red lines", "when": "enter:red lines", "axis": "travel", "repeat": 6, "add": "100 * 0.1 w/t"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"keep": 1.05}, "why": "Maybe each hit makes you a little faster in proportion."},
+   {"rule": 0, "set": {"cooldown": 1}, "why": "Maybe you pass the lines several times."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,1,-2], "size": [6,2,0.2], "zone": true, "tags": ["red lines"]}], "spawn": [0,0.5,0]}, "start": {"speed": "3.3 w/t"}, "seconds": 0.25, "hands": {"steps": [{}]}, "take": "most", "expect": [250,260], "control": {"rule": 0, "set": {"add": "0.1 w/t"}, "expect": [null,16]}}
+ },
+ {
+  "id": "hook-teeworlds",
+  "name": "Hook",
+  "game": "Teeworlds, DDNet",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/ddnet/ddnet/tree/master/src/game"],
+  "plain": "Shoot a hook up at a slant and let it pull you, very hard, for a little over a second.",
+  "how": "Hold the right mouse button under a ceiling, with a side key for the direction. Let go to swing on with the speed.",
+  "why": "The pull stops above 15 pixels per tick, but only if it would make you faster. A pull that turns you round always counts.",
+  "note": "1 pixel is 0.064 m, so that a player is 1.8 m tall. The hook always flies at 45 degrees and holds at once; its length, 380 pixels, is not checked again in the code. The game pulls a little weaker sideways and downwards; left out.",
+  "units": {"w": 0.064, "t": 0.02},
+  "rate": 50,
+  "rules": [
+   {"form": "place", "tag": "hook", "when": "press:alt", "what": "anchor", "to": "aim", "direction": {"of": {"blend": [["keys",1],["facing",0.001]]}, "tilt": "45 deg"}, "furthest": "380 w", "then": ["x:hooked"]},
+   {"form": "pull", "tag": "hook", "slot": "force", "if": ["anchored", "key:alt", "[since:x:hooked] < 1.25",["([speed] / 1 w/t)^2 + 6 * [along anchor] / 1 w/t + 9 < 225", "[along anchor] < -1.5 w/t"]], "measure": "anchor", "baseBelow": "3 w/t/t"},
+   {"form": "place", "tag": "hook", "when": "release:alt", "what": "anchor", "to": "nowhere"}
+  ],
+  "demo": {"on": "base-2d", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,13,0], "size": [200,2,6]}], "spawn": [0,0.001,0]}, "seconds": 0.25, "hands": {"steps": [{"hold": ["right"], "for": 0.04}, {"hold": ["right", "alt"]}]}, "read": "speed", "take": "most", "expect": [38,48], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "hammer-fly-teeworlds",
+  "name": "Hammer flying",
+  "game": "Teeworlds, DDNet",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/ddnet/ddnet/tree/master/src/game"],
+  "plain": "A friend hangs on your hook and hits you upwards with a hammer again and again. Each hit gives more than gravity takes until the next one.",
+  "how": "Hold E. The friend is only pretended here.",
+  "why": "A hit adds about 11 pixels per tick to your upward speed, whatever it is already. Gravity takes back only 8 before the next hit.",
+  "note": "1 pixel is 0.064 m. With the gravity of other games the balance is different.",
+  "units": {"w": 0.064, "t": 0.02},
+  "rules": [
+   {"form": "kick", "tag": "hammer", "when": "tick", "if": ["key:use"], "cooldown": "15.9 t", "axis": "up", "add": "11 w/t"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"add": "9 w/t"}, "why": "Maybe the exact strength of a hit matters."},
+   {"rule": 0, "set": {"cooldown": "14 t"}, "why": "Maybe the hammer is just very quick."}
+  ],
+  "demo": {"on": "base-2d", "seconds": 0.7, "hands": {"steps": [{"hold": ["use"]}]}, "read": "up speed", "expect": [70,78], "control": {"rule": 0, "set": {"keep": 0}, "expect": [null,35.3]}}
+ },
+ {
+  "id": "base-npp",
+  "name": "Ninja running",
+  "game": "N++",
+  "family": "2D",
+  "badge": "documented",
+  "exclusive": "base",
+  "sources": ["https://github.com/SimonV42/nclone/blob/HEAD/nsim.py"],
+  "plain": "Floaty and slippery. Your keys cannot push you past running speed, but nothing else is limited, and the air slows you very little.",
+  "how": "A and D run, Space jumps; hold it to fall up to six times as slowly for a while.",
+  "note": "1 pixel is 0.09 m, so that the ninja is 1.8 m tall. The numbers come from a simulator made by fans. Left out: wall jumps and dying from hard landings.",
+  "units": {"w": 0.09, "t": 0.016666666666666666},
+  "rate": 60,
+  "controls": {"forward": 0, "side": "3.333 w/t", "faces": "keys"},
+  "body": {"half": 0.5, "height": 1.8, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": "1 w", "liftOff": "0.5 w/t", "alongNormal": 1},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": "5 t", "late": "5 t", "keep": "if([up speed] < 0, 0, 1)", "add": "2 w/t", "then": ["jump"]},
+   {"form": "pull", "tag": "drag", "slot": "friction", "measure": "speed", "limit": 0, "shareAbove": "0.00668 / t"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "shareAbove": "0.0541 / t"},
+   {"form": "pull", "tag": "walk", "if": ["keys pressed"], "measure": "keys", "limit": "3.333 w/t", "baseBelow": "if([standing], 0.0667, 0.0444) * 1 w/t/t", "verticalChanges": 0},
+   {"form": "pull", "tag": "gravity", "slot": "after move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "if([key:jump] * ([since:jump] < 45 t) > 0, 0.0111, 0.0667) * 1 w/t/t"}
+  ],
+  "demo": {"on": null, "seconds": 1.2, "hands": {"steps": [{"hold": ["right"]}]}, "expect": [17.8,18.01], "control": {"rule": 6, "set": {"baseBelow": 0}, "expect": [0,0.01]}}
+ },
+ {
+  "id": "downhill-jump-npp",
+  "name": "Downhill jump chain",
+  "game": "N++",
+  "family": "2D",
+  "badge": "documented",
+  "variantOf": "slope-jump-sonic",
+  "sources": ["https://github.com/SimonV42/nclone/blob/HEAD/nsim.py"],
+  "plain": "Every jump on a downward slope adds a little speed. Jump at each landing and the drag of the air is the only thing that holds you back.",
+  "how": "Run down a slope and press Space at every landing.",
+  "why": "The jump pushes away from the ground, so part of it goes forward, and the running limit only looks at your keys.",
+  "note": "Numbers from a simulator made by fans; there such chains end at 4.5 to 5.5 pixels per frame, against 3.3 for running. In the game the jump also moves you by the same amount at once.",
+  "units": {"w": 0.09, "t": 0.016666666666666666},
+  "replaces": {"jump": 0},
+  "rules": [
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": "5 t", "parts": [{"axis": {"of": "normal", "flat": true}, "add": "if([climb] > 0, 0, 0.6667) * sqrt(1 - [slope]^2) * 1 w/t"}, {"axis": "up", "keep": "if([up speed] < 0, 0, 1)", "add": "if([climb] > 0, 1.4, 2 * [slope]) * 1 w/t"}], "then": ["jump"]}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"early": 0}, "why": "Maybe it is only the early press that counts."},
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe you must jump very often."}
+  ],
+  "demo": {"on": "base-npp", "room": {"pieces": [{"at": [0,-0.6950817955083394,0], "size": [6,1,400], "yaw": -90, "pitch": -44}], "spawn": [0,0.05,0]}, "start": {"yaw": -90, "speed": "3.333 w/t", "up": "-3.2186 w/t"}, "seconds": 0.3, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["right"], "for": 0.15}, {"hold": ["right", "jump"]}]}, "take": "most", "expect": [20,20.7], "control": {"rule": 0, "set": {"parts": [{"axis": "up", "keep": "if([up speed] < 0, 0, 1)", "add": "2 w/t"}]}, "expect": [null,18.4]}}
+ },
+ {
+  "id": "launch-pad-jump-npp",
+  "name": "Jump on a launch pad",
+  "game": "N++",
+  "family": "2D",
+  "badge": "model",
+  "sources": ["https://github.com/SimonV42/nclone/blob/HEAD/nsim.py"],
+  "plain": "Press jump just as a pad throws you, and you get both pushes.",
+  "how": "Run onto a jump pad and press Space within four frames.",
+  "why": "For a short time after the pad you still count as able to jump, and the second push is added to the first.",
+  "note": "From the simulator: a sideways pad gives 3.43 alone and 6.10 with the jump, an upward one 6.86 and 7.99. For slanted pads the mixture is guessed. Your ordinary jump is added as well here, if you are still on the ground.",
+  "units": {"w": 0.09, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "pad jump", "when": "press:jump", "slot": "ground", "if": ["[since:enter:bouncy] < 4.5 t"], "early": "4 t", "uses": 1, "refill": ["enter:bouncy"], "parts": [{"axis": "travel", "add": "2.67 w/t * [flat speed] / max([speed], 0.01)"}, {"axis": "up", "add": "1.13 w/t * abs([up speed]) / max([speed], 0.01)"}]}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 0, "set": {"early": 0}, "why": "Maybe only the early press matters."},
+   {"rule": 0, "set": {"uses": 3}, "why": "Maybe it can be done several times on one pad."}
+  ],
+  "demo": {"on": "base-npp", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [3,1,0], "size": [1,2,6], "zone": true, "tags": ["bouncy"], "rules": [{"form": "kick", "tag": "pad", "when": "enter", "axis": {"vec": [1,0,0]}, "keep": 0, "add": 18.52}]}], "spawn": [0,0.001,0]}, "seconds": 1.2, "hands": {"steps": [{"hold": ["right"], "until": "in:bouncy"}, {"hold": ["right", "jump"]}]}, "take": "most", "expect": [31.5,33], "control": {"rule": 0, "set": {"if": ["[since:enter:bouncy] < 0"]}, "expect": [null,18.6]}}
+ },
+ {
+  "id": "backflip-soldat",
+  "name": "Side jump and backflip",
+  "game": "Soldat",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/opensoldat/opensoldat/tree/develop/shared"],
+  "plain": "Jump sideways, then flip over backwards. The flip gives a second, stronger push up.",
+  "how": "Hold a side key and press Space, then press E in the air.",
+  "why": "The pushes are spread over the pictures of the movement, and the flip starts its own set before the first one is used up.",
+  "note": "1 pixel is 0.08 m, a guess. In the game the flip needs the opposite key and the jets. The full height was not measured in the game.",
+  "units": {"w": 0.08, "t": 0.016666666666666666},
+  "replaces": {"jump": 0},
+  "rules": [
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "late force", "if": ["standing"], "spread": "7 t", "parts": [{"axis": "keys", "add": "7 * 0.3 w/t"}, {"axis": "up", "add": "7 * 0.25 w/t"}], "then": ["jump", "x:side jump"]},
+   {"form": "kick", "tag": "backflip", "when": "press:use", "slot": "late force", "if": ["!standing", "[since:x:side jump] < 0.5"], "uses": 1, "refill": ["land"], "spread": "6 t", "axis": "up", "add": "6 * 0.45 w/t"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 1, "set": {"spread": 0}, "why": "Maybe it matters that the push comes slowly."},
+   {"rule": 0, "set": {"late": 0.1}, "why": "Maybe it is the late press that still counts."}
+  ],
+  "demo": {"on": "base", "seconds": 0.4, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "jump"], "for": 0.15}, {"hold": ["right", "use"]}]}, "read": "up speed", "take": "most", "expect": [16.6,17.8], "control": {"rule": 1, "set": {"add": 0}, "expect": [null,8.5]}}
+ },
+ {
+  "id": "lying-flight-soldat",
+  "name": "Flying flat",
+  "game": "Soldat",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/opensoldat/opensoldat/tree/develop/shared"],
+  "plain": "Lie down in the air with your jets on. Instead of lifting you they push you forward, up to a very high limit.",
+  "how": "Hold the right mouse button in the air for the jets, and S (or the crouch key) to lie flat.",
+  "why": "Running has a low limit, but the jets only know the limit for everything, 11 pixels per tick in each direction.",
+  "note": "1 pixel is 0.08 m, a guess. Fuel is left out.",
+  "units": {"w": 0.08, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "pull", "tag": "jets", "slot": "force", "if": ["key:alt", "!standing", "1 - ([key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0) > 0"], "measure": "up", "limit": "11 w/t", "baseBelow": "0.1 w/t/t"},
+   {"form": "pull", "tag": "jets", "slot": "force", "if": ["key:alt", "!standing", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "measure": "facing", "limit": "11 w/t", "baseBelow": "0.05 w/t/t"}
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   {"rule": 0, "set": {"baseBelow": "0.2 w/t/t"}, "why": "Maybe the lift carries you far."},
+   {"rule": 1, "set": {"baseBelow": "0.04 w/t/t"}, "why": "Maybe the exact strength of the push matters."}
+  ],
+  "demo": {"on": "base-2d", "room": "air", "start": {"face": -90}, "seconds": 1, "hands": {"steps": [{"hold": ["back", "alt"]}]}, "expect": [13.9,14.6], "control": {"rule": 1, "set": {"limit": "1.5 w/t"}, "expect": [null,7.3]}}
+ },
+ {
+  "id": "wolf-run-left",
+  "name": "Wolf run to the left",
+  "game": "Castlevania: Symphony of the Night",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c"],
+  "plain": "To the right the wolf needs most of a second to reach full speed. To the left it has it at once.",
+  "how": "Hold Shift to be a wolf, and run left.",
+  "why": "The test for the left side lost its minus sign. It asks \"are you slower than +3?\", which is always true when you go left, and then sets full speed.",
+  "note": "1 pixel is 0.0375 m, so that Alucard is 1.8 m tall. A wolf is not fast: 2 to 3 pixels per frame.",
+  "units": {"w": 0.0375, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "wolf", "if": ["key:sprint", "standing", "keys pressed"], "name": "wolf", "height": 0.6, "mutes": {"walk": 0, "friction": 0}},
+   {"form": "kick", "tag": "wolf", "slot": "force", "when": "tick", "if": ["action:wolf", "standing"], "axis": "keys", "floor": "2 w/t"},
+   {"form": "pull", "tag": "wolf", "slot": "force", "if": ["action:wolf", "standing"], "measure": "keys", "limit": "3 w/t", "baseBelow": "if([steer] < 0, 1000, 3 / 128) * 1 w/t/t", "baseAbove": "none", "verticalChanges": 0},
+   {"form": "action", "tag": "wolf", "if": ["action:wolf",["!key:sprint", "!keys pressed"]], "name": "wolf", "end": true}
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   {"rule": 1, "set": {"floor": "2.2 w/t"}, "why": "Maybe the starting speed matters."},
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being small matters."}
+  ],
+  "demo": {"on": "base-2d", "seconds": 0.2, "hands": {"steps": [{"hold": ["left", "sprint"]}]}, "expect": [6.7,6.8], "control": {"rule": 2, "set": {"baseBelow": "3 / 128 * 1 w/t/t"}, "expect": [4.9,5.3]}}
+ },
+ {
+  "id": "wolf-slope-jump",
+  "name": "Wolf jump on a slope",
+  "game": "Castlevania: Symphony of the Night",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c"],
+  "plain": "Jump while running uphill: your sideways speed is copied into the jump, and you keep it as well.",
+  "how": "Run up a slope and press Space.",
+  "why": "The height of the jump is your sideways speed plus 3.5 pixels per frame. Nothing is taken away for it, and nothing limits it.",
+  "note": "Running downhill you get only 0.5. Which way counts as uphill is a reading of the code, not tested in the game. On flat ground nothing changes.",
+  "units": {"w": 0.0375, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "slope jump", "if": ["standing"], "name": "last climb", "smallest": -1, "set": "[climb]"},
+   {"form": "kick", "tag": "slope jump", "when": "jump", "if": ["abs([mem:last climb]) > 0.1"], "axis": "up", "keep": 0, "add": "if([mem:last climb] > 0, [flat speed] + 3.5 w/t, 0.5 w/t)"}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 1, "set": {"if": ["abs([mem:last climb]) > 0.3"]}, "why": "Maybe the slope must be steep."},
+   {"rule": 1, "set": {"cooldown": 1}, "why": "Maybe you can simply jump very often."}
+  ],
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-5,0], "size": [40,10,4000], "pitch": 20}], "spawn": [0,0.3,0]}, "seconds": 1.3, "hands": {"steps": [{"hold": ["forward"], "for": 1}, {"hold": ["forward", "jump"]}]}, "read": "up speed", "take": "most", "expect": [13.9,15], "control": {"rule": 1, "set": {"add": "3.5 w/t"}, "expect": [null,8]}}
+ },
+ {
+  "id": "dive-kick-slide",
+  "name": "Dive kick slide",
+  "game": "Castlevania: Symphony of the Night",
+  "family": "2D",
+  "badge": "model",
+  "sources": ["https://kb.speeddemosarchive.com/Castlevania:_Symphony_of_the_Night/Game_Mechanics_and_Glitches", "https://tasvideos.org/GameResources/PSX/SymphonyOfTheNight"],
+  "plain": "Kick down at a slant and let go of the keys before you land. You slide on at three times walking speed.",
+  "how": "In the air hold S (or the crouch key) and press Space, then let go of every direction.",
+  "why": "Landing only stops you if a direction is held. Without one, the speed of the kick stays.",
+  "note": "The speed of 4.5 pixels per frame and the rule about the keys are described by players. The fall speed (the same) and the end of the slide after one second are guessed.",
+  "units": {"w": 0.0375, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "dive kick", "when": "press:jump", "if": ["!standing", "[air time] > 0.1", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "name": "dive kick", "priority": 1, "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0}},
+   {"form": "kick", "tag": "dive kick", "when": "start:dive kick", "parts": [{"axis": "facing", "keep": 0, "floor": "4.5 w/t"}, {"axis": "up", "keep": 0, "add": "-4.5 w/t"}]},
+   {"form": "action", "tag": "dive kick", "when": "land", "if": ["action:dive kick"], "name": "kick slide", "priority": 1, "longest": "if([keys pressed], 0.001, 1)", "mutes": {"walk": 0, "friction": 0}}
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   {"rule": 1, "set": {"parts": [{"axis": "facing", "keep": 0, "floor": "4.5 w/t"}, {"axis": "up", "keep": 0, "add": "-6 w/t"}]}, "why": "Maybe the steepness of the kick matters."},
+   {"rule": 0, "set": {"longest": 0.5}, "why": "Maybe the length of the kick matters."}
+  ],
+  "demo": {"on": "base-2d", "start": {"face": -90}, "seconds": 0.9, "hands": {"steps": [{"for": 0.03}, {"hold": ["jump"], "for": 0.2}, {"hold": ["back"], "for": 0.05}, {"hold": ["back", "jump"], "for": 0.05}, {}]}, "expect": [10,10.2], "control": {"rule": 2, "set": {"longest": 0.001}, "expect": [0,0.5]}}
+ },
+ {
+  "id": "super-speed-link-to-the-past",
+  "name": "Super speed",
+  "game": "The Legend of Zelda: A Link to the Past",
+  "family": "2D",
+  "badge": "model",
+  "sources": ["https://github.com/snesrev/zelda3/blob/master/src/player.c"],
+  "plain": "End a dash in the wrong place and the dash speed stays on. You then walk that fast in every direction.",
+  "how": "Hold Shift, jump, let go of Shift in the air, and walk on. End a dash on flat ground to get rid of it.",
+  "why": "Speed is looked up in a list, and the dash is just another row. If the row number is not put back, walking reads the dash row.",
+  "note": "1 pixel is 0.075 m, so that Link is 1.8 m tall. The list and the forgotten number are from the code. In the game it happens around stairs, the exact steps are not confirmed; here it is the air.",
+  "units": {"w": 0.075, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "memory", "tag": "speed row", "when": "press:sprint", "if": ["standing"], "name": "speed row", "set": 1},
+   {"form": "memory", "tag": "speed row", "when": "release:sprint", "if": ["standing"], "name": "speed row", "set": 0},
+   {"form": "kick", "tag": "speed row", "slot": "force", "when": "tick", "if": ["[mem:speed row] > 0", "standing", "keys pressed"], "axis": "keys", "floor": "4 w/t"}
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   {"rule": 2, "set": {"if": ["[mem:speed row] > 0", "keys pressed"]}, "why": "Maybe the speed comes from the air."},
+   {"rule": 0, "set": {"if": []}, "why": "Maybe it matters where the dash starts."}
+  ],
+  "demo": {"on": "base", "seconds": 2, "hands": {"steps": [{"for": 0.05}, {"hold": ["forward", "sprint"], "for": 0.3}, {"hold": ["forward", "sprint", "jump"], "for": 0.1}, {"hold": ["forward"]}]}, "expect": [17.8,18.1], "control": {"rule": 1, "set": {"if": []}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "roll-chain-donkey-kong",
+  "name": "Roll through enemies",
+  "game": "Donkey Kong Country (Game Boy Color)",
+  "family": "2D",
+  "badge": "documented",
+  "sources": ["https://tasvideos.org/7613S"],
+  "plain": "Every enemy you roll into makes the roll faster.",
+  "how": "Hold E while running and roll through a row of enemies.",
+  "why": "Each hit adds a fixed amount, and while you roll almost nothing slows you.",
+  "note": "1 pixel is 0.06 m, a guess. The most seen in the game is 5.8 pixels per frame after six hits. Each roll loses a very small amount (1/256 per frame), left out here. Enemies are anything with the label \"enemy\".",
+  "units": {"w": 0.06, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "action", "tag": "barrel roll", "when": "press:use", "if": ["standing"], "name": "barrel roll", "height": 0.6, "mutes": {"walk": 0, "friction": 0}},
+   {"form": "kick", "tag": "barrel roll", "when": "start:barrel roll", "axis": "facing", "floor": "2.75 w/t"},
+   {"form": "kick", "tag": "barrel roll", "when": "enter:enemy", "if": ["action:barrel roll"], "axis": "travel", "add": "0.56 w/t"},
+   {"form": "action", "tag": "barrel roll", "when": "release:use", "name": "barrel roll", "end": true}
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   {"rule": 1, "set": {"floor": "3 w/t"}, "why": "Maybe the start of the roll matters."},
+   {"rule": 0, "set": {"height": 1}, "why": "Maybe being small matters."}
+  ],
+  "demo": {"on": "base-2d", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [4,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}, {"at": [6,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}, {"at": [8,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}, {"at": [10,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}, {"at": [12,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}, {"at": [14,1,0], "size": [0.4,2,6], "zone": true, "tags": ["enemy"]}], "spawn": [0,0.001,0]}, "seconds": 1.5, "hands": {"steps": [{"hold": ["right"], "for": 0.1}, {"hold": ["right", "use"]}]}, "expect": [21.8,22.2], "control": {"rule": 2, "set": {"add": 0}, "expect": [null,10.1]}}
+ },
+ {
+  "id": "airdash-dustforce",
+  "name": "Air dash from a fall",
+  "game": "Dustforce",
+  "family": "2D",
+  "badge": "documented",
+  "sources": ["https://tasvideos.org/10584S", "https://tasvideos.org/HomePages/Riokaii"],
+  "plain": "Fall as fast as you can, then dash sideways: the whole speed of the fall turns with you.",
+  "how": "Fall for a while and press Shift with a direction held.",
+  "why": "The dash looks at your total speed, falling included, and points it where you dash.",
+  "note": "50 game units are 1 m. Only level dashes here; in the game steeper ones keep less. A dash gives at least 522, the running limit.",
+  "units": {"w": 0.02, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "air dash", "when": "press:dash", "if": ["!standing", "[air time] > 0.05"], "uses": 1, "refill": ["land", "wall"], "parts": [{"axis": {"blend": [["keys",1],["facing",0.001]]}, "keep": 0, "add": "max(522 w/s, [speed])"}, {"axis": {"of": {"blend": [["keys",1],["facing",0.001]]}, "rotate": "90 deg"}, "keep": 0}, {"axis": "up", "keep": 0}]}
+  ],
+  "cause": "height into speed",
+  "rivals": [
+   {"rule": 0, "set": {"cooldown": 0.5}, "why": "Maybe you can dash very often."},
+   {"rule": 0, "set": {"early": 0.1}, "why": "Maybe it is the early press that still counts."}
+  ],
+  "demo": {"on": "base-2d", "room": "air", "start": {"up": "-2000 w/s", "face": -90}, "seconds": 0.12, "hands": {"steps": [{"for": 0.07}, {"hold": ["right", "dash"]}]}, "take": "most", "expect": [39.8,43.5], "control": {"rule": 0, "set": {"parts": [{"axis": {"blend": [["keys",1],["facing",0.001]]}, "keep": 0, "add": "max(522 w/s, [flat speed])"}, {"axis": {"of": {"blend": [["keys",1],["facing",0.001]]}, "rotate": "90 deg"}, "keep": 0}, {"axis": "up", "keep": 0}]}, "expect": [null,10.6]}}
+ },
+ {
+  "id": "ceiling-boost-dustforce",
+  "name": "Ceiling boost",
+  "game": "Dustforce",
+  "family": "2D",
+  "badge": "model",
+  "sources": ["https://tasvideos.org/10584S", "https://tasvideos.org/HomePages/Riokaii"],
+  "plain": "Dash down while you touch a ceiling. The push down turns into speed along the ceiling.",
+  "how": "Jump against a ceiling and press Shift with S (or the crouch key) held at the moment you touch it.",
+  "why": "The game first adds the push down and only then turns the whole speed along the ceiling, so the push is not lost.",
+  "note": "The order is described by players. The strength of the push down (900 game units per second) is guessed. In the game it needs the corner of a ceiling.",
+  "units": {"w": 0.02, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "ceiling boost", "when": "press:dash", "if": ["touching ceiling", "[key:crouch] + [key:back] * (1 - ([wish speed] > 0) * (abs([steer]) < 0.01)) > 0"], "early": 0.05, "late": 0.08, "cooldown": 0.2, "axis": "travel", "keep": 0, "add": "sqrt([speed]^2 + (900 w/s)^2)"}
+  ],
+  "cause": "misdirected correction",
+  "rivals": [
+   {"rule": 0, "set": {"late": 0.04}, "why": "Maybe it is only the late press that counts."},
+   {"rule": 0, "set": {"cooldown": 1}, "why": "Maybe you can take it many times on one ceiling."}
+  ],
+  "demo": {"on": "base-2d", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,7.5,0], "size": [400,10,6]}], "spawn": [0,0.001,0]}, "seconds": 0.45, "hands": {"steps": [{"hold": ["right"], "for": 0.3}, {"hold": ["right", "jump"], "until": "touching ceiling"}, {"hold": ["right", "jump", "back", "dash"]}]}, "take": "most", "expect": [19.8,21], "control": {"rule": 0, "set": {"add": "[flat speed]"}, "expect": [null,10.2]}}
+ },
+ {
+  "id": "base-hollow-knight",
+  "name": "Knight running",
+  "game": "Hollow Knight",
+  "family": "2D",
+  "badge": "documented",
+  "exclusive": "base",
+  "sources": ["https://github.com/Ramora0/hkrl/blob/HEAD/analysis/specs/hero-motion.md", "https://github.com/Jeffjewett27/AriadneAgent"],
+  "plain": "No momentum at all: you are at full speed or you stand. A jump rises as long as you hold the button.",
+  "how": "A and D run, Space jumps; let go early for a short hop.",
+  "why": "The sideways speed is set anew in every step, so nothing can add up.",
+  "note": "1 game unit is 1.4 m, a guess that makes the knight about 1.8 m tall. The numbers come from notes that others made from the game. Left out: wall jump, double jump and recoil.",
+  "units": {"w": 1.4, "t": 0.02},
+  "rate": 50,
+  "controls": {"forward": 0, "side": "8.3 w/s", "faces": "keys"},
+  "body": {"half": 0.35, "height": 1.8, "lock": "sideways", "camera": "third person"},
+  "rules": [
+   {"form": "ground", "tag": "ground", "probe": 0.03, "liftOff": 1},
+   {"form": "hit", "tag": "wall"},
+   {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
+   {"form": "kick", "tag": "walk", "slot": "accelerate", "when": "tick", "parts": [{"axis": "facing", "keep": 0, "add": "[wish speed]"}, {"axis": "side", "keep": 0}]},
+   {"form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": "2 t", "late": "2 t", "keep": 0, "add": "16.65 w/s", "then": ["jump"]},
+   {"form": "kick", "tag": "jump hold", "slot": "force", "when": "tick", "if": ["!standing", "[since:jump] < 8.5 t", "[since:ceiling] > [since:jump]",["key:jump", "[since:jump] < 3.5 t"]], "axis": "up", "keep": 0, "add": "16.65 w/s"},
+   {"form": "kick", "tag": "jump cut", "when": "tick", "slot": "force", "if": ["!key:jump", "rising", "[since:jump] >= 3.5 t", "[since:jump] < 0.6"], "keep": 0},
+   {"form": "pull", "tag": "gravity", "if": ["!standing"], "measure": "down", "push": "down", "limit": "20 w/s", "baseBelow": "47.4 w/s2"}
+  ],
+  "demo": {"on": null, "seconds": 0.8, "hands": {"steps": [{"for": 0.05}, {"hold": ["right", "jump"]}]}, "read": "height", "take": "most", "expect": [7.6,8.6], "control": {"rule": 5, "set": {"strength": 0}, "expect": [null,4.6]}}
+ },
+ {
+  "id": "dash-hollow-knight",
+  "name": "Dash (Hollow Knight)",
+  "game": "Hollow Knight",
+  "family": "2D",
+  "badge": "documented",
+  "variantOf": "dash",
+  "sources": ["https://github.com/Ramora0/hkrl/blob/HEAD/analysis/specs/hero-motion.md", "https://github.com/Jeffjewett27/AriadneAgent"],
+  "plain": "A quarter second of level flight at more than twice running speed. When it ends, all the extra speed is gone.",
+  "how": "Press Shift. You dash the way you look. One dash per jump, and a pause of 0.6 seconds between two.",
+  "why": "Gravity and running are switched off, and afterwards your speed is set back at once.",
+  "note": "1 game unit is 1.4 m, a guess.",
+  "units": {"w": 1.4, "t": 0.02},
+  "rules": [
+   {"form": "action", "tag": "knight dash", "when": "press:dash", "cooldown": 0.6, "uses": 1, "refill": ["land", "wall"], "name": "knight dash", "longest": 0.25, "priority": 1, "mutes": {"gravity": 0, "walk": 0, "friction": 0, "air": 0, "air cap": 0, "jump hold": 0, "jump cut": 0, "wall slide": 0}},
+   {"form": "kick", "tag": "knight dash", "slot": "force", "when": "start:knight dash", "lasts": 0.24, "parts": [{"axis": "facing", "keep": 0, "add": "20 w/s"}, {"axis": "side", "keep": 0}, {"axis": "up", "keep": 0}]},
+   {"form": "kick", "tag": "knight dash", "when": "end:knight dash", "axis": "travel", "ceiling": "8.3 w/s"}
+  ],
+  "demo": {"on": "base-hollow-knight", "seconds": 0.2, "hands": {"steps": [{"hold": ["right"], "for": 0.05}, {"hold": ["right", "dash"]}]}, "expect": [27.9,28.1], "control": {"rule": 1, "set": {"strength": 0}, "expect": [null,11.7]}}
+ },
+ {
+  "id": "coyote-time",
+  "name": "Coyote time",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"],
+  "plain": "You may still jump a moment after you ran off an edge.",
+  "how": "Run off a ledge and press Space a little too late.",
+  "why": "The game remembers for a tenth of a second that you stood on something.",
+  "note": "0.1 seconds as in Celeste; Hollow Knight gives 0.04 and N++ 0.08. Uses the jump of Celeste. The default walking has this built in.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "late jump", "when": "press:jump", "slot": "jump", "if": ["!standing", "[air time] < 0.1", "[since:jump] > [air time] + 0.01"], "keep": 0, "add": "105 w/s", "then": ["jump"]}
+  ],
+  "demo": {"on": "base-sonic-2", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}, {"at": [0,9.5,0], "size": [2,1,6]}], "spawn": [0,10.001,0]}, "start": {"yaw": -90, "speed": 10}, "seconds": 0.6, "hands": {"steps": [{"view": {"vec": [0,0,-1]}, "hold": ["right"], "for": 0.2}, {"hold": ["right", "jump"]}]}, "read": "up speed", "take": "most", "expect": [9.5,10.6], "control": {"rule": 0, "set": {"if": ["!standing", "[air time] < 0", "[since:jump] > [air time] + 0.01"]}, "expect": [null,0.5]}}
+ },
+ {
+  "id": "jump-buffer",
+  "name": "Jump buffer",
+  "game": "Celeste",
+  "family": "2D",
+  "badge": "source code",
+  "sources": ["https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs", "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html"],
+  "plain": "Press jump a little before you land and you still jump, in the very first moment on the ground.",
+  "how": "Fall, and press Space just before your feet touch the floor.",
+  "why": "The press is remembered for five frames. Because no time is spent on the ground, friction gets no chance either.",
+  "note": "Five frames in Celeste and N++, 0.1 seconds after a hard landing in Hollow Knight. Uses the jump of Celeste. The default walking has this built in.",
+  "units": {"w": 0.1, "t": 0.016666666666666666},
+  "rules": [
+   {"form": "kick", "tag": "early jump", "when": "land", "if": ["[since:press:jump] < 5.5 t"], "keep": 0, "add": "105 w/s", "then": ["jump"]}
+  ],
+  "demo": {"on": "base-sonic-2", "room": {"pieces": [{"at": [0,-5,0], "size": [20000,10,20000]}], "spawn": [0,2,0]}, "seconds": 0.6, "hands": {"steps": [{"until": "[above ground] < 0.6"}, {"hold": ["jump"]}]}, "read": "up speed", "take": "most", "expect": [9.5,10.6], "control": {"rule": 0, "set": {"if": ["[since:press:jump] < 0"]}, "expect": [null,0.1]}}
+ }
+]

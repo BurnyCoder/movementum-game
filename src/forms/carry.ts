@@ -19,11 +19,10 @@ export function carry(c: Ctx, r: Rule, k: number): void {
   const dv = add(mul(way, sideways), vec(0, up, 0));
   if (r.s.as === 'your speed') b.v = add(b.v, dv); else b.carry = add(b.carry, dv);
 }
-/** The stream of the zone this rule belongs to, or of any zone you are in. */
+/** The stream of the zone this rule belongs to, or of any zone you are in, together with the motion of the zone itself. */
 function flowOf(c: Ctx, r: Rule): Vec {
-  const i = r.piece >= 0 ? r.piece : c.b.inside.find((j) => c.P.pieces[j]!.look.flow) ?? -1;
-  const f = c.P.pieces[i]?.look.flow as Vec | undefined;
-  return f ?? vec();
+  const i = r.piece >= 0 ? r.piece : c.b.inside.find((j) => c.P.pieces[j]!.zone.some((z) => len(z.velocity) > 0)) ?? -1;
+  return c.P.pieces[i]?.zone[0]?.velocity ?? vec();
 }
 /** How you moved when you were last at this spot, if that was within the given time (but not just now). */
 function trail(c: Ctx, within: number): Vec {

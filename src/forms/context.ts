@@ -46,9 +46,12 @@ export interface Controls {
 export class RuleSet {
   private slots: Record<string, Map<Slot, Rule[]>> = { tick: new Map(), substep: new Map() }; private events = new Map<string, Rule[]>();
   readonly settings: Record<'ground' | 'hit' | 'clock', Rule[]>;
+  /** Rules without a limit that pull because they play the part of gravity, for the reading of that name. */
+  readonly gravity: Rule[];
   constructor(readonly all: Rule[]) {
     const of = (form: FormId): Rule[] => all.filter((r) => r.form === form);
     this.settings = { ground: of('ground'), hit: of('hit'), clock: of('clock') };
+    this.gravity = of('pull').filter((r) => r.tag === 'gravity' && !r.given.has('limit') && r.tick);
   }
   /** Rules that run by themselves in a slot, once per tick or once per substep. */
   inSlot(slot: Slot, each: 'tick' | 'substep'): Rule[] {

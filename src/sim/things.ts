@@ -15,7 +15,9 @@ export function launch(c: Ctx, index: number): void {
   }
   const aim = unit(T.aim(c)), v = add(add(mul(aim, T.speed(c)), mul(UP, T.up(c))), mul(b.v, T.inherits(c)));
   const p = add(mad(b.p, UP, T.from(c) * b.height), mul(aim, T.half));
-  w.projectiles.push({ id: w.nextId++, thing: index, owner: b.id, p: mad(p, v, T.prestep(c)), v, born: w.time, fuseAt: w.time + T.fuse(c), stuckTo: -1, fire: false, strength: b.mem['charge'] ?? 0 });
+  // The head start is flown, not skipped: a surface in the way stops the thing there, and it hits that surface in its first step.
+  const ahead = mul(v, T.prestep(c)), free = len(ahead) > 0 ? sweep(c.P.grid, sub(p, vec(0, T.half, 0)), ahead, T.half, T.half * 2).fraction : 1;
+  w.projectiles.push({ id: w.nextId++, thing: index, owner: b.id, p: mad(p, ahead, free), v, born: w.time, fuseAt: w.time + T.fuse(c), stuckTo: -1, fire: false, strength: b.mem['charge'] ?? 0 });
   if (w.projectiles.length > 200) w.projectiles.shift();
 }
 

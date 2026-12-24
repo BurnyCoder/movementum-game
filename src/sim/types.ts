@@ -17,7 +17,7 @@ export interface ActionState {
   height: number; headStays: number;
 }
 /** A change that is paid out over time. */
-export interface Payment { dv: Vec; until: number; source: string }
+export interface Payment { dv: Vec; /** Parts still to be paid. */ left: number; source: string }
 /** Memory of one rule on one body. */
 export interface RuleState { due: number[]; windowEnd: number; readyAt: number; usesLeft: number; clock: number; okAt: number }
 
@@ -44,6 +44,8 @@ export interface Body {
   /** When each event last happened, for "since:event". */
   seen: Record<string, number>;
   action: ActionState | null;
+  /** Actions that run beside the main one, by name. */
+  also: Record<string, { since: number; longest: number; rule: number; mutes: Record<string, number> }>;
   anchor: Vec | null; saved: Vec | null; held: number;
   /** Pieces whose zone the body is inside of, or whose surface it touched. */
   inside: number[];

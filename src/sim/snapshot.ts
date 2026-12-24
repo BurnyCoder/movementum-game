@@ -5,7 +5,7 @@
 import type { Body, World } from './types';
 
 const copyBody = (b: Body): Body => ({
-  ...b, mem: { ...b.mem }, seen: { ...b.seen }, action: b.action ? { ...b.action } : null, inside: [...b.inside], payments: [...b.payments], past: [...b.past],
+  ...b, mem: { ...b.mem }, seen: { ...b.seen }, action: b.action ? { ...b.action, mutes: { ...b.action.mutes } } : null, also: Object.fromEntries(Object.entries(b.also).map(([k, x]) => [k, { ...x, mutes: { ...x.mutes } }])), inside: [...b.inside], payments: [...b.payments], past: [...b.past],
   rules: b.rules.map((r) => ({ ...r, due: [...r.due] })),
 });
 export const copyWorld = (w: World): World => ({

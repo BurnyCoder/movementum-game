@@ -22,7 +22,10 @@ export function stuckCheck(c: Ctx): void {
   b.stuck = deepest !== null && deepest.depth > SKIN * 1.5;
   b.depth = deepest?.depth ?? 0;
   if (b.stuck) { b.wayOut = deepest!.out; b.touched = deepest!.solid.id; }
-  if (b.stuck && !was) { b.stuckSince = c.w.time; c.raise('stuck'); }
+  if (b.stuck && !was) {
+    b.stuckSince = c.w.time; c.raise('stuck');
+    if (len(deepest!.solid.velocity) > 0) touch(c, deepest!.out, deepest!.solid, settings(c, 'ground').n.steepest!); // it ran into you, not you into it
+  }
   if (!b.stuck && was) c.raise('unstuck');
 }
 
@@ -66,29 +69,37 @@ export function leaveGround(c: Ctx): void {
   c.b.standing = false; c.b.airSince = c.w.time; c.b.highest = c.b.p.y; c.b.floorSolid = -1; c.raise('takeoff');
 }
 
+/** Remember a contact and tell the rules. */
+function touch(c: Ctx, n: Vec, solid: Solid, steepest: number): void {
+  const b = c.b, kind = kindOf(n, steepest);
+  b.hitN = n; b.touched = solid.id; b.contacts++;
+  if (kind === 'wall') { b.wallN = n; b.touchWall = true; } else if (kind === 'ceiling') b.touchCeiling = true;
+  c.raise('hit');
+  c.raise(kind === 'wall' ? 'wall' : kind === 'ceiling' ? 'ceiling' : 'x:floor');
+}
+
 /** Change speed at a contact according to the Hit response settings. */
 function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): void {
   const b = c.b, old = b.v, rel = sub(b.v, solid.velocity), into = -dot(rel, n);
-  const kind = kindOf(n, steepest);
-  b.hitN = n; b.touched = solid.id; b.contacts++;
-  if (kind === 'wall') { b.wallN = n; b.touchWall = true; } else if (kind === 'ceiling') b.touchCeiling = true;
   if (into > 0) {
     const way = S.n.upward! > 0 ? unit(mix(n, UP, S.n.upward!)) : n;
     let v = mad(old, way, (S.n.bounce! * into) / Math.max(0.05, dot(way, n))); // divided, so that a push that leans upwards still clears the surface
     if (S.n.lossAlong! > 0) { const t = mad(v, n, -dot(v, n)), s = len(t); if (s > 0) v = mad(v, t, -Math.min(s, S.n.lossAlong! * into) / s); }
-    if (S.n.givenBack! > 0) { // Quake 3 stretches the clipped speed back to its old length; "old way" 1 restores the old velocity instead
+    if (S.n.givenBack! > 0) { // Quake 3 stretches the clipped speed back to its old length; the share that keeps its old way is paid at the end of the move
       const l = len(v), stretched = l > 1e-9 ? mul(v, len(old) / l) : v;
-      v = mix(v, mix(stretched, old, S.n.oldWay!), S.n.givenBack!);
+      v = mix(v, stretched, S.n.givenBack! * (1 - S.n.oldWay!));
+      owed = Math.max(owed, S.n.givenBack! * S.n.oldWay!);
     }
     b.v = v;
     b.impact = into; b.lost = Math.max(0, len(old) - len(v));
     if (dot(b.carry, n) < 0) b.carry = mad(b.carry, n, -dot(b.carry, n));
     if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(v) - len(old);
   }
-  c.raise('hit');
-  c.raise(kind === 'wall' ? 'wall' : kind === 'ceiling' ? 'ceiling' : 'x:floor');
+  touch(c, n, solid, steepest);
   bump(c, solid, n, into);
 }
+/** Share of the speed from before the move that a wall gives back when the move is over (PM_SlideMove restores "primal_velocity" there). */
+let owed = 0;
 
 /** A loose thing that is hit gets its share of the momentum, as in an inelastic collision. */
 function bump(c: Ctx, solid: Solid, n: Vec, into: number): void {
@@ -107,7 +118,9 @@ export function moveBody(c: Ctx, runSubstep: () => void): void {
   for (let i = 0; i < steps; i++) {
     c.dt = whole / steps;
     runSubstep();
+    const old = b.v; owed = 0;
     slide(c, c.dt * clock.n.moving!, steep);
+    if (owed > 0) { const s = len(b.v); b.v = mix(b.v, old, owed); if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(b.v) - s; }
   }
   c.dt = whole;
   const real = mul(sub(b.p, start), 1 / whole), S = settings(c, 'hit', 'any');
@@ -130,7 +143,11 @@ function slide(c: Ctx, time: number, steepest: number): void {
     if (any.s.blocked === 'stay') return;
   }
   if (any.n.edgeDrop! !== Infinity && !floorBelow(c, mad(b.p, flat(add(b.v, b.carry)), time), any.n.edgeDrop!)) { b.v = vec(0, b.v.y, 0); b.carry = ZERO; c.raise('x:edge'); }
-  if (any.f.restStill && b.standing && flatLen(b.v) < 1e-9 && flatLen(b.carry) < 1e-9) return;
+  if (any.f.restStill && b.standing && flatLen(b.v) < 1e-9 && flatLen(b.carry) < 1e-9) { // no move, but the floor still answers to a fall (PM_WalkMove clips first and returns then)
+    const floor = c.P.solids[b.floorSolid];
+    if (floor && dot(sub(b.v, floor.velocity), b.floorN) < -1e-6) respond(c, b.floorN, floor, steepest, settings(c, 'hit', 'floor'));
+    return;
+  }
   if (any.s.collide === 'end point only') {
     b.p = mad(b.p, add(b.v, b.carry), time);
     for (let i = 0; i < 4; i++) {
@@ -165,7 +182,7 @@ function slide(c: Ctx, time: number, steepest: number): void {
       b.v = planes.length > 1 && planes.some((q) => dot(keep, q) < -1e-9) ? ZERO : keep;
       b.carry = ZERO;
     }
-    planes.push(t.normal);
+    if (S.n.bounce! < 1.05) planes.push(t.normal); // after a real bounce you are on your way out, so that surface no longer limits you
   }
 }
 

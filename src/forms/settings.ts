@@ -3,6 +3,7 @@
  * later one wins, except for the two speeds of time, which multiply; strength blends numbers between the earlier value and the rule's own.
  */
 import type { Ctx, Rule } from './context';
+import { muted } from './mute';
 import { FORMS, type Slot } from './vocabulary';
 
 export interface Settings { n: Record<string, number>; s: Record<string, string>; f: Record<string, boolean> }
@@ -32,7 +33,7 @@ export function settings(c: Ctx, form: 'ground' | 'hit' | 'clock', where?: strin
   let out = base;
   for (const r of c.P.sets[c.b.set]!.settings[form]) {
     if ((where && r.s.where !== 'any' && r.s.where !== where) || (slot && !r.slots.has(slot))) continue;
-    const k = r.k(c) * (c.b.action?.mutes[r.tag] ?? 1);
+    const k = r.k(c) * muted(c.b, r.tag);
     if (k === 0 || !inForce(c, r)) continue;
     if (out === base) out = { n: { ...base.n }, s: { ...base.s }, f: { ...base.f } };
     for (const name of r.given) {
