@@ -1,0 +1,6 @@
+{"id":"puzzle-swing","name":"Nothing but a ceiling","mode":"puzzle","about":"Forty metres across, and one block hanging above the middle.","stack":[{"id":"base","strength":1}],"floor":-15,"route":[[0,1,1,4],[0,-1,-53,6]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"1 · Pick one","slots":1,"blocks":["rope-swing","bullet-jump","double-jump-titanfall-2"],"tip":"Hold E while you look at the block. Let go on the way up."},"solution":[{"id":"base","strength":1},{"id":"rope-swing","strength":1}],"limit":40,"pieces":[
+{"at":[0,-0.5,1],"size":[8,1,14],"color":"#7d8aa3"},
+{"at":[0,17.5,-28],"size":[10,5,14],"color":"#4c566b","tags":["wall"]},
+{"at":[0,-2.5,-53],"size":[12,1,14],"color":"#6db58a"},
+{"at":[0,0.5,-55],"size":[12,5,5],"kind":"goal"}
+]}

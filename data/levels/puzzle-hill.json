@@ -1,0 +1,6 @@
+{"id":"puzzle-hill","name":"Use the hill","mode":"puzzle","about":"You run ten metres per second. The hill has more to give.","stack":[{"id":"base","strength":1}],"floor":-34,"route":[[0,1,0.5,4],[0,-6.5,-23,6],[0,-20,-71,6]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"1 · Pick one","slots":1,"blocks":["double-jump-titanfall-2","turn-dash-warsow","oil-slide-ultrakill"],"tip":"Running holds you back at running speed, even downhill. Something has to switch the running off."},"solution":[{"id":"base","strength":1},{"id":"oil-slide-ultrakill","strength":1}],"limit":40,"pieces":[
+{"at":[0,-0.5,0.5],"size":[8,1,7],"color":"#7d8aa3"},
+{"at":[0,-7.968,-22.824],"size":[8,1,42.72],"pitch":-20.556,"color":"#d6a25e"},
+{"at":[0,-21.5,-71],"size":[12,1,14],"color":"#6db58a"},
+{"at":[0,-18.5,-73],"size":[12,5,5],"kind":"goal"}
+]}

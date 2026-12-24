@@ -33,14 +33,14 @@ const SLICE = 0.25;
 const bit = (k: Key): number => 1 << KEYS.indexOf(k);
 const eye = (w: World): Vec => w.bodies[0]!.p;
 
-/** Hands of the blocks in the stack that do not depend on compass directions can be used as ready-made moves. */
+/** Hands of the blocks in the stack that do not point in fixed directions of the world can be used as ready-made moves. */
 function handsOf(reg: Registry, s: Setup): { hands: Hands; units: Units; seconds: number }[] {
-  return s.chosen.flatMap((c) => { const b = reg.block(c.id), d = b.demo; return d && d.seconds < 6 && !JSON.stringify(d.hands).includes('[') ? [{ hands: d.hands, units: b.units ?? {}, seconds: d.seconds }] : []; });
+  return s.chosen.flatMap((c) => { const b = reg.block(c.id), d = b.demo; return d && d.seconds < 6 && !JSON.stringify(d.hands).includes('"vec"') ? [{ hands: d.hands, units: b.units ?? {}, seconds: d.seconds }] : []; });
 }
 
 export function solve(reg: Registry, setup: Setup, options: Partial<Options> = {}): Best | null {
   const o = { ...DEFAULTS, ...options }, d = random(o.seed), pick = <T>(l: readonly T[]): T => l[Math.floor(d() * l.length)]!, between = (a: number, b: number): number => a + d() * (b - a);
-  const s = new Session(reg, setup), P = s.P, goals: Goals = goalsOf(s.level), keys = keysUsed(P, s.stack), ready = handsOf(reg, setup), driving = P.controls.faces === 'steering';
+  const s = new Session(reg, setup), P = s.P, goals: Goals = goalsOf(s.level), keys = [...keysUsed(P, s.stack), ...(JSON.stringify(s.stack.blocks).includes('load"') ? ['load' as const] : [])], ready = handsOf(reg, setup), driving = P.controls.faces === 'steering';
   const layers = Math.ceil(o.limit / SLICE), open: State[][] = Array.from({ length: layers + 12 }, () => []);
   let best: State | null = null, limit = o.limit;
 
@@ -78,8 +78,8 @@ export function solve(reg: Registry, setup: Setup, options: Partial<Options> = {
   };
 
   /** Play a move from a state. Null when the run is lost. */
-  const extend = (x: State): void => {
-    const m = move(x), w = copyWorld(x.w), ticks = Math.round(m.seconds / P.dt), inputs: Input[] = [];
+  const extend = (x: State, m = move(x)): void => {
+    const w = copyWorld(x.w), ticks = Math.round(m.seconds / P.dt), inputs: Input[] = [];
     let at = x.at, seen = x.seen;
     for (let i = 0; i < ticks; i++) {
       const input = quantize(m.next(P, w)); inputs.push(input);
@@ -98,15 +98,20 @@ export function solve(reg: Registry, setup: Setup, options: Partial<Options> = {
     }
     const b = w.bodies[0]!, to = goals.points[at]!.at, way = unit(sub(to, b.p));
     // Speed towards the next point counts, but no more than what is needed to get there and carry on.
-    const score = goals.progress(b.p, at) + o.look * Math.min(dot(b.v, way), 80) + 0.1 * Math.min(len(b.v), 80);
+    // Being too low for the next point is bad unless the present climb will make up for it.
+    const low = Math.max(0, to.y - 1.5 - b.p.y - (b.v.y > 0 ? (b.v.y * b.v.y) / 40 : 0));
+    const score = goals.progress(b.p, at) - 2 * low + o.look * Math.min(dot(b.v, way), 80) + 0.1 * Math.min(len(b.v), 80);
     open[Math.round(w.time / SLICE)]?.push({ w, from: x, inputs, at, seen, score });
   };
 
   const root: State = { w: copyWorld(s.w), from: null, inputs: [], at: 0, seen: 0, score: 0 };
-  open[0]!.push(root);
+  // A level may bring a run-up of its own ("hands"), for things that no step-by-step search would try, such as going in circles for a while.
+  const script = s.level.hands as Hands | undefined;
+  if (script) { const p = new Performer(script); extend(root, { seconds: script.steps.reduce((t, x) => t + (x.for ?? 0), 0), next: (Q, w) => p.next(Q, w) }); } else open[0]!.push(root);
   let far = 0;
   for (let i = 0; i < layers && i * SLICE < limit; i++) {
-    const kept = spread(open[i]!, o.keep);
+    // Part of the places is reserved for runs that touch something: the far ones in the air may all be falling.
+    const flying = spread(open[i]!, Math.ceil(o.keep * 0.6)), taken = new Set(flying), kept = [...flying, ...spread(open[i]!.filter((x) => !taken.has(x) && (x.w.bodies[0]!.standing || x.w.bodies[0]!.contacts > 0)), o.keep - flying.length)];
     open[i] = [];
     if (kept[0] && i % 8 === 0) { far = kept[0].at; o.log?.(`${(i * SLICE).toFixed(1)} s: point ${far} of ${goals.points.length - 1}, ${kept.length} runs, ${flatLen(kept[0].w.bodies[0]!.v).toFixed(1)} m/s at ${Object.values(kept[0].w.bodies[0]!.p).map((v) => v.toFixed(0)).join(' ')}`); }
     for (const x of kept) for (let k = 0; k < (i === 0 ? o.keep * o.tries : o.tries); k++) extend(x);

@@ -1,0 +1,8 @@
+{"id":"puzzle-up-and-along","name":"Up and along","mode":"puzzle","about":"First over the wall, then along the other one.","stack":[{"id":"base-tf2","strength":1}],"floor":-13,"route":[[0,1,0,4],[0,8,-34.5,3.5]],"spawn":{"at":[0,0.01,0],"yaw":0},"puzzle":{"chapter":"3 · Put two together","slots":2,"blocks":["rocket-jump-tf2","wallrun-momentum","coil-mirrors-edge","roll-odyssey"],"tip":"Speed from a blast is speed for the wall."},"solution":[{"id":"base-tf2","strength":1},{"id":"rocket-jump-tf2","strength":1},{"id":"wallrun-momentum","strength":1}],"limit":40,"pieces":[
+{"at":[0,-0.5,0],"size":[8,1,12],"color":"#7d8aa3"},
+{"at":[3.6,13,-24],"size":[1,16,30],"color":"#4c566b","tags":["wall"]},
+{"at":[0,-0.5,-11],"size":[14,15,1],"color":"#4c566b","tags":["wall"]},
+{"at":[0,16,-11],"size":[14,4,1],"color":"#4c566b","tags":["wall"]},
+{"at":[0,6.5,-34.5],"size":[7,1,9],"color":"#6db58a"},
+{"at":[0,9.5,-36],"size":[7,5,3],"kind":"goal"}
+]}

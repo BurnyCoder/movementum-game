@@ -10,6 +10,8 @@ export const surfRamp = (x, ridge, z, length, more = {}, w = 11, h = 9) => ({ sh
 export const slope = (x, from, z, w, l, drop, more = {}) => { const a = Math.atan2(drop, l), len = Math.hypot(drop, l); return { at: [r(x), r(from - drop / 2 - Math.cos(a) * 0.5), r(z - l / 2 - Math.sin(a) * 0.5)], size: [w, 1, r(len)], pitch: r((-a * 180) / Math.PI), ...more }; };
 export const sign = (text, x, y, z) => ({ at: [r(x), r(y), r(z)], size: [0.2, 0.2, 0.2], zone: true, label: text });
 export const tell = (hint, x, bottom, z, w, h, l, more = {}) => ({ zone: true, color: '#3b4a6b', at: [r(x), r(bottom + h / 2), r(z)], size: [w, h, l], hint, ...more });
+/** A thin red field: touching it counts as a fall. */
+export const laser = { zone: true, color: '#ff4d6d', tags: ['deadly'], rules: [{ form: 'memory', when: 'enter', name: 'lost', add: 1, then: ['x:void'] }] };
 export const row = (n, f) => Array.from({ length: n }, (_, i) => f(i)).flat();
 
 /** Tricks at their original strength. */
@@ -20,7 +22,8 @@ export const on = (...ids) => ids.map((id) => ({ id, strength: 1 }));
  */
 export class Path {
   pieces = []; route = [];
-  constructor(x = 0, y = 0, z = 0, heading = 0) { Object.assign(this, { x, y, z, heading }); }
+  /** The path starts under the player; "back" metres of the first floor may lie behind. */
+  constructor(x = 0, y = 0, z = 0, heading = 0, back = 0) { Object.assign(this, { x, y, z, heading, start: [x, y, z, heading] }); this.go(-back); }
   get dir() { const a = (this.heading * Math.PI) / 180; return [-Math.sin(a), -Math.cos(a)]; }
   /** A place some metres ahead and to the right. */
   ahead(forward, right = 0) { const [dx, dz] = this.dir; return [r(this.x + dx * forward - dz * right), r(this.z + dz * forward + dx * right)]; }
