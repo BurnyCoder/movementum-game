@@ -3,6 +3,7 @@ import { finished, levels, mode, openCard, panel, play, reg, game } from './stor
 import { Card } from './Card';
 import { Finish, Hud, LivePanel, TopBar } from './Hud';
 import { Catalogue, SettingsPanel, StackPanel } from './Panels';
+import { FamilyPanel } from './Family';
 import type { LevelData } from '../rows/schema';
 import type { Chosen } from '../rows/registry';
 
@@ -36,7 +37,7 @@ export function App() {
   return (
     <>
       <Hud /><TopBar />
-      {openCard.value ? <Card key={openCard.value} id={openCard.value} /> : panel.value === 'stack' ? <StackPanel /> : panel.value === 'catalogue' ? <Catalogue /> : panel.value === 'settings' ? <SettingsPanel /> : panel.value === 'live' ? <LivePanel /> : null}
+      {openCard.value ? <Card key={openCard.value} id={openCard.value} /> : panel.value === 'stack' ? <StackPanel /> : panel.value === 'catalogue' ? <Catalogue /> : panel.value === 'settings' ? <SettingsPanel /> : panel.value === 'live' ? <LivePanel /> : panel.value === 'family' ? <FamilyPanel /> : null}
       {finished.value && <Finish />}
     </>
   );

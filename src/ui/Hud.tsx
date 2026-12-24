@@ -27,7 +27,7 @@ export function Hud() {
       {s.w.runaway && <div class="hint">Runaway: speed reached the limit of the number range. Lower a strength or press R.</div>}
       {settings.value.keys && <div class="keys" aria-hidden="true">{SHOWN.map(([k, t]) => <i key={k} class={down(k) ? 'down' : ''}>{t}</i>)}<i class={`wide ${down('jump') ? 'down' : ''}`}>jump</i></div>}
       <div class="on-list">{chosen.value.map((c) => <span class="pill" key={c.id}>{(c.own ?? reg.block(c.id)).name}{c.strength !== 1 && ` ×${c.strength.toFixed(2)}`}</span>)}</div>
-      {!active && !finished.value && <div class="start-hint"><b>Click to play</b><br /><span class="dim fine"><kbd>Tab</kbd> stack &nbsp; <kbd>B</kbd> add a glitch &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>Esc</kbd> free the mouse</span></div>}
+      {!active && !finished.value && <div class="start-hint"><b>Click to play</b><br /><span class="dim fine"><kbd>Tab</kbd> stack &nbsp; <kbd>B</kbd> add a glitch &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>Z</kbd> hold to rewind &nbsp; <kbd>Esc</kbd> free the mouse</span></div>}
     </div>
   );
 }

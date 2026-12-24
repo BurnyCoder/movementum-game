@@ -5,8 +5,8 @@ import './ui/style.css';
 import { Scene } from './render/scene';
 import { Sound } from './render/sound';
 import { Controls } from './game/input';
-import { beat, chosen, finished, game, hint, mode, openCard, panel, restart, say, setStack, settings } from './ui/store';
-import { giveStart } from './modes/lab';
+import { beat, chosen, finished, game, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, type Mode } from './ui/store';
+import { giveStart, openLab } from './modes/lab';
 import { flatLen, len } from './sim/vec';
 import { bodyOf } from './rows/compile';
 import type { Input, World } from './sim/types';
@@ -28,13 +28,16 @@ controls.onCommand = (code) => {
   else if (code === 'KeyB') toggle('catalogue');
   else if (code === 'KeyG') toggle('live');
   else if (code === 'KeyR') { restart(); if (mode.value === 'lab') giveStart(); }
-  else if (code === 'KeyZ') { s.back(1.5); say('Back 1.5 s'); }
+  else if (code === 'KeyZ') rewinding = true;
   else if (code === 'KeyP') { s.paused = !s.paused; say(s.paused ? 'Paused' : 'Running'); }
   else if (code === 'BracketLeft') { s.speed = Math.max(0.1, s.speed / 2); say(`Time ×${s.speed}`); }
   else if (code === 'BracketRight') { s.speed = Math.min(4, s.speed * 2); say(`Time ×${s.speed}`); }
   else if (code === 'Digit1') { s.save(); say('Place saved. Press 2 to return.'); }
   else if (code === 'Digit2') { s.load(); }
 };
+/** Hold Z to run time backwards; let go to play on from there. */
+let rewinding = false;
+window.addEventListener('keyup', (e) => { if (e.code === 'KeyZ') rewinding = false; });
 window.addEventListener('keydown', (e) => { if (e.code === 'Tab' && mode.value !== 'home' && !(e.target as HTMLElement).closest?.('.side')) e.preventDefault(); });
 
 /** Things that happen because of simulation events: hints, blocks given by the level, sounds, sparks, falling out of the world, the end of a run. */
@@ -85,7 +88,8 @@ function frame(now: number): void {
   controls.sensitivity = settings.value.sensitivity;
   s.onTick = afterTick;
   const idle = !controls.active && !game.demo && panel.value === 'none' && !openCard.value;
-  const blend = idle ? 1 : s.frame(seconds, read);
+  if (rewinding && !idle) s.back(seconds * 1.5);
+  const blend = idle || rewinding ? 1 : s.frame(seconds, read);
   settle();
   const g = game.session!, b = g.w.bodies[0]!, data = bodyOf(g.stack), camera = settings.value.camera === 'auto' ? (data.camera ?? 'first person') : settings.value.camera, speed = flatLen(b.v);
   const fov = settings.value.fov + (settings.value.speedFov ? Math.min(25, speed * 0.35) : 0);
@@ -95,7 +99,21 @@ function frame(now: number): void {
   sound.set(settings.value.sound, idle || g.paused ? 0 : len(b.v));
   if (now - lastBeat > 80) { lastBeat = now; beat.value++; }
 }
+/** Links open the game exactly as somebody else had it. */
+async function openLink(): Promise<void> {
+  try {
+    const s = await readLink(location.hash);
+    if (!s) return;
+    const id = typeof s.level === 'string' ? s.level : null;
+    if (id?.startsWith('room-')) { openLab(id.slice(5)); setStack(s.stack); restart(); giveStart(); return; }
+    const l = id === null ? (s.level as Exclude<typeof s.level, string>) : reg.level(id);
+    if (!l) throw new Error(`This version has no level "${id}"`);
+    play(l, s.stack, s.body, (['speedrun', 'puzzle'].includes(String(l.mode)) ? l.mode : 'sandbox') as Mode);
+  } catch (e) { say((e as Error).message); console.error(e); }
+}
+window.addEventListener('hashchange', () => void openLink());
 scene.resize();
 requestAnimationFrame(frame);
+void openLink();
 // For checks in the browser console and automated play tests.
 Object.assign(window, { movementum: { game, chosen, controls, restart } });

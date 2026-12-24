@@ -1,12 +1,13 @@
 /** All rows, bodies and levels, looked up by id. The loaders differ (browser bundle or Node files); this part is shared. */
 import type { Block, BodyData, ControlsData, LevelData, PieceData } from './schema';
 import type { Stack, StackBlock } from './compile';
+import { morph } from './morph';
 
 export interface PieceKind extends Partial<PieceData> { id: string; name: string; plain: string }
 export interface Data { blocks: Block[]; bodies: BodyData[]; levels: LevelData[]; kinds: PieceKind[] }
 
-/** A block switched on by the player: which one, how strong, and which sliders were changed. */
-export interface Chosen { id: string; strength: number; edits?: Record<string, unknown>; own?: Block }
+/** A block switched on by the player: which one, how strong, which sliders were changed, and how far it is morphed into another block. */
+export interface Chosen { id: string; strength: number; edits?: Record<string, unknown>; own?: Block; morph?: { to: string; t: number } }
 
 export class Registry {
   private byId = new Map<string, Block>();
@@ -20,8 +21,17 @@ export class Registry {
   body(id: string): BodyData { return this.data.bodies.find((b) => b.id === id) ?? this.data.bodies[0]!; }
   level(id: string): LevelData | undefined { return this.data.levels.find((l) => l.id === id); }
 
-  /** The rows of a chosen block with the player's slider changes applied. Changes are keyed "rule.slider" or "controls.slider" and so on. */
+  /** Home-made blocks join the catalogue under their own id. */
+  add(b: Block): void { this.remove(b.id); this.byId.set(b.id, b); this.data.blocks.push(b); }
+  remove(id: string): void { this.byId.delete(id); this.data.blocks = this.data.blocks.filter((b) => b.id !== id); }
+
+  /** The rows of a chosen block with the player's slider changes and morph applied. */
   resolve(c: Chosen): Block {
+    const b = this.edited(c);
+    return c.morph && c.morph.t > 0 && this.has(c.morph.to) ? morph(b, this.block(c.morph.to), c.morph.t) : b;
+  }
+  /** Changes are keyed "rule.slider" or "controls.slider" and so on. */
+  edited(c: Chosen): Block {
     const b = structuredClone(c.own ?? this.block(c.id));
     for (const [path, v] of Object.entries(c.edits ?? {})) {
       const [head, ...rest] = path.split('.');

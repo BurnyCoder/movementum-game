@@ -2,7 +2,11 @@
 import { computed, signal } from '@preact/signals';
 import type { Chosen } from '../rows/registry';
 import { registry } from '../rows/load';
-import type { LevelData } from '../rows/schema';
+import type { Block, LevelData } from '../rows/schema';
+import type { FormId } from '../forms/vocabulary';
+import { isOwn } from '../rows/own';
+import { checkBlock } from '../rows/schema';
+import { pack, unpack, type Shared } from '../rows/share';
 import { Session } from '../game/session';
 import type { Scene } from '../render/scene';
 import type { Controls } from '../game/input';
@@ -11,8 +15,10 @@ import type { Performer } from '../hands/perform';
 
 export type Mode = 'home' | 'first run' | 'sandbox' | 'speedrun' | 'puzzle' | 'lab';
 export const mode = signal<Mode>('home');
-export const panel = signal<'none' | 'stack' | 'catalogue' | 'settings' | 'levels' | 'live'>('none');
+export const panel = signal<'none' | 'stack' | 'catalogue' | 'settings' | 'levels' | 'live' | 'family'>('none');
 export const openCard = signal<string | null>(null);
+/** Which form (and tag) the family view shows. */
+export const familyOf = signal<{ form: FormId; tag: string } | null>(null);
 export const chosen = signal<Chosen[]>([{ id: 'base', strength: 1 }]);
 export const body = signal('person');
 export const level = signal<LevelData | null>(null);
@@ -30,6 +36,8 @@ export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]): void
 /** Objects that live outside the interface: the running session, the 3D view, the input reader and a demo that may be playing. */
 export const game: { session: Session | null; scene: Scene | null; controls: Controls | null; run: Run | null; demo: Performer | null; demoEnds: number } = { session: null, scene: null, controls: null, run: null, demo: null, demoEnds: 0 };
 export const reg = registry;
+/** Goes up when home-made blocks change, so that lists refresh. */
+export const ownCount = signal(0);
 export const levels = computed(() => reg.data.levels);
 
 const unitFactor = { 'u/s': 40, 'm/s': 1, 'km/h': 3.6 };
@@ -75,4 +83,29 @@ export function moveBlock(id: string, by: number): void {
   const l = [...chosen.value], i = l.findIndex((c) => c.id === id), j = i + by;
   if (i < 0 || j < 0 || j >= l.length) return;
   [l[i], l[j]] = [l[j]!, l[i]!]; setStack(l);
+}
+
+/** Home-made blocks live in this browser until you share a link. */
+const OWN = 'movementum-blocks';
+const ownBlocks = (): Block[] => reg.data.blocks.filter((b) => isOwn(b.id));
+export function keepBlock(b: Block): void { reg.add(b); localStorage.setItem(OWN, JSON.stringify(ownBlocks())); ownCount.value++; }
+export function forgetBlock(id: string): void { removeBlock(id); reg.remove(id); localStorage.setItem(OWN, JSON.stringify(ownBlocks())); ownCount.value++; openCard.value = null; }
+for (const b of JSON.parse(localStorage.getItem(OWN) ?? '[]') as Block[]) if (checkBlock(b).length === 0) reg.add(b);
+
+/** A link to exactly this situation. Home-made blocks and levels travel inside it. */
+export async function shareLink(): Promise<string> {
+  const l = level.value!, known = reg.level(l.id) !== undefined || l.id.startsWith('room-');
+  const text = await pack({ v: 1, level: known ? l.id : l, body: body.value, stack: chosen.value.map((c) => (isOwn(c.id) ? { ...c, own: reg.block(c.id) } : c)) });
+  return `${location.origin}${location.pathname}#s=${text}`;
+}
+/** Open a link. Blocks that came with it join your own ones. */
+export async function readLink(hash: string): Promise<Shared | null> {
+  const m = /^#s=([\w-]+)$/.exec(hash);
+  if (!m) return null;
+  const s = await unpack(m[1]!);
+  for (const c of s.stack) {
+    if (c.own) { if (!isOwn(c.id)) c.id = `my-${c.id}`; keepBlock({ ...c.own, id: c.id }); delete c.own; }
+    if (!reg.has(c.id)) throw new Error(`This version has no block "${c.id}"`);
+  }
+  return s;
 }
