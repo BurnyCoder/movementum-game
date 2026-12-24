@@ -7,7 +7,7 @@
 import type { LevelData, PieceData } from '../src/rows/schema';
 
 /** Length of one part, and how many parts lie on each side of the start. */
-const PART = 60, PARTS = 20, FAR = 40000;
+const PART = 60, PARTS = 10, FAR = 40000;
 const HALF = 12, INNER = 4, LANE = (HALF + INNER) / 2, WIDE = HALF - INNER;
 
 /** A slope of the left lane, given by the heights of its two ends. */
