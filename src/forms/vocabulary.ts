@@ -164,11 +164,11 @@ export const FORMS: Record<FormId, FormInfo> = {
   blast: {
     title: 'Blast',
     plain: 'An explosion or hit that pushes away from a point.',
-    formula: 'push = direction x min(largest, strength(distance) x push per point x size factor) x after',
+    formula: 'push = direction x min(largest, damage(distance) x push per point x size factor) x after',
     slot: 'blast',
     sliders: {
-      strength: num('any', 0, 0, 500, 'Damage points at the centre.'),
-      falloff: list('Share of the strength over distance, as points of a curve from 0 to 1 of the reach.'),
+      damage: num('any', 0, 0, 500, 'Damage points at the centre.'),
+      falloff: list('Share of the damage over distance, as points of a curve from 0 to 1 of the reach.'),
       reach: num('length', 0, 0, 20, 'How far it reaches.'),
       measuredTo: pick(['nearest of feet and centre', 'centre', 'feet'], 'Which point of you the distance is measured to.'),
       aimOffset: num('length', 0, -1, 1, 'The push is aimed this far above your centre.'),
@@ -335,6 +335,7 @@ export const READINGS: Record<string, { dim: Dimension; help: string }> = {
   'lost speed': { dim: 'speed', help: 'speed taken away by the last hit' },
   'real speed': { dim: 'speed', help: 'distance really moved in the last tick, per second' },
   'speed before': { dim: 'speed', help: 'total speed at the start of the tick' },
+  'flat speed before': { dim: 'speed', help: 'flat speed at the start of the tick' },
   'giver speed': { dim: 'speed', help: 'speed of the thing you stand on or touch' },
   'gravity': { dim: 'accel', help: 'strength of gravity here' },
   'dt': { dim: 'time', help: 'length of this step' },

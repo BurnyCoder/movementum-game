@@ -14,7 +14,7 @@ import { mul, sub, unit, vec, ZERO, type Vec } from '../sim/vec';
 import { shapesOf } from './shapes';
 import type { BodyData, ControlsData, LevelData, PieceData, RuleData, ThingData, Units, Value } from './schema';
 
-export interface StackBlock { strength?: number; units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number }
+export interface StackBlock { strength?: number; units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number; replaces?: Record<string, number> }
 export interface Stack { body: BodyData; controls: ControlsData; blocks: StackBlock[]; rate?: number }
 
 /** Longest look into the past any formula asked for, collected while compiling. */
@@ -132,7 +132,9 @@ export function compile(stack: Stack, level: LevelData): Program {
   stack.blocks.forEach((b, i) => {
     const u = b.units ?? {}, k = b.strength ?? 1, names: Record<string, number> = {};
     for (const [name, t] of Object.entries(b.things ?? {})) { names[name] = things.length; things.push(compileThing(t, `${i}.${name}`, u, k)); }
-    b.rules.forEach((r, j) => rules.push(compileRule(r, rules.length, `${i}.${j}`, u, k, names)));
+    // Other blocks may turn this block's rules down by tag; the effect fades with their strength.
+    const factor = (r: RuleData): number => stack.blocks.reduce((f, o, j) => (j === i || !o.replaces ? f : f * (1 + ((o.replaces[String(r.tag ?? r.form)] ?? 1) - 1) * Math.min(1, o.strength ?? 1))), k);
+    b.rules.forEach((r, j) => rules.push(compileRule(r, rules.length, `${i}.${j}`, u, factor(r), names)));
     if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; units = { ...units, ...u }; }
     if (b.body && k > 0) { body = { ...body, ...b.body }; units = { ...units, ...u }; }
   });

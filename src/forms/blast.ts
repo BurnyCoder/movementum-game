@@ -1,5 +1,5 @@
 /**
- * Blast: a push away from a point. push = direction x min(largest, strength(distance) x push per point x size factor) x after.
+ * Blast: a push away from a point. push = direction x min(largest, damage(distance) x push per point x size factor) x after.
  * The order of limit and factors follows Team Fortress 2's published code (research/reports/explosives.md).
  */
 import { add, len, mad, mul, sub, unit, UP, vec } from '../sim/vec';
@@ -13,7 +13,7 @@ export function blast(c: Ctx, r: Rule, k: number): void {
   const toCentre = len(sub(centre, from)), toFeet = len(sub(b.p, from)), reach = n.reach!(c);
   const distance = b.blastDistance = r.s.measuredTo === 'centre' ? toCentre : r.s.measuredTo === 'feet' ? toFeet : Math.min(toCentre, toFeet);
   if (reach > 0 && distance > reach) return;
-  const strength = n.strength!(c) * (r.falloff ? r.falloff(c) : 1);
+  const strength = n.damage!(c) * (r.falloff ? r.falloff(c) : 1);
   const size = n.sizePower!(c) === 0 ? 1 : pow(b.full / b.height, n.sizePower!(c));
   const push = Math.min(n.largest!(c), Math.max(n.smallest!(c), strength * n.perPoint!(c) * size)) * n.after!(c);
   let dv = mul(unit(sub(add(centre, vec(0, n.aimOffset!(c), 0)), from)), tame(push) * k);

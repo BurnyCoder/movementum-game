@@ -92,3 +92,10 @@ describe('stuck, blasts and memory', () => {
     expect(w.bodies[0]!.stuck).toBe(true); expect(w.bodies[0]!.p.y).toBeCloseTo(0.001, 6); expect(w.bodies[0]!.v.y / U).toBeCloseTo(1250, 6);
   });
 });
+
+describe('the slider list', () => {
+  it('has no form slider that shadows a shared card setting', async () => {
+    const { CARD, FORMS } = await import('../src/forms/vocabulary');
+    for (const [id, f] of Object.entries(FORMS)) for (const s of Object.keys(f.sliders)) expect(CARD[s], `${id}.${s}`).toBeUndefined();
+  });
+});

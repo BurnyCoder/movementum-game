@@ -10,6 +10,7 @@ import { num } from '../rows/compile';
 import type { Units, Value } from '../rows/schema';
 import { wrapAngle } from '../sim/dmath';
 import { context, step } from '../sim/schedule';
+import { quantize } from '../sim/replay';
 import { copyWorld } from '../sim/snapshot';
 import type { Input, World } from '../sim/types';
 import { flatLen, len } from '../sim/vec';
@@ -31,6 +32,9 @@ export class Performer {
   private at = 0; private since = 0; private ticks = 0; private views = new Map<HandStep, (c: Ctx) => number>();
   constructor(private hands: Hands, private units: Units = {}) {}
   private holds(text: string, c: Ctx): boolean { return /[<>=]/.test(text) ? parse(text, { reading, history }, this.units)(c) !== 0 : fact(text)(c); }
+
+  /** Decide and play one tick. */
+  run(P: Program, w: World): Input { const i = quantize(this.next(P, w)); step(P, w, i); return i; }
 
   next(P: Program, w: World): Input {
     const c = context(P, w, w.bodies[0]!), b = c.b;

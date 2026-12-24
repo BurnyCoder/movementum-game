@@ -3,6 +3,7 @@ import { CARD, EVENTS, EVENT_PREFIXES, FORMS, FORM_IDS, KEYS, SLOTS, type FormId
 import { parse, UNITS, type Reader } from '../forms/formula';
 import { direction, fact, history, isEvent, reading, type DirData } from '../forms/readings';
 import type { Ctx } from '../forms/context';
+import type { Hands } from '../hands/perform';
 
 export type Value = number | string;
 /** One rule: a form, the shared card settings, and that form's sliders. Every other key must exist in the vocabulary. */
@@ -21,8 +22,17 @@ export interface Block {
   /** Other blocks this one expects, such as a body or a world piece, for the lab room and the "inactive" hint. */
   needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string;
   units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number;
-  /** What the bot does to perform it, and what must come out. */
-  demo?: Record<string, unknown>;
+  /** Factor on rules of other blocks, by tag: { "air cap": 0 } switches them off. Fades with this block's strength. */
+  replaces?: Record<string, number>;
+  /** What the hands do to perform it, and what must come out. */
+  demo?: Demo;
+}
+/** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
+export interface Demo {
+  on?: string; with?: string[]; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
+  start?: { speed?: Value; up?: Value; yaw?: number; at?: [number, number, number]; face?: number }; seconds: number; hands: Hands;
+  read?: string; take?: 'end' | 'most' | 'least'; expect?: [number | null, number | null];
+  control?: { rule?: number; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
 }
 
 export type Shape = 'box' | 'wedge' | 'roof' | 'loop' | 'halfpipe' | 'tube' | 'stairs' | 'curve' | 'rail';

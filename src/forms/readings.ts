@@ -26,6 +26,7 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'lost speed': (c) => c.b.lost,
   'real speed': (c) => c.b.moved,
   'speed before': (c) => len(c.b.v0),
+  'flat speed before': (c) => flatLen(c.b.v0),
   'giver speed': (c) => len(giverVelocity(c, 'ground')) || len(giverVelocity(c, 'touched')),
   'gravity': (c) => c.b.mem['gravity'] ?? 9.81,
   'dt': (c) => c.dt,
