@@ -45,6 +45,8 @@ All sliders are listed in [src/forms/vocabulary.ts](src/forms/vocabulary.ts). Ho
 
 WASD move, mouse looks, Space jumps, C crouches, Shift sprints, left mouse button fires. **Tab** your tricks, **B** catalogue, **G** graphs, **H** glitch finder, **N** build, **R** restart, **Z** rewind, **P** pause, **[** and **]** slower and faster time, **1** save a place, **2** return to it.
 
+**Training aids** (in Settings) work for every mix of tricks, because the game copies itself and plays a moment ahead: which way to look for the most speed, where you will land, bars for charge and fuses, and how early or late you jumped. **Famous glitches** on the menu opens a practice room for each of 43 games.
+
 ## Run it yourself
 
 You need [Node.js](https://nodejs.org/) 24 and Git.
@@ -55,7 +57,10 @@ cd movementum-game
 npm ci
 npm run dev        # open the printed address
 npm run check      # style, name check, tests and build
+npx playwright install && npm run test:browser   # the same runs in three browser engines
 ```
+
+Every run that ships with the game must end in the same state, down to the last bit, in Chromium, Firefox and WebKit. Try your own browser on [this page](https://burnycoder.github.io/movementum-game/check.html).
 
 Test one trick from the command line: `npx tsx tools/try.ts essentials back-hop --trace`.
 
