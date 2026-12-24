@@ -137,7 +137,8 @@ function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motio
 /** A clock rule may set the tick rate like the block itself does. It must be a plain number, because the rate cannot change during a run. */
 const fixedRate = (b: StackBlock): number | undefined => ((b.strength ?? 1) > 0 ? b.rules.map((r) => (r.form === 'clock' && r.rate !== undefined && r.rate !== null ? plain(r.rate as Value, b.units ?? {}, 120) : undefined)).findLast((x) => x !== undefined) : undefined);
 
-export function compile(stack: Stack, level: LevelData): Program {
+/** "like" is a program of the same level: its solids are used again, which saves most of the work. Do not run both side by side, moving solids are shared. */
+export function compile(stack: Stack, level: LevelData, like?: Program): Program {
   longest = 0;
   const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => fixedRate(b) ?? b.rate ?? r, stack.rate) ?? 120);
   const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules], zoned: number[] = [];
@@ -154,10 +155,14 @@ export function compile(stack: Stack, level: LevelData): Program {
     if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; units = { ...units, ...u }; }
     if (b.body && k > 0) { body = { ...body, ...b.body }; units = { ...units, ...u }; }
   });
-  const grid = new SolidGrid(), solids: Solid[] = [], pieces: Piece[] = [];
+  const grid = like?.grid ?? new SolidGrid(), solids: Solid[] = like?.solids ?? [], pieces: Piece[] = like?.pieces ?? [];
   let movers = 0, loose = 0;
   level.pieces.forEach((d, i) => {
-    const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false;
+    const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false, rad = PI / 180;
+    if (isZone) zoned.push(i);
+    if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
+    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
+    if (like) return;
     const flow = d.flow ? mul(unit(vec(...turned({ vec: d.flow.dir }, ((d.yaw ?? 0) * PI) / 180).vec)), plain(d.flow.speed, u, 0)) : undefined;
     const shapes = shapesOf(isLoose ? { ...d, at: [0, (d.size?.[1] ?? 1) / 2, 0], yaw: 0 } : d);
     const brushes: Solid[] = shapes.map((s, j) => {
@@ -165,18 +170,14 @@ export function compile(stack: Stack, level: LevelData): Program {
       return { ...brush, offset: ZERO, velocity: flow ?? ZERO, tags: d.tags ?? [], friction: d.friction ?? 1, piece: i, oneSided: d.oneSided ?? false };
     });
     if (!isZone) { solids.push(...brushes); for (const s of brushes) grid.add(s, moves || isLoose); }
-    if (isZone) zoned.push(i);
-    if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
-    const rad = PI / 180;
     pieces.push({
       tags: d.tags ?? [], solids: isZone ? [] : brushes, zone: isZone ? brushes : [], exit: d.exit ? { at: vec(...d.exit.at), yaw: (d.exit.yaw ?? 0) * rad } : null,
       mover: moves ? movers++ : -1, loose: isLoose ? loose : -1, motion: moves ? motionOf(d.motion!, dt) : null, path: d.shape === 'rail' && d.path ? d.path.map((p) => vec(p[0] + d.at[0], p[1] + d.at[1], p[2] + d.at[2])) : null,
       look: { flow, yaw: (d.yaw ?? 0) * rad, pitch: (d.pitch ?? 0) * rad, exitPitch: (d.exit?.pitch ?? 0) * rad },
     });
-    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
   });
   return {
-    dt, controls: { ...compileControls(controls, units), times }, sets: sets.map((r) => new RuleSet(r)), things, pieces, zoned, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
+    dt, controls: { ...compileControls(controls, units), times }, sets: sets.map((r) => new RuleSet(r)), things, pieces, moving: pieces.filter((p) => p.mover >= 0 || p.loose >= 0), zoned, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
     memory: Math.ceil(longest / dt), floorY: level.floor ?? -100, wind: level.wind ? vec(...level.wind) : ZERO,
   };
 }

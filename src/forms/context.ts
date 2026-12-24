@@ -71,7 +71,7 @@ export interface Program {
   controls: Controls;
   sets: RuleSet[];
   things: Thing[];
-  pieces: Piece[]; /** Numbers of the pieces that are zones. */ zoned: number[];
+  pieces: Piece[]; /** Pieces with a motion of their own, and loose things. */ moving: Piece[]; /** Numbers of the pieces that are zones. */ zoned: number[];
   solids: Solid[]; grid: SolidGrid;
   signed: boolean; lock: boolean;
   /** Longest look into the past that any rule needs, in ticks. */

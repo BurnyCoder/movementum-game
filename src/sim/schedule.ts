@@ -32,17 +32,16 @@ export function step(P: Program, w: World, input: Input): void {
   const player = w.bodies[0]!, c0 = context(P, w, player);
   const clock = settings(c0, 'clock');
   w.pieceTime += P.dt * clock.n.world!;
-  if (w.movers.length) P.pieces.forEach((piece) => {
-    if (piece.mover < 0 || !piece.motion) return;
-    const m = piece.motion(w.pieceTime), slow = clock.n.world!;
-    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, slow) };
-  });
+  for (const piece of P.moving) if (piece.motion) {
+    const m = piece.motion(w.pieceTime);
+    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, clock.n.world!) };
+  }
   syncSolids(P, w);
   moveThings(P, w, P.dt * clock.n.world!);
   // Blasts set off from here on (an oldest sticky that has to go, for example) wait for the next tick, so that every body feels them once.
   const due = (w.due = w.blasts.length);
   for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
-  syncSolids(P, w);
+  if (w.bodies.length > 1) syncSolids(P, w); // loose things have moved just now
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
   const seen = player.keys;
   player.keys = input.keys; // so that a key can hold the time and let it go again
@@ -62,8 +61,7 @@ export function context(P: Program, w: World, b: Body): Ctx {
 
 /** Solids of movers and loose things follow their state. */
 export function syncSolids(P: Program, w: World): void {
-  if (w.movers.length === 0 && w.bodies.length === 1) return;
-  for (const piece of P.pieces) {
+  for (const piece of P.moving) {
     if (piece.mover >= 0) for (const s of [...piece.solids, ...piece.zone]) { s.offset = w.movers[piece.mover]!.offset; s.velocity = add(w.movers[piece.mover]!.velocity, (piece.look.flow as typeof ZERO | undefined) ?? ZERO); }
     if (piece.loose >= 0) { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = b.v; } }
   }
