@@ -30,6 +30,7 @@ describe('around the levels', () => {
     const b = stored('course-hop')!, r = readReplay(JSON.stringify(b.replay)), run = new Rerun(reg, r);
     while (run.step()) { /* to the end */ }
     expect(run.same()).toBe(true);
+    expect(() => readReplay(JSON.stringify({ ...b.replay, track: 'zzzzzzzzzz,0,0,0' }))).toThrow('too long');
     for (const bad of ['{}', '[]', 'null', '{"level":"course-hop","body":"person","stack":[],"track":"","commands":[[1,"fly"]],"hash":1}', '{"level":"course-hop","body":"person","stack":[{"id":5}],"track":"","commands":[],"hash":1}']) expect(() => readReplay(bad), bad).toThrow();
   });
 });

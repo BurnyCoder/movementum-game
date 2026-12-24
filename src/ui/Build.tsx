@@ -1,7 +1,7 @@
 /** The map editor: pick a part, put it where you point, then change its size, place, angle and motion while the world is on hold. */
 import { useState } from 'preact/hooks';
 import { body, chosen, editLevel, game, level, mode, panel, picked, play, reg, say } from './store';
-import { change, copyMap, duplicate, emptyMap, forgetMap, isOwnMap, move, partsOf, place, remove, sizeOf, type Part } from '../modes/editor';
+import { change, copyMap, duplicate, emptyMap, forgetMap, isOwnMap, keepMap, move, partsOf, place, remove, sizeOf, type Part } from '../modes/editor';
 import { mad, vec, UP, type Vec } from '../sim/vec';
 import { forwardOf } from '../forms/readings';
 import type { LevelData, PieceData } from '../rows/schema';
@@ -55,7 +55,7 @@ export function BuildPanel() {
       <input type="search" placeholder="Search parts" value={text} onInput={(e) => setText(e.currentTarget.value)} />
       <div class="parts">{found.map((p) => <button key={p.id} title={p.plain} onClick={() => put(p)}>{p.name}</button>)}</div>
       <div class="row wrap"><button class="small" onClick={() => { const b = game.session!.w.bodies[0]!, at: Vec = b.p; editLevel({ ...l, spawn: { at: [at.x, at.y, at.z].map((v) => Number(v.toFixed(2))) as [number, number, number], yaw: Math.round((game.controls!.yaw * 180) / Math.PI) }, stack: chosen.value, body: body.value }); say('The map starts here, with the stack you have on'); }}>Start here</button>
-        <button class="small" onClick={() => start(emptyMap())}>New empty map</button>{own && <button class="small" onClick={() => start({ ...copyMap(l), name: `${l.name} 2` })}>Save as a copy</button>}
+        <button class="small" onClick={() => start(emptyMap())}>New empty map</button>{own && <button class="small" onClick={() => { const copy = { ...copyMap(l), name: `${l.name} 2` }; keepMap(copy); start(copy); say(`Saved as "${copy.name}"`); }}>Save as a copy</button>}
         <button class="small" onClick={() => void copyLink()}>Copy a link</button>{own && <button class="small quiet" onClick={() => { forgetMap(l.id); mode.value = 'home'; }}>Delete this map</button>}</div>
       <p class="fine dim">Add a checkpoint and a goal, and your map is timed.</p>
     </Side>

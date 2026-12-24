@@ -14,6 +14,21 @@ const empty = (pieces: PieceData[] = [], at: [number, number, number] = [0, 100,
 const rules = (...r: RuleData[]): StackBlock => ({ rules: r });
 const pullDown = (accel: number): RuleData => ({ form: 'pull', tag: 'gravity', slot: 'before move', measure: 'down', push: 'down', baseBelow: accel });
 
+describe('portals', () => {
+  it('let you out along their exit, whichever side you go in by, with the view turned as far as the speed', () => {
+    for (const side of [1, -1]) { // in going -z, and in going +z
+      const level: LevelData = { ...loadAll().expand(empty([{ kind: 'portal', at: [0, 100, -20 * side], size: [8, 8, 2], exit: { at: [500, 100, 0], yaw: 90 } }])) };
+      const { P, w } = make([rules()], level);
+      push(w, 0, 0, -400 * side);
+      const yaw = side === 1 ? 0 : Math.PI;
+      for (let i = 0; i < 400 && w.bodies[0]!.p.x < 400; i++) step(P, w, { keys: 0, yaw, pitch: 0 });
+      const b = w.bodies[0]!;
+      expect(b.p.x).toBeGreaterThan(400); expect(b.v.x).toBeCloseTo(-10, 6); expect(b.v.z).toBeCloseTo(0, 6); // yaw 90 looks along -x
+      expect(Math.cos(b.yaw - Math.PI / 2)).toBeCloseTo(1, 9);
+    }
+  });
+});
+
 describe('rails', () => {
   const rail = (path: [number, number, number][]): LevelData => empty([{ at: [0, 0, 0], shape: 'rail', path }], [0, path[0]![1], 0]);
   const stay: RuleData = { form: 'spring', target: 'path', result: 'position', letsGoAt: 1 };

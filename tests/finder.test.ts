@@ -24,6 +24,11 @@ describe('glitch finder', () => {
     for (let i = 0; i < 150; i++) g.step();
     expect(results(g)).toBe(results(f));
   });
+  it('knows what named pieces do', () => {
+    const wind: LevelData = { ...field, id: 'windy', pieces: [...field.pieces, { kind: 'thrust-zone', at: [0, 50, 0], size: [20000, 100, 20000] }] };
+    const fastest = (map: LevelData): number => Math.max(...new Finder(reg, map, 'person', start, { ...options, ceiling: 1e4 }, 1).filled.map((c) => c.result.held));
+    expect(fastest(wind)).toBeGreaterThan(2 * fastest(field));
+  });
   it('only changes the hands when nothing else is allowed', () => {
     const f = new Finder(reg, field, 'person', start, { ...options, sliders: false, mix: false }, 1);
     for (let i = 0; i < 60; i++) f.step();

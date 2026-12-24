@@ -61,6 +61,7 @@ function afterTick(w: World): void {
     if (e.name === 'boom') scene.burst(e.p, 60, 16);
     else if (e.name === 'land' && b.impact > 8) scene.burst(e.p, 12, 5);
     else if (e.name === 'x:void') { fallen = true; }
+    else if (e.name === 'place' && e.body === 0 && !game.rerun && !game.demo) controls.yaw = b.yaw; // a portal turned the body: the view turns with it
     const m = /^enter:#(\d+)$/.exec(e.name), p = m && pieces[Number(m[1])];
     if (!p) continue;
     if (p.tags?.includes('checkpoint')) s.save();
@@ -144,4 +145,4 @@ scene.resize();
 requestAnimationFrame(frame);
 void openLink();
 // For checks in the browser console and automated play tests.
-Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode, share: shareLink, edit: editBlock } });
+Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode, share: shareLink, edit: editBlock, ghost } });

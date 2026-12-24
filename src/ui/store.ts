@@ -149,8 +149,10 @@ for (const b of JSON.parse(localStorage.getItem(OWN) ?? '[]') as Block[]) if (ch
 
 /** A link to exactly this situation. Home-made blocks and levels travel inside it. */
 export async function shareLink(run?: Replay): Promise<string> {
+  // A run is shared with the stack it began with; what was changed on the way is in its commands.
+  const packed = (list: Chosen[]): Chosen[] => list.map((c) => (isOwn(c.id) ? { ...c, own: reg.block(c.id) } : c));
   const l = level.value!, known = reg.level(l.id) !== undefined || l.id.startsWith('room-');
-  const text = await pack({ v: 1, level: known ? l.id : l, body: body.value, stack: chosen.value.map((c) => (isOwn(c.id) ? { ...c, own: reg.block(c.id) } : c)), ...(run ? { run: JSON.stringify({ track: run.track, commands: run.commands, hash: run.hash, rules: run.rules, time: run.time }) } : {}) });
+  const text = await pack({ v: 1, level: known ? l.id : l, body: run?.body ?? body.value, stack: packed(run?.stack ?? chosen.value), ...(run ? { run: JSON.stringify({ track: run.track, commands: run.commands.map((c) => (c[1] === 'stack' ? [c[0], c[1], packed(c[2]), c[3]] : c)), hash: run.hash, rules: run.rules, time: run.time }) } : {}) });
   return `${location.origin}${location.pathname}#s=${text}`;
 }
 /** Open a link. Blocks that came with it join your own ones. */

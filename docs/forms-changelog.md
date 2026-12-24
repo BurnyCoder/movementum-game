@@ -69,6 +69,7 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 - A moving wall that had entered you by less than 1.2 mm was neither hit nor counted as stuck, so you could walk into it.
 - Bouncing between two close walls within one step counted as a corner and stopped you.
 - The event `catch` was listed but never raised; it is gone.
+- `place` with `to: exit` took the yaw of the entrance as its front, so walking into a portal that was not turned by hand sent you out backwards. The front is now the side you come from.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.

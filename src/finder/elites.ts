@@ -34,7 +34,9 @@ export class Finder {
   /** Cells that changed since the last look. */
   fresh = new Set<number>();
   private d: () => number; private pool: Block[];
-  constructor(private reg: Registry, private level: LevelData, private body: string, start: Chosen[], public options: Options, seed: number) {
+  private level: LevelData;
+  constructor(private reg: Registry, map: LevelData, private body: string, start: Chosen[], public options: Options, seed: number) {
+    this.level = reg.expand(map); // named pieces such as water or boosters get their rules here
     this.d = random(seed); this.pool = usable(reg, body);
     const t = this.task(start), keys = keysUsed(t.P, t.stack);
     for (let i = 0; i < 40; i++) this.offer({ chosen: start, plan: randomPlan(this.d, keys) });

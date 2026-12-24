@@ -73,13 +73,18 @@ const exitWay = (c: Ctx): Vec => { for (const i of c.b.inside) { const e = c.P.p
 /** The piece whose exit counts: the one the rule belongs to, or the first one you are in that has an exit. */
 const exitFrom = (c: Ctx, r: Rule): number => (r.piece >= 0 ? r.piece : c.b.inside.find((j) => c.P.pieces[j]!.exit) ?? -1);
 
-/** Go to the exit of the piece you are in. "turned" 1 maps speed into the entrance to speed out of the exit. */
+/**
+ * Go to the exit of the piece you are in. "turned" 1 maps speed into the entrance to speed out of the exit. The front of the entrance is the side
+ * you come from (or look from, when you stand still), because a zone can be entered from both sides.
+ */
 function through(c: Ctx, r: Rule): boolean {
   const b = c.b, piece = c.P.pieces[exitFrom(c, r)];
   if (!piece?.exit) return false;
   const e = piece.exit, t = Math.min(1, r.n.turned!(c));
   if (t > 0) {
-    const inYaw = Number(piece.look.yaw ?? 0), inN = forwardOf(inYaw, Number(piece.look.pitch ?? 0)), outN = forwardOf(e.yaw, Number(piece.look.exitPitch ?? 0));
+    const own = Number(piece.look.yaw ?? 0), tilt = Number(piece.look.pitch ?? 0), front = forwardOf(own, tilt), going = dot(b.v, front);
+    const back = going > 0 || (going === 0 && dot(forwardOf(b.yaw, b.pitch), front) > 0);
+    const inYaw = back ? own + Math.PI : own, inN = forwardOf(inYaw, back ? -tilt : tilt), outN = forwardOf(e.yaw, Number(piece.look.exitPitch ?? 0));
     const inR = rightOf(inYaw), outR = rightOf(e.yaw), inU = cross(inR, inN), outU = cross(outR, outN);
     const turned = add(add(mul(outN, -dot(b.v, inN)), mul(outR, -dot(b.v, inR))), mul(outU, dot(b.v, inU)));
     b.v = add(mul(b.v, 1 - t), mul(turned, t));

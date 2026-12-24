@@ -20,6 +20,30 @@ test('every stored run ends in the same state, bit by bit', async ({ page }) => 
   expect(all).toBeGreaterThan(30); expect(same).toBe(all); expect(errors).toEqual([]);
 });
 
+test('a portal turns the view, and a shared race starts with the stack the run began with', async ({ page, context }) => {
+  type More = Handle & { play: (l: unknown, s: Chosen[], b: string, m: string) => void; controls: { yaw: number; free: boolean }; share: (r: unknown) => Promise<string>; edit: (id: string, part: Partial<Chosen>) => void; ghost: { value: { run: { time: number } } | null } };
+  const errors = errorsOf(page);
+  await page.goto('/');
+  const [yaw, link, time] = await page.evaluate(async () => {
+    const m = (window as unknown as { movementum: More }).movementum, wait = (ms: number): Promise<unknown> => new Promise((r) => { setTimeout(r, ms); });
+    const ground = { at: [0, -0.5, 0], size: [200, 1, 200] };
+    m.play({ id: 'gate', name: 'Gate', spawn: { at: [0, 0.01, 0] }, floor: -50, pieces: [ground, { kind: 'portal', at: [0, 1, 0], size: [2, 2, 2], exit: { at: [50, 0.01, 0], yaw: 90 } }] }, [{ id: 'base', strength: 1 }], 'person', 'sandbox');
+    m.controls.free = true; await wait(600);
+    const turned = m.controls.yaw;
+    m.play({ id: 'short', name: 'Short', spawn: { at: [0, 0.01, 0] }, floor: -50, pieces: [ground, { kind: 'goal', at: [0, 2, -30], size: [20, 4, 2] }] }, [{ id: 'base', strength: 1 }], 'person', 'speedrun');
+    m.controls.free = false; await wait(100);
+    const s = m.game.session!, tick = (n: number): void => { for (let i = 0; i < n; i++) s.tick({ keys: 1, yaw: 0, pitch: 0 }); };
+    tick(60); m.edit('base', { strength: 0.5 }); tick(60);
+    return [turned, await m.share(s.replay(1)), s.w.bodies[0]!.p.z] as [number, string, number];
+  });
+  expect(yaw).toBeCloseTo(Math.PI / 2, 3); expect(errors).toEqual([]); expect(time).toBeLessThan(-3);
+  const other = await context.newPage(), more = errorsOf(other);
+  await other.goto(link);
+  await other.waitForFunction(() => (window as unknown as { movementum: More }).movementum.ghost.value !== null);
+  const got = await other.evaluate(() => { const m = (window as unknown as { movementum: More }).movementum, path = (m.ghost.value!.run as unknown as { path: number[] }).path; return { stack: m.chosen.value, last: path.slice(-3) }; });
+  expect(got.stack).toEqual([{ id: 'base', strength: 1 }]); expect(Math.abs(got.last[2]! - time)).toBeLessThan(1); expect(more).toEqual([]);
+});
+
 test('a link carries the level, the stack and every changed slider', async ({ page, context }) => {
   const errors = errorsOf(page);
   await page.goto('/');

@@ -4,7 +4,7 @@ import type { Registry } from '../rows/registry';
 import { best, category, keep, medal, type Best, type Category, type Medals } from './records';
 import { Run } from './run';
 import type { LevelData } from '../rows/schema';
-import type { Shared } from '../rows/share';
+import { readReplay, type Shared } from '../rows/share';
 import medals from '../../data/medals.json';
 
 /** Times made from the bot's own runs by tools/medals.ts. */
@@ -25,7 +25,7 @@ export const solution = async (level: string): Promise<Best | null> => (await fi
 
 /** Play a run that came with a link once, to know where its ghost has to be. */
 export function ghostOf(reg: Registry, level: LevelData, s: Shared): Best {
-  const replay = { ...(JSON.parse(s.run!) as Replay), level: level.id, body: s.body, stack: s.stack }, r = new Rerun(reg, replay, level), run = new Run(r.session);
+  const replay = readReplay(JSON.stringify({ ...(JSON.parse(s.run!) as Replay), level: level.id, body: s.body, stack: s.stack })), r = new Rerun(reg, replay, level), run = new Run(r.session);
   while (r.step()) run.tick();
   return { time: run.time, splits: run.splits, path: run.path, step: run.step, replay };
 }
