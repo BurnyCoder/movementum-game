@@ -109,4 +109,67 @@ const dash2d = (() => {
   p.down(26, 6, 9, C.d).floor(14, 8, 6, C.b).check(6, 6, 2, 4).floor(12, 5, 6, C.a, { up: 2 }).floor(13, 12, 6, C.b).goal(6, 6, 4, 6);
   return course('dash', 'Dash', 'Seen from the side: jump, dash, and dash again after every landing.', ['base-2d', 'dash'], ['base-2d'], p, { floor: -14 });
 })();
-export default [hop, surf, rocket, sticky, ahop, parkour, climb, car, kart, plane, dash2d];
+
+/** Fewer, wider ramps that turn away from you. The gates hang in the air between them, so you have to leave each ramp at the right height. */
+const trickSurf = (() => {
+  const p = new Path(0, 120, 0, 0, 4).sign('Hold only the side key that points into the ramp. Fly through the gates', 6);
+  p.floor(0, 10, 12, C.b, { silent: true }).go(2, 0, -0.5);
+  [[0, 40], [16, 44], [-30, 48], [36, 52], [-30, 56], [20, 60]].forEach(([bend, l], i) => {
+    p.turn(bend).ramp(l, i % 2 ? 3 : -3, {}, 13, 11, 9).go(l + 8, 0, -7);
+    if (i % 2 === 1 && i < 5) p.zone('checkpoint', 2, 30, 34, 3, {}, 0, -20).go(4);
+  });
+  p.go(24, 0, -16).floor(0, 70, 50, C.b).goal(50, 16, 50, 34);
+  return course('trick-surf', 'Trick surf', 'Ramps that turn away from each other. Leave one so that you land on the next.', ['base-trick-surf', 'auto-hop'], ['base-trick-surf'], p, { floor: -60 });
+})();
+
+/** Every ledge is far above a normal jump. The grenade does no damage and multiplies the speed you already have. */
+const conc = (() => {
+  const p = new Path(0, 0, 0, 0, 6).sign('Hold F for almost four seconds, run, and jump just before it goes off in your hand', 26, 5);
+  p.floor(0, 60, 16, C.b, { silent: true }).floor(26, 50, 18, C.c, { up: 5 }).check(18, 8, 2, 44);
+  p.turn(-35).floor(34, 60, 20, C.d, { up: 7 }).check(20, 8, 2, 54);
+  p.turn(50).floor(46, 40, 24, C.c, { up: 6 }).goal(24, 10, 8, 26);
+  return course('conc', 'Concussion', 'A grenade that hurts nobody and throws you as far as you were already going.', ['base-fortress-forever', 'conc-held-fortress-forever'], ['base-fortress-forever'], p, { floor: -20, limit: 40 });
+})();
+
+const defrag = (() => {
+  const p = new Path(0, 0, 0, 0, 6).sign('Hop with W and a side key. The rocket is for the walls', 16, 4);
+  p.floor(0, 34, 14, C.b);
+  for (let i = 0; i < 4; i++) p.turn(i % 2 ? 10 : -10).floor(8 + i, 12, 14, C.a);
+  p.go(0, 0, 2.4).floor(1.2, 10, 14, C.c, {}, { thick: 3 }).go(0, 0, 7.5).floor(0, 16, 14, C.b, {}, { thick: 8 }).check(14, 8, 2, 8);
+  p.turn(40).floor(10, 40, 14, { ...C.d, kind: 'ice', color: '#9fdcff' });
+  for (let i = 0; i < 4; i++) p.turn(i % 2 ? -12 : 12).floor(12 + i * 1.5, 14, 16, C.a, { up: i === 2 ? 1 : 0 });
+  p.go(0, 0, 9).floor(2, 16, 18, C.b, {}, { thick: 10 }).goal(18, 8, 5, 6);
+  return course('defrag', 'Defrag', 'Strafe jumps, double jumps, ice and a rocket launcher.', ['base-cpm', 'auto-hop', 'air-control-cpm', 'double-jump-cpm', 'rocket-jump-cpm'], ['base-cpm'], p, { floor: -20, limit: 45 });
+})();
+
+/** Seen from the side: hills that are too steep to run up. Speed has to come from rolling down or from winding up on the spot. */
+const hills = (() => {
+  const p = new Path(0, 40, 0, -90, 3).sign('D runs. Stand still, hold S and tap Space, let go: spin dash. Hold S on the way down: roll', 10, 6), W = 6, up = (l, h) => p.down(l, W, -h, C.d), down = (l, h) => p.down(l, W, h, C.a);
+  p.floor(0, 24, W, C.b); up(14, 6); p.floor(0, 6, W, C.b); down(30, 12); p.floor(0, 10, W, C.b); up(20, 9); p.floor(14, 12, W, C.b, { up: 1 }).check(W, 10, 2, 6);
+  down(44, 18); p.floor(0, 8, W, C.b); up(16, 8); p.floor(26, 20, W, C.b, { up: 2 }).check(W, 10, 2, 12);
+  up(24, 14); p.floor(0, 6, W, C.b); down(60, 26); p.floor(0, 10, W, C.b); up(10, 5); p.floor(44, 30, W, C.b, { up: 0 }).goal(W, 12, 6, 12);
+  return course('hills', 'Hills', 'Seen from the side: wind up, roll down, and let the hills do the work.', ['base-sonic-2', 'roll-sonic-2', 'slope-jump-sonic', 'spindash-sonic-2', 'air-limit-sonic'], ['base-sonic-2'], p, { floor: -40, limit: 60 });
+})();
+
+/** Being stuck is the engine: blasts add up while a stone holds you, and the floor lets you through if you ask it often enough. */
+const stuck = (() => {
+  const p = new Path(0, 0, 0, 0, 6).sign('Jump into the moving stone, then click five times. It leaves you with everything you saved', 10, 5);
+  p.floor(0, 24, 16, C.b, { silent: true });
+  p.pieces.push({ at: [0, 1.6, -9], size: [3, 3, 3], color: '#d6a25e', motion: { by: [90, 0, 0], every: 8, shape: 'pulse', phase: 0.3 } });
+  p.go(0, 0, 14).floor(0, 18, 16, C.c, {}, { thick: 14 }).check(16, 8, 2, 10);
+  p.box(6, 0, 0, 16, 7, 8, { ...C.e, tags: ['wall'] }).sign('Nothing here lets you pass. Loading a save makes walls soft for a moment: press L while you run', 1, 9).go(14).floor(0, 14, 16, C.c).check(16, 6, 2, 6);
+  p.go(0, 0, -9).floor(10, 20, 16, C.d).goal(16, 6, 5, 8);
+  return course('stuck', 'Out of bounds', 'Get stuck, collect explosions, leave with all of them. Then walk through a wall.', ['base-half-life-2', 'stuck-launch-hl2-2013', 'load-wall-clip-oblivion'], ['base-half-life-2'], p, { floor: -30, limit: 45 });
+})();
+
+/** One course for a stack from five games: each part suits another trick, and the fast line uses two at a time. */
+const mixed = (() => {
+  const p = new Path(0, 60, 0, 0, 6).sign('Hop, slide, rocket, wall, rope. Any order, all at once', 14, 5);
+  p.floor(0, 30, 12, C.b); for (let i = 0; i < 4; i++) p.turn(8).floor(6 + i, 9, 9, C.a);
+  p.down(50, 14, 20, C.d).floor(0, 16, 14, C.b).check(14, 8, 2, 10).floor(26, 14, 14, C.b, { up: 3 });
+  p.go(0, 0, 9).floor(1, 14, 14, C.c, {}, { thick: 10 }).check(14, 8, 2, 7);
+  p.box(15, -6, -4, 1, 14, 28, { ...C.e, tags: ['wall'] }).go(30, 0).box(12, 6, -4, 1, 14, 26, { ...C.e, tags: ['wall'] }).floor(26, 12, 12, C.b).check(12, 8, 2, 6);
+  p.box(24, 0, 14, 5, 5, 5, C.c).box(58, 0, 12, 5, 5, 5, C.c).floor(80, 22, 20, C.b, { up: -6 }).goal(20, 10, 6, 10);
+  return course('mixed', 'Everything at once', 'Hop, slide, rocket, wall and rope, from five different games in one stack.', ['base', 'bhop', 'oil-slide-ultrakill', 'rocket-jump-tf2', 'wallrun-momentum', 'rope-swing'], ['base'], p, { floor: 5, limit: 60 });
+})();
+export default [hop, surf, trickSurf, rocket, sticky, conc, defrag, ahop, parkour, climb, car, kart, plane, dash2d, hills, stuck, mixed];
