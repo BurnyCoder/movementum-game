@@ -14,7 +14,7 @@ import { forwardOf } from '../forms/readings';
 import { settings } from '../forms/settings';
 import { spring } from '../forms/spring';
 import { turn } from '../forms/turn';
-import { KEYS, SLOTS, type Slot } from '../forms/vocabulary';
+import { KEYS, SLOTS } from '../forms/vocabulary';
 import { groundCheck, leaveGround, moveBody, stuckCheck } from './move';
 import { launch, moveThings } from './things';
 import { readControls } from './controls';
@@ -72,16 +72,18 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
   eventsLeft = MOST_EVENTS;
   b.p0 = b.p; b.v0 = b.v; b.carry = ZERO; b.impact = 0; b.lost = 0;
   if (P.memory > 0) { b.past.push(b.p.x, b.p.y, b.p.z, b.v.x, b.v.y, b.v.z); if (b.past.length > 6 * P.memory) b.past.splice(0, b.past.length - 6 * P.memory); }
-  for (const slot of SLOTS) {
+  const rules = P.sets[b.set]!;
+  for (let i = 0; i < SLOTS.length; i++) {
+    const slot = SLOTS[i]!;
     if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); }
     if (slot === 'timers') timers(c);
     if (slot === 'blast') blasts(c);
     if (slot === 'stuck') stuckCheck(c);
     if (slot === 'ground' || slot === 'landing') groundCheck(c, slot);
     if (slot === 'before move') { payments(c); rebuild(c); }
-    if (slot === 'move') { moveBody(c, () => runSlot(c, 'move', 'substep')); if (P.lock) { b.p = vec(b.p.x, b.p.y, 0); b.v = vec(b.v.x, b.v.y, 0); } }
+    if (slot === 'move') { moveBody(c, () => { for (const r of rules.substep) attempt(c, r); }); if (P.lock) { b.p = vec(b.p.x, b.p.y, 0); b.v = vec(b.v.x, b.v.y, 0); } }
     if (slot === 'after move') { zones(c); if (P.signed) b.drive = dot(b.v, forwardOf(b.face)); }
-    runSlot(c, slot, 'tick');
+    for (const r of rules.tick[i]!) attempt(c, r);
   }
   if (!b.standing) b.highest = Math.max(b.highest, b.p.y);
   b.tilt += b.tiltRate * P.dt;
@@ -178,10 +180,6 @@ export function raise(c: Ctx, name: string): void {
     else if (lasts === 0) st.due.push(at);
     else st.due = [at];
   }
-}
-
-function runSlot(c: Ctx, slot: Slot, each: 'tick' | 'substep'): void {
-  for (const r of c.P.sets[c.b.set]!.inSlot(slot, each)) attempt(c, r);
 }
 
 /** Should this rule run in this slot now? Ordinary rules: yes, on their own clock. Event rules: while due or inside their window. */

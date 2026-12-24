@@ -2,7 +2,7 @@
 import type { SolidGrid, Solid } from '../sim/collide';
 import type { Body, World } from '../sim/types';
 import type { Vec } from '../sim/vec';
-import type { FormId, Slot } from './vocabulary';
+import { SLOTS, type FormId, type Slot } from './vocabulary';
 
 /** A number that a rule asks for. "fixed" marks one that is always the same. */
 export interface Num { (c: Ctx): number; fixed?: true }
@@ -45,7 +45,8 @@ export interface Controls {
  * All lists keep the stack order, because order counts.
  */
 export class RuleSet {
-  private slots: Record<string, Map<Slot, Rule[]>> = { tick: new Map(), substep: new Map() }; private events = new Map<string, Rule[]>();
+  /** Rules that run by themselves once per tick, one list per slot in the order of SLOTS, and those that run once per substep of the move. */
+  readonly tick: Rule[][]; readonly substep: Rule[]; private events = new Map<string, Rule[]>();
   readonly settings: Record<'ground' | 'hit' | 'clock', Rule[]>;
   /** Room for settings() to keep what it has worked out. */
   readonly questions = { ground: new Map<string, unknown>(), hit: new Map<string, unknown>(), clock: new Map<string, unknown>() };
@@ -54,13 +55,9 @@ export class RuleSet {
   constructor(readonly all: Rule[]) {
     const of = (form: FormId): Rule[] => all.filter((r) => r.form === form);
     this.settings = { ground: of('ground'), hit: of('hit'), clock: of('clock') };
+    const own = (each: 'tick' | 'substep', slot: Slot): Rule[] => all.filter((r) => r.each === each && !r.atOnce && r.slots.has(slot) && !(r.form in this.settings));
+    this.tick = SLOTS.map((s) => own('tick', s)); this.substep = own('substep', 'move');
     this.gravity = of('pull').filter((r) => r.tag === 'gravity' && !r.given.has('limit') && r.tick);
-  }
-  /** Rules that run by themselves in a slot, once per tick or once per substep. */
-  inSlot(slot: Slot, each: 'tick' | 'substep'): Rule[] {
-    let l = this.slots[each]!.get(slot);
-    if (!l) this.slots[each]!.set(slot, l = this.all.filter((r) => r.each === each && !r.atOnce && r.slots.has(slot) && !(r.form in this.settings)));
-    return l;
   }
   /** Rules that an event starts, refills or resets. */
   hearing(event: string): Rule[] {

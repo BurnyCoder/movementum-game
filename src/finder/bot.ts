@@ -66,10 +66,16 @@ export function change(d: Dice, plan: Plan, keys: Key[]): Plan {
   return p;
 }
 
+const LEFT = 1 << KEYS.indexOf('left'), RIGHT = 1 << KEYS.indexOf('right');
 /** Plays a plan: turns the current segment into the input of one tick. */
 export class Player {
   private at = 0; private since = 0; private ticks = 0;
-  constructor(private plan: Plan) {}
+  /** Per segment: the keys that stay down, and the tapped ones with their rhythm. */
+  private keys: { held: number; taps: [bit: number, every: number][] }[];
+  constructor(private plan: Plan) {
+    const bit = (k: string): number => 1 << KEYS.indexOf(k as Key);
+    this.keys = plan.map((s) => { const all = Object.entries(s.press); return { held: (s.forward > 0 ? bit('forward') : s.forward < 0 ? bit('back') : 0) | all.reduce((m, [k, x]) => m | (x.how === 'hold' ? bit(k) : 0), 0), taps: all.flatMap(([k, x]): [number, number][] => (x.how === 'tap' ? [[bit(k), x.every]] : [])) }; });
+  }
   next(P: Program, w: World): Input {
     const b = w.bodies[0]!;
     let s = this.plan[this.at]!;
@@ -79,11 +85,9 @@ export class Player {
     let yaw = b.yaw + rate * P.dt;
     if (s.view.how === 'to travel') yaw = flatLen(b.v) > 0.1 ? yawOf(b.v) + s.view.angle : b.yaw;
     const side = s.follows ? Math.sign(rate) : -s.side; // turning left (positive) goes with the left key
-    let keys = 0;
-    const press = (k: Key): void => { keys |= 1 << KEYS.indexOf(k); };
-    if (s.forward > 0) press('forward'); else if (s.forward < 0) press('back');
-    if (side > 0) press('left'); else if (side < 0) press('right');
-    for (const [k, x] of Object.entries(s.press) as [Key, Press][]) if (x.how === 'hold' || (x.how === 'tap' && Math.floor(this.ticks / x.every) % 2 === 0)) press(k);
+    const { held, taps } = this.keys[this.at]!;
+    let keys = held | (side > 0 ? LEFT : side < 0 ? RIGHT : 0);
+    for (const [bit, every] of taps) if (Math.floor(this.ticks / every) % 2 === 0) keys |= bit;
     return quantize({ keys, yaw: wrapAngle(yaw), pitch: s.pitch });
   }
 }
