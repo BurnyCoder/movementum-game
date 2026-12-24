@@ -36,7 +36,7 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'stuck time': (c) => (c.b.stuck ? c.w.time - c.b.stuckSince : 0),
   'height': (c) => c.b.p.y,
   'above ground': (c) => heightAbove(c),
-  'fallen': (c) => Math.max(0, c.b.peak - c.b.p.y),
+  'fallen': (c) => Math.max(0, c.b.highest - c.b.p.y),
   'depth': (c) => c.b.depth,
   'distance': (c) => (c.b.anchor ? len(sub(c.b.anchor, middle(c))) : 0),
   'travelled': (c) => c.b.travelled,
@@ -46,9 +46,11 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'support': (c) => footSupport(c.P.grid, c.b.p, c.b.half),
   'surface friction': (c) => solidOf(c, c.b.floorSolid)?.friction ?? 1,
   'mass': (c) => c.b.mass,
+  'ledge': (c) => ledgeAhead(c),
   'contacts': (c) => c.b.contacts,
   'view to travel': (c) => angleBetween(forwardOf(c.b.yaw), flat(c.b.v)),
   'keys to travel': (c) => angleBetween(flat(c.b.wish), flat(c.b.v)),
+  'keys to facing': (c) => angleBetween(flat(c.b.wish), forwardOf(c.b.face)),
   'view to wall': (c) => angleBetween(forwardOf(c.b.yaw), mul(c.b.wallN, -1)),
   'view pitch': (c) => c.b.pitch,
   'slip': (c) => angleBetween(forwardOf(c.b.face), flat(c.b.v)),
@@ -67,6 +69,20 @@ function heightAbove(c: Ctx): number {
   const t = sweep(c.P.grid, c.b.p, vec(0, -200, 0), c.b.half * 0.9, c.b.height);
   return t.fraction * 200;
 }
+/** Up, a little forward and down again, like a hand that feels for the top of a wall. */
+function ledgeAhead(c: Ctx): number {
+  const b = c.b, most = 3, f = forwardOf(b.face), up = most * sweep(c.P.grid, b.p, vec(0, most, 0), b.half, b.height).fraction;
+  const top = mad(b.p, UP, up), reach = b.half + 0.3, over = sweep(c.P.grid, top, mul(f, reach), b.half, b.height);
+  if (over.solid) return 0;
+  const down = sweep(c.P.grid, mad(top, f, reach), vec(0, -up, 0), b.half, b.height), rise = up * (1 - down.fraction);
+  return down.solid && down.normal.y > 0.7 && rise > 0.02 ? rise : 0;
+}
+/** How much of the body's height is inside a zone with this tag: 0.5 in water means up to the hips. */
+function shareIn(c: Ctx, tag: string): number {
+  let most = 0;
+  for (const i of c.b.inside) if (c.P.pieces[i]!.tags.includes(tag)) for (const z of c.P.pieces[i]!.zone) most = Math.max(most, Math.min(z.max.y + z.offset.y, c.b.p.y + c.b.height) - Math.max(z.min.y + z.offset.y, c.b.p.y));
+  return Math.max(0, most) / c.b.height;
+}
 function slopeTravel(c: Ctx): Vec {
   const n = c.b.standing ? c.b.floorN : UP, t = flat(c.b.v);
   return unit(mad(t, n, -dot(t, n)));
@@ -75,7 +91,7 @@ function slopeTravel(c: Ctx): Vec {
 export function giverVelocity(c: Ctx, who: string): Vec {
   const b = c.b;
   switch (who) {
-    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : ZERO;
+    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : b.airSince === c.w.time && b.giverAt === c.w.time ? b.giver : ZERO;
     case 'touched': return solidOf(c, b.touched)?.velocity ?? ZERO;
     case 'held': return b.held >= 0 ? c.w.bodies[b.held]?.v ?? ZERO : ZERO;
     case 'wind': return c.P.wind;
@@ -109,6 +125,7 @@ const DIRS: Record<string, Dir> = {
 /** Look up a reading by its vocabulary name. */
 export function reading(name: string): Num {
   if (AIR[name] && READINGS[name]) return AIR[name]!;
+  if (name.startsWith('share in:')) { const tag = name.slice(9); return (c) => shareIn(c, tag); }
   if (name.startsWith('mem:')) { const k = name.slice(4); return (c) => c.b.mem[k] ?? 0; }
   if (name.startsWith('since:')) { const k = name.slice(6); return (c) => c.w.time - (c.b.seen[k] ?? -1e5); }
   if (name.startsWith('along ')) { const d = direction(name.slice(6)); return (c) => dot(c.b.v, d(c)); }

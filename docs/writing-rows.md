@@ -20,16 +20,20 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 - **sources** are needed for every badge except `model`. Never invent a link: use only links that stand in `research/`.
 - **plain, how, why** are shown to players. Short, everyday words, no jargon without explanation.
 - **units**: `w` = metres per length unit of the game, `t` = seconds per tick of the game. Then write `"4 w/t"` for 4 units per tick and `"1.5 w/t/t"` for 1.5 units per tick per tick (use `t` once per tick). Without them use the built-in units: `m/s`, `m/s2`, `u/s`, `u/s2`, `u` (0.025 m), `km/h`, `deg`, `ms`.
-- **exclusive**: blocks with the same word replace each other (`base` for whole walking rulesets, `air` for air control).
-- **replaces**: factor on rules of other blocks, by tag. The default base has these tags: `ground`, `wall`, `push out`, `crouch`, `jump`, `friction`, `walk`, `air`, `air cap`, `gravity`. A trick that gains speed in the air on the default base needs `"replaces": { "air cap": 0 }`.
+- **exclusive**: blocks with the same word replace each other. Only for things that cannot exist twice: `base` (whole walking rulesets), `body`, `style` (run styles). Everything else must stack.
+- **variantOf**: id of the block that this one is a game variant of, such as the hop cap of another game. Leave it out for the main variant.
+- **replaces**: factor on rules of other blocks, by tag. Blocks that replace the same tag leave each other alone, so two kinds of air control both act and only the ordinary one is silent. The default base has these tags: `ground`, `wall`, `push out`, `crouch`, `jump`, `friction`, `walk`, `air`, `air cap`, `gravity`. The default base's `air cap` limits only what its own air steering adds, so speed from other blocks survives; switch off `air`, `gravity`, `friction` or `push out` only if the trick really needs it.
 - **rate**: ticks per second, only if the trick depends on it.
+- **cause** and **rivals** (for tricks that gain speed, height or a way through a wall): `cause` is one of
+  `one-way limit` (the limit looks at only part of your speed), `missing limit` (no limit in one direction or state), `skipped loss` (friction, wiping or a penalty is avoided, or lost speed is given back), `misdirected correction` (what is measured and where it pushes differ), `repeated bonus` (a bonus can be taken again, multiplied or stacked), `height into speed` (falling or a slope is turned into speed and kept), `uncapped push` (a blast, a solver, a mover or a held thing pushes without a limit), `stale or coarse number` (an old value, a coarse step, rounding or overflow).
+  `demo.control` must set that cause to its ordinary value. `rivals` are two other explanations somebody might believe, each as one changed slider: `{ "rule": 2, "set": { "limit": 5 }, "why": "Maybe it is just the high acceleration." }`. Write them **without running them**: they are tested later, in the experiment.
 
 ## Rules
 
 `{ "form": "kick", "when": "jump", "if": ["standing"], "axis": "up", "add": 6.8, "then": ["x:done"] }`
 
 - **when** (default `tick`): events. `press:jump`, `release:jump`, `jump`, `takeoff`, `land`, `wall`, `ceiling`, `hit`, `stuck`, `unstuck`, `blast`, `place`, `throw`, `start:slide`, `end:slide`, `enter:water`, `leave:water`, `x:anything` (your own event). An event rule runs at once, unless it has a `slot`, `delay`, `lasts`, `early` or `late`; then it waits for its slot.
-- **if**: all must hold; a list inside the list means "one of these". Facts: `standing`, `!standing`, `touching wall`, `stuck`, `crouched`, `rising`, `falling`, `keys pressed`, `anchored`, `holding`, `key:jump`, `action:slide`, `in:water`, `on:ice`. Comparisons: `"[flat speed] > 200 u/s"`.
+- **if**: all must hold; a list inside the list means "one of these". Facts: `standing`, `!standing`, `touching wall`, `stuck`, `crouched`, `rising`, `falling`, `keys pressed`, `anchored`, `holding`, `key:jump`, `action:slide`, `in:water`, `on:ice`. How deep you are in: `"[share in:water] > 0.5"`. Comparisons: `"[flat speed] > 200 u/s"`.
 - **slot**: order inside a tick is input, timers, blast, stuck, ground, jump, state, friction, accelerate, force, before move, move, hit, after move, late force, landing, end. Every form has a natural slot already.
 - **early / late**: a press this much too early still counts (buffer); the conditions may have ended this long ago (coyote time).
 - **cooldown, uses + refill, every** (own clock), **delay, lasts, spread**, **strength**, **then** (raises events).
@@ -51,7 +55,7 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 | `hit` | what walls and floors do: `bounce`, `givenBack`, `lossAlong`, `stepUp`, `collide` |
 | `action` | slide, dash, held: `name`, `longest`, `mutes` by tag, `height`, `standing`; end with `"end": true` |
 | `clock` | tick rate, substeps, time factors, rounding, wrap-round |
-| `place` | move to a place: `offset`, `search`, `exit`, `anchor`, `thrown` |
+| `place` | move to a place: `offset`, `search`, `exit`, `anchor`, `thrown`, `aim`; with `what` it sets the anchor of a rope, a saved spot, or grabs a loose thing |
 
 Ground, hit and clock rules are settings: later ones win, slider by slider.
 
@@ -61,6 +65,16 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 **Thrown things** (`things`): `speed`, `up`, `inherits`, `aim`, `from` (share of body height), `gravity` (m/s2), `bounce`, `fuse`, `arm`, `goesOff` (`contact`, `body`, `fuse`, `button`), `sticks`, `most`, `reach`, `size`, `look`, `rules`. A rule throws one with `"then": ["throw:rocket"]` and sets them off with `"then": ["x:fire rocket"]`.
 
+**Ropes and hooks**: `{ "form": "place", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60 }` sets the anchor, `"when": "release:use", "to": "nowhere"` lets go, and a `spring` with `target: anchor`, `acts: "too far"` pulls. **Grabbing**: `what: "held thing"` with `to: "aim"`, then a `spring` with `target: held`.
+
+**Being in water, on a ladder, in a slide**: start an `action` while the condition holds and let it mute the usual rules by tag, for example `{ "form": "action", "if": ["in:water"], "name": "swim", "mutes": { "gravity": 0, "air": 0 } }` plus an `end` rule on `leave:water`.
+
+**Being stuck**: a body that overlaps a solid is `stuck`. The default base pushes it out at once (tag `push out`). Without that rule it can move freely inside the solid; `{ "form": "hit", "whenStuck": 0 }` holds it, as many engines do.
+
+**Saving, loading, pausing**: the keys `load` (save and load at once) and `pause` (held = paused) raise the events `load`, `pause` and `resume`; rules decide what goes wrong then.
+
+**Crouching in the air** pulls the feet up on the default base (`headStays` 1), which moves a body that starts inside a floor.
+
 **2D games** use `"body": { "lock": "sideways" }`: movement stays in the plane of the picture, right is +x.
 
 ## Demo: the proof
@@ -69,7 +83,7 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 `hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
 
-`read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames (or `"off": true`) and must remove the effect.
+`read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames and must remove the effect. `"rule": 2` is the third rule of the block, `"rule": "rocket.0"` the first rule of its thing `rocket`; `null` as a value takes a slider back to neutral. `"off": true` (the whole block off) is only for blocks without a cause: experiment 2 needs a named slider.
 
 Rules for honest demos:
 1. The expected range comes from the source (a number in `research/`), worked out **before** looking at the result. If nothing is published, say so in `note` and give a wide range that still separates it from the control.

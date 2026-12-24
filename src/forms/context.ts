@@ -39,12 +39,36 @@ export interface Controls {
   forward: Num; back: Num; side: Num; up: Num; combine: string; plane: string; opposite: string; upCounts: boolean;
   diagonal: Num; keepUp: Num; shortest: Num; longest: Num; against: Num; snap: number; faces: string; turnRate: Num; allowed: number;
 }
+/**
+ * The rules of one kind of body, with lists prepared for the questions asked every tick: who acts in this slot, who listens to this event.
+ * All lists keep the stack order, because order counts.
+ */
+export class RuleSet {
+  private slots: Record<string, Map<Slot, Rule[]>> = { tick: new Map(), substep: new Map() }; private events = new Map<string, Rule[]>();
+  readonly settings: Record<'ground' | 'hit' | 'clock', Rule[]>;
+  constructor(readonly all: Rule[]) {
+    const of = (form: FormId): Rule[] => all.filter((r) => r.form === form);
+    this.settings = { ground: of('ground'), hit: of('hit'), clock: of('clock') };
+  }
+  /** Rules that run by themselves in a slot, once per tick or once per substep. */
+  inSlot(slot: Slot, each: 'tick' | 'substep'): Rule[] {
+    let l = this.slots[each]!.get(slot);
+    if (!l) this.slots[each]!.set(slot, l = this.all.filter((r) => r.each === each && !r.atOnce && r.slots.has(slot) && !(r.form in this.settings)));
+    return l;
+  }
+  /** Rules that an event starts, refills or resets. */
+  hearing(event: string): Rule[] {
+    let l = this.events.get(event);
+    if (!l) this.events.set(event, l = this.all.filter((r) => r.refill.includes(event) || r.reset.includes(event) || (!r.tick && r.on.includes(event))));
+    return l;
+  }
+}
 export interface Program {
   dt: number;
   controls: Controls;
-  sets: Rule[][];
+  sets: RuleSet[];
   things: Thing[];
-  pieces: Piece[];
+  pieces: Piece[]; /** Numbers of the pieces that are zones. */ zoned: number[];
   solids: Solid[]; grid: SolidGrid;
   signed: boolean; lock: boolean;
   /** Longest look into the past that any rule needs, in ticks. */

@@ -9,7 +9,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   { rules: { '@typescript-eslint/no-explicit-any': 'error', '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } },
   {
-    files: ['src/sim/**/*.ts', 'src/forms/**/*.ts'],
+    files: ['src/sim/**/*.ts', 'src/forms/**/*.ts', 'src/finder/bot.ts'],
     rules: {
       'no-restricted-syntax': ['error',
         { selector: "BinaryExpression[operator='**'], AssignmentExpression[operator='**=']", message: '** is not reproducible across browsers; use dmath.pow.' },

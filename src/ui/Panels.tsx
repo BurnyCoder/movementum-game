@@ -2,8 +2,9 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { Block } from '../rows/schema';
-import type { Key } from '../forms/vocabulary';
-import { addBlock, body, chosen, editBlock, game, moveBlock, openCard, panel, reg, removeBlock, setSetting, setStack, settings } from './store';
+import { FORMS, FORM_IDS, type Key } from '../forms/vocabulary';
+import { combine, fromForm } from '../rows/own';
+import { addBlock, body, chosen, editBlock, game, keepBlock, moveBlock, openCard, ownCount, panel, reg, removeBlock, say, setSetting, setStack, settings, shareLink } from './store';
 import { Badge, Drag } from './Card';
 import { show } from '../rows/sliders';
 
@@ -11,19 +12,30 @@ export function Side({ title, children }: { title: string; children: ComponentCh
   return <aside class="side" aria-label={title}><header><h2>{title}</h2><button class="small quiet" onClick={() => (panel.value = 'none')} aria-label="Close">✕</button></header><div class="body">{children}</div></aside>;
 }
 
+/** Everything except the base rules becomes one block of your own. */
+function pressTogether(): void {
+  const parts = chosen.value.filter((c) => !reg.block(c.id).exclusive);
+  try { const b = combine(reg, parts, 'My mix'); keepBlock(b); setStack([...chosen.value.filter((c) => !parts.includes(c)), { id: b.id, strength: 1 }]); openCard.value = b.id; } catch (e) { say((e as Error).message); }
+}
+export async function copyLink(): Promise<void> {
+  const link = await shareLink();
+  try { await navigator.clipboard.writeText(link); say(`Link copied (${link.length} characters). It holds your stack, sliders and own blocks.`); } catch { window.location.hash = link.slice(link.indexOf('#')); say('The link is in the address bar now.'); }
+}
+
 export function StackPanel() {
   return (
     <Side title="Your stack">
       <p class="dim fine">Everything here acts at once, from top to bottom. The world keeps running while you change it.</p>
-      {chosen.value.map((c, i) => { const b = c.own ?? reg.block(c.id), changed = Object.keys(c.edits ?? {}).length; return (
+      {chosen.value.map((c, i) => { const b = c.own ?? reg.block(c.id), changed = Object.keys(c.edits ?? {}).length, mix = c.morph?.t ? ` · ${Math.round(c.morph.t * 100)}% ${reg.block(c.morph.to).name}` : ''; return (
         <div class="block" key={c.id}>
           <div class="row"><button class="name grow" onClick={() => (openCard.value = c.id)}>{b.name}</button><Badge b={b} />
             <button class="small quiet" aria-label="Earlier" disabled={i === 0} onClick={() => moveBlock(c.id, -1)}>↑</button>
             <button class="small quiet" aria-label="Remove" onClick={() => removeBlock(c.id)}>✕</button></div>
           <Drag label="Strength" x={c.strength} lo={0} hi={3} text={show(c.strength)} onDrag={(x) => editBlock(c.id, { strength: x })} />
-          <div class="row fine dim"><span class="grow">{b.game}{changed > 0 && ` · ${changed} changed`}</span><button class="small" onClick={() => (openCard.value = c.id)}>Sliders</button></div>
+          <div class="row fine dim"><span class="grow">{b.game}{changed > 0 && ` · ${changed} changed`}{mix}</span><button class="small" onClick={() => (openCard.value = c.id)}>Sliders</button></div>
         </div>); })}
       <button class="main" onClick={() => (panel.value = 'catalogue')}>Add a technique or glitch</button>
+      <div class="row"><button class="grow" onClick={() => void copyLink()}>Copy a link to this</button><button class="grow" disabled={chosen.value.filter((c) => !reg.block(c.id).exclusive).length < 2} onClick={pressTogether}>Press into one block</button></div>
       <label class="row">Body<select class="grow" value={body.value} onChange={(e) => { body.value = e.currentTarget.value; setStack(chosen.value); }}>{reg.data.bodies.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
     </Side>
   );
@@ -31,7 +43,7 @@ export function StackPanel() {
 
 export function Catalogue() {
   const [text, setText] = useState(''), [group, setGroup] = useState('All');
-  const families = useMemo(() => ['All', ...new Set(reg.data.blocks.map((b) => b.family))], []);
+  const families = useMemo(() => ['All', 'Empty forms', ...new Set(reg.data.blocks.map((b) => b.family))], [ownCount.value]);
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
   const hit = (b: Block): boolean => (group === 'All' || b.family === group) && words.every((w) => `${b.name} ${b.game} ${b.plain} ${b.family}`.toLowerCase().includes(w));
   const found = reg.data.blocks.filter(hit), on = new Set(chosen.value.map((c) => c.id));
@@ -39,12 +51,14 @@ export function Catalogue() {
     <Side title="Techniques and glitches">
       <input type="search" placeholder={`Search ${reg.data.blocks.length} blocks`} value={text} onInput={(e) => setText(e.currentTarget.value)} />
       <div class="chips">{families.map((f) => <button key={f} class={`small ${f === group ? 'on' : ''}`} onClick={() => setGroup(f)}>{f}</button>)}</div>
-      {found.length === 0 && <p class="dim">Nothing matches. Try a game name or a shorter word.</p>}
+      {group === 'Empty forms' && <><p class="fine dim">Start from a general rule with every slider at "does nothing", and build your own technique.</p>
+        <div class="list">{FORM_IDS.map((f) => <button key={f} class="entry" onClick={() => { const b = fromForm(reg, f); keepBlock(b); addBlock(b.id); openCard.value = b.id; }}><b>{FORMS[f].title}</b><span class="fine">{FORMS[f].plain}</span></button>)}</div></>}
+      {found.length === 0 && group !== 'Empty forms' && <p class="dim">Nothing matches. Try a game name or a shorter word.</p>}
       <div class="list">{found.map((b) => (
         <button key={b.id} class={`entry ${on.has(b.id) ? 'on' : ''}`} onClick={() => (openCard.value = b.id)}>
           <span class="row"><b class="grow">{b.name}</b>{on.has(b.id) && <span class="fine">on</span>}<Badge b={b} /></span><span class="fine">{b.game}</span><span class="fine">{b.plain}</span>
         </button>))}</div>
-      <button onClick={() => { const id = found[Math.floor(Math.random() * found.length)]?.id; if (id) addBlock(id); }}>Add a random one</button>
+      <button disabled={found.length === 0} onClick={() => { const id = found[Math.floor(Math.random() * found.length)]?.id; if (id) addBlock(id); }}>Add a random one</button>
     </Side>
   );
 }

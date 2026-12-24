@@ -2,7 +2,7 @@
  * Turns rows into a runnable Program. This is the border that names cannot cross: the Program holds functions, numbers and opaque keys
  * such as "2.1" (block 2, rule 1); trick and game names stay behind in the data.
  */
-import type { Controls, Ctx, Dir, Num, Piece, Program, Rule, Test, Thing } from '../forms/context';
+import { RuleSet, type Controls, type Ctx, type Dir, type Num, type Piece, type Program, type Rule, type Test, type Thing } from '../forms/context';
 import { AMOUNT_LIMIT, curve, parse, tame, type Reader } from '../forms/formula';
 import { direction, fact, history, reading, type DirData } from '../forms/readings';
 import { FORMS, KEYS, type Slot } from '../forms/vocabulary';
@@ -69,11 +69,12 @@ export function compileRule(d: RuleData, index: number, key: string, units: Unit
   const parts = (d.parts as Record<string, unknown>[] | undefined) ?? (d.form === 'kick' ? [{ axis: d.axis, keep: d.keep, add: d.add, floor: d.floor, ceiling: d.ceiling }] : []);
   const inside: Test | null = piece >= 0 ? (c) => c.b.inside.includes(piece) : null, base = test(d.if, units);
   const passing = on.some((e) => e.startsWith('leave:'));
+  if (d.giver === 'trail') longest = Math.max(longest, 6); // your own trail is read from the recorded past
   const fall = d.falloff as [number, number][] | undefined, reach = n.reach, offset = d.offset as [DirData, Value] | undefined;
   return {
     index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick,
     atOnce: !tick && !waits && d.slot === undefined && !['ground', 'hit', 'clock'].includes(d.form),
-    slots: new Set((d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
+    slots: new Set((d.each === 'substep' ? ['move'] : d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
     test: inside && !passing ? (c) => inside(c) && base(c) : base,
     k: ((x) => (c: Ctx) => x(c) * strength)(num((d.strength ?? 1) as Value, units)),
     n, s, f, d: dirs, given,
@@ -136,14 +137,15 @@ function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motio
 export function compile(stack: Stack, level: LevelData): Program {
   longest = 0;
   const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => b.rate ?? r, stack.rate) ?? 120);
-  const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules];
+  const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules], zoned: number[] = [];
   let controls: ControlsData = { ...stack.controls }, body: BodyData = { ...stack.body }, units: Units = {};
   stack.blocks.forEach((b, i) => {
     const u = b.units ?? {}, k = b.strength ?? 1, names: Record<string, number> = {};
     for (const [name, t] of Object.entries(b.things ?? {})) { names[name] = things.length; things.push(compileThing(t, `${i}.${name}`, u, k)); }
-    // Other blocks may turn this block's rules down by tag; the effect fades with their strength.
-    const factor = (r: RuleData): number => stack.blocks.reduce((f, o, j) => (j === i || !o.replaces ? f : f * (1 + ((o.replaces[String(r.tag ?? r.form)] ?? 1) - 1) * Math.min(1, o.strength ?? 1))), k);
-    b.rules.forEach((r, j) => rules.push(compileRule(r, rules.length, `${i}.${j}`, u, factor(r), names)));
+    // Other blocks may turn this block's rules down by tag; the effect fades with their strength. Blocks that replace the same tag leave each
+    // other alone: both stand in for the ordinary rule, and both act. Otherwise two tricks with their own air control would cancel each other.
+    const factor = (tag: string): number => stack.blocks.reduce((f, o, j) => (j === i || !o.replaces || b.replaces?.[tag] !== undefined ? f : f * (1 + ((o.replaces[tag] ?? 1) - 1) * Math.min(1, o.strength ?? 1))), k);
+    b.rules.forEach((r, j) => { const f = factor(String(r.tag ?? r.form)); if (f !== 0) rules.push(compileRule(r, rules.length, `${i}.${j}`, u, f, names)); });
     if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; units = { ...units, ...u }; }
     if (b.body && k > 0) { body = { ...body, ...b.body }; units = { ...units, ...u }; }
   });
@@ -158,6 +160,7 @@ export function compile(stack: Stack, level: LevelData): Program {
       return { ...brush, offset: ZERO, velocity: flow ?? ZERO, tags: d.tags ?? [], friction: d.friction ?? 1, piece: i, oneSided: d.oneSided ?? false };
     });
     if (!isZone) { solids.push(...brushes); for (const s of brushes) grid.add(s, moves || isLoose); }
+    if (isZone) zoned.push(i);
     if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
     const rad = PI / 180;
     pieces.push({
@@ -168,7 +171,7 @@ export function compile(stack: Stack, level: LevelData): Program {
     (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
   });
   return {
-    dt, controls: compileControls(controls, units), sets, things, pieces, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
+    dt, controls: compileControls(controls, units), sets: sets.map((r) => new RuleSet(r)), things, pieces, zoned, solids, grid, signed: body.stores === 'drive', lock: body.lock === 'sideways',
     memory: Math.ceil(longest / dt), floorY: level.floor ?? -100, wind: level.wind ? vec(...level.wind) : ZERO,
   };
 }
@@ -181,21 +184,21 @@ function newBody(id: number, set: number, at: Vec, yaw: number, d: BodyData, rul
   return {
     id, set, p: at, v: ZERO, carry: ZERO, p0: at, v0: ZERO, yaw, pitch: 0, yawBefore: yaw, face: yaw, drive: 0, tilt: 0, tiltRate: 0, half, height, full: height, mass: d.mass ?? 80,
     keys: 0, keysBefore: 0, wish: ZERO, standing: false, floorN: vec(0, 1, 0), floorSolid: -1, touchWall: false, touchCeiling: false, wallN: ZERO, hitN: vec(0, 1, 0), touched: -1, contacts: 0,
-    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, peak: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
-    inside: [], ghostUntil: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
+    impact: 0, lost: 0, moved: 0, stuck: false, depth: 0, stuckSince: 0, wayOut: ZERO, airSince: 0, groundSince: 0, highest: at.y, travelled: 0, mem: {}, seen: {}, action: null, anchor: null, saved: null, held: -1,
+    inside: [], ghostUntil: -1, ghostPiece: -1, giver: ZERO, giverAt: -1e5, blastFrom: ZERO, blastDistance: 0, blastSource: -1, payments: [], past: [],
     rules: rules.map((r) => ({ due: [], windowEnd: -1e5, readyAt: 0, usesLeft: r.uses ?? Infinity, clock: 0, okAt: -1e5 })),
   };
 }
 
 export function newWorld(P: Program, stack: Stack, level: LevelData, seed = 1): World {
-  const yaw = ((level.spawn.yaw ?? 0) * PI) / 180, player = newBody(0, 0, vec(...level.spawn.at), yaw, bodyOf(stack), P.sets[0]!);
+  const yaw = ((level.spawn.yaw ?? 0) * PI) / 180, player = newBody(0, 0, vec(...level.spawn.at), yaw, bodyOf(stack), P.sets[0]!.all);
   const bodies = [player];
   level.pieces.forEach((d, i) => {
     const j = P.pieces[i]!.loose;
-    if (j > 0) bodies.push(newBody(j, j, vec(d.at[0], d.at[1] - (d.size?.[1] ?? 1) / 2, d.at[2]), 0, { half: (d.size?.[0] ?? 1) / 2, height: d.size?.[1] ?? 1, mass: d.loose!.mass }, P.sets[j]!));
+    if (j > 0) bodies.push(newBody(j, j, vec(d.at[0], d.at[1] - (d.size?.[1] ?? 1) / 2, d.at[2]), 0, { half: (d.size?.[0] ?? 1) / 2, height: d.size?.[1] ?? 1, mass: d.loose!.mass }, P.sets[j]!.all));
   });
   return {
-    tick: 0, time: 0, pieceTime: 0, random: seed | 0, bodies, projectiles: [], blasts: [], movers: P.pieces.filter((p) => p.mover >= 0).map(() => ({ offset: ZERO, velocity: ZERO })),
+    tick: 0, time: 0, pieceTime: 0, random: seed | 0, bodies, projectiles: [], blasts: [], due: 0, movers: P.pieces.filter((p) => p.mover >= 0).map(() => ({ offset: ZERO, velocity: ZERO })),
     nextId: 1, bank: 0, ledger: {}, runaway: null, events: [], finished: -1,
   };
 }

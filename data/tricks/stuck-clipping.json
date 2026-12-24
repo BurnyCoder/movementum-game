@@ -1,0 +1,704 @@
+[
+ {
+  "id": "stuck-launch-hl2-2013", "name": "Stuck launch with saved-up blasts", "game": "Half-Life 2 (2013 engine)", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/Stucklaunching.html"],
+  "plain": "While you are stuck inside something solid, every explosion still adds speed, but you cannot move. The moment you get free, all of it is paid out at once.",
+  "how": "Get stuck inside something, wait a fifth of a second, then press the left mouse button several times: each press drops a grenade at your feet. Get free and you fly.",
+  "why": "The game looks every 0.2 s whether you are stuck. Until it notices, your speed is wiped every step. Once it has noticed, it skips your whole move: no wiping, no gravity, no friction. Blasts still add up.",
+  "note": "Read from the published code, not tested in the real game. Grenade: 125 damage is a wiki figure, the fuse of 0.5 s is ours. The game also nudges you every 0.05 s to free you; here something has to move away instead.",
+  "replaces": { "push out": 0 }, "cause": "skipped loss",
+  "rules": [
+   { "form": "memory", "tag": "stuck check", "slot": "stuck", "every": 0.195, "if": ["stuck"], "name": "noticed", "set": 1 },
+   { "form": "memory", "tag": "stuck check", "when": "unstuck", "name": "noticed", "set": 0 },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": "[mem:noticed]", "blocked": "stay" },
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck", "[mem:noticed] > 0"], "name": "held", "standing": "never", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0, "ground stop": 0 } },
+   { "form": "action", "tag": "stuck hold", "when": "unstuck", "name": "held", "end": true },
+   { "form": "kick", "tag": "top speed", "when": "unstuck", "parts": [{ "axis": { "vec": [1, 0, 0] }, "floor": "-3500 u/s", "ceiling": "3500 u/s" }, { "axis": "up", "floor": "-3500 u/s", "ceiling": "3500 u/s" }, { "axis": { "vec": [0, 0, 1] }, "floor": "-3500 u/s", "ceiling": "3500 u/s" }] },
+   { "form": "memory", "tag": "weapon", "if": ["key:fire"], "slot": "end", "name": "grenades", "add": 1, "cooldown": 0.3, "then": ["throw:grenade"] }
+  ],
+  "things": { "grenade": { "speed": 0, "aim": "down", "from": 0, "size": "4 u", "look": "grenade", "goesOff": ["fuse"], "fuse": 0.5, "reach": "250 u", "rules": [ { "form": "blast", "damage": 125, "reach": "250 u", "falloff": [[0, 1], [1, 0]], "measuredTo": "nearest of feet and centre", "aimOffset": "10 u", "perPoint": "5 u/s", "sizePower": 1, "largest": "1000 u/s", "largestUp": "250 u/s" } ] } },
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.8 } }], "spawn": [0, 1.5, 0] }, "seconds": 2.15, "hands": { "steps": [{ "hold": ["fire"], "for": 1.3 }, {}] }, "read": "real speed", "take": "most", "expect": [30.8, 31.2], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 3] } },
+  "rivals": [ { "rule": 0, "set": { "every": 0.015 }, "why": "Maybe what counts is how late the game notices that you are stuck." }, { "rule": 3, "set": { "mutes": { "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0, "ground stop": 0 } }, "why": "Maybe it only works because gravity is off while you are stuck." } ]
+ },
+ {
+  "id": "stuck-launch-hl2-2004", "variantOf": "stuck-launch-hl2-2013", "name": "Stuck launch with saved-up blasts", "game": "Half-Life 2 (2004 to 2006 engine)", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Pauseboosting"],
+  "plain": "The older engine looks only every 0.4 s whether you are stuck, and forgets it right away. In between it wipes your speed, so blasts hardly add up.",
+  "how": "Same as the 2013 version. Compare the two: this one lets you drop.",
+  "why": "The save-up needs a game that stays in its stuck state. This one goes back to wiping your speed on the very next step.",
+  "note": "The 0.4 s were read in the older public code for Episode One, not in the 2004 game itself. The link goes to the newer code that the reading was compared with. Players use pause boosts in the old engine instead.",
+  "replaces": { "push out": 0 },
+  "rules": [
+   { "form": "memory", "tag": "stuck check", "slot": "timers", "name": "noticed", "set": 0 },
+   { "form": "memory", "tag": "stuck check", "slot": "stuck", "every": 0.4, "if": ["stuck"], "name": "noticed", "set": 1 },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": "[mem:noticed]", "blocked": "stay" },
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck", "[mem:noticed] > 0"], "name": "held", "standing": "never", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0, "ground stop": 0 } },
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["[mem:noticed] < 1"], "name": "held", "end": true },
+   { "form": "memory", "tag": "weapon", "if": ["key:fire"], "slot": "end", "name": "grenades", "add": 1, "cooldown": 0.3, "then": ["throw:grenade"] }
+  ],
+  "things": { "grenade": { "speed": 0, "aim": "down", "from": 0, "size": "4 u", "look": "grenade", "goesOff": ["fuse"], "fuse": 0.5, "reach": "250 u", "rules": [ { "form": "blast", "damage": 125, "reach": "250 u", "falloff": [[0, 1], [1, 0]], "measuredTo": "nearest of feet and centre", "aimOffset": "10 u", "perPoint": "5 u/s", "sizePower": 1, "largest": "1000 u/s", "largestUp": "250 u/s" } ] } },
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.8 } }], "spawn": [0, 1.5, 0] }, "seconds": 2.15, "hands": { "steps": [{ "hold": ["fire"], "for": 1.3 }, {}] }, "read": "real speed", "take": "most", "expect": [null, 3], "control": { "rule": 0, "set": { "strength": 0 }, "expect": [30.5, 31.2] } }
+ },
+ {
+  "id": "stuck-launch-hops", "name": "Stuck launch by repeated hops", "game": "Half-Life 2, Portal (2007 engine)", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://wiki.sourceruns.org/Stucklaunching.html"],
+  "plain": "Wedge yourself in a tilted prop and keep tapping jump while facing backwards. Every tap counts as a hop and adds speed, though you do not move. Free yourself and the speed is real.",
+  "how": "Switch on Back hop. Jump into something that holds you, look away from where you were going, tap jump, then get rid of the prop. Each extra tap makes the launch about twice as strong.",
+  "why": "The back hop doubles your extra speed at every hop. Nothing takes speed away while you are stuck: no floor, no friction, no distance to cover.",
+  "note": "The wiki says that repeated jumps while stuck build the speed. Why the speed survives inside the prop is not known; that part is our model. No speeds are published.",
+  "replaces": { "push out": 0 }, "cause": "repeated bonus",
+  "rules": [
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck"], "name": "wedged", "standing": "always", "mutes": { "friction": 0, "gravity": 0, "ground": 0, "ground stop": 0 } },
+   { "form": "action", "tag": "stuck hold", "when": "unstuck", "name": "wedged", "end": true },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 1, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "with": ["back-hop"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.9 } }], "spawn": [0, 1.5, 0] }, "start": { "speed": "352 u/s" }, "seconds": 1.2, "hands": { "steps": [{ "tap": ["jump"], "tapEvery": 6, "view": { "of": "travel", "rotate": "180 deg" }, "for": 0.7 }, { "view": { "of": "travel", "rotate": "180 deg" } }] }, "expect": [61.5, 62.6], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 1] } },
+  "rivals": [ { "rule": 0, "set": { "mutes": { "friction": 0, "ground": 0, "ground stop": 0 } }, "why": "Maybe missing gravity is what builds the speed." }, { "rule": 2, "set": { "blocked": "slide" }, "why": "Maybe it only works because you are held in place." } ]
+ },
+ {
+  "id": "brute-launch-hl1", "name": "Brute launch", "game": "Half-Life", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc"],
+  "plain": "Get stuck, then fire full gauss shots. Each kick is stored, because a stuck player skips the whole move. Come free and you leave at the speed limit of the game.",
+  "how": "Get stuck, hold the right mouse button to charge (4 s for a full shot), let go, repeat. Then get free.",
+  "why": "The step for a stuck player ends before gravity, friction and even the speed limit. Kicks of 1,000 add up until you are free; only then is each direction limited to 2,000.",
+  "note": "The early way out of the step is in the code. That kicks add up between steps is our reading of it, not a test in the game. The game tries small nudges every step to free you; here something has to move away instead.",
+  "replaces": { "push out": 0 }, "cause": "skipped loss",
+  "rules": [
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck"], "name": "held", "standing": "never", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "action", "tag": "stuck hold", "when": "unstuck", "name": "held", "end": true },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 1, "blocked": "stay" },
+   { "form": "kick", "tag": "top speed", "when": "unstuck", "parts": [{ "axis": { "vec": [1, 0, 0] }, "floor": "-2000 u/s", "ceiling": "2000 u/s" }, { "axis": "up", "floor": "-2000 u/s", "ceiling": "2000 u/s" }, { "axis": { "vec": [0, 0, 1] }, "floor": "-2000 u/s", "ceiling": "2000 u/s" }] },
+   { "form": "memory", "tag": "weapon", "if": ["key:alt"], "name": "gauss charge", "fill": 50, "largest": 200 },
+   { "form": "kick", "tag": "weapon", "when": "release:alt", "if": ["[mem:gauss charge] >= 25"], "axis": { "of": "view", "flat": true }, "add": "[mem:gauss charge] * -5 u/s", "then": ["x:gauss"] },
+   { "form": "memory", "tag": "weapon", "when": "release:alt", "name": "gauss charge", "set": 0 }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [0, 90, 0], "every": 20, "shape": "pulse", "phase": 0.35 } }], "spawn": [0, 1.5, 0] }, "seconds": 13.4, "hands": { "steps": [{ "hold": ["alt"], "for": 4.1 }, { "for": 0.1 }], "loop": 0 }, "expect": [49.9, 50.1], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 1] } },
+  "rivals": [ { "rule": 4, "set": { "fill": 1000 }, "why": "Maybe the charge time is what matters, not being stuck." }, { "rule": 3, "set": { "strength": 0 }, "why": "Maybe the speed limit on release makes the launch." } ]
+ },
+ {
+  "id": "gate-launch-gta5", "name": "Gate launch, mild", "game": "GTA V", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://dexerto.com/gta/gta-online-players-discover-return-of-classic-car-glitch-1343013", "https://www.svg.com/195703/gtas-biggest-glitch-is-back/"],
+  "plain": "A closing gate squeezes into your car. The game has to separate the two, and it does so by giving the car speed.",
+  "how": "Drive the nose of the car between a closing gate and its post and let the gate squeeze it.",
+  "why": "Pushing out is speed = share x depth / time of one step. Half a metre, a fifth per step, 60 steps a second: 6 m/s.",
+  "note": "The trick is documented; the engine is closed, so share and dead zone are our model. A share of 0.2 is what common physics engines use, and it only gives a shove. See the wild version for what the clips look like.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "dead": 0.005, "largest": "none", "keep": 1 } ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [1.46, 1.5, -0.95], "size": [1, 3, 1] }, { "at": [-2.96, 1.5, -0.95], "size": [4, 3, 1], "motion": { "by": [2, 0, 0], "every": 4, "shape": "triangle" } }], "spawn": [0, 0.001, 0] }, "seconds": 1.2, "hands": { "steps": [{}] }, "take": "most", "expect": [5.6, 6.2], "control": { "rule": 0, "set": { "keep": 0 }, "expect": [null, 1] } },
+  "rivals": [ { "rule": 0, "set": { "dead": 0 }, "why": "Maybe the small ignored depth matters." }, { "rule": 0, "set": { "sum": 1 }, "why": "Maybe several contacts have to add up." } ]
+ },
+ {
+  "id": "gate-launch-gta5-wild", "variantOf": "gate-launch-gta5", "name": "Gate launch, wild", "game": "GTA V", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://dexerto.com/gta/gta-online-players-discover-return-of-classic-car-glitch-1343013", "https://www.svg.com/195703/gtas-biggest-glitch-is-back/"], "links": ["https://kotaku.com/gta-onlines-car-exploit-is-still-polarizing-players-1824264759"],
+  "plain": "The same squeeze, but the game pushes the car out harder than needed and has no upper limit. The car shoots away.",
+  "how": "Drive the nose of the car between a closing gate and its post and let the gate squeeze it.",
+  "why": "The push grows with the depth and nothing caps it. Half a metre in one step at 60 steps a second is 30 m/s, and a push that overshoots gives more.",
+  "note": "Chosen so that half a metre of overlap gives about 50 m/s, to look like the clips. Not measured in the game. Put a limit of 10 m/s on it, as Unity does, and the launch is gone.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 1.7, "dead": 0.005, "largest": "none", "keep": 1 } ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [1.46, 1.5, -0.95], "size": [1, 3, 1] }, { "at": [-2.96, 1.5, -0.95], "size": [4, 3, 1], "motion": { "by": [2, 0, 0], "every": 4, "shape": "triangle" } }], "spawn": [0, 0.001, 0] }, "seconds": 1.2, "hands": { "steps": [{}] }, "take": "most", "expect": [48, 52], "control": { "rule": 0, "set": { "largest": 10 }, "expect": [null, 10.5] } },
+  "rivals": [ { "rule": 0, "set": { "dead": 0 }, "why": "Maybe the small ignored depth matters." }, { "rule": 0, "set": { "sum": 1 }, "why": "Maybe several contacts have to add up." } ]
+ },
+ {
+  "id": "collider-pop-nfs-heat", "name": "Terrain launch", "game": "Need for Speed Heat", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://forums.ea.com/discussions/need-for-speed-franchise-discussion-en/nfs-heat-terrain-bug/9385462"], "links": ["https://youtu.be/fmAmqq_jYyY?t=253"],
+  "plain": "You drive along and the car is suddenly thrown into the air by something you cannot see.",
+  "how": "Drive over the spot. In the lab a hidden block pops up inside the car.",
+  "why": "Something solid is suddenly inside the car. The deeper it sits, the harder the game pushes the car out.",
+  "note": "Only the effect is documented. The hidden block, the share of 0.3 and the limit of 30 m/s are our model.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.3, "dead": 0.005, "largest": 30, "keep": 1 } ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.4, -15], "size": [8, 0.8, 12], "motion": { "by": [0, -2, 0], "every": 1, "shape": "saw", "phase": 0.5 } }], "spawn": [0, 0.001, 0] }, "start": { "speed": 30 }, "seconds": 0.6, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "up speed", "take": "most", "expect": [13, 14.5], "control": { "rule": 0, "set": { "largest": 3 }, "expect": [null, 3] } },
+  "rivals": [ { "rule": 0, "set": { "dead": 0 }, "why": "Maybe the small ignored depth matters." }, { "rule": 0, "set": { "sum": 1 }, "why": "Maybe floor and block push together." } ]
+ },
+ {
+  "id": "swing-set-gta4", "name": "Swing set", "game": "GTA IV", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://www.grandtheftwiki.com/Swingset_Glitch", "https://rfgeneration.com/news/glitch/The-Glitch-Files-File-4-The-Swingset-Glitch-1119.php"],
+  "plain": "Back a car into a playground swing, let go of everything and wait. The swing throws the car across the city.",
+  "how": "Reverse into the swing set, stop with the handbrake (Space), then let go of all controls.",
+  "why": "The swing sinks into the resting car. While you hold the brake nothing is pushed apart. When you let go, the whole overlap is turned into speed at once, without a limit.",
+  "note": "The steps are documented, the cause is not. That the brake holds back the push, and the share of 1.7, are our model.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck", "!key:jump", "!key:forward", "!key:back"], "target": "overlap", "result": "speed", "share": 1.7, "dead": 0.005, "largest": "none", "keep": 1 },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck", "key:jump"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.9, 2.46], "size": [1.6, 0.6, 1], "motion": { "by": [0, 0, -1.51], "every": 4, "shape": "sine" } }], "spawn": [0, 0.001, 0] }, "seconds": 2.3, "hands": { "steps": [{ "hold": ["jump"], "for": 2 }, {}] }, "take": "most", "expect": [47, 52], "control": { "rule": 0, "set": { "largest": 10 }, "expect": [null, 10.5] } },
+  "rivals": [ { "rule": 1, "set": { "blocked": "slide" }, "why": "Maybe the car has to be held still by the brake." }, { "rule": 0, "set": { "dead": 0 }, "why": "Maybe the small ignored depth matters." } ]
+ },
+ {
+  "id": "push-out-unity", "name": "Push-out in Unity (PhysX)", "game": "Unity games", "family": "Stuck and squeezed", "badge": "documented", "sources": ["https://docs.unity3d.com/ScriptReference/Physics-defaultMaxDepenetrationVelocity.html"],
+  "plain": "When you overlap a wall you are given speed out of it, but never more than 10 m/s. That speed stays with you.",
+  "how": "Get inside something solid and see how fast you leave it.",
+  "why": "Speed = share x depth / step time, cut off at the limit.",
+  "note": "The limit of 10 m/s is documented. The share of 0.2 per step is our model.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "largest": 10, "keep": 1 } ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, -0.6] }, "seconds": 0.5, "hands": { "steps": [{}] }, "take": "most", "expect": [8.9, 10], "control": { "rule": 0, "set": { "keep": 0 }, "expect": [null, 0.1] } },
+  "rivals": [ { "rule": 0, "set": { "sum": 1 }, "why": "Maybe floor and wall have to push together." }, { "rule": 0, "set": { "dead": 0.02 }, "why": "Maybe the last centimetres give the speed." } ]
+ },
+ {
+  "id": "push-out-bullet", "variantOf": "push-out-unity", "name": "Push-out in Bullet", "game": "Games with the Bullet engine", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/bulletphysics/bullet3/blob/master/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp", "https://github.com/bulletphysics/bullet3/blob/master/src/BulletDynamics/ConstraintSolver/btContactSolverInfo.h"],
+  "plain": "Deep overlaps only move you out and leave no speed. Only the last 4 cm turn into real speed, and that is hardly half a metre per second.",
+  "how": "Get inside something solid and see how slowly you leave it.",
+  "why": "Deeper than 0.04 m the push goes into a separate account that is thrown away after the step. Below that, speed = 0.2 x depth x 60.",
+  "note": "With these standard values Bullet does not launch you. Games that do launch you have changed them.",
+  "replaces": { "push out": 0 }, "rate": 60,
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "largest": "none", "keep": "if([depth] < 0.04, 1, 0)" } ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, -0.1] }, "seconds": 0.5, "hands": { "steps": [{}] }, "take": "most", "expect": [0.1, 0.48], "control": { "rule": 0, "set": { "keep": 1 }, "expect": [5, 6] } }
+ },
+ {
+  "id": "push-out-box2d", "variantOf": "push-out-unity", "name": "Push-out in Box2D v3", "game": "Games with the Box2D engine", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/erincatto/box2d/blob/main/src/types.c", "https://github.com/erincatto/box2d/blob/main/src/contact_solver.c"],
+  "plain": "You are pushed out at 3 m/s at most, and a second pass takes that speed away again. You end up free and standing still.",
+  "how": "Get inside something solid and watch yourself being set down gently.",
+  "why": "Both leaks are closed: the push has a limit and is not kept.",
+  "note": "The limit and the second pass are in the code. The soft spring of the engine is simplified here to a share of 0.2.",
+  "replaces": { "push out": 0 }, "rate": 60,
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "largest": 3, "keep": 0 } ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, -0.1] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "real speed", "take": "most", "expect": [2.9, 3.1], "control": { "rule": 0, "set": { "largest": "none" }, "expect": [5.8, 6.1] } }
+ },
+ {
+  "id": "push-out-source", "variantOf": "push-out-unity", "name": "Nudging free in Source and Half-Life", "game": "Half-Life, Source games", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "These games do not push you out at all. They try a few tiny side steps, and if none is free you stay stuck.",
+  "how": "Get stuck a hair deep and you pop free. Get stuck deeper and you stay, which is what stuck launches need.",
+  "why": "Only your place changes, never your speed. The largest steps are 2 units sideways and 6 units up.",
+  "note": "The table in the code also holds slanted steps; here only straight ones are tried.",
+  "replaces": { "push out": 0 },
+  "rules": [
+   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["down", "up", { "vec": [1, 0, 0] }, { "vec": [-1, 0, 0] }, { "vec": [0, 0, 1] }, { "vec": [0, 0, -1] }], "step": "0.125 u", "furthest": "0.125 u", "onFail": "go back" },
+   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": [{ "vec": [1, 0, 0] }, { "vec": [-1, 0, 0] }, { "vec": [0, 0, 1] }, { "vec": [0, 0, -1] }], "step": "2 u", "furthest": "2 u", "onFail": "go back" },
+   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["up"], "step": "1 u", "furthest": "6 u", "onFail": "go back" },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0.36] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "depth", "expect": [0, 0.0012], "control": { "rule": 1, "set": { "furthest": 0 }, "expect": [0.039, 0.041] } }
+ },
+ {
+  "id": "push-out-sm64", "variantOf": "push-out-unity", "name": "Push-out in Super Mario 64", "game": "Super Mario 64", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c"],
+  "plain": "A wall moves you out to exactly half a metre from it, in one go and without giving speed. Further in than that, it does not notice you.",
+  "how": "Get a little inside a wall and you are set down next to it.",
+  "why": "Only your place changes. All walls you touch are added up.",
+  "note": "The reach is 50 units, and 24 at a lower second height that is left out here. One unit is taken as 1 cm.",
+  "replaces": { "push out": 0 }, "units": { "w": 0.01 },
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck", "[depth] < 50 w"], "target": "overlap", "result": "position", "sum": 1 } ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "depth", "expect": [0, 0.0012], "control": { "rule": 0, "set": { "strength": 0 }, "expect": [0.39, 0.41] } }
+ },
+ {
+  "id": "stuck-jump", "name": "Stuck jump", "game": "Half-Life 2 (2004 engine), Portal 2", "family": "Stuck and squeezed", "badge": "model", "sources": [], "links": ["https://wiki.sourceruns.org/Super-Physics-Deformation.html"],
+  "plain": "A door closes on a prop until the prop is squeezed out. Jump off the prop at that moment and you take its speed with you.",
+  "how": "Put a crate into a closing door, stand on it, and jump the moment it pops up.",
+  "why": "The door keeps moving while the crate cannot, so the overlap grows. Getting rid of it becomes speed without a limit, and your jump adds the speed of what you stand on.",
+  "note": "The trick is known, but no numbers and no cause are published. The share of 0.2 (built into the crate of this room) and taking over its speed are our model.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "carry", "tag": "taken along", "when": "jump", "giver": "ground", "as": "your speed", "up": 1, "sideways": 1 },
+   { "form": "ground", "tag": "ground", "if": ["stuck"], "snapUp": 0.3 }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [1.11, 0.3, 0], "size": [1, 0.6, 4] }, { "at": [-2.65, 0.35, 0], "size": [4, 0.7, 4], "motion": { "by": [1.5, 0, 0], "every": 3, "shape": "triangle" } }, { "at": [0, 0.605, 0], "size": [1.2, 1.2, 1.2], "tags": ["crate"], "loose": { "mass": 40, "rules": [ { "form": "ground", "probe": 0.03, "snapDown": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "spring", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2 }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 1.21, 0] }, "seconds": 1.2, "hands": { "steps": [{ "until": "[giver speed] > 5" }, { "hold": ["jump"] }] }, "read": "up speed", "take": "most", "expect": [11.5, 13.4], "control": { "rule": 0, "set": { "up": 0, "sideways": 0 }, "expect": [null, 4.1] } },
+  "rivals": [ { "rule": 0, "set": { "sideways": 0 }, "why": "Maybe the sideways push of the door does it." }, { "rule": 0, "set": { "already": 1 }, "why": "Maybe the speed you already have is counted twice." } ]
+ },
+ {
+  "id": "crushed-object-launch", "name": "Crushed-object launch", "game": "Half-Life 2, Episode Two, Portal (2007 engine)", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://wiki.sourceruns.org/Super-Physics-Deformation.html"],
+  "plain": "Something that was crushed once stays charged. Every later touch pays the crushing push again.",
+  "how": "Get squeezed by the press, wait until it lifts, then jump. Each landing throws you up again.",
+  "why": "The push that should have ended the squeeze is stored and never cleared.",
+  "note": "The wiki gives this as an unproven theory. In the game a prop is crushed and you touch it afterwards; here you are the crushed one, because things cannot hand a stored value to you. The size of the push is our model.",
+  "replaces": { "push out": 0 }, "cause": "repeated bonus",
+  "rules": [
+   { "form": "memory", "tag": "stored push", "slot": "stuck", "if": ["stuck"], "name": "stored push", "set": "max([mem:stored push], 0.2 * [depth] / 0.015)" },
+   { "form": "memory", "tag": "stored push", "when": "unstuck", "name": "stored push", "keep": 1 },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" },
+   { "form": "kick", "tag": "stored push", "when": ["hit", "land"], "if": ["!stuck", "[mem:stored push] > 1"], "cooldown": 0.3, "axis": "normal", "keep": 0, "add": "[mem:stored push]" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.9, 0], "size": [3, 2, 3], "motion": { "by": [0, -1.1, 0], "every": 4, "shape": "pulse" } }], "spawn": [0, 0.001, 0] }, "seconds": 2.9, "hands": { "steps": [{ "for": 1.2 }, { "hold": ["forward"], "for": 0.6 }, { "hold": ["jump"] }] }, "read": "up speed", "take": "most", "expect": [12.8, 13.4], "control": { "rule": 1, "set": { "keep": 0 }, "expect": [null, 7] } },
+  "rivals": [ { "rule": 3, "set": { "cooldown": 0 }, "why": "Maybe one landing is counted many times." }, { "rule": 2, "set": { "whenStuck": 1 }, "why": "Maybe speed from before the squeeze is kept." } ]
+ },
+ {
+  "id": "tree-launch-gta6", "name": "Tree launch", "game": "GTA 6", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://gulfnews.com/technology/gaming/gta-6-glitches-go-viral-flying-cars-disappearing-characters-and-police-encounter-issues-spark-cyberpunk-2077-comparisons-1.500752989", "https://kami-labs.fr/en/grand-theft-auto-6/gta-6-bugs-viraux-vrais-faux/"],
+  "plain": "Hit a tree fast and the car sinks into it for an instant. The tree spits it out faster than it came in.",
+  "how": "Drive into a tree at more than 10 m/s.",
+  "why": "A fast car is noticed a step too late and is already deep inside. The crash eats its speed, but the way out is paid in new speed.",
+  "note": "Nothing is published but unverified clips; reports speak of a car shot upward after a crash. The late notice (0.02 s), the 10 m/s, the share of 1.7, the limit of 50 m/s and the slanted direction are all our model. How deep you sink, one step or nearly two, depends on when in a step you touch the tree, so the result varies.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [
+   { "form": "hit", "tag": "late wall", "where": "wall", "if": ["[flat speed] > 10"], "bounce": 0, "lossAlong": 0 },
+   { "form": "place", "tag": "late wall", "when": "wall", "if": ["[impact speed] > 10"], "to": "here", "throughFor": 0.02 },
+   { "form": "kick", "tag": "crash", "when": "stuck", "axis": "motion", "keep": 0 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "direction": { "blend": [["wall", 1], ["up", 1]] }, "result": "speed", "share": 1.7, "dead": 0.1, "largest": 50, "keep": 1 }
+  ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 4, -5.4], "size": [0.8, 8, 0.8], "tags": ["tree"] }], "spawn": [0, 0.001, 0] }, "start": { "speed": 30 }, "seconds": 0.3, "hands": { "steps": [{}] }, "read": "up speed", "take": "most", "expect": [27, 35.4], "control": { "rule": 3, "set": { "largest": 10 }, "expect": [null, 7.5] } },
+  "rivals": [ { "rule": 3, "set": { "dead": 0 }, "why": "Maybe the ignored 10 cm matter." }, { "rule": 0, "set": { "lossAlong": 0.05 }, "why": "Maybe the missing scrape along the bark matters." } ]
+ },
+ {
+  "id": "scooter-launch-gta6", "name": "Scooter launch", "game": "GTA 6", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://gulfnews.com/technology/gaming/gta-6-glitches-go-viral-flying-cars-disappearing-characters-and-police-encounter-issues-spark-cyberpunk-2077-comparisons-1.500752989", "https://kami-labs.fr/en/grand-theft-auto-6/gta-6-bugs-viraux-vrais-faux/"],
+  "plain": "A toppled scooter lies half inside you. Both of you are thrown apart, and the lighter one flies faster.",
+  "how": "Get a loose scooter to overlap you, for example by letting it fall onto you.",
+  "why": "The overlap is turned into speed for both. The scooter gets the same push the other way, divided by its weight.",
+  "note": "Nothing is published but clips. All numbers are our model, chosen like the wild gate launch. The scooter here is one box; its weight of 110 kg is a guess.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "uncapped push",
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 1.7, "dead": 0.005, "largest": "none", "sum": 1, "other": 1, "keep": 1 } ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.56, -0.8], "size": [0.6, 1.1, 1.8], "tags": ["scooter"], "loose": { "mass": 110, "rules": [ { "form": "ground", "probe": 0.03, "snapDown": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit", "bounce": 1.1 }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 }, { "form": "pull", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 1, "verticalChanges": 0 } ] } }], "spawn": [0, 0.001, 0] }, "seconds": 0.2, "hands": { "steps": [{}] }, "take": "most", "expect": [44, 51.1], "control": { "rule": 0, "set": { "largest": 10 }, "expect": [null, 10.5] } },
+  "rivals": [ { "rule": 0, "set": { "other": 0 }, "why": "Maybe it is the weight of the scooter that throws you." }, { "rule": 0, "set": { "sum": 0 }, "why": "Maybe several parts of the scooter push at once." } ]
+ },
+ {
+  "id": "crushed-tank-wot", "name": "Climbing wedged tank", "game": "World of Tanks", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://worldoftanks.eu/en/news/general-news/video-rng-episode-1-flight-tanks"], "links": ["https://www.youtube.com/watch?v=yTuSkjqAAPg", "https://kotaku.com/battlefield-1-has-a-flying-tank-problem-1788327808"],
+  "plain": "A tilted tank wedged between two walls keeps driving, and its tracks pull it straight up into the air.",
+  "how": "Drive into a corner and keep W held.",
+  "why": "Each touching surface gives the tracks full grip. One contact pulls with 0.8 of the weight, two with 1.6, and tilted by 50 degrees that is enough to lift the tank.",
+  "note": "The cause is unknown; everything here is our model. Two contacts at 0.8 lift from about 39 degrees of tilt. The tank box itself does not tilt here, only the pull does.",
+  "cause": "repeated bonus",
+  "rules": [ { "form": "pull", "tag": "track grip", "if": ["touching wall", "key:forward"], "measure": { "blend": [["up", 0.766], ["facing", 0.643]] }, "push": { "blend": [["up", 0.766], ["facing", 0.643]] }, "baseBelow": "0.8 * 22 * min([contacts], 2)" } ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [-7.778, 20, 3.364], "size": [20, 40, 2], "yaw": 45 }, { "at": [7.778, 20, 3.364], "size": [20, 40, 2], "yaw": -45 }], "spawn": [0, 0.001, 2] }, "seconds": 3, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "expect": [1, 12.6], "control": { "rule": 0, "set": { "baseBelow": "0.8 * 22" }, "expect": [null, 0.2] } },
+  "rivals": [ { "rule": 0, "set": { "push": { "blend": [["up", 0.7], ["facing", 0.714]] } }, "why": "Maybe it needs the steep tilt." }, { "rule": 0, "set": { "limit": 20 }, "why": "Maybe it needs an engine without a top speed." } ]
+ },
+ {
+  "id": "partner-cube-portal2", "name": "Partner-and-cube launch", "game": "Portal 2 co-op", "family": "Stuck and squeezed", "badge": "model", "sources": [],
+  "plain": "You are squeezed into a cube by your partner and keep jumping. Nothing moves until the partner steps away. Then all jumps come at once.",
+  "how": "Let the cube hold you, tap Space five times, then let the partner go.",
+  "why": "Each jump adds to a speed that is neither used nor wiped while you are stuck.",
+  "note": "We found no source for this trick at all: it is a guess at how it could work. The jump of 160 is Half-Life 2's. Cube and partner are one moving block here.",
+  "replaces": { "push out": 0 }, "cause": "repeated bonus",
+  "rules": [
+   { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck"], "name": "squeezed", "standing": "never", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0, "ground stop": 0 } },
+   { "form": "action", "tag": "stuck hold", "when": "unstuck", "name": "squeezed", "end": true },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 1, "blocked": "stay" },
+   { "form": "kick", "tag": "stuck jump", "when": "press:jump", "if": ["stuck"], "axis": "up", "keep": 1, "add": "160 u/s" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.9 } }], "spawn": [0, 1.5, 0] }, "seconds": 1.1, "hands": { "steps": [{ "for": 0.05 }, { "tap": ["jump"], "tapEvery": 10, "for": 0.7 }, {}] }, "read": "up speed", "expect": [18, 20.1], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 0.5] } },
+  "rivals": [ { "rule": 3, "set": { "add": "120 u/s" }, "why": "Maybe it needs an unusually high jump." }, { "rule": 0, "set": { "standing": "as measured" }, "why": "Maybe the forced floating matters." } ]
+ },
+ {
+  "id": "long-tick-launch-ets2", "name": "Long-step launch", "game": "Euro Truck Simulator 2", "family": "Stuck and squeezed", "badge": "model", "sources": [],
+  "plain": "The game stutters just as you touch a wall. In that one long step the truck sinks deep into the wall, and the next normal step throws it out.",
+  "how": "Drive at a wall and press the load key right before it: that is the stutter here (a quarter of a second in one step).",
+  "why": "The depth comes from the long step, but the push-out divides it by the short one. The speed is stretched by the ratio of the two.",
+  "note": "We found no source for the cause. The 0.25 s and the share of 0.2 are our model. If the long step itself were used for dividing, nothing would be gained: that is the control.",
+  "replaces": { "push out": 0 }, "rate": 60, "cause": "stale or coarse number",
+  "rules": [
+   { "form": "clock", "tag": "stutter", "when": "load", "lasts": 0.001, "moving": 15 },
+   { "form": "hit", "tag": "stutter", "when": "load", "lasts": 0.001, "collide": "end point only" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "speed", "share": 0.2, "largest": "none", "keep": 1 }
+  ],
+  "demo": { "on": "base-car", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0, -13.95], "size": [60, 60, 20] }], "spawn": [0, 0.001, 0] }, "start": { "speed": 20 }, "seconds": 0.2, "hands": { "steps": [{ "hold": ["load"] }] }, "expect": [22.5, 24.1], "control": { "rule": 2, "set": { "share": "0.2 / 15" }, "expect": [null, 2] } },
+  "rivals": [ { "rule": 2, "set": { "dead": 0.005 }, "why": "Maybe the first millimetres of overlap matter." }, { "rule": 2, "set": { "sum": 1 }, "why": "Maybe floor and wall push together." } ]
+ },
+ {
+  "id": "embedded-jump-openmw", "name": "Jumping while inside a wall", "game": "OpenMW (Morrowind)", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwphysics/movementsolver.cpp"],
+  "plain": "Inside something solid you count as standing whenever you are not rising. So you can jump again and again and climb up through the rock.",
+  "how": "Get deep into a wall and tap Space.",
+  "why": "The game says: stuck and not moving up means on the ground. Every time your jump runs out you are allowed a new one.",
+  "note": "The rule is in the code; that repeated jumps climb is our conclusion, not a test in the game. The game gives up pushing you out after 10 steps; here it only frees overlaps under 10 cm. The jump itself is this game's own.",
+  "replaces": { "push out": 0 }, "cause": "repeated bonus",
+  "rules": [
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck", "[stuck time] < 0.167", "[depth] < 0.1"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "ground", "tag": "stuck floor", "if": ["stuck", "!rising"], "counts": "always", "wipeUp": true },
+   { "form": "hit", "tag": "stuck floor", "if": ["stuck", "standing"], "whenStuck": 0 }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 15, 0], "size": [12, 30, 12] }], "spawn": [0, 0.001, 0] }, "seconds": 3, "hands": { "steps": [{ "when": [{ "if": "[up speed] < 1", "hold": ["jump"] }] }] }, "read": "height", "take": "most", "expect": [8, 10.5], "control": { "rule": 1, "set": { "counts": "as measured" }, "expect": [null, 1.3] } },
+  "rivals": [ { "rule": 2, "set": { "whenStuck": 1 }, "why": "Maybe the wiped speed matters." }, { "rule": 0, "set": { "strength": 0 }, "why": "Maybe the push-out lifts you." } ]
+ },
+ {
+  "id": "pause-spin-el-matador", "name": "Spin while paused", "game": "El Matador", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://www.speedrun.com/ru-RU/el_matador/forums"], "links": ["https://www.youtube.com/watch?v=GSxVL5kTXcE"],
+  "plain": "Stand at a wall, pause, spin more than a full turn, and go on. The wall shoots you away.",
+  "how": "Walk against a wall, hold P (pause), turn the view by at least 380 degrees, let go of P.",
+  "why": "While paused you can still turn, but nobody checks for walls. The turned body sinks further in with every degree, and the whole overlap is paid as speed when the game goes on.",
+  "note": "The steps and the 380 degrees come from one runner's forum post that we read only second-hand; it starts with a dive. The cause is unknown. Our model: the end of the body, 0.6 m out, is pressed in by the way it travels while you turn, share 0.2 at 60 steps a second, limit 50 m/s.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "clock", "tag": "pause", "if": ["key:pause"], "moving": 0, "world": 0 },
+   { "form": "action", "tag": "pause", "when": "pause", "name": "paused", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "action", "tag": "pause", "when": "resume", "name": "paused", "end": true },
+   { "form": "memory", "tag": "pressed in", "when": "pause", "name": "turned", "set": 0 },
+   { "form": "memory", "tag": "pressed in", "when": "pause", "name": "at wall", "set": "[touching wall]" },
+   { "form": "memory", "tag": "pressed in", "if": ["key:pause"], "name": "turned", "fill": "abs([turn rate])" },
+   { "form": "kick", "tag": "push out", "when": "resume", "if": ["[mem:at wall] > 0", "[mem:turned] >= 380 deg"], "axis": "wall", "keep": 1, "add": "min(50, 0.2 * 60 * 0.6 * [mem:turned])" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -6], "size": [40, 4, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 1.2, "hands": { "steps": [{ "hold": ["forward"], "for": 0.4 }, { "hold": ["forward", "pause"], "turn": 0.1, "for": 0.6 }, {}] }, "take": "most", "expect": [45, 50.1], "control": { "rule": 5, "set": { "fill": 0 }, "expect": [null, 8] } },
+  "rivals": [ { "rule": 0, "set": { "world": 1 }, "why": "Maybe the world going on during the pause does it." }, { "rule": 1, "set": { "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0 } }, "why": "Maybe a jump is let in during the pause." } ]
+ },
+ {
+  "id": "pause-launch-dark-messiah", "name": "Pause launch", "game": "Dark Messiah of Might and Magic", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://docs.google.com/document/d/1geHlGogsYJYGLcy9iH6tw854CabpKA78t8io_Qqwo9s"], "links": ["https://www.youtube.com/watch?v=LJuTWKrKzik"],
+  "plain": "Pause while something solid presses on you. Your body stands still, but the push is added again every step. Go on and you are fired away.",
+  "how": "Touch something so that you overlap it, hold P (pause) for a moment, let go.",
+  "why": "Normally the first push already moves you out. While you are frozen you never get out, so the same push is paid over and over.",
+  "note": "Only the name of the trick is confirmed. That the push goes on while paused, its strength and the limit of 2,000 are our model.",
+  "replaces": { "push out": 0 }, "cause": "repeated bonus",
+  "rules": [
+   { "form": "clock", "tag": "pause", "if": ["key:pause"], "moving": 0, "world": 0 },
+   { "form": "action", "tag": "pause", "when": "pause", "name": "paused", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "action", "tag": "pause", "when": "resume", "name": "paused", "end": true },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "force", "stiffness": 889 },
+   { "form": "pull", "tag": "top speed", "slot": "stuck", "if": ["stuck"], "measure": "speed", "limit": "2000 u/s", "baseAbove": "none" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0.2] }, "seconds": 1.2, "hands": { "steps": [{ "hold": ["pause"], "for": 1 }, {}] }, "read": "real speed", "take": "most", "expect": [46, 50.1], "control": { "rule": 0, "set": { "moving": 1 }, "expect": [null, 7] } },
+  "rivals": [ { "rule": 4, "set": { "limit": "3500 u/s" }, "why": "Maybe the speed limit sets the launch." }, { "rule": 0, "set": { "world": 1 }, "why": "Maybe the world going on during the pause does it." } ]
+ },
+ {
+  "id": "ragdoll-cannon-peak", "name": "Ragdoll cannon", "game": "PEAK", "family": "Other forces", "badge": "model", "sources": ["https://patchcrazy.co.uk/peak-scout-cannon-glitch-explained/", "https://peak.wiki.gg/wiki/1.44.a"], "links": ["https://www.gamespot.com/articles/peak-how-to-do-scout-cannon-glitch-skip-level/1100-6534284/"],
+  "plain": "Get shot from the cannon and keep pressing Play Dead. Every time you go limp you are flung on a bit faster.",
+  "how": "After the shot press the right mouse button again and again.",
+  "why": "Each change into the limp body hands out a push along your motion, and nothing limits how often.",
+  "note": "Guides agree on the steps (backpack in the cannon, then press again and again). Nobody has published the cause. The shot of 25 m/s and the 5 m/s per press are our model.",
+  "cause": "repeated bonus",
+  "rules": [ { "form": "kick", "tag": "going limp", "when": "press:alt", "if": ["!standing"], "cooldown": 0.05, "axis": "motion", "keep": 1, "add": 5 } ],
+  "demo": { "on": "base", "room": "air", "start": { "speed": 25 }, "seconds": 0.6, "hands": { "steps": [{ "tap": ["alt"], "tapEvery": 6, "for": 0.45 }, {}] }, "expect": [47, 50.1], "control": { "rule": 0, "set": { "add": 0 }, "expect": [24, 25.1] } },
+  "rivals": [ { "rule": 0, "set": { "axis": "view" }, "why": "Maybe what counts is where you look." }, { "rule": 0, "set": { "cooldown": 0 }, "why": "Maybe one press is counted several times." } ]
+ },
+ {
+  "id": "kraken-drive-ksp", "name": "Kraken drive", "game": "Kerbal Space Program", "family": "Other forces", "badge": "model", "sources": ["https://wiki.kerbalspaceprogram.com/wiki/Kraken_Drive"],
+  "plain": "A landing leg pressed into its own ship pushes the ship along, without fuel and without end.",
+  "how": "Hold the right mouse button for a leg pressed in by 5 cm, with Shift for 20 cm.",
+  "why": "The leg pushes the ship, but the ship does not push the leg back. Half of the pair is missing, so speed comes from nothing.",
+  "note": "That the counter-push is missing comes from the wiki. The strength is our model, set to the 15 to 60 g the wiki names (5 cm = 15 g). In the game the leg breaks when pressed too hard; that is left out.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "pull", "tag": "leg on ship", "slot": "force", "if": ["key:alt"], "measure": "facing", "push": "facing", "baseBelow": "3000 * if([key:sprint], 0.2, 0.05)" },
+   { "form": "pull", "tag": "ship on leg", "slot": "force", "if": ["key:alt"], "strength": 0, "measure": "-facing", "push": "-facing", "baseBelow": "3000 * if([key:sprint], 0.2, 0.05)" }
+  ],
+  "demo": { "on": "base-car", "room": "air", "seconds": 1, "hands": { "steps": [{ "hold": ["alt"] }] }, "expect": [138, 150], "control": { "rule": 1, "set": { "strength": 1 }, "expect": [null, 0.5] } },
+  "rivals": [ { "rule": 0, "set": { "limit": 400 }, "why": "Maybe it is a missing top speed." }, { "rule": 0, "set": { "slot": "accelerate" }, "why": "Maybe the order of the forces matters." } ]
+ },
+ {
+  "id": "pause-boost-hl2", "name": "Pause boost", "game": "Half-Life 2 (2004 engine)", "family": "Other forces", "badge": "model", "sources": ["https://wiki.sourceruns.org/en/Source/Pauseboosting"],
+  "plain": "Run on a loose object and hit pause again and again. Each time the game goes on you are about twice as fast.",
+  "how": "Stand on a long loose thing such as a pallet, run, and tap P.",
+  "why": "Unknown. Something in going on after a pause counts your speed twice while you stand on a loose object.",
+  "note": "The steps and the doubling come from the wiki, which gives no cause. The factor of 2 is typed in, so this row shows the effect, not the reason. You need some speed first.",
+  "cause": "repeated bonus",
+  "rules": [
+   { "form": "clock", "tag": "pause", "if": ["key:pause"], "moving": 0, "world": 0 },
+   { "form": "action", "tag": "pause", "when": "pause", "name": "paused", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "action", "tag": "pause", "when": "resume", "name": "paused", "end": true },
+   { "form": "kick", "tag": "pause boost", "when": "resume", "if": ["standing", "on:loose thing"], "axis": "travel", "keep": 2, "ceiling": "3500 u/s" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5.3, 0], "size": [2000, 10, 2000] }, { "at": [0, -0.15, 0], "size": [4, 0.3, 400], "tags": ["loose thing"], "loose": { "mass": 60, "rules": [] } }], "spawn": [0, 0.001, 0] }, "start": { "speed": "190 u/s" }, "seconds": 0.25, "hands": { "steps": [{ "tap": ["pause"], "hold": ["forward"], "tapEvery": 2, "for": 0.22 }, { "hold": ["forward"] }] }, "take": "most", "expect": [35, 76], "control": { "rule": 3, "set": { "keep": 1 }, "expect": [null, 5] } },
+  "rivals": [ { "rule": 1, "set": { "mutes": { "gravity": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } }, "why": "Maybe it is only friction that is skipped while paused." }, { "rule": 0, "set": { "world": 1 }, "why": "Maybe the world moving on during the pause does it." } ]
+ },
+ {
+  "id": "prop-boost-hl2", "name": "Prop boost", "game": "Half-Life 2", "family": "Other forces", "badge": "model", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_physcannon.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://wiki.sourceruns.org/Prop-Boosting.html"],
+  "plain": "Jump over a small object, grab it below you and look up. It races to the point in front of your eyes, straight through you, and takes you along.",
+  "how": "Look down at the object, hold E to grab it, then look up quickly. Let go of E.",
+  "why": "The held object is driven at up to 1,000 units a second and feels none of your weight. Whatever it touches on the way takes on its speed, even you.",
+  "note": "Both rules (the drive of the held object and the push it gives you) are in the code. That together they make the boost is our conclusion; no speeds are published.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "place", "tag": "grab", "when": "press:use", "what": "held thing", "to": "aim", "direction": "view", "furthest": "100 u" },
+   { "form": "place", "tag": "grab", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "hands", "if": ["holding"], "target": "held", "rest": "60 u", "result": "speed", "share": 1, "largest": "1000 u/s", "other": 0 },
+   { "form": "carry", "tag": "push of things", "if": ["holding", "stuck"], "giver": "held", "as": "your speed", "sideways": 1, "up": 1, "already": 1 }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.26, 0], "size": [0.5, 0.5, 0.5], "tags": ["prop"], "loose": { "mass": 20, "rules": [ { "form": "ground", "probe": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 1.2, 0] }, "seconds": 0.3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["use"], "for": 0.03 }, { "pitch": 0, "hold": ["use"], "for": 0.12 }, {}] }, "read": "speed", "take": "most", "expect": [15, 26], "control": { "rule": 2, "set": { "largest": "100 u/s" }, "expect": [null, 5] } },
+  "rivals": [ { "rule": 2, "set": { "other": 1 }, "why": "Maybe your own hands should feel the push." }, { "rule": 3, "set": { "already": 0 }, "why": "Maybe your own speed is counted again." } ]
+ },
+ {
+  "id": "prop-flying-hl2-2004", "name": "Prop flying", "game": "Half-Life 2 (2004 engine)", "family": "Other forces", "badge": "documented", "sources": ["https://wiki.sourceruns.org/Flying.html", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_physcannon.cpp"],
+  "plain": "Hold a flat object under your own feet and jump on it, again and again, up into the sky.",
+  "how": "Stand on the object, look straight down, hold E to grab it, and press Space whenever you stand.",
+  "why": "You stand on the object and the object hangs from your hands. Nobody checks that this holds nothing up.",
+  "note": "The steps are documented. The holding distance of 65 units is our choice, so that the object ends just below your feet. How fast you climb depends on how soon the rising object counts as ground, which nobody has published; the range is wide for that reason.",
+  "cause": "missing limit",
+  "rules": [
+   { "form": "place", "tag": "grab", "when": "press:use", "what": "held thing", "to": "aim", "direction": "view", "furthest": "100 u" },
+   { "form": "place", "tag": "grab", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "hands", "if": ["holding"], "target": "held", "rest": "65 u", "result": "speed", "share": 1, "largest": "1000 u/s", "other": 0 },
+   { "form": "place", "tag": "let go", "strength": 0, "if": ["holding", "standing", "on:prop"], "slot": "end", "what": "held thing", "to": "nowhere" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.081, 0], "size": [1.2, 0.15, 1.2], "tags": ["prop"], "loose": { "mass": 20, "rules": [ { "form": "ground", "probe": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 0.17, 0] }, "seconds": 3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["use"], "for": 0.1 }, { "pitch": "-89 deg", "hold": ["use"], "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "read": "height", "take": "most", "expect": [4.5, 8], "control": { "rule": 3, "set": { "strength": 1 }, "expect": [null, 0.8] } },
+  "rivals": [ { "rule": 2, "set": { "largest": "400 u/s" }, "why": "Maybe the object has to be very fast." }, { "rule": 2, "set": { "other": 1 }, "why": "Maybe it is the missing pull on your hands." } ]
+ },
+ {
+  "id": "prop-flying-hl2-2007", "variantOf": "prop-flying-hl2-2004", "name": "Prop flying with a barrel", "game": "Half-Life 2 (2007 engine)", "family": "Other forces", "badge": "documented", "sources": ["https://wiki.sourceruns.org/Flying.html", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_physcannon.cpp"],
+  "plain": "The newer engine drops what you stand on. Barrels and supply crates still slip through, so you fly on those.",
+  "how": "As in the old engine, but with a barrel or a supply crate.",
+  "why": "The repair is a check for standing on the held object. It does not catch every shape.",
+  "note": "Which shapes work is documented, why is not. One second after grabbing, the object is also dropped if it lags more than 12 units behind.",
+  "cause": "missing limit",
+  "rules": [
+   { "form": "place", "tag": "grab", "when": "press:use", "what": "held thing", "to": "aim", "direction": "view", "furthest": "100 u" },
+   { "form": "place", "tag": "grab", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "hands", "if": ["holding"], "target": "held", "rest": "65 u", "result": "speed", "share": 1, "largest": "1000 u/s", "other": 0, "letsGoAt": "if([since:press:use] > 1, 12 u, 100 u)" },
+   { "form": "place", "tag": "let go", "if": ["holding", "standing", "on:prop", "!on:barrel"], "slot": "end", "what": "held thing", "to": "nowhere" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.081, 0], "size": [1.2, 0.15, 1.2], "tags": ["prop", "barrel"], "loose": { "mass": 20, "rules": [ { "form": "ground", "probe": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 0.17, 0] }, "seconds": 3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["use"], "for": 0.1 }, { "pitch": "-89 deg", "hold": ["use"], "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "read": "height", "take": "most", "expect": [4.5, 8], "control": { "rule": 3, "set": { "if": ["holding", "standing", "on:prop"] }, "expect": [null, 0.8] } },
+  "rivals": [ { "rule": 2, "set": { "letsGoAt": "100 u" }, "why": "Maybe the late 12-unit check is what lets you fly." }, { "rule": 2, "set": { "largest": "400 u/s" }, "why": "Maybe the object has to be very fast." } ]
+ },
+ {
+  "id": "held-object-ride-alyx", "name": "Riding a held object", "game": "Half-Life: Alyx", "family": "Other forces", "badge": "model", "sources": [], "links": ["https://www.youtube.com/watch?v=FRln1j8A3V8"],
+  "plain": "Stand on something you hold and move your hand up. The object lifts you, and your hand goes up with you.",
+  "how": "Stand on the object, look straight down, hold E. No jumping needed.",
+  "why": "The hand is placed relative to your body. The object lifts the body, so the hand is higher, so the object goes higher.",
+  "note": "We found no source that explains this trick; the video is only a list of glitches that we have not watched. Everything is a guess by analogy with prop flying. The hand speed of 2 m/s is ours.",
+  "cause": "missing limit",
+  "rules": [
+   { "form": "place", "tag": "grab", "when": "press:use", "what": "held thing", "to": "aim", "direction": "view", "furthest": "100 u" },
+   { "form": "place", "tag": "grab", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "hands", "if": ["holding"], "target": "held", "rest": 1.3, "result": "speed", "share": 1, "largest": 2, "other": 0 },
+   { "form": "place", "tag": "let go", "strength": 0, "if": ["holding", "stuck"], "slot": "stuck", "what": "held thing", "to": "nowhere" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.081, 0], "size": [1.2, 0.15, 1.2], "tags": ["prop"], "loose": { "mass": 20, "rules": [ { "form": "ground", "probe": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 } ] } }], "spawn": [0, 0.17, 0] }, "seconds": 3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["use"] }] }, "read": "height", "take": "most", "expect": [4.5, 6.2], "control": { "rule": 3, "set": { "strength": 1 }, "expect": [null, 0.6] } },
+  "rivals": [ { "rule": 2, "set": { "share": 0.5 }, "why": "Maybe the hand has to be perfectly stiff." }, { "rule": 2, "set": { "other": 1 }, "why": "Maybe it is the missing pull on your hands." } ]
+ },
+ {
+  "id": "box-jump-grey-box", "variantOf": "prop-flying-hl2-2004", "name": "Box jump", "game": "Grey-Box Testing", "family": "Other forces", "badge": "model", "sources": ["https://samhogan.itch.io/grey-box-testing"],
+  "plain": "Here it is allowed: hold a box below you, jump off it, and it is below you again when you come down.",
+  "how": "Stand on the box, look straight down, hold E, and press Space whenever you stand.",
+  "why": "The box follows your hands, and your hands follow you. So you always have a floor with you.",
+  "note": "The game uses this on purpose. Its numbers are not published; holding distance and jump are ours.",
+  "cause": "missing limit",
+  "rules": [
+   { "form": "place", "tag": "grab", "when": "press:use", "what": "held thing", "to": "aim", "direction": "view", "furthest": 4 },
+   { "form": "place", "tag": "grab", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "spring", "tag": "hands", "if": ["holding"], "target": "held", "rest": 1.98, "result": "speed", "share": 1, "largest": 20, "other": 0 },
+   { "form": "place", "tag": "let go", "strength": 0, "if": ["holding", "standing", "on:box"], "slot": "end", "what": "held thing", "to": "nowhere" }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.41, 0], "size": [0.8, 0.8, 0.8], "tags": ["box"], "loose": { "mass": 20, "rules": [ { "form": "ground", "probe": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 } ] } }], "spawn": [0, 0.83, 0] }, "seconds": 3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["use"], "for": 0.1 }, { "pitch": "-89 deg", "hold": ["use"], "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "read": "height", "take": "most", "expect": [8, 11], "control": { "rule": 3, "set": { "strength": 1 }, "expect": [null, 2.1] } },
+  "rivals": [ { "rule": 2, "set": { "largest": 10 }, "why": "Maybe the box has to be very fast." }, { "rule": 2, "set": { "other": 1 }, "why": "Maybe it is the missing pull on your hands." } ]
+ },
+ {
+  "id": "gravity-gun-jump-hl2", "name": "Gravity-gun jump", "game": "Half-Life 2", "family": "Other forces", "badge": "model", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_physcannon.cpp"],
+  "plain": "Stand on an object and punch it downwards with the gravity gun. The game flips the punch upwards, and the object takes you with it.",
+  "how": "Stand on a loose object, look straight down, press the left mouse button.",
+  "why": "A punch that points down is turned round and keeps 65 percent. You feel no recoil from it, and the rising object hands you its speed.",
+  "note": "The punch (15,000 / weight + 600 units a second, up to 250 kg, and the 0.65) is in the code. That the object passes its speed on to you is our model. The object here weighs 100 kg. In the game the punch follows your view; here it goes from the hit point to the middle of the object, which is the same when you look straight down.",
+  "cause": "misdirected correction",
+  "rules": [
+   { "form": "memory", "tag": "gravity gun", "when": "press:fire", "if": ["[view pitch] < 0"], "name": "punches", "add": 1, "cooldown": 0.5, "then": ["throw:punch"] },
+   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 }
+  ],
+  "things": { "punch": { "speed": "15000 u/s", "aim": "view", "size": 0.05, "look": "spark", "goesOff": ["contact"], "reach": 1, "rules": [ { "form": "blast", "on": "other", "if": ["[mass] <= 250"], "damage": 1, "reach": 1, "measuredTo": "centre", "perPoint": "(15000 / [mass] + 600) * 1 u/s", "after": -0.65 } ] } },
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.41, 0], "size": [0.8, 0.8, 0.8], "tags": ["prop"], "loose": { "mass": 100, "rules": [ { "form": "ground", "probe": 0.03, "liftOff": 1, "wipeUp": true }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 0.83, 0] }, "seconds": 1, "hands": { "steps": [{ "pitch": "-89 deg", "for": 0.5 }, { "pitch": "-89 deg", "hold": ["fire"] }] }, "read": "up speed", "take": "most", "expect": [11, 12.3], "control": { "rule": 1, "set": { "up": 0 }, "expect": [null, 0.5] } },
+  "rivals": [ { "rule": 1, "set": { "already": 0 }, "why": "Maybe your own speed is counted again." }, { "rule": 1, "set": { "sideways": 1 }, "why": "Maybe the sideways part of the punch matters." } ]
+ },
+ {
+  "id": "energy-orb-jump-hl2", "name": "Energy-orb jump", "game": "Half-Life 2", "family": "Other forces", "badge": "model", "sources": [],
+  "plain": "Stand on a big heavy object and let an energy orb hit it from below. The object jumps, and you jump with it.",
+  "how": "Stand on the raised plate and press the left mouse button: an orb comes up from below.",
+  "why": "The orb shares its momentum with the plate, and the plate hands you its speed without slowing down.",
+  "note": "We found no numbers and no link in our research. Orb speed 1,000, orb weight 150 kg and plate weight 250 kg are our model.",
+  "cause": "uncapped push",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "if": ["key:fire"], "slot": "end", "name": "orbs", "add": 1, "cooldown": 1, "then": ["throw:orb"] },
+   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 }
+  ],
+  "things": { "orb": { "speed": "1000 u/s", "aim": "up", "from": -0.9, "size": 0.3, "look": "ball", "goesOff": ["contact"], "reach": 1.5, "rules": [ { "form": "blast", "on": "both", "if": ["[mass] > 200"], "damage": 150, "reach": 1.5, "measuredTo": "centre", "perPoint": "1000 / (150 + [mass]) * 1 u/s" } ] } },
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [-1.4, 1, 0], "size": [0.4, 2, 2] }, { "at": [1.4, 1, 0], "size": [0.4, 2, 2] }, { "at": [0, 2.11, 0], "size": [3, 0.2, 2], "tags": ["prop"], "loose": { "mass": 250, "rules": [ { "form": "ground", "probe": 0.03, "liftOff": 1, "wipeUp": true }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 2.22, 0] }, "seconds": 0.8, "hands": { "steps": [{ "for": 0.2 }, { "hold": ["fire"] }] }, "read": "up speed", "take": "most", "expect": [8, 9.5], "control": { "rule": 1, "set": { "up": 0 }, "expect": [null, 0.5] } },
+  "rivals": [ { "rule": 1, "set": { "already": 0 }, "why": "Maybe your own speed is counted again." }, { "rule": 1, "set": { "sideways": 1 }, "why": "Maybe a sideways part of the hit matters." } ]
+ },
+ {
+  "id": "water-current-hl", "name": "Crouch-spam in a current", "game": "Half-Life, Half-Life 2", "family": "Other forces", "badge": "model", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/triggers.rst"],
+  "plain": "Flowing water should only carry you. Instead its push becomes your own speed, again in every single step.",
+  "how": "Stand in the stream and hold Ctrl: crouched you are one level deeper, and the push is twice as big. Jump to get rid of friction.",
+  "why": "50 units a second are added in every step. Only friction stops you from getting faster and faster.",
+  "note": "The 50 per depth level (feet 1, waist 2) and the friction in water are in the code. That the push becomes real speed in every step is our reading of it; then even standing still would make you very fast, which we have not tested in the game. How far crouch-spam helps is unknown.",
+  "cause": "repeated bonus",
+  "rules": [
+   { "form": "carry", "tag": "current", "every": 0.01, "if": ["in:stream"], "giver": "zone", "as": "your speed", "sideways": "(1 + 0.01 / 2) * (1 + [crouched])" },
+   { "form": "pull", "tag": "water drag", "slot": "friction", "if": ["in:stream", "crouched", "!standing"], "measure": "speed", "limit": 0, "shareAbove": 4 }
+  ],
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.25, 0], "size": [2000, 0.5, 2000], "zone": true, "tags": ["stream"], "flow": { "dir": [0, 0, -1], "speed": "50 u/s" } }], "spawn": [0, 0.001, 0] }, "seconds": 0.35, "hands": { "steps": [{ "hold": ["crouch"] }] }, "expect": [45.5, 48], "control": { "rule": 0, "set": { "as": "moves you" }, "expect": [null, 0.1] } },
+  "rivals": [ { "rule": 1, "set": { "shareAbove": 0 }, "why": "Maybe it is the drag of the water that matters." }, { "rule": 0, "set": { "sideways": "1 + [crouched]" }, "why": "Maybe the extra half step on leaving a push zone does it." } ]
+ },
+ {
+  "id": "frozen-time-hits-botw", "name": "Hits in frozen time", "game": "Zelda: Breath of the Wild", "family": "Other forces", "badge": "model", "sources": ["https://zeldaspeedruns.com/botw/techniques/stasis-launch"], "links": ["https://zeldadungeon.net/wiki/Stasis_Launch"],
+  "plain": "Freeze something in time and hit it as often as you can. It does not move. When time goes on, all hits count at once.",
+  "how": "Press the right mouse button to freeze yourself, click as often as you like, look where you want to go, wait.",
+  "why": "Frozen things cannot use up their push, and nothing leaks away. The hits simply add up.",
+  "note": "In the game you freeze an object and ride it; here you are the object. That hits build up is documented. The 5 m/s per hit, the 10 s and the direction (your view) are our model.",
+  "cause": "repeated bonus",
+  "rules": [
+   { "form": "action", "tag": "freeze", "when": "press:alt", "name": "frozen", "longest": 10, "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "clock", "tag": "freeze", "if": ["action:frozen"], "moving": 0 },
+   { "form": "memory", "tag": "stored hits", "when": "press:fire", "if": ["action:frozen"], "name": "stored hits", "keep": 1, "add": 5 },
+   { "form": "kick", "tag": "stored hits", "when": "end:frozen", "axis": "view", "keep": 0, "add": "[mem:stored hits]" },
+   { "form": "memory", "tag": "stored hits", "when": "end:frozen", "name": "stored hits", "set": 0 }
+  ],
+  "demo": { "on": "base", "seconds": 10.1, "hands": { "steps": [{ "hold": ["alt"], "pitch": "45 deg", "for": 0.05 }, { "tap": ["fire"], "tapEvery": 12, "for": 1.5 }, {}] }, "read": "speed", "take": "most", "expect": [38, 40.1], "control": { "rule": 2, "set": { "keep": 0 }, "expect": [null, 7.1] } },
+  "rivals": [ { "rule": 0, "set": { "longest": 5 }, "why": "Maybe the length of the freeze matters, not the number of hits." }, { "rule": 0, "set": { "mutes": { "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } }, "why": "Maybe missing gravity is what counts." } ]
+ },
+ {
+  "id": "bullet-time-bounce-botw", "name": "Bullet-time bounce", "game": "Zelda: Breath of the Wild", "family": "Other forces", "badge": "documented", "sources": ["https://www.zeldaspeedruns.com/botw/techniques/bullet-time-glitches"],
+  "plain": "In slow motion some touches are not slowed. When time goes back to normal they count about twenty times.",
+  "how": "Hold the right mouse button for slow motion, let something bump into you, and let go right at the first touch.",
+  "why": "You run at a twentieth of the speed of time. A bump that ignores this is still converted back as if it had been slowed: 2 m/s becomes 40.",
+  "note": "'Roughly 20 times' and letting go on the first touch are documented; the 0.05 follows from that. The formula is our model. In the game time recovers over about five steps, here at once.",
+  "cause": "stale or coarse number",
+  "rules": [
+   { "form": "clock", "tag": "slow motion", "if": ["key:alt"], "moving": 0.05 },
+   { "form": "carry", "tag": "bump", "if": ["key:alt", "stuck"], "giver": "touched", "as": "your speed", "sideways": "1 / 0.05", "up": "1 / 0.05", "already": 1 }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 1.5, 2.5], "size": [2, 2, 2], "motion": { "by": [0, 0, -4], "every": 4, "shape": "triangle" } }], "spawn": [0, 0.001, 0] }, "seconds": 0.8, "hands": { "steps": [{ "hold": ["alt"], "until": "stuck" }, {}] }, "take": "most", "expect": [36, 40.1], "control": { "rule": 1, "set": { "sideways": 1, "up": 1 }, "expect": [null, 2.1] } },
+  "rivals": [ { "rule": 1, "set": { "already": 0 }, "why": "Maybe the same bump is counted in several steps." }, { "rule": 0, "set": { "world": 0.05 }, "why": "Maybe it does not matter that the bump itself is not slowed." } ]
+ },
+ {
+  "id": "void-clip-hl2-2009", "name": "Void clip", "game": "Half-Life 2 (2009 engine and later)", "family": "Void and clipping", "badge": "documented", "sources": ["https://wiki.sourceruns.org/SaveLoad-buffer.html", "https://wiki.sourceruns.org/en/Source/Saveload_Clipping", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"],
+  "plain": "Outside the map everything counts as solid. You cannot walk there, but every load moves you a bit deeper, until you drop into a room below.",
+  "how": "Stand in the void and tap L. Hold Ctrl as well: crouched you sink nine times faster.",
+  "why": "In the void your speed is wiped every step, so walking gets you nowhere. A load does not walk: it tries to free you by shifting you, and leaves you where the try ended.",
+  "note": "18 units crouched is read from the code; about 2 units standing is a wiki figure. The wipe down to 4.5 units a second is documented.",
+  "replaces": { "push out": 0 }, "cause": "misdirected correction",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up", "down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "!crouched"], "to": "here", "offset": ["down", "2 u"] },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 5, 0], "size": [200, 6, 200], "tags": ["void"] }], "spawn": [0, 3, 0] }, "seconds": 3, "hands": { "steps": [{ "tap": ["load"], "tapEvery": 2, "for": 0.6 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [0, 0.05], "control": { "rule": 0, "set": { "onFail": "go back" }, "expect": [3.2, null] } }
+ },
+ {
+  "id": "load-elevator-hl2-2013", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator", "game": "Half-Life 2 (2013 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
+  "plain": "Get your feet into the floor, crouch and keep loading. Every load lowers you by exactly 18 units, until you fall out below.",
+  "how": "You need to be at least 18 units deep. Hold Ctrl and tap L. A floor of 64 units takes five loads.",
+  "why": "A load looks for free space up to 18 units above you, then up to 18 units below. After the second search it forgets to put you back.",
+  "note": "Read from the code. If you are less deep than 18 units, the first search finds the space above, and you are back on top.",
+  "replaces": { "push out": 0 }, "cause": "misdirected correction",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up", "down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.8, 0], "size": [200, 1.6, 200] }], "spawn": [0, -1.36, 0] }, "seconds": 1, "hands": { "steps": [{ "hold": ["crouch"], "for": 0.06 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [-2.6, -2.49], "control": { "rule": 0, "set": { "onFail": "go back" }, "expect": [-0.5, -0.4] } }
+ },
+ {
+  "id": "load-elevator-hl2-2004", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator, upward", "game": "Half-Life 2 (2004 to 2006 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
+  "plain": "The same glitch in the older engine goes up: every load lifts you by 18 units, right through the ceiling.",
+  "how": "Get your head into a ceiling, hold Ctrl and tap L.",
+  "why": "The older game searches only upward, and it too leaves you where the search ended.",
+  "note": "Read in the older public code for Episode One. The link goes to the newer code that it was compared with. In Half-Life 1 the same search exists, but it is switched off.",
+  "replaces": { "push out": 0 }, "cause": "misdirected correction",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.8, 0], "size": [200, 1.6, 200] }], "spawn": [0, -2.3, 0] }, "seconds": 1.23, "hands": { "steps": [{ "hold": ["crouch"], "for": 0.06 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [0, 0.03], "control": { "rule": 0, "set": { "onFail": "go back" }, "expect": [-1.45, -1.35] } }
+ },
+ {
+  "id": "load-clip-standing-hl2", "variantOf": "void-clip-hl2-2009", "name": "Save and load clip, standing", "game": "Half-Life 2 (newer engine)", "family": "Void and clipping", "badge": "documented", "sources": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
+  "plain": "Stuck in a floor and standing, every load lowers you by about 2 units.",
+  "how": "Get stuck in a floor and tap L many times.",
+  "why": "On loading, the game shifts a stuck player a little and never checks whether it helped.",
+  "note": "The 2 units are a wiki figure. The code we read covers only the crouched case.",
+  "replaces": { "push out": 0 }, "cause": "misdirected correction",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "!crouched"], "to": "here", "offset": ["down", "2 u"] },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.2, 0], "size": [200, 0.4, 200] }], "spawn": [0, -0.1, 0] }, "seconds": 3, "hands": { "steps": [{ "for": 0.03 }, { "tap": ["load"], "tapEvery": 2 }] }, "read": "height", "expect": [null, -2.2], "control": { "rule": 0, "set": { "offset": ["down", 0] }, "expect": [-0.15, 0] } }
+ },
+ {
+  "id": "load-clip-tick-perfect-hl2", "variantOf": "void-clip-hl2-2009", "name": "Tick-perfect load clip", "game": "Half-Life 2 (2009 engine and later)", "family": "Void and clipping", "badge": "model", "sources": ["https://wiki.sourceruns.org/SaveLoad-buffer.html", "https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
+  "plain": "Load in the very step before you hit the floor, and again before the game notices. You go through at full speed.",
+  "how": "Fall fast. Start tapping L as fast as you can just before you land.",
+  "why": "Speed is wiped only in a step in which you are stuck. Right after a load the walls are not back yet, so that step never comes.",
+  "note": "That a tick-perfect load keeps your speed is documented. That the walls are back 3 steps after a load is our model of it; the real length is not published.",
+  "cause": "skipped loss",
+  "rules": [ { "form": "place", "tag": "load", "when": "load", "to": "here", "keep": 1, "throughFor": 0.04 } ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.8, 0], "size": [200, 1.6, 200] }], "spawn": [0, 2, 0] }, "start": { "up": -20 }, "seconds": 0.4, "hands": { "steps": [{ "for": 0.06 }, { "tap": ["load"], "tapEvery": 1 }] }, "read": "fall speed", "expect": [25.5, 26.3], "control": { "rule": 0, "set": { "throughFor": 0 }, "expect": [null, 1] } },
+  "rivals": [ { "rule": 0, "set": { "throughFor": 0.09 }, "why": "Maybe the walls simply come back later than we think." }, { "rule": 0, "set": { "largest": 50 }, "why": "Maybe a limit on the speed after a load matters." } ]
+ },
+ {
+  "id": "void-clip-hl2-2004", "variantOf": "void-clip-hl2-2009", "name": "Void clip with speed", "game": "Half-Life 2 (2004 engine)", "family": "Void and clipping", "badge": "model", "sources": ["https://wiki.sourceruns.org/SaveLoad-buffer.html", "https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
+  "plain": "In the old engine the void does not take your speed. So every load carries you on in the direction you were already going.",
+  "how": "Enter the void with speed and tap L.",
+  "why": "Nothing wipes your speed while you are stuck. Each load gives you a short moment without walls, and the faster you are, the further you get.",
+  "note": "That the old engine keeps your speed in the void is documented. The moment without walls (3 steps here) is our model.",
+  "replaces": { "push out": 0 }, "cause": "skipped loss",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "to": "here", "keep": 1, "throughFor": 0.04 },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 1, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, 0, 0], "size": [200, 40, 200], "tags": ["void"] }], "spawn": [0, 0, 0] }, "start": { "speed": "300 u/s" }, "seconds": 1, "hands": { "steps": [{ "for": 0.1 }, { "tap": ["load"], "tapEvery": 12 }] }, "read": "travelled", "expect": [0.9, 1.8], "control": { "rule": 1, "set": { "whenStuck": 0 }, "expect": [null, 0.15] } },
+  "rivals": [ { "rule": 1, "set": { "blocked": "slide" }, "why": "Maybe you also creep on between the loads." }, { "rule": 0, "set": { "largest": 50 }, "why": "Maybe a limit on the speed after a load matters." } ]
+ },
+ {
+  "id": "load-clip-blast-hl2", "variantOf": "void-clip-hl2-2009", "name": "Blast-assisted clip", "game": "Half-Life 2", "family": "Void and clipping", "badge": "model", "sources": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"], "needs": ["stuck-launch-hl2-2013"],
+  "plain": "Save up blasts while you are stuck in a ceiling, then load. For a moment there are no walls, and all the saved speed carries you through.",
+  "how": "Switch on the stuck launch as well. Get your head stuck in a thin ceiling, drop several grenades with the left mouse button, wait for them, then press L.",
+  "why": "Stuck, you collect speed without moving. A load takes the walls away for a few steps, and that is long enough at such a speed.",
+  "note": "The saved-up blasts are read from the code. The 3 steps without walls are our model: no length is published. If you are still inside a wall after them, the game wipes the saved speed again.",
+  "cause": "skipped loss",
+  "rules": [ { "form": "place", "tag": "load", "when": "load", "to": "here", "keep": 1, "throughFor": 0.04 } ],
+  "demo": { "on": "base-half-life-2", "with": ["stuck-launch-hl2-2013"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.1, 0], "size": [200, 0.2, 200] }], "spawn": [0, 1.2, 0] }, "seconds": 2.3, "hands": { "steps": [{ "hold": ["fire"], "for": 1.3 }, { "for": 0.7 }, { "tap": ["load"], "tapEvery": 4 }] }, "read": "height", "expect": [2.2, 14], "control": { "rule": 0, "set": { "throughFor": 0 }, "expect": [1.1, 1.3] } },
+  "rivals": [ { "rule": 0, "set": { "largest": 50 }, "why": "Maybe a limit on the speed after a load matters." }, { "rule": 0, "set": { "throughFor": 0.09 }, "why": "Maybe the walls simply come back later than we think." } ]
+ },
+ {
+  "id": "crouch-out-of-bounds-hl", "name": "Crouch-spam out of bounds", "game": "Half-Life, Half-Life 2", "family": "Void and clipping", "badge": "model", "sources": ["https://forums.sourceruns.org/t/oob-save-load-movement-in-half-life/2573", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
+  "plain": "Stuck in the floor with your head out? Crouch, and you pop up on top.",
+  "how": "Get stuck less than 72 units deep and tap Ctrl.",
+  "why": "Crouching in the air pulls your feet up by 36 units. After that the game looks for free space up to 36 units higher and puts you there.",
+  "note": "Both rules are in the code. In the published Half-Life code the search runs when a crouch ends on the ground. That it also helps players out of bounds is our conclusion from a forum post.",
+  "replaces": { "push out": 0 }, "cause": "misdirected correction",
+  "rules": [
+   { "form": "place", "tag": "crouch search", "when": "start:crouch", "to": "search", "search": ["up"], "step": "1 u", "furthest": "36 u", "onFail": "go back" },
+   { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [200, 10, 200] }], "spawn": [0, -1.5, 0] }, "seconds": 0.5, "hands": { "steps": [{ "for": 0.1 }, { "hold": ["crouch"], "for": 0.1 }, {}] }, "read": "height", "expect": [0, 0.03], "control": { "rule": 0, "set": { "furthest": 0 }, "expect": [null, -0.5] } }
+ },
+ {
+  "id": "terrain-clip-hl2", "name": "Terrain clip", "game": "Half-Life 2 (old engine), Counter-Strike: Source", "family": "Void and clipping", "badge": "model", "sources": [],
+  "plain": "Hills are only a thin skin that holds you from above. Pull up your feet in the air, stretch them out again just above the ground, and they end up below the skin.",
+  "how": "Jump on the hill, hold Ctrl right away, and let go shortly before you land.",
+  "why": "Standing up in the air puts your feet 36 units lower in one step. The skin has no thickness, so nothing notices that you are now half below it.",
+  "note": "We found no link in our research and no published cause. That terrain has no thickness and holds only from above is our model. Works on pieces that are solid from one side.",
+  "cause": "misdirected correction",
+  "replaces": { "crouch": 0 },
+  "rules": [
+   { "form": "action", "tag": "air crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "air crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.05, 0], "size": [200, 0.1, 200], "oneSided": true, "tags": ["terrain"] }], "spawn": [0, 0.001, 0] }, "seconds": 1.2, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { "hold": ["crouch"], "for": 0.57 }, {}] }, "read": "height", "expect": [null, -1], "control": { "rule": 0, "set": { "headStays": 0 }, "expect": [0, 0.03] } }
+ },
+ {
+  "id": "load-wall-clip-oblivion", "name": "Wall clip on load", "game": "Oblivion", "family": "Void and clipping", "badge": "model", "sources": ["https://speeddemosarchive.com/ElderScrolls4.html"], "links": ["https://www.uesp.net/wiki/Oblivion:Minor_Glitches"], "units": { "g": 0.0143 },
+  "plain": "Load the game right in front of a wall while you run. You are there before the wall is.",
+  "how": "Get very fast, run at a thin wall, and press L just before you touch it.",
+  "why": "After loading, the game brings back your character first and the walls a moment later.",
+  "note": "That the character loads first is documented, how long the walls take is not. The 3 steps are our model; players say that it often fails. Speed here is 1,288, the run with eight potions.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "to": "here", "throughFor": "3 / 60" },
+   { "form": "action", "tag": "load", "when": "load", "name": "loading", "longest": "3 / 60", "standing": "always", "mutes": { "gravity": 0 } }
+  ],
+  "demo": { "on": "base", "rate": 60, "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0, -1.05], "size": [40, 8, 0.2] }], "spawn": [0, 0.001, 0] }, "start": { "speed": "1288 g" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["forward"], "for": 0.025 }, { "hold": ["forward", "load"] }] }, "read": "travelled", "expect": [1.6, 5.6], "control": { "rule": 0, "set": { "throughFor": 0 }, "expect": [null, 1.15] } }
+ },
+ {
+  "id": "load-wall-clip-new-vegas", "variantOf": "load-wall-clip-oblivion", "name": "Wall clip on quickload", "game": "Fallout: New Vegas", "family": "Void and clipping", "badge": "documented", "sources": ["https://pastebin.com/raw/ze6PQmMu"],
+  "plain": "After a quickload there are about ten frames without walls. Walk through.",
+  "how": "Stand close to a thin wall, hold W and press L.",
+  "why": "The walls are loaded a little later than you. Ten frames are enough even at a normal run.",
+  "note": "About 10 frames is the figure from the runners' FAQ; that these are 60 to a second is our assumption.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "place", "tag": "load", "when": "load", "to": "here", "throughFor": "10 / 60" },
+   { "form": "action", "tag": "load", "when": "load", "name": "loading", "longest": "10 / 60", "standing": "always", "mutes": { "gravity": 0 } }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0, -0.65], "size": [40, 8, 0.2] }], "spawn": [0, 0.001, 0] }, "start": { "speed": 7 }, "seconds": 0.5, "hands": { "steps": [{ "hold": ["forward", "load"] }] }, "read": "travelled", "expect": [2.5, 4], "control": { "rule": 0, "set": { "throughFor": 0 }, "expect": [null, 0.3] } }
+ },
+ {
+  "id": "tunnelling-morrowind", "name": "Tunnelling", "game": "Morrowind", "family": "Void and clipping", "badge": "model", "sources": ["https://speeddemosarchive.com/Morrowind.html"], "links": ["https://en.uesp.net/wiki/Morrowind:Alchemy"], "units": { "g": 0.0143 },
+  "plain": "Be so fast that one step is longer than the wall is thick. You are in front of it, then behind it, and never inside.",
+  "how": "Get above 70 m/s and run at a thin wall. It works only if no step ends inside the wall, so try again if you bounce off.",
+  "why": "The game looks only at where you are at the end of a step, not at the way between.",
+  "note": "That stacked speed takes players through walls is documented; the cause is our best guess. 8,610 is twice a documented run of 4,305. Checks at the end point only switch on above 30 m/s here, so that normal walking stays as it is.",
+  "cause": "stale or coarse number",
+  "rules": [ { "form": "hit", "tag": "wall", "if": ["[speed] > 30"], "collide": "end point only" } ],
+  "demo": { "on": "base", "rate": 60, "room": { "pieces": [{ "at": [0, -5, 0], "size": [4000, 10, 4000] }, { "at": [0, 0, -5.1], "size": [40, 8, 0.23] }], "spawn": [0, 3, 0] }, "start": { "speed": "8610 g" }, "seconds": 0.2, "hands": { "steps": [{}] }, "read": "travelled", "expect": [20, 25], "control": { "rule": 0, "set": { "collide": "along the path" }, "expect": [null, 5.5] } }
+ },
+ {
+  "id": "tunnelling-mario-64", "variantOf": "tunnelling-morrowind", "name": "Tunnelling", "game": "Super Mario 64", "family": "Void and clipping", "badge": "model", "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c"], "units": { "w": 0.01, "t": 0.0333333333333 },
+  "plain": "The game splits each frame into four steps and looks only at where each one ends. Above 400 units a frame you can step over a wall.",
+  "how": "Build up a huge speed with backwards long jumps, then hit a thin wall.",
+  "why": "A wall pushes only within 50 units on either side. A quarter of your speed has to be more than those 100 units.",
+  "note": "The four steps and the 50 units are in the code, 400 a frame follows from them. Two things differ here: our walls push to the nearer side, so less speed is enough, and the game refuses a step that ends where there is no floor.",
+  "cause": "stale or coarse number",
+  "rules": [
+   { "form": "hit", "tag": "wall", "if": ["[speed] > 100 w/t"], "collide": "end point only" },
+   { "form": "clock", "tag": "steps", "if": ["[speed] > 100 w/t"], "substeps": 4 }
+  ],
+  "demo": { "on": "base", "rate": 30, "room": { "pieces": [{ "at": [0, -5, 0], "size": [4000, 10, 4000] }, { "at": [0, 0, -9], "size": [40, 40, 0.2] }], "spawn": [0, 6, 0] }, "start": { "speed": "800 w/t" }, "seconds": 0.2, "hands": { "steps": [{}] }, "read": "travelled", "expect": [40, 49], "control": { "rule": 1, "set": { "substeps": 16 }, "expect": [null, 9] } }
+ },
+ {
+  "id": "noclip-hl2", "name": "Noclip", "game": "Half-Life 2 and others", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "plain": "Fly through everything. This is no glitch but a tool for the makers of the game.",
+  "how": "Hold the right mouse button, look where you want to go and hold W.",
+  "why": "Walls and gravity are ignored. What is left is a push along your view, a limit, and friction in the air.",
+  "note": "The rule is read from the code; the two factors of 5 (limit and push) are from memory. In the game you switch it on and off with one key press.",
+  "cause": "skipped loss",
+  "rules": [
+   { "form": "place", "tag": "noclip", "if": ["key:alt"], "slot": "input", "to": "here", "throughFor": 0.03 },
+   { "form": "action", "tag": "noclip", "when": "press:alt", "name": "noclip", "standing": "never", "mutes": { "ground": 0, "ground stop": 0, "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0 } },
+   { "form": "action", "tag": "noclip", "when": "release:alt", "name": "noclip", "end": true },
+   { "form": "pull", "tag": "fly", "slot": "accelerate", "if": ["action:noclip", "keys pressed"], "measure": { "blend": [["view", "[throttle]"], ["side", "[steer]"]] }, "push": { "blend": [["view", "[throttle]"], ["side", "[steer]"]] }, "limit": "5 * 320 u/s", "baseBelow": "5 * 5 * 320 u/s / 1" },
+   { "form": "pull", "tag": "fly", "slot": "force", "if": ["action:noclip"], "measure": "speed", "limit": 0, "shareAbove": 4, "lowest": "400 u/s" }
+  ],
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0, -20], "size": [40, 40, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 2, "hands": { "steps": [{ "hold": ["alt", "forward"] }] }, "read": "speed", "expect": [36.5, 38], "control": { "rule": 0, "set": { "throughFor": 0 }, "expect": [null, 5] } }
+ }
+]

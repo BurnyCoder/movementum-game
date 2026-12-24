@@ -105,6 +105,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       verticalChanges: num('factor', 1, 0, 1, 'How much of the correction reaches your up and down speed.'),
       test: pick(['from here on', 'only exactly here'], 'Whether the limit stops you beyond it, or only when hit exactly.'),
       stopBelow: num('speed', 0, 0, 1, 'Slower than this becomes a full stop.'),
+      eachAxis: flag('Every direction of the world is handled on its own, as if they were separate speeds.'),
     },
   },
   kick: {
@@ -171,6 +172,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       falloff: list('Share of the damage over distance, as points of a curve from 0 to 1 of the reach.'),
       reach: num('length', 0, 0, 20, 'How far it reaches.'),
       measuredTo: pick(['nearest of feet and centre', 'centre', 'feet'], 'Which point of you the distance is measured to.'),
+      reachTo: pick(['the same point', 'your surface'], 'What must be within reach: that same point, or any part of your body.'),
       aimOffset: num('length', 0, -1, 1, 'The push is aimed this far above your centre.'),
       lift: num('length', 0, 0, 3, 'The blast point is pulled off the surface by this.'),
       perPoint: num('speed', 0, 0, 0.5, 'Speed per damage point. May differ on the ground and in the air.'),
@@ -188,7 +190,7 @@ export const FORMS: Record<FormId, FormInfo> = {
     formula: 'stretch = distance - rest; force = stiffness x stretch^power - damping x speed, or speed = share x stretch / time',
     slot: 'force',
     sliders: {
-      target: pick(['overlap', 'anchor', 'height', 'path', 'tilt'], 'What it works on: depth inside a solid, a point, height above ground, a rail, or your tilt.'),
+      target: pick(['overlap', 'anchor', 'height', 'path', 'tilt', 'held'], 'What it works on: depth inside a solid, a point, height above ground, a rail, your tilt, or the thing you hold.'),
       rest: num('length', 0, 0, 100, 'Length or height at which it does nothing.'),
       acts: pick(['both', 'too far', 'too close'], 'When it acts.'),
       direction: axis(null, 'Direction of the push. Empty means toward the target or out of the solid.'),
@@ -203,6 +205,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       keep: num('factor', 1, 0, 1, 'Share of that speed you keep afterwards.'),
       other: num('factor', 0, 0, 1, 'Share of the push the other side feels.'),
       sum: num('factor', 0, 0, 1, '0 uses only the deepest overlap, 1 adds all of them.'),
+      rounds: num('count', 1, 1, 10, 'Overlaps are looked for and solved this many times per use, so that one wall can push you into the next.'),
       snapTo: pick(['nearest way out', 'grid line ahead'], 'Which way a push-out goes.'),
       grid: num('length', 0, 0, 2, 'Tile size for "grid line ahead".'),
       letsGoAt: num('length', 'none', 0, 100, 'It breaks beyond this stretch.'),
@@ -256,8 +259,9 @@ export const FORMS: Record<FormId, FormInfo> = {
       oldWay: num('factor', 0, 0, 1, '1 gives it back in the old direction instead of along the surface.'),
       readBack: num('factor', 0, 0, 1, 'Stored speed is replaced by the distance really moved.'),
       blocked: pick(['slide', 'stay'], 'A blocked step slides on, or leaves you where you were.'),
-      slideUses: pick(['rest of the step', 'whole step'], 'How much of the step a slide may use.'),
+      slideUses: pick(['rest of the step', 'whole step', 'whole tick'], 'How much time a slide may use: what is left of the step, the whole step again, or the whole tick, however small the steps are.'),
       stepUp: num('length', 0, 0, 1, 'Ledges this high are climbed without a jump.'),
+      edgeDrop: num('length', 'none', 0, 200, 'A step that would leave no floor within this distance under your feet is refused.'),
       restStill: flag('No move at all while standing without flat speed.'),
       whenStuck: num('factor', 1, 0, 1, 'Share of your speed kept while you are stuck inside a solid.'),
       collide: pick(['along the path', 'end point only'], 'Whether collision looks along the way or only where you end up.'),
@@ -271,10 +275,11 @@ export const FORMS: Record<FormId, FormInfo> = {
     sliders: {
       name: text('Name of the action. Other rules can ask for it.'),
       end: flag('This rule ends the action instead of starting it.'),
+      again: pick(['ignored', 'start over'], 'What happens if it is started while it already runs: nothing, or its time starts again.'),
       longest: num('time', 'none', 0, 10, 'Ends by itself after this long.'),
       shortest: num('time', 0, 0, 5, 'Cannot be ended or replaced before this.'),
       priority: num('count', 0, 0, 10, 'A running action with a higher number cannot be replaced.'),
-      mutes: map('Factor per rule tag while it lasts: 0 switches those rules off.'),
+      mutes: map('Factor per rule tag while it lasts: 0 switches those rules off. A formula is read again every tick, so rules can fade back in.'),
       standing: pick(['as measured', 'always', 'never'], 'Force the ground check while it lasts.'),
       height: num('factor', 1, 0.1, 2, 'Body height while it lasts.'),
       headStays: num('factor', 0, 0, 1, 'In the air: 0 keeps your feet in place, 1 keeps your head in place.'),
@@ -292,6 +297,7 @@ export const FORMS: Record<FormId, FormInfo> = {
       world: num('factor', 1, 0, 4, 'Speed of time for everything else.'),
       moving: num('factor', 1, 0, 4, 'Speed of time for your movement.'),
       gridSpeed: num('speed', 0, 0, 1, 'Your speed is rounded to steps of this size.'),
+      gridWay: pick(['nearest', 'toward zero'], 'How speed is rounded: to the nearest step, or by cutting off the rest.'),
       gridPlace: num('length', 0, 0, 1, 'Your position is rounded to steps of this size.'),
       largestSpeed: num('speed', 'none', 0, 1000, 'Largest speed the number can hold.'),
       beyond: pick(['stop', 'wrap'], 'What happens past the largest speed.'),
@@ -306,17 +312,20 @@ export const FORMS: Record<FormId, FormInfo> = {
     formula: 'position = target + offset, or the first free spot of a search; v = keep x v, turned with the exit',
     slot: 'after move',
     sliders: {
-      to: pick(['here', 'last place', 'exit', 'anchor', 'saved', 'search', 'thrown'], 'Where to.'),
+      what: pick(['you', 'anchor', 'saved place', 'held thing'], 'What is put there: you, the anchor of a rope, a remembered spot, or a loose thing you grab.'),
+      to: pick(['here', 'last place', 'exit', 'anchor', 'saved', 'search', 'thrown', 'aim', 'nowhere'], 'Where to. "aim" is the first surface in the given direction; "nowhere" lets go.'),
+      direction: axis('view', 'Direction of "aim".'),
       offset: list('Extra distance, as a direction and a length.'),
       search: list('Directions to try, in order.'),
       step: num('length', 0.025, 0.005, 1, 'Step size of the search.'),
-      furthest: num('length', 0, 0, 50, 'How far each direction is searched.'),
-      onFail: pick(['go back', 'stay there'], 'If a direction finds nothing.'),
+      furthest: num('length', 0, 0, 50, 'How far each direction is searched, or how far the aim reaches.'),
+      onFail: pick(['go back', 'stay there'], 'If nowhere is free: be where you were, or stay where the last direction ended.'),
       keep: num('factor', 1, 0, 3, 'Share of your speed that stays.'),
       turned: num('factor', 0, 0, 1, '1 turns your speed with the exit.'),
       smallest: num('speed', 0, 0, 100, 'Leave at least this fast.'),
       largest: num('speed', 'none', 0, 100, 'Leave at most this fast.'),
       throughFor: num('time', 0, 0, 2, 'Solids are ignored this long.'),
+      through: pick(['everything', 'what you touch'], 'Which solids are ignored: all, or only the one you stand on or touch.'),
       give: pick(['nothing', 'swap', 'take its speed'], 'With a thrown thing: just go there, swap places, or take over its speed.'),
     },
   },
@@ -355,9 +364,11 @@ export const READINGS: Record<string, { dim: Dimension; help: string }> = {
   'support': { dim: 'factor', help: 'share of your foot that is on the ground' },
   'surface friction': { dim: 'factor', help: 'friction of the surface under you' },
   'mass': { dim: 'any', help: 'your mass' },
+  'ledge': { dim: 'length', help: 'height above your feet of the ledge right in front of you, up to 3 m; 0 if there is none or no room on it' },
   'contacts': { dim: 'count', help: 'surfaces touched in the last step' },
   'view to travel': { dim: 'angle', help: 'angle between view and motion' },
   'keys to travel': { dim: 'angle', help: 'angle between pressed direction and motion' },
+  'keys to facing': { dim: 'angle', help: 'angle between the pressed direction and where your body faces' },
   'view to wall': { dim: 'angle', help: 'angle between view and the way into the wall' },
   'view pitch': { dim: 'angle', help: 'how far up you look' },
   'slip': { dim: 'angle', help: 'angle between facing and motion' },
@@ -403,6 +414,9 @@ export const FACTS: Record<string, string> = {
 };
 export const FACT_PREFIXES = ['key', 'action', 'in', 'on'] as const;
 
-/** Buttons. The names say what the player presses, not what happens; rules decide that. */
-export const KEYS = ['forward', 'back', 'left', 'right', 'jump', 'crouch', 'sprint', 'dash', 'fire', 'alt', 'use', 'swap'] as const;
+/**
+ * Buttons. The names say what the player presses, not what happens; rules decide that. "load" stands for saving and loading at once, and "pause"
+ * for opening and closing a menu: both leave you where you are, but rules can listen to them (events load, pause and resume).
+ */
+export const KEYS = ['forward', 'back', 'left', 'right', 'jump', 'crouch', 'sprint', 'dash', 'fire', 'alt', 'use', 'swap', 'load', 'pause'] as const;
 export type Key = (typeof KEYS)[number];

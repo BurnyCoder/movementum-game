@@ -5,9 +5,12 @@ import './ui/style.css';
 import { Scene } from './render/scene';
 import { Sound } from './render/sound';
 import { Controls } from './game/input';
-import { beat, chosen, finished, game, hint, mode, openCard, panel, restart, say, setStack, settings } from './ui/store';
-import { giveStart } from './modes/lab';
+import { beat, chosen, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, turnWheel, wheel, type Mode } from './ui/store';
+import { giveStart, openLab } from './modes/lab';
 import { flatLen, len } from './sim/vec';
+import { finish, ghostOf } from './modes/finish';
+import { markSolved } from './modes/puzzle';
+import { placeAt } from './modes/records';
 import { bodyOf } from './rows/compile';
 import type { Input, World } from './sim/types';
 
@@ -28,13 +31,19 @@ controls.onCommand = (code) => {
   else if (code === 'KeyB') toggle('catalogue');
   else if (code === 'KeyG') toggle('live');
   else if (code === 'KeyR') { restart(); if (mode.value === 'lab') giveStart(); }
-  else if (code === 'KeyZ') { s.back(1.5); say('Back 1.5 s'); }
+  else if (code === 'KeyZ') rewinding = true;
   else if (code === 'KeyP') { s.paused = !s.paused; say(s.paused ? 'Paused' : 'Running'); }
   else if (code === 'BracketLeft') { s.speed = Math.max(0.1, s.speed / 2); say(`Time ×${s.speed}`); }
   else if (code === 'BracketRight') { s.speed = Math.min(4, s.speed * 2); say(`Time ×${s.speed}`); }
   else if (code === 'Digit1') { s.save(); say('Place saved. Press 2 to return.'); }
   else if (code === 'Digit2') { s.load(); }
 };
+/** While you play, the wheel turns the slider that is pinned to it. */
+window.addEventListener('wheel', (e) => { if (controls.active && e.deltaY !== 0) turnWheel(-Math.sign(e.deltaY)); }, { passive: true });
+
+/** Hold Z to run time backwards; let go to play on from there. */
+let rewinding = false;
+window.addEventListener('keyup', (e) => { if (e.code === 'KeyZ') rewinding = false; });
 window.addEventListener('keydown', (e) => { if (e.code === 'Tab' && mode.value !== 'home' && !(e.target as HTMLElement).closest?.('.side')) e.preventDefault(); });
 
 /** Things that happen because of simulation events: hints, blocks given by the level, sounds, sparks, falling out of the world, the end of a run. */
@@ -49,6 +58,7 @@ function afterTick(w: World): void {
     if (!p) continue;
     if (p.tags?.includes('checkpoint')) s.save();
     if (p.hint) hint.value = p.hint;
+    if (p.tune) { wheel.value = p.tune; }
     if (p.gives || p.takes) give = { gives: p.gives ?? [], takes: p.takes ?? [] };
   }
   game.run?.tick();
@@ -61,11 +71,17 @@ function settle(): void {
   if (give) { const g = give; give = null; setStack([...chosen.value.filter((c) => !g.takes.includes(c.id) && !g.gives.includes(c.id)), ...g.gives.map((id) => ({ id, strength: 1 }))]); }
   if (fallen) { fallen = false; if (s.saved) s.load(); else { restart(); if (mode.value === 'lab') giveStart(); } }
   const run = game.run;
-  if (run?.ended != null && !finished.value) { const time = run.time, medal = run.medal(); finished.value = { time, medal, best: s.touched && mode.value === 'speedrun' ? null : run.store('open') }; controls.release(); }
+  if (run?.ended != null && !finished.value && !game.rerun) { finished.value = finish(reg, s, run); if (mode.value === 'puzzle') markSolved(s.setup.level.id); controls.release(); }
 }
 
 function read(dt: number): Input {
   const s = game.session!;
+  if (game.rerun) {
+    const i = game.rerun.read();
+    if (i) { controls.yaw = i.yaw; controls.pitch = i.pitch; return i; }
+    say('End of the recording'); restart();
+    return { keys: 0, yaw: controls.yaw, pitch: 0 };
+  }
   if (game.demo) {
     const i = game.demo.next(s.P, s.w);
     if (s.w.time >= game.demoEnds) { game.demo = null; controls.yaw = s.w.bodies[0]!.yaw; controls.pitch = 0; say('Your turn. R starts again.'); restart(); giveStart(); return { keys: 0, yaw: controls.yaw, pitch: 0 }; }
@@ -73,6 +89,7 @@ function read(dt: number): Input {
     return i;
   }
   const i = controls.read(dt);
+  if (s.P.lock) i.yaw = controls.yaw = 0; // seen from the side, left and right keys always mean left and right
   return finished.value ? { ...i, keys: 0 } : i;
 }
 
@@ -84,18 +101,36 @@ function frame(now: number): void {
   if (!s || mode.value === 'home') return;
   controls.sensitivity = settings.value.sensitivity;
   s.onTick = afterTick;
-  const idle = !controls.active && !game.demo && panel.value === 'none' && !openCard.value;
-  const blend = idle ? 1 : s.frame(seconds, read);
+  const idle = !controls.active && !game.demo && !game.rerun && panel.value === 'none' && !openCard.value;
+  if (rewinding && !idle) s.back(seconds * 1.5);
+  const blend = idle || rewinding ? 1 : s.frame(seconds, read);
   settle();
   const g = game.session!, b = g.w.bodies[0]!, data = bodyOf(g.stack), camera = settings.value.camera === 'auto' ? (data.camera ?? 'first person') : settings.value.camera, speed = flatLen(b.v);
   const fov = settings.value.fov + (settings.value.speedFov ? Math.min(25, speed * 0.35) : 0);
   if (Math.abs(scene.camera.fov - fov) > 0.05) { scene.camera.fov = fov; scene.camera.updateProjectionMatrix(); }
   tilt += ((settings.value.tilt && b.touchWall ? 0.12 : 0) - tilt) * 0.1;
   scene.draw(g.P, g.before, g.w, blend, { yaw: controls.yaw, pitch: controls.pitch, mode: data.lock === 'sideways' ? 'side' : camera, eye: data.eye ?? 0.89, look: data.look ?? 'person', distance: 6 + speed * 0.03, tilt });
+  const race = ghost.value && game.run && !game.rerun ? placeAt(ghost.value.run.path, ghost.value.run.step, game.run.time) : null;
+  scene.setGhost(0, race, data.look ?? 'person');
   sound.set(settings.value.sound, idle || g.paused ? 0 : len(b.v));
   if (now - lastBeat > 80) { lastBeat = now; beat.value++; }
 }
+/** Links open the game exactly as somebody else had it. */
+async function openLink(): Promise<void> {
+  try {
+    const s = await readLink(location.hash);
+    if (!s) return;
+    const id = typeof s.level === 'string' ? s.level : null;
+    if (id?.startsWith('room-')) { openLab(id.slice(5)); setStack(s.stack); restart(); giveStart(); return; }
+    const l = id === null ? (s.level as Exclude<typeof s.level, string>) : reg.level(id);
+    if (!l) throw new Error(`This version has no level "${id}"`);
+    play(l, s.stack, s.body, (['speedrun', 'puzzle'].includes(String(l.mode)) ? l.mode : 'sandbox') as Mode);
+    if (s.run) ghost.value = { run: ghostOf(reg, l, s), whose: 'shared' };
+  } catch (e) { say((e as Error).message); console.error(e); }
+}
+window.addEventListener('hashchange', () => void openLink());
 scene.resize();
 requestAnimationFrame(frame);
+void openLink();
 // For checks in the browser console and automated play tests.
 Object.assign(window, { movementum: { game, chosen, controls, restart } });

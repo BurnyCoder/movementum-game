@@ -3,7 +3,7 @@ import type { Program } from '../forms/context';
 import { reading, forwardOf } from '../forms/readings';
 import { compile, newWorld, num } from '../rows/compile';
 import type { Registry, Chosen } from '../rows/registry';
-import type { Block, Demo, LevelData, PieceData, Units } from '../rows/schema';
+import { ruleAt, type Block, type Demo, type LevelData, type PieceData, type Units } from '../rows/schema';
 import { context } from '../sim/schedule';
 import type { World } from '../sim/types';
 import { add, mul, vec } from '../sim/vec';
@@ -37,8 +37,16 @@ export function setUp(reg: Registry, b: Block, chosen: Chosen[] = picksOf(b)): {
   return { P, w, demo: b.demo! };
 }
 
+/** What a demo measures: a plain reading, or a formula such as "mean([speed], 0.5)", which needs the recorded past. */
+function measured(P: Program, demo: Demo, units?: Units): ReturnType<typeof reading> {
+  const read = demo.read ?? 'flat speed';
+  if (!read.includes('[')) return reading(read);
+  P.memory = Math.max(P.memory, Math.ceil(6 / P.dt));
+  return num(read, units);
+}
+
 export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: number; world: World; trace: number[] } {
-  const { P, w, demo } = setUp(reg, b, chosen), hands = new Performer(demo.hands, b.units), f = reading(demo.read ?? 'flat speed'), trace: number[] = [];
+  const { P, w, demo } = setUp(reg, b, chosen), hands = new Performer(demo.hands, b.units), f = measured(P, demo, b.units), trace: number[] = [];
   const ticks = Math.round(demo.seconds / P.dt), c = context(P, w, w.bodies[0]!);
   let value = f(c);
   for (let i = 0; i < ticks; i++) {
@@ -49,13 +57,18 @@ export function runDemo(reg: Registry, b: Block, chosen?: Chosen[]): { value: nu
   }
   return { value, world: w, trace };
 }
+/** Change sliders of one rule in place; null takes a slider back to neutral. */
+export function change(b: Block, at: number | string, set: Record<string, unknown>): void {
+  const r = ruleAt(b, at);
+  if (!r) throw new Error(`${b.id} has no rule ${at}`);
+  for (const [key, v] of Object.entries(set)) if (v === null) delete (r as Record<string, unknown>)[key]; else (r as Record<string, unknown>)[key] = v;
+}
 /** The same demo with the one change that should remove the effect. */
 export function runControl(reg: Registry, b: Block): number | null {
   const k = b.demo?.control;
   if (!k) return null;
   const c: Block = structuredClone(b);
-  if (k.off) c.rules = []; else Object.assign(k.rule === undefined ? {} : c.rules[k.rule]!, k.set ?? {});
-  if (k.set) for (const [key, v] of Object.entries(k.set)) if (v === null) delete (c.rules[k.rule ?? 0] as Record<string, unknown>)[key];
+  if (k.off) c.rules = []; else if (k.set) change(c, k.rule ?? 0, k.set);
   return runDemo(reg, c).value;
 }
 export const within = (x: number, [lo, hi]: [number | null, number | null]): boolean => (lo === null || x >= lo) && (hi === null || x <= hi);

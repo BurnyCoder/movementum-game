@@ -52,12 +52,19 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 90px); }
 .hint { position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%); max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
 .start-hint { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
-.toast { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 10px; }
+.wheel { position: absolute; right: 16px; bottom: 150px; width: 210px; background: var(--bg); border-radius: 12px; padding: 9px 13px; display: grid; gap: 5px; font-size: 14px; }
+.wheel > i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .wheel > i > i { display: block; height: 100%; background: var(--accent); }
+.pin { padding: 0 6px; margin-left: 6px; font-size: 11px; border-radius: 6px; color: var(--ink-2); background: none; }
+.centre { justify-content: center; } .done { color: var(--accent) !important; }
+.toast { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); z-index: 5; background: var(--bg); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 10px; }
 
 .side { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(430px, calc(100vw - 32px)); background: var(--bg); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; }
 .side header { display: flex; align-items: center; gap: 8px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
 .side header h2 { flex: 1; min-width: 0; }
-.side .body { overflow: auto; padding: 14px 15px; display: grid; gap: 13px; align-content: start; }
+.side .body { overflow: hidden auto; padding: 14px 15px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; align-content: start; scrollbar-width: thin; scrollbar-color: #4a5672 transparent; }
+.side .body > *, .morph > *, .rule > *, .block > * { min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.morph, .rule, .block { grid-template-columns: minmax(0, 1fr); }
 .block { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 7px; background: rgba(255, 255, 255, 0.03); }
 .block .row, .row { display: flex; align-items: center; gap: 7px; } .row > .grow, .grow { flex: 1; min-width: 0; }
 .name { font-weight: 640; background: none; border: 0; padding: 0; text-align: left; }
@@ -71,6 +78,14 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .slider .marks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 9px; }
 .slider .marks button { position: absolute; width: 9px; height: 9px; margin-left: -4.5px; padding: 0; border-radius: 50%; border: 2px solid #131a2a; background: var(--warn); }
 .formula { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 7px 9px; overflow-wrap: anywhere; }
+.near { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; font-size: 14px; }
+.problem { border-left: 3px solid var(--bad); padding: 2px 0 2px 10px; font-size: 14px; }
+.morph { border: 1px solid var(--line); border-radius: var(--r); padding: 9px 11px; display: grid; gap: 7px; }
+.slider .wide { grid-column: 1 / -1; width: 100%; font-size: 13px; padding: 3px 8px; }
+input.title { font-size: 17px; font-weight: 650; min-width: 0; }
+select { min-width: 0; }
+.family { display: grid; gap: 3px; } .family button { text-align: left; padding: 4px 6px; border-color: transparent; display: grid; gap: 3px; }
+.family i { height: 7px; border-radius: 0 4px 4px 0; background: var(--series-1); } .family i.neg { background: var(--series-2); }
 .list { display: grid; gap: 6px; }
 .entry { text-align: left; display: grid; gap: 3px; padding: 9px 12px; }
 .entry .fine { color: var(--ink-2); }

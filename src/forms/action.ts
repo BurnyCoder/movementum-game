@@ -7,10 +7,11 @@ export function action(c: Ctx, r: Rule): void {
   const now = c.b.action, name = r.s.name!;
   if (r.f.end) { if (now && now.name === name && c.w.time - now.since >= now.shortest) endAction(c); return; }
   const priority = r.n.priority!(c);
+  if (now && now.name === name && r.s.again === 'start over') now.since = c.w.time;
   if (now && (now.name === name || priority < now.priority || c.w.time - now.since < now.shortest)) return;
   if (now) { c.b.action = null; c.raise(`end:${now.name}`); }
   c.b.action = {
-    name, since: c.w.time, longest: r.n.longest!(c), shortest: r.n.shortest!(c), priority,
+    name, rule: r.index, since: c.w.time, longest: r.n.longest!(c), shortest: r.n.shortest!(c), priority,
     mutes: Object.fromEntries(r.mutes.map(([tag, f]) => [tag, f(c)])),
     standing: r.s.standing as 'as measured', height: r.n.height!(c), headStays: r.n.headStays!(c),
   };

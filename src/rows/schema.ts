@@ -15,24 +15,29 @@ export interface ThingData { speed?: Value; up?: Value; inherits?: Value; aim?: 
 export interface ControlsData { forward?: Value; back?: Value; side?: Value; up?: Value; combine?: string; plane?: string; opposite?: string; upCounts?: boolean; diagonal?: Value; keepUp?: Value; shortest?: Value; longest?: Value; against?: Value; snap?: number; faces?: string; turnRate?: Value; allowed?: string[] }
 export interface BodyData { id?: string; name?: string; half?: Value; height?: Value; mass?: number; stores?: 'velocity' | 'drive'; lock?: 'none' | 'sideways'; look?: string; camera?: string; eye?: number }
 export type Badge = 'source code' | 'documented' | 'model';
+/** Why speed (or height, or a way through a wall) can grow at all. Used to compare tricks that share a cause with tricks that do not. */
+export const CAUSES = ['one-way limit', 'missing limit', 'skipped loss', 'misdirected correction', 'repeated bonus', 'height into speed', 'uncapped push', 'stale or coarse number'] as const;
+export type Cause = (typeof CAUSES)[number];
 
 /** Everything needed to run a trick. The first group is shown to people only; the simulation receives the second group. */
 export interface Block {
   id: string; name: string; game: string; family: string; badge: Badge; plain: string; how?: string; why?: string; sources: string[]; note?: string; links?: string[];
   /** Other blocks this one expects, such as a body or a world piece, for the lab room and the "inactive" hint. */
-  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string;
+  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string; /** The block that this one is a game variant of. */ variantOf?: string;
   units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number;
   /** Factor on rules of other blocks, by tag: { "air cap": 0 } switches them off. Fades with this block's strength. */
   replaces?: Record<string, number>;
   /** What the hands do to perform it, and what must come out. */
   demo?: Demo;
+  /** The predicted root cause; demo.control sets it to its ordinary value. Rivals are other explanations: changing them should not remove the gain. */
+  cause?: Cause; rivals?: { rule: number | string; set: Record<string, unknown>; why: string }[];
 }
 /** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
 export interface Demo {
   on?: string; with?: string[]; body?: string; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
   start?: { speed?: Value; up?: Value; yaw?: number; at?: [number, number, number]; face?: number }; seconds: number; hands: Hands;
   read?: string; take?: 'end' | 'most' | 'least'; expect?: [number | null, number | null];
-  control?: { rule?: number; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
+  control?: { /** A number for the block's own rules, "rocket.0" for the first rule of its thing "rocket". */ rule?: number | string; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
 }
 
 export type Shape = 'box' | 'wedge' | 'roof' | 'loop' | 'halfpipe' | 'tube' | 'stairs' | 'curve' | 'rail';
@@ -42,7 +47,7 @@ export interface PieceData {
   exit?: { at: [number, number, number]; yaw?: number; pitch?: number }; motion?: { by?: [number, number, number]; every: number; shape?: 'sine' | 'triangle' | 'saw' | 'pulse'; phase?: number; circle?: number };
   loose?: { mass: number; rules?: RuleData[] }; steps?: number; path?: [number, number, number][]; label?: string; radius?: number;
   /** Shown while you are inside; blocks switched on or off when you enter. Used by the first run and the lessons. */
-  hint?: string; gives?: string[]; takes?: string[];
+  hint?: string; gives?: string[]; takes?: string[]; tune?: { id: string; path: string; lo: number; hi: number; label: string; unit?: string };
 }
 export interface LevelData { id: string; name: string; mode?: string; spawn: { at: [number, number, number]; yaw?: number; speed?: number }; floor?: number; wind?: [number, number, number]; pieces: PieceData[]; [extra: string]: unknown }
 
@@ -68,7 +73,11 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
     if (CARD_VALUES.has(key)) value(key, v); else slider(key, s, v);
   }
   for (const e of [r.when ?? [], r.then ?? [], r.refill ?? [], r.reset ?? []].flat() as string[])
-    if (!isEvent(e) && !(e.split(':')[0]! in EVENTS) && !EVENT_PREFIXES.includes(e.split(':')[0] as 'x')) bad.push(`unknown event "${e}"`);
+    {
+    const [head, arg] = e.split(':');
+    if (!isEvent(e) && !(head! in EVENTS) && !EVENT_PREFIXES.includes(head as 'x')) bad.push(`unknown event "${e}"`);
+    if ((head === 'press' || head === 'release') && !KEYS.includes(arg as 'jump')) bad.push(`unknown key in event "${e}"`);
+  }
   for (const t of ((r.if ?? []) as (string | string[])[]).flat()) attempt(`if "${t}"`, () => (/[<>=]/.test(t) ? parse(t, reader, units) : fact(t)));
   for (const s of [r.slot ?? []].flat() as string[]) if (!SLOTS.includes(s as 'move')) bad.push(`unknown slot "${s}"`);
   for (const p of (r.parts ?? []) as Record<string, unknown>[]) for (const [k, v] of Object.entries(p)) {
@@ -78,13 +87,28 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
   if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
   return bad;
 }
+/** Which rule is meant: a number for the block's own rules, "rocket.0" for the first rule of its thing "rocket", or the block's "controls" or "body". */
+export function ruleAt(b: Block, at: number | string): RuleData | undefined {
+  if (typeof at === 'number') return b.rules[at];
+  if (at === 'controls' || at === 'body') return b[at] as unknown as RuleData | undefined;
+  const dot = at.lastIndexOf('.');
+  return b.things?.[at.slice(0, dot)]?.rules?.[Number(at.slice(dot + 1))];
+}
 export function checkBlock(b: Block): string[] {
   const bad = b.rules.flatMap((r, i) => checkRule(r, b.units).map((p) => `rule ${i + 1} (${r.form}): ${p}`));
   for (const [name, t] of Object.entries(b.things ?? {})) for (const r of t.rules ?? []) bad.push(...checkRule(r, b.units).map((p) => `thing ${name} (${r.form}): ${p}`));
   for (const k of ['id', 'name', 'game', 'family', 'badge', 'plain'] as const) if (!b[k]) bad.push(`"${k}" is missing`);
   if (!['source code', 'documented', 'model'].includes(b.badge)) bad.push(`badge "${b.badge}" is unknown`);
   if (b.badge !== 'model' && !b.idea && !b.sources?.length) bad.push('needs a source');
+  const steps = b.demo?.hands?.steps ?? [];
+  for (const k of steps.flatMap((s) => [...(s.hold ?? []), ...(s.tap ?? []), ...(s.when ?? []).flatMap((w) => w.hold), ...(s.seek?.keys ?? []).flat()])) if (!KEYS.includes(k)) bad.push(`demo presses an unknown key "${k}"`);
+  if (b.demo && (b.demo.room as { spawn?: unknown[] } | undefined)?.spawn?.some((x) => typeof x !== 'number')) bad.push('demo: spawn takes plain numbers');
   for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
+  if (b.cause && !CAUSES.includes(b.cause)) bad.push(`cause "${b.cause}" is unknown`);
+  for (const r of b.rivals ?? []) if (!ruleAt(b, r.rule) || !r.why) bad.push('a rival needs an existing rule and a reason');
+  else if (typeof r.rule === 'number' || r.rule.includes('.')) bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units).map((p) => `rival: ${p}`));
+  if (b.demo?.control?.set && !ruleAt(b, b.demo.control.rule ?? 0)) bad.push('the control names a rule that does not exist');
+  if (b.exclusive && !['base', 'body', 'style'].includes(b.exclusive)) bad.push('only base, body and style may be exclusive; everything else stacks');
   for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);
   return bad;
 }

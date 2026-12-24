@@ -21,9 +21,12 @@ export function kick(c: Ctx, r: Rule, k: number): void {
   give(c, r, dv);
   const total = r.n.total!(c), now = len(b.v);
   if (now > total) b.v = mul(b.v, total / now);
-  const share = r.n.other!(c), other = b.touched >= 0 ? c.w.bodies.find((o) => c.P.pieces[c.P.solids[b.touched]!.piece]?.loose === o.id) : undefined;
-  if (share > 0 && other) other.v = mad(other.v, dv, (-share * b.mass) / other.mass);
+  const share = r.n.other!(c), other = share > 0 ? looseThing(c, b.standing ? b.floorSolid : -1) ?? looseThing(c, b.touched) : undefined;
+  if (other) other.v = mad(other.v, dv, (-share * b.mass) / other.mass);
 }
+
+/** The loose body a solid belongs to, if any. */
+const looseThing = (c: Ctx, solid: number): Ctx['b'] | undefined => (solid < 0 ? undefined : c.w.bodies.find((o) => c.P.pieces[c.P.solids[solid]!.piece]?.loose === o.id));
 
 /** Hand over a change now, or in equal parts over the rule's spread time. */
 export function give(c: Ctx, r: Rule, dv: Vec): void {

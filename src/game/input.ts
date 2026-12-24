@@ -5,7 +5,7 @@ import type { Input } from '../sim/types';
 
 export const DEFAULT_KEYS: Record<Key, string[]> = {
   forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space'], crouch: ['ControlLeft', 'KeyC'],
-  sprint: ['ShiftLeft'], dash: ['KeyE'], fire: ['Mouse0'], alt: ['Mouse2'], use: ['KeyF'], swap: ['KeyQ'],
+  sprint: ['ShiftLeft'], dash: ['KeyE'], fire: ['Mouse0'], alt: ['Mouse2'], use: ['KeyF'], swap: ['KeyQ'], load: ['KeyL'], pause: ['KeyO'],
 };
 /** Gamepad buttons in the standard layout: https://www.w3.org/TR/gamepad/#remapping */
 const PAD: Partial<Record<Key, number[]>> = { jump: [0], crouch: [1], use: [2], dash: [3], swap: [4], sprint: [5, 10], alt: [6], fire: [7] };

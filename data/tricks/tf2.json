@@ -1,0 +1,950 @@
+[
+ {
+  "id": "rocket-jump-standing-tf2", "name": "Rocket jump without crouching", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "Shoot the floor under you as you jump. The push of the blast is added to the jump, and nothing limits it.",
+  "how": "Look straight down, press Space and click at the same moment.",
+  "why": "Damage becomes speed: 6 u/s for every point in the air, 5 on the ground, 10 with wet feet. The game limits how fast you may walk, not how hard you are thrown.",
+  "note": "The rocket leaves from the middle of the view, as with the launcher called The Original; the usual one shoots 12 u further right.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it only works because the push is stronger in the air." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump", "fire"], "for": 0.015 }, { "pitch": "-89 deg" }] }, "read": "height", "take": "most", "expect": [8.3, 9.6], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.4] } }
+ },
+ {
+  "id": "rocket-jump-crouched-tf2", "name": "Crouched rocket jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "Crouch in the air just before the rocket goes off. The smaller body is thrown half again as hard.",
+  "how": "Look down, click, press Space a moment later and hold Ctrl as soon as you are off the ground.",
+  "why": "The push is divided by the size of your body box. A crouched body is 62 u high, but for pushes the game counts it as 55 instead of 82, so you get 1.49 times the push: up to 805 u/s in dry air.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it only works because the push is stronger in the air." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.4, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [14.2, 15.9], "control": { "rule": "rocket.0", "set": { "perPoint": "if([standing], 5, if([in:water], 10, 6)) * 1 * 1 u/s" }, "expect": [null, 9.8] } }
+ },
+ {
+  "id": "c-tap-tf2", "name": "C-tap", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/chrb22/abounce", "https://bakapear.github.io/bcheck/js/main.js"],
+  "plain": "Tap crouch right as you jump. You are small, but your feet stay low, so the rocket goes off closer to you and throws you higher.",
+  "how": "Look down, click, then press Space and Ctrl in the same moment and keep Ctrl down.",
+  "why": "Crouching in the air normally pulls your feet up, away from the blast. Crouching on the ground does not. A blast loses strength with distance, so low feet get more of it.",
+  "note": "That the feet stay low is read from the code and from the start height in jump calculators; it was not measured in the game. In the game Ctrl is only tapped; here you keep holding it.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "rockets", "add": 1, "delay": 0, "cooldown": 0.8, "then": ["throw:rocket"] },
+   { "form": "action", "tag": "crouch", "when": "jump", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 0 },
+   { "form": "kick", "tag": "jump", "when": "jump", "if": ["key:crouch"], "axis": "up", "floor": "289 u/s - 400 u/s2 * [dt]" }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 2, "set": { "floor": "-none" }, "why": "Maybe it is the 6 u/s of extra jump speed that a jump out of a crouch gives." },
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.4, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump", "crouch"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [16.3, 17.9], "control": { "rule": 1, "set": { "headStays": 1 }, "expect": [null, 15.9] } }
+ },
+ {
+  "id": "puddle-jump-tf2", "name": "Puddle jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/baseplayer_shared.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "Rocket jump out of shallow water. With wet feet the blast throws you much harder than in dry air.",
+  "how": "Stand in a puddle, look down, press Space and click at the same moment. Do not crouch.",
+  "why": "In dry air your own rocket is cut to 60 percent to spare your health, and the push is cut with it. With wet feet that cut is skipped: 10 u/s per point instead of 6.",
+  "note": "In the game you cannot crouch in the air while your feet are wet, so the usual crouch bonus is lost. Nothing here stops you from doing it.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "if([in:water], 10, 6) * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it is the ground: standing players are pushed less." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 0.3, 0], "size": [400, 0.6, 400], "zone": true, "tags": ["water"] }], "spawn": [0, 0.001, 0] }, "seconds": 1.5, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump", "fire"], "for": 0.015 }, { "pitch": "-89 deg" }] }, "read": "height", "take": "most", "expect": [17.3, 19.5], "control": { "rule": "rocket.0", "set": { "perPoint": "if([standing], 5, 6) * if([crouched], 82 / 55, 1) * 1 u/s" }, "expect": [null, 9.8] } }
+ },
+ {
+  "id": "pogo-tf2", "name": "Rocket pogo", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://wiki.teamfortress.com/wiki/Rocket_Launcher", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "Never land. Shoot the floor again each time you come down and bounce along on your own blasts.",
+  "how": "Stay crouched in the air. Each time you fall close to the floor, click. Look down, and tilt the view forward the faster you go.",
+  "why": "In the air there is no friction and no walking speed limit. Every shot is added to the speed you already have, so what you gained before stays.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": "rocket.0", "set": { "perPoint": "if([standing], 5.5, 6) * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it is the difference between the push on the ground and in the air." },
+   { "rule": 0, "set": { "cooldown": 0.7 }, "why": "Maybe it needs exactly this pause between shots." }
+  ],
+  "demo": { "on": "base-tf2", "start": { "speed": "600 u/s", "at": [0, 2.5, 0] }, "seconds": 4, "hands": { "steps": [{ "pitch": "-90 deg + 0.8 * [flat speed] / 1100 u/s", "hold": ["crouch"], "when": [{ "if": "([up speed] <= 0) * ([above ground] < 1 + 0.075 * [fall speed]) > 0", "hold": ["fire"] }] }] }, "expect": [15, 32], "control": { "rule": 0, "set": { "cooldown": 3 }, "expect": [null, 6.1] } }
+ },
+ {
+  "id": "wall-climb-rocket-tf2", "name": "Wall pogo and wall climb", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "Rocket up beside a wall and keep shooting the wall just below your feet. Each blast throws you further up.",
+  "how": "Rocket jump next to a wall, stay crouched, hold W into the wall, look steeply down at it and keep the button held.",
+  "why": "Each shot gives about 650 u/s up, and gravity takes 640 between two shots, so the speed of the first jump never runs out. Each push also throws you a little away from the wall, and holding W brings you back.",
+  "note": "In the game a clip holds four rockets, then you must reload. Here you can go on.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it only works because every push is tilted a little upward." },
+   { "rule": "rocket.0", "set": { "perPoint": "6 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe the first jump is what counts, because the ground weakens it." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 150, -5.65], "size": [40, 300, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 3, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-70 deg", "hold": ["crouch", "forward", "fire"] }] }, "read": "height", "expect": [40, 52], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 2] } }
+ },
+ {
+  "id": "sync-double-tf2", "name": "Synced double rocket", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/chrb22/jumpqol"],
+  "plain": "Let two of your own rockets go off under you in the same moment. You get both pushes at once.",
+  "how": "While falling, shoot the floor, fall after your rocket, shoot again just before you land. Both must hit as you touch down.",
+  "why": "The limit of 1000 u/s holds for each blast on its own, not for all of them together. If they go off in the same moment you are still close to both.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe the push is only this strong because you are in the air." },
+   { "rule": "rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is the upward tilt that every blast gets." }
+  ],
+  "demo": { "on": "base-tf2", "start": { "at": [0, 22.25, 0], "up": "-780 u/s" }, "seconds": 1.2, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch", "fire"] }] }, "read": "up speed", "take": "most", "expect": [27, 33.5], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 16.8] } }
+ },
+ {
+  "id": "speedshot-tf2", "name": "Speedshot", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump", "https://bakapear.github.io/bcheck/js/main.js"],
+  "plain": "Time a rocket so that it goes off in the instant you land. You are thrown back up before the ground can brake you.",
+  "how": "Fly in fast and crouched, shoot the spot where you will land, a little behind you. The blast must come in the same moment as the landing.",
+  "why": "Landing only stops your fall. Friction and the walking speed limit come one tick later. A push of more than 250 u/s up counts as leaving the ground before they get their turn.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "rockets", "add": 1, "delay": 0, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe the blast is stronger because you are still in the air." },
+   { "rule": 0, "set": { "cooldown": 0.1 }, "why": "Maybe it needs a second rocket right after the first." }
+  ],
+  "demo": { "on": "base-tf2", "start": { "speed": "1000 u/s", "up": "-300 u/s", "at": [0, 8.675, 0] }, "seconds": 0.9, "hands": { "steps": [{ "pitch": "-35 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-35 deg", "hold": ["crouch", "fire"] }] }, "expect": [25, 37], "control": { "rule": 0, "set": { "delay": 0.03 }, "expect": [null, 17.5] } }
+ },
+ {
+  "id": "bounce-tf2", "name": "Bounce", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code",
+  "sources": ["https://github.com/chrb22/abounce", "https://bakapear.github.io/bcheck/js/main.js", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "Jump off a floor that would teleport you away if you touched it. From the right height you count as standing just above it.",
+  "how": "Drop from the right height, here 0.94 m, and press Space in the one tick in which you count as standing.",
+  "why": "You move in steps, 15 ms apart, and floor up to 2 u below you already counts as ground. If a step happens to end between the teleporter and those 2 u, you may jump without having touched anything.",
+  "note": "The teleporter in this test is 1 u thick, our choice; anything thinner than 2 u can be bounced. From 37.5 u the 20th step ends 1.5 u above the floor.",
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": "2 u" }
+  ],
+  "cause": "stale or coarse number",
+  "rivals": [
+   { "rule": 0, "set": { "steepest": 0.5 }, "why": "Maybe the floor counts as ground because steep contacts are allowed." },
+   { "rule": 0, "set": { "alongNormal": 1 }, "why": "Maybe it is about how leaving the ground is measured." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [40, 10, 40] }, { "at": [0, 0.0125, 0], "size": [40, 0.025, 40], "zone": true, "tags": ["portal"], "rules": [{ "form": "place", "when": "enter", "to": "exit", "keep": 0 }], "exit": { "at": [0, 20, 60] } }], "spawn": [0, 0.9375, 0] }, "seconds": 0.6, "hands": { "steps": [{ "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "read": "up speed", "take": "most", "expect": [6.5, 7.3], "control": { "rule": 0, "set": { "probe": 0 }, "expect": [null, 0.5] } }
+ },
+ {
+  "id": "edge-shot-tf2", "name": "Edge shot (edgebug)", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/chrb22/jumpqol"],
+  "plain": "Clip the very last bit of an edge while falling. It takes away your fall but does not count as a landing, so the next rocket throws you up from zero.",
+  "how": "Fall past an edge so that only the back of your feet touches it, with a rocket already on its way to that spot.",
+  "why": "Hitting something and landing are checked at different moments. The hit stops your fall in the middle of a step; when the step ends you are already past the edge, and there is no floor to land on.",
+  "note": "The wiki describes the trick; the step by step reason is our reading of the code.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] },
+   { "form": "hit", "tag": "wall", "collide": "along the path" }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe a second rocket does the work." },
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it is only the stronger push for players in the air." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 20], "size": [40, 10, 40] }, { "at": [0, -60, 0], "size": [400, 10, 400] }] }, "start": { "speed": "1000 u/s", "up": "-600 u/s", "at": [0, 1.3, 2.3] }, "seconds": 0.4, "hands": { "steps": [{ "pitch": "-70 deg", "hold": ["crouch"], "for": 0.03 }, { "pitch": "-70 deg", "hold": ["crouch", "fire"] }] }, "read": "up speed", "take": "most", "expect": [9.5, 13.5], "control": { "rule": 1, "set": { "collide": "end point only" }, "expect": [null, 1] } }
+ },
+ {
+  "id": "sync-triple-tf2", "name": "Synced triple rocket", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/chrb22/jumpqol"],
+  "plain": "Three of your rockets hit the same spot in the moment you land. Each one pushes with full strength.",
+  "how": "Fly fast and far, shoot three times at the place where you will land: first far ahead, then steeper and steeper. You must fly about as fast as your rockets.",
+  "why": "Every blast has its own limit of 1000 u/s and none knows of the others. Three at once give three pushes.",
+  "note": "Hard to do by hand: the three hits must fall within 15 ms. The start of this demo was searched for with a small model of the published formulas.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe the push is only this strong because you are in the air." },
+   { "rule": "rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is the upward tilt that every blast gets." }
+  ],
+  "demo": { "on": "base-tf2", "start": { "speed": "1100 u/s", "up": "620 u/s", "at": [0, 2.5, 0] }, "seconds": 1.9, "hands": { "steps": [{ "pitch": "-6 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-6 deg", "hold": ["crouch", "fire"], "for": 0.3 }, { "pitch": "-24.5 deg", "hold": ["crouch", "fire"], "for": 0.8 }, { "pitch": "-69 deg", "hold": ["crouch", "fire"] }] }, "read": "speed", "take": "most", "expect": [46, 57], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 34] } }
+ },
+ {
+  "id": "liberty-launcher-tf2", "name": "Liberty Launcher jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "The same jump with a rocket that flies 40 percent faster. It throws you just as hard, but leaves less time between click and blast.",
+  "how": "Look down, press Space, crouch and click just after.",
+  "why": "Hits on yourself use the basic damage of the launcher, so other launchers push like the usual one. Only the flight time changes.",
+  "note": "Its lower damage to others and its larger clip play no part here.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1540 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1540 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it only works because the push is stronger in the air." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.4, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch", "fire"] }] }, "read": "height", "take": "most", "expect": [11.5, 15.5], "control": { "rule": "rocket.0", "set": { "perPoint": "if([standing], 5, if([in:water], 10, 6)) * 1 * 1 u/s" }, "expect": [null, 9.8] } }
+ },
+ {
+  "id": "blast-air-strafe-tf2", "name": "Air strafing in a blast jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "air-strafe",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "Steer a blast jump by pressing sideways and turning the same way. You keep all speed and gain a little more.",
+  "how": "After the blast let go of W. Hold A and turn left, or D and turn right.",
+  "why": "The limit of 30 u/s only looks at your speed in the direction you press. Pressed square to your flight, that speed is 0, so 30 u/s are added sideways every tick.",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   { "rule": 0, "set": { "baseBelow": "40 * [wish speed]" }, "why": "Maybe it depends on how strong the push in the air is." },
+   { "rule": 0, "set": { "limit": "30 u/s" }, "why": "Maybe it is the walking speed of the class that counts." }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "speed": "800 u/s" }, "seconds": 2, "hands": { "steps": [{ "hold": ["left"], "view": "travel", "for": 0.5 }, { "hold": ["right"], "view": "travel", "for": 0.5 }], "loop": 0 }, "expect": [21.2, 21.85], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [null, 20.1] } }
+ },
+ {
+  "id": "mantreads-air-strafe-tf2", "name": "Air strafing with the Mantreads", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "air-strafe",
+  "sources": ["https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
+  "plain": "These boots make steering stronger while you fly from a blast. The same strafe gains about six times as much speed.",
+  "how": "Rocket jump, let go of W, hold A or D and turn the same way, a little less far than usual.",
+  "why": "The limit in the direction you press grows from 30 to 90 u/s while you blast jump. The push itself is no stronger than 36 u/s per tick, so you win most when you already move 54 u/s that way.",
+  "note": "Blast jumping counts here from a blast until you land. This row changes only the steering; add any launcher to it.",
+  "replaces": { "air": 0, "air cap": 0 },
+  "rules": [
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], if([since:blast] < [air time] + 50 ms, 90 u/s, 30 u/s))", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   { "rule": 0, "set": { "baseBelow": "20 * [wish speed]" }, "why": "Maybe the boots make the push itself stronger." },
+   { "rule": 0, "set": { "limit": "min([wish speed], 90 u/s)" }, "why": "Maybe the blast has nothing to do with it and the boots always work." }
+  ],
+  "demo": { "on": "base-tf2", "with": ["rocket-jump-standing-tf2"], "room": { "pieces": [{ "at": [0, -0.5, 0], "size": [10, 1, 10] }], "spawn": [0, 1.5, 0] }, "start": { "speed": "800 u/s" }, "seconds": 1.5, "hands": { "steps": [{ "pitch": "-57 deg", "hold": ["fire"], "for": 0.015 }, { "pitch": "-57 deg", "until": "[since:blast] < 1" }, { "view": { "of": "travel", "rotate": "90 deg - 54 u/s / max([flat speed], 100 u/s)" }, "hold": ["forward"] }] }, "expect": [26, 28.6], "control": { "rule": 0, "set": { "limit": "min([wish speed], 30 u/s)" }, "expect": [null, 23.6] } }
+ },
+ {
+  "id": "sharking-tf2", "name": "Sharking", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://raw.githubusercontent.com/momentum-mod/blog/main/content/posts/changelog/0.9.30/index.md"],
+  "plain": "Skim over water like a shark fin. Hold Space at the surface and the water hardly slows you.",
+  "how": "Come in fast and flat over the water and hold Space.",
+  "why": "In water Space sets your upward speed to 100 u/s every tick. You pop out at once, and out of the water there is no friction. You are wet, and slowed, in only about one tick of sixteen.",
+  "note": "The water must reach your waist; with only wet feet you move as in air. That sharking is this bobbing at the surface is our reading of the code, not a published explanation.",
+  "rules": [
+   { "form": "kick", "tag": "swim", "slot": "jump", "if": ["[share in:water] * [body height] >= [body height] / 2 + 12 u", "key:jump"], "axis": "up", "keep": 0, "add": "100 u/s" },
+   { "form": "pull", "tag": "water drag", "slot": "friction", "if": ["[share in:water] * [body height] >= [body height] / 2 + 12 u"], "measure": "speed", "limit": 0, "shareAbove": 4 }
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 1, "set": { "shareAbove": 3 }, "why": "Maybe the water brakes too weakly." },
+   { "rule": 0, "set": { "add": "80 u/s" }, "why": "Maybe it needs exactly this swimming strength; in slime it is 80." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -20, 0], "size": [400, 1, 400] }, { "at": [0, -5, 0], "size": [400, 10, 400], "zone": true, "tags": ["water"] }], "spawn": [0, -1.35, 0] }, "start": { "speed": "600 u/s" }, "seconds": 2, "hands": { "steps": [{ "hold": ["jump"] }] }, "expect": [6, 11], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 2] } }
+ },
+ {
+  "id": "jurf-tf2", "name": "Jurf", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "Rocket jumping on steep ramps. The ramp is too steep to stand on, so you slide along it without friction, and your rockets push you on.",
+  "how": "Fall onto a steep ramp, press the key that points into the ramp, and shoot the ramp just behind you.",
+  "why": "Floors steeper than about 45 degrees never count as ground. No ground means no friction and no walking limit. Your fall turns into speed along the ramp, and blasts add to it.",
+  "note": "In the game steering is four times weaker while you slide upward on such a ramp; that is left out here. The expected range was worked out anew for a crouched body of 62 u and for the speed over ground, because the free fall afterwards hid the difference.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] },
+   { "form": "ground", "tag": "ground", "steepest": 0.7 }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "height into speed",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it is the stronger push for players in the air." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, 0, 0], "size": [20, 1, 200], "pitch": -50 }], "spawn": [0, 5, 0] }, "start": { "up": "-600 u/s" }, "seconds": 1, "hands": { "steps": [{ "view": { "vec": [0, 0, 1] }, "pitch": "-50 deg", "hold": ["crouch"], "for": 0.4 }, { "pitch": "-50 deg", "hold": ["crouch", "fire"], "for": 0.1 }, { "hold": ["crouch"] }] }, "expect": [25, 30], "control": { "rule": 1, "set": { "steepest": 0.6 }, "expect": [null, 21] } }
+ },
+ {
+  "id": "market-gardener-tf2", "name": "Market Gardener flight", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Market_Gardener"],
+  "plain": "A shovel that hits three times as hard while you fly from a blast. Land on someone and swing.",
+  "how": "Rocket jump, steer down onto your target, and press the swing key (F) before you touch the ground.",
+  "why": "The game remembers that a blast threw you and forgets it when you land. While it remembers, every swing counts 195 instead of 65.",
+  "note": "It changes no movement: the number shown is the damage of your last swing. Add any launcher to it.",
+  "rules": [
+   { "form": "memory", "tag": "state", "when": "blast", "name": "market gardener blast jumping", "set": 1 },
+   { "form": "memory", "tag": "state", "when": ["land", "enter:water"], "name": "market gardener blast jumping", "set": 0 },
+   { "form": "memory", "tag": "weapon", "when": "press:use", "slot": "end", "name": "market gardener swing damage", "set": "if([mem:market gardener blast jumping] > 0, 195, 65)", "cooldown": 0.96 }
+  ],
+  "demo": { "on": "base-tf2", "with": ["rocket-jump-standing-tf2"], "seconds": 1.6, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump", "fire"], "for": 0.015 }, { "pitch": "-89 deg", "for": 1.4 }, { "pitch": "-89 deg", "hold": ["use"] }] }, "read": "mem:market gardener swing damage", "expect": [194, 196], "control": { "rule": 0, "set": { "set": 0 }, "expect": [null, 66] } }
+ },
+ {
+  "id": "sticky-jump-tf2", "name": "Sticky jump", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://wiki.teamfortress.com/wiki/Sticky_jump", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
+  "plain": "Put a sticky bomb on the floor, step on it, jump, crouch and set it off. You choose the exact moment.",
+  "how": "Look down and click. Wait 0.8 s, press Space, hold Ctrl, then press the second mouse button.",
+  "why": "A sticky gives 9 u/s per damage point, on the ground as in the air, where a rocket gives 5 or 6. A crouched body gets 1.49 times that. Only the limit of 1000 u/s per blast stops it.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 2.6, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.81 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [23.8, 26], "control": { "rule": "sticky.0", "set": { "perPoint": 0 }, "expect": [null, 2.1] } }
+ },
+ {
+  "id": "multi-sticky-tf2", "name": "Double and triple sticky jump", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://wiki.teamfortress.com/wiki/Sticky_jump"],
+  "plain": "Lay several stickies on one spot and set them all off at once. Three stickies, three times the speed.",
+  "how": "Look down, click three times, crouch, press the second mouse button.",
+  "why": "The limit of 1000 u/s belongs to each blast, not to you. All stickies go off in the same moment, while you are still close to every one of them.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate. In the game your own health and a limit of 3500 u/s stop you sooner.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": "sticky.0", "set": { "aimOffset": 0 }, "why": "Maybe it is the upward tilt that every blast gets." },
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 2.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["crouch"], "tap": ["fire"], "tapEvery": 21, "for": 1.29 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.9 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "up speed", "take": "most", "expect": [73, 75.2], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 25.1] } }
+ },
+ {
+  "id": "sticky-charge-tf2", "name": "Charged sticky shot", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
+  "plain": "Hold the button to throw a sticky harder. Falling fast, a normal sticky stays behind you; a charged one reaches the floor first and is there to catch you.",
+  "how": "Hold fire up to 4 seconds and let go. It goes by itself after 4 seconds.",
+  "why": "A sticky does not get your own speed. It leaves at 900 u/s, or up to 2400 u/s when charged, however fast you move.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "input", "if": ["key:fire"], "name": "sticky charge charge time", "fill": 1, "largest": 4 },
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["[mem:sticky charge charge time] > 0", ["!key:fire", "[mem:sticky charge charge time] >= 4"]], "name": "stickies", "add": 1, "cooldown": 0.6, "then": ["throw:sticky", "x:thrown"] },
+   { "form": "memory", "tag": "weapon", "when": "x:thrown", "name": "sticky charge charge time", "set": 0 },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "(900 + 1500 * [mem:sticky charge charge time] / 4) * 1 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": "sticky.0", "set": { "perPoint": "10 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe a charged sticky simply pushes harder." },
+   { "rule": 1, "set": { "cooldown": 0.3 }, "why": "Maybe it is how soon the next one can follow." }
+  ],
+  "demo": { "on": "base-tf2", "start": { "at": [0, 37, 0] }, "seconds": 1.92, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["crouch", "fire"], "for": 1 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.885 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "up speed", "expect": [-18, -12.5], "control": { "rule": 0, "set": { "fill": 0.001 }, "expect": [null, -35] } }
+ },
+ {
+  "id": "sticky-air-pogo-tf2", "name": "Sticky air pogo", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Sticky_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp"],
+  "plain": "Shoot a sticky that flies along beside you, then set it off in the air. You need no floor and no wall.",
+  "how": "Right after a sticky jump look straight up and click. 0.8 s later, when the sticky is just below your feet, press the second mouse button.",
+  "why": "A sticky explodes in open air as strongly as on a wall. Shot straight up it rises at 1100 u/s, a little slower than you, so it drops behind just far enough.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.785, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.81 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"], "for": 0.045 }, { "pitch": "89.9 deg", "hold": ["crouch", "fire"], "for": 0.03 }, { "pitch": "89.9 deg", "hold": ["crouch"], "for": 0.795 }, { "pitch": "89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "up speed", "expect": [36, 39.7], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 17] } }
+ },
+ {
+  "id": "sticky-wall-climb-tf2", "name": "Sticky wall climb", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Sticky_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "Put one sticky under you and one high on the wall. The first throws you up, the second pushes again as you pass it.",
+  "how": "Next to a wall: click straight down, click again steeply up at the wall, jump off the first sticky and press the second mouse button again as you pass the other.",
+  "why": "The second sticky is not ready yet when you set off the first. That 0.8 s wait sorts them for you: each one goes off at its own time and adds its own push.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": "sticky.0", "set": { "perPoint": "8 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it needs exactly this strength." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 150, -5.65], "size": [40, 300, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 2.25, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "87 deg", "for": 0.57 }, { "pitch": "87 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "87 deg", "for": 0.21 }, { "pitch": "87 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"], "for": 0.03 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.54 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [38, 46], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 26] } }
+ },
+ {
+  "id": "sticky-prejump-tf2", "name": "Shallow sticky jump (pre-jump)", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://wiki.teamfortress.com/wiki/Sticky_jump", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "Hop first, then set off a sticky lying a good step beside you. You shoot off flat and fast, good for low corridors.",
+  "how": "Lay a sticky about 3 m ahead, turn round, jump and crouch, and set it off on the way down, before you land.",
+  "why": "From the side the push is almost flat, too weak upward to lift you off the ground. If you stand, the walking limit of 240 u/s eats it at once. In the air there is no such limit.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": "sticky.0", "set": { "perPoint": "9 * if([crouched], 1.4, 1) * 1 u/s" }, "why": "Maybe it needs exactly this bonus for a small body." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.92, "hands": { "steps": [{ "pitch": "-34 deg", "hold": ["fire"], "for": 0.03 }, { "for": 0.87 }, { "hold": ["jump"], "for": 0.015 }, { "hold": ["crouch"], "for": 0.63 }, { "hold": ["crouch", "alt"] }] }, "expect": [13.5, 15], "control": { "rule": 1, "set": { "delay": 0.135 }, "expect": [null, 6.1] } }
+ },
+ {
+  "id": "sticky-limit-tf2", "name": "Sticky limit: the ninth sets off the first", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
+  "plain": "You may have eight stickies out. Shoot a ninth and the oldest one explodes, under you if you like.",
+  "how": "Lay eight stickies, stand on the first, shoot once more.",
+  "why": "The game makes room for the new one by setting off the oldest. You are thrown without touching the second button.",
+  "note": "In the game the old sticky goes off up to 0.2 s later, here at once.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 6.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "tap": ["fire"], "tapEvery": 21, "for": 5.07 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [9.4, 10.8], "control": { "rule": 0, "set": { "uses": 8 }, "expect": [null, 0.2] } }
+ },
+ {
+  "id": "scottish-resistance-tf2", "name": "Scottish Resistance jump", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
+  "plain": "Fourteen stickies instead of eight, but each needs 1.6 s before it can go off, twice as long.",
+  "how": "Click at the floor, wait 1.6 s, jump, crouch, press the second mouse button.",
+  "why": "It pushes exactly like the usual sticky. Only waiting and counting differ, so jumps take longer to prepare.",
+  "note": "In the game this launcher sets off only the stickies you look at or stand next to; here all go off together. If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 1.6, "goesOff": ["button"], "sticks": true, "most": 14, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 3.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 1.62 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [23.8, 26], "control": { "rule": "sticky.0", "set": { "perPoint": 0 }, "expect": [null, 2.1] } }
+ },
+ {
+  "id": "quickiebomb-tf2", "name": "Quickiebomb jump", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
+  "plain": "These stickies are ready after 0.6 s instead of 0.8 s, and charge up in 1.2 s instead of 4.",
+  "how": "Click at the floor (hold to throw harder), jump, crouch, press the second mouse button.",
+  "why": "It pushes like the usual sticky here. A shorter wait means the next jump comes sooner.",
+  "note": "Our sources list its times, not whether its own damage differs, so the usual damage is used. If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "input", "if": ["key:fire"], "name": "quickiebomb charge time", "fill": 1, "largest": 1.2 },
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["[mem:quickiebomb charge time] > 0", ["!key:fire", "[mem:quickiebomb charge time] >= 1.2"]], "name": "stickies", "add": 1, "cooldown": 0.6, "then": ["throw:sticky", "x:quickie thrown"] },
+   { "form": "memory", "tag": "weapon", "when": "x:quickie thrown", "name": "quickiebomb charge time", "set": 0 },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "(900 + 1500 * [mem:quickiebomb charge time] / 1.2) * 1 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.6, "goesOff": ["button"], "sticks": true, "most": 8, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 3, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 1, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 2.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.015 }, { "pitch": "-89.9 deg", "for": 0.615 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.015 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "height", "take": "most", "expect": [23.8, 26], "control": { "rule": "sticky.0", "set": { "perPoint": 0 }, "expect": [null, 2.1] } }
+ },
+ {
+  "id": "sticky-jumper-tf2", "name": "Sticky Jumper", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "A practice launcher that never hurts you. It throws as hard as the usual one, but only two stickies may be out.",
+  "how": "Look down, click twice, crouch, press the second mouse button.",
+  "why": "The push is calculated from the usual damage even though no health is lost.",
+  "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "800 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 2, "tooMany": "oldest goes off", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "120 * 0.75", "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 2.4, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["crouch"], "tap": ["fire"], "tapEvery": 21, "for": 0.66 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.9 }, { "pitch": "-89.9 deg", "hold": ["crouch", "alt"] }] }, "read": "up speed", "take": "most", "expect": [48, 50.2], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 25.1] } }
+ },
+ {
+  "id": "momentum-sticky-tf2", "name": "Momentum Mod sticky", "game": "Momentum Mod", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
+  "sources": ["https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/shared/momentum/mom_stickybomb.cpp", "https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/server/momentum/mom_player.cpp", "https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/shared/momentum/weapon/weapon_mom_stickybomblauncher.cpp", "https://docs.momentum-mod.org/guide/gamemodes/sticky_jump/"],
+  "plain": "The sticky launcher of the racing mod: three stickies, no lost health, and a fourth makes the oldest vanish without a bang.",
+  "how": "Look down, click up to three times, press the second mouse button.",
+  "why": "The push is the same as in Team Fortress 2: 120 points at 6.75 u/s equals 90 points at 9. The limit of three keeps jumps comparable.",
+  "note": "Our sources disagree whether the limit of 1000 u/s comes before or after the bonus for crouching; here it comes after, as in Team Fortress 2. The demo stands, so it does not matter there.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "stickies", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:sticky"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire sticky"] }
+  ],
+  "things": {
+   "sticky": { "speed": "900 u/s", "up": "200 u/s", "aim": "view", "from": "if([crouched], 0.629, 0.756)", "prestep": "16 u / 900 u/s - [dt]", "gravity": "400 u/s2", "look": "sticky", "size": "0.2 u", "arm": 0.8, "goesOff": ["button"], "sticks": true, "most": 3, "tooMany": "oldest vanishes", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 120, "reach": "146 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "6.75 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 1, "set": { "delay": 0.06 }, "why": "Maybe it needs one exact moment." },
+   { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay stickies." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 3, "hands": { "steps": [{ "pitch": "-89.9 deg", "tap": ["fire"], "tapEvery": 21, "for": 1.92 }, { "pitch": "-89.9 deg", "for": 0.9 }, { "pitch": "-89.9 deg", "hold": ["alt"] }] }, "read": "up speed", "take": "most", "expect": [58, 60.8], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 20.4] } }
+ },
+ {
+  "id": "air-dash-tf2", "name": "Scout double jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "Jump once more in the air. It works while rising and while falling, once until you land.",
+  "how": "Press Space again in the air. Hold the direction you want to go.",
+  "why": "In the air the game sets your upward speed to 268 u/s, no matter how fast you were falling. Your flat speed is set to walking speed in the direction you press, so a dash also throws away speed.",
+  "note": "Flat speed above walking speed is lost, so do not use it in a fast blast jump.",
+  "rules": [
+   { "form": "kick", "tag": "air dash", "when": "press:jump", "if": ["!standing"], "uses": 1, "refill": ["land"], "parts": [{ "axis": "travel", "keep": 0 }, { "axis": "keys", "add": "[wish speed]" }, { "axis": "up", "keep": 0, "add": "268.3 u/s" }] }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.05 }, "why": "Maybe it depends on how quickly you press." },
+   { "rule": 0, "set": { "if": ["!standing", "falling"] }, "why": "Maybe it only counts because you are falling already." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.1, "hands": { "steps": [{ "for": 0.03 }, { "hold": ["jump"], "for": 0.03 }, { "for": 0.045 }, { "until": "[up speed] <= 0" }], "loop": 1 }, "read": "height", "take": "most", "expect": [2.2, 2.45], "control": { "rule": 0, "set": { "uses": 0 }, "expect": [null, 1.3] } }
+ },
+ {
+  "id": "atomizer-tf2", "name": "Atomizer triple jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "air-dash-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "With this bat in hand you may jump twice in the air instead of once.",
+  "how": "Press Space again near the top of each jump.",
+  "why": "In the air the game sets your upward speed to 268 u/s, no matter how fast you were falling. Your flat speed is set to walking speed in the direction you press, so a dash also throws away speed.",
+  "note": "In the game the bat must have been in your hands for 0.7 s.",
+  "rules": [
+   { "form": "kick", "tag": "air dash", "when": "press:jump", "if": ["!standing"], "uses": 2, "refill": ["land"], "parts": [{ "axis": "travel", "keep": 0 }, { "axis": "keys", "add": "[wish speed]" }, { "axis": "up", "keep": 0, "add": "268.3 u/s" }] }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.05 }, "why": "Maybe it depends on how quickly you press." },
+   { "rule": 0, "set": { "if": ["!standing", "falling"] }, "why": "Maybe it only counts because you are falling already." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.4, "hands": { "steps": [{ "for": 0.03 }, { "hold": ["jump"], "for": 0.03 }, { "for": 0.045 }, { "until": "[up speed] <= 0" }], "loop": 1 }, "read": "height", "take": "most", "expect": [3.3, 3.6], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 2.45] } }
+ },
+ {
+  "id": "soda-popper-tf2", "name": "Soda Popper hype jumps", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "air-dash-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "When its meter is full, this gun gives you five jumps in the air.",
+  "how": "Fill the meter by hitting others, switch it on, then press Space again near the top of each jump.",
+  "why": "In the air the game sets your upward speed to 268 u/s, no matter how fast you were falling. Your flat speed is set to walking speed in the direction you press, so a dash also throws away speed.",
+  "note": "The meter is left out: here the five jumps are always there. Older guides describe recoil jumps with this gun; the present rules have none.",
+  "rules": [
+   { "form": "kick", "tag": "air dash", "when": "press:jump", "if": ["!standing"], "uses": 5, "refill": ["land"], "parts": [{ "axis": "travel", "keep": 0 }, { "axis": "keys", "add": "[wish speed]" }, { "axis": "up", "keep": 0, "add": "268.3 u/s" }] }
+  ],
+  "cause": "repeated bonus",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.05 }, "why": "Maybe it depends on how quickly you press." },
+   { "rule": 0, "set": { "if": ["!standing", "falling"] }, "why": "Maybe it only counts because you are falling already." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 2.4, "hands": { "steps": [{ "for": 0.03 }, { "hold": ["jump"], "for": 0.03 }, { "for": 0.045 }, { "until": "[up speed] <= 0" }], "loop": 1 }, "read": "height", "take": "most", "expect": [6.4, 7], "control": { "rule": 0, "set": { "uses": 1 }, "expect": [null, 2.45] } }
+ },
+ {
+  "id": "winger-tf2", "name": "Winger jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "air-dash-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "While you hold this pistol, every jump starts 25 percent faster. That takes you more than half again as high.",
+  "how": "Hold the pistol, press Space, and Space again in the air.",
+  "why": "The bonus multiplies speed, not height. Height grows with the square of the speed: 1.25 times the speed gives 1.56 times the height.",
+  "note": "The 1.56 is worked out from the formula, not measured in the game.",
+  "rules": [
+   { "form": "kick", "tag": "air dash", "when": "press:jump", "if": ["!standing"], "uses": 1, "refill": ["land"], "parts": [{ "axis": "travel", "keep": 0 }, { "axis": "keys", "add": "[wish speed]" }, { "axis": "up", "keep": 0, "add": "1.25 * 268.3 u/s" }] },
+   { "form": "kick", "tag": "jump", "when": "jump", "axis": "up", "keep": 1.25 }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.05 }, "why": "Maybe it depends on how quickly you press." },
+   { "rule": 1, "set": { "add": "1 u/s" }, "why": "Maybe it needs exactly this strength." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.3, "hands": { "steps": [{ "for": 0.03 }, { "hold": ["jump"], "for": 0.03 }, { "for": 0.045 }, { "until": "[up speed] <= 0" }], "loop": 1 }, "read": "height", "take": "most", "expect": [3.55, 3.85], "control": { "rule": 1, "set": { "keep": 1 }, "expect": [null, 3.1] } }
+ },
+ {
+  "id": "force-a-nature-tf2", "name": "Force-A-Nature recoil jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_shotgun.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt"],
+  "plain": "Shoot straight down while falling and the kick of the gun throws you up. The faster you fall, the more it saves.",
+  "how": "In the air look against the way you want to go and click. Once until you land.",
+  "why": "The kick does not add to your speed. It replaces your speed along the view by 300 u/s backwards and adds 50 u/s up. A long fall is wiped out as easily as a short one.",
+  "note": "In the game W does nothing for 0.3 s after the shot; that is left out.",
+  "rules": [
+   { "form": "kick", "tag": "weapon", "when": "press:fire", "slot": "end", "if": ["!standing"], "uses": 1, "refill": ["land"], "parts": [{ "axis": "view", "keep": 0, "add": "-300 u/s" }, { "axis": "up", "add": "50 u/s" }] }
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 0, "set": { "slot": "jump" }, "why": "Maybe it matters when in the tick the shot is fired." },
+   { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it can be fired several times." }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "up": "-600 u/s" }, "seconds": 0.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "for": 0.03 }, { "pitch": "-89.9 deg", "hold": ["fire"] }] }, "read": "up speed", "take": "most", "expect": [8.3, 8.8], "control": { "rule": 0, "set": { "parts": [{ "axis": "view", "keep": 1, "add": "-300 u/s" }, { "axis": "up", "add": "50 u/s" }] }, "expect": [null, 0] } }
+ },
+ {
+  "id": "detonator-jump-tf2", "name": "Detonator jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_projectile_flare.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt", "https://wiki.teamfortress.com/wiki/Pyro_weapons_(competitive)"],
+  "plain": "A small rocket jump with a flare gun. A third of the damage, so about a third of the push.",
+  "how": "Look down, jump, crouch and click. The second mouse button sets the flare off in flight.",
+  "why": "It follows the same rule as rockets: 8.5 u/s per damage point, half again as much when crouched. Only the damage is small: 30.",
+  "note": "That the Detonator starts from 30 damage like the Flare Gun is worked out from its listed damage, not read directly. The pause of 2 s between shots is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "flares", "add": 1, "delay": 0, "cooldown": 2, "then": ["throw:flare"] },
+   { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "detonations", "add": 1, "delay": 0, "then": ["x:fire flare"] }
+  ],
+  "things": {
+   "flare": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 2000 u/s - [dt]", "gravity": "240 u/s2", "look": "rocket", "size": "0.2 u", "goesOff": ["contact", "button"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 30, "reach": "100 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "perPoint": "8.5 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s", "after": 1 } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 1 }, "why": "Maybe a second flare helps." },
+   { "rule": "flare.0", "set": { "perPoint": "8.5 * if([crouched], 1.4, 1) * 1 u/s" }, "why": "Maybe it needs exactly this bonus for a small body." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch", "fire"] }] }, "read": "height", "take": "most", "expect": [4.8, 5.6], "control": { "rule": "flare.0", "set": { "perPoint": 0 }, "expect": [null, 2.1] } }
+ },
+ {
+  "id": "scorch-shot-tf2", "name": "Scorch Shot jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "detonator-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_projectile_flare.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt"],
+  "plain": "Like the Detonator, but it pushes you only 65 percent as hard and cannot be set off in flight.",
+  "how": "Look down, jump, crouch and click.",
+  "why": "The launcher multiplies the finished push by 0.65.",
+  "note": "That it starts from 30 damage like the Flare Gun is worked out from its listed damage, not read directly. The pause of 2 s between shots is our estimate.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "flares", "add": 1, "delay": 0, "cooldown": 2, "then": ["throw:flare"] }
+  ],
+  "things": {
+   "flare": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 2000 u/s - [dt]", "gravity": "240 u/s2", "look": "rocket", "size": "0.2 u", "goesOff": ["contact", "button"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 30, "reach": "100 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "perPoint": "8.5 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s", "after": 0.65 } ] }
+  },
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 1 }, "why": "Maybe a second flare helps." },
+   { "rule": "flare.0", "set": { "perPoint": "8.5 * if([crouched], 1.4, 1) * 1 u/s" }, "why": "Maybe it needs exactly this bonus for a small body." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch", "fire"] }] }, "read": "height", "take": "most", "expect": [3.4, 4], "control": { "rule": "flare.0", "set": { "perPoint": 0 }, "expect": [null, 2.1] } }
+ },
+ {
+  "id": "caber-jump-tf2", "name": "Caber jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_bottle.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://wiki.teamfortress.com/wiki/Sticky_jump"],
+  "plain": "Hit the ground with a grenade on a stick. It throws you straight up, whichever way you look.",
+  "how": "Crouch and click with the caber in hand. It explodes only once.",
+  "why": "The game takes yourself as the source of the push instead of the place of the blast. The way from a point 10 u below your middle to your middle is always straight up.",
+  "note": "The strength is worked out from the published formula: about 472 u/s standing, 728 crouched. In the game you must hit something with it.",
+  "rules": [
+   { "form": "kick", "tag": "weapon", "when": "press:fire", "slot": "end", "uses": 1, "refill": ["reset"], "axis": "up", "add": "min(75 * 0.75 * (1 - 0.25 * if([crouched], 14, 27) / 100) * 9 * if([crouched], 82 / 55, 1), 1000) * 1 u/s" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "slot": "jump" }, "why": "Maybe it matters when in the tick the blast comes." },
+   { "rule": 0, "set": { "cooldown": 1 }, "why": "Maybe it can be used again and again." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.2, "hands": { "steps": [{ "hold": ["crouch"], "for": 0.1 }, { "hold": ["crouch", "fire"] }] }, "read": "height", "take": "most", "expect": [7.9, 8.6], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0.7] } }
+ },
+ {
+  "id": "thermal-thruster-tf2", "name": "Thermal Thruster", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_rocketpack.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "A jetpack: a small hop first, then it throws you where you look, always equally fast.",
+  "how": "Click, then aim. The launch comes 0.65 s later. Start on the ground with a level view for a higher arc.",
+  "why": "At the launch your old speed is erased and replaced by 810 u/s along your view plus a little upward. That is much from a standstill and a loss if you were faster.",
+  "note": "The meter that allows two uses is left out.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "cooldown": 1.2, "name": "thermal thruster level start", "set": "if([standing] * (abs([view pitch]) <= 15 deg) > 0, 1, 0)", "then": ["x:windup"] },
+   { "form": "kick", "tag": "weapon", "when": "x:windup", "axis": "up", "keep": "if([up speed] > 0, 1, 0)", "add": "350 u/s" },
+   { "form": "pull", "tag": "canopy", "when": "x:windup", "lasts": 0.65, "slot": "after move", "if": ["falling"], "measure": "down", "limit": "100 u/s", "baseAbove": "none" },
+   { "form": "kick", "tag": "weapon", "when": "x:windup", "delay": 0.65, "parts": [{ "axis": "motion", "keep": 0 }, { "axis": "view", "add": "810 u/s" }, { "axis": "up", "add": "if([mem:thermal thruster level start] > 0, 315 u/s, 112.5 u/s)", "floor": "if([mem:thermal thruster level start] > 0, 315 u/s, -none)" }], "then": ["x:launched"] },
+   { "form": "action", "tag": "weapon", "when": "x:launched", "name": "thrown", "longest": 0.5, "mutes": { "walk": 0, "air": 0 } }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 1, "set": { "add": "300 u/s" }, "why": "Maybe it is the small hop at the start." },
+   { "rule": 2, "set": { "limit": "200 u/s" }, "why": "Maybe it is the slow fall while the pack warms up." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 0.9, "hands": { "steps": [{ "pitch": "10 deg", "hold": ["fire"] }] }, "expect": [19.5, 20.1], "control": { "rule": 3, "set": { "parts": [{ "axis": "motion", "keep": 0 }, { "axis": "up", "add": "315 u/s" }] }, "expect": [null, 1] } }
+ },
+ {
+  "id": "airblast-tf2", "name": "Airblast push", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_flamethrower.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "An enemy Pyro blows you away with air. If you come flying in fast, you fly back just as fast.",
+  "how": "Press F: a Pyro in front of you, whom you look at, fires. Try it at different speeds.",
+  "why": "Speed toward the Pyro is mirrored, not stopped, and only filled up to 600 u/s if it was less. So your own speed is turned against you.",
+  "note": "You play the one who is hit. On the ground the game takes the 100 u/s upward from your flat speed; here they are added.",
+  "rules": [
+   { "form": "kick", "tag": "airblast", "when": "press:use", "slot": "end", "cooldown": 0.75, "parts": [{ "axis": "-view", "keep": "if([along view] > 0, -1, 1)", "add": "if([along view] > 0, 0, 600 u/s)", "floor": "600 u/s" }, { "axis": "up", "floor": "if([standing], 100 u/s, -none)" }], "then": ["x:blown"] },
+   { "form": "action", "tag": "airblast", "when": "x:blown", "name": "lost footing", "longest": 0.5, "standing": "never", "mutes": { "friction": 0.1, "ground cap": 0, "air": 0.25 } }
+  ],
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 1, "set": { "longest": 0.4 }, "why": "Maybe it is the half second without footing." },
+   { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it hits you twice." }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "speed": "1000 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "for": 0.1 }, { "hold": ["use"] }] }, "read": "along view", "expect": [-25.5, -24.5], "control": { "rule": 0, "set": { "parts": [{ "axis": "-view", "keep": 0, "add": 0, "floor": "600 u/s" }] }, "expect": [-15.5, null] } }
+ },
+ {
+  "id": "reflected-rocket-tf2", "name": "Reflected rocket jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_flamethrower.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "A Pyro blows a rocket back and jumps with it. It throws half again as hard as a Soldier’s own rocket in the air.",
+  "how": "Look down, jump, crouch and click.",
+  "why": "A reflected rocket belongs to you. But the smaller push for one’s own rockets is a rule for the Soldier class. A Pyro gets the ordinary 9 u/s per point instead of 6.",
+  "note": "In the game someone must first shoot a rocket at you. Here one click gives you the reflected rocket at once.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the rockets come." },
+   { "rule": "rocket.0", "set": { "perPoint": "9 * if([crouched], 1.4, 1) * 1 u/s" }, "why": "Maybe it needs exactly this bonus for a small body." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.7, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump"], "for": 0.015 }, { "pitch": "-89 deg", "hold": ["crouch", "fire"] }] }, "read": "height", "take": "most", "expect": [20.5, 24.5], "control": { "rule": "rocket.0", "set": { "perPoint": "6 * if([crouched], 82 / 55, 1) * 1 u/s" }, "expect": [null, 13.5] } }
+ },
+ {
+  "id": "sentry-jump-tf2", "name": "Sentry rocket jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "model", "variantOf": "rocket-jump-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_obj_sentrygun.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_projectile_rocket.h", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "An Engineer lets his own sentry gun shoot rockets at his feet. They hit harder than a Soldier’s.",
+  "how": "Look down, jump and click.",
+  "why": "The gun belongs to you, so its rockets push you like your own: 100 damage at 9 u/s per point. You need no launcher and can aim the gun from afar.",
+  "note": "A model: here the rocket starts at you, in the game at the sentry gun. Speed, damage, reach and the pause of 2.25 s are read from the code.",
+  "rules": [
+   { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 2.25, "then": ["throw:rocket"] }
+  ],
+  "things": {
+   "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "rules": [
+     { "form": "blast", "tag": "blast", "damage": 100, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "9 * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+  },
+  "cause": "skipped loss",
+  "rivals": [
+   { "rule": 0, "set": { "cooldown": 1 }, "why": "Maybe it is how fast the gun shoots." },
+   { "rule": "rocket.0", "set": { "perPoint": "9 * if([crouched], 1.4, 1) * 1 u/s" }, "why": "Maybe it is the bonus for a small body." }
+  ],
+  "demo": { "on": "base-tf2", "seconds": 1.5, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["jump", "fire"], "for": 0.015 }, { "pitch": "-89 deg" }] }, "read": "height", "take": "most", "expect": [17.2, 19.5], "control": { "rule": "rocket.0", "set": { "perPoint": "6 * if([crouched], 82 / 55, 1) * 1 u/s" }, "expect": [null, 10.9] } }
+ },
+ {
+  "id": "shield-trimp-tf2", "name": "Shield-charge trimp", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_wearable_weapons.cpp", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "Charge up a ramp with a shield and fly off like from a ski jump.",
+  "how": "Run at a ramp, press the second mouse button to charge, and keep looking at the ramp.",
+  "why": "Pushed up faster than 250 u/s you count as flying, even while you touch the ramp: no friction, no walking limit. In the air the charge may still push you up to 750 u/s forward, where others get 30, so it refills what the ramp takes.",
+  "note": "In the game the shield turns your view only slowly while charging, about 31 degrees per second; that is left out. The expected range was worked out anew for the height: you leave the 168 u high ramp with about 620 u/s upward, and with the ordinary limit of 30 u/s with about 400.",
+  "rules": [
+   { "form": "action", "tag": "charge", "when": "press:alt", "name": "charge", "longest": 1.5, "cooldown": 12, "mutes": { "walk": 0, "air": 0, "air cap": 0, "ground cap": 0, "jump": 0, "crouch": 0 } },
+   { "form": "pull", "tag": "charge", "if": ["action:charge", "standing"], "measure": "facing", "limit": "750 u/s", "baseBelow": "10 * 750 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "charge", "if": ["action:charge", "!standing"], "measure": "facing", "limit": "750 u/s", "baseBelow": "10 * 750 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "charge", "slot": "state", "if": ["action:charge", "standing"], "measure": "flat", "limit": "750 u/s", "baseAbove": "none", "verticalChanges": 0 },
+   { "form": "action", "tag": "charge", "if": ["action:charge", "[speed] < 300 u/s", "[since:start:charge] > 0.15"], "name": "charge", "end": true }
+  ],
+  "cause": "missing limit",
+  "rivals": [
+   { "rule": 1, "set": { "baseBelow": "20 * 750 u/s" }, "why": "Maybe it is the strong push on the ground before the ramp." },
+   { "rule": 0, "set": { "longest": 1 }, "why": "Maybe it is how long the charge lasts." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "shape": "wedge", "at": [0, 2.0977, -4.5], "size": [5, 4.1955, 10], "yaw": 90 }], "spawn": [0, 0.001, 0] }, "start": { "speed": "750 u/s" }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["alt", "forward"] }] }, "read": "height", "take": "most", "expect": [9.7, 10.7], "control": { "rule": 2, "set": { "limit": "30 u/s" }, "expect": [null, 7.2] } }
+ },
+ {
+  "id": "charge-air-strafe-tf2", "name": "Shield-charge air strafe (Tide Turner)", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "shield-trimp-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/client/tf/tf_input_main.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt"],
+  "plain": "Charge in the air and turn. This shield lets you turn freely, and one second is enough to reach four times the speed of the charge.",
+  "how": "Jump, press the second mouse button in the air, and turn the view smoothly away from your flight.",
+  "why": "The limit of 750 u/s only looks at your speed along the view. Look to the side and there is always room, with up to 112 u/s added every tick.",
+  "note": "Other shields turn only about 31 degrees per second, far too slow for this. The game also stops you at 3500 u/s along each map axis; that is left out.",
+  "rules": [
+   { "form": "action", "tag": "charge", "when": "press:alt", "name": "tide charge", "longest": 1.5, "cooldown": 12, "mutes": { "walk": 0, "air": 0, "air cap": 0, "ground cap": 0, "jump": 0, "crouch": 0 } },
+   { "form": "pull", "tag": "charge", "if": ["action:tide charge", "standing"], "measure": "facing", "limit": "750 u/s", "baseBelow": "10 * 750 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "charge", "if": ["action:tide charge", "!standing"], "measure": "facing", "limit": "750 u/s", "baseBelow": "10 * 750 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "charge", "slot": "state", "if": ["action:tide charge", "standing"], "measure": "flat", "limit": "750 u/s", "baseAbove": "none", "verticalChanges": 0 },
+   { "form": "action", "tag": "charge", "if": ["action:tide charge", "[speed] < 300 u/s", "[since:start:tide charge] > 0.15"], "name": "tide charge", "end": true }
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   { "rule": 2, "set": { "baseBelow": "8 * 750 u/s" }, "why": "Maybe it is only the strong push." },
+   { "rule": 0, "set": { "longest": 1.2 }, "why": "Maybe it is how long the charge lasts." }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "speed": "750 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["alt"], "view": "travel", "seek": { "turns": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90], "best": "flat" } }] }, "expect": [70, 83], "control": { "rule": 2, "set": { "limit": "30 u/s" }, "expect": [null, 19.8] } }
+ },
+ {
+  "id": "grappling-hook-tf2", "name": "Grappling hook", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grapplinghook.cpp"],
+  "plain": "Shoot a hook at a wall and fly there at a fixed speed. It is no rope, so you do not swing.",
+  "how": "Aim at something, press and hold F. Press Space to let go with a hop.",
+  "why": "While the hook holds, your speed is set anew every tick: 750 u/s straight toward it. Gravity and friction have no say. Close to the hook it fades out.",
+  "note": "The hook itself flies 1500 u/s and reaches 2000 u. Heavies and flag carriers are slower in the game.",
+  "rules": [
+   { "form": "place", "tag": "hook", "when": "press:use", "what": "anchor", "to": "aim", "furthest": "2000 u", "then": ["x:hook"] },
+   { "form": "memory", "tag": "hook", "when": "x:hook", "name": "grappling hook hook lands", "set": "[time] + [distance] / 1500 u/s" },
+   { "form": "action", "tag": "hook", "if": ["anchored", "[time] >= [mem:grappling hook hook lands]"], "name": "hooked", "standing": "never", "mutes": { "gravity": 0, "air": 0, "friction": 0 } },
+   { "form": "kick", "tag": "hook", "slot": "force", "if": ["action:hooked"], "parts": [{ "axis": "motion", "keep": 0 }, { "axis": "anchor", "add": "750 u/s * clamp(([distance]^2 - (80 u)^2) / ((100 u)^2 - (80 u)^2), 0, 1)" }] },
+   { "form": "kick", "tag": "hook", "when": "press:jump", "if": ["action:hooked"], "axis": "up", "add": "375 u/s", "then": ["x:let go"] },
+   { "form": "place", "tag": "hook", "when": ["release:use", "x:let go"], "what": "anchor", "to": "nowhere" },
+   { "form": "action", "tag": "hook", "if": ["action:hooked", "!anchored"], "name": "hooked", "end": true }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 2, "set": { "mutes": { "friction": 0 } }, "why": "Maybe it is the missing gravity." },
+   { "rule": 0, "set": { "furthest": "1500 u" }, "why": "Maybe it is how far the hook reaches." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 30, -45], "size": [40, 60, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 1.8, "hands": { "steps": [{ "pitch": "20 deg", "hold": ["use"] }] }, "read": "speed", "expect": [18.5, 18.95], "control": { "rule": 3, "set": { "parts": [{ "axis": "motion", "keep": 0 }] }, "expect": [null, 1] } }
+ },
+ {
+  "id": "parachute-tf2", "name": "Parachute", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp"],
+  "plain": "Open a parachute and fall at only 100 u/s. It also slows fast flight, but only while you fall.",
+  "how": "Hold Space in the air. Open it on the way up to keep your speed.",
+  "why": "Fall limit and brake work only while you move down. On the way up the open parachute costs nothing and lets you steer better.",
+  "note": "In the game a second press closes it; here you hold the key. Blasts also push you 1.5 times as hard sideways while it is open; that is left out.",
+  "rules": [
+   { "form": "action", "tag": "canopy", "when": "press:jump", "if": ["!standing"], "name": "parachute", "mutes": { "air": 0, "air cap": 0 } },
+   { "form": "action", "tag": "canopy", "when": ["release:jump", "land"], "if": ["action:parachute"], "name": "parachute", "end": true },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "if": ["action:parachute", "falling", "!in:water"], "measure": "down", "limit": "100 u/s", "baseAbove": "none" },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:parachute", "falling", "!in:water"], "measure": { "vec": [1, 0, 0] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:parachute", "falling", "!in:water"], "measure": { "vec": [-1, 0, 0] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:parachute", "falling", "!in:water"], "measure": { "vec": [0, 0, 1] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:parachute", "falling", "!in:water"], "measure": { "vec": [0, 0, -1] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy steering", "if": ["action:parachute", "!standing"], "measure": "keys", "limit": "min([wish speed], 75 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "speed": "240 u/s" }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["jump"] }] }, "read": "fall speed", "expect": [2.3, 2.9], "control": { "rule": 2, "set": { "limit": "none" }, "expect": [20, null] } }
+ },
+ {
+  "id": "hop-cap-tf2", "name": "Bunny hop limit", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "hop-cap",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "Jump while faster than 1.2 times your walking speed and the game cuts you down to it.",
+  "how": "Land fast and press Space. To keep your speed, leave the ground by a blast or a ramp instead.",
+  "why": "The limit is checked only in the moment of a jump from the ground. Every other way of leaving the ground passes it by.",
+  "note": "This one takes speed away. It is here so that you can feel why Soldiers use speedshots instead of hops.",
+  "rules": [
+   { "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "if": ["standing"], "measure": "speed", "limit": "1.2 * 240 u/s", "baseAbove": "none" }
+  ],
+  "demo": { "on": "base-tf2", "start": { "speed": "1000 u/s", "up": "-100 u/s", "at": [0, 0.2, 0] }, "seconds": 0.25, "hands": { "steps": [{ "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "expect": [7.1, 7.3], "control": { "rule": 0, "set": { "limit": "none" }, "expect": [24, null] } }
+ },
+ {
+  "id": "parachute-diagonal-tf2", "name": "Diagonal parachute flight", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "source code", "variantOf": "parachute-tf2",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
+  "plain": "Under a parachute fly along the diagonal of the map, not along its sides. You keep almost half again as much speed.",
+  "how": "Fly at 45 degrees to the walls of the map and hold Space.",
+  "why": "The brake looks at your speed east-west and north-south one by one and lets each keep 300 u/s. On the diagonal both keep their 300, which is 424 together.",
+  "note": "Worked out from the code; we found no guide that describes it. The brake works only while you fall. In the game a second press closes the parachute; here you hold the key.",
+  "rules": [
+   { "form": "action", "tag": "canopy", "when": "press:jump", "if": ["!standing"], "name": "diagonal parachute", "mutes": { "air": 0, "air cap": 0 } },
+   { "form": "action", "tag": "canopy", "when": ["release:jump", "land"], "if": ["action:diagonal parachute"], "name": "diagonal parachute", "end": true },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "if": ["action:diagonal parachute", "falling", "!in:water"], "measure": "down", "limit": "100 u/s", "baseAbove": "none" },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:diagonal parachute", "falling", "!in:water"], "measure": { "vec": [1, 0, 0] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:diagonal parachute", "falling", "!in:water"], "measure": { "vec": [-1, 0, 0] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:diagonal parachute", "falling", "!in:water"], "measure": { "vec": [0, 0, 1] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy", "slot": "after move", "clock": "tick", "if": ["action:diagonal parachute", "falling", "!in:water"], "measure": { "vec": [0, 0, -1] }, "limit": "300 u/s", "baseAbove": "10 u/s", "shareAbove": "2 / 3", "reach": 50, "verticalChanges": 0 },
+   { "form": "pull", "tag": "canopy steering", "if": ["action:diagonal parachute", "!standing"], "measure": "keys", "limit": "min([wish speed], 75 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+  ],
+  "cause": "one-way limit",
+  "rivals": [
+   { "rule": 2, "set": { "limit": "150 u/s" }, "why": "Maybe it is the slow fall." },
+   { "rule": 7, "set": { "limit": "min([wish speed], 30 u/s)" }, "why": "Maybe it is the better steering under the parachute." }
+  ],
+  "demo": { "on": "base-tf2", "room": "air", "start": { "speed": "1000 u/s", "up": "-10 u/s", "yaw": 45 }, "seconds": 1, "hands": { "steps": [{ "hold": ["jump"] }] }, "expect": [10.1, 10.65], "control": { "rule": 3, "set": { "measure": "flat" }, "expect": [null, 7.6] } }
+ },
+ {
+  "id": "quick-fix-tf2", "name": "Quick-Fix shared jump", "game": "Team Fortress 2", "family": "Other Team Fortress 2", "badge": "model",
+  "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp", "https://wiki.teamfortress.com/wiki/Jumping"],
+  "plain": "A Medic heals a jumping Soldier and is thrown along. The Medic gets the speed of the jump without its damage.",
+  "how": "Look at something that moves and hold F to connect. Press the second mouse button when it flies off.",
+  "why": "The game copies the speed of the other player onto you, up to 900 u/s. It adds it to your own, so two jumps in a row count twice.",
+  "note": "A model: in the game the copy comes by itself when the other player is thrown by their own blast. Here you press for it, and any loose thing will do. The limit of 900 holds for the total speed in the game, here for up and sideways one by one. How far the beam reaches is our estimate.",
+  "rules": [
+   { "form": "place", "tag": "heal beam", "when": "press:use", "what": "held thing", "to": "aim", "furthest": "500 u" },
+   { "form": "place", "tag": "heal beam", "when": "release:use", "what": "held thing", "to": "nowhere" },
+   { "form": "carry", "tag": "heal beam", "when": "press:alt", "if": ["holding"], "giver": "held", "sideways": 1, "up": 1, "down": 1, "capSideways": "900 u/s", "capUp": "900 u/s", "as": "your speed" }
+  ],
+  "cause": "uncapped push",
+  "rivals": [
+   { "rule": 0, "set": { "furthest": "400 u" }, "why": "Maybe it is how far the beam reaches." },
+   { "rule": 2, "set": { "sideways": 0 }, "why": "Maybe it is the sideways part that counts." }
+  ],
+  "demo": { "on": "base-tf2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 0.6, -4], "size": [1.2, 1.2, 1.2], "tags": ["crate"], "loose": { "mass": 80, "rules": [{ "form": "ground", "probe": 0.03, "snapDown": 0.03, "wipeUp": true, "liftOff": 1 }, { "form": "hit", "bounce": 1.1 }, { "form": "pull", "tag": "gravity", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20 }, { "form": "kick", "if": ["[time] > 0.5"], "uses": 1, "axis": "up", "keep": 0, "add": "1200 u/s" }] } }], "spawn": [0, 0.001, 0] }, "seconds": 0.7, "hands": { "steps": [{ "pitch": "-14 deg", "for": 0.1 }, { "pitch": "-14 deg", "hold": ["use"], "for": 0.45 }, { "pitch": "-14 deg", "hold": ["use", "alt"] }] }, "read": "up speed", "take": "most", "expect": [21.8, 22.6], "control": { "rule": 2, "set": { "up": 0 }, "expect": [null, 0.5] } }
+ }
+]

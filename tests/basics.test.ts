@@ -79,6 +79,40 @@ describe('back hopping is the hop cap with another push direction', () => {
   it('pushes along the travel: the ordinary cap', () => { expect(hop('travel')).toEqual([209]); });
 });
 
+describe('slopes, floors and edges', () => {
+  const slope = (deg: number): ReturnType<typeof flat> => ({ ...flat([], [0, 5 / Math.cos((deg * Math.PI) / 180) - 5 + 0.4 * Math.tan((deg * Math.PI) / 180) + 0.02, 0]), pieces: [{ at: [0, -5, 0], size: [2000, 10, 2000], pitch: deg }] });
+  it('walking uphill makes progress in every tick and keeps the run speed', () => {
+    const { P, w } = make([{ rules: [...ground(), { form: 'hit', stepUp: '18 u' }] }], slope(20));
+    perform(P, w, { steps: [{ hold: ['forward'] }] }, 1);
+    let last = w.bodies[0]!.p.z, still = 0;
+    perform(P, w, { steps: [{ hold: ['forward'] }] }, 1, (x) => { if (Math.abs(x.bodies[0]!.p.z - last) < 1e-6) still++; last = x.bodies[0]!.p.z; });
+    expect(still).toBe(0); expect(speedU(w)).toBeGreaterThan(315);
+  });
+  it('a body that starts inside the floor is pushed out and stands', () => {
+    const { P, w } = make([{ rules: [...ground(), { form: 'spring', slot: 'stuck', if: ['stuck'], target: 'overlap', result: 'position', sum: 1 }] }], flat([], [0, -0.05, 0]));
+    perform(P, w, { steps: [{}] }, 0.1);
+    expect(w.bodies[0]!.standing).toBe(true); expect(w.bodies[0]!.p.y).toBeGreaterThan(0);
+  });
+  it('an edge guard stops you at the edge, and only while its condition holds', () => {
+    const plate: ReturnType<typeof flat> = { ...flat(), pieces: [{ at: [0, -0.5, 0], size: [4, 1, 4] }] };
+    const run = (keys: 'crouch'[]): number => { const { P, w } = make([{ rules: [...ground(), { form: 'hit', if: ['key:crouch'], edgeDrop: 0.6 }] }], plate); perform(P, w, { steps: [{ hold: ['forward', ...keys] }] }, 1); return w.bodies[0]!.p.y; };
+    expect(run(['crouch'])).toBeGreaterThan(-0.01); expect(run([])).toBeLessThan(-1);
+  });
+  it('a second tap right after a jump does not jump again from the same take-off', () => {
+    const { P, w } = make([{ rules: [...ground().filter((r) => r.tag !== 'jump'), { form: 'kick', when: 'press:jump', slot: 'jump', if: ['standing'], early: 0.1, late: 0.1, keep: 0, add: '270 u/s', then: ['jump'] }] }]);
+    let jumps = 0;
+    for (let i = 0; i < 12; i++) { step(P, w, { keys: i % 2 ? keyBit('jump') : 0, yaw: 0, pitch: 0 }); jumps += w.events.filter((e) => e.name === 'jump').length; }
+    expect(jumps).toBe(1);
+  });
+});
+
+describe('one pull per direction of the world', () => {
+  it('fills up a slow direction even when the speed along the keys is already full', () => {
+    const climb = (eachAxis: boolean): number => { const { P, w } = make([{ rules: [{ form: 'pull', measure: { vec: [0, 0.6, -0.8] }, limit: 10, baseBelow: 50, eachAxis }] }], flat([], [0, 100, 0])); w.bodies[0]!.v = { x: 0, y: 0, z: -20 }; perform(P, w, { steps: [{}] }, 0.5); return w.bodies[0]!.v.y; };
+    expect(climb(false)).toBeCloseTo(0, 6); expect(climb(true)).toBeCloseTo(6, 6);
+  });
+});
+
 describe('stuck, blasts and memory', () => {
   it('a jump key held through 100 ticks gives one jump event per landing', () => {
     const { P, w } = make([{ rules: ground() }]);
@@ -97,5 +131,20 @@ describe('the slider list', () => {
   it('has no form slider that shadows a shared card setting', async () => {
     const { CARD, FORMS } = await import('../src/forms/vocabulary');
     for (const [id, f] of Object.entries(FORMS)) for (const s of Object.keys(f.sliders)) expect(CARD[s], `${id}.${s}`).toBeUndefined();
+  });
+});
+
+describe('thrown things', () => {
+  const thing = (speed: number, damage: number) => ({ speed, from: 0.5, goesOff: ['fuse'], fuse: 0.05, reach: 20, rules: [{ form: 'blast' as const, damage, perPoint: 0.1, reach: 20 }] });
+  it('throws the thing that the rule names, also when there are several', () => {
+    const { P, w } = make([{ rules: ground() }, { rules: [{ form: 'memory', name: 'x', when: 'press:fire', then: ['throw:fast'] }], things: { slow: thing(1, 0), fast: thing(50, 0) } }]);
+    perform(P, w, { steps: [{ hold: ['fire'] }] }, 2 * P.dt);
+    expect(w.projectiles.map((q) => Math.round(Math.hypot(q.v.x, q.v.y, q.v.z)))).toEqual([50]);
+  });
+  it('lets the oldest one go off when there are too many, and you feel it once', () => {
+    const { P, w } = make([{ rules: ground() }, { rules: [{ form: 'memory', name: 'x', slot: 'end', when: 'press:fire', then: ['throw:mine'] }], things: { mine: { ...thing(0, 100), fuse: 100, from: 0, most: 1, tooMany: 'oldest goes off' } } }]);
+    const speeds: number[] = [];
+    perform(P, w, { steps: [{ hold: ['fire'], for: 0.1 }, { for: 0.1 }, { hold: ['fire'] }] }, 0.3, (x) => speeds.push(x.bodies[0]!.v.y));
+    expect(Math.max(...speeds)).toBeGreaterThan(9); expect(Math.max(...speeds)).toBeLessThan(10.01);
   });
 });

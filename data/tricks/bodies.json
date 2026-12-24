@@ -1,0 +1,110 @@
+[
+ {
+  "id": "base-car", "name": "Car", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
+  "plain": "Engine along the nose, tyres that resist sliding sideways, and a handbrake that lets them slip.",
+  "how": "W and S drive, A and D steer, Space is the handbrake.",
+  "controls": { "forward": 60, "faces": "steering", "turnRate": "clamp([along facing] / 6, -1, 1) * curve([flat speed], 0, 2.6, 20, 2.1, 60, 1.1, 120, 0.6) * if([standing], 1, 0.35)" },
+  "body": { "half": 0.95, "height": 1.3, "mass": 1200, "look": "car", "camera": "third person", "eye": 1.2 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0.35, "liftOff": 2.5, "alongNormal": 1, "steepest": 0.5 },
+   { "form": "hit", "tag": "wall", "where": "wall", "bounce": 1.15, "lossAlong": 0.05, "stepUp": 0.3 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "pull", "tag": "engine", "slot": "accelerate", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "limit": 62, "baseBelow": "curve([along facing], 0, 19, 30, 13, 62, 4)" },
+   { "form": "pull", "tag": "brake", "slot": "accelerate", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 12, "baseBelow": "if([along facing] > 0, 32, 10)" },
+   { "form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "baseAbove": "if([key:jump], 9, 34) * [surface friction]", "baseBelow": "if([key:jump], 9, 34) * [surface friction]" },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward"], "measure": "flat", "limit": 0, "baseAbove": 2.5 },
+   { "form": "pull", "tag": "air drag", "slot": "friction", "measure": "speed", "limit": 0, "drag": 0.0012 },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 22 }
+  ],
+  "demo": { "on": null, "seconds": 6, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [45, 62], "control": { "rule": 3, "set": { "baseBelow": 0 }, "expect": [null, 0.5] } }
+ },
+ {
+  "id": "base-kart", "name": "Kart", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
+  "plain": "Small, light and quick to turn. Hold Space while steering to hop into a drift.",
+  "how": "W and S drive, A and D steer, Space drifts.",
+  "controls": { "forward": 28, "faces": "steering", "turnRate": "clamp([along facing] / 4, -1, 1) * if([key:jump], 2.9, 1.9)" },
+  "body": { "half": 0.6, "height": 1, "mass": 200, "look": "kart", "camera": "third person", "eye": 1.3 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0.3, "liftOff": 2.5, "alongNormal": 1, "steepest": 0.5 },
+   { "form": "hit", "tag": "wall", "where": "wall", "bounce": 1.3, "stepUp": 0.25 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "limit": 28, "shareBelow": 1.4 },
+   { "form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 8, "baseBelow": 25 },
+   { "form": "pull", "tag": "top speed", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 28, "shareAbove": 1.2 },
+   { "form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "shareAbove": "if([key:jump], 1.6, 14) * [surface friction]", "shareBelow": "if([key:jump], 1.6, 14) * [surface friction]" },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward"], "measure": "flat", "limit": 0, "baseAbove": 6 },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30 }
+  ],
+  "demo": { "on": null, "seconds": 5, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [27, 28], "control": { "rule": 3, "set": { "shareBelow": 0 }, "expect": [null, 0.5] } }
+ },
+ {
+  "id": "base-hover", "name": "Hovercraft", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
+  "plain": "Floats on a spring of air. It hardly grips, so it keeps sliding where it was going.",
+  "how": "W and S push, A and D turn, Space jumps.",
+  "controls": { "forward": 55, "faces": "steering", "turnRate": 2.2 },
+  "body": { "half": 0.9, "height": 0.9, "mass": 500, "look": "kart", "camera": "third person", "eye": 1.6 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "counts": "never" }, { "form": "hit", "tag": "wall", "bounce": 1.4 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "spring", "tag": "hover", "slot": "force", "target": "height", "acts": "too close", "rest": 1.6, "stiffness": 60, "damping": 9 },
+   { "form": "pull", "tag": "engine", "if": ["key:forward"], "measure": "facing", "push": "facing", "limit": 55, "baseBelow": 22 },
+   { "form": "pull", "tag": "brake", "if": ["key:back"], "measure": "-facing", "push": "-facing", "limit": 15, "baseBelow": 22 },
+   { "form": "pull", "tag": "grip", "slot": "friction", "measure": "side", "limit": 0, "shareAbove": 0.7, "shareBelow": 0.7 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "measure": "flat", "limit": 0, "shareAbove": 0.12 },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["[above ground] < 2.2"], "axis": "up", "add": 8, "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 22 }
+  ],
+  "demo": { "on": null, "seconds": 4, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "expect": [1, 1.6], "control": { "rule": 3, "set": { "stiffness": 0 }, "expect": [null, 0.1] } }
+ },
+ {
+  "id": "base-plane", "name": "Plane", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game: a simple wing, not a flight simulator.",
+  "plain": "Goes where the nose points. Diving gives speed, climbing costs it, and too slow means falling.",
+  "how": "Look to steer, W for thrust, S to brake.",
+  "controls": { "forward": 70, "plane": "view", "faces": "view" },
+  "body": { "half": 0.9, "height": 0.9, "mass": 900, "look": "plane", "camera": "third person", "eye": 1.2 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": 0.05, "liftOff": 1 }, { "form": "hit", "tag": "wall", "bounce": 1.2 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "pull", "tag": "engine", "if": ["key:forward"], "measure": "view", "push": "view", "limit": 75, "baseBelow": 26 },
+   { "form": "turn", "tag": "wing", "toward": "view", "vertical": true, "rate": "curve([speed], 0, 0, 15, 0.4, 45, 1.9, 120, 1.9)" },
+   { "form": "pull", "tag": "lift", "slot": "force", "if": ["!standing"], "measure": "up", "push": "up", "baseBelow": "22 * curve([speed], 0, 0, 40, 1) * cos([view pitch])" },
+   { "form": "pull", "tag": "air drag", "slot": "friction", "measure": "speed", "limit": 0, "drag": "if([key:back], 0.02, 0.0035)" },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 22 }
+  ],
+  "demo": { "on": null, "room": "air", "start": { "speed": 50 }, "seconds": 4, "hands": { "steps": [{ "hold": ["forward"], "pitch": 0 }] }, "read": "speed", "expect": [60, 78], "control": { "rule": 3, "set": { "baseBelow": 0 }, "expect": [null, 45] } }
+ },
+ {
+  "id": "base-ball", "name": "Ball", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game. The ball is moved as an upright box; only the picture rolls.",
+  "plain": "Rolls almost without friction, so slopes do the work.",
+  "how": "WASD pushes, Space hops.",
+  "controls": { "forward": 40 }, "body": { "half": 0.6, "height": 1.2, "mass": 60, "look": "ball", "camera": "third person", "eye": 1.4 },
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": 0.05, "liftOff": 1.5, "alongNormal": 1, "steepest": 0.3 }, { "form": "hit", "tag": "wall", "bounce": 1.5 }, { "form": "hit", "tag": "wall", "where": "floor", "bounce": 1 },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "pull", "tag": "walk", "measure": "keys", "push": "keys", "limit": 40, "baseBelow": "if([standing], 14, 6)", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "0.12 * [surface friction]" },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 0.12, "late": 0.1, "keep": 0, "add": 8, "then": ["jump"] },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 22 }
+  ],
+  "demo": { "on": null, "room": "slope", "seconds": 3, "hands": { "steps": [{}] }, "expect": [15, 24], "control": { "rule": 7, "set": { "baseBelow": 0 }, "expect": [null, 0.5] } }
+ },
+ {
+  "id": "base-2d", "name": "2D runner", "game": "Movementum", "family": "Bodies", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
+  "plain": "Seen from the side: run, jump higher by holding the button, slide down walls and kick off them.",
+  "how": "A and D run, Space jumps, W and S aim up and down.",
+  "controls": { "forward": 0, "side": 10, "faces": "keys" }, "body": { "half": 0.4, "height": 1.1, "lock": "sideways", "camera": "third person" },
+  "rules": [
+   { "form": "ground", "tag": "ground", "probe": 0.03, "liftOff": 2 }, { "form": "hit", "tag": "wall" },
+   { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:back", "standing"], "name": "crouch", "height": 0.55 }, { "form": "action", "tag": "crouch", "if": ["!key:back", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 0.1, "late": 0.1, "keep": 0, "add": 13, "then": ["jump"] },
+   { "form": "kick", "tag": "jump cut", "when": "release:jump", "if": ["rising", "[since:jump] < 0.4"], "keep": 0.45 },
+   { "form": "kick", "tag": "wall kick", "when": "press:jump", "slot": "jump", "if": ["!standing", "touching wall"], "early": 0.08, "late": 0.08, "parts": [{ "axis": "up", "keep": 0, "add": 12 }, { "axis": "wall", "keep": 0, "add": 11 }], "then": ["x:walljump"] },
+   { "form": "pull", "tag": "wall slide", "slot": "friction", "if": ["!standing", "touching wall", "falling", "keys pressed"], "measure": "down", "limit": 3, "baseAbove": 60 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!keys pressed"], "measure": "flat", "limit": 0, "baseAbove": "70 * [surface friction]" },
+   { "form": "pull", "tag": "walk", "if": ["keys pressed", "!action:crouch"], "measure": "keys", "limit": 10, "baseBelow": "if([standing], 70, 50)", "baseAbove": "if([standing], 25, 8)", "verticalChanges": 0 },
+   { "form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "limit": 24, "baseBelow": "if([key:jump], 34, 46)" }
+  ],
+  "demo": { "on": null, "seconds": 1, "hands": { "steps": [{ "hold": ["right", "jump"] }] }, "read": "height", "take": "most", "expect": [2.2, 2.8], "control": { "rule": 5, "set": { "add": 0 }, "expect": [null, 0.1] } }
+ }
+]

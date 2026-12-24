@@ -20,23 +20,18 @@ export function pull(c: Ctx, r: Rule, k: number): void {
   const m = signed ? b.drive : kind === 'flat' ? flatLen(w) : kind === 'speed' ? len(seen) : dot(seen, along);
   const limit = r.given.has('limit') ? n.limit!(c) : Infinity;
 
-  let step: number, way = 1;
-  if (limit >= AMOUNT_LIMIT) { // an engine: no gap to close, so the share reads the speed itself
-    step = Math.min(n.largest!(c), (n.baseBelow!(c) + n.shareBelow!(c) * Math.max(Math.abs(m), n.lowest!(c)) + n.drag!(c) * m * m) * use) * k;
-  } else {
-    if (r.s.test === 'only exactly here' && m !== limit) { // the limit is only noticed when it is hit exactly
-      step = (m < limit || n.baseAbove!(c) === 0 ? n.baseBelow!(c) : n.baseAbove!(c)) * use * k;
-    } else {
-      const gap = limit - m, size = Math.abs(gap), above = gap < 0;
-      if (size === 0) return;
-      const base = above ? n.baseAbove!(c) : n.baseBelow!(c), share = above ? n.shareAbove!(c) : n.shareBelow!(c);
-      const rate = base + share * Math.max(size, n.lowest!(c)) + (above || !r.given.has('baseBelow') ? n.drag!(c) * size * size : 0);
-      if (rate === 0) return;
-      const reach = n.reach!(c) * size;
-      step = Math.min(rate >= AMOUNT_LIMIT ? reach * k : Math.min(n.largest!(c), rate * use) * k, r.d.push ? reach * Math.max(1, k) : reach);
-      if (above) way = -1;
+  if (r.f.eachAxis && limit < AMOUNT_LIMIT) { // some games treat the directions of the world as separate numbers, so a full one never holds back another
+    const out = [b.v.x, b.v.y, b.v.z], own = [w.x, w.y, w.z], part = [along.x, along.y * vShare, along.z];
+    for (let i = 0; i < 3; i++) {
+      const sign = kind === 'axis' ? Math.sign(part[i]! * limit) : Math.sign(own[i]!), size = kind === 'axis' ? Math.abs(part[i]!) : i === 1 ? vShare : 1;
+      if (sign !== 0 && size > 0) out[i]! += sign * change(c, r, k, kind === 'axis' ? Math.abs(limit) * size : limit, own[i]! * sign, size, use);
     }
+    b.v = vec(out[0], out[1], out[2]);
+    return;
   }
+  const signedStep = change(c, r, k, limit, m, 1, use), step = Math.abs(signedStep);
+  let way = signedStep < 0 ? -1 : 1;
+  if (step === 0) return;
   if (signed && !r.d.push) { b.drive += way * step; return; }
   if (r.d.push) way = limit >= AMOUNT_LIMIT || way === 1 ? 1 : -1;
   const dir: Vec = r.d.push ? r.d.push(c) : along;
@@ -48,4 +43,21 @@ export function pull(c: Ctx, r: Rule, k: number): void {
     b.v = vec(b.v.x - across.x * s, b.v.y - across.y * s * vShare, b.v.z - across.z * s);
   }
   if (limit < AMOUNT_LIMIT && n.stopBelow!(c) > 0 && len(sub(b.v, ref)) < n.stopBelow!(c)) b.v = ref;
+}
+
+/** How much the measured speed changes in one use: positive toward more, negative toward less. */
+function change(c: Ctx, r: Rule, k: number, limit: number, m: number, scale: number, use: number): number {
+  const n = r.n;
+  if (Math.abs(limit) >= AMOUNT_LIMIT) { // an engine: no gap to close, so the share reads the speed itself; a limit of minus infinity pushes the other way
+    const [base, share] = limit > 0 ? [n.baseBelow!(c), n.shareBelow!(c)] : [n.baseAbove!(c), n.shareAbove!(c)];
+    return Math.sign(limit) * Math.min(n.largest!(c), (base + share * Math.max(Math.abs(m), n.lowest!(c)) + n.drag!(c) * m * m) * use) * k;
+  }
+  if (r.s.test === 'only exactly here' && m !== limit) // the limit is only noticed when it is hit exactly
+    return (m < limit || n.baseAbove!(c) === 0 ? n.baseBelow!(c) : n.baseAbove!(c)) * use * k;
+  const gap = limit - m, size = Math.abs(gap), above = gap < 0;
+  if (size === 0) return 0;
+  const base = (above ? n.baseAbove!(c) : n.baseBelow!(c)) * scale, share = above ? n.shareAbove!(c) : n.shareBelow!(c);
+  const rate = base + share * Math.max(size, n.lowest!(c)) + (above || !r.given.has('baseBelow') ? n.drag!(c) * size * size : 0);
+  const reach = n.reach!(c) * size, most = Math.min(n.largest!(c), rate >= AMOUNT_LIMIT ? reach : rate * use) * k;
+  return Math.min(most, r.d.push ? reach * Math.max(1, k) : reach) * (above ? -1 : 1);
 }

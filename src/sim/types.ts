@@ -8,6 +8,8 @@ import type { Vec } from './vec';
 export interface Input { keys: number; yaw: number; pitch: number }
 
 export interface ActionState {
+  /** Index of the rule that started it. */
+  rule: number;
   name: string; since: number; longest: number; shortest: number; priority: number;
   /** Factor per rule tag while the action lasts; missing means 1. */
   mutes: Record<string, number>;
@@ -37,7 +39,7 @@ export interface Body {
   touchWall: boolean; touchCeiling: boolean; wallN: Vec; hitN: Vec; touched: number; contacts: number;
   impact: number; lost: number; moved: number;
   stuck: boolean; depth: number; stuckSince: number; wayOut: Vec;
-  airSince: number; groundSince: number; peak: number; travelled: number;
+  airSince: number; groundSince: number; highest: number; travelled: number;
   mem: Record<string, number>;
   /** When each event last happened, for "since:event". */
   seen: Record<string, number>;
@@ -45,7 +47,8 @@ export interface Body {
   anchor: Vec | null; saved: Vec | null; held: number;
   /** Pieces whose zone the body is inside of, or whose surface it touched. */
   inside: number[];
-  ghostUntil: number;
+  /** Until when solids are ignored, and which piece only (-1: all of them). */
+  ghostUntil: number; ghostPiece: number;
   /** Last speed of the thing that carried you, and when. */
   giver: Vec; giverAt: number;
   blastFrom: Vec; blastDistance: number; blastSource: number;
@@ -64,7 +67,7 @@ export interface Blast { p: Vec; thing: number; owner: number; strength: number;
 export interface World {
   tick: number; time: number; pieceTime: number;
   random: number;
-  bodies: Body[]; projectiles: Projectile[]; blasts: Blast[];
+  bodies: Body[]; projectiles: Projectile[]; blasts: Blast[]; /** How many of the blasts, from the front, are felt in this tick. */ due: number;
   /** Offset and velocity of each moving solid. */
   movers: { offset: Vec; velocity: Vec }[];
   nextId: number;
