@@ -69,6 +69,12 @@ export function play(l: LevelData, picks: Chosen[], who = 'person', m: Mode = mo
     void pickGhost();
   } catch (e) { say((e as Error).message); console.error(e); }
 }
+/** Begin a level the way it is meant to be played. A puzzle begins with its tricks, everything else with the mouse in your hand. */
+export function start(l: LevelData | undefined, m: Mode): void {
+  if (!l) return;
+  play(l, (l.stack as Chosen[] | undefined) ?? [{ id: 'base', strength: 1 }], (l.body as string | undefined) ?? 'person', m);
+  if (m === 'puzzle') { game.controls?.release(); panel.value = 'stack'; } else game.controls?.lock();
+}
 /** Change the map around you. The first change to a built-in level makes your own copy of it. */
 export function editLevel(next: LevelData): void {
   const own = isOwnMap(next) ? next : copyMap(next), s = game.session!;

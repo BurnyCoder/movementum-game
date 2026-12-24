@@ -1,5 +1,5 @@
 /** The puzzle panel: which blocks may go into the slots, and the few sliders that are free. */
-import { chosen, editBlock, level, moveBlock, reg, setStack, wheelValue } from './store';
+import { chosen, editBlock, game, level, moveBlock, panel, reg, setStack, wheelValue } from './store';
 import { fresh, picked, puzzleOf } from '../modes/puzzle';
 import { show } from '../rows/sliders';
 import { Badge, Drag } from './Card';
@@ -20,6 +20,7 @@ export function PuzzlePanel() {
           {c && p.sliders?.filter((s) => s.id === id).map((s) => { const x = wheelValue(s, c); return <Drag key={s.path} label={s.label} x={x} lo={s.lo} hi={s.hi} text={`${show(x)}${s.unit ? ` ${s.unit}` : ''}`} onDrag={(v) => { const n = Number(v.toPrecision(3)); editBlock(id, s.path === 'strength' ? { strength: n } : { edits: { ...c.edits, [s.path]: s.unit ? `${n} ${s.unit}` : n } }); }} />; })}
           {c && p.order && mine.length > 1 && <button class="small" onClick={() => moveBlock(id, mine[0]!.id === id ? 1 : -1)}>{mine[0]!.id === id ? 'Move after the next' : 'Move before the last'}</button>}
         </div>); })}</div>
+      <div class="row"><button class="main" onClick={() => { panel.value = 'none'; game.controls?.lock(); }}>Play</button></div>
       {p.tip && <details><summary>Show a hint</summary><p>{p.tip}</p></details>}
     </Side>
   );

@@ -9,8 +9,8 @@ export default defineConfig({
   use: { baseURL: site },
   projects: [
     { name: 'chromium', use: devices['Desktop Chrome'] },
-    // Test machines without a graphics card: let Firefox draw in software.
-    { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } } } },
+    // Firefox has no WebGL in headless mode on machines without a graphics card, so there it opens a window on a virtual screen (xvfb).
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], headless: !process.env.CI, launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } } } },
     { name: 'webkit', use: devices['Desktop Safari'] },
   ],
   ...(process.env.SITE ? {} : { webServer: { command: 'npx vite preview --port 5190 --strictPort', url: 'http://localhost:5190', reuseExistingServer: !process.env.CI } }),

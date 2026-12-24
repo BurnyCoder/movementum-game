@@ -28,10 +28,11 @@ test('a portal turns the view, and a shared race starts with the stack the run b
     const m = (window as unknown as { movementum: More }).movementum, wait = (ms: number): Promise<unknown> => new Promise((r) => { setTimeout(r, ms); });
     const ground = { at: [0, -0.5, 0], size: [200, 1, 200] };
     m.play({ id: 'gate', name: 'Gate', spawn: { at: [0, 0.01, 0] }, floor: -50, pieces: [ground, { kind: 'portal', at: [0, 1, 0], size: [2, 2, 2], exit: { at: [50, 0.01, 0], yaw: 90 } }] }, [{ id: 'base', strength: 1 }], 'person', 'sandbox');
-    m.controls.free = true; await wait(600);
+    m.controls.free = true;
+    for (let i = 0; i < 300 && m.controls.yaw === 0; i++) await wait(100); // slow machines draw a few pictures per second
     const turned = m.controls.yaw;
     m.play({ id: 'short', name: 'Short', spawn: { at: [0, 0.01, 0] }, floor: -50, pieces: [ground, { kind: 'goal', at: [0, 2, -30], size: [20, 4, 2] }] }, [{ id: 'base', strength: 1 }], 'person', 'speedrun');
-    m.controls.free = false; await wait(100);
+    m.controls.free = false;
     const s = m.game.session!, tick = (n: number): void => { for (let i = 0; i < n; i++) s.tick({ keys: 1, yaw: 0, pitch: 0 }); };
     tick(60); m.edit('base', { strength: 0.5 }); tick(60);
     return [turned, await m.share(s.replay(1)), s.w.bodies[0]!.p.z] as [number, string, number];

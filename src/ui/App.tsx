@@ -1,5 +1,5 @@
 /** The interface: the menu when nothing runs, otherwise the HUD with one side panel or card. */
-import { finished, levels, mode, openCard, panel, play, reg, game, watch } from './store';
+import { finished, levels, mode, openCard, panel, reg, game, start, watch } from './store';
 import { Card } from './Card';
 import { Finish, Hud, LivePanel, TopBar } from './Hud';
 import { Catalogue, SettingsPanel, StackPanel } from './Panels';
@@ -16,13 +16,7 @@ import { MEDALS } from '../modes/finish';
 import { readReplay } from '../rows/share';
 import { solved } from '../modes/puzzle';
 import type { LevelData } from '../rows/schema';
-import type { Chosen } from '../rows/registry';
 
-const start = (l: LevelData | undefined, m: typeof mode.value): void => {
-  if (!l) return;
-  play(l, (l.stack as Chosen[] | undefined) ?? [{ id: 'base', strength: 1 }], (l.body as string | undefined) ?? 'person', m);
-  game.controls?.lock();
-};
 
 /** Watch a run that somebody saved as a file. */
 async function openReplay(file: File | undefined): Promise<void> {

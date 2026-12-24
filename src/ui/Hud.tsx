@@ -4,7 +4,7 @@ import { Aids } from './Aids';
 import type { Key } from '../forms/vocabulary';
 import { KEYS } from '../forms/vocabulary';
 import { flatLen, len } from '../sim/vec';
-import { beat, body, chosen, finished, game, ghost, hint, level, message, mode, openCard, panel, play, reg, restart, say, settings, shareLink, speedText, watch, wheel, wheelValue } from './store';
+import { beat, body, chosen, finished, game, ghost, hint, level, message, mode, openCard, panel, reg, restart, say, settings, shareLink, speedText, start, watch, wheel, wheelValue } from './store';
 import { labBlock, watchDemo, giveStart } from '../modes/lab';
 import { LineChart } from './Chart';
 import { Side } from './Panels';
@@ -24,16 +24,19 @@ export function Hud() {
   return (
     <div class="hud">
       <div class="cross" aria-hidden="true" />
-      <div class="speed" aria-label="Speed"><b>{speedText(flatLen(b.v))}</b><span>{unit}{Math.abs(b.v.y) > 0.5 && ` · ${b.v.y > 0 ? '↑' : '↓'} ${speedText(Math.abs(b.v.y))}`}{b.stuck && ' · stuck'}{b.action && ` · ${b.action.name}`}</span></div>
+      {/* One column from the speed upwards, so that boxes push each other up instead of overlapping. */}
+      <div class="low">
+        {!active && !finished.value && <div class="start-hint"><b>Click to play</b><br /><span class="dim fine"><kbd>Tab</kbd> stack &nbsp; <kbd>B</kbd> add a glitch &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>Z</kbd> hold to rewind &nbsp; <kbd>Esc</kbd> free the mouse</span></div>}
+        {s.w.runaway && <div class="hint">Runaway: speed reached the limit of the number range. Lower a strength or press R.</div>}
+        {hint.value && <div class="hint">{hint.value}</div>}
+        <Aids s={s} on={Boolean(active)} />
+        <div class="speed" aria-label="Speed"><b>{speedText(flatLen(b.v))}</b><span>{unit}{Math.abs(b.v.y) > 0.5 && ` · ${b.v.y > 0 ? '↑' : '↓'} ${speedText(Math.abs(b.v.y))}`}{b.stuck && ' · stuck'}{b.action && ` · ${b.action.name}`}</span></div>
+      </div>
       {timed && run && <div class="clock">{clock(run.time)}<div>{run.checkpoints[1] > 0 && `checkpoint ${run.checkpoints[0]} of ${run.checkpoints[1]}`}{best && ` · best ${clock(best.time)}`}</div>{kind && mode.value === 'speedrun' && <div title={CATEGORY_HELP[kind.list]}>{CATEGORIES[kind.list]}{ghost.value && ` · racing ${ghost.value.whose}`}</div>}</div>}
       <WheelBar />
-      <Aids s={s} on={Boolean(active)} />
-      {hint.value && <div class="hint">{hint.value}</div>}
       {message.value && <div class="toast" role="status">{message.value}</div>}
-      {s.w.runaway && <div class="hint">Runaway: speed reached the limit of the number range. Lower a strength or press R.</div>}
       {settings.value.keys && <div class="keys" aria-hidden="true">{SHOWN.map(([k, t]) => <i key={k} class={down(k) ? 'down' : ''}>{t}</i>)}<i class={`wide ${down('jump') ? 'down' : ''}`}>jump</i></div>}
       <div class="on-list">{chosen.value.map((c) => <span class="pill" key={c.id}>{(c.own ?? reg.block(c.id)).name}{c.strength !== 1 && ` ×${c.strength.toFixed(2)}`}</span>)}</div>
-      {!active && !finished.value && <div class="start-hint"><b>Click to play</b><br /><span class="dim fine"><kbd>Tab</kbd> stack &nbsp; <kbd>B</kbd> add a glitch &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>Z</kbd> hold to rewind &nbsp; <kbd>Esc</kbd> free the mouse</span></div>}
     </div>
   );
 }
@@ -106,7 +109,7 @@ export function Finish() {
       {l.after && !f.list.startsWith('anything') && <p>{String(l.after)}</p>}
       {!f.valid && <p class="problem">The check run did not end in the same place, so this time does not count. Please report it.</p>}
       <div class="row wrap centre"><button class="main" onClick={() => { restart(); game.controls?.lock(); }}>Again</button>
-        {after && <button onClick={() => { play(after, (after.stack as typeof chosen.value | undefined) ?? [{ id: 'base', strength: 1 }], (after.body as string | undefined) ?? 'person', mode.value); game.controls?.lock(); }}>Next: {after.name}</button>}
+        {after && <button onClick={() => start(after, mode.value)}>Next: {after.name}</button>}
         <button onClick={() => (mode.value = 'home')}>Menu</button></div>
       <div class="row wrap centre"><button class="small quiet" onClick={() => watch(f.replay)}>Watch it</button><button class="small quiet" onClick={() => save(f.replay)}>Save replay file</button>
         <button class="small quiet" onClick={() => void shareLink(f.replay).then((t) => navigator.clipboard.writeText(t)).then(() => say('Link copied. Whoever opens it races your ghost.'), () => say('Copying was blocked by the browser.'))}>Copy a link to race me</button></div>
