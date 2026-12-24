@@ -46,7 +46,13 @@ export function Catalogue() {
   const families = useMemo(() => ['All', 'Empty forms', ...new Set(reg.data.blocks.map((b) => b.family))], [ownCount.value]);
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
   const hit = (b: Block): boolean => (group === 'All' || b.family === group) && words.every((w) => `${b.name} ${b.game} ${b.plain} ${b.family}`.toLowerCase().includes(w));
-  const found = reg.data.blocks.filter(hit), on = new Set(chosen.value.map((c) => c.id));
+  const found = reg.data.blocks.filter(hit), ids = new Set(found.map((b) => b.id)), kin = new Map<string, Block[]>(), on = new Set(chosen.value.map((c) => c.id));
+  // The same trick in several games is one entry that opens up, as long as its main version is in the list.
+  const main = found.filter((b) => { if (!b.variantOf || !ids.has(b.variantOf)) return true; kin.set(b.variantOf, [...(kin.get(b.variantOf) ?? []), b]); return false; });
+  const entry = (b: Block, extra = ''): ComponentChildren => (
+    <button key={b.id} class={`entry ${on.has(b.id) ? 'on' : ''} ${extra}`} onClick={() => (openCard.value = b.id)}>
+      <span class="row"><b class="grow">{b.name}</b>{on.has(b.id) && <span class="fine">on</span>}<Badge b={b} /></span><span class="fine">{b.game}</span><span class="fine">{b.plain}</span>
+    </button>);
   return (
     <Side title="Techniques and glitches">
       <input type="search" placeholder={`Search ${reg.data.blocks.length} blocks`} value={text} onInput={(e) => setText(e.currentTarget.value)} />
@@ -54,10 +60,7 @@ export function Catalogue() {
       {group === 'Empty forms' && <><p class="fine dim">Start from a general rule with every slider at "does nothing", and build your own technique.</p>
         <div class="list">{FORM_IDS.map((f) => <button key={f} class="entry" onClick={() => { const b = fromForm(reg, f); keepBlock(b); addBlock(b.id); openCard.value = b.id; }}><b>{FORMS[f].title}</b><span class="fine">{FORMS[f].plain}</span></button>)}</div></>}
       {found.length === 0 && group !== 'Empty forms' && <p class="dim">Nothing matches. Try a game name or a shorter word.</p>}
-      <div class="list">{found.map((b) => (
-        <button key={b.id} class={`entry ${on.has(b.id) ? 'on' : ''}`} onClick={() => (openCard.value = b.id)}>
-          <span class="row"><b class="grow">{b.name}</b>{on.has(b.id) && <span class="fine">on</span>}<Badge b={b} /></span><span class="fine">{b.game}</span><span class="fine">{b.plain}</span>
-        </button>))}</div>
+      <div class="list">{main.map((b) => { const more = kin.get(b.id); return more ? <div class="kin" key={b.id}>{entry(b)}<details><summary class="fine">{more.length} more {more.length === 1 ? 'version' : 'versions'}</summary>{more.map((v) => entry(v, 'variant'))}</details></div> : entry(b); })}</div>
       <button disabled={found.length === 0} onClick={() => { const id = found[Math.floor(Math.random() * found.length)]?.id; if (id) addBlock(id); }}>Add a random one</button>
     </Side>
   );

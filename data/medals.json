@@ -1,0 +1,92 @@
+{
+ "course-ahop": {
+  "gold": 18,
+  "silver": 21.9,
+  "bronze": 31.2
+ },
+ "course-car": {
+  "gold": 23.9,
+  "silver": 29.1,
+  "bronze": 41.6
+ },
+ "course-climb": {
+  "gold": 21.7,
+  "silver": 26.4,
+  "bronze": 37.7
+ },
+ "course-conc": {
+  "gold": 23,
+  "silver": 28,
+  "bronze": 39.9
+ },
+ "course-dash": {
+  "gold": 16,
+  "silver": 19.5,
+  "bronze": 27.8
+ },
+ "course-defrag": {
+  "gold": 14.1,
+  "silver": 17.2,
+  "bronze": 24.5
+ },
+ "course-hills": {
+  "gold": 24.8,
+  "silver": 30.2,
+  "bronze": 43.1
+ },
+ "course-hop": {
+  "gold": 24.7,
+  "silver": 30.1,
+  "bronze": 42.9
+ },
+ "course-kart": {
+  "gold": 31.2,
+  "silver": 38,
+  "bronze": 54.2
+ },
+ "course-mixed": {
+  "gold": 14.3,
+  "silver": 17.4,
+  "bronze": 24.8
+ },
+ "course-parkour": {
+  "gold": 12.6,
+  "silver": 15.3,
+  "bronze": 21.9
+ },
+ "course-plane": {
+  "gold": 16.8,
+  "silver": 20.5,
+  "bronze": 29.2
+ },
+ "course-rocket": {
+  "gold": 31.2,
+  "silver": 38,
+  "bronze": 54.3
+ },
+ "course-sticky": {
+  "gold": 14.4,
+  "silver": 17.5,
+  "bronze": 24.9
+ },
+ "course-stuck": {
+  "gold": 5.1,
+  "silver": 6.2,
+  "bronze": 8.9
+ },
+ "course-surf": {
+  "gold": 18.6,
+  "silver": 22.7,
+  "bronze": 32.4
+ },
+ "course-trick-surf": {
+  "gold": 15.1,
+  "silver": 18.3,
+  "bronze": 26.1
+ },
+ "first-run": {
+  "gold": 27.3,
+  "silver": 33.2,
+  "bronze": 47.4
+ }
+}
