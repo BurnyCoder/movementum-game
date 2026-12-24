@@ -1,9 +1,10 @@
 /** Generated sound with the Web Audio API (https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API): wind that follows speed, and short tones for events. */
 export class Sound {
   private ctx: AudioContext | null = null; private wind: GainNode | null = null; private filter: BiquadFilterNode | null = null; private out: GainNode | null = null;
-  /** Browsers only allow sound after a click. */
+  /** Browsers only allow sound after a click, and a few have none at all: the game then stays silent. */
   wake(): void {
     if (this.ctx) return void this.ctx.resume();
+    if (typeof AudioContext === 'undefined') return;
     const c = (this.ctx = new AudioContext()), noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = noise.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const src = c.createBufferSource(); src.buffer = noise; src.loop = true;

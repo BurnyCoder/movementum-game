@@ -5,6 +5,6 @@ import preact from '@preact/preset-vite';
 export default defineConfig({
   base: './',
   plugins: [preact()],
-  build: { target: 'es2023', chunkSizeWarningLimit: 1200 },
+  build: { target: 'es2023', chunkSizeWarningLimit: 1200, rolldownOptions: { input: ['index.html', 'check.html'] } },
   test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
 });

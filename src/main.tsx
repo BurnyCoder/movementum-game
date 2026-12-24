@@ -5,7 +5,7 @@ import './ui/style.css';
 import { Scene } from './render/scene';
 import { Sound } from './render/sound';
 import { Controls } from './game/input';
-import { beat, chosen, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, turnWheel, watch, wheel, type Mode } from './ui/store';
+import { beat, chosen, editBlock, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, shareLink, turnWheel, watch, wheel, type Mode } from './ui/store';
 import { giveStart, openLab } from './modes/lab';
 import { flatLen, len } from './sim/vec';
 import { finish, ghostOf } from './modes/finish';
@@ -144,4 +144,4 @@ scene.resize();
 requestAnimationFrame(frame);
 void openLink();
 // For checks in the browser console and automated play tests.
-Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode } });
+Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode, share: shareLink, edit: editBlock } });
