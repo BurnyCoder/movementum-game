@@ -1,4 +1,5 @@
 /** What you see while playing: speed, time, keys, hints, and buttons for the panels. */
+import { toggleBuild } from './building';
 import type { Key } from '../forms/vocabulary';
 import { KEYS } from '../forms/vocabulary';
 import { flatLen, len } from '../sim/vec';
@@ -11,7 +12,7 @@ import { show } from '../rows/sliders';
 import type { Replay } from '../game/session';
 
 const clock = (t: number): string => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
-const SHOWN: [Key, string][] = [['swap', 'Q'], ['forward', 'W'], ['dash', 'E'], ['left', 'A'], ['back', 'S'], ['right', 'D'], ['sprint', '⇧'], ['crouch', 'Ctrl'], ['fire', '●']];
+const SHOWN: [Key, string][] = [['swap', 'Q'], ['forward', 'W'], ['dash', 'E'], ['left', 'A'], ['back', 'S'], ['right', 'D'], ['sprint', '⇧'], ['crouch', 'C'], ['fire', '●']];
 
 export function Hud() {
   void beat.value;
@@ -40,7 +41,7 @@ function WheelBar() {
   const w = wheel.value, c = w && chosen.value.find((x) => x.id === w.id);
   if (!w || !c) return null;
   const x = wheelValue(w, c);
-  return <div class="wheel"><span>{w.label}: <b>{show(x)}{w.unit && ` ${w.unit}`}</b></span><i><i style={{ width: `${(100 * (x - w.lo)) / (w.hi - w.lo)}%` }} /></i><span class="dim fine">mouse wheel</span></div>;
+  return <div class="wheel"><span>{w.label}: <b>{show(x)}{w.unit && ` ${w.unit}`}</b></span><i><i style={{ width: `${(100 * (x - w.lo)) / (w.hi - w.lo)}%` }} /></i><span class="dim fine">mouse wheel or + −</span></div>;
 }
 
 export function TopBar() {
@@ -51,6 +52,7 @@ export function TopBar() {
       <button onClick={() => toggle('stack')}>{mode.value === 'puzzle' ? 'Tricks' : 'Stack'}</button>
       {mode.value !== 'puzzle' && <button onClick={() => toggle('catalogue')}>Add</button>}
       <button onClick={() => toggle('live')}>Graphs</button>
+      {mode.value !== 'puzzle' && <><button onClick={() => toggle('finder')}>Find glitches</button><button onClick={toggleBuild}>Build</button></>}
       <button onClick={() => toggle('settings')}>Settings</button>
       {lab && <><button class="main" onClick={watchDemo}>Watch demo</button><button onClick={() => { restart(); giveStart(); }}>Start again</button>
         <button onClick={() => { const on = chosen.value.some((c) => c.id === lab.id); chosen.value = on ? chosen.value.filter((c) => c.id !== lab.id) : [...chosen.value, { id: lab.id, strength: 1 }]; restart(); giveStart(); say(on ? `${lab.name} is off. Try the same again.` : `${lab.name} is on`); }}>{chosen.value.some((c) => c.id === lab.id) ? 'Turn it off' : 'Turn it on'}</button></>}
@@ -99,6 +101,7 @@ export function Finish() {
     <div class="modal"><div role="dialog" aria-label="Run finished">
       <h2>{mode.value === 'puzzle' ? 'Solved' : l.name}</h2><div class="big">{clock(f.time)}</div>
       {mode.value !== 'puzzle' && <p class="dim">{CATEGORIES[f.list]}{f.style && `, ${reg.block(f.style).name}`}. {f.medal ? `${f.medal[0]!.toUpperCase()}${f.medal.slice(1)} medal. ` : ''}{f.list === 'anything goes' ? CATEGORY_HELP['anything goes'] : f.old === null ? 'Your first time in this list.' : f.time < f.old ? `Faster than your best by ${(f.old - f.time).toFixed(2)} s.` : `Your best is ${clock(f.old)}.`}</p>}
+      {l.after && !f.list.startsWith('anything') && <p>{String(l.after)}</p>}
       {!f.valid && <p class="problem">The check run did not end in the same place, so this time does not count. Please report it.</p>}
       <div class="row wrap centre"><button class="main" onClick={() => { restart(); game.controls?.lock(); }}>Again</button>
         {after && <button onClick={() => { play(after, (after.stack as typeof chosen.value | undefined) ?? [{ id: 'base', strength: 1 }], (after.body as string | undefined) ?? 'person', mode.value); game.controls?.lock(); }}>Next: {after.name}</button>}

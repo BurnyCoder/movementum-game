@@ -5,20 +5,22 @@ import './ui/style.css';
 import { Scene } from './render/scene';
 import { Sound } from './render/sound';
 import { Controls } from './game/input';
-import { beat, chosen, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, turnWheel, wheel, type Mode } from './ui/store';
+import { beat, chosen, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, turnWheel, watch, wheel, type Mode } from './ui/store';
 import { giveStart, openLab } from './modes/lab';
 import { flatLen, len } from './sim/vec';
 import { finish, ghostOf } from './modes/finish';
 import { markSolved } from './modes/puzzle';
 import { placeAt } from './modes/records';
 import { bodyOf } from './rows/compile';
+import { building, fly, listen, toggleBuild } from './ui/building';
 import type { Input, World } from './sim/types';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
 const scene = (game.scene = new Scene(canvas)), controls = (game.controls = new Controls(canvas)), sound = new Sound();
 render(<App />, document.querySelector('#ui')!);
 
-canvas.addEventListener('click', () => { sound.wake(); if (mode.value !== 'home') { if (openCard.value || panel.value !== 'none') { openCard.value = null; panel.value = 'none'; } controls.lock(); } });
+listen(canvas);
+canvas.addEventListener('click', () => { sound.wake(); if (mode.value !== 'home' && !building()) { if (openCard.value || panel.value !== 'none') { openCard.value = null; panel.value = 'none'; } controls.lock(); } });
 window.addEventListener('resize', () => scene.resize());
 window.addEventListener('pointerdown', () => sound.wake());
 
@@ -30,11 +32,15 @@ controls.onCommand = (code) => {
   if (code === 'Tab') toggle('stack');
   else if (code === 'KeyB') toggle('catalogue');
   else if (code === 'KeyG') toggle('live');
+  else if (code === 'KeyN') toggleBuild();
+  else if (code === 'KeyH' && mode.value !== 'puzzle') toggle('finder');
   else if (code === 'KeyR') { restart(); if (mode.value === 'lab') giveStart(); }
   else if (code === 'KeyZ') rewinding = true;
   else if (code === 'KeyP') { s.paused = !s.paused; say(s.paused ? 'Paused' : 'Running'); }
   else if (code === 'BracketLeft') { s.speed = Math.max(0.1, s.speed / 2); say(`Time ×${s.speed}`); }
   else if (code === 'BracketRight') { s.speed = Math.min(4, s.speed * 2); say(`Time ×${s.speed}`); }
+  else if (code === 'Minus' || code === 'NumpadSubtract') turnWheel(-1);
+  else if (code === 'Equal' || code === 'NumpadAdd') turnWheel(1);
   else if (code === 'Digit1') { s.save(); say('Place saved. Press 2 to return.'); }
   else if (code === 'Digit2') { s.load(); }
 };
@@ -58,17 +64,19 @@ function afterTick(w: World): void {
     if (!p) continue;
     if (p.tags?.includes('checkpoint')) s.save();
     if (p.hint) hint.value = p.hint;
-    if (p.tune) { wheel.value = p.tune; }
-    if (p.gives || p.takes) give = { gives: p.gives ?? [], takes: p.takes ?? [] };
+    if (p.tune) wheel.value = p.tune;
   }
   game.run?.tick();
   if (w.tick % Math.max(1, Math.round(0.1 / s.P.dt)) === 0) { s.history.push(len(b.v)); if (s.history.length > 200) s.history.shift(); }
 }
-let fallen = false, give: { gives: string[]; takes: string[] } | null = null;
+let fallen = false;
 
 function settle(): void {
   const s = game.session!;
-  if (give) { const g = give; give = null; setStack([...chosen.value.filter((c) => !g.takes.includes(c.id) && !g.gives.includes(c.id)), ...g.gives.map((id) => ({ id, strength: 1 }))]); }
+  if (s.setup.chosen !== chosen.value) { // the level gave you something, or took it
+    for (const c of s.setup.chosen) if (!chosen.value.some((x) => x.id === c.id)) say(`You got: ${reg.block(c.id).name}`);
+    chosen.value = s.setup.chosen;
+  }
   if (fallen) { fallen = false; if (s.saved) s.load(); else { restart(); if (mode.value === 'lab') giveStart(); } }
   const run = game.run;
   if (run?.ended != null && !finished.value && !game.rerun) { finished.value = finish(reg, s, run); if (mode.value === 'puzzle') markSolved(s.setup.level.id); controls.release(); }
@@ -84,7 +92,7 @@ function read(dt: number): Input {
   }
   if (game.demo) {
     const i = game.demo.next(s.P, s.w);
-    if (s.w.time >= game.demoEnds) { game.demo = null; controls.yaw = s.w.bodies[0]!.yaw; controls.pitch = 0; say('Your turn. R starts again.'); restart(); giveStart(); return { keys: 0, yaw: controls.yaw, pitch: 0 }; }
+    if (s.w.time >= game.demoEnds) { game.demo = null; controls.yaw = s.w.bodies[0]!.yaw; controls.pitch = 0; say('Your turn. R starts again.'); restart(); if (mode.value === 'lab') giveStart(); return { keys: 0, yaw: controls.yaw, pitch: 0 }; }
     controls.yaw = i.yaw; controls.pitch = i.pitch;
     return i;
   }
@@ -103,16 +111,18 @@ function frame(now: number): void {
   s.onTick = afterTick;
   const idle = !controls.active && !game.demo && !game.rerun && panel.value === 'none' && !openCard.value;
   if (rewinding && !idle) s.back(seconds * 1.5);
-  const blend = idle || rewinding ? 1 : s.frame(seconds, read);
+  const build = building();
+  if (build) fly(seconds);
+  const blend = idle || rewinding || build ? 1 : s.frame(seconds, read);
   settle();
   const g = game.session!, b = g.w.bodies[0]!, data = bodyOf(g.stack), camera = settings.value.camera === 'auto' ? (data.camera ?? 'first person') : settings.value.camera, speed = flatLen(b.v);
   const fov = settings.value.fov + (settings.value.speedFov ? Math.min(25, speed * 0.35) : 0);
   if (Math.abs(scene.camera.fov - fov) > 0.05) { scene.camera.fov = fov; scene.camera.updateProjectionMatrix(); }
   tilt += ((settings.value.tilt && b.touchWall ? 0.12 : 0) - tilt) * 0.1;
-  scene.draw(g.P, g.before, g.w, blend, { yaw: controls.yaw, pitch: controls.pitch, mode: data.lock === 'sideways' ? 'side' : camera, eye: data.eye ?? 0.89, look: data.look ?? 'person', distance: 6 + speed * 0.03, tilt });
+  scene.draw(g.P, g.before, g.w, blend, { yaw: controls.yaw, pitch: controls.pitch, mode: build ? 'first person' : data.lock === 'sideways' ? 'side' : camera, eye: data.eye ?? 0.89, look: data.look ?? 'person', distance: 6 + speed * 0.03, tilt });
   const race = ghost.value && game.run && !game.rerun ? placeAt(ghost.value.run.path, ghost.value.run.step, game.run.time) : null;
   scene.setGhost(0, race, data.look ?? 'person');
-  sound.set(settings.value.sound, idle || g.paused ? 0 : len(b.v));
+  sound.set(settings.value.sound, idle || build || g.paused ? 0 : len(b.v));
   if (now - lastBeat > 80) { lastBeat = now; beat.value++; }
 }
 /** Links open the game exactly as somebody else had it. */
@@ -133,4 +143,4 @@ scene.resize();
 requestAnimationFrame(frame);
 void openLink();
 // For checks in the browser console and automated play tests.
-Object.assign(window, { movementum: { game, chosen, controls, restart } });
+Object.assign(window, { movementum: { game, chosen, controls, restart, play, watch, reg, panel, mode } });

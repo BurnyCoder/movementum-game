@@ -73,7 +73,7 @@ export class Scene {
     for (const a of this.avatars.values()) this.scene.remove(a); this.avatars.clear();
     P.pieces.forEach((piece, i) => {
       const d = level.pieces[i]!, group = new THREE.Group(), material = gridMaterial(colorOf(d), piece.zone.length > 0);
-      for (const s of [...piece.solids, ...piece.zone]) {
+      for (const s of d.hidden ? [] : [...piece.solids, ...piece.zone]) {
         const at: number[] = [], normal: number[] = [];
         s.faces.forEach((f, k) => { const n = s.planes[k]!.n; for (let j = 1; j + 1 < f.length; j++) for (const v of [f[0]!, f[j]!, f[j + 1]!]) { at.push(v.x, v.y, v.z); normal.push(n.x, n.y, n.z); } });
         const g = new THREE.BufferGeometry();
@@ -89,6 +89,30 @@ export class Scene {
       this.pieces.push({ group, index: i });
     });
   }
+
+  /** What lies under a point of the picture (-1 to 1 in both directions, 0 0 is the middle). */
+  pick(x: number, y: number): { index: number; at: { x: number; y: number; z: number }; far: number } | null {
+    this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    let found: { index: number; at: THREE.Vector3; far: number } | null = null;
+    for (const p of this.pieces) for (const h of this.ray.intersectObject(p.group, true)) if (!(h.object instanceof THREE.Sprite) && (!found || h.distance < found.far)) found = { index: p.index, at: h.point, far: h.distance };
+    return found && { index: found.index, at: { x: found.at.x, y: found.at.y, z: found.at.z }, far: found.far };
+  }
+  /** Where the line of sight through a point of the picture meets a level plane, for dragging. */
+  onPlane(x: number, y: number, height: number): { x: number; z: number } | null {
+    this.ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    const t = this.ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -height), new THREE.Vector3());
+    return t && t.distanceTo(this.camera.position) < 2000 ? { x: t.x, z: t.z } : null;
+  }
+  /** Show a piece somewhere else for a moment, while it is dragged. */
+  shift(index: number, by: { x: number; z: number }): void { const g = this.pieces.find((p) => p.index === index)?.group; g?.position.set(by.x, 0, by.z); this.frame?.update(); }
+  private ray = new THREE.Raycaster();
+  /** Draw a frame around one piece. */
+  outline(index: number | null): void {
+    if (this.frame) { this.scene.remove(this.frame); this.frame.geometry.dispose(); this.frame = null; }
+    const g = this.pieces.find((p) => p.index === index)?.group;
+    if (g) { this.frame = new THREE.BoxHelper(g, 0xffd45e); this.scene.add(this.frame); }
+  }
+  private frame: THREE.BoxHelper | null = null;
 
   /** Move everything to the state of the world; before and after are blended so that motion is smooth at any refresh rate. */
   draw(P: Program, before: World, w: World, blend: number, view: { yaw: number; pitch: number; mode: string; eye: number; look: string; distance: number; tilt: number }): void {
@@ -149,8 +173,8 @@ export class Scene {
   setGhost(i: number, at: { x: number; y: number; z: number } | null, look = 'person', color = 0x24ffc2): void {
     let g = this.ghosts[i];
     if (!g) { g = avatar(look); g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); }); this.ghosts[i] = g; this.scene.add(g); }
-    g.visible = at !== null;
     if (at) g.position.set(at.x, at.y, at.z);
+    g.visible = at !== null && g.position.distanceTo(this.camera.position) > 2.5; // from inside, a ghost would only cover the view
   }
 }
 

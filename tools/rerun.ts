@@ -9,7 +9,7 @@ import type { LevelData } from '../src/rows/schema';
 import { root } from './data';
 
 export const solutionFile = (id: string): string => join(root, 'data', 'solutions', `${id}.json`);
-export const needsSolution = (l: LevelData): boolean => l.mode === 'speedrun' || l.mode === 'puzzle' || l.mode === 'start';
+export const needsSolution = (l: LevelData): boolean => l.mode === 'speedrun' || l.mode === 'puzzle' || l.mode === 'first run';
 
 /** The stored solution of a level, or null if there is none. */
 export const stored = (id: string): Best | null => (existsSync(solutionFile(id)) ? (JSON.parse(readFileSync(solutionFile(id), 'utf8')) as Best) : null);

@@ -43,7 +43,7 @@ All sliders are listed in [src/forms/vocabulary.ts](src/forms/vocabulary.ts). Ho
 
 ## Controls
 
-WASD move, mouse looks, Space jumps, Ctrl crouches, Shift sprints, left mouse button fires. **Tab** your tricks, **B** catalogue, **G** graphs, **R** restart, **Z** rewind, **P** pause, **[** and **]** slower and faster time, **1** save a place, **2** return to it.
+WASD move, mouse looks, Space jumps, C crouches, Shift sprints, left mouse button fires. **Tab** your tricks, **B** catalogue, **G** graphs, **H** glitch finder, **N** build, **R** restart, **Z** rewind, **P** pause, **[** and **]** slower and faster time, **1** save a place, **2** return to it.
 
 ## Run it yourself
 

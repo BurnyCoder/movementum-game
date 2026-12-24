@@ -3,8 +3,9 @@ import { keyBit } from '../forms/readings';
 import type { Key } from '../forms/vocabulary';
 import type { Input } from '../sim/types';
 
+/** Ctrl is no default for crouching: together with W it closes the browser tab, and a page cannot prevent that. */
 export const DEFAULT_KEYS: Record<Key, string[]> = {
-  forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space'], crouch: ['ControlLeft', 'KeyC'],
+  forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space'], crouch: ['KeyC', 'KeyX'],
   sprint: ['ShiftLeft'], dash: ['KeyE'], fire: ['Mouse0'], alt: ['Mouse2'], use: ['KeyF'], swap: ['KeyQ'], load: ['KeyL'], pause: ['KeyO'],
 };
 /** Gamepad buttons in the standard layout: https://www.w3.org/TR/gamepad/#remapping */

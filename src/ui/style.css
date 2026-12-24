@@ -100,3 +100,12 @@ select { min-width: 0; }
 table.simple { border-collapse: collapse; width: 100%; font-size: 13px; } table.simple td, table.simple th { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); } td.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .keys, .on-list { display: none; } .top { max-width: 70vw; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .pad button { padding: 5px 0; font-size: 13px; }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; } .parts button { font-size: 13px; padding: 7px 8px; text-align: left; }
+input[type="color"] { width: 44px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: none; }
+.finder-map { margin: 0; display: grid; grid-template-columns: 20px 1fr; gap: 4px; } .finder-map .up { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; } .finder-map .across, .finder-map figcaption { grid-column: 2; }
+.cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .cells button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.05); cursor: pointer; } .cells button:disabled { cursor: default; }
+.cells button.loop, .ring { box-shadow: inset 0 0 0 2px var(--warn); } .cells button.on { outline: 2px solid #fff; outline-offset: 1px; }
+.ramp { width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, rgb(24, 44, 74), rgb(158, 208, 255)); } .ring { width: 12px; height: 12px; border-radius: 3px; }
+.side ul { margin: 0; padding-left: 18px; }

@@ -77,6 +77,19 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 **2D games** use `"body": { "lock": "sideways" }`: movement stays in the plane of the picture, right is +x.
 
+**Two things at once**: a body has one action at a time, and the one with the higher `priority` wins. `"beside": true` starts an action that runs next to it, for buffs and shields: only its `mutes` count, and mutes of actions that run together multiply.
+
+**Rails** (`target: path`, `result: position`): getting on turns all your speed along the rail. After that only the part along the piece you were on counts, so heights pay as on a slope without friction and bends are free. You leave at its ends.
+
+**Things worth knowing**
+- `[gravity]` is the sum of all active pulls tagged `gravity`. `[drop ahead:0.5]` is the depth of the floor half a metre ahead along your motion, at most 5.
+- A memory starts at 0 and may not go below `smallest`, which is 0 unless you set it. Write `"smallest": "-none"` for numbers with a sign.
+- On the default base, small upward pushes add up while you stand, until they pass the lift-off speed (3.5 m/s). That is why jetpacks and hovers can lift you gently.
+- `then` fires whenever the rule ran, even if the form found nothing to change.
+- `prestep` of a thrown thing is flown, not skipped: a wall in between stops it.
+
+**Levels that teach**: a zone may carry `hint` (text while you are inside), `gives` and `takes` (blocks), `tune` (one slider under the mouse wheel, with `best` for the solver) and `hidden` (not drawn). See `tools/levels/first-run.mjs`.
+
 ## Demo: the proof
 
 `on` = the base block, `with` = further blocks, `body` = a file in `data/bodies`, `room` = `flat`, `air` (4 km up), `corridor` (3 m wide), `slope` (20 degrees down along -z), or your own `{ "pieces": [...], "spawn": [x, y, z] }`. `start` = `speed` (along the view, -z at yaw 0), `up`, `yaw`, `at`, `face`. Pieces: `{ "at": [x, y, z], "size": [w, h, l], "shape": "box|wedge|roof|stairs|loop|halfpipe|tube|curve|rail", "yaw", "pitch", "roll", "tags", "friction", "zone", "rules", "motion", "loose", "exit", "kind" }`; `at` is the middle.

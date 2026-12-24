@@ -8,7 +8,7 @@ import type { Shared } from '../rows/share';
 
 export interface Finished { time: number; old: number | null; medal: string | null; list: Category; style: string | null; valid: boolean; replay: Replay; splits: number[] }
 export function finish(reg: Registry, s: Session, run: Run): Finished {
-  const level = s.setup.level, { list, style } = category(reg, level, s.setup.chosen, s.setup.body, s.touched), replay = s.replay(run.time);
+  const level = s.setup.level, { list, style } = category(reg, level, s.begun.chosen, s.begun.body, s.touched), replay = s.replay(run.time);
   // The check simulates the run a second time from its start; it takes a fraction of a second.
   const valid = new Rerun(reg, replay, level).check(), old = best(level.id, list, style)?.time ?? null;
   if (valid && list !== 'anything goes' && (old === null || run.time < old)) keep(level.id, list, style, { time: run.time, splits: run.splits, path: run.path, step: run.step, replay });
