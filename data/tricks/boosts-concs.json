@@ -3,7 +3,7 @@
   "id": "grenade-jump-half-life", "name": "Grenade jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst"],
   "plain": "Hold a hand grenade until it is almost ready, drop it at your feet, jump and duck. It throws you up.",
-  "how": "Look straight down and hold the left mouse button for 2.4 s. Let go, wait half a second, press Space, then hold Ctrl.",
+  "how": "Look straight down and hold the left mouse button for 2.4 s. Let go, wait half a second, press Space, then hold C.",
   "why": "Each damage point pushes you 5 u/s, or 10 when you are fully ducked, because the push is divided by the size of your body. The push is added to your jump. Only a limit of 1000 u/s per blast stops it.",
   "note": "The game looks at the fuse every 0.1 s, so it goes off 3.1 to 3.2 s after you pull the pin; here always 3.1 s. The older game throws weaker (4 instead of 6.5 u/s per degree, at most 500). The game starts the grenade 16 u in front of your eyes.",
   "rules": [
@@ -24,7 +24,7 @@
   "id": "grenade-run-half-life", "name": "Running grenade boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst"],
   "plain": "Drop a grenade while you run. It flies along with you, lands just behind you and kicks you forward.",
-  "how": "Run, look down, hold the left mouse button for 2.25 s and let go. Jump and hold Ctrl just before it goes off.",
+  "how": "Run, look down, hold the left mouse button for 2.25 s and let go. Jump and hold C just before it goes off.",
   "why": "A thrown grenade gets all of your own speed on top. So it is still next to you when the time is up, and the blast from behind adds up to 1000 u/s.",
   "note": "Fuse here always 3.1 s, in the game 3.1 to 3.2 s.",
   "rules": [
@@ -45,7 +45,7 @@
   "id": "grenade-held-half-life", "name": "Held grenade boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst", "https://wiki.sourceruns.org/"],
   "plain": "Hold a grenade as long as you like. It never goes off in your hand, but the moment you let go it does.",
-  "how": "Hold the left mouse button for 3 s or longer. Run, jump, hold Ctrl and let go of the button at the top of the jump.",
+  "how": "Hold the left mouse button for 3 s or longer. Run, jump, hold C and let go of the button at the top of the jump.",
   "why": "The fuse burns while you hold it. When you let go, nothing is left of it: the grenade stays where it is and goes off 0.1 s later. By then you are past it, so it kicks you forward.",
   "note": "The 0.1 s follows from how the grenade code waits; it is not written down as a number. Near a floor the game pulls the blast 45.6 u off it, left out here.",
   "rules": [
@@ -66,7 +66,7 @@
   "id": "contact-grenade-half-life", "name": "Contact grenade jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/mp5.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/multiplay_gamerules.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
   "plain": "The second fire mode of the submachine gun shoots a grenade that goes off when it touches something. Jump, duck and shoot the floor.",
-  "how": "Look down. Press Space, hold Ctrl and press the right mouse button.",
+  "how": "Look down. Press Space, hold C and press the right mouse button.",
   "why": "Same blast as the hand grenade, 1000 u/s for a ducked body, but without waiting. It does not take your own speed along, so a fast runner can catch up with it.",
   "note": "100 damage is the multiplayer value.",
   "rules": [
@@ -87,7 +87,7 @@
   "id": "satchel-jump-half-life", "name": "Satchel jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
   "plain": "Drop a satchel charge, stand on it, jump, duck and set it off yourself.",
-  "how": "Look down and press the left mouse button. Wait half a second, press Space, hold Ctrl, then press the right mouse button.",
+  "how": "Look down and press the left mouse button. Wait half a second, press Space, hold C, then press the right mouse button.",
   "why": "150 damage would give a ducked body 1500 u/s, but one blast gives at most 1000. You choose the moment, so the full jump speed is still there.",
   "note": "Buttons as in the game since 2024; before that they were the other way round. 150 damage is the single-player value (multiplayer 120). After its first touch a satchel falls twice as fast in the game, left out here.",
   "rules": [
@@ -109,7 +109,7 @@
   "id": "satchel-stack-half-life", "name": "Satchel stack", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
   "plain": "Put down several satchels in one spot. One press sets them all off, and each one pushes you again.",
-  "how": "Look down and press the left mouse button twice, 1 s apart. Then press Space, hold Ctrl and press the right mouse button.",
+  "how": "Look down and press the left mouse button twice, 1 s apart. Then press Space, hold C and press the right mouse button.",
   "why": "The limit of 1000 u/s counts for each blast alone. Two satchels give 2000 u/s, and twice the speed is four times the height.",
   "note": "Buttons as in the game since 2024; before that they were the other way round. 150 damage is the single-player value (multiplayer 120). After its first touch a satchel falls twice as fast in the game, left out here. The control allows one satchel only.",
   "rules": [
@@ -131,7 +131,7 @@
   "id": "tripmine-jump-half-life", "name": "Tripmine jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/tripmine.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/ggrenade.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
   "plain": "Stick a mine to the floor or a wall and set it off when you are next to it.",
-  "how": "Look down and press the left mouse button. Wait 2.5 s until the mine is ready. Press Space, hold Ctrl and press the right mouse button; it goes off 0.2 s later.",
+  "how": "Look down and press the left mouse button. Wait 2.5 s until the mine is ready. Press Space, hold C and press the right mouse button; it goes off 0.2 s later.",
   "why": "The mine does 150 damage, so a ducked body reaches the limit of 1000 u/s. The short wait costs a little of your jump speed.",
   "note": "In the game you set it off with a shot or by crossing its beam, and it waits a random 0.1 to 0.3 s; here a button does it after 0.2 s. The game puts it down at once, only on surfaces within 128 u; here it flies there very fast.",
   "rules": [
@@ -153,7 +153,7 @@
   "id": "rpg-jump-half-life", "name": "Rocket launcher jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/rpg.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/multiplay_gamerules.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst"],
   "plain": "Shoot a rocket at the floor in front of you, jump and duck. It throws you up and back.",
-  "how": "Look straight down and click. Press Space 0.15 s later and hold Ctrl.",
+  "how": "Look straight down and click. Press Space 0.15 s later and hold C.",
   "why": "The rocket leaves slowly, 30 degrees above where you look, and lands a little in front of you. Its 120 damage gives a ducked body the full 1000 u/s.",
   "note": "120 damage is the multiplayer value; the single-player one is not in the published code. After 0.4 s the engine of the rocket starts and it speeds up to 2000 u/s; here it does so evenly, by 4000 u/s each second. The part of your speed along your view that the rocket takes with it is left out.",
   "rules": [
@@ -282,7 +282,7 @@
   "id": "train-boost-half-life", "name": "Train boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/plats.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp"],
   "plain": "Stand in the way of a train and duck. It hits you once and shoots you ahead, much faster than the train.",
-  "how": "Stand on the track, hold Ctrl and wait for the hit. Jump right after it to keep the speed.",
+  "how": "Stand on the track, hold C and wait for the hit. Jump right after it to keep the speed.",
   "why": "The train sets your speed to its damage number, and then the damage pushes you as well: 5 u/s per point, 10 if you are ducked. How fast the train goes does not matter.",
   "note": "The damage number is set by each map; 100 is only an example. The game pushes you away from the middle of the train, we push you the way it drives.",
   "rules": [
@@ -320,7 +320,7 @@
   "id": "push-zone-toggle-half-life", "name": "Push zone toggling", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/triggers.rst"],
   "plain": "Duck and stand up in the air at the edge of a push zone. Every time you slip out you keep its whole push.",
-  "how": "Be in the air at the top edge of the zone and tap Ctrl as fast as you can.",
+  "how": "Be in the air at the top edge of the zone and tap C as fast as you can.",
   "why": "Inside, the zone only carries you. When you leave it, the game turns the whole push into your own speed. Ducking lifts your feet out and standing up puts them back in, so you leave it again and again.",
   "note": "The rule for leaving comes from a careful outside description; that part of the engine is not public. The push of a zone is set by the map (100 u/s if nothing is given, here 200).",
   "rules": [
@@ -338,7 +338,7 @@
   "id": "push-zone-toggle-half-life-2", "name": "Push zone toggling", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "source code", "variantOf": "push-zone-toggle-half-life",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/triggers.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player_command.cpp"],
   "plain": "The same trick still works in Half-Life 2: duck and stand up at the edge of a push zone.",
-  "how": "Be in the air at the top edge of the zone and tap Ctrl as fast as you can.",
+  "how": "Be in the air at the top edge of the zone and tap C as fast as you can.",
   "why": "Inside, the zone only carries you. When you leave it, the game turns the whole push into your own speed. Ducking lifts your feet out and standing up puts them back in, so you leave it again and again.",
   "note": "On the ground ducking takes 0.2 to 0.4 s in the game, in the air it is instant. Our base ducks at once everywhere.",
   "rules": [
@@ -413,7 +413,7 @@
   "id": "grenade-boost-half-life-2", "name": "Grenade boost", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp"],
   "plain": "Let a grenade go off behind you while you are in the air and ducked. It pushes you forward, hardly up.",
-  "how": "Look down and throw a grenade with the left mouse button. Run away from it after 2.7 s, jump and hold Ctrl.",
+  "how": "Look down and throw a grenade with the left mouse button. Run away from it after 2.7 s, jump and hold C.",
   "why": "Half-Life 2 has the same push as Half-Life, up to 1000 u/s, but only 250 of it may point up. Sideways there is no such limit.",
   "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess.",
   "rules": [
@@ -434,7 +434,7 @@
   "id": "unduck-boost-half-life-2", "name": "Unduck boost", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "A grenade at your feet cannot lift you while you stand. Stand up from a duck in that very moment and it does.",
-  "how": "Throw a grenade at your feet, hold Ctrl and let go exactly when it goes off, 3 s after the throw.",
+  "how": "Throw a grenade at your feet, hold C and let go exactly when it goes off, 3 s after the throw.",
   "why": "A blast gives at most 250 u/s up, and you only leave the ground above 250. At the end of a duck the game checks the ground once more, and this check lets you go above 140.",
   "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess. Here you must let go one tick before the blast.",
   "rules": [
@@ -480,7 +480,7 @@
   "id": "base-fortress-forever", "name": "Fortress Forever walking", "game": "Fortress Forever", "family": "Concussion", "badge": "model", "exclusive": "base",
   "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp"],
   "plain": "The scout of Fortress Forever: runs 400 u/s and hops as long as you hold Space.",
-  "how": "W, A, S, D to walk, Space to jump, Ctrl to duck.",
+  "how": "W, A, S, D to walk, Space to jump, C to duck.",
   "why": "Friction stops you on the ground, gravity of 800 pulls you down, and in the air you can only push up to 30 u/s along your keys.",
   "note": "Jump, gravity, body size, run speed and the lift-off speed of 180 are from the code. Friction, ground and air push, how ducking moves your feet in the air, and 67 ticks per second are the usual values of this engine family, not checked for this game. The medic runs 320.",
   "controls": { "forward": "if([action:crouch], 0.333, 1) * 400 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
@@ -732,7 +732,7 @@
   "id": "base-team-fortress-classic", "name": "Team Fortress Classic walking", "game": "Team Fortress Classic", "family": "Concussion", "badge": "model", "exclusive": "base",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
   "plain": "The scout of Team Fortress Classic: the rules of Half-Life with a run speed of 400 u/s.",
-  "how": "W, A, S, D to walk, Space to jump, Ctrl to duck.",
+  "how": "W, A, S, D to walk, Space to jump, C to duck.",
   "why": "Friction stops you on the ground, gravity of 800 pulls you down, and in the air you can only push up to 30 u/s along your keys.",
   "note": "The code of this game is closed. We take the shared movement code of Half-Life, which has branches for it, and the run speed of the scout in Fortress Forever.",
   "controls": { "forward": "if([action:crouch], 0.333, 1) * 400 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 100,

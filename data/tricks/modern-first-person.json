@@ -22,7 +22,7 @@
  {
   "id": "slide-hop-titanfall-2", "name": "Slide hop (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "skipped loss", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3410-L3463", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set"],
   "plain": "A slide throws you up to 400 and switches ordinary ground friction off. Jump out of it and the extra speed comes with you into the air.",
-  "how": "Sprint, hold Ctrl, and jump after a fifth of a second. Hold Ctrl in the air to land in the next slide.",
+  "how": "Sprint, hold C, and jump after a fifth of a second. Hold C in the air to land in the next slide.",
   "why": "Running is held at 243 by friction. In a slide that friction is gone, so the boost stays.",
   "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. The boost needs 2 seconds of rest, and every slide starts that wait again, so constant hopping never gets it back. Jump too early and the boost is taken away.",
   "rules": [
@@ -124,8 +124,8 @@
  },
  {
   "id": "crouch-kick-titanfall-2", "name": "Crouch kick (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "documented", "cause": "repeated bonus", "sources": ["https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1913-L1971", "https://github.com/5xp/parkour/blob/a02e4425ac30ad88ad73ceabfa75bf987015d777/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://tf2sr.github.io/TF2SR-Wiki/"],
-  "plain": "Let go of the wall with Ctrl and jump one tick later, or the other way round. You get the push for falling off and the push for the kick.",
-  "how": "During a wallrun press Ctrl and Space almost together, at most one tick (8 thousandths of a second) apart.",
+  "plain": "Let go of the wall with C and jump one tick later, or the other way round. You get the push for falling off and the push for the kick.",
+  "how": "During a wallrun press C and Space almost together, at most one tick (8 thousandths of a second) apart.",
   "why": "Two pushes for leaving a wall were meant as alternatives. In this one tick both are paid.",
   "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code.",
   "rules": [
@@ -161,7 +161,7 @@
  {
   "id": "slide-hop-apex", "name": "Slide hop (Apex)", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/240hz/ApexConfigs"],
   "plain": "A slide out of a sprint adds up to 172, to at most 460, and ordinary ground friction is off. Jump out of it to keep the speed.",
-  "how": "Sprint, hold Ctrl, and jump after a fifth of a second.",
+  "how": "Sprint, hold C, and jump after a fifth of a second.",
   "why": "Running is held at 299 by friction. In a slide that friction is gone, so the boost stays.",
   "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. Different from Titanfall 2: only a slide that starts on the ground gets the boost, and the 2 seconds of waiting start only when a boost was given.",
   "rules": [
@@ -207,7 +207,7 @@
  {
   "id": "superglide-apex", "name": "Superglide", "game": "Apex Legends", "family": "Modern first person", "badge": "documented", "cause": "stale or coarse number", "sources": ["https://github.com/ixbh/ApexRuntime/blob/0e5d02284b45d39d117d73afb519471a146852b8/docs/MOVEMENT-MEASUREMENTS.md", "https://github.com/AngryGroceries/Apex_Superglide_Practice_Tool"],
   "plain": "At the end of climbing over a ledge, jump and then crouch exactly one tick later. You get the slide boost and the full jump at once.",
-  "how": "Jump at a ledge and hold W. In the last moment of the climb press Space, and Ctrl one tick after it. Same tick or two ticks later fails.",
+  "how": "Jump at a ledge and hold W. In the last moment of the climb press Space, and C one tick after it. Same tick or two ticks later fails.",
   "why": "For one tick after the jump the game still thinks that you are on the ground, so the slide may start, and its boost goes with you into the air.",
   "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. The climb itself is simplified here. That the old ground state is the reason is a guess that fits the one-tick window.",
   "rules": [
@@ -275,7 +275,7 @@
  {
   "id": "slide-hop-momentum", "name": "Slide hop (Momentum parkour)", "game": "Momentum Mod", "family": "Modern first person", "badge": "source code", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://docs.momentum-mod.org/guide/gamemodes/parkour/"],
   "plain": "Start a slide and you are at 400 at once. The slide loses only a little, and the next one fills up again without waiting.",
-  "how": "Sprint, hold Ctrl, jump, and land with Ctrl held.",
+  "how": "Sprint, hold C, jump, and land with C held.",
   "why": "Running is held at 242 by friction. In a slide that friction is ten times weaker.",
   "note": "Above 400 the slide gives nothing. At which speed a slide ends is not in my sources; 100 is used.",
   "rules": [
@@ -421,7 +421,7 @@
  {
   "id": "coil-mirrors-edge", "name": "Coil jump (Mirror's Edge)", "game": "Mirror's Edge", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"],
   "plain": "Crouch in the air and your body is lifted by up to 60 centimetres, until you land. It gives no speed.",
-  "how": "Jump, then press Ctrl to pull the legs up over an obstacle.",
+  "how": "Jump, then press C to pull the legs up over an obstacle.",
   "why": "The body is moved up directly, without paying with upward speed.",
   "note": "Read in a published analysis of the decompiled game.",
   "units": {"w": 0.01},
@@ -602,7 +602,7 @@
  {
   "id": "base-karlson", "name": "Karlson running", "game": "Karlson", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs", "https://youtu.be/XAC8U9-dTZU"],
   "plain": "Strong pushes along your view, each one stopping at 20, and a second limit of 20 for the whole flat speed that sleeps in the air and while Space is held.",
-  "how": "WASD, Space, Ctrl to slide.",
+  "how": "WASD, Space, C to slide.",
   "note": "Read in the public tutorial script by the maker of the game. The weight (1) and the 50 steps per second are scene settings that are not in the script; the numbers assume them.",
   "controls": {"forward": 20}, "body": {"half": 0.5, "height": 2, "mass": 1}, "rate": 50,
   "rules": [
@@ -629,8 +629,8 @@
  },
  {
   "id": "slide-karlson", "name": "Slide push (Karlson)", "game": "Karlson", "family": "Modern first person", "badge": "source code", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs", "https://youtu.be/XAC8U9-dTZU"],
-  "plain": "Every press of Ctrl on the ground pushes you 8 faster, with no waiting time. The running limit of 20 sleeps while you slide, so you keep it for a while.",
-  "how": "Run, press Ctrl, and jump out of the slide before the brake eats the push.",
+  "plain": "Every press of C on the ground pushes you 8 faster, with no waiting time. The running limit of 20 sleeps while you slide, so you keep it for a while.",
+  "how": "Run, press C, and jump out of the slide before the brake eats the push.",
   "why": "The limit is switched off in a slide and only a weak brake is left.",
   "note": "Read in the public tutorial script by the maker of the game. The weight (1) and the 50 steps per second are scene settings that are not in the script; the numbers assume them. A slide also presses you to the floor, which makes you faster on slopes steeper than about 15 degrees.",
   "rules": [
@@ -720,7 +720,7 @@
  {
   "id": "slide-hop-deadlock", "name": "Slide hop (Deadlock)", "game": "Deadlock", "family": "Modern first person", "badge": "documented", "variantOf": "slide-hop-titanfall-2", "cause": "skipped loss", "sources": ["https://github.com/IDemmoI/deadlock-wiki-notebooklm", "https://deadlock.wiki/Air_Strafing"],
   "plain": "A slide has almost no friction for three quarters of a second. Jump out of it in time and you keep your speed; stay longer and the brake bites.",
-  "how": "Be faster than 350, hold Ctrl on landing, slide for at least half a second and jump before three quarters are over.",
+  "how": "Be faster than 350, hold C on landing, slide for at least half a second and jump before three quarters are over.",
   "why": "For a short time the floor hardly brakes.",
   "note": "The friction values are public, but not how the game applies them; here they are a share per second. Too short slides are punished there by an unknown amount. It only keeps speed, it adds none on flat ground.",
   "rules": [
@@ -987,7 +987,7 @@
  {
   "id": "slam-slide-bloodthief", "name": "Slam into slide", "game": "Bloodthief", "family": "Modern first person", "badge": "model", "cause": "height into speed", "sources": ["https://www.tactical-reload.com/interviews/bloodthief-interview"],
   "plain": "Slam down from the air and slide at once: half of the fall speed becomes forward speed.",
-  "how": "In the air click the right mouse button to slam and hold Ctrl.",
+  "how": "In the air click the right mouse button to slam and hold C.",
   "why": "The landing stores the fall, and the slide pays it out forwards.",
   "note": "The makers describe it, but give no numbers. Guesses: slam speed 25, half of the fall, 0.2 seconds of time for the slide.",
   "rules": [
@@ -1130,7 +1130,7 @@
  {
   "id": "sneaking-strafe-minecraft", "name": "Sneaking diagonal", "game": "Minecraft (Java)", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://www.mcpk.wiki/wiki/45_Strafe"],
   "plain": "Crouch and walk diagonally and you are 41 percent faster than crouching straight ahead.",
-  "how": "Hold Ctrl, W and D.",
+  "how": "Hold C, W and D.",
   "why": "Two keys together are only cut down when they exceed full speed. Crouching makes both small, so nothing is cut.",
   "note": "At full speed the same trick gives only 2 percent there, and nothing here.",
   "controls": {"combine": "added", "longest": "if([key:sprint], 10, if([action:crouch] * (1 - [mem:cut late]), 3, 7))"},
@@ -1228,7 +1228,7 @@
  {
   "id": "oil-slide-ultrakill", "name": "Oil slide", "game": "ULTRAKILL", "family": "Modern first person", "badge": "documented", "cause": "missing limit", "sources": ["https://ultrakill.wiki.gg/wiki/Movement"],
   "plain": "A slide down a slope normally stops at 72. On spilled petrol there is no friction and no limit, and the slope keeps pushing.",
-  "how": "Hold Ctrl on an oily slope.",
+  "how": "Hold C on an oily slope.",
   "why": "The oil switches the brake of the slide off.",
   "note": "The game breaks near 1100. Very steep slopes (more than about 58 degrees) do not work there. The pull of the slope uses the gravity of the base.",
   "rules": [
@@ -1317,7 +1317,7 @@
  {
   "id": "limp-glide-peak", "name": "Limp glide", "game": "PEAK", "family": "Modern first person", "badge": "source code", "cause": "skipped loss", "sources": ["https://github.com/rydrakeandlonk-rgb/spectrum-PEAK-mod", "https://github.com/llleixx/PeakODM", "https://allthings.how/peak-glider-glitch-how-to-trigger-the-ragdoll-speed-exploit/"],
   "plain": "Go limp while you glide. The drag of the air only works on a body that holds itself upright, so now you get faster and faster.",
-  "how": "In the air hold F to glide and Ctrl to go limp.",
+  "how": "In the air hold F to glide and C to go limp.",
   "why": "The glider pushes gently all the time. Drag was the only thing that limited it.",
   "note": "Drag takes 15 percent per step at 50 steps per second (the step rate is assumed). The code of late November 2026 switches the push off while limp, so this seems to be repaired. How slowly the glider sinks is a guess.",
   "rules": [

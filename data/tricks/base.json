@@ -2,7 +2,7 @@
  {
   "id": "base", "name": "Comfortable walking", "game": "Movementum", "family": "Basics", "badge": "model", "exclusive": "base", "sources": [], "note": "House rules of this game, tuned by hand.",
   "plain": "Walk, sprint, crouch and jump with late and early jumps forgiven. In the air you can steer, but never gain speed. Glitches go on top.",
-  "how": "WASD to move, Space to jump, Ctrl to crouch, Shift to sprint.",
+  "how": "WASD to move, Space to jump, C to crouch, Shift to sprint.",
   "controls": { "forward": "if([action:crouch], 3, if([key:sprint], 10, 7))", "faces": "view" },
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "2 u", "snapDown": 0.3, "liftOff": 3.5 },

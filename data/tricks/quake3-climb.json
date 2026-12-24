@@ -38,7 +38,7 @@
   "plain": "While Space is held, your other keys push less: with one key you only get 226 of 320, with two keys 261.",
   "how": "Tap Space and let go at once, then strafe.",
   "why": "The game counts Space as a third direction key and shares the push between all of them, although Space does nothing in the air.",
-  "note": "Ctrl counts the same way.",
+  "note": "C counts the same way.",
   "controls": { "forward": "if([action:crouch], 80, 320) * sqrt(div([keys held], [keys held] + abs([key:jump] - [key:crouch]), 1)) * 1 u/s", "combine": "normalised", "up": 0, "upCounts": false },
   "rules": [],
   "demo": { "on": "base-quake-3", "with": ["strafe-jump-quake-3"], "room": "air", "start": { "speed": "320 u/s" }, "seconds": 1, "hands": { "steps": [{ "view": "travel", "seek": { "turns": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], "keys": [["forward", "jump"]] } }] }, "expect": [11.15, 11.35], "control": { "rule": "controls", "set": { "forward": "320 u/s" }, "expect": [13.7, 13.9] } }
@@ -240,7 +240,7 @@
  {
   "id": "swim-quake-3", "name": "Swim (Quake III)", "game": "Quake III Arena", "family": "Basics", "badge": "source code", "variantOf": "swim-half-life", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_local.h"],
   "plain": "Swim where you look at half your run speed. Without keys you sink slowly.",
-  "how": "Look where you want to go and hold W. Space rises, Ctrl sinks. Look a little beside your way to swim faster than 160.",
+  "how": "Look where you want to go and hold W. Space rises, C sinks. Look a little beside your way to swim faster than 160.",
   "why": "Water slows your whole speed, more the deeper you are. The limit of 160 looks only along your keys, as in the air.",
   "note": "You swim as soon as the water reaches your waist.",
   "rules": [
@@ -784,8 +784,8 @@
  },
  {
   "id": "double-duck-climb", "name": "Double duck (Climb 1.6)", "game": "Climb (Counter-Strike 1.6)", "family": "Climb", "badge": "source code", "variantOf": "ducktap-half-life", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md"],
-  "plain": "Tap Ctrl on the ground and you pop up by 18 units. No jump, so no stamina and no hop cap.",
-  "how": "Tap Ctrl for less than 0.4 seconds. Hold Ctrl again in the air to pull your feet up another 18.",
+  "plain": "Tap C on the ground and you pop up by 18 units. No jump, so no stamina and no hop cap.",
+  "how": "Tap C for less than 0.4 seconds. Hold C again in the air to pull your feet up another 18.",
   "why": "Letting go before the crouch is finished puts you back to full height, and the code lifts you by the difference as if you were in the air.",
   "note": "One double duck after another is called a duck roll.",
   "cause": "skipped loss",
@@ -795,8 +795,8 @@
  },
  {
   "id": "count-jump-climb", "name": "Count jump", "game": "Climb (Counter-Strike 1.6)", "family": "Climb", "badge": "documented", "variantOf": "ducktap-half-life", "sources": ["https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
-  "plain": "Tap Ctrl once or twice before a jump and strafe in each little hop: you take off with 297 instead of 250.",
-  "how": "Run, tap Ctrl, strafe until you land, tap again, strafe, and jump in the landing step.",
+  "plain": "Tap C once or twice before a jump and strafe in each little hop: you take off with 297 instead of 250.",
+  "how": "Run, tap C, strafe until you land, tap again, strafe, and jump in the landing step.",
   "why": "Each tap gives 0.21 seconds in the air, where friction cannot reach you. It is not a jump, so it costs no stamina.",
   "note": "The hop cap still counts at the end: with more than 300 you leave with only 240. Two taps end just below it.",
   "cause": "skipped loss",
@@ -819,8 +819,8 @@
  },
  {
   "id": "stand-up-hop-climb", "name": "Stand-up bhop", "game": "Climb (Counter-Strike 1.6)", "family": "Climb", "badge": "documented", "sources": ["https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
-  "plain": "Let go of Ctrl just above the floor and the game waits with standing up until you land. So you land on time, and already standing.",
-  "how": "Fall crouched, let go of Ctrl when you are closer than 18 units to the floor, and jump as you land.",
+  "plain": "Let go of C just above the floor and the game waits with standing up until you land. So you land on time, and already standing.",
+  "how": "Fall crouched, let go of C when you are closer than 18 units to the floor, and jump as you land.",
   "why": "In the air, standing up needs 18 units of free space below you. Without it the game says no and asks again in the next step.",
   "note": "Letting go higher up drops your feet by 18 at once, and you hit the floor earlier than you think. The jump itself still has to be on time.",
   "replaces": { "crouch": 0 },
@@ -833,7 +833,7 @@
  {
   "id": "jumpbug-kztimer", "name": "Jumpbug (CS:GO, KZTimer)", "game": "Counter-Strike: Global Offensive, Climb (KZTimer)", "family": "Climb", "badge": "documented", "variantOf": "jumpbug-half-life", "sources": ["https://raw.githubusercontent.com/momentum-mod/game/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://raw.githubusercontent.com/KZGlobalTeam/gokz/master/addons/sourcemod/scripting/gokz-jumpstats/jump_tracking.sp", "https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md"],
   "plain": "Fall crouched, stand up and jump in the same moment just above the floor, and the game never notices that you landed.",
-  "how": "Hold Ctrl while falling. When your feet are about 10 units over the floor, let go of Ctrl and press Space in the same step.",
+  "how": "Hold C while falling. When your feet are about 10 units over the floor, let go of C and press Space in the same step.",
   "why": "Standing up lowers your feet by 9 units, right into the reach of the floor check. The jump leaves again in the same step, before the landing is judged.",
   "note": "In Half-Life the feet drop 18 units, in Counter-Strike: Source 8.5. \"Hard landing\" means faster than 580, as in the other games of this engine.",
   "cause": "skipped loss",
@@ -849,7 +849,7 @@
  {
   "id": "crouch-jump-kztimer", "name": "Crouch jump (CS:GO, KZTimer)", "game": "Counter-Strike: Global Offensive, Climb (KZTimer)", "family": "Climb", "badge": "documented", "variantOf": "crouch-jump-half-life", "sources": ["https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md", "https://raw.githubusercontent.com/KZGlobalTeam/gokz/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp"],
   "plain": "Crouch in the air and your feet come up by 9 units. A jump of 57 then clears a ledge of 66.",
-  "how": "Jump toward a high ledge and hold Ctrl in the air. For the last unit, press Ctrl one step before the jump.",
+  "how": "Jump toward a high ledge and hold C in the air. For the last unit, press C one step before the jump.",
   "why": "The body shrinks around its middle, so the feet rise by half of what is lost.",
   "note": "Crouching only after the jump clears 64.84 in the original; that small difference is left out.",
   "cause": "missing limit",

@@ -320,7 +320,7 @@
   "badge": "model",
   "sources": [],
   "plain": "Press once to crouch and once more to stand up.",
-  "how": "Tap Ctrl.",
+  "how": "Tap C.",
   "why": "A switch remembers the press, so you need not hold the key.",
   "note": "Takes the place of the ordinary crouch of the default rules. Same height and speed.",
   "replaces": {"crouch": 0},
@@ -357,7 +357,7 @@
   "badge": "model",
   "sources": [],
   "plain": "Crouch for a second first, and your next jump goes three times as high.",
-  "how": "Hold Ctrl for a second, then press Space without letting go of Ctrl.",
+  "how": "Hold C for a second, then press Space without letting go of C.",
   "why": "Crouching winds you up like a spring. The jump lets it all out at once.",
   "note": "House value: up to 5 metres per second more. By hand the jump then reaches 3.48 metres instead of 1.16.",
   "rules": [
@@ -434,7 +434,7 @@
   "badge": "model",
   "sources": [],
   "plain": "Fall past an edge and you catch it with your hands. Then climb up or let yourself drop.",
-  "how": "Jump at a ledge. You hang by yourself. Space pulls you up, Ctrl lets go.",
+  "how": "Jump at a ledge. You hang by yourself. Space pulls you up, C lets go.",
   "why": "The edge is at the height of your hands, so your fall stops.",
   "note": "House values: hands reach 1.4 to 1.8 metres above your feet, and the pull up is 8.8 metres per second.",
   "rules": [
@@ -491,7 +491,7 @@
   "badge": "model",
   "sources": [],
   "plain": "Swim freely in all directions under water. Without keys you float where you are.",
-  "how": "Look where you want to go and hold W. Space rises, Ctrl dives.",
+  "how": "Look where you want to go and hold W. Space rises, C dives.",
   "why": "Water carries your weight, so your keys can push in any direction. Drag stops you when you let go.",
   "note": "House values: 4.5 metres per second. Swimming begins when half of your body is under water. Replaces the simple floating of the water pieces while you swim.",
   "rules": [

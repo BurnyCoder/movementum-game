@@ -945,7 +945,7 @@
   "badge": "model",
   "idea": true,
   "sources": ["https://en.wikipedia.org/wiki/Underwater_glider", "https://spectrum.ieee.org/no-propeller-no-problem-this-blimp-flies-on-buoyancy-alone"],
-  "plain": "You float. Hold Space to become light and rise, hold Ctrl to become heavy and sink. Your fins turn both into forward speed.",
+  "plain": "You float. Hold Space to become light and rise, hold C to become heavy and sink. Your fins turn both into forward speed.",
   "how": "Sink with your nose down, then switch: rise with your nose up. Fly like a wave.",
   "why": "There is no engine. The fins only let you move along your nose, so going up or down also means going forward.",
   "note": "Small model, nose 35 degrees down or up, 2 seconds each: 10 m/s forward with 6 m/s2 of weight or lift, 15 with 12, and none without fins. Real underwater gliders cross oceans this way; no game found.",

@@ -121,7 +121,7 @@
  {
   "id": "crouch-jump-half-life", "name": "Crouch jump (Half-Life)", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/duckjump.rst"],
   "plain": "Crouch in the air and your feet come up by 18 units. A jump of 45 then clears a ledge of 63.",
-  "how": "Jump toward a high ledge and hold Ctrl in the air.",
+  "how": "Jump toward a high ledge and hold C in the air.",
   "why": "The body shrinks to half its height around its middle, so the feet rise by half of what is lost.",
   "note": "On the ground crouching takes 0.4 seconds, in the air it works at once.",
   "cause": "missing limit",
@@ -136,7 +136,7 @@
  {
   "id": "crouch-jump-half-life-2", "name": "Crouch jump (Half-Life 2)", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "variantOf": "crouch-jump-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "Jumps are low here, only 21 units, but crouching in the air pulls your feet up by 36. Together that clears a ledge of 57.",
-  "how": "Jump toward a ledge and hold Ctrl in the air.",
+  "how": "Jump toward a ledge and hold C in the air.",
   "why": "The head stays where it is and the feet take the whole difference between tall and small.",
   "note": "On the ground crouching takes 0.2 to 0.4 seconds, depending on the version of the game; 0.4 is used here.",
   "cause": "missing limit",
@@ -160,7 +160,7 @@
  {
   "id": "jump-half-life-2", "name": "Jump (Half-Life 2)", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "variantOf": "jump-half-life", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "A low jump. Standing up it adds to the speed you already have, and a slice of gravity counts against it. Crouched it starts fresh and goes a little higher.",
-  "how": "Press Space. Hold Ctrl first for the slightly higher jump.",
+  "how": "Press Space. Hold C first for the slightly higher jump.",
   "why": "Gravity is paid in halves. The standing jump keeps the half that was just paid, the crouched one wipes it out: 151 against 155.5 at take-off.",
   "replaces": { "jump": 0 },
   "rules": [{ "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] }],
@@ -246,7 +246,7 @@
  {
   "id": "long-jump-module", "name": "Long jump module", "game": "Half-Life", "family": "Basics", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
   "plain": "Crouch and jump while moving: you shoot forward at 560, almost twice your run speed, wherever you look.",
-  "how": "Run, tap Ctrl and press Space within a second while Ctrl is still down.",
+  "how": "Run, tap C and press Space within a second while C is still down.",
   "why": "The module does not add speed, it sets it. Looking up or down makes it weaker.",
   "note": "Because it sets your speed, it also slows you down if you were faster than 560.",
   "cause": "uncapped push",
@@ -657,7 +657,7 @@
  {
   "id": "jumpbug-half-life", "name": "Jumpbug (Half-Life)", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://wiki.sourceruns.org/wiki/Jumpbug"],
   "plain": "Fall from any height, stand up and jump in the same moment, and the game never notices that you landed. No fall damage.",
-  "how": "Fall crouched. In the last moment let go of Ctrl and press Space in the same step. A wheel bound to jump helps.",
+  "how": "Fall crouched. In the last moment let go of C and press Space in the same step. A wheel bound to jump helps.",
   "why": "Standing up in the air lowers your feet. The floor check finds the floor at once, the jump leaves again in the same step, and the landing is only judged at the end of the step, when you are already gone.",
   "note": "Standing up moves the feet 18 units down, and they must then be within 2 units of the floor. \"Hard landing\" means faster than 580. The faster you fall and the fewer steps per second, the harder it is to hit.",
   "cause": "skipped loss",
@@ -673,7 +673,7 @@
  {
   "id": "jumpbug-css", "name": "Jumpbug (Counter-Strike: Source)", "game": "Counter-Strike: Source", "family": "Quake and Source", "badge": "documented", "variantOf": "jumpbug-half-life", "sources": ["https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Jumpbug"],
   "plain": "The same trick with a smaller crouch: the feet drop only 8.5 units when you stand up, so you must let go later.",
-  "how": "Fall crouched. In the last moment let go of Ctrl and press Space in the same step. A wheel bound to jump helps.",
+  "how": "Fall crouched. In the last moment let go of C and press Space in the same step. A wheel bound to jump helps.",
   "why": "Standing up in the air lowers your feet. The floor check finds the floor at once, the jump leaves again in the same step, and the landing is only judged at the end of the step, when you are already gone.",
   "note": "The 8.5 units come from the published code of the fan game Momentum. \"Hard landing\" means faster than 580.",
   "cause": "skipped loss",
@@ -740,10 +740,10 @@
  },
  {
   "id": "ducktap-half-life", "name": "Ducktap", "game": "Half-Life", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc/blob/master/source/duckjump.rst"],
-  "plain": "Tap Ctrl on the ground and you pop up by 18 units without jumping. It is a tiny hop that the hop cap never sees.",
-  "how": "Land, tap Ctrl for one moment, strafe, land, tap again.",
+  "plain": "Tap C on the ground and you pop up by 18 units without jumping. It is a tiny hop that the hop cap never sees.",
+  "how": "Land, tap C for one moment, strafe, land, tap again.",
   "why": "Letting go before the crouch is finished puts you back to full height, and the code lifts you by the difference as if you were in the air.",
-  "note": "Every tap costs one step of friction, so the speed levels off: about 680 with 100 steps per second. Ctrl must be held for less than 0.4 seconds.",
+  "note": "Every tap costs one step of friction, so the speed levels off: about 680 with 100 steps per second. C must be held for less than 0.4 seconds.",
   "cause": "skipped loss",
   "rules": [{ "form": "place", "tag": "ducktap", "when": "release:crouch", "slot": "stuck", "if": ["standing", "[since:press:crouch] < 400 ms"], "to": "here", "offset": ["up", "18 u"] }],
   "rivals": [{ "rule": 0, "set": { "offset": ["up", "12 u"] }, "why": "Maybe it is the height of the lift that gives the speed." }, { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe the tap must be short to give speed." }],

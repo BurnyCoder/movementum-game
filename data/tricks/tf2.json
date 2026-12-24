@@ -24,7 +24,7 @@
   "id": "rocket-jump-crouched-tf2", "name": "Crouched rocket jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump"],
   "plain": "Crouch in the air just before the rocket goes off. The smaller body is thrown half again as hard.",
-  "how": "Look down, click, press Space a moment later and hold Ctrl as soon as you are off the ground.",
+  "how": "Look down, click, press Space a moment later and hold C as soon as you are off the ground.",
   "why": "The push is divided by the size of your body box. A crouched body is 62 u high, but for pushes the game counts it as 55 instead of 82, so you get 1.49 times the push: up to 805 u/s in dry air.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }
@@ -44,9 +44,9 @@
   "id": "c-tap-tf2", "name": "C-tap", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-tf2",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://wiki.teamfortress.com/wiki/Rocket_jump", "https://github.com/chrb22/abounce", "https://bakapear.github.io/bcheck/js/main.js"],
   "plain": "Tap crouch right as you jump. You are small, but your feet stay low, so the rocket goes off closer to you and throws you higher.",
-  "how": "Look down, click, then press Space and Ctrl in the same moment and keep Ctrl down.",
+  "how": "Look down, click, then press Space and C in the same moment and keep C down.",
   "why": "Crouching in the air normally pulls your feet up, away from the blast. Crouching on the ground does not. A blast loses strength with distance, so low feet get more of it.",
-  "note": "That the feet stay low is read from the code and from the start height in jump calculators; it was not measured in the game. In the game Ctrl is only tapped; here you keep holding it.",
+  "note": "That the feet stay low is read from the code and from the start height in jump calculators; it was not measured in the game. In the game C is only tapped; here you keep holding it.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "rockets", "add": 1, "delay": 0, "cooldown": 0.8, "then": ["throw:rocket"] },
    { "form": "action", "tag": "crouch", "when": "jump", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 0 },
@@ -339,7 +339,7 @@
   "id": "sticky-jump-tf2", "name": "Sticky jump", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://wiki.teamfortress.com/wiki/Sticky_jump", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
   "plain": "Put a sticky bomb on the floor, step on it, jump, crouch and set it off. You choose the exact moment.",
-  "how": "Look down and click. Wait 0.8 s, press Space, hold Ctrl, then press the second mouse button.",
+  "how": "Look down and click. Wait 0.8 s, press Space, hold C, then press the second mouse button.",
   "why": "A sticky gives 9 u/s per damage point, on the ground as in the air, where a rocket gives 5 or 6. A crouched body gets 1.49 times that. Only the limit of 1000 u/s per blast stops it.",
   "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot, left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
   "rules": [

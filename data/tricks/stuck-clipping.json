@@ -478,7 +478,7 @@
  {
   "id": "water-current-hl", "name": "Crouch-spam in a current", "game": "Half-Life, Half-Life 2", "family": "Other forces", "badge": "model", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/triggers.rst"],
   "plain": "Flowing water should only carry you. Instead its push becomes your own speed, again in every single step.",
-  "how": "Stand in the stream and hold Ctrl: crouched you are one level deeper, and the push is twice as big. Jump to get rid of friction.",
+  "how": "Stand in the stream and hold C: crouched you are one level deeper, and the push is twice as big. Jump to get rid of friction.",
   "why": "50 units a second are added in every step. Only friction stops you from getting faster and faster.",
   "note": "The 50 per depth level (feet 1, waist 2) and the friction in water are in the code. That the push becomes real speed in every step is our reading of it; then even standing still would make you very fast, which we have not tested in the game. How far crouch-spam helps is unknown.",
   "cause": "repeated bonus",
@@ -523,7 +523,7 @@
  {
   "id": "void-clip-hl2-2009", "name": "Void clip", "game": "Half-Life 2 (2009 engine and later)", "family": "Void and clipping", "badge": "documented", "sources": ["https://wiki.sourceruns.org/SaveLoad-buffer.html", "https://wiki.sourceruns.org/en/Source/Saveload_Clipping", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"],
   "plain": "Outside the map everything counts as solid. You cannot walk there, but every load moves you a bit deeper, until you drop into a room below.",
-  "how": "Stand in the void and tap L. Hold Ctrl as well: crouched you sink nine times faster.",
+  "how": "Stand in the void and tap L. Hold C as well: crouched you sink nine times faster.",
   "why": "In the void your speed is wiped every step, so walking gets you nowhere. A load does not walk: it tries to free you by shifting you, and leaves you where the try ended.",
   "note": "18 units crouched is read from the code; about 2 units standing is a wiki figure. The wipe down to 4.5 units a second is documented.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
@@ -537,7 +537,7 @@
  {
   "id": "load-elevator-hl2-2013", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator", "game": "Half-Life 2 (2013 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
   "plain": "Get your feet into the floor, crouch and keep loading. Every load lowers you by exactly 18 units, until you fall out below.",
-  "how": "You need to be at least 18 units deep. Hold Ctrl and tap L. A floor of 64 units takes five loads.",
+  "how": "You need to be at least 18 units deep. Hold C and tap L. A floor of 64 units takes five loads.",
   "why": "A load looks for free space up to 18 units above you, then up to 18 units below. After the second search it forgets to put you back.",
   "note": "Read from the code. If you are less deep than 18 units, the first search finds the space above, and you are back on top.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
@@ -550,7 +550,7 @@
  {
   "id": "load-elevator-hl2-2004", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator, upward", "game": "Half-Life 2 (2004 to 2006 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
   "plain": "The same glitch in the older engine goes up: every load lifts you by 18 units, right through the ceiling.",
-  "how": "Get your head into a ceiling, hold Ctrl and tap L.",
+  "how": "Get your head into a ceiling, hold C and tap L.",
   "why": "The older game searches only upward, and it too leaves you where the search ended.",
   "note": "Read in the older public code for Episode One. The link goes to the newer code that it was compared with. In Half-Life 1 the same search exists, but it is switched off.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
@@ -612,7 +612,7 @@
  {
   "id": "crouch-out-of-bounds-hl", "name": "Crouch-spam out of bounds", "game": "Half-Life, Half-Life 2", "family": "Void and clipping", "badge": "model", "sources": ["https://forums.sourceruns.org/t/oob-save-load-movement-in-half-life/2573", "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c"],
   "plain": "Stuck in the floor with your head out? Crouch, and you pop up on top.",
-  "how": "Get stuck less than 72 units deep and tap Ctrl.",
+  "how": "Get stuck less than 72 units deep and tap C.",
   "why": "Crouching in the air pulls your feet up by 36 units. After that the game looks for free space up to 36 units higher and puts you there.",
   "note": "Both rules are in the code. In the published Half-Life code the search runs when a crouch ends on the ground. That it also helps players out of bounds is our conclusion from a forum post.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
@@ -625,7 +625,7 @@
  {
   "id": "terrain-clip-hl2", "name": "Terrain clip", "game": "Half-Life 2 (old engine), Counter-Strike: Source", "family": "Void and clipping", "badge": "model", "sources": [],
   "plain": "Hills are only a thin skin that holds you from above. Pull up your feet in the air, stretch them out again just above the ground, and they end up below the skin.",
-  "how": "Jump on the hill, hold Ctrl right away, and let go shortly before you land.",
+  "how": "Jump on the hill, hold C right away, and let go shortly before you land.",
   "why": "Standing up in the air puts your feet 36 units lower in one step. The skin has no thickness, so nothing notices that you are now half below it.",
   "note": "We found no link in our research and no published cause. That terrain has no thickness and holds only from above is our model. Works on pieces that are solid from one side.",
   "cause": "misdirected correction",

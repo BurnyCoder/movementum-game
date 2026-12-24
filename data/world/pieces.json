@@ -5,7 +5,7 @@
  { "id": "ice", "name": "Ice", "plain": "Almost no friction.", "tags": ["ice"], "friction": 0.04 },
  { "id": "conveyor", "name": "Conveyor", "plain": "The belt moves you while you stand on it.", "tags": ["conveyor"], "rules": [{ "form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1 }] },
  { "id": "platform", "name": "Moving platform", "plain": "Carries you along. It does not give you its speed unless a block says so.", "tags": ["mover"], "rules": [{ "form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1, "up": 1, "down": 1 }] },
- { "id": "water", "name": "Water", "plain": "Carries your weight and slows you. Space swims up, Ctrl dives.", "zone": true, "tags": ["water"], "rules": [
+ { "id": "water", "name": "Water", "plain": "Carries your weight and slows you. Space swims up, C dives.", "zone": true, "tags": ["water"], "rules": [
    { "form": "pull", "tag": "buoyancy", "slot": "force", "measure": "up", "push": "up", "baseBelow": 19 },
    { "form": "pull", "tag": "water drag", "slot": "force", "measure": "speed", "limit": 0, "shareAbove": 1.6 },
    { "form": "pull", "tag": "swim", "slot": "force", "if": ["key:jump"], "measure": "up", "limit": 6, "baseBelow": 26 },
@@ -55,7 +55,7 @@
  { "id": "slick", "name": "Slick floor", "plain": "No friction at all. You keep every bit of speed, but steering hardly helps.", "tags": ["ice", "slick"], "friction": 0 },
  { "id": "slide-surface", "name": "Slide", "plain": "Never counts as ground: no friction, and no jumping off it.", "tags": ["ice", "slide surface"], "rules": [{ "form": "ground", "tag": "slide surface", "counts": "never" }] },
  { "id": "crumble", "name": "Crumbling floor", "plain": "Holds you for half a second, then lets you fall through.", "tags": ["danger"], "rules": [{ "form": "place", "tag": "crumble", "when": "enter", "delay": 0.5, "to": "here", "through": "what you touch", "throughFor": 1 }] },
- { "id": "jump-through", "name": "Jump-through floor", "plain": "You can jump up through it and stand on it. Press Ctrl to drop down.", "oneSided": true, "size": [6, 0.3, 6], "rules": [
+ { "id": "jump-through", "name": "Jump-through floor", "plain": "You can jump up through it and stand on it. Press C to drop down.", "oneSided": true, "size": [6, 0.3, 6], "rules": [
    { "form": "place", "tag": "drop", "when": "enter", "if": ["touching ceiling"], "to": "here", "through": "what you touch", "throughFor": 0.5 },
    { "form": "kick", "tag": "drop", "when": "enter", "if": ["touching ceiling"], "axis": "up", "add": "[impact speed]" },
    { "form": "place", "tag": "drop", "when": "press:crouch", "to": "here", "through": "what you touch", "throughFor": 0.3 } ] },
@@ -70,7 +70,7 @@
  { "id": "launch-belt", "name": "Launch belt", "plain": "A conveyor whose speed becomes yours when you jump off it.", "tags": ["conveyor"], "flow": { "dir": [0, 0, -1], "speed": 8 }, "rules": [
    { "form": "carry", "tag": "belt", "if": ["standing"], "giver": "ground", "sideways": 1 },
    { "form": "carry", "tag": "belt jump", "when": "jump", "giver": "ground", "as": "your speed", "sideways": 1 } ] },
- { "id": "river", "name": "River", "plain": "Water that carries you along its arrow. Space swims up, Ctrl dives.", "zone": true, "tags": ["water"], "flow": { "dir": [0, 0, -1], "speed": 4 }, "rules": [
+ { "id": "river", "name": "River", "plain": "Water that carries you along its arrow. Space swims up, C dives.", "zone": true, "tags": ["water"], "flow": { "dir": [0, 0, -1], "speed": 4 }, "rules": [
    { "form": "carry", "tag": "stream", "giver": "zone", "sideways": 1, "up": 1, "down": 1 },
    { "form": "pull", "tag": "buoyancy", "slot": "force", "measure": "up", "push": "up", "baseBelow": 19 },
    { "form": "pull", "tag": "water drag", "slot": "force", "measure": "speed", "limit": 0, "shareAbove": 1.6 },
