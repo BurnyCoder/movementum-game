@@ -16,3 +16,8 @@ jump
 walk
 many games
 idea
+climb
+hover
+sprint
+glider
+general

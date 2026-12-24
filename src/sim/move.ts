@@ -11,7 +11,7 @@ import { add, dot, flat, flatLen, len, mad, mix, mul, sub, unit, vec, UP, ZERO, 
 
 const own = (c: Ctx, s: Solid): boolean => c.b.id > 0 && c.P.pieces[s.piece]?.loose === c.b.id;
 /** Which solids the body moves through right now: its own, and those that a Place rule told it to ignore for a while. */
-const passes = (c: Ctx) => (s: Solid): boolean => own(c, s) || (c.b.ghostUntil > c.w.time && (c.b.ghostPiece < 0 || s.piece === c.b.ghostPiece));
+const passes = (c: Ctx): ((s: Solid) => boolean) => (settings(c, 'hit', 'any').s.collide === 'nothing' ? () => true : (s) => own(c, s) || (c.b.ghostUntil > c.w.time && (c.b.ghostPiece < 0 || s.piece === c.b.ghostPiece)));
 const kindOf = (n: Vec, steepest: number): 'floor' | 'wall' | 'ceiling' => (n.y >= steepest ? 'floor' : n.y < -0.05 ? 'ceiling' : 'wall');
 
 /** Look for solids the body overlaps and note the deepest one. */
@@ -154,7 +154,7 @@ function slide(c: Ctx, time: number, steepest: number): void {
     // not eat its speed. As in Source's StepMove, the upward speed is the one that sliding along the slope would give, so a fast run up a ramp still
     // throws you off its end. Bodies that gravity presses into the slope (cars, balls) slide on it instead: that is what pulls them downhill.
     if (b.standing && S.n.stepUp! > 0 && (kind === 'wall' || (kind === 'floor' && Math.abs(vel.y) < 1e-6)) && climbStep(c, mul(vel, rest), S.n.stepUp!, steepest, skip)) {
-      if (kind === 'floor') b.v = vec(b.v.x, mad(b.v, t.normal, -dot(b.v, t.normal)).y, b.v.z);
+      if (kind === 'floor') { const before = len(b.v); b.v = vec(b.v.x, mad(b.v, t.normal, -dot(b.v, t.normal)).y, b.v.z); if (S.s.uphill === 'total speed kept') b.v = mul(unit(b.v), before); }
       return;
     }
     respond(c, t.normal, t.solid, steepest, S);

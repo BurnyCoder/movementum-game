@@ -114,6 +114,8 @@ export class Rerun {
       if (c[1] === 'stack') s.restack(c[2], c[3]); else if (c[1] === 'back') s.back(c[2]); else if (c[1] === 'save') s.save(); else s.load();
     }
   }
+  /** Is the world now exactly as it was at the end of the recording? */
+  same(): boolean { return hashWorld(this.session.w) === this.r.hash; }
   /** Play to the end; true when the final state is the recorded one. */
-  check(): boolean { while (this.step()); return hashWorld(this.session.w) === this.r.hash; }
+  check(): boolean { while (this.step()); return this.same(); }
 }

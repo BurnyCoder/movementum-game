@@ -51,7 +51,7 @@ export interface Body {
   ghostUntil: number; ghostPiece: number;
   /** Last speed of the thing that carried you, and when. */
   giver: Vec; giverAt: number;
-  blastFrom: Vec; blastDistance: number; blastSource: number;
+  blastFrom: Vec; /** Where the thing was when it went off, before any lift. */ blastHit: Vec; blastDistance: number; blastSource: number;
   payments: Payment[];
   rules: RuleState[];
   /** Past positions and velocities, newest last, six numbers per tick. */
@@ -62,7 +62,7 @@ export interface Projectile {
   id: number; thing: number; owner: number; p: Vec; v: Vec; born: number; fuseAt: number;
   stuckTo: number; fire: boolean; strength: number;
 }
-export interface Blast { p: Vec; thing: number; owner: number; strength: number; direct: number }
+export interface Blast { p: Vec; hit: Vec; thing: number; owner: number; strength: number; direct: number }
 
 export interface World {
   tick: number; time: number; pieceTime: number;

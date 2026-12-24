@@ -3,6 +3,8 @@ import { perform } from '../src/hands/perform';
 import * as D from '../src/sim/dmath';
 import { keyBit } from '../src/forms/readings';
 import { step } from '../src/sim/schedule';
+import type { StackBlock } from '../src/rows/compile';
+import type { World } from '../src/sim/types';
 import { flat, ground, make, push, speedU, U } from './helpers';
 
 describe('reproducible maths agrees with the built-in functions', () => {
@@ -146,5 +148,32 @@ describe('thrown things', () => {
     const speeds: number[] = [];
     perform(P, w, { steps: [{ hold: ['fire'], for: 0.1 }, { for: 0.1 }, { hold: ['fire'] }] }, 0.3, (x) => speeds.push(x.bodies[0]!.v.y));
     expect(Math.max(...speeds)).toBeGreaterThan(9); expect(Math.max(...speeds)).toBeLessThan(10.01);
+  });
+});
+
+describe('thrown things and blasts', () => {
+  const thrower = (blast: Record<string, unknown>, thing: Record<string, unknown> = {}): StackBlock => ({ rules: [{ form: 'memory', slot: 'end', name: 'shots', add: 1, uses: 1, then: ['throw:shell'] }], things: { shell: { speed: 40, aim: 'view', ...thing, rules: [{ form: 'blast', damage: 1, perPoint: 10, reach: 8, ...blast }] } } });
+  const after = (block: StackBlock, level: ReturnType<typeof flat>, seconds: number): World => { const { P, w } = make([block], level); perform(P, w, { steps: [{}] }, seconds); return w; };
+  it('pushes away from the spot that was hit, even if the blast is measured from a lifted point', () => {
+    const wall: ReturnType<typeof flat> = { ...flat([], [0, 100, 0]), pieces: [{ at: [0, 100, -2.4], size: [20, 20, 2] }] };
+    const push = (aimedFrom: string): number => after(thrower({ lift: 2, aimedFrom }), wall, 0.08).bodies[0]!.v.z;
+    expect(push('lifted point')).toBeLessThan(0);
+    expect(push('where it hit')).toBeGreaterThan(0);
+  });
+  it('speeds a rocket up along its flight, but not beyond its top speed', () => {
+    const v = after(thrower({}, { speed: 10, engine: 100, topSpeed: 60 }), flat([], [0, 100, 0]), 1).projectiles[0]!.v;
+    expect(Math.hypot(v.x, v.y, v.z)).toBeCloseTo(60, 6);
+  });
+  it('starts the engine of a rocket only after its delay', () => {
+    const speed = (seconds: number): number => { const v = after(thrower({}, { speed: 10, engine: 100, engineAfter: 0.3 }), flat([], [0, 100, 0]), seconds).projectiles[0]!.v; return Math.hypot(v.x, v.y, v.z); };
+    expect(speed(0.25)).toBeCloseTo(10, 6);
+    expect(speed(0.5)).toBeGreaterThan(25);
+  });
+  it('lets a wall protect you if the blast says so', () => {
+    const cover: ReturnType<typeof flat> = { ...flat([], [0, 100, 0]), pieces: [{ at: [0, 100, -1.5], size: [20, 20, 0.5] }] };
+    // The head start of 0.1 s puts the shell four metres ahead: behind the wall, where it goes off at once.
+    const push = (walls: string): number => { const v = after(thrower({ walls }, { prestep: 0.1, goesOff: ['fuse'], fuse: 0 }), cover, 0.1).bodies[0]!.v; return Math.hypot(v.x, v.z); };
+    expect(push('do not matter')).toBeGreaterThan(5);
+    expect(push('block it')).toBeCloseTo(0, 6);
   });
 });

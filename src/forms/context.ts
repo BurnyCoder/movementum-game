@@ -28,7 +28,7 @@ export interface Rule {
 }
 
 export interface Thing {
-  key: string; speed: Num; up: Num; inherits: Num; aim: Dir; from: Num; prestep: Num; gravity: number; bounce: number; friction: number; arm: number; fuse: Num;
+  key: string; speed: Num; up: Num; inherits: Num; aim: Dir; from: Num; prestep: Num; gravity: number; engine: number; engineAfter: number; topSpeed: number; bounce: number; friction: number; arm: number; fuse: Num;
   goesOff: Set<string>; sticks: boolean; most: number; tooMany: string; reach: Num; hold: boolean; rules: Rule[]; half: number; look: string;
 }
 export interface Piece {
@@ -37,7 +37,7 @@ export interface Piece {
 }
 export interface Controls {
   forward: Num; back: Num; side: Num; up: Num; combine: string; plane: string; opposite: string; upCounts: boolean;
-  diagonal: Num; keepUp: Num; shortest: Num; longest: Num; against: Num; snap: number; faces: string; turnRate: Num; allowed: number;
+  diagonal: Num; keepUp: Num; shortest: Num; longest: Num; against: Num; snap: number; faces: string; turnRate: Num; allowed: number; /** Factors on the wished speed, one per block that has one. */ times: Num[];
 }
 /**
  * The rules of one kind of body, with lists prepared for the questions asked every tick: who acts in this slot, who listens to this event.

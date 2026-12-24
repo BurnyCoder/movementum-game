@@ -23,6 +23,14 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 | 2026-12-24 | Action: `again` (ignored, or start over) | Some actions may be renewed while they run | hover climb in Jak, zoom walk, renewed boosts |
 | 2026-12-24 | Reading `[keys to facing]` | Many console games compare the stick with where the body looks, not with its motion | superswim, zigzag in Crash, turning on the spot |
 | 2026-12-24 | Spring: `rounds` | One wall can push you into the next within the same step | stacked lines in Line Rider, hoiks in Terraria, seams between blocks |
+| 2026-12-24 | Blast: `aimedFrom`, and `measuredTo` may be your surface | Some games lift the blast off the wall to measure it, but push from the spot that was hit | grenades and rockets in Half-Life, Half-Life 2 grenades, Quake III splash |
+| 2026-12-24 | Thrown thing: `engine`, `topSpeed` | Rockets that speed up on their way, boomerangs that brake | Half-Life rocket, homing rockets, boomerangs |
+| 2026-12-24 | Controls: `times` | Factors on the wished speed multiply over all blocks; before, only the strongest pull counted | speed potions, carried weight, a second controller |
+| 2026-12-24 | Clock: `moving` and `world` multiply over all blocks | The last one used to win, even at its neutral value | slow motion with slow zones, frame-rate glitches together |
+| 2026-12-24 | Hit: `collide` may be nothing | Being untouchable needed a trick with teleports every tick | ghost tilt, noclip, dashing through things |
+| 2026-12-24 | Hit: `uphill` | Walkers add the upward part of a slope to their speed, wheels only turn it | cars, karts and balls against Source walkers |
+| 2026-12-24 | Blast: `walls` | Blasts always reached you through walls | Quake and Half-Life blasts, grenades behind cover |
+| 2026-12-24 | Thrown things: `engineAfter` | Engines ran from the first moment | Half-Life's rocket, missiles that drop first |
 | 2026-12-24 | Clock: `gridWay` (nearest or toward zero) | Some games cut speeds off instead of rounding them | Quake II, games that store whole numbers |
 | 2026-12-24 | Reading `share in:tag` | "Up to the hips in water" is a condition in many games | swimming, jumping out of water, skimming over water |
 | 2026-12-24 | Controls and rivals can name a rule of a thrown thing (`"rocket.0"`) | Causes often sit in the blast, not in the shot | all weapons |
@@ -33,6 +41,8 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 - A body pushed out of a floor ended exactly on its surface and was never counted as standing.
 - A second tap within the grace time after a jump jumped again.
 - A kick that also pushes "the other" ignored the thing you stand on.
+- The clock's `rate` slider did nothing; only the tick rate of a whole block worked.
+- `carry` from your own trail only worked if another rule read the past.
 - Turning a body that stores one signed speed did not turn its velocity until the next step.
 - Touching the same wall twice in one step counted as a corner.
 - Walking up a slope made no progress in up to half of all ticks: rounding turned motion along the slope into a hit.

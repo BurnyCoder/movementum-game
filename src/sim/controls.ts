@@ -34,6 +34,7 @@ export function readControls(c: Ctx, input: Input): void {
     const against = C.against(c), t = unit(flat(b.v)), back = dot(wish, t);
     if (against !== 1 && back < 0) wish = mad(wish, t, back * (against - 1));
   }
+  for (const f of C.times) wish = mul(wish, f(c));
   b.wish = wish;
   if (C.faces === 'view') b.face = b.yaw;
   else if (C.faces === 'keys' && len(flat(wish)) > 0) {

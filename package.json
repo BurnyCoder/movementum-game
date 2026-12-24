@@ -18,6 +18,8 @@
     "test:browser": "playwright test",
     "lint": "eslint --no-error-on-unmatched-pattern src tests tools experiments",
     "check:names": "tsx tools/check-names.ts",
+    "solve": "tsx tools/solve.ts",
+    "levels": "node tools/build-levels.mjs",
     "check": "npm run lint && npm run check:names && npm run test && npm run build"
   },
   "dependencies": {

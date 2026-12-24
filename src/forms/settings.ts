@@ -1,6 +1,6 @@
 /**
  * Ground check, Hit response and Clock are not pushes but settings that the solver reads. When several rules set the same value, the
- * later one wins; strength blends numbers between the earlier value and the rule's own.
+ * later one wins, except for the two speeds of time, which multiply; strength blends numbers between the earlier value and the rule's own.
  */
 import type { Ctx, Rule } from './context';
 import { FORMS, type Slot } from './vocabulary';
@@ -18,6 +18,8 @@ const NEUTRAL = Object.fromEntries((['ground', 'hit', 'clock'] as const).map((fo
   return [form, out];
 })) as Record<'ground' | 'hit' | 'clock', Settings>;
 
+const FACTORS = new Set(['moving', 'world']);
+
 /** Is a settings rule in force right now? Ordinary ones while their conditions hold, event ones during their window. */
 export function inForce(c: Ctx, r: Rule): boolean {
   const st = c.b.rules[r.index]!;
@@ -34,7 +36,7 @@ export function settings(c: Ctx, form: 'ground' | 'hit' | 'clock', where?: strin
     if (k === 0 || !inForce(c, r)) continue;
     if (out === base) out = { n: { ...base.n }, s: { ...base.s }, f: { ...base.f } };
     for (const name of r.given) {
-      if (name in out.n) { const x = r.n[name]!(c), old = out.n[name]!; out.n[name] = k === 1 || !Number.isFinite(x) || !Number.isFinite(old) ? x : old + (x - old) * k; }
+      if (name in out.n) { const x = r.n[name]!(c), old = out.n[name]!; out.n[name] = FACTORS.has(name) ? old * (1 + (x - 1) * k) : k === 1 || !Number.isFinite(x) || !Number.isFinite(old) ? x : old + (x - old) * k; }
       else if (name in out.s) out.s[name] = r.s[name]!;
       else if (name in out.f) out.f[name] = r.f[name]!;
     }

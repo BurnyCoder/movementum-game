@@ -21,7 +21,7 @@ export function launch(c: Ctx, index: number): void {
 
 function explode(P: Program, w: World, q: Projectile, normal: { x: number; y: number; z: number }, direct: number): void {
   const T = P.things[q.thing]!, lift = T.rules.find((r) => r.form === 'blast')?.n.lift;
-  w.blasts.push({ p: lift ? mad(q.p, normal, lift({ P, w, b: w.bodies[0]!, dt: P.dt, raise: () => undefined })) : q.p, thing: q.thing, owner: q.owner, strength: q.strength, direct });
+  w.blasts.push({ p: lift ? mad(q.p, normal, lift({ P, w, b: w.bodies[0]!, dt: P.dt, raise: () => undefined })) : q.p, hit: q.p, thing: q.thing, owner: q.owner, strength: q.strength, direct });
   w.events.push({ name: 'boom', body: -1, p: q.p });
 }
 
@@ -33,6 +33,7 @@ export function moveThings(P: Program, w: World, dt: number): void {
     if (q.fire && armed && T.goesOff.has('button')) { explode(P, w, q, UP, -1); continue; }
     q.fire = q.fire && T.goesOff.has('button');
     if (q.stuckTo >= 0) { q.p = mad(q.p, P.solids[q.stuckTo]!.velocity, dt); left.push(q); continue; }
+    if (T.engine !== 0 && w.time - q.born >= T.engineAfter) { const s = len(q.v), next = Math.max(0, T.engine > 0 ? Math.max(s, Math.min(T.topSpeed, s + T.engine * dt)) : s + T.engine * dt); if (s > 1e-6) q.v = mul(q.v, next / s); }
     if (T.gravity !== 0) q.v = vec(q.v.x, q.v.y - T.gravity * dt, q.v.z);
     let time = dt, gone = false;
     for (let i = 0; i < 4 && time > 1e-9; i++) {

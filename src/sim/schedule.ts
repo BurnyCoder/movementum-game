@@ -117,7 +117,7 @@ function timers(c: Ctx): void {
 function blasts(c: Ctx): void {
   for (const q of c.w.blasts.slice(0, c.w.due)) {
     const T = c.P.things[q.thing]!, b = c.b;
-    b.blastFrom = q.p; b.blastSource = q.thing;
+    b.blastFrom = q.p; b.blastHit = q.hit; b.blastSource = q.thing;
     b.blastDistance = q.direct === b.id ? 0 : len(mad(q.p, b.p, -1));
     if (len(mad(mad(b.p, UP, b.height / 2), q.p, -1)) > T.reach(c) + b.height) continue;
     b.mem['blast strength'] = q.strength;
