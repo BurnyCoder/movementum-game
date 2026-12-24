@@ -1,0 +1,5 @@
+# Words that are too common to count as the name of a glitch. One per line. Keep this list short.
+movementum
+base
+source
+portal

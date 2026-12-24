@@ -1,0 +1,69 @@
+/** Side panels: the stack you play with, the catalogue of all blocks, and settings. */
+import { useMemo, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import type { Block } from '../rows/schema';
+import type { Key } from '../forms/vocabulary';
+import { addBlock, body, chosen, editBlock, game, moveBlock, openCard, panel, reg, removeBlock, setSetting, setStack, settings } from './store';
+import { Badge, Drag } from './Card';
+import { show } from '../rows/sliders';
+
+export function Side({ title, children }: { title: string; children: ComponentChildren }) {
+  return <aside class="side" aria-label={title}><header><h2>{title}</h2><button class="small quiet" onClick={() => (panel.value = 'none')} aria-label="Close">✕</button></header><div class="body">{children}</div></aside>;
+}
+
+export function StackPanel() {
+  return (
+    <Side title="Your stack">
+      <p class="dim fine">Everything here acts at once, from top to bottom. The world keeps running while you change it.</p>
+      {chosen.value.map((c, i) => { const b = c.own ?? reg.block(c.id), changed = Object.keys(c.edits ?? {}).length; return (
+        <div class="block" key={c.id}>
+          <div class="row"><button class="name grow" onClick={() => (openCard.value = c.id)}>{b.name}</button><Badge b={b} />
+            <button class="small quiet" aria-label="Earlier" disabled={i === 0} onClick={() => moveBlock(c.id, -1)}>↑</button>
+            <button class="small quiet" aria-label="Remove" onClick={() => removeBlock(c.id)}>✕</button></div>
+          <Drag label="Strength" x={c.strength} lo={0} hi={3} text={show(c.strength)} onDrag={(x) => editBlock(c.id, { strength: x })} />
+          <div class="row fine dim"><span class="grow">{b.game}{changed > 0 && ` · ${changed} changed`}</span><button class="small" onClick={() => (openCard.value = c.id)}>Sliders</button></div>
+        </div>); })}
+      <button class="main" onClick={() => (panel.value = 'catalogue')}>Add a technique or glitch</button>
+      <label class="row">Body<select class="grow" value={body.value} onChange={(e) => { body.value = e.currentTarget.value; setStack(chosen.value); }}>{reg.data.bodies.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
+    </Side>
+  );
+}
+
+export function Catalogue() {
+  const [text, setText] = useState(''), [group, setGroup] = useState('All');
+  const families = useMemo(() => ['All', ...new Set(reg.data.blocks.map((b) => b.family))], []);
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = (b: Block): boolean => (group === 'All' || b.family === group) && words.every((w) => `${b.name} ${b.game} ${b.plain} ${b.family}`.toLowerCase().includes(w));
+  const found = reg.data.blocks.filter(hit), on = new Set(chosen.value.map((c) => c.id));
+  return (
+    <Side title="Techniques and glitches">
+      <input type="search" placeholder={`Search ${reg.data.blocks.length} blocks`} value={text} onInput={(e) => setText(e.currentTarget.value)} />
+      <div class="chips">{families.map((f) => <button key={f} class={`small ${f === group ? 'on' : ''}`} onClick={() => setGroup(f)}>{f}</button>)}</div>
+      {found.length === 0 && <p class="dim">Nothing matches. Try a game name or a shorter word.</p>}
+      <div class="list">{found.map((b) => (
+        <button key={b.id} class={`entry ${on.has(b.id) ? 'on' : ''}`} onClick={() => (openCard.value = b.id)}>
+          <span class="row"><b class="grow">{b.name}</b>{on.has(b.id) && <span class="fine">on</span>}<Badge b={b} /></span><span class="fine">{b.game}</span><span class="fine">{b.plain}</span>
+        </button>))}</div>
+      <button onClick={() => { const id = found[Math.floor(Math.random() * found.length)]?.id; if (id) addBlock(id); }}>Add a random one</button>
+    </Side>
+  );
+}
+
+export function SettingsPanel() {
+  const s = settings.value, [waiting, setWaiting] = useState<Key | null>(null), c = game.controls;
+  const listen = (k: Key): void => { setWaiting(k); window.addEventListener('keydown', (e) => { e.preventDefault(); c?.bind(k, e.code); setWaiting(null); }, { once: true }); };
+  return (
+    <Side title="Settings">
+      <label class="row"><span class="grow">Speed in</span><select value={s.units} onChange={(e) => setSetting('units', e.currentTarget.value as 'u/s')}>{['u/s', 'm/s', 'km/h'].map((u) => <option key={u}>{u}</option>)}</select></label>
+      <label class="row"><span class="grow">Camera</span><select value={s.camera} onChange={(e) => setSetting('camera', e.currentTarget.value as 'auto')}>{['auto', 'first person', 'third person'].map((u) => <option key={u}>{u}</option>)}</select></label>
+      <Drag label="Field of view" x={s.fov} lo={60} hi={120} text={`${Math.round(s.fov)}°`} onDrag={(x) => setSetting('fov', Math.round(x))} />
+      <Drag label="Mouse sensitivity" x={s.sensitivity} lo={0.1} hi={4} text={show(s.sensitivity)} onDrag={(x) => setSetting('sensitivity', x)} />
+      <Drag label="Sound" x={s.sound} lo={0} hi={1} text={`${Math.round(s.sound * 100)}%`} onDrag={(x) => setSetting('sound', x)} />
+      <label class="row"><span class="grow">Wider view at high speed</span><input type="checkbox" checked={s.speedFov} onChange={(e) => setSetting('speedFov', e.currentTarget.checked)} /></label>
+      <label class="row"><span class="grow">Show pressed keys</span><input type="checkbox" checked={s.keys} onChange={(e) => setSetting('keys', e.currentTarget.checked)} /></label>
+      <h3>Keys</h3>
+      {c && (Object.entries(c.bindings) as [Key, string[]][]).map(([k, codes]) => <div class="row" key={k}><span class="grow">{k}</span><button class="small" onClick={() => listen(k)}>{waiting === k ? 'Press a key…' : codes.join(' / ').replace(/Key|Left$/g, '')}</button></div>)}
+      <p class="dim fine">A standard gamepad works too: left stick moves, right stick looks, A jumps, B crouches, right trigger fires.</p>
+    </Side>
+  );
+}

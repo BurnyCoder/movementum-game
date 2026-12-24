@@ -1,0 +1,83 @@
+/**
+ * The state of a running world. Everything here is plain data (numbers, strings, arrays), so a snapshot is a deep copy and a
+ * replay can start from any saved moment. Compiled rules live separately in the Program (see src/rows/compile.ts).
+ */
+import type { Vec } from './vec';
+
+/** What the player's hands did this tick. Angles in radians; keys is a bit mask over KEYS in vocabulary.ts. */
+export interface Input { keys: number; yaw: number; pitch: number }
+
+export interface ActionState {
+  name: string; since: number; longest: number; shortest: number; priority: number;
+  /** Factor per rule tag while the action lasts; missing means 1. */
+  mutes: Record<string, number>;
+  standing: 'as measured' | 'always' | 'never';
+  height: number; headStays: number;
+}
+/** A change that is paid out over time. */
+export interface Payment { dv: Vec; until: number; source: string }
+/** Memory of one rule on one body. */
+export interface RuleState { due: number[]; windowEnd: number; readyAt: number; usesLeft: number; clock: number; okAt: number }
+
+export interface Body {
+  id: number;
+  /** Which rule list this body uses: 0 is the player's stack, others belong to loose pieces. */
+  set: number;
+  /** Middle of the feet, own velocity, and motion that only moves you during this tick. */
+  p: Vec; v: Vec; carry: Vec;
+  /** Position and velocity at the start of the tick. */
+  p0: Vec; v0: Vec;
+  yaw: number; pitch: number; yawBefore: number; face: number;
+  /** Signed speed along the facing, for bodies that store their motion that way. */
+  drive: number;
+  tilt: number; tiltRate: number;
+  half: number; height: number; full: number; mass: number;
+  keys: number; keysBefore: number; wish: Vec;
+  standing: boolean; floorN: Vec; floorSolid: number;
+  touchWall: boolean; touchCeiling: boolean; wallN: Vec; hitN: Vec; touched: number; contacts: number;
+  impact: number; lost: number; moved: number;
+  stuck: boolean; depth: number; stuckSince: number; wayOut: Vec;
+  airSince: number; groundSince: number; peak: number; travelled: number;
+  mem: Record<string, number>;
+  /** When each event last happened, for "since:event". */
+  seen: Record<string, number>;
+  action: ActionState | null;
+  anchor: Vec | null; saved: Vec | null; held: number;
+  /** Pieces whose zone the body is inside of, or whose surface it touched. */
+  inside: number[];
+  ghostUntil: number;
+  /** Last speed of the thing that carried you, and when. */
+  giver: Vec; giverAt: number;
+  blastFrom: Vec; blastDistance: number; blastSource: number;
+  payments: Payment[];
+  rules: RuleState[];
+  /** Past positions and velocities, newest last, six numbers per tick. */
+  past: number[];
+}
+
+export interface Projectile {
+  id: number; thing: number; owner: number; p: Vec; v: Vec; born: number; fuseAt: number;
+  stuckTo: number; fire: boolean; strength: number;
+}
+export interface Blast { p: Vec; thing: number; owner: number; strength: number; direct: number }
+
+export interface World {
+  tick: number; time: number; pieceTime: number;
+  random: number;
+  bodies: Body[]; projectiles: Projectile[]; blasts: Blast[];
+  /** Offset and velocity of each moving solid. */
+  movers: { offset: Vec; velocity: Vec }[];
+  nextId: number;
+  /** Ticks saved up instead of used. */
+  bank: number;
+  /** Net change of total speed per cause since the start, for the player. */
+  ledger: Record<string, number>;
+  /** Set when the safety limit was reached: which cause did it. */
+  runaway: string | null;
+  /** Events of the last tick, for sounds, effects, splits and tests. */
+  events: { name: string; body: number; p: Vec }[];
+  finished: number;
+}
+
+/** No speed may exceed this (m/s), so that every number stays finite. */
+export const SPEED_LIMIT = 1e6;

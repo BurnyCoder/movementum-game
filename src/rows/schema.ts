@@ -1,0 +1,90 @@
+/** The data format of rows, blocks, bodies, controls, things and levels, and the checker that every file must pass. */
+import { CARD, EVENTS, EVENT_PREFIXES, FORMS, FORM_IDS, KEYS, SLOTS, type FormId, type Slider } from '../forms/vocabulary';
+import { parse, UNITS, type Reader } from '../forms/formula';
+import { direction, fact, history, isEvent, reading, type DirData } from '../forms/readings';
+import type { Ctx } from '../forms/context';
+import type { Hands } from '../hands/perform';
+
+export type Value = number | string;
+/** One rule: a form, the shared card settings, and that form's sliders. Every other key must exist in the vocabulary. */
+export type RuleData = { form: FormId } & Record<string, unknown>;
+/** Length and tick of the original game, so that rows can be written in its own numbers: "4 w/t" is 4 of its units per tick. */
+export type Units = Record<string, number>;
+
+export interface ThingData { speed?: Value; up?: Value; inherits?: Value; aim?: DirData; from?: Value; prestep?: Value; gravity?: Value; bounce?: Value; friction?: Value; arm?: Value; fuse?: Value; goesOff?: string[]; sticks?: boolean; most?: number; tooMany?: string; reach?: Value; size?: Value; look?: string; rules?: RuleData[] }
+export interface ControlsData { forward?: Value; back?: Value; side?: Value; up?: Value; combine?: string; plane?: string; opposite?: string; upCounts?: boolean; diagonal?: Value; keepUp?: Value; shortest?: Value; longest?: Value; against?: Value; snap?: number; faces?: string; turnRate?: Value; allowed?: string[] }
+export interface BodyData { id?: string; name?: string; half?: Value; height?: Value; mass?: number; stores?: 'velocity' | 'drive'; lock?: 'none' | 'sideways'; look?: string; camera?: string; eye?: number }
+export type Badge = 'source code' | 'documented' | 'model';
+
+/** Everything needed to run a trick. The first group is shown to people only; the simulation receives the second group. */
+export interface Block {
+  id: string; name: string; game: string; family: string; badge: Badge; plain: string; how?: string; why?: string; sources: string[]; note?: string; links?: string[];
+  /** Other blocks this one expects, such as a body or a world piece, for the lab room and the "inactive" hint. */
+  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string;
+  units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number;
+  /** Factor on rules of other blocks, by tag: { "air cap": 0 } switches them off. Fades with this block's strength. */
+  replaces?: Record<string, number>;
+  /** What the hands do to perform it, and what must come out. */
+  demo?: Demo;
+}
+/** A small room, a start, what the hands do, and the result that proves the trick. "control" changes one slider and must remove the effect. */
+export interface Demo {
+  on?: string; with?: string[]; body?: string; room?: string | { pieces: PieceData[]; spawn?: [number, number, number] };
+  start?: { speed?: Value; up?: Value; yaw?: number; at?: [number, number, number]; face?: number }; seconds: number; hands: Hands;
+  read?: string; take?: 'end' | 'most' | 'least'; expect?: [number | null, number | null];
+  control?: { rule?: number; set?: Record<string, unknown>; off?: boolean; expect: [number | null, number | null] };
+}
+
+export type Shape = 'box' | 'wedge' | 'roof' | 'loop' | 'halfpipe' | 'tube' | 'stairs' | 'curve' | 'rail';
+export interface PieceData {
+  kind?: string; shape?: Shape; at: [number, number, number]; size?: [number, number, number]; yaw?: number; pitch?: number; roll?: number; tags?: string[]; friction?: number;
+  zone?: boolean; oneSided?: boolean; color?: string; rules?: RuleData[]; units?: Units; flow?: { dir: [number, number, number]; speed: Value };
+  exit?: { at: [number, number, number]; yaw?: number; pitch?: number }; motion?: { by?: [number, number, number]; every: number; shape?: 'sine' | 'triangle' | 'saw' | 'pulse'; phase?: number; circle?: number };
+  loose?: { mass: number; rules?: RuleData[] }; steps?: number; path?: [number, number, number][]; label?: string; radius?: number;
+  /** Shown while you are inside; blocks switched on or off when you enter. Used by the first run and the lessons. */
+  hint?: string; gives?: string[]; takes?: string[];
+}
+export interface LevelData { id: string; name: string; mode?: string; spawn: { at: [number, number, number]; yaw?: number; speed?: number }; floor?: number; wind?: [number, number, number]; pieces: PieceData[]; [extra: string]: unknown }
+
+const CARD_VALUES = new Set(['strength', 'delay', 'lasts', 'spread', 'early', 'late', 'cooldown', 'every', 'repeat']);
+const reader: Reader<Ctx> = { reading, history };
+
+/** Checks one rule and returns a list of problems, empty when it is fine. */
+export function checkRule(r: RuleData, units: Units = {}): string[] {
+  const bad: string[] = [];
+  if (!FORM_IDS.includes(r.form)) return [`unknown form "${String(r.form)}"`];
+  const info = FORMS[r.form], attempt = (what: string, f: () => unknown): void => { try { f(); } catch (e) { bad.push(`${what}: ${(e as Error).message}`); } };
+  const value = (key: string, v: unknown): void => { if (typeof v === 'string') attempt(key, () => parse(v, reader, units)); else if (typeof v !== 'number') bad.push(`${key} must be a number or formula`); };
+  const slider = (key: string, s: Slider, v: unknown): void => {
+    if (s.kind === 'number') value(key, v);
+    else if (s.kind === 'choice') { if (!s.choices!.includes(v as string)) bad.push(`${key} cannot be "${String(v)}"`); }
+    else if (s.kind === 'direction') { if (!['flat', 'speed', 'drive'].includes(v as string)) attempt(key, () => direction(v as DirData, (x) => (typeof x === 'number' ? () => x : parse(x, reader, units)))); }
+    else if (s.kind === 'flag') { if (typeof v !== 'boolean') bad.push(`${key} must be true or false`); }
+  };
+  for (const [key, v] of Object.entries(r)) {
+    if (key === 'form' || key === 'note') continue;
+    const s = info.sliders[key] ?? CARD[key];
+    if (!s) { bad.push(`"${key}" is not a slider of ${r.form}`); continue; }
+    if (CARD_VALUES.has(key)) value(key, v); else slider(key, s, v);
+  }
+  for (const e of [r.when ?? [], r.then ?? [], r.refill ?? [], r.reset ?? []].flat() as string[])
+    if (!isEvent(e) && !(e.split(':')[0]! in EVENTS) && !EVENT_PREFIXES.includes(e.split(':')[0] as 'x')) bad.push(`unknown event "${e}"`);
+  for (const t of ((r.if ?? []) as (string | string[])[]).flat()) attempt(`if "${t}"`, () => (/[<>=]/.test(t) ? parse(t, reader, units) : fact(t)));
+  for (const s of [r.slot ?? []].flat() as string[]) if (!SLOTS.includes(s as 'move')) bad.push(`unknown slot "${s}"`);
+  for (const p of (r.parts ?? []) as Record<string, unknown>[]) for (const [k, v] of Object.entries(p)) {
+    if (k === 'axis') attempt('part axis', () => direction(v as DirData, (x) => (typeof x === 'number' ? () => x : parse(x, reader, units))));
+    else if (['keep', 'add', 'floor', 'ceiling'].includes(k)) value(`part ${k}`, v); else bad.push(`unknown part value "${k}"`);
+  }
+  if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
+  return bad;
+}
+export function checkBlock(b: Block): string[] {
+  const bad = b.rules.flatMap((r, i) => checkRule(r, b.units).map((p) => `rule ${i + 1} (${r.form}): ${p}`));
+  for (const [name, t] of Object.entries(b.things ?? {})) for (const r of t.rules ?? []) bad.push(...checkRule(r, b.units).map((p) => `thing ${name} (${r.form}): ${p}`));
+  for (const k of ['id', 'name', 'game', 'family', 'badge', 'plain'] as const) if (!b[k]) bad.push(`"${k}" is missing`);
+  if (!['source code', 'documented', 'model'].includes(b.badge)) bad.push(`badge "${b.badge}" is unknown`);
+  if (b.badge !== 'model' && !b.idea && !b.sources?.length) bad.push('needs a source');
+  for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
+  for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);
+  return bad;
+}
