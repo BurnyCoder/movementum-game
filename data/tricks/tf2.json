@@ -834,7 +834,7 @@
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/client/tf/tf_input_main.cpp", "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt"],
   "plain": "Charge in the air and turn. This shield lets you turn freely, and one second is enough to reach four times the speed of the charge.",
   "how": "Jump, press the second mouse button in the air, and turn the view smoothly away from your flight.",
-  "why": "The limit of 750 u/s only looks at your speed along the view. Look to the side and there is always room, with up to 112 u/s added every tick.",
+  "why": "The limit is 750 u/s, where others get 30, and it only looks at your speed along the view. Look to the side and there is always room, with up to 112 u/s added every tick.",
   "note": "Other shields turn only about 31 degrees per second, far too slow for this. The game also stops you at 3500 u/s along each map axis; that is left out.",
   "rules": [
    { "form": "action", "tag": "charge", "when": "press:alt", "name": "tide charge", "longest": 1.5, "cooldown": 12, "mutes": { "walk": 0, "air": 0, "air cap": 0, "ground cap": 0, "jump": 0, "crouch": 0 } },

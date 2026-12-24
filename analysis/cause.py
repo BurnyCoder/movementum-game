@@ -24,9 +24,11 @@ def values(runs):
 
 def judge(about, v):
     """One block: why it drops out, or what remains under each condition and whether it passes."""
-    row = {k: about[k] for k in ("block", "cause", "read", "unit")}
+    row = {k: about[k] for k in ("block", "cause", "read", "unit", "strong", "allOff")}
     if about["unit"] is None:
         return row | {"dropped": "reads neither a speed nor a length"}
+    if about["strong"] == 0:
+        return row | {"dropped": "no strong rival"}
     if "full" not in v or "without" not in v:
         return row | {"dropped": "a run failed"}
     sign = about["sign"]
@@ -57,6 +59,7 @@ def analyse(folder="cause"):
     passed = sum(r["passes"] for r in tested)
     under = lambda c, limit: share(sum(r["left"][c] < limit for r in tested if c in r["left"]), sum(c in r["left"] for r in tested))
     causes = sorted({r["cause"] for r in rows})
+    among = lambda test: share(sum(r["passes"] for r in tested if test(r)), sum(map(test, tested)))
     result = share(passed, len(tested))
     return {
         "blocks": rows,
@@ -69,5 +72,9 @@ def analyse(folder="cause"):
         "random slider removes the gain": under("random", 0.1),
         "random slider takes half": under("random", 0.5),
         "single rival takes half": share(sum(x < 0.5 for r in tested for c, x in r["left"].items() if c.startswith("rival")), sum(c.startswith("rival") for r in tested for c in r["left"])),
-        "by cause": {c: share(sum(r["passes"] for r in tested if r["cause"] == c), sum(r["cause"] == c for r in tested)) for c in causes},
+        "one strong rival": among(lambda r: r["strong"] == 1),
+        "two or more strong rivals": among(lambda r: r["strong"] >= 2),
+        "the fix takes the whole push away": among(lambda r: r["allOff"]),
+        "the fix changes how the push works": among(lambda r: not r["allOff"]),
+        "by cause": {c: among(lambda r: r["cause"] == c) for c in causes},
     }

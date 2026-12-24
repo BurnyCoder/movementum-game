@@ -43,10 +43,11 @@ export function StackPanel() {
 
 export function Catalogue() {
   const [text, setText] = useState(''), [group, setGroup] = useState('All');
-  const families = useMemo(() => ['All', 'Empty forms', ...new Set(reg.data.blocks.map((b) => b.family))], [ownCount.value]);
+  // Basics first, then the largest families; inside a family the order of the data files.
+  const order = useMemo(() => { const size = new Map<string, number>(); for (const b of reg.data.blocks) size.set(b.family, (size.get(b.family) ?? 0) + 1); return [...size.keys()].sort((a, b) => Number(b === 'Basics') - Number(a === 'Basics') || size.get(b)! - size.get(a)!); }, [ownCount.value]);
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
   const hit = (b: Block): boolean => (group === 'All' || b.family === group) && words.every((w) => `${b.name} ${b.game} ${b.plain} ${b.family}`.toLowerCase().includes(w));
-  const found = reg.data.blocks.filter(hit), ids = new Set(found.map((b) => b.id)), kin = new Map<string, Block[]>(), on = new Set(chosen.value.map((c) => c.id));
+  const found = reg.data.blocks.filter(hit).sort((a, b) => order.indexOf(a.family) - order.indexOf(b.family)), ids = new Set(found.map((b) => b.id)), kin = new Map<string, Block[]>(), on = new Set(chosen.value.map((c) => c.id));
   // The same trick in several games is one entry that opens up, as long as its main version is in the list.
   const main = found.filter((b) => { if (!b.variantOf || !ids.has(b.variantOf)) return true; kin.set(b.variantOf, [...(kin.get(b.variantOf) ?? []), b]); return false; });
   const entry = (b: Block, extra = ''): ComponentChildren => (
@@ -56,7 +57,7 @@ export function Catalogue() {
   return (
     <Side title="Techniques and glitches">
       <input type="search" placeholder={`Search ${reg.data.blocks.length} blocks`} value={text} onInput={(e) => setText(e.currentTarget.value)} />
-      <div class="chips">{families.map((f) => <button key={f} class={`small ${f === group ? 'on' : ''}`} onClick={() => setGroup(f)}>{f}</button>)}</div>
+      <div class="chips">{['All', 'Empty forms', ...order].map((f) => <button key={f} class={`small ${f === group ? 'on' : ''}`} onClick={() => setGroup(f)}>{f}</button>)}</div>
       {group === 'Empty forms' && <><p class="fine dim">Start from a general rule with every slider at "does nothing", and build your own technique.</p>
         <div class="list">{FORM_IDS.map((f) => <button key={f} class="entry" onClick={() => { const b = fromForm(reg, f); keepBlock(b); addBlock(b.id); openCard.value = b.id; }}><b>{FORMS[f].title}</b><span class="fine">{FORMS[f].plain}</span></button>)}</div></>}
       {found.length === 0 && group !== 'Empty forms' && <p class="dim">Nothing matches. Try a game name or a shorter word.</p>}

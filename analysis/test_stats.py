@@ -30,7 +30,7 @@ covered = np.mean([low <= 0.5 <= high for low, high in (bootstrap(scores(0.5, 0.
 print("false alarms", false_alarms, "power", power, "interval covers", covered)
 assert all(x < 0.09 for x in false_alarms.values()) and power > 0.95 and 0.86 < covered <= 1
 
-about = {"block": "x", "cause": "c", "read": "speed", "unit": "m/s", "sign": 1}
+about = {"block": "x", "cause": "c", "read": "speed", "unit": "m/s", "sign": 1, "strong": 1, "allOff": False}
 runs = lambda without, full, cause, r1, r2: {"without": {"0": without, "1": without}, "full": {"0": full, "1": full, "2": full}, "cause": {"0": cause}, "rival 1": {"0": r1}, "rival 2": {"0": r2}}
 assert judge(about, runs(10, 20, 10.5, 20, 15.1))["passes"]
 assert judge(about, runs(10, 20, 11.5, 20, 20))["failed"] == "cause does not matter enough"
@@ -38,5 +38,6 @@ assert judge(about, runs(10, 20, 10, 10.5, 20))["failed"] == "rival needed"
 assert judge(about, runs(10, 20, 10, 14, 20))["failed"] == "rival partly needed"
 assert judge(about, runs(10, 10.5, 10, 14, 20))["dropped"] == "gain too small"
 assert judge(about | {"sign": -1}, runs(-10, -20, -10, -20, -20))["passes"]
+assert judge(about | {"strong": 0}, runs(10, 20, 10, 20, 20))["dropped"] == "no strong rival"
 assert abs(gap(np.array([1.0, 3.0]), np.array([True, False])) - 2) < 1e-12
 print("all checks passed")

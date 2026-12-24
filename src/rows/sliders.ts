@@ -4,14 +4,14 @@ import { UNITS } from '../forms/formula';
 import type { Registry } from './registry';
 import type { Block, RuleData, Units } from './schema';
 
-/** A value that is just a number with an optional unit, such as 4 or "30 u/s", can be dragged. Anything else is a formula. */
+/** A number with an optional unit, such as 4, "30 u/s" or the product "1.1 * 250 u/s", can be dragged. Anything else is a formula. */
 export interface PlainValue { x: number; unit: string; size: number }
 export function asPlain(v: unknown, local: Units = {}): PlainValue | null {
   if (typeof v === 'number') return { x: v, unit: '', size: 1 };
-  const m = typeof v === 'string' ? /^\s*(-?\d*\.?\d+)\s*([a-zA-Z]+\d?(?:\/[a-zA-Z]+\d?)*|%)?\s*$/.exec(v) : null;
+  const m = typeof v === 'string' ? /^\s*(-?\d*\.?\d+(?:\s*\*\s*\d*\.?\d+)*)\s*([a-zA-Z]+\d?(?:\/[a-zA-Z]+\d?)*|%)?\s*$/.exec(v) : null;
   if (!m) return null;
   const unit = m[2] ?? '', size = unitSize(unit, local);
-  return size === null ? null : { x: Number(m[1]), unit, size };
+  return size === null ? null : { x: m[1]!.split('*').reduce((x, part) => x * Number(part), 1), unit, size };
 }
 export function unitSize(unit: string, local: Units = {}): number | null {
   if (unit === '') return 1;

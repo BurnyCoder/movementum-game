@@ -65,3 +65,6 @@ export class Path {
     return this;
   }
 }
+
+/** Falling this far below the lowest piece of a level puts you back. */
+export const fallLimit = (pieces) => Math.floor(Math.min(...pieces.map((q) => q.at[1] - (q.size?.[1] ?? 0) / 2)) - 8);

@@ -26,7 +26,8 @@ export function FamilyPanel() {
       {now && <p class="fine">{FORMS[f.form].sliders[now]!.help}</p>}
       <div class="family">{rows.map((r, i) => (
         <button key={`${r.b.id}${i}`} class="quiet" onClick={() => (openCard.value = r.b.id)} title={r.b.plain}>
-          <span class="row fine"><span class="grow">{r.b.name} <span class="dim">{r.b.game}</span></span><span class={r.x === null ? 'formula' : ''}>{r.text}</span></span>
+          <span class="row fine"><span class="grow">{r.b.name} <span class="dim">{r.b.game}</span></span>{r.x !== null && <span>{r.text}</span>}</span>
+          {r.x === null && <span class="formula">{r.text}</span>}
           {r.x !== null && kindOf(f.form, now!) === 'number' && <i style={{ width: `${(100 * Math.abs(r.x)) / most}%` }} class={r.x < 0 ? 'neg' : ''} />}
         </button>))}</div>
       <button onClick={() => (panel.value = 'stack')}>Back to your stack</button>

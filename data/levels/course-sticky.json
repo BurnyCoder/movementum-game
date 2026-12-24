@@ -1,4 +1,4 @@
-{"id":"course-sticky","name":"Sticky jumping","mode":"speedrun","about":"Place a bomb, jump, set it off. Higher than rockets, but slower to set up.","stack":[{"id":"base-tf2","strength":1},{"id":"sticky-jump-tf2","strength":1}],"glitchless":[{"id":"base-tf2","strength":1}],"floor":-30,"route":[[0,13,-22,9],[0,13,-22,4],[0,13,-62,8],[-6.928,29,-74,8],[-6.928,29,-74,4],[-51.095,31,-99.5,9],[-71.889,45,-104,9]],"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
+{"id":"course-sticky","name":"Sticky jumping","mode":"speedrun","about":"Place a bomb, jump, set it off. Higher than rockets, but slower to set up.","stack":[{"id":"base-tf2","strength":1},{"id":"sticky-jump-tf2","strength":1}],"glitchless":[{"id":"base-tf2","strength":1}],"floor":-9,"route":[[0,13,-22,9],[0,13,-22,4],[0,13,-62,8],[-6.928,29,-74,8],[-6.928,29,-74,4],[-51.095,31,-99.5,9],[-71.889,45,-104,9]],"spawn":{"at":[0,0.01,0],"yaw":0},"pieces":[
 {"at":[0,4,-8],"size":[0.2,0.2,0.2],"zone":true,"label":"Click to place, jump and crouch, second mouse button to set it off"},
 {"at":[0,-0.5,-5],"size":[18,1,18],"color":"#7d8aa3"},
 {"at":[0,11.5,-22],"size":[18,1,16],"color":"#d6a25e"},
