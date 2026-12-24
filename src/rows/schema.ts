@@ -23,7 +23,7 @@ export type Cause = (typeof CAUSES)[number];
 export interface Block {
   id: string; name: string; game: string; family: string; badge: Badge; plain: string; how?: string; why?: string; sources: string[]; note?: string; links?: string[];
   /** Other blocks this one expects, such as a body or a world piece, for the lab room and the "inactive" hint. */
-  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string;
+  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string; /** The block that this one is a game variant of. */ variantOf?: string;
   units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number;
   /** Factor on rules of other blocks, by tag: { "air cap": 0 } switches them off. Fades with this block's strength. */
   replaces?: Record<string, number>;
@@ -47,7 +47,7 @@ export interface PieceData {
   exit?: { at: [number, number, number]; yaw?: number; pitch?: number }; motion?: { by?: [number, number, number]; every: number; shape?: 'sine' | 'triangle' | 'saw' | 'pulse'; phase?: number; circle?: number };
   loose?: { mass: number; rules?: RuleData[] }; steps?: number; path?: [number, number, number][]; label?: string; radius?: number;
   /** Shown while you are inside; blocks switched on or off when you enter. Used by the first run and the lessons. */
-  hint?: string; gives?: string[]; takes?: string[];
+  hint?: string; gives?: string[]; takes?: string[]; tune?: { id: string; path: string; lo: number; hi: number; label: string; unit?: string };
 }
 export interface LevelData { id: string; name: string; mode?: string; spawn: { at: [number, number, number]; yaw?: number; speed?: number }; floor?: number; wind?: [number, number, number]; pieces: PieceData[]; [extra: string]: unknown }
 

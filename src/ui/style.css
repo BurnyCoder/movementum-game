@@ -52,6 +52,10 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 90px); }
 .hint { position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%); max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
 .start-hint { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
+.wheel { position: absolute; right: 16px; bottom: 150px; width: 210px; background: var(--bg); border-radius: 12px; padding: 9px 13px; display: grid; gap: 5px; font-size: 14px; }
+.wheel > i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .wheel > i > i { display: block; height: 100%; background: var(--accent); }
+.pin { padding: 0 6px; margin-left: 6px; font-size: 11px; border-radius: 6px; color: var(--ink-2); background: none; }
+.centre { justify-content: center; } .done { color: var(--accent) !important; }
 .toast { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); z-index: 5; background: var(--bg); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 10px; }
 
 .side { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(430px, calc(100vw - 32px)); background: var(--bg); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; }

@@ -11,3 +11,7 @@ plane
 rope
 ladder
 swim
+bounce
+jump
+walk
+many games

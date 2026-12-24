@@ -2,11 +2,13 @@
 import type { Key } from '../forms/vocabulary';
 import { KEYS } from '../forms/vocabulary';
 import { flatLen, len } from '../sim/vec';
-import { beat, body, chosen, finished, game, hint, level, message, mode, openCard, panel, play, reg, restart, say, settings, speedText } from './store';
+import { beat, body, chosen, finished, game, ghost, hint, level, message, mode, openCard, panel, play, reg, restart, say, settings, shareLink, speedText, watch, wheel, wheelValue } from './store';
 import { labBlock, watchDemo, giveStart } from '../modes/lab';
 import { LineChart } from './Chart';
 import { Side } from './Panels';
-import { loadBest } from '../modes/run';
+import { best as record, category, CATEGORIES, CATEGORY_HELP } from '../modes/records';
+import { show } from '../rows/sliders';
+import type { Replay } from '../game/session';
 
 const clock = (t: number): string => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
 const SHOWN: [Key, string][] = [['swap', 'Q'], ['forward', 'W'], ['dash', 'E'], ['left', 'A'], ['back', 'S'], ['right', 'D'], ['sprint', '⇧'], ['crouch', 'Ctrl'], ['fire', '●']];
@@ -16,12 +18,13 @@ export function Hud() {
   const s = game.session;
   if (!s) return null;
   const b = s.w.bodies[0]!, timed = level.value?.pieces.some((p) => p.tags?.includes('goal') || p.kind === 'goal'), run = game.run, unit = settings.value.units, down = (k: Key): boolean => (b.keys & (1 << KEYS.indexOf(k))) !== 0;
-  const best = level.value && timed ? loadBest(level.value, 'open') : null, active = game.controls?.active || game.demo || panel.value !== 'none' || openCard.value;
+  const kind = level.value && timed ? category(reg, level.value, chosen.value, body.value, s.touched) : null, best = kind ? record(level.value!.id, kind.list, kind.style) : null, active = game.controls?.active || game.demo || game.rerun || panel.value !== 'none' || openCard.value;
   return (
     <div class="hud">
       <div class="cross" aria-hidden="true" />
       <div class="speed" aria-label="Speed"><b>{speedText(flatLen(b.v))}</b><span>{unit}{Math.abs(b.v.y) > 0.5 && ` · ${b.v.y > 0 ? '↑' : '↓'} ${speedText(Math.abs(b.v.y))}`}{b.stuck && ' · stuck'}{b.action && ` · ${b.action.name}`}</span></div>
-      {timed && run && <div class="clock">{clock(run.time)}<div>{run.checkpoints[1] > 0 && `checkpoint ${run.checkpoints[0]} of ${run.checkpoints[1]}`}{best && ` · best ${clock(best.time)}`}</div></div>}
+      {timed && run && <div class="clock">{clock(run.time)}<div>{run.checkpoints[1] > 0 && `checkpoint ${run.checkpoints[0]} of ${run.checkpoints[1]}`}{best && ` · best ${clock(best.time)}`}</div>{kind && mode.value === 'speedrun' && <div title={CATEGORY_HELP[kind.list]}>{CATEGORIES[kind.list]}{ghost.value && ` · racing ${ghost.value.whose}`}</div>}</div>}
+      <WheelBar />
       {hint.value && <div class="hint">{hint.value}</div>}
       {message.value && <div class="toast" role="status">{message.value}</div>}
       {s.w.runaway && <div class="hint">Runaway: speed reached the limit of the number range. Lower a strength or press R.</div>}
@@ -32,13 +35,21 @@ export function Hud() {
   );
 }
 
+/** The slider under the mouse wheel. */
+function WheelBar() {
+  const w = wheel.value, c = w && chosen.value.find((x) => x.id === w.id);
+  if (!w || !c) return null;
+  const x = wheelValue(w, c);
+  return <div class="wheel"><span>{w.label}: <b>{show(x)}{w.unit && ` ${w.unit}`}</b></span><i><i style={{ width: `${(100 * (x - w.lo)) / (w.hi - w.lo)}%` }} /></i><span class="dim fine">mouse wheel</span></div>;
+}
+
 export function TopBar() {
   const lab = mode.value === 'lab' && labBlock.value ? reg.block(labBlock.value) : null, toggle = (p: typeof panel.value): void => { game.controls?.release(); openCard.value = null; panel.value = panel.value === p ? 'none' : p; };
   return (
     <nav class="top" aria-label="Game">
       <button onClick={() => { game.controls?.release(); mode.value = 'home'; }}>Menu</button>
-      <button onClick={() => toggle('stack')}>Stack</button>
-      <button onClick={() => toggle('catalogue')}>Add</button>
+      <button onClick={() => toggle('stack')}>{mode.value === 'puzzle' ? 'Tricks' : 'Stack'}</button>
+      {mode.value !== 'puzzle' && <button onClick={() => toggle('catalogue')}>Add</button>}
       <button onClick={() => toggle('live')}>Graphs</button>
       <button onClick={() => toggle('settings')}>Settings</button>
       {lab && <><button class="main" onClick={watchDemo}>Watch demo</button><button onClick={() => { restart(); giveStart(); }}>Start again</button>
@@ -78,14 +89,22 @@ export function LivePanel() {
   );
 }
 
+const save = (r: Replay): void => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); a.download = `movementum-${typeof r.level === 'string' ? r.level : 'own-level'}-${(r.time ?? 0).toFixed(2)}.json`; a.click(); URL.revokeObjectURL(a.href); };
+
 export function Finish() {
-  const f = finished.value;
-  if (!f || !level.value) return null;
+  const f = finished.value, l = level.value;
+  if (!f || !l) return null;
+  const next = mode.value === 'puzzle' || mode.value === 'speedrun' ? reg.data.levels.filter((x) => x.mode === mode.value) : [], after = next[next.findIndex((x) => x.id === l.id) + 1];
   return (
     <div class="modal"><div role="dialog" aria-label="Run finished">
-      <h2>{level.value.name}</h2><div class="big">{clock(f.time)}</div>
-      <p class="dim">{f.medal ? `${f.medal[0]!.toUpperCase()}${f.medal.slice(1)} medal. ` : ''}{f.best === null ? 'First time here, so this is your best.' : f.time < f.best ? `Faster than your old best by ${(f.best - f.time).toFixed(2)} s.` : `Your best is ${clock(f.best)}.`}</p>
-      <div class="row" style={{ justifyContent: 'center' }}><button class="main" onClick={() => { restart(); game.controls?.lock(); }}>Again</button><button onClick={() => play(level.value!, chosen.value, body.value)}>Look around</button><button onClick={() => (mode.value = 'home')}>Menu</button></div>
+      <h2>{mode.value === 'puzzle' ? 'Solved' : l.name}</h2><div class="big">{clock(f.time)}</div>
+      {mode.value !== 'puzzle' && <p class="dim">{CATEGORIES[f.list]}{f.style && `, ${reg.block(f.style).name}`}. {f.medal ? `${f.medal[0]!.toUpperCase()}${f.medal.slice(1)} medal. ` : ''}{f.list === 'anything goes' ? CATEGORY_HELP['anything goes'] : f.old === null ? 'Your first time in this list.' : f.time < f.old ? `Faster than your best by ${(f.old - f.time).toFixed(2)} s.` : `Your best is ${clock(f.old)}.`}</p>}
+      {!f.valid && <p class="problem">The check run did not end in the same place, so this time does not count. Please report it.</p>}
+      <div class="row wrap centre"><button class="main" onClick={() => { restart(); game.controls?.lock(); }}>Again</button>
+        {after && <button onClick={() => { play(after, (after.stack as typeof chosen.value | undefined) ?? [{ id: 'base', strength: 1 }], (after.body as string | undefined) ?? 'person', mode.value); game.controls?.lock(); }}>Next: {after.name}</button>}
+        <button onClick={() => (mode.value = 'home')}>Menu</button></div>
+      <div class="row wrap centre"><button class="small quiet" onClick={() => watch(f.replay)}>Watch it</button><button class="small quiet" onClick={() => save(f.replay)}>Save replay file</button>
+        <button class="small quiet" onClick={() => void shareLink(f.replay).then((t) => navigator.clipboard.writeText(t)).then(() => say('Link copied. Whoever opens it races your ghost.'), () => say('Copying was blocked by the browser.'))}>Copy a link to race me</button></div>
     </div></div>
   );
 }

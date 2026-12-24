@@ -10,7 +10,7 @@ import type { LevelData, PieceData } from '../rows/schema';
 /** Colour by what a surface does, so that ice, boosters and pads are recognised at a glance. */
 const TAG_COLORS: Record<string, number> = {
   ice: 0x9fdcff, booster: 0xff8a1f, water: 0x2a7de1, bouncy: 0xff4fa3, conveyor: 0xd9a320, goal: 0x35d07f, checkpoint: 0x4cc9f0, portal: 0xb26bff, wind: 0xbfe9ff,
-  danger: 0xe5383b, gravity: 0x8f7bff, mover: 0xe0b34a, rail: 0xf2e85c, crate: 0xb98350, surf: 0x5b7cfa, wall: 0x59657a, start: 0x35d07f, slow: 0x7f8cff,
+  danger: 0xe5383b, gravity: 0x8f7bff, mover: 0xe0b34a, rail: 0xf2e85c, crate: 0xb98350, steep: 0x5b7cfa, wall: 0x59657a, start: 0x35d07f, slow: 0x7f8cff,
 };
 const colorOf = (d: PieceData): number => { if (d.color) return new THREE.Color(d.color).getHex(); for (const t of d.tags ?? []) if (TAG_COLORS[t]) return TAG_COLORS[t]!; return 0x75839b; };
 

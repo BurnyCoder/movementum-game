@@ -8,6 +8,8 @@ import { checkBlock, type Block } from '../src/rows/schema';
 import { pack, unpack } from '../src/rows/share';
 import { step } from '../src/sim/schedule';
 import { len } from '../src/sim/vec';
+import { random } from '../src/finder/bot';
+import { Rerun, Session, type Replay } from '../src/game/session';
 
 const reg = loadAll(), blocks = reg.data.blocks;
 const speedAfter = (b: Block, ticks: number): number => {
@@ -62,5 +64,21 @@ describe('links', () => {
     await expect(bad({ v: 1, level: 'playground', stack: [{ id: 'mine', strength: 1, own: { ...own, rules: [{ form: 'kick', add: 'fetch(1)' }] } }] })).rejects.toThrow(/broken/);
     const link = await bad({ v: 1, level: 'playground', stack: [{ id: 'mine', strength: 1, own: { ...own, sources: ['javascript:alert(1)', 'https://example.org'] } }] }) as { stack: { own: Block }[] };
     expect(link.stack[0]!.own.sources).toEqual(['https://example.org']);
+  });
+});
+
+describe('replays', () => {
+  it('repeat a run with slider changes, rewinds, saves and loads exactly', () => {
+    const level = reg.level('playground')!, s = new Session(reg, { level, chosen: [{ id: 'base', strength: 1 }, { id: 'auto-hop', strength: 1 }], body: 'person' }), d = random(7);
+    for (let i = 0; i < 1500; i++) {
+      if (i === 200) s.save();
+      if (i === 400) s.restack([{ id: 'base', strength: 1 }, { id: 'auto-hop', strength: 1 }, { id: 'back-hop', strength: 0.7, edits: { '0.limit': 3 } }]);
+      if (i === 700) s.back(0.8);
+      if (i === 900) s.load();
+      s.tick({ keys: Math.floor(d() * 64), yaw: d() * 6, pitch: d() - 0.5 });
+    }
+    const r = JSON.parse(JSON.stringify(s.replay())) as Replay;
+    expect(new Rerun(reg, r).check()).toBe(true);
+    expect(new Rerun(reg, { ...r, commands: r.commands.slice(1) }).check()).toBe(false);
   });
 });

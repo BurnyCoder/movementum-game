@@ -32,7 +32,7 @@ export function step(P: Program, w: World, input: Input): void {
   const player = w.bodies[0]!, c0 = context(P, w, player);
   const clock = settings(c0, 'clock');
   w.pieceTime += P.dt * clock.n.world!;
-  P.pieces.forEach((piece) => {
+  if (w.movers.length) P.pieces.forEach((piece) => {
     if (piece.mover < 0 || !piece.motion) return;
     const m = piece.motion(w.pieceTime), slow = clock.n.world!;
     w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, slow) };
@@ -42,7 +42,7 @@ export function step(P: Program, w: World, input: Input): void {
   for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
   syncSolids(P, w);
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
-  const holding = P.sets[0]!.find((r) => r.form === 'clock' && r.hold?.(c0));
+  const holding = P.sets[0]!.settings.clock.find((r) => r.hold?.(c0));
   if (holding && clock.n.bank! > 0) { w.bank = Math.min(clock.n.bank!, w.bank + 1); return; }
   const runs = Math.min(w.bank + 1, Math.max(1, Math.round(clock.n.spend!)));
   w.bank += 1 - runs;
@@ -57,6 +57,7 @@ export function context(P: Program, w: World, b: Body): Ctx {
 
 /** Solids of movers and loose things follow their state. */
 export function syncSolids(P: Program, w: World): void {
+  if (w.movers.length === 0 && w.bodies.length === 1) return;
   for (const piece of P.pieces) {
     if (piece.mover >= 0) for (const s of [...piece.solids, ...piece.zone]) { s.offset = w.movers[piece.mover]!.offset; s.velocity = add(w.movers[piece.mover]!.velocity, (piece.look.flow as typeof ZERO | undefined) ?? ZERO); }
     if (piece.loose >= 0) { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = b.v; } }
@@ -129,9 +130,7 @@ function payments(c: Ctx): void {
 /** Which zones the body is inside of, and which solid pieces it touches. Raises enter and leave events with the pieces' tags. */
 function zones(c: Ctx): void {
   const b = c.b, now: number[] = [];
-  c.P.pieces.forEach((piece, i) => {
-    if (piece.zone.some((z) => meets(c, z))) now.push(i);
-  });
+  for (const i of c.P.zoned) if (c.P.pieces[i]!.zone.some((z) => meets(c, z))) now.push(i);
   for (const j of [b.floorSolid, b.contacts > 0 ? b.touched : -1]) if (j >= 0) { const i = c.P.solids[j]!.piece; if (!now.includes(i)) now.push(i); }
   const old = b.inside;
   for (const i of old) if (!now.includes(i)) { raisePiece(c, 'leave', i); }
@@ -155,7 +154,7 @@ export function raise(c: Ctx, name: string): void {
   if (name === 'jump') { b.mem['#jumped'] = c.w.tick; if (b.standing) leaveGround(c); }
   if (name.startsWith('throw:')) launch(c, Number(name.slice(7)));
   if (name.startsWith('x:fire#')) for (const q of c.w.projectiles) if (q.owner === b.id && q.thing === Number(name.slice(7))) q.fire = true;
-  for (const r of c.P.sets[b.set]!) {
+  for (const r of c.P.sets[b.set]!.hearing(name)) {
     const st = b.rules[r.index]!;
     if (r.uses !== null && r.refill.includes(name)) st.usesLeft = r.uses;
     if (r.reset.includes(name)) { st.readyAt = 0; st.clock = 0; }
@@ -169,8 +168,8 @@ export function raise(c: Ctx, name: string): void {
   }
 }
 
-function runSlot(c: Ctx, slot: Slot, each: string): void {
-  for (const r of c.P.sets[c.b.set]!) if (r.each === each && !r.atOnce && r.slots.has(slot) && RUN[r.form]) attempt(c, r);
+function runSlot(c: Ctx, slot: Slot, each: 'tick' | 'substep'): void {
+  for (const r of c.P.sets[c.b.set]!.inSlot(slot, each)) attempt(c, r);
 }
 
 /** Should this rule run in this slot now? Ordinary rules: yes, on their own clock. Event rules: while due or inside their window. */
