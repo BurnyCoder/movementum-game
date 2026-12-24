@@ -29,11 +29,19 @@ Findings of the people and agents who turned the research into rows: places wher
 | 2D entries that are out of date | `sm-shinespark`, `hollow-knight-movement`, `platformer-forgiveness` and `dustforce-boosts`: the rows follow the sources, not these entries. |
 | Echo strafe (own idea) | Not built: rules cannot read keys or views from the past. |
 | Half-pipe pump (own idea) | Works, but gains little. |
+| Tank recoil, coptering, Palworld's grapple glide, pump track | All sizes are guesses. |
+| Doorframe launch | Which jumps go unpaid is a guess. |
+| Deadlock, mantle glide | The source gives only the speed at the end, so the push is typed in. The demo only shows that a jump keeps it. |
+| Crash 3, jump price | The "10 units" of the source are read as 1.5 walking speeds, a guess. |
+| Warsow, wall jump | The wait of one second is a server setting; the value is a guess. |
+| Rockets of Fortress Forever, QuakeWorld Team Fortress and the Cow Mangler | Start height, reload or damage to yourself are assumed or taken from Quake. |
+| Odyssey, Hollow Knight, Super Mario Bros. | Thresholds, strike range and the 4-pixel window of the wall jump are guesses. |
+| Donkey Kong Country, roll jump | The speeds come from the Game Boy Color version. |
 | Speed parcel (own idea) | Gains no speed by design; it carries speed past an obstacle. |
 
 ## Rows whose own ranges were changed after a result was seen
 
-`tm-uberbug` (lower bound), both red and roulette turbo pads, `tm20-wall-penalty`, `fzx-slide-charge`, `arma-trail`, `gta-kerb-boost`, `shield-trimp-tf2` (bound of the control), `trimp-fortress-forever` (bound of the control, after two mistakes in the row), `gauss-jump-half-life` (wrong column read), `overflow-hop` (28 to 32 became 22 to 29), `light-and-heavy-wild` (lower bound 13.5 to 12), `tailwind-turn` (bound of the control), the water rows of the basics (upper bound 0.85), `swing-set-gta4` (20 to 30 became 9 to 30), `base-cpm` (bound of the control), `hard-landing-slide-quake-3` (lower bound 16.5 to 16), `weird-jump-climb` (its hands), `backflip-soldat` (15.3 to 17.2 became 16.6 to 17.8), `grenade-boost-half-life-2` (bound of the control 8 to 8.05), and all ranges of the Fortress Forever concs, which were computed again after a mistake in the helper simulation. These ranges show that a row works as written. They are not independent predictions.
+`tm-uberbug` (lower bound), both red and roulette turbo pads, `tm20-wall-penalty`, `fzx-slide-charge`, `arma-trail`, `gta-kerb-boost`, `shield-trimp-tf2` (bound of the control), `trimp-fortress-forever` (bound of the control, after two mistakes in the row), `gauss-jump-half-life` (wrong column read), `shell-ride-mario-64` (bound of the control; the limit acts before the slope pull of the same tick), `pump-track` (lower bound; the hand formula leaves out losses where slopes meet, which was not tested separately), `overflow-hop` (28 to 32 became 22 to 29), `light-and-heavy-wild` (lower bound 13.5 to 12), `tailwind-turn` (bound of the control), the water rows of the basics (upper bound 0.85), `swing-set-gta4` (20 to 30 became 9 to 30), `base-cpm` (bound of the control), `hard-landing-slide-quake-3` (lower bound 16.5 to 16), `weird-jump-climb` (its hands), `backflip-soldat` (15.3 to 17.2 became 16.6 to 17.8), `grenade-boost-half-life-2` (bound of the control 8 to 8.05), and all ranges of the Fortress Forever concs, which were computed again after a mistake in the helper simulation. These ranges show that a row works as written. They are not independent predictions.
 
 ## What the forms still cannot express
 

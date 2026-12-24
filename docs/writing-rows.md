@@ -94,7 +94,7 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 `on` = the base block, `with` = further blocks, `body` = a file in `data/bodies`, `room` = `flat`, `air` (4 km up), `corridor` (3 m wide), `slope` (20 degrees down along -z), or your own `{ "pieces": [...], "spawn": [x, y, z] }`. `start` = `speed` (along the view, -z at yaw 0), `up`, `yaw`, `at`, `face`. Pieces: `{ "at": [x, y, z], "size": [w, h, l], "shape": "box|wedge|roof|stairs|loop|halfpipe|tube|curve|rail", "yaw", "pitch", "roll", "tags", "friction", "zone", "rules", "motion", "loose", "exit", "kind" }`; `at` is the middle.
 
-`hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
+`hands.steps`: each step has `hold`, `tap` + `tapEvery` (ticks between pressing and letting go, so a new press comes every 2 × `tapEvery` ticks), `when: [{ "if": "standing", "hold": ["jump"] }]`, `view` (a direction), `turn` (radians per tick, formula allowed), `pitch`, `seek` (try view turns one tick ahead), and ends after `for` seconds or `until` a condition. `loop` = the step to return to.
 
 `read` = a reading (default `flat speed`), `take` = `end`, `most` or `least`, `expect` = [lowest, highest] in SI units, `null` = open. **`control`** changes the one slider that the explanation blames and must remove the effect. `"rule": 2` is the third rule of the block, `"rule": "rocket.0"` the first rule of its thing `rocket`; `null` as a value takes a slider back to neutral. `"off": true` (the whole block off) is only for blocks without a cause: experiment 2 needs a named slider.
 
@@ -110,3 +110,13 @@ npx tsx tools/try.ts <file>                      all blocks of data/tricks/<file
 npx tsx tools/try.ts <file> <id> --trace         tick by tick
 npx tsx tools/try.ts <file> <id> --read "height" --set 0.push=travel
 ```
+
+## Traps
+
+- `standing` is false in the first tick, so an `until` on it ends at once.
+- `anchored` stays true after you leave a rail. Test `[distance]` as well.
+- `past([climb], x)` mixes the old speed with the ground of now, so it cannot see a bend. Use `[up speed]`.
+- A cooldown exactly as long as your tap rhythm can miss a press.
+- A thing that sticks cannot start its fuse on contact.
+- "A wall is near but not touched" has no reading. Use the contact together with `early`.
+- A body that stores its speed as `drive` can only slide sideways by turning.
