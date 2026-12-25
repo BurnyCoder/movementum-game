@@ -194,6 +194,18 @@ Nothing above this heading was changed after the tag `forms-frozen` (2026-12-25,
 | 1 | The program did not test "within 20%, if the source gives a number", and in closed places it measured the distance, not "getting there" | Forgotten when the program was written; found by the audit of the claims after the results | Nothing for the six glitches that fit: their cards give no number |
 | 3 | The sheets for the second labels also leave out the sources, links and the demonstration of each block | To keep to "from their rules and texts" and to make them shorter | The labeller knows a little less |
 
+### The repetition of experiments 2 to 4
+
+Written on 2026-12-25 after the results of experiments 1, 2 and 4 were known, before experiment 3 had ended and before any run of the repetition.
+
+**Why.** An audit found a wrong number in one of our main examples: the speed limit of the back hop is 285 units per second when you run, not 209. The plan says for this case: the bug is fixed and listed, the whole experiment is repeated, and both results are reported. To avoid correcting only the errors that we happen to see, nine agents compared all <!-- val source check.blocks -->367<!-- /val --> blocks with the badge "source code" with their sources. They reported <!-- val source check.findings -->378<!-- /val --> differences, most of them small ([all of them](../results/validation/source-check/)). Nine other agents checked every report against the source and corrected the rows. All these agents were told not to open any result of an experiment.
+
+**What stays the same.** The programs, all limits and rules of judgement, the random number from the beacon, the budgets, and the causes, controls and rivals that the authors of the blocks had named. A named slider is changed only if the corrected row no longer has it; these cases are listed in the [corrections](../results/validation/corrections/).
+
+**What changes.** The rows, and two calculations that now use our own exact functions instead of the browser's: the start of demonstrations with a facing direction, and the size of random slider changes. The rivals of blocks whose rules changed are judged again by an agent that wrote no rows and sees no results. Blocks that become fast enough for experiment 3 only now get their blind second label in the same way as the others.
+
+**How it is reported.** Both runs side by side, with the verdict of each. The first run is the answer to the preregistered question about the frozen version. The repetition is the answer for the tricks as they are in the game now. If the verdicts differ, the result depends on details of the rows, and we say that instead of choosing one. We know the results of the first run, so the repetition cannot count as an independent confirmation.
+
 ## Limits
 
 - AI agents wrote the forms, the rows, the bot, the raters' instructions and this document. Raters from one company can share blind spots.
