@@ -2,6 +2,26 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-25, 05:45
+
+**In plain words:** two of our four ideas have failed the test, one has passed, and the last one is still running. An audit also found a wrong number in one of our main examples. So we compared every trick that claims to follow published code with that code, and are correcting what differs. Then experiments 2 to 4 run again, as our plan demands.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md): do the rules fit random glitches? | **not supported**, 6 of 30, 24 were needed |
+| Experiment 2: is the named cause the real one? | first run done: **not supported**, 33 of 87 (38%), 80% were needed |
+| Experiment 3: do different causes combine better? | first run going, about 1.5 hours left |
+| Experiment 4: which search finds more? | first run done: **supported** |
+| Audits of all [claims](reviews/2026-12-25-audit-of-claims.md) and [sources](reviews/2026-12-25-audit-of-sources.md) | done, findings corrected |
+| All 367 tricks with the badge "source code" compared with their source | done: [378 differences](../results/validation/source-check/) in 224 tricks, most of them small |
+| Correcting these tricks | 3 of 9 families done |
+| Repetition of experiments 2 to 4 with the corrected tricks | next; about 4 to 5 hours of computing |
+| Paper, README, posters, results page | text for the finished experiments written, the rest waits for the repetition |
+
+**What went wrong since the last entry**
+- The speed limit of the back hop was 209 units per second instead of 285. The number came from our notes, and no check had compared it with the source.
+- Experiment 3 started more than an hour late, because the script that should have started it was waiting for a file that never came.
+
 ## 2026-12-25, 03:00
 
 **In plain words:** the rules are frozen and the experiments are running. The first answer is in, and it is a no: of 30 glitches drawn at random from public lists, only 6 could be written with our rules, and we had asked for 24. Often the list says what to do but not why it works.
