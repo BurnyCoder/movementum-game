@@ -100,7 +100,7 @@ Formula: goal = blend of your motion and the new direction; move toward it by at
 
 ## Memory (`memory`)
 
-A stored number: charge, timer, buff or leftover. Used by 257 of 725 blocks.
+A stored number: charge, timer, buff or leftover. Used by 258 of 725 blocks.
 
 Formula: value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest)
 

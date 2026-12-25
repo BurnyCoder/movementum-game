@@ -1562,10 +1562,10 @@
   "plain": "Draw many lines just under each other. Slide into the stack from the side and you leave through the top at hundreds of km/h.",
   "how": "Fall or slide into a zone tagged lines. The slider for the number of lines decides how fast you leave.",
   "why": "Each line puts you back on its surface if you move into it, and in this game being moved is speed. Which way you move is looked up once per step. So after the first line has thrown you up, the next one still thinks you are falling and throws again.",
-  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game's own search for lines ends the gain at 16 of them.",
+  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game looks for lines only near you, six times per frame, so the throw ends after 10 or 11 lines, depending on where you come in; 11 is the limit here.",
   "rate": 40,
   "rules": [
-   {"form": "memory", "tag": "lines", "slot": "after move", "if": ["in:lines", "falling"], "cooldown": 1, "name": "lines left", "smallest": -1, "set": "8 - 1", "then": ["x:line"]},
+   {"form": "memory", "tag": "lines", "slot": "after move", "if": ["in:lines", "falling"], "cooldown": 1, "name": "lines left", "smallest": -1, "set": "min(8, 11) - 1", "then": ["x:line"]},
    {"form": "kick", "tag": "lines", "when": "x:line", "if": ["[mem:lines left] > 0"], "axis": "up", "add": "(0.95 * (floor([height] / 0.95 + 0.001) + 1) - [height]) / [dt]"},
    {"form": "memory", "tag": "lines", "when": "x:line", "name": "lines left", "smallest": -1, "add": -1},
    {"form": "place", "tag": "lines", "when": "x:line", "if": ["[mem:lines left] >= 0"], "to": "here", "offset": ["up", "0.95 * (floor([height] / 0.95 + 0.001) + 1) - [height]"], "then": ["x:line"]}

@@ -2,7 +2,7 @@
 
 This page is written by `npm run docs` from [data/tricks](../data/tricks). A block is a trick, a ruleset for walking or driving, or a game's own variant of a trick.
 
-**Badges:** *source code*: the numbers were read in published code or a decompilation (367 blocks). *documented*: they come from guides or measurements (120). *model*: the cause or the numbers are our guess (238, of which 59 are ideas of this project).
+**Badges:** *source code*: the numbers were read in published code or a decompilation (368 blocks). *documented*: they come from guides or measurements (120). *model*: the cause or the numbers are our guess (237, of which 59 are ideas of this project).
 
 **Cause:** our answer to the question why the trick gains speed, height or a way through a wall. Whether it is right is tested in experiment 2 of the [preregistration](../reports/preregistration.md).
 
@@ -51,7 +51,7 @@ This page is written by `npm run docs` from [data/tricks](../data/tricks). A blo
 | Left and right together | Zelda II: The Adventure of Link | Hold left and right at once. Your speed jumps wildly up and down, up to five times walking speed. Let go in the air at a good moment and you keep it. | source code | pull, clock | missing limit | [1](https://github.com/FiendsOfTheElements/z2disassembly) [2](https://tasvideos.org/Forum/Topics/15047) |
 | Zip | Mega Man 2 | Inside a wall, stand still with your back to where you want to go. You shoot through the whole wall, twelve times as fast as you walk. | source code | place | uncapped push | [1](https://github.com/plasticsmoke/megaman2-disassembly-ca65) [2](https://tasvideos.org/GameResources/NES/Rockman) |
 | Hoik | Terraria | A row of sharp teeth hands you on from one to the next, one tile per tick. No running needed. | documented | spring | uncapped push | [1](https://terraria.wiki.gg/wiki/Hoik) |
-| Stacked red lines | Line Rider | Red lines speed you up a little. A hundred of them on one spot throw you off in a single frame. | source code | kick | repeated bonus | [1](https://github.com/conundrumer/lr-core) |
+| Stacked red lines | Line Rider | A red line speeds you up a little while you ride on it. A hundred of them, drawn almost on one spot, speed you up a hundred times as fast. | source code | kick | repeated bonus | [1](https://github.com/conundrumer/lr-core) |
 | Hook | Teeworlds, DDNet | Shoot a hook up at a slant and let it pull you, very hard, for a little over a second. | source code | place, pull |  | [1](https://github.com/ddnet/ddnet/tree/master/src/game) |
 | Hammer flying | Teeworlds, DDNet | A friend hangs on your hook and hits you upwards with a hammer again and again. Each hit gives more than gravity takes until the next one. | source code | kick | repeated bonus | [1](https://github.com/ddnet/ddnet/tree/master/src/game) |
 | Ninja running | N++ | Floaty and slippery. Your keys cannot push you past running speed, but nothing else is limited, and the air slows you very little. | documented | ground, hit, spring, kick, pull |  | [1](https://github.com/SimonV42/nclone/blob/HEAD/nsim.py) |
@@ -152,8 +152,8 @@ This page is written by `npm run docs` from [data/tricks](../data/tricks). A blo
 
 | Block | Game | What happens | Badge | Forms | Cause | Sources |
 | --- | --- | --- | --- | --- | --- | --- |
-| Elytra glide | Minecraft (Java) | Wings that turn falling into flying. Look level and you go ten metres forward for every metre you sink. Look down for speed, up to spend it on height. | source code | action, pull, kick | height into speed | [1](https://gist.github.com/samsartor/a7ec457aca23a7f3f120) [2](https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js) [3](https://minecraft.wiki/w/Elytra) |
-| Elytra with a rocket | Minecraft (Java) | A firework rocket pushes you along your view while you glide, up to 33.5 metres per second. It also carries you straight up. | model | kick |  | [1](https://minecraft.wiki/w/Elytra) |
+| Elytra glide | Minecraft (Java) | Wings that turn falling into flying. Look level and you go ten metres forward for every metre you sink. Look down for speed, up to spend it on height. | source code | action, pull, kick, memory | height into speed | [1](https://gist.github.com/samsartor/a7ec457aca23a7f3f120) [2](https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js) [3](https://minecraft.wiki/w/Elytra) |
+| Elytra with a rocket | Minecraft (Java) | A firework rocket pushes you along your view while you glide, up to 33.5 metres per second. It also carries you straight up. | source code | kick |  | [1](https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js) [2](https://minecraft.wiki/w/Elytra) |
 | Real wing | General | The plane flies on real lift: the air pushes square to your path, more the steeper the wing meets it. Lift costs drag, so a tight pull slows you down. | model | memory, kick, pull, turn |  | [1](https://github.com/gasgiant/Aircraft-Physics/blob/master/Assets/Aircraft%20Physics/Core/Scripts/AeroSurface.cs) [2](https://github.com/vazgriz/FlightSim/blob/master/Assets/Scripts/Plane.cs) |
 | Stall | General | Pull too hard and the air lets go of the wing. Half of the lift is gone at once and the drag jumps up. Push the nose down to get it back. | model | memory, pull |  | [1](https://github.com/gasgiant/Aircraft-Physics/blob/master/Assets/Aircraft%20Physics/Core/Scripts/AeroSurface.cs) |
 | Wingsuit | General | Cloth between your arms and legs makes your body a small wing. You fall 1 metre for every 2.5 metres forward, and fast. | model | action, memory, kick, pull, turn | height into speed | [1](https://ross.aoe.vt.edu/papers/yeaton-socha-ross-2017-Supplemental-Information.pdf) |

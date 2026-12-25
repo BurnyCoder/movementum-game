@@ -37,16 +37,22 @@ AGENT = {"User-Agent": "movementum-research-agent/0.1"}
 
 
 def get(url, accept="*/*"):
-    time.sleep(1)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT | {"Accept": accept}), timeout=60) as r:
-        return r.read().decode("utf8")
+    """One polite request per second; a busy registry is asked again, up to four times."""
+    for wait in (1, 5, 15, 40):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT | {"Accept": accept}), timeout=60) as r:
+                return r.read().decode("utf8")
+        except OSError as e:
+            error = e
+    raise error
 
 
 def main():
     out, failed = [], []
     for key, doi in DOIS.items():
         try:
-            entry = get(f"https://doi.org/{doi}", "application/x-bibtex").strip()
+            entry = get(f"https://doi.org/{doi}", "application/x-bibtex").strip().replace("&amp;", "\\&")
             out.append(re.sub(r"^@(\w+)\s*\{[^,]*,", lambda m: f"@{m[1]}{{{key},", entry))
         except OSError as e:
             failed.append((key, doi, str(e)))
@@ -62,8 +68,10 @@ def main():
         title = " ".join(e.find("a:title", ns).text.split())
         out.append(f"@misc{{{key}, title={{{{{title}}}}}, author={{{authors}}}, year={{{e.find('a:published', ns).text[:4]}}}, howpublished={{arXiv:{number}}}, url={{https://arxiv.org/abs/{number}}} }}")
     out += [f"@misc{{{key}, title={{{{{title}}}}}, author={{{author}}}, howpublished={{Web page or source code, read in December 2026}}, url={{{url}}} }}" for key, (author, title, url) in SITES.items()]
+    if failed:
+        raise SystemExit(f"Nothing written, these are missing: {failed}")
     (Path(__file__).parent / "references.bib").write_text("\n\n".join(out) + "\n", encoding="utf8", newline="\n")
-    print(len(out), "entries;", "failed:", failed)
+    print(len(out), "entries")
 
 
 main()

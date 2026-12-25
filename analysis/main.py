@@ -71,6 +71,16 @@ def write_validation(rows):
     return {"compared": len(done), "same": sum(r["same"] for r in done), "without a second version": [r["id"] for r in rows if r["second"] is None], "different": [r["id"] for r in done if not r["same"]], "rows": rows}
 
 
+def write_public(rows, name):
+    """Comparison with public packages: paths of a glide (largest difference over the whole flight), or one speed."""
+    def cells(r):
+        if "ticks" in r:
+            return [r["what"], r["with"], f"up to {number(r['largest speed'], 4)}", f"never more than {number(r['largest difference'], 2)} apart", "yes" if r["same"] else "no"]
+        return [r["what"], r["with"], number(r["ours"], 4), number(r["theirs"], 4), "yes" if r["same"] else "no"]
+    table(name, ["Run", "Package", "Our rows (m/s)", "Package (m/s)", "Within 1%"], [cells(r) for r in rows])
+    return {"compared": len(rows), "same": sum(r["same"] for r in rows), "different": [r["what"] for r in rows if not r["same"]]}
+
+
 def main():
     out = {"project": read("counts.json")} if read("counts.json") else {}
     for name, result, write in (("generality", generality.analyse(), write_generality), ("cause", cause.analyse(), write_cause), ("pairs", pairs.analyse(), write_pairs), ("maps", maps.analyse(), write_maps)):
@@ -81,6 +91,10 @@ def main():
     if compared := read("validation/compare.json"):
         out["validation"] = write_validation(compared)
         print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
+    for key, file in (("public", "public"), ("public first", "public-first")):
+        if rows := read(f"validation/{file}.json"):
+            out[key] = write_public(rows, file)
+            print(f"{key}: {out[key]['same']} of {out[key]['compared']} the same")
     (RESULTS / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     fill(out)
 
