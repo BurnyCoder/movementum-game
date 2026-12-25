@@ -31,7 +31,7 @@ const SOURCERUNS = { 'Left 4 Dead': 'CategoryLeft-4-Dead', 'SiN Episodes': 'Cate
 /** Headings that belong to the page, not to a glitch. */
 const FURNITURE = /^(contents|navigation( menu)?|references?|see also|notes?|external links?|gallery|trivia|sources?|videos?|media|names? in other languages|further reading)$/i;
 
-async function page(url: string): Promise<string> {
+export async function page(url: string): Promise<string> {
   const file = join(CACHE, `${url.replace(/^https:\/\//, '').replace(/[^\w.-]+/g, '_')}.html`);
   if (existsSync(file)) return readFileSync(file, 'utf8');
   mkdirSync(CACHE, { recursive: true });
@@ -40,11 +40,15 @@ async function page(url: string): Promise<string> {
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const text = await r.text(); writeFileSync(file, text); return text;
 }
-const plain = (s: string): string => s.replace(/<[^>]*>/g, '').replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+export const plain = (s: string): string => s.replace(/<[^>]*>/g, '').replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/** The part of a page that somebody wrote about the subject, without menus. */
+export function article(html: string): string {
+  if (html.includes('mw-parser-output')) return html.slice(html.indexOf('mw-parser-output'), html.lastIndexOf('printfooter'));
+  return (/<main[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1] ?? html).replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+}
 /** Headings of the article that have no smaller heading below them. A heading that only groups others is not an entry. */
 function sections(html: string): { anchor: string; title: string }[] {
-  const article = html.slice(html.indexOf('mw-parser-output'), html.lastIndexOf('printfooter'));
-  const all = [...article.matchAll(/<h([2-6])[^>]*>(.*?)<\/h\1>/gs)].map((m) => ({ level: Number(m[1]), anchor: /id="([^"]+)"/.exec(m[0])?.[1] ?? '', title: plain(m[2]!.replace(/<span class="mw-editsection".*$/s, '')) }));
+  const all = [...article(html).matchAll(/<h([2-6])[^>]*>(.*?)<\/h\1>/gs)].map((m) => ({ level: Number(m[1]), anchor: /id="([^"]+)"/.exec(m[0])?.[1] ?? '', title: plain(m[2]!.replace(/<span class="mw-editsection".*$/s, '')) }));
   return all.filter((h, i) => h.anchor && h.title && !FURNITURE.test(h.title) && !(all[i + 1] && all[i + 1]!.level > h.level));
 }
 const locs = (xml: string): string[] => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);

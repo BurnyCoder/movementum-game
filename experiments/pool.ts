@@ -20,7 +20,8 @@ export function log(text: string): void {
   appendFileSync(join(root, 'logs', 'experiments.log'), `${line}\n`);
 }
 export const readLines = <T = Outcome>(file: string): T[] => (existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : []);
-export function writeJson(file: string, data: unknown): void { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), `${JSON.stringify(data, null, 1)}\n`); }
+export function writeText(file: string, text: string): void { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), text); }
+export const writeJson = (file: string, data: unknown): void => writeText(file, `${JSON.stringify(data, null, 1)}\n`);
 
 /** The worker's side: does each job it gets and sends the result back. */
 export function serve(work: (job: Job) => Record<string, unknown>): void {
