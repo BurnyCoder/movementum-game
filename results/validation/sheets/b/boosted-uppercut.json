@@ -4,14 +4,16 @@
  "game": "Jak and Daxter",
  "sources": [
   "https://wiki.jakspeedruns.com/Boosted_Uppercut",
-  "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc"
+  "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc",
+  "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/logic-target.gc",
+  "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/target.gc"
  ],
  "alsoOn": [
   "Comfortable walking (Movementum)"
  ],
  "units": {},
  "tick": 0.008333333333333333,
- "seconds": 0.2584,
+ "seconds": 0.2417,
  "start": {
   "position": [
    0,
@@ -43,6 +45,7 @@
  "measured": "flat speed",
  "counts": "end",
  "unit": "m/s",
+ "facts": "\"fire\" is held for the whole run and stands for the wind-up of the uppercut (state target-attack-uppercut); the body is in that state from the tick of the press to the end of the run.",
  "inputs": [
   {
    "keys": [
@@ -59,7 +62,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 30
+   "ticks": 28
   }
  ]
 }

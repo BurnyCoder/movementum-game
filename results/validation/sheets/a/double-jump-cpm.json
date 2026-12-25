@@ -8,7 +8,8 @@
   "https://github.com/pbrochart/oaunofficial/blob/master/code/game/bg_promode.c"
  ],
  "alsoOn": [
-  "CPM walking (Quake III: Challenge ProMode)"
+  "CPM walking (Quake III: Challenge ProMode)",
+  "Whole-number speed (Quake III) (Quake III Arena)"
  ],
  "units": {},
  "tick": 0.008,
@@ -43,12 +44,12 @@
   {
    "at": [
     0,
-    0.55625,
+    0.6,
     -23
    ],
    "size": [
     20,
-    1.1125,
+    1.2,
     40
    ]
   }

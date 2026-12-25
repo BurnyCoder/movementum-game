@@ -42,6 +42,7 @@
  "measured": "height",
  "counts": "end",
  "unit": "m",
+ "facts": "The player crouched where there was room and then got into the solid floor. So at the start the duck is already complete: the body is 36 units high and its feet are at y = -0.46 m, not at the position given above. A load happens on the spot, once per press.",
  "inputs": [
   {
    "keys": [

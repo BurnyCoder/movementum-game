@@ -4,6 +4,7 @@
  "game": "Mario Kart DS",
  "sources": [
   "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c",
+  "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/Main/Race/race.c",
   "https://tasvideos.org/GameResources/DS/MarioKartDS"
  ],
  "alsoOn": [
@@ -11,7 +12,7 @@
  ],
  "units": {},
  "tick": 0.016666666666666666,
- "seconds": 0.567,
+ "seconds": 1.584,
  "start": {
   "position": [
    0,
@@ -51,7 +52,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 34
+   "ticks": 95
   }
  ]
 }

@@ -47,11 +47,11 @@ function fling(reg: Registry, n: number): { up: number; height: number; next: nu
   return { up: 0, height, next: height };
 }
 
-/** Our speed after riding on n red lines for so many frames, plus the one tick in which the zone is entered. */
+/** Our speed after riding on n red lines for so many frames. */
 function ride(reg: Registry, n: number, frames: number): number {
   const b: Block = structuredClone(reg.block('red-lines-line-rider'));
   change(b, 0, { add: `${n} * 0.1 w/t` });
-  b.demo!.seconds = (frames + 1) * FRAME;
+  b.demo!.seconds = frames * FRAME;
   return runDemo(reg, b).value;
 }
 

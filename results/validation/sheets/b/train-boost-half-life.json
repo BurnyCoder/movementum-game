@@ -67,6 +67,7 @@
  "measured": "flat speed",
  "counts": "most",
  "unit": "m/s",
+ "facts": "The train's own damage number (dmg) is 100. Nothing stands behind the player.",
  "inputs": [
   {
    "keys": [

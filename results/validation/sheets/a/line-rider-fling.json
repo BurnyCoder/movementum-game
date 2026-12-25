@@ -59,6 +59,7 @@
  "measured": "up speed",
  "counts": "most",
  "unit": "m/s",
+ "facts": "The room cannot describe this trick: the lines are part of the rule. No second version was possible from the sheet.",
  "inputs": [
   {
    "keys": [],

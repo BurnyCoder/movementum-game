@@ -7,7 +7,8 @@
  ],
  "alsoOn": [
   "Quake III walking (Quake III Arena)",
-  "Swim (Quake III) (Quake III Arena)"
+  "Swim (Quake III) (Quake III Arena)",
+  "Whole-number speed (Quake III) (Quake III Arena)"
  ],
  "units": {},
  "tick": 0.008,
@@ -15,7 +16,7 @@
  "start": {
   "position": [
    0,
-   -1,
+   0,
    0
   ],
   "velocity": [
@@ -30,7 +31,7 @@
   {
    "at": [
     0,
-    -7,
+    -6,
     0
    ],
    "size": [
@@ -42,7 +43,7 @@
   {
    "at": [
     0,
-    -2.6,
+    -1.6,
     -12
    ],
    "size": [
@@ -54,7 +55,7 @@
   {
    "at": [
     0,
-    -2.5,
+    -1.5,
     8
    ],
    "size": [

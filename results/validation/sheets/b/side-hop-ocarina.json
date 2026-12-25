@@ -54,7 +54,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 1
+   "ticks": 2
   },
   {
    "keys": [
@@ -73,7 +73,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -92,7 +92,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -111,7 +111,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -130,7 +130,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -149,7 +149,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -168,7 +168,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -187,7 +187,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -206,7 +206,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
+   "ticks": 6
   },
   {
    "keys": [
@@ -225,26 +225,7 @@
    ],
    "yaw": 0,
    "pitch": 0,
-   "ticks": 5
-  },
-  {
-   "keys": [
-    "right",
-    "jump",
-    "alt"
-   ],
-   "yaw": 0,
-   "pitch": 0,
    "ticks": 1
-  },
-  {
-   "keys": [
-    "right",
-    "alt"
-   ],
-   "yaw": 0,
-   "pitch": 0,
-   "ticks": 4
   }
  ]
 }
