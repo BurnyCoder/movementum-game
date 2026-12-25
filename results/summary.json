@@ -1,0 +1,29 @@
+{
+ "project": {
+  "blocks": 725,
+  "causes": 8,
+  "courses": 17,
+  "documented": 120,
+  "events": 16,
+  "facts": 11,
+  "families": 22,
+  "forms": 12,
+  "games": 143,
+  "ideas": 59,
+  "lines in all": 5894,
+  "lines in the core": 2551,
+  "model": 238,
+  "pieces": 91,
+  "puzzles": 24,
+  "readings": 45,
+  "rules": 2626,
+  "rulesets": 58,
+  "shared settings": 21,
+  "sliders": 157,
+  "source code": 367,
+  "typed in": 2,
+  "vocabulary": 1,
+  "with a cause": 543,
+  "with rivals": 532
+ }
+}

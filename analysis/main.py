@@ -10,23 +10,19 @@ import figures
 import generality
 import maps
 import pairs
-from data import RESULTS, lines, read
-
-
-def percent(s):
-    return "none" if not s["n"] else f"{s['k']} of {s['n']} ({100 * s['share']:.0f}%, interval {100 * s['low']:.0f} to {100 * s['high']:.0f}%)"
-
-
-def number(x, digits=3):
-    return "–" if x is None else f"{x:.{digits}g}".replace("-", "−")
+from data import RESULTS, ROOT, lines, read
+from fill import PAPER, fill, number, percent, tex_table
 
 
 def table(name, head, rows):
-    """A Markdown table in its own file. README and reports include it with tools/fill.ts, so that no number is copied by hand."""
+    """A table in its own file, for Markdown and for LaTeX. fill.py puts it into the texts, so that no number is copied by hand."""
     text = "\n".join("| " + " | ".join(map(str, r)) + " |" for r in [head, ["---"] * len(head), *rows])
     file = RESULTS / "tables" / f"{name}.md"
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text + "\n", encoding="utf8", newline="\n")
+    folder = PAPER / "tables" if RESULTS == ROOT / "results" else file.parent
+    folder.mkdir(exist_ok=True)
+    (folder / f"{name}.tex").write_text(tex_table(head, rows), encoding="utf8", newline="\n")
 
 
 def write_generality(r):
@@ -76,7 +72,7 @@ def write_validation(rows):
 
 
 def main():
-    out = {}
+    out = {"project": read("counts.json")} if read("counts.json") else {}
     for name, result, write in (("generality", generality.analyse(), write_generality), ("cause", cause.analyse(), write_cause), ("pairs", pairs.analyse(), write_pairs), ("maps", maps.analyse(), write_maps)):
         if result:
             write(result)
@@ -86,6 +82,7 @@ def main():
         out["validation"] = write_validation(compared)
         print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
     (RESULTS / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf8", newline="\n")
+    fill(out)
 
 
 if __name__ == "__main__":

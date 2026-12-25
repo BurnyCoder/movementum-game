@@ -21,7 +21,7 @@
     "solve": "tsx tools/solve.ts",
     "levels": "node tools/build-levels.mjs",
     "docs": "tsx tools/docs.ts",
-    "analysis": "uv run -q --system-certs --python 3.13 --with-requirements analysis/requirements.txt python analysis/main.py",
+    "analysis": "tsx tools/counts.ts && uv run -q --system-certs --python 3.13 --with-requirements analysis/requirements.txt python analysis/main.py",
     "experiment": "esbuild experiments/main.ts --bundle --platform=node --format=esm --outfile=build/experiments.mjs --log-level=warning && node build/experiments.mjs",
     "check": "npm run lint && npm run check:names && npm run test && npm run build"
   },
