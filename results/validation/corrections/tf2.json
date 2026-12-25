@@ -1,0 +1,478 @@
+{
+ "family": "tf2",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "sticky-air-pogo-tf2",
+   "verdict": "confirmed",
+   "reason": "FirePipeBomb (tf_weaponbase_gun.cpp) sets velocity = view forward x speed + view up axis x 200, so a sticky shot straight up rises at 900 u/s and drifts 200 u/s sideways.",
+   "action": "row corrected and note added",
+   "change": "speed 900 + world up 200 -> speed sqrt(900^2+200^2), aim view tilted by atan(200/900), start point as in the code; why and how texts rewritten (1100 -> about 900 u/s); expect [36,39.7] -> [30.3,34.1], control [..17] -> [..13.3]; hands re-timed",
+   "demoBefore": 37.819,
+   "demoAfter": 32.169
+  },
+  {
+   "nr": 2,
+   "block": "sticky-charge-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code; the charge raises only the forward 900 to 2400, the 200 u/s stay on the view's up axis.",
+   "action": "row corrected and note added",
+   "change": "speed/up/aim -> sqrt(V^2+200^2) with V = 900 + 1500 x charge/4, tilt atan(200/V), head start 16 u at the charged speed; expect [-18,-12.5] -> [-22.4,-16.9], control [..-35] -> [..-40]; start point and waiting time new",
+   "demoBefore": -13.405,
+   "demoAfter": -17.848
+  },
+  {
+   "nr": 3,
+   "block": "sticky-wall-climb-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code; at a view of 87 degrees the sticky would fly over the top and away from the wall.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; view 87 -> 74 degrees, longer wait before the jump; expect [38,46] -> [39.5,47.5]",
+   "demoBefore": 44.232,
+   "demoAfter": 45.707
+  },
+  {
+   "nr": 4,
+   "block": "sticky-limit-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code: looking down the sticky flies 900 u/s down and 200 u/s forward and starts 16 forward, 8 right, 6 below along the view axes.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note names the 8 u to the right, the random part and our gravity estimate; expect [9.4,10.8] -> [9,10.4]",
+   "demoBefore": 10.241,
+   "demoAfter": 9.797
+  },
+  {
+   "nr": 5,
+   "block": "sticky-jump-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code as nr 4.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; 8 u to the right named in the note; range kept",
+   "demoBefore": 25.096,
+   "demoAfter": 24.998
+  },
+  {
+   "nr": 6,
+   "block": "multi-sticky-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code as nr 4.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note; range kept",
+   "demoBefore": 74.7,
+   "demoAfter": 74.699
+  },
+  {
+   "nr": 7,
+   "block": "sticky-jumper-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code as nr 4.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note; range kept",
+   "demoBefore": 49.7,
+   "demoAfter": 49.699
+  },
+  {
+   "nr": 8,
+   "block": "scottish-resistance-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code as nr 4.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note; range kept",
+   "demoBefore": 25.096,
+   "demoAfter": 24.998
+  },
+  {
+   "nr": 9,
+   "block": "scottish-resistance-tf2",
+   "verdict": "confirmed",
+   "reason": "items_game.txt gives this launcher \"fire rate bonus\" mult_postfiredelay 0.75, and 0.75 x 0.6 s = 0.45 s.",
+   "action": "row corrected",
+   "change": "cooldown 0.6 -> 0.45; plain and why mention the shorter pause",
+   "demoBefore": 25.096,
+   "demoAfter": 24.998
+  },
+  {
+   "nr": 10,
+   "block": "quickiebomb-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code; the full charge of 1500 u/s comes after 1.2 s.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 2 with /1.2; note now says 15 percent less damage to others but usual push on yourself (items_game mult_dmg 0.85; tf_gamerules uses the base damage for the attacker)",
+   "demoBefore": 25.096,
+   "demoAfter": 25.006
+  },
+  {
+   "nr": 11,
+   "block": "sticky-prejump-tf2",
+   "verdict": "confirmed",
+   "reason": "Same launch code as nr 4.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note; range kept",
+   "demoBefore": 14.658,
+   "demoAfter": 14.697
+  },
+  {
+   "nr": 12,
+   "block": "momentum-sticky-tf2",
+   "verdict": "confirmed",
+   "reason": "FireStickybomb in weapon_mom_stickybomblauncher.cpp uses the same offsets and velocity, only without the random part.",
+   "action": "row corrected and note added",
+   "change": "launch as in nr 1; note names the 8 u to the right; expect [58,60.8] -> [56.8,59.6], control [..20.4] -> [..20]",
+   "demoBefore": 60.242,
+   "demoAfter": 59.055
+  },
+  {
+   "nr": 13,
+   "block": "momentum-sticky-tf2",
+   "verdict": "confirmed",
+   "reason": "mom_stickybomb.cpp sets gravity 0.5, but the bomb moves with MOVETYPE_VPHYSICS, whose engine applies the world gravity and not that number.",
+   "action": "row corrected and note added",
+   "change": "gravity 400 -> 800 u/s2, named as our estimate in the note",
+   "demoBefore": 60.242,
+   "demoAfter": 59.055
+  },
+  {
+   "nr": 14,
+   "block": "sticky-jump-tf2",
+   "verdict": "confirmed",
+   "reason": "PrimaryAttack only starts the charge; the sticky is launched when the button is let go (or after 4 s), in Momentum Mod too.",
+   "action": "row corrected and note added",
+   "change": "press:fire -> release:fire in 9 blocks (sticky-jump, multi-sticky, sticky-air-pogo, sticky-wall-climb, sticky-prejump, sticky-limit, scottish-resistance, sticky-jumper, momentum-sticky); notes say that a longer hold throws harder there and that this is left out",
+   "demoBefore": 25.096,
+   "demoAfter": 24.998
+  },
+  {
+   "nr": 15,
+   "block": "pogo-tf2",
+   "verdict": "confirmed",
+   "reason": "FireRocket uses the offset 23.5/12/-3 (+8 when crouched) and GetProjectileFireSetup adds it along the view's own axes, not along world up.",
+   "action": "row corrected and note added",
+   "change": "from and prestep now start the rocket on its true line of flight (exact up to 75 degrees steep); aim factor 0.8 -> 0.7; expect [15,32] -> [15.5,28]; note about The Original",
+   "demoBefore": 26.966,
+   "demoAfter": 22.966
+  },
+  {
+   "nr": 16,
+   "block": "wall-climb-rocket-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15; why: 650 -> about 640 u/s per shot; expect [40,52] -> [46.5,58.5] (part of the rise, 44.83 -> 50.11, came from the corrected base); hands unchanged",
+   "demoBefore": 50.108,
+   "demoAfter": 51.453
+  },
+  {
+   "nr": 17,
+   "block": "sync-double-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15; this demo looks 89 degrees down, where the start is still up to 8 u off, said in the note; range kept",
+   "demoBefore": 30.842,
+   "demoAfter": 30.74
+  },
+  {
+   "nr": 18,
+   "block": "sync-triple-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15; note; range and hands kept, because the three hits still come together",
+   "demoBefore": 49.047,
+   "demoAfter": 49.048
+  },
+  {
+   "nr": 19,
+   "block": "edge-shot-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15; expect [9.5,13.5] -> [10.7,14.7]",
+   "demoBefore": 11.498,
+   "demoAfter": 12.714
+  },
+  {
+   "nr": 20,
+   "block": "liberty-launcher-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15, and this launcher has no centerfire attribute in items_game.txt, so it shoots 12 u to the right.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15 with 1540 u/s; note: 12 u to the right, about 4 percent of height; range kept",
+   "demoBefore": 13.675,
+   "demoAfter": 13.671
+  },
+  {
+   "nr": 21,
+   "block": "detonator-jump-tf2",
+   "verdict": "confirmed",
+   "reason": "FireFlare uses the same offsets and the Detonator has no centerfire attribute.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15 with 2000 u/s; note: 12 u to the right, about 3 percent; range kept",
+   "demoBefore": 5.576,
+   "demoAfter": 5.575
+  },
+  {
+   "nr": 22,
+   "block": "scorch-shot-tf2",
+   "verdict": "confirmed",
+   "reason": "FireFlare uses the same offsets and the Scorch Shot has no centerfire attribute.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15 with 2000 u/s; note: 12 u to the right, about 3 percent; range kept",
+   "demoBefore": 3.89,
+   "demoAfter": 3.889
+  },
+  {
+   "nr": 23,
+   "block": "rocket-jump-standing-tf2",
+   "verdict": "confirmed",
+   "reason": "Same start code as nr 15; -3 u and +8 u count along the view's up axis.",
+   "action": "row corrected and note added",
+   "change": "from/prestep as in nr 15 also in rocket-jump-crouched, c-tap, puddle-jump, speedshot and jurf (values under otherBlocks); note about The Original in all of them",
+   "demoBefore": 9,
+   "demoAfter": 9.001
+  },
+  {
+   "nr": 24,
+   "block": "rocket-jump-standing-tf2",
+   "verdict": "confirmed",
+   "reason": "CTFRadiusDamageInfo::ApplyToEntity gives no damage and no push when the line from the blast to the target is blocked.",
+   "action": "row corrected",
+   "change": "walls \"block it\" added to all 27 blast rules of the file; tried with a wall between: push 191 -> 0 u/s",
+   "demoBefore": 9,
+   "demoAfter": 9.001
+  },
+  {
+   "nr": 25,
+   "block": "reflected-rocket-tf2",
+   "verdict": "confirmed",
+   "reason": "Same radius damage code as nr 24.",
+   "action": "row corrected",
+   "change": "walls \"block it\" added; start point as in nr 15",
+   "demoBefore": 23.966,
+   "demoAfter": 23.962
+  },
+  {
+   "nr": 26,
+   "block": "winger-tf2",
+   "verdict": "confirmed",
+   "reason": "The jump speed 289 is multiplied by 1.25 before the half ticks of gravity are taken off, so the jump starts at 349.25 and not 346.25 u/s.",
+   "action": "row corrected",
+   "change": "keep 1.25 -> keep 1.25 and add 3 u/s (1.5 with C held), the gravity part that must not be multiplied; ranges kept, control 3.009 -> 3.036",
+   "demoBefore": 3.696,
+   "demoAfter": 3.73
+  },
+  {
+   "nr": 27,
+   "block": "thermal-thruster-tf2",
+   "verdict": "confirmed",
+   "reason": "CalcRocketForceFromPlayer stores only the ground state at the click, tests the 15 degrees at the launch, turns the aim round for S, and with a downward level aim removes the downward part and rescales to the full 810.",
+   "action": "row corrected and note added",
+   "change": "rule 0 stores [standing]; rule 3 has a flat and an up part with the S key and the 15 degree test at launch; how text names S",
+   "demoBefore": 19.943,
+   "demoAfter": 19.943
+  },
+  {
+   "nr": 28,
+   "block": "thermal-thruster-tf2",
+   "verdict": "confirmed",
+   "reason": "CanFire returns false while TF_COND_ROCKETPACK lasts, and that ends on the ground.",
+   "action": "row corrected",
+   "change": "rule 0: uses 1, refill on land; how text: once until you land",
+   "demoBefore": 19.943,
+   "demoAfter": 19.943
+  },
+  {
+   "nr": 29,
+   "block": "thermal-thruster-tf2",
+   "verdict": "confirmed",
+   "reason": "GetAirSpeedCap halves the 30 u/s limit while TF_COND_ROCKETPACK is on.",
+   "action": "row corrected and note added",
+   "change": "three rules added at the end: a flight state from launch to landing that switches off the usual air steering, and steering with a limit of 15 u/s",
+   "demoBefore": 19.943,
+   "demoAfter": 19.943
+  },
+  {
+   "nr": 30,
+   "block": "airblast-tf2",
+   "verdict": "confirmed",
+   "reason": "TF_COND_AIR_CURRENT is given without a duration and taken away on the ground; it also multiplies the air friction factor by 0.75, so the push is 0.1875 of normal unless you rise faster than 250 u/s.",
+   "action": "row corrected",
+   "change": "air 0.25 taken out of the half-second rule; own state \"air current\" from the hit until landing with 0.25 x 0.75; why text says five times weaker until you land",
+   "demoBefore": -25,
+   "demoAfter": -25
+  },
+  {
+   "nr": 31,
+   "block": "grappling-hook-tf2",
+   "verdict": "confirmed",
+   "reason": "After the hop the code clips the upward speed to GetAirSpeedCap, which is 750 on the hook.",
+   "action": "row corrected and note added",
+   "change": "rule 4: ceiling 750 u/s",
+   "demoBefore": 18.75,
+   "demoAfter": 18.75
+  },
+  {
+   "nr": 32,
+   "block": "market-gardener-tf2",
+   "verdict": "confirmed",
+   "reason": "InAirDueToExplosion asks for not on ground, dry and blast state, and the blast state is cleared only on the ground.",
+   "action": "row corrected and note added",
+   "change": "state cleared on land only; the swing also checks not standing and not in water; note says the bonus comes back when you fly out",
+   "demoBefore": 195,
+   "demoAfter": 195
+  },
+  {
+   "nr": 33,
+   "block": "shield-trimp-tf2",
+   "verdict": "confirmed",
+   "reason": "The meter runs empty over the 1.5 s, is set to 0 at the end, and refills at 8.3 percent per second, so the next charge comes 12.05 s after the end.",
+   "action": "row corrected and note added",
+   "change": "cooldown 12 s from the start -> condition: 100/8.3 s since the end of the last charge (13.6 s from start to start)",
+   "demoBefore": 10.264,
+   "demoAfter": 10.264
+  },
+  {
+   "nr": 34,
+   "block": "charge-air-strafe-tf2",
+   "verdict": "confirmed",
+   "reason": "Same meter code as nr 33.",
+   "action": "row corrected and note added",
+   "change": "cooldown 12 s from the start -> condition: 100/8.3 s since the end of the last charge",
+   "demoBefore": 81.098,
+   "demoAfter": 81.098
+  },
+  {
+   "nr": 35,
+   "block": "parachute-tf2",
+   "verdict": "confirmed",
+   "reason": "tf_parachute_deploy_toggle_allowed is 0 and TF_COND_PARACHUTE_DEPLOYED stays until you are on the ground, so it opens once per flight.",
+   "action": "row corrected and note added",
+   "change": "rule 0: uses 1, refill on land",
+   "demoBefore": 2.5,
+   "demoAfter": 2.5
+  },
+  {
+   "nr": 36,
+   "block": "parachute-diagonal-tf2",
+   "verdict": "confirmed",
+   "reason": "Same parachute code as nr 35.",
+   "action": "row corrected and note added",
+   "change": "rule 0: uses 1, refill on land",
+   "demoBefore": 10.261,
+   "demoAfter": 10.261
+  },
+  {
+   "nr": 37,
+   "block": "sharking-tf2",
+   "verdict": "confirmed",
+   "reason": "FullWalkMove calls StartGravity and FinishGravity only when you are not waist deep.",
+   "action": "row corrected",
+   "change": "two rules added at the end that switch gravity off while waist deep (you now leave the water with 94 instead of 88 u/s); why: one tick of sixteen -> seventeen",
+   "demoBefore": 9.144,
+   "demoAfter": 9.144
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "rocket-jump-crouched-tf2",
+   "change": "finding 23 and 24 rule: start point, free line, note; demo 15.516 -> 15.517, range kept"
+  },
+  {
+   "block": "c-tap-tf2",
+   "change": "finding 23 and 24 rule: start point, free line, note; demo 17.280 -> 17.284, range kept"
+  },
+  {
+   "block": "puddle-jump-tf2",
+   "change": "finding 23 and 24 rule: start point, free line, note; demo 18.634 -> 18.636, range kept"
+  },
+  {
+   "block": "speedshot-tf2",
+   "change": "finding 23 and 24 rule: start point, free line, note; demo 35.142 -> 34.989, control 15.061 -> 14.704, ranges kept"
+  },
+  {
+   "block": "jurf-tf2",
+   "change": "finding 23 and 24 rule; demo 27.473 -> 27.497, control 14.071 -> 14.495, ranges kept. Sentence \"steering is four times weaker ... left out here\" removed from the note, because the corrected base-tf2 now has that rule"
+  },
+  {
+   "block": "sentry-jump-tf2",
+   "change": "badge model, but copies the rocket: start point and free line; demo 18.634 -> 18.636, range kept"
+  },
+  {
+   "block": "mantreads-air-strafe-tf2",
+   "change": "its own copy of the base air rule now has the corrected quarter push while rising at 0 to 250 u/s (tf_gamemovement.cpp CategorizePosition, m_surfaceFriction 0.25); demo 27.477 -> 26.637, expect [26,28.6] -> [25.2,27.8]; note added"
+  },
+  {
+   "block": "blast-air-strafe-tf2",
+   "change": "same quarter push in its copy of the air rule, note added; demo 21.790 unchanged"
+  },
+  {
+   "block": "parachute-tf2, parachute-diagonal-tf2, shield-trimp-tf2, charge-air-strafe-tf2",
+   "change": "same quarter push while rising slowly in their own air steering rules; demo values unchanged"
+  },
+  {
+   "block": "caber-jump-tf2",
+   "change": "only the corrected base (0.2 s to crouch): 8.290 -> 3.983 with the old hands, 8.290 again with C held 0.21 s; range kept; how text now says to wait 0.2 s"
+  },
+  {
+   "block": "airblast-tf2",
+   "change": "After a remark of the agent: without footing you slide on the floor with a tenth of the friction and the push of the legs, and any push away from the floor lifts you off; before, the floor never counted. Demo unchanged at -25."
+  },
+  {
+   "block": "hop-cap-tf2",
+   "change": "Only when you do not crouch, because then no jump follows (CheckJumpButton in tf_gamemovement.cpp)."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [
+  {
+   "block": "pogo-tf2",
+   "what": "the view tilts forward a little less: 0.7 instead of 0.8 x speed / rocket speed"
+  },
+  {
+   "block": "multi-sticky-tf2",
+   "what": "clicking phase 1.29 -> 1.59 s, so that the third click is let go; total 2.4 -> 2.7 s"
+  },
+  {
+   "block": "sticky-jumper-tf2",
+   "what": "clicking phase 0.66 -> 0.96 s, same reason; total 2.4 -> 2.7 s"
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "what": "clicking phase 1.92 -> 2.22 s, same reason; total 3 -> 3.3 s"
+  },
+  {
+   "block": "sticky-limit-tf2",
+   "what": "clicking phase 5.07 -> 5.37 s, so that the ninth click is let go; total 6.4 -> 6.7 s"
+  },
+  {
+   "block": "sticky-charge-tf2",
+   "what": "starts 45 m high (was 37) and flies forward at 160 u/s (was 0), holds fire 1.2 s (was 1 s): the sticky flies 200 u/s forward, so you must too, and only above 900 u/s of fall does a normal sticky stay behind"
+  },
+  {
+   "block": "sticky-air-pogo-tf2",
+   "what": "waits 0.18 s after the first blast before the second shot, aims at 84 instead of 89.9 degrees, waits 0.81 instead of 0.795 s; ends at 1.965 s"
+  },
+  {
+   "block": "sticky-wall-climb-tf2",
+   "what": "looks down one moment longer (the first sticky leaves on release), aims at 74 instead of 87 degrees, waits 0.42 instead of 0.21 s before the jump and 0.33 instead of 0.54 s before the last press; ends at 2.55 s"
+  },
+  {
+   "block": "caber-jump-tf2",
+   "what": "holds C 0.21 s instead of 0.1 s before the hit; total 1.2 -> 1.3 s"
+  }
+ ],
+ "elsewhere": [
+  "data/solutions/course-sticky.json: the stored run of the level course-sticky no longer finishes (tests/levels.test.ts -t course-sticky fails: expected 13.215 s, got none). The changed sticky-jump-tf2 (leaves on release, flies 200 u/s forward) and the changed base-tf2 can both be the reason; I did not separate them. It needs a new run of npm run solve. The other stored runs with TF2 blocks (course-rocket, course-mixed, puzzle-blast, puzzle-up-and-along) were not checked.",
+  "data/tricks/essentials.json rocket-jump-tf2 and data/tricks/more-tricks.json cow-mangler-charged-tf2 use the simpler corrected start point (right height, up to 8 u off along the ground). tf2.json now also has the part along the ground, by starting further along the same line of flight. Straight down there is no real difference; whoever owns those files may copy the two formulas from rocket-jump-standing-tf2 (from, prestep).",
+  "docs/catalogue.md is generated from data/tricks and repeats the plain text of scottish-resistance-tf2, which changed: run npm run docs."
+ ],
+ "stillWrong": [
+  "All stickies start 8 u, and usual rockets and flares 12 u, to the right of the view in the game. No slider can say it; it is in the notes. Measured with a separate script that moves the start point: rockets lose 4 to 8 percent of height looking down, flares 3, stickies 1 to 5; pogo drops to about 8 m/s if you do not correct the aim.",
+  "Steeper than 75 degrees the start of rockets and flares is up to 8 u off along the ground (sync-double falls from 30.7 to about 29.1 with the exact start). When looking up, stickies start up to 10 u too far back (sticky-wall-climb 45.7 against about 42.0, air pogo 32.2 against 33.0). Both are in the notes.",
+  "In the game a rocket turns to the point under the crosshair if that is more than 200 u away; here it flies parallel to the view, up to 8 u beside it. This is not in the notes. sync-triple-tf2 reacts most: about 43.9 instead of 49.0 when the rocket is turned to a point 2000 u away.",
+  "The nine sticky blocks do not throw harder when you hold the button; only Charged sticky shot and Quickiebomb do.",
+  "airblast-tf2, not in the findings: during the half second without footing the rule says standing never, so its friction factor 0.1 never acts. In the game you slide on the ground with a tenth of the friction. I left it alone.",
+  "winger-tf2: the rival that sets add to 1 u/s used to raise the speed by 1 and now lowers it by 2. The slider still exists and the idea (needs exactly this strength) is the same, so I did not touch it."
+ ],
+ "summary": "All 37 findings were checked in the published code and all 37 are confirmed; every one is corrected in data/tricks/tf2.json, together with the other blocks that copy the same rules. All 47 demos and controls of the file fall into their ranges, and the form check for every tf2 block passes (99 tests). Nothing was committed and no other project file was edited.\n\nTwo corrections go further than the audit proposed. For stickies looking down, and for rockets and flares up to 75 degrees steep, the existing sliders can also express the start point along the ground, so only the offset to the right (and the steep cases) had to go into notes. I compared this with a separate script that places each projectile where the published code does, without the offset to the right: the sticky demos that look down agree to within 0.001, and the wall climb with rockets to 0.01.\n\nNine demos needed new hands because stickies now leave on release and fly forward, because rockets start elsewhere, or because crouching takes 0.2 s in the corrected base. The values that moved most are sticky air pogo 37.8 to 32.2, charged sticky -13.4 to -17.8, and rocket pogo 27.0 to 23.0. Causes, rivals and what the controls set are unchanged; only expected ranges moved.\n\nTo do elsewhere: the stored run of the level course-sticky no longer finishes and must be solved again."
+}

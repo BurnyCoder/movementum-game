@@ -1,0 +1,400 @@
+{
+ "family": "platform-2d",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "lying-flight-soldat",
+   "verdict": "confirmed",
+   "reason": "Parts.pas multiplies the velocity by EDamping 0.99 after every move, so flat flight settles at 5 pixels per tick; the 11 is only a safety limit.",
+   "action": "row corrected and note added",
+   "change": "no air loss -> pull 'air damping' takes 1 % of the speed per tick; plain, why and note now say 5 pixels per tick; expect [13.9,14.6] -> [10.4,11]",
+   "demoBefore": 14.4,
+   "demoAfter": 10.794
+  },
+  {
+   "nr": 2,
+   "block": "arm-pumping",
+   "verdict": "confirmed",
+   "reason": "Bank 91 looks up a new pose on press and on release, and every change of pose runs the one-pixel move.",
+   "action": "row corrected and note added",
+   "change": "only press, cooldown 1.5 t -> press and release, cooldown 0.5 t (one change per frame); goal zone moved from x 10.015 to 10.72, which the old rule no longer reaches (0) and the new one does (1)",
+   "demoBefore": 1,
+   "demoAfter": 1
+  },
+  {
+   "nr": 3,
+   "block": "wolf-slope-jump",
+   "verdict": "confirmed",
+   "reason": "wolfForm.c gives the strong jump only for the 45 degree slope flags and only in the running state.",
+   "action": "row corrected and note added",
+   "change": "any slope -> only climb above 0.6 (45 degrees) and running speed; demo ramp 20 -> 45 degrees; plain, how and note adjusted; range kept",
+   "demoBefore": 14.708,
+   "demoAfter": 14.688
+  },
+  {
+   "nr": 4,
+   "block": "red-lines-line-rider",
+   "verdict": "confirmed",
+   "reason": "In lr-core the 0.1 is added per touching point and per collision pass; running lr-core gave about 0.17 per frame for one line, and a stack only adds up when the lowest line is drawn last.",
+   "action": "note or text corrected",
+   "change": "'a hundred times as fast' -> 'far more'; note says it is one point tested once per frame, and that lines must be drawn from the top down",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 5,
+   "block": "backflip-soldat",
+   "verdict": "confirmed",
+   "reason": "The same EDamping 0.99 acts on every player in the air.",
+   "action": "row corrected and note added",
+   "change": "no air loss -> the same 'air damping' rule; the loss is taken only once if both Soldat blocks are on; demo values are those of nr 5 and 6 together",
+   "demoBefore": 17.36,
+   "demoAfter": 16.311
+  },
+  {
+   "nr": 6,
+   "block": "backflip-soldat",
+   "verdict": "confirmed",
+   "reason": "Control.pas multiplies the sideways speed by 0.8 in each of frames 2 to 7 of the flip, and the new animation ends the pushes of the side jump.",
+   "action": "row corrected and note added",
+   "change": "sideways speed kept -> times 0.8 for six ticks, and the unused rest of the jump push is cancelled; plain, how, why and note adjusted; expect [16.6,17.8] -> [15.6,16.7]; values together with nr 5",
+   "demoBefore": 17.36,
+   "demoAfter": 16.311
+  },
+  {
+   "nr": 7,
+   "block": "shinespark",
+   "verdict": "confirmed",
+   "reason": "Bank 90 gives the vertical spark an acceleration of 7 and caps the movement at 14 pixels per frame, while the sideways one starts at 8 and grows by 0.109 up to 15.",
+   "action": "row corrected",
+   "change": "straight up like sideways (8, slowly to 15) -> 7.109 in the first frame, 14 from the second; the demo flies sideways",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 8,
+   "block": "shinespark",
+   "verdict": "confirmed",
+   "reason": "The 30 frames are only the longest wait; the pose table starts the flight as soon as a direction and jump are held.",
+   "action": "row corrected",
+   "change": "always 30 frames of waiting -> at once with direction and jump held (also when the direction comes later), otherwise after 30 frames; flight still 70 frames; how adjusted",
+   "demoBefore": 38.7,
+   "demoAfter": 38.7
+  },
+  {
+   "nr": 9,
+   "block": "shinespark",
+   "verdict": "confirmed",
+   "reason": "The boost counter is cleared only when you slow down, stop, turn round or hit something, not when the run key is released.",
+   "action": "row corrected and note added",
+   "change": "letting go of Shift emptied the charge -> it only pauses; stopping, turning round or a wall empties it",
+   "demoBefore": 38.7,
+   "demoAfter": 38.7
+  },
+  {
+   "nr": 10,
+   "block": "short-charge",
+   "verdict": "confirmed",
+   "reason": "In $90:852C a missed check repeats the current stage and does not clear the counter.",
+   "action": "row corrected and note added",
+   "change": "a missed tap set the charge to 0 -> it goes back to the start of that stage; note says the repeat always takes 25 frames in the game",
+   "demoBefore": 1,
+   "demoAfter": 1
+  },
+  {
+   "nr": 11,
+   "block": "base-super-metroid",
+   "verdict": "confirmed",
+   "reason": "The table at $90:9F55 has 0.1875 for running and 0.75 for jumping and falling, and the values the note called guessed are in the code; the side remark that you stop at once in the air holds only for jumps without a spin.",
+   "action": "row corrected and note added",
+   "change": "baseBelow 0.1875 everywhere -> 0.1875 on the ground, 0.75 in the air; sentence about guessed values removed, sentence about jumps without a spin added",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 12,
+   "block": "mockball",
+   "verdict": "confirmed",
+   "reason": "The ball row of the same table has an acceleration of 0.75.",
+   "action": "row corrected",
+   "change": "baseBelow 0.1875 -> 0.75 pixels per frame squared; the demo value stays",
+   "demoBefore": 13.545,
+   "demoAfter": 13.545
+  },
+  {
+   "nr": 13,
+   "block": "speed-booster-super-metroid",
+   "verdict": "confirmed",
+   "reason": "The code halves the whole number with LSR, so 7 becomes 3, and then adds the fraction.",
+   "action": "row corrected",
+   "change": "jump bonus floor(x)/2 -> floor(floor(x)/2); highest jump speed measured 21.33 -> 20.04 m/s; the demo does not jump",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 14,
+   "block": "dash",
+   "verdict": "confirmed",
+   "reason": "Player.cs sets the speed to the dash direction times 160 at the end of a level or upward dash, whatever it was before.",
+   "action": "row corrected",
+   "change": "speed times 160/240, at most 160 -> set to 160 times the direction (113 on a diagonal); from 400 units a diagonal dash now leaves 10.4 m/s one tick later, not 15.1",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 15,
+   "block": "ultra-celeste",
+   "verdict": "confirmed",
+   "reason": "The dash start contains the same times 1.2 for a down-diagonal dash that begins on the ground.",
+   "action": "row corrected and note added",
+   "change": "bonus only on landing -> also at once for a dash that starts on the ground (30.5 -> 36.6 m/s in my test); one sentence in the note",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 16,
+   "block": "wallbounce-celeste",
+   "verdict": "partly",
+   "reason": "The code allows the jump for 0.3 seconds from the start of the dash; our row asked for a running dash, but its 'late' slider already forgave a little.",
+   "action": "row corrected",
+   "change": "only while the dash runs, late 0.16 -> up to 0.3 s after the dash began; how adjusted; a jump 0.27 s after the start now works",
+   "demoBefore": 7.726,
+   "demoAfter": 7.726
+  },
+  {
+   "nr": 17,
+   "block": "corner-boost-celeste",
+   "verdict": "confirmed",
+   "reason": "The kept speed is cleared as soon as you move away from the wall, and the wall may only be 3 pixels away.",
+   "action": "row corrected and note added",
+   "change": "kept speed stayed -> cleared when you move away from the wall; note: the wall may be about seven pixels away here, three in the game (no slider for that reach)",
+   "demoBefore": 24.533,
+   "demoAfter": 24.533
+  },
+  {
+   "nr": 18,
+   "block": "demodash-celeste",
+   "verdict": "confirmed",
+   "reason": "The game remembers the speed before the dash and gives it back if it was faster in the same direction.",
+   "action": "row corrected",
+   "change": "the short stop deleted your speed (38 -> 24 m/s in my test) -> the speed is remembered and given back (38 stays 38)",
+   "demoBefore": 1,
+   "demoAfter": 1
+  },
+  {
+   "nr": 19,
+   "block": "base-celeste",
+   "verdict": "confirmed",
+   "reason": "A ceiling ends the held jump only after its first 0.05 seconds.",
+   "action": "row corrected",
+   "change": "any ceiling touch ended the held jump -> only from 0.05 s after the jump; brushing an edge: height 0.05 -> 2.37 m",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 20,
+   "block": "base-celeste",
+   "verdict": "confirmed",
+   "reason": "The ducking friction of 500 and the loss of steering apply only when you duck on the ground.",
+   "action": "row corrected",
+   "change": "ducking also blocked steering in the air (0 m/s) -> only on the ground (9 m/s in the air)",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 21,
+   "block": "base-sonic-2",
+   "verdict": "confirmed",
+   "reason": "AnglePos follows the ground only down to the speed in whole pixels plus 4, at most 14.",
+   "action": "row corrected",
+   "change": "snapDown 14 w -> min(floor(speed) + 4, 14) w; the sentence 'Not checked again' about the jump cut removed, since the code confirms it",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 22,
+   "block": "roll-sonic-2",
+   "verdict": "confirmed",
+   "reason": "Sonic_RollSpeed ends the roll only when the speed is exactly zero.",
+   "action": "row corrected",
+   "change": "roll ends below 0.5 pixels per frame -> only at a standstill",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 23,
+   "block": "roll-sonic-2",
+   "verdict": "confirmed",
+   "reason": "The code starts no roll while left or right is held, and the opposite key brakes the ball by 0.125 per frame.",
+   "action": "row corrected",
+   "change": "roll also with a side key held, no brake -> only without a side key, and the opposite key brakes; how adjusted",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 24,
+   "block": "spindash-sonic-2",
+   "verdict": "confirmed",
+   "reason": "After the release the game goes into the normal roll with its slopes, friction, limit and brake; the two points the note called unchecked are right.",
+   "action": "row corrected and note added",
+   "change": "own short ball state of 1.5 s with halved friction -> the full roll rules until you stop or land, the same with and without the rolling block; note adjusted",
+   "demoBefore": 30.987,
+   "demoAfter": 30.987
+  },
+  {
+   "nr": 25,
+   "block": "drop-dash-sonic-mania",
+   "verdict": "confirmed",
+   "reason": "Player.c counts from 2 up to 22, which is 20 frames after the press, and 8 plus a quarter equals your own speed at 10.7.",
+   "action": "row corrected and note added",
+   "change": "22 -> 20 frames; note 'faster than 12' -> 'faster than 10.7 loses speed'; also says that the game rolls on after the landing",
+   "demoBefore": 25.65,
+   "demoAfter": 25.65
+  },
+  {
+   "nr": 26,
+   "block": "base-smb1",
+   "verdict": "confirmed",
+   "reason": "FrictionData has 0.0557, 0.0371 and 0.0508, chosen by whether you were running.",
+   "action": "row corrected",
+   "change": "standing still always 0.0557 -> 0.0508 after running, 0.0371 after walking",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 27,
+   "block": "base-smb1",
+   "verdict": "confirmed",
+   "reason": "Once the run timer is over, the speed is cut to the walking maximum of 1.5 in one step.",
+   "action": "row corrected and note added",
+   "change": "slow braking by 0.0557 -> down to walking speed at once; the note says that the 10 frames before that are still left out",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 28,
+   "block": "base-smb1",
+   "verdict": "confirmed",
+   "reason": "In the air and when turning round, the acceleration comes from your speed and from whether you ran, not from the run key.",
+   "action": "row corrected and note added",
+   "change": "0.0557 or 0.0371 by the run key -> the values of the table for ground, air and turning; two 'not checked again' points removed because the code confirms them",
+   "demoBefore": 8.438,
+   "demoAfter": 8.438
+  },
+  {
+   "nr": 29,
+   "block": "backwards-takeoff-smb1",
+   "verdict": "confirmed",
+   "reason": "The code compares where you look with where you move, takes the strength from the speed, and changes the look only on the ground before the jump.",
+   "action": "row corrected",
+   "change": "key against facing, strength by run key -> motion against facing, strength by speed; how: left first, Space right after it",
+   "demoBefore": 5.063,
+   "demoAfter": 5.008
+  },
+  {
+   "nr": 30,
+   "block": "wall-ejection-smb1",
+   "verdict": "confirmed",
+   "reason": "ImpedePlayerMove skips the push only when you already move to the right.",
+   "action": "row corrected",
+   "change": "speed along any key switched it off, and holding right from a standstill never worked -> only motion to the right does; holding right now walks through",
+   "demoBefore": 1,
+   "demoAfter": 1
+  },
+  {
+   "nr": 31,
+   "block": "p-meter-smb3",
+   "verdict": "confirmed",
+   "reason": "The seventh step comes after 49 frames, and the speed grows by $E0/256/16 = 0.0547 per frame.",
+   "action": "row corrected",
+   "change": "from 6.9 steps (55 frames), 0.0557 -> from the seventh step (49 frames), 0.0547; plain 'a second' -> 'almost a second'; the final speed is the same",
+   "demoBefore": 11.813,
+   "demoAfter": 11.813
+  },
+  {
+   "nr": 32,
+   "block": "p-meter-smb3",
+   "verdict": "confirmed",
+   "reason": "A jump with a full meter sets Player_FlyTime to $80, which holds the meter for 256 frames; without a full meter it empties in the air.",
+   "action": "row corrected and note added",
+   "change": "a full meter emptied in the air -> it stays full for 256 frames after a jump, then it is empty; plain and note adjusted",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 33,
+   "block": "hook-teeworlds",
+   "verdict": "confirmed",
+   "reason": "In gamecore.cpp the time limit of the hook applies only to hooked players, not to walls and ceilings.",
+   "action": "row corrected",
+   "change": "pull ends after 1.25 s -> it lasts as long as you hold on; plain adjusted",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 34,
+   "block": "hook-teeworlds",
+   "verdict": "confirmed",
+   "reason": "The code pulls only from more than 46 pixels away, with factor 0.95 or 0.75 sideways and 0.3 downwards; the length of 380 is in tuning.h.",
+   "action": "row corrected and note added",
+   "change": "pull at any distance -> only beyond 46 pixels; note names 95 %, 75 % and 30 % as left out and the length as confirmed",
+   "demoBefore": 47.328,
+   "demoAfter": 47.328
+  },
+  {
+   "nr": 35,
+   "block": "wolf-run-left",
+   "verdict": "confirmed",
+   "reason": "wolfForm.c has a second branch for the relic Power of Wolf with slow acceleration to 9 on both sides.",
+   "action": "note or text corrected",
+   "change": "note added: this is without the relic Power of Wolf; with it both sides speed up slowly, to 9 pixels per frame",
+   "demoBefore": null,
+   "demoAfter": null
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "dash, hyper-celeste, ultra-celeste, wallbounce-celeste, demodash-celeste, airdash-dustforce, ceiling-boost-dustforce, dash-hollow-knight",
+   "change": "The how texts named Shift for the dash, but src/game/input.ts has E there. Now they say E. Text only (side remark of the audit)."
+  },
+  {
+   "block": "arm-pumping, cape-pull-up-smw, hammer-fly-teeworlds, backflip-soldat, roll-chain-donkey-kong",
+   "change": "The how texts named E for the use key, but src/game/input.ts has F there. Now they say F. Text only (side remark of the audit)."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [
+  {
+   "block": "backwards-takeoff-smb1",
+   "what": "One frame of holding left alone was added before left and Space, because the game turns the player only on the ground and one frame before the jump. Step lengths 0.0167 -> 0.016 s so that each is exactly one frame."
+  },
+  {
+   "block": "wolf-slope-jump",
+   "what": "New ramp of 45 degrees instead of 20, on base-super-metroid instead of the house base, which lifts off such a steep ramp; so the hands hold right instead of forward. Timing and expected range are unchanged."
+  },
+  {
+   "block": "arm-pumping",
+   "what": "The hands are the same; only the goal zone was moved from x 10.015 to 10.72, so that the demo tells one pixel per tap from two."
+  }
+ ],
+ "elsewhere": [
+  "data/solutions/course-hills.json: the stored run no longer reaches the goal (tests/levels.test.ts fails for course-hills). The cause is the corrected roll-sonic-2 and spindash-sonic-2 together: with both old rows put back it finishes in 21.517 s again. It has to be solved again, and medals or times made from it have to be renewed.",
+  "data/solutions/puzzle-wall.json also fails in tests/levels.test.ts, but not because of this file: its run uses only 'base' and 'wall-climb-celeste', which are in base.json and modern-first-person.json.",
+  "data/solutions/course-dash.json still gives the same run (checked).",
+  "docs/catalogue.md still has the old plain texts of p-meter-smb3, red-lines-line-rider, hook-teeworlds, backflip-soldat, lying-flight-soldat and wolf-slope-jump, and old form lists for demodash-celeste (now also memory), spindash-sonic-2 (now also pull) and backflip-soldat (now also pull). tests/tools.test.ts compares it with the data, so it needs 'npm run docs'.",
+  "Counts of forms, and any experiment numbers computed with the old rows, are out of date for the changed blocks. I did not open results/, reports/ or experiments/.",
+  "data/tricks/more-tricks.json stands on several of my bases: all 44 demos are still in range."
+ ],
+ "stillWrong": [
+  "wolf-slope-jump: the first rival ('Maybe the slope must be steep') now states something that is true in the game. It still does not explain the bonus, and I left it as a prediction, but a reader could find it confusing. Which way counts as uphill is still only read from the code.",
+  "red-lines-line-rider: still one point tested once per frame; the real rider has ten points and six passes (said in the note).",
+  "hook-teeworlds: the weaker pull sideways (95 % or 75 %) and downwards (30 %) is left out (said in the note).",
+  "corner-boost-celeste: the wall may be about seven pixels away instead of three, because the ledge reading has a fixed reach (said in the note).",
+  "wallbounce-celeste: you must have touched the wall within the last 0.3 s instead of being within a few pixels of it, so a jump shortly after drifting away from the wall also counts.",
+  "base-smb1: the 10 frames in which running speed survives without the run key are still left out (said in the note).",
+  "base-super-metroid: every jump is a spin jump; the slower jump without a spin is left out (said in the note). shinespark: diagonal flight is left out (said in the note).",
+  "drop-dash-sonic-mania: you run on after the landing instead of rolling, and landing against your facing always gives 8 (said in the note).",
+  "backflip-soldat: the flip needs neither the jets nor the opposite key, and pushes on without the jump key (said in the note). The Soldat animation files were not read, so the height in the real game is not confirmed."
+ ],
+ "summary": "I checked all 35 findings against the published code: 34 are confirmed and one (nr 16) is partly right, because our row already forgave a little lateness. I corrected 33 of them in the rules in data/tricks/platform-2d.json; nr 4 and nr 35 needed only text changes. No badge, source link, cause, rival or control was changed, and new rules stand at the end of each list so that the rule numbers stay the same.\n\nDemo values that moved:\n- lying-flight-soldat: 14.400 -> 10.794\n- backflip-soldat: 17.360 -> 16.311\n- backwards-takeoff-smb1: 5.063 -> 5.008\n- wolf-slope-jump: 14.708 -> 14.688, now on a 45 degree ramp\n\nOnly the two Soldat blocks needed a new expected range. The arm-pumping demo got a goal zone further away, so that it tells one pixel per tap from two. Most other corrections do not show in the demos, so I tested many of them in small extra situations; a few, such as the shorter ground following in base-sonic-2, are covered only by the demos.\n\nChecks at the end: all 56 demos and controls of platform-2d are in range, all 44 of more-tricks too, and the form check passes for the changed blocks. I did not run the full tests. No demo changed because of the corrected base.json.\n\nOne follow-up is needed: the stored run of course-hills no longer reaches the goal with the corrected Sonic roll and spindash and must be solved again. docs/catalogue.md must also be regenerated.\n\nI also corrected the key names in 13 how texts (E for the dash, F for the use key), which the audit had only mentioned in passing."
+}

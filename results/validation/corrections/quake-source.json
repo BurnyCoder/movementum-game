@@ -1,0 +1,484 @@
+{
+ "family": "quake-source",
+ "summary": "All 43 findings confirmed against the cited code.",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "hop-cap",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "limit 104.5/352/209 -> 209/352/285 u/s (crouched/sprinting/else)",
+   "demoBefore": 8.8,
+   "demoAfter": 8.8
+  },
+  {
+   "nr": 2,
+   "block": "hop-cap",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note: the cap as it was meant; the code cuts along the view, in single player only",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 3,
+   "block": "back-hop",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "limit 104.5/352/209 -> 209/352/285 u/s",
+   "demoBefore": 87.5,
+   "demoAfter": 60.725
+  },
+  {
+   "nr": 4,
+   "block": "back-hop",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected and note added",
+   "change": "top speed per axis instead of in all",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 5,
+   "block": "air-strafe",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "100 kept; the note says that it is a server setting and that the published games use 10",
+   "demoBefore": 14.107,
+   "demoAfter": 14.107
+  },
+  {
+   "nr": 6,
+   "block": "bhop",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "100 kept; same note",
+   "demoBefore": 24.269,
+   "demoAfter": 24.269
+  },
+  {
+   "nr": 7,
+   "block": "bhop",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "source and games corrected; the first Quake pays one step of friction per hop",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 8,
+   "block": "rocket-jump-tf2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected and note added",
+   "change": "muzzle height along the axes of the view; note on the 12 u to the right",
+   "demoBefore": 15.724,
+   "demoAfter": 14.379
+  },
+  {
+   "nr": 9,
+   "block": "base-tf2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "crouch speed only on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 10,
+   "block": "base-tf2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "no jump while crouched; crouching takes 0.2 s on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 11,
+   "block": "base-tf2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on the speed cut of a jump",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 12,
+   "block": "base-tf2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "ground cap after the push of the legs; backwards 216 u/s",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 13,
+   "block": "base-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "crouch speed only on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 14,
+   "block": "base-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected and note added",
+   "change": "a quarter of the air push while rising at 0 to 140 u/s; note on the jump bonus",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 15,
+   "block": "base-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "crouching takes 0.4 s on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 16,
+   "block": "base-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "crouching takes 0.4 s on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 17,
+   "block": "base-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on friction at an edge",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 18,
+   "block": "base-quake",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on friction at an edge",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 19,
+   "block": "base-quake",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "the jump key must still be held",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 20,
+   "block": "bhop-quake",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "the jump key must still be held; note corrected",
+   "demoBefore": 14.402,
+   "demoAfter": 14.402
+  },
+  {
+   "nr": 21,
+   "block": "bhop-quakeworld",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "the jump key must still be held",
+   "demoBefore": 19.698,
+   "demoAfter": 19.698
+  },
+  {
+   "nr": 22,
+   "block": "base-quake-3",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "the jump key must still be held",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 23,
+   "block": "base-quake-3",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "crouch limit only on the ground; a held jump key no longer slows you there",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 24,
+   "block": "base-quake-3",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on rounding",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 25,
+   "block": "base-quake-3",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on steps in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 26,
+   "block": "base-quake-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on steps in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 27,
+   "block": "base-quake-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "you stand up again in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 28,
+   "block": "sprint-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "sprint cannot start below 10 points",
+   "demoBefore": 4.75,
+   "demoAfter": 4.75
+  },
+  {
+   "nr": 29,
+   "block": "sprint-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected and note added",
+   "change": "no drain while standing still; 1.25 points on release",
+   "demoBefore": 4.75,
+   "demoAfter": 4.75
+  },
+  {
+   "nr": 30,
+   "block": "ladder-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "game corrected to Half-Life; note on Half-Life 2",
+   "demoBefore": 9.659,
+   "demoAfter": 9.659
+  },
+  {
+   "nr": 31,
+   "block": "ladder-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on walking away from the ladder",
+   "demoBefore": 9.659,
+   "demoAfter": 9.659
+  },
+  {
+   "nr": 32,
+   "block": "swim-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "game and links corrected to Half-Life",
+   "demoBefore": 3.2,
+   "demoAfter": 3.2
+  },
+  {
+   "nr": 33,
+   "block": "swim-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "swimming starts when the waist is in the water",
+   "demoBefore": 3.2,
+   "demoAfter": 3.2
+  },
+  {
+   "nr": 34,
+   "block": "climb-out-of-water",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note corrected",
+   "demoBefore": 0.602,
+   "demoAfter": 0.602
+  },
+  {
+   "nr": 35,
+   "block": "crouch-jump-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "note or text corrected",
+   "change": "note on the legs that come up by themselves",
+   "demoBefore": 1.302,
+   "demoAfter": 1.302
+  },
+  {
+   "nr": 36,
+   "block": "hop-cap-half-life",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "row corrected",
+   "change": "no early press",
+   "demoBefore": 8.84,
+   "demoAfter": 8.84
+  },
+  {
+   "nr": 37,
+   "block": "hop-cap",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older published version",
+   "demoBefore": 8.8,
+   "demoAfter": 8.8
+  },
+  {
+   "nr": 38,
+   "block": "back-hop",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older published version",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 39,
+   "block": "back-hop-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older version; single player only",
+   "demoBefore": 62.425,
+   "demoAfter": 62.425
+  },
+  {
+   "nr": 40,
+   "block": "forward-hop-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older version; single player only",
+   "demoBefore": 32.163,
+   "demoAfter": 32.163
+  },
+  {
+   "nr": 41,
+   "block": "side-hop-half-life-2",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older version; single player only",
+   "demoBefore": 13.287,
+   "demoAfter": 13.287
+  },
+  {
+   "nr": 42,
+   "block": "backwards-circle-jump",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "link to the older version; single player only",
+   "demoBefore": 17.45,
+   "demoAfter": 17.45
+  },
+  {
+   "nr": 43,
+   "block": "ramp-bug-fix",
+   "verdict": "confirmed",
+   "reason": "The second agent read the cited code and agreed.",
+   "action": "source link corrected",
+   "change": "game corrected to Momentum Mod; note",
+   "demoBefore": 15.095,
+   "demoAfter": 15.095
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "base-css",
+   "change": "crouching takes 0.4 s, crouch speed only on the ground, a quarter of the air push while rising at 0 to 140 u/s"
+  },
+  {
+   "block": "base-portal",
+   "change": "crouching takes 0.4 s, crouch speed only on the ground, a quarter of the air push while rising at 0 to 140 u/s"
+  },
+  {
+   "block": "base-half-life-source",
+   "change": "crouching takes 0.4 s, crouch speed only on the ground, a quarter of the air push while rising at 0 to 140 u/s"
+  },
+  {
+   "block": "base-portal-2",
+   "change": "crouching takes 0.4 s, crouch speed only on the ground, a quarter of the air push while rising at 0 to 140 u/s"
+  },
+  {
+   "block": "jump-half-life-2",
+   "change": "a jump with the crouch key held replaces the upward speed even before the body is small"
+  },
+  {
+   "block": "bhop-half-life-2",
+   "change": "a jump with the crouch key held replaces the upward speed even before the body is small"
+  },
+  {
+   "block": "bhop-portal",
+   "change": "a jump with the crouch key held replaces the upward speed even before the body is small"
+  },
+  {
+   "block": "hop-cap-css",
+   "change": "no early press"
+  },
+  {
+   "block": "base-quake-3",
+   "change": "The lift-off speed of 10 u/s counts only while you move up, as in the corrected rows of quake3-climb.json."
+  },
+  {
+   "block": "rocket-jump-tf2",
+   "change": "The start of the rocket along the ground follows the same formula as in the other rows of tf2.json, and walls block the blast. Demo unchanged at 14.379."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [],
+ "elsewhere": [],
+ "stillWrong": [
+  "Standing up takes 0.2 s on the ground in Half-Life 2 but no time here; the note says so."
+ ]
+}
