@@ -87,6 +87,12 @@ function tell(c: Ctx, name: string): void {
   if (own) { aside = c.b.v; c.b.v = moving; }
 }
 
+/** Keep your speed below the largest one allowed, and remember what reached it first, to show it to you. */
+export function limitSpeed(c: Ctx, source: string): void {
+  const speed = len(c.b.v);
+  if (speed > SPEED_LIMIT) { c.b.v = mul(c.b.v, SPEED_LIMIT / speed); c.w.runaway ??= source; }
+}
+
 /** Change speed at a contact according to the Hit response settings. */
 function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): void {
   const b = c.b, old = b.v, rel = sub(b.v, solid.velocity), into = -dot(rel, n);
@@ -99,8 +105,9 @@ function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): v
       v = mix(v, stretched, S.n.givenBack! * (1 - S.n.oldWay!));
       owed = Math.max(owed, S.n.givenBack! * S.n.oldWay!);
     }
-    if (len(v) > SPEED_LIMIT) { v = mul(unit(v), SPEED_LIMIT); c.w.runaway ??= '#contact'; } // many contacts in one step may each make you faster
     b.v = v;
+    limitSpeed(c, '#contact'); // many contacts in one step may each make you faster
+    v = b.v;
     b.impact = into; b.lost = Math.max(0, len(old) - len(v));
     if (dot(b.carry, n) < 0) b.carry = mad(b.carry, n, -dot(b.carry, n));
     if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(v) - len(old);
@@ -140,7 +147,7 @@ export function moveBody(c: Ctx, runSubstep: () => void): void {
     const old = b.v; owed = 0;
     if (still && len(b.carry) > 0) { aside = b.v; b.v = ZERO; slide(c, whole / steps, whole, steep); b.v = aside; aside = null; owed = 0; }
     slide(c, own / steps, own, steep);
-    if (owed > 0) { const s = len(b.v); b.v = mix(b.v, old, owed); if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(b.v) - s; }
+    if (owed > 0) { const s = len(b.v); b.v = mix(b.v, old, owed); limitSpeed(c, '#contact'); if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(b.v) - s; }
   }
   c.dt = whole;
   const real = mul(sub(b.p, start), 1 / whole), S = settings(c, 'hit', 'any');

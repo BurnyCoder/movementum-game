@@ -135,6 +135,7 @@ export function watch(r: Replay): boolean {
 }
 /** Change the stack; the running world continues with the new rules. In a puzzle the attempt starts again. False when the change was refused; the reason is then on screen. */
 export function setStack(picks: Chosen[]): boolean {
+  if (game.rerun) { say('A recording keeps the tricks it was made with, so press R to stop watching.'); return false; }
   if (mode.value === 'puzzle' && puzzleOf(level.value)) { const no = refuse(level.value!, picks, nameOf); if (no) { say(no); return false; } chosen.value = picks; restart(); return true; }
   game.session?.restack(picks, body.value);
   if (game.session?.error) { warn(game.session.error); return false; }

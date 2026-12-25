@@ -269,6 +269,13 @@ describe('running time backwards', () => {
     const replay = st.game.session!.replay();
     for (const code of SAVED) { expect(await same(replay, 60, async () => { await hold(code); expect(st.message.value).toMatch(/only while you play yourself.*R/); }), code).toBe(true); }
   });
+  it('keeps the tricks a recording was made with, and says so', async () => {
+    await enter(); down('KeyW'); await frames(150); up('KeyW'); const replay = st.game.session!.replay();
+    const pin = (): void => { st.wheel.value = { id: st.chosen.value[0]!.id, path: 'strength', lo: 0, hi: 3, label: 'Strength' }; }; // forgotten whenever a recording starts
+    const ways: (() => unknown)[] = [() => { pin(); return tap('Minus'); }, () => st.addBlock('dash'), () => st.removeBlock(st.chosen.value[0]!.id)];
+    for (const change of ways) expect(await same(replay, 60, async () => { await change(); expect(st.message.value).toMatch(/keeps the tricks.*R/); })).toBe(true);
+    st.addBlock('dash'); expect(st.chosen.value.some((c) => c.id === 'dash')).toBe(true); // over: now you can change them again
+  });
   it('does not spoil a demo either', async () => {
     /** Where the demo leads, picture by picture, when these keys are pressed on the way. */
     const way = async (...codes: string[]): Promise<number[]> => {

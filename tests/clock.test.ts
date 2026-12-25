@@ -453,6 +453,11 @@ describe('contacts, fourth look', () => {
     const s = make([rules({ form: 'hit', where: 'wall', bounce: 2.5 }, { form: 'clock', travel: 0.2 })], air(walls(2.5))); push(s.w, 0, 0, -800); go(s, 200);
     expect(s.w.runaway).toBe('#contact'); expect(len(s.w.bodies[0]!.v)).toBeLessThanOrEqual(1e6 * (1 + 1e-9));
   });
+  it('the speed that a wall pays back at the end of a step keeps to that limit too', () => {
+    const s = make([{ strength: 2, rules: [{ form: 'hit', where: 'wall', givenBack: 1, oldWay: 1, blocked: 'stay' }] }], air(walls(2.5))); push(s.w, 0, 0, -320);
+    for (let i = 0; i < 200; i++) { go(s, 1); expect(len(s.w.bodies[0]!.v)).toBeLessThanOrEqual(1e6 * (1 + 1e-9)); }
+    expect(s.w.runaway).toBe('#contact');
+  });
   it('a rule that a contact starts also works while your own time stands still', () => {
     for (const moving of [1, 0.05, 0]) {
       const s = make([rules({ form: 'clock', moving }, { form: 'ground', probe: 0.05 }, { form: 'carry', giver: 'ground', as: 'moves you', sideways: 1 }, { form: 'kick', when: 'wall', uses: 1, axis: 'up', add: 8 })],

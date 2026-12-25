@@ -15,7 +15,7 @@ import { settings, spanTime } from '../forms/settings';
 import { spring } from '../forms/spring';
 import { turn } from '../forms/turn';
 import { KEYS, SLOTS } from '../forms/vocabulary';
-import { groundCheck, leaveGround, moveBody, stuckCheck } from './move';
+import { groundCheck, leaveGround, limitSpeed, moveBody, stuckCheck } from './move';
 import { launch, moveThings } from './things';
 import { readControls } from './controls';
 import { overlaps, pointInside } from './collide';
@@ -262,7 +262,7 @@ function fire(c: Ctx, r: Rule): void {
     if (r.keepIf[1] === 'up' ? after < was : after > was) { b.v = old; b.drive = drive; b.face = face; b.payments = b.payments.slice(0, owed); return; }
   }
   if (!isFinite3(b.v)) b.v = old;
-  if (len(b.v) > SPEED_LIMIT) { b.v = mul(b.v, SPEED_LIMIT / len(b.v)); c.w.runaway ??= r.key; }
+  limitSpeed(c, r.key);
   credit(c, r.key, before);
   st.readyAt = c.now + r.cooldown(c);
   if (r.uses !== null) st.usesLeft--;
