@@ -8,7 +8,7 @@ None of these tricks is programmed one by one. Each is a handful of numbers in t
 
 We also use it for research. Can so few rules describe tricks they were not made for? Which tricks strengthen each other? What we will measure, and what would prove us wrong, is written down in advance in the [preregistration](reports/preregistration.md).
 
-> **Status (2026-12-24):** playable from start to end: a first run, a sandbox with a map editor, 17 timed courses, 24 puzzles, a practice room per trick and a bot that searches for new glitches. Balance and polish are under way. **No experiment has been run yet.** See [progress](reports/progress.md) and the [plan](reports/plan.md).
+> **Status (2026-12-25):** playable from start to end: a first run, a sandbox with a map editor, 17 timed courses, 24 puzzles, a practice room per trick and a bot that searches for new glitches. 29 tricks were [compared with separately written versions](results/validation/compare.json) of the published rules: 12 agreed within 1% at the first try, 23 after corrections on both sides. **No experiment has been run yet.** See [progress](reports/progress.md) and the [plan](reports/plan.md).
 
 ## How it works
 
@@ -71,6 +71,8 @@ Test one trick from the command line: `npx tsx tools/try.ts essentials back-hop 
 | `src/` | the forms, the simulation, drawing and interface |
 | `data/` | tricks, bodies, world pieces and levels; the only place with names of games and glitches |
 | `research/` | what is known about each trick, with sources and the verdict of a separate check |
+| `docs/` | [architecture](docs/architecture.md), [all forms and sliders](docs/forms.md), [all tricks](docs/catalogue.md), [changes to the forms](docs/forms-changelog.md) |
+| `experiments/`, `analysis/`, `results/` | the programs of the experiments, their statistics and their raw results |
 | `reports/` | [literature](reports/literature-review.md), [state of the art](reports/state-of-the-art-review.md) and [methods](reports/standardized-methods-review.md) reviews, [preregistration](reports/preregistration.md), [plan](reports/plan.md), [progress](reports/progress.md) |
 | `tests/`, `tools/` | checks and helpers |
 
@@ -85,7 +87,7 @@ The rules were written anew from published source code, decompilations, guides a
 - [x] all researched tricks as playable rows
 - [x] morph between two tricks, compare one trick across games, share links
 - [x] first run, speedrun courses, puzzles, level editor, glitch finder
-- [ ] balance: every mode played by hand, shortcuts in puzzles closed
+- [x] shortcuts in puzzles closed, as far as the search bot finds them
 - [ ] experiments, then the paper
 
 Game names only say where a trick comes from. This project is not affiliated with any of the games and contains none of their code, maps, music or art. MIT licence.
