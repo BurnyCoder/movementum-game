@@ -14,7 +14,7 @@ const PAD: Partial<Record<Key, number[]>> = { jump: [0], crouch: [1], use: [2], 
 export class Controls {
   bindings: Record<Key, string[]>;
   sensitivity = 1; invert = false;
-  yaw = 0; pitch = 0; locked = false; /** Has the browser ever handed over the mouse? */ private worked = false;
+  yaw = 0; pitch = 0; locked = false; /** Has the browser ever handed over the mouse? */ private worked = false; private first = false;
   /** Used where the browser refuses to capture the mouse (embedded pages): moving looks, and the edge of the picture keeps turning. */
   free = false; private edge = 0;
   private down = new Set<string>(); private tapped = new Set<string>();
@@ -36,9 +36,11 @@ export class Controls {
     window.addEventListener('mousedown', (e) => { if (this.active && (this.locked || e.target === this.canvas)) this.press(`Mouse${e.button}`); });
     window.addEventListener('mouseup', (e) => this.down.delete(`Mouse${e.button}`));
     window.addEventListener('contextmenu', (e) => { if (this.active) e.preventDefault(); });
-    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === this.canvas; if (this.locked) this.worked = true; else this.down.clear(); });
+    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === this.canvas; this.first = this.locked; if (this.locked) this.worked = true; else this.down.clear(); });
     document.addEventListener('mousemove', (e) => {
-      if (this.active) this.look(e.movementX, e.movementY);
+      // The first motion after the pointer is caught can hold the way from where the pointer was before, which would turn the view by a jump.
+      if (this.active && !this.first) this.look(e.movementX, e.movementY);
+      this.first = false;
       const x = e.clientX / window.innerWidth;
       this.edge = !this.free ? 0 : x > 0.94 ? 1 : x < 0.06 ? -1 : 0;
     });
