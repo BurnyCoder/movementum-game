@@ -71,11 +71,15 @@ def analyse():
     return {
         "cards": {"checked": len(cards), "faithful": sum(c["faithful"] for c in cards.values()), "not faithful": sum(not c["faithful"] for c in cards.values()),
                   "could change a verdict": sum(c["could change a verdict"] for c in cards.values()), "of these real glitches": sum(entry(r, "gain").get("could change a verdict", False) for r in real),
-                  about: {k: count("rows", [r for r in real if entry(r, "cause").get(about) == k]) for k in ("yes", "partly", "no")}},
+                  about: {k: count("rows", [r for r in real if entry(r, "cause").get(about) == k]) for k in ("yes", "partly", "no")},
+                  # How often the checker agrees where the author of the forms wrote that the source gives no mechanism.
+                  "same view on no mechanism": share(sum(entry(r, "cause").get(about) == "no" for r in real if r["why not"] == "the source gives no mechanism"), sum(r["why not"] == "the source gives no mechanism" for r in real)),
+                  "no movement gain": sum(not entry(r, "gain").get("is a movement gain", True) for r in real)},
         "tasks": rows, "fits": fits, "only kicks": count("kick", real), "decoys that fit": count("rows", decoys),
         "decision": "supported" if fits["k"] >= 24 else "not supported", "why not": dict(Counter(why.values()).most_common()),
         "claimed by rater": {r: count(f"rows {r} claimed", real) for r in RATERS}, "accepted by rater": {r: count(f"rows {r}", real) for r in RATERS},
         "agreement on the claims": kappa([r["rows a claimed"] for r in rows], [r["rows b claimed"] for r in rows]),
+        "agreement without decoys": kappa([r["rows a claimed"] for r in real], [r["rows b claimed"] for r in real]),
         "screened": last, "agreement in screening": kappa(*[[bool(s[str(n)]) for n in range(1, last + 1)] for s in screens]),
         "attempts": {f"{kind} {r}": sum(len(v) for (rr, k, _), v in tried.items() if rr == r and k == kind) for kind in ("rows", "kick") for r in RATERS},
     }

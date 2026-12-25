@@ -8,7 +8,7 @@ A \emph{form} is a general rule with \emph{sliders}. A \emph{rule} is one form w
 \Cref{tab:forms} lists the \val{project.forms} forms. Three examples show how far one form reaches:
 
 \begin{itemize}
-\item \form{Pull toward a speed} computes $\text{gap}=\text{limit}-\text{measured speed}$ and changes the velocity by $\min(\text{largest},\ \text{base}+\text{share}\cdot\text{gap}+\text{drag}\cdot\text{gap}^2)$, but by no more than the gap itself unless a slider allows it. With limit 0 it is friction. Without a limit it is an engine. Measured along the pressed keys it is \cref{eq:strafe}. What is measured, what is limited and where the change points are separate sliders.
+\item \form{Pull toward a speed} computes $\text{gap}=\text{limit}-\text{measured speed}$ and changes the velocity by $\min(\text{largest},\ \tau\,(\text{base}+\text{share}\cdot\text{gap}+\text{drag}\cdot\text{gap}^2))$ per tick of length $\tau$, but by no more than the gap itself unless a slider allows it. Base and share have separate values below and above the limit. With limit 0 it is friction. Without a limit it is an engine. Measured along the pressed keys it is \cref{eq:strafe}. What is measured, what is limited and where the change points are separate sliders.
 \item \form{Hit response} removes the part of the velocity that points into a surface, multiplied by a bounce factor. One slider then gives back a share of the lost speed along the surface. At 0 this is an ordinary slide. At 1 it is the overbounce of Quake~III, where a fall becomes horizontal speed~\citep{quake3}.
 \item \form{Spring and push-out} pulls toward a target or pushes away from it. The target can be a rope's anchor, a hover height, or the nearest way out of a solid object. A share of the overlap may become speed. This expresses swinging, suspension, and vehicles that are thrown out of closing gates.
 \end{itemize}
@@ -22,13 +22,13 @@ A \emph{form} is a general rule with \emph{sliders}. A \emph{rule} is one form w
 
 All forms share \val{project.shared settings} settings: the event that starts the rule (a key press, a landing, a hit, or every tick), conditions, the moment within the tick, strength, delay, duration, cooldown, number of uses, and tolerance for early and late input. Amounts may be formulas over \val{project.readings} \emph{readings}, such as the current speed, a stored value, the slope under the feet, or the speed a quarter of a second ago.
 
-\paragraph{Strength.} Each block has a strength $k$. A rule that would change a number from $a$ to $b$ sets it to $a+k(b-a)$. So 0 switches a trick off, 1 is the original, and more exaggerates it.
+\paragraph{Strength.} Each block has a strength $k$. A rule that would change a number from $a$ to $b$ sets it to $a+k(b-a)$. So 0 switches a trick off, 1 is the original, and for most rules more exaggerates it. Rules that start an action or move the body to another place are only on or off.
 
 \subsection{What the core does not know}
 
-\Cref{fig:architecture} shows the parts of the program. Names of games and tricks exist only in data files. A compiler turns the rules into functions and drops the names before the simulation sees them. An automatic check searches the source code, without comments, for the names of games and tricks. So a trick that needs something new cannot get a private exception. Either a form grows by a slider that has a neutral value and makes sense for at least two unrelated tricks, or the trick is listed as not reproduced.
+\Cref{fig:architecture} shows the parts of the program. Names of games and tricks exist only in data files. The program drops them before it turns the rules into functions for the simulation. An automatic check searches the source code, without comments, for the names of games and tricks. Names of up to three letters and everyday words such as ``dash'' or ``portal'' are exempt. So a trick that needs something new cannot get a private exception. Either a form grows by a slider that has a neutral value and makes sense for at least two unrelated tricks, or the trick is listed as not reproduced.
 
-The list of sliders grew from \val{framework.since version 1.sliders in version 1} in its first version to \val{framework.sliders} in the frozen version while the catalogue was written, and by \val{framework.since version 1.readings added.count} readings. No slider was removed. Every addition is logged with its reason and uses.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms-changelog.md}}
+The list of sliders grew from \val{framework.since version 1.sliders in version 1} in the first version to \val{framework.sliders} in the frozen version while the catalogue was written: \val{framework.since version 1.sliders added.count} names were added and \val{framework.since version 1.sliders gone.count} went, one of them by renaming. In the finished catalogue, \val{framework.since version 1.sliders added that two games use.count} of the \val{framework.since version 1.sliders added.count} are used by at least two games, so the rule for additions was applied to what we expected and not always borne out. The changes are logged with their reasons.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms-changelog.md}}
 
 \begin{figure}[t]
 \centering
@@ -39,7 +39,7 @@ The list of sliders grew from \val{framework.since version 1.sliders in version 
 \node[names] (tricks) {tricks as data\\ rules with slider values};
 \node[names,below=5mm of tricks] (world) {bodies, world pieces, levels};
 \node[box,right=9mm of tricks] (stack) {stack\\ order, slider changes};
-\node[box,right=9mm of stack] (compile) {compiler\\ drops all names};
+\node[box,right=9mm of stack] (compile) {compiler\\ without names};
 \node[box,right=9mm of compile] (tick) {one tick\\ 17 moments};
 \node[box,below=8mm of tick] (forms) {twelve forms};
 \node[box,left=9mm of forms] (move) {sweeps, contacts,\\ being stuck};
@@ -75,10 +75,10 @@ The order of rules within a tick is part of many tricks. Bunny hopping, for exam
 
 \subsection{Movement, collision and being stuck}
 
-Solid pieces are convex. The body is an upright box that is swept through the world, and up to four contacts are handled per step, after the scheme of Quake~III~\citep{quake3}. A block can instead test only the end point of a step. Fast bodies then pass through thin walls, as they do in many games.
+Solid pieces are convex. The body is an upright box that is swept through the world, and up to five contacts are handled per step, after the scheme of Quake~III~\citep{quake3}, which handles four. A block can instead test only the end point of a step. Fast bodies then pass through thin walls~\citep{fiedler}.
 
 Overlap with a solid is a normal state here, not an error. The simulation knows how deep the body is, the shortest way out, and for how long it has been stuck. Rules decide what follows: a gentle push, a launch, or being held while other pushes add up. The body is always an upright box, also for vehicles. This is the main reason why some vehicle glitches are only modelled (\cref{sec:limitations}).
 
 \subsection{Same input, same run}
 
-The simulation uses a fixed step of 1/120\,s unless a block sets another rate, and only operations whose results are exactly specified by the language standard; it has its own versions of functions such as the sine. The same inputs therefore give the same run, bit for bit, in Node.js, Chromium, Firefox and WebKit, which an automatic test compares on every change. A replay stores only inputs, records are checked by running them again, and all experiments here can be repeated exactly. Every computed amount is limited, and speed ends at $10^6$\,m/s. Runs that reach this limit are marked.
+The simulation uses a fixed step of 1/120\,s unless a block sets another rate, and only arithmetic that the IEEE~754 standard rounds the same way everywhere; it has its own versions of functions such as the sine, whose last digits JavaScript leaves open. The same inputs therefore give the same run, bit for bit, in Node.js, Chromium, Firefox and WebKit, which an automatic test compares on every change. A replay stores inputs and settings but no positions, records are checked by running them again, and all experiments here can be repeated exactly. Every computed amount is limited, and speed ends at $10^6$\,m/s. Runs that reach this limit are marked.

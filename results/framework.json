@@ -4,7 +4,7 @@
    "form": "pull",
    "title": "Pull toward a speed",
    "plain": "Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine.",
-   "formula": "gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap^2), at most reach x gap",
+   "formula": "gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap^2) x time), at most reach x gap; base and share differ above and below the limit",
    "blocks": 331,
    "games": 96,
    "sliders": [
@@ -957,10 +957,11 @@
   }
  ],
  "since": {
-  "sliders in version 1": 145,
+  "sliders in version 1": 144,
   "sliders added": [
    "pull.wholeShrinks",
    "pull.eachAxis",
+   "blast.damage",
    "blast.aimedFrom",
    "blast.walls",
    "blast.reachTo",
@@ -970,11 +971,27 @@
    "action.again",
    "action.beside",
    "clock.gridWay",
+   "place.what",
+   "place.direction",
    "place.through"
   ],
-  "sliders gone": [],
+  "sliders added that two games use": [
+   "pull.wholeShrinks",
+   "pull.eachAxis",
+   "blast.damage",
+   "blast.walls",
+   "blast.reachTo",
+   "action.beside",
+   "place.what",
+   "place.direction"
+  ],
+  "sliders gone": [
+   "blast.strength",
+   "action.lateBy"
+  ],
   "shared settings added": [],
   "readings added": [
+   "flat speed before",
    "ledge",
    "keys to facing"
   ],

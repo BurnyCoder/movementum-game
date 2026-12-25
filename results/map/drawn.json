@@ -1,0 +1,15 @@
+{
+ "beacon": "823d0596a3d458fa11f1088b25463dcf8e129478154b8a7e314ca1ee8473f89f",
+ "seeds": 20,
+ "methods": [
+  "map-elites",
+  "hill climbing",
+  "random"
+ ],
+ "pool": 252,
+ "badges": {
+  "documented": 45,
+  "model": 75,
+  "source code": 132
+ }
+}

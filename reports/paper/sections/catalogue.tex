@@ -3,19 +3,19 @@
 
 The catalogue has \val{project.blocks} blocks with \val{project.rules} rules in \val{project.families} families. They cover walking rulesets, jumps, shooters, platform games in two and three dimensions, cars, karts, flight, explosions, launches out of tight places, and exploits of saves and number formats. The variant of a trick in another game is a block of its own.
 
-\paragraph{How a block is written.} We read the published source code, a decompilation, or a player's documentation, and write the rule anew in our own terms. We copy no code. Each block states its sources and carries a badge:
+\paragraph{How a block is written.} We read the published source code, a decompilation, or a player's documentation, and write the rule anew in our own terms. We copy no code. \val{project.with sources} blocks list their sources. The others carry the badge ``model'': rules of our own, ideas, and some tricks for which we found no source. The badges are:
 \begin{itemize}
 \item \textbf{source code} (\val{project.source code} blocks): the rule and its numbers were read in published code or in a decompilation;
 \item \textbf{documented} (\val{project.documented}): the rule or its numbers come from measurements or descriptions by players;
 \item \textbf{model} (\val{project.model}): the effect is known but its cause in the game is not, or the block is an idea of ours.
 \end{itemize}
 
-\paragraph{Demonstration and control.} \val{project.with a demo} blocks carry a demonstration: scripted inputs, a room, and a range in which the result must lie. Each also has a control, the same run with one named setting changed to its ordinary value, after which the effect must be gone. \Cref{fig:examples} shows twelve of them. The project's automatic tests run all of them. This is a check that a block does what its author says. It is no evidence that the original game works that way.
+\paragraph{Demonstration and control.} \val{project.with a demo} blocks carry a demonstration: scripted inputs, a room, and a range in which the result must lie. Each also has a control, after which the effect must be gone: the same run with one named setting changed to its ordinary value (\val{project.control changes one setting} blocks), with several settings changed at once (\val{project.control changes several settings}), or with the whole block switched off (\val{project.control switches the block off}, none of which names a cause). \Cref{fig:examples} shows twelve of them. The project's automatic tests run all of them. This is a check that a block does what its author says. It is no evidence that the original game works that way.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{examples}
-\caption{Twelve demonstrations: speed over time with the trick (blue) and with only its named cause set to an ordinary value (orange). The first ten are tricks of existing games, the last two are ideas of ours. The word after the game says where the rule comes from. Vertical axes differ.}
+\caption{Twelve demonstrations: speed over time with the trick (blue) and with its named cause set to an ordinary value (orange). The first ten are tricks of existing games, the last two are ideas of ours. The word after the game says where the rule comes from. Vertical axes differ.}
 \label{fig:examples}
 \end{figure}
 
@@ -28,6 +28,6 @@ The catalogue has \val{project.blocks} blocks with \val{project.rules} rules in 
 \input{tables/causes}
 \end{table}
 
-\paragraph{How general are the sliders in use?} Of the \val{framework.sliders} sliders of the forms, \val{framework.used by two or more games} are used by tricks from at least two games. \val{framework.used by one game} are used by one game only, and \val{framework.used by no named game} by none: they were added for generality, serve only world pieces, or belong to blocks without a named game. The \val{framework.used by one game} are the places where the framework is closest to describing special cases.
+\paragraph{How general are the sliders in use?} Of the \val{framework.sliders} sliders of the forms, \val{framework.used by two or more games} are used by tricks from at least two games. \val{framework.used by one game} are used by one game only, and \val{framework.used by no named game} by none; \val{framework.used by no block} of these occur in no block at all. The \val{framework.used by one game} are the places where the framework is closest to describing special cases.
 
-\paragraph{Ideas of our own.} \val{project.ideas} blocks are tricks we made up by asking what a movement rule could get wrong: read an old value, check too rarely, pay in one way and refund in another, or treat your own past as somebody else. In \emph{ghost ride}, your own run from four seconds ago is a solid body that carries you if you land on it. In \emph{closing walls}, you bounce between two walls that move together, which is Fermi's mechanism for accelerating particles~\citep{fermi1949}. They are models by definition and take no part in experiment~2.
+\paragraph{Ideas of our own.} \val{project.ideas} blocks are tricks we made up by asking what a movement rule could get wrong: read an old value, check too rarely, pay in one way and refund in another, or treat your own past as somebody else. In \emph{ghost ride}, you meet the place where you were four seconds ago, and a key press there gives you a quarter of the speed you had. In \emph{closing walls}, you bounce between two walls that move together, an idea related to Fermi's mechanism for accelerating particles~\citep{fermi1949}. They are models by definition and take no part in experiment~2.

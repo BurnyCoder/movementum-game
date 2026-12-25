@@ -13,11 +13,11 @@ The questions, measures, tests and failure rules below were written into a prere
 
 \paragraph{Sample.} The sampling frame joins the glitch pages of the Super Mario Wiki~\citep{mariowiki} and of ZeldaSpeedruns~\citep{zsr}. Every game mentioned anywhere in our research notes was removed, \val{frame.removed games} games in all. After that no page of a third list, the wiki of SourceRuns~\citep{sourceruns}, was left. The frame has \val{frame.entries} entries from \val{frame.games} games. We had seen their titles, not their texts. Two raters read the entries in random order and said whether the text describes a gain in speed, distance or height, or a way into a closed place. The first 30 with a yes from at least one rater are the sample, with at most two per game.
 
-\paragraph{Raters.} The two raters are AI agents of different model families, because models of one family make the same mistakes more often~\citep{kim2025correlated}. Neither wrote any form or rule. A third agent, who did not know the forms, rewrote each entry as a neutral card without names. For each card a rater wrote rules, with at most five attempts, all stored.
+\paragraph{Raters.} The two raters are AI agents of different model families, because models of one family make the same mistakes more often~\citep{kim2025correlated}; the same study finds that large models of different families also err together. Neither wrote any form or rule. A third agent, who did not know the forms, rewrote each entry as a neutral card without names. For each card a rater wrote rules, with at most five attempts, all stored.
 
 \paragraph{An entry fits} if (1) there is no new code and no new slider; (2) every event, condition and direction in the rules is named on the card or is part of ordinary movement; (3) the size of the gain is not simply typed in; (4) the run shows the described gain; and (5) the gain is gone, with less than 10\% left, when the described cause is removed. A program measures conditions 1, 4 and 5. The \emph{other} rater judges conditions 2 and 3. An entry counts if this holds for the rules of at least one rater.
 
-\paragraph{Controls.} As a baseline, the raters may use only the form \form{Kick}. Ten further cards are decoys: they combine the gain of one entry with the explanation of another. The raters know only that some cards may make no sense.
+\paragraph{Controls.} As a baseline, the raters may use only the form \form{Kick}. Ten further cards are decoys: they combine the gain of one entry with the explanation of another. The raters were meant to know only that some cards may make no sense (but see \cref{app:deviations}).
 
 \paragraph{Failure rule.} The hypothesis fails if fewer than 24 of 30 entries fit. We report a 95\% Clopper--Pearson interval~\citep{clopper1934} and Cohen's $\kappa$ for the agreement of the raters~\citep{cohen1960}.
 
@@ -48,7 +48,7 @@ Each block is measured without the block, complete, with the cause fixed, with e
 \end{equation}
 Denominators are at least 1\,m/s. The gap is the mean score of pairs with different causes minus that of pairs with the same cause.
 
-\paragraph{Tests.} Pairs that share a block are not independent. On each scale we use two tests: shuffling the cause labels among the blocks, as in the quadratic assignment procedure~\citep{krackhardt1988qap}, with $p=(b+1)/(m+1)$~\citep{phipson2016}; and a $t$~test on one contrast per cause after removing additive effects of the blocks. We had found by simulation that the first test alone gives up to 22\% false alarms when particular pairs of causes interact in their own way.
+\paragraph{Tests.} Pairs that share a block are not independent. On each scale we use two tests: shuffling the cause labels among the blocks, as in the quadratic assignment procedure~\citep{krackhardt1988qap}, with $p=(b+1)/(m+1)$~\citep{phipson2010}; and a $t$~test on one contrast per cause after removing additive effects of the blocks. Both are one-sided. We had found by simulation that the first test alone gives up to 22\% false alarms when particular pairs of causes interact in their own way.
 
 \paragraph{Failure rule.} Supported if the gap is positive and all six tests give $p<0.05$, which is an intersection--union test~\citep{berger1982}. Not supported if no test does. Anything else is inconclusive.
 

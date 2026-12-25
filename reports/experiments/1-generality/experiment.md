@@ -30,7 +30,7 @@
 
 1. All pages with glitch lists of two public sites were listed in advance, without every game named in our research: <!-- val frame.entries -->1,457<!-- /val --> entries from <!-- val frame.games -->60<!-- /val --> games ([frame.json](../../../results/generality/frame.json)).
 2. The forms were frozen, then a public random number put the list in order.
-3. Two raters read entry by entry whether it describes a gain in movement, until 30 were found. They agreed on <!-- val generality.agreement in screening.agreement.percent -->97%<!-- /val --> of the <!-- val generality.screened -->168<!-- /val --> entries they had to read (kappa <!-- val generality.agreement in screening.kappa -->0.93<!-- /val -->).
+3. Two raters read entry by entry whether it describes a gain in movement, until 30 were found, plus 10 more for the decoys. They agreed on <!-- val generality.agreement in screening.agreement.percent -->97%<!-- /val --> of the <!-- val generality.screened -->168<!-- /val --> entries they had to read (kappa <!-- val generality.agreement in screening.kappa -->0.93<!-- /val -->).
 4. Another agent rewrote each entry as a card in its own words. Ten decoys were mixed in.
 5. Two fresh raters of different model families wrote rows for all 40 cards, ran them, and did the same again with only the form `kick`.
 6. A program measured the gain, and what was left of it without the cause. Each rater judged the rows of the other by the [written rules](../../../experiments/rater-guide.md).
@@ -65,7 +65,7 @@ Why this way: the rules, the number needed (24) and the count of entries without
 | World Map out of bounds | Super Mario 3D World | no | no | the source gives no mechanism |
 | Pass through spikes | Yoshi's New Island | yes | no | disputed: restates the rule, no deeper cause |
 | Stuck under Clawgrip's rocks | Super Mario Bros. 2 | no | no | no gain in movement |
-| pitwalking | Link's Awakening (Switch) | no | no | the source gives no mechanism |
+| pitwalking | Link's Awakening | no | no | the source gives no mechanism |
 | floating link glitch | Four Swords Adventures | yes | yes | **fits** |
 | Quawks stuck in wall | Donkey Kong Country 3: Dixie Kong's Double Trouble! | no | no | the source gives no mechanism |
 | Grabbing air | New Super Mario Bros. 2 | no | no | the source gives no mechanism |
@@ -94,11 +94,27 @@ This part is **exploratory**: we sorted the raters' reasons after we knew the re
 
 <!-- /table -->
 
-An agent that compared the cards with the sources afterwards found the same pattern. Of the 30 sources, <!-- val generality.cards.source gives a mechanism.yes.n -->3<!-- /val --> say why the glitch happens, <!-- val generality.cards.source gives a mechanism.partly.n -->12<!-- /val --> say it in part and <!-- val generality.cards.source gives a mechanism.no.n -->15<!-- /val --> do not. It also found <!-- val generality.cards.could change a verdict -->4<!-- /val --> cards with a difference that could have changed a verdict; <!-- val generality.cards.of these real glitches -->3<!-- /val --> of them belong to real glitches ([card-check.json](../../../results/generality/card-check.json)). Counting those as fitting would not change the result.
+An agent that compared the cards with the sources afterwards judged this separately. It agreed for only <!-- val generality.cards.same view on no mechanism.k -->8<!-- /val --> of the 13 glitches of the first line. Its own count:
+
+<!-- table generality-mechanism -->
+
+| Does the source say why it happens? (view of the checker) | Glitches | Of these fit |
+| --- | --- | --- |
+| yes | 3 | 0 |
+| partly | 12 | 4 |
+| no | 15 | 2 |
+
+<!-- /table -->
+
+So the few sources that do explain a glitch give no sign that a known mechanism makes it fit. Two of those three are the two that the forms cannot say. The numbers are too small for more.
+
+The raters also noted that no row can ignore one named solid while you stand on others, and that no slider changes the width of a body. <!-- val generality.cards.no movement gain -->6<!-- /val --> of the 30 entries describe no gain in movement in the checker's view (4 in ours) and could hardly have fit.
+
+The checker also found <!-- val generality.cards.could change a verdict -->4<!-- /val --> cards with a difference that could have changed a verdict; <!-- val generality.cards.of these real glitches -->3<!-- /val --> of them belong to real glitches ([card-check.json](../../../results/generality/card-check.json)). Counting those as fitting would not change the result.
 
 ## What it means, and what it does not
 
 - The framework does not turn a typical entry of a glitch list into a working rule. Our guess before the test was that it would more likely fail than pass, but not by this much.
-- It does not tell us how often the forms would fit if the real mechanism were known. For that, one would have to draw from glitches with a published cause.
+- It does not tell us how often the forms would fit if the real mechanism were known: only three of the drawn sources gave one, and none of these fit. For an answer, one would have to draw from glitches with a published cause.
 - Two gaps of the forms are real: there are no absolute coordinates for a place that was never set, and no rule can put a new solid block into the world.
-- Almost all drawn games are by one company, and both raters are AI agents.
+- Almost all drawn games are by one company, and both raters are AI agents. The plan invited the project owner to check ten entries. That has not happened yet, so no person has checked the ratings.

@@ -29,11 +29,15 @@ def write_generality(r):
     table("generality", ["What was tried", "Glitches that fit"], [
         ["All twelve forms", percent(r["fits"])], ["Only the form `kick`", percent(r["only kicks"])], ["Decoys: a gain with the wrong cause", percent(r["decoys that fit"])],
         *[[f"Rater {x.upper()}: claimed, then accepted by the other rater", f"{r['claimed by rater'][x]['k']}, then {r['accepted by rater'][x]['k']}"] for x in "ab"]])
+    if about := r["cards"].get("source gives a mechanism"):
+        table("generality-mechanism", ["Does the source say why it happens? (view of the checker)", "Glitches", "Of these fit"], [[k, s["n"], s["k"]] for k, s in about.items()])
     if r["why not"]:
         table("generality-why", ["Why a glitch did not count as fitting", "Glitches"], list(r["why not"].items()))
     says = lambda t, x: "yes" if t[f"rows {x} claimed"] else "no"
+    # The frame called the pages under /la/ those of the remake; they are about the first game (preregistration, "What was done differently").
+    game = lambda t: "Link's Awakening" if "zeldaspeedruns.com/la/" in t["source"] else t["game"]
     table("generality-tasks", ["Glitch", "Game", "Rater A", "Rater B", "Result"], [
-        [t["title"].rstrip("*"), t["game"], says(t, "a"), says(t, "b"), "**fits**" if t["rows"] else t["why not"] or "does not fit"] for t in r["tasks"] if not t["decoy"]])
+        [t["title"].rstrip("*"), game(t), says(t, "a"), says(t, "b"), "**fits**" if t["rows"] else t["why not"] or "does not fit"] for t in r["tasks"] if not t["decoy"]])
     figures.generality(r)
 
 
@@ -108,7 +112,7 @@ def write_framework(r):
     (PAPER / "tables" / "back-hop.txt").write_text(json.dumps({k: hop[k] for k in ("id", "badge", "rules", "demo")}, indent=1).replace('"', ""), encoding="utf8", newline="\n")
     figures.forms(r["forms"])
     sliders = [s for f in r["forms"] for s in f["sliders"]]
-    return {"since version 1": r["since"], "sliders": len(sliders), "used by two or more games": sum(s["games"] > 1 for s in sliders), "used by one game": sum(s["games"] == 1 for s in sliders), "used by no named game": sum(s["games"] == 0 for s in sliders)}
+    return {"since version 1": r["since"], "sliders": len(sliders), "used by two or more games": sum(s["games"] > 1 for s in sliders), "used by one game": sum(s["games"] == 1 for s in sliders), "used by no named game": sum(s["games"] == 0 for s in sliders), "used by no block": sum(s["blocks"] == 0 for s in sliders)}
 
 
 def main():
@@ -123,7 +127,10 @@ def main():
         print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
     if first := read("validation/compare-first.json"):
         done = [r for r in first if r["second"] is not None]
-        out["validation first"] = {"compared": len(done), "same": sum(r["same"] for r in done)}
+        now = {r["id"]: r for r in compared or []}
+        newly = [(r, now[r["id"]]) for r in done if not r["same"] and now.get(r["id"], {}).get("same")]
+        # Which side moved by more than the tolerance of 1%? If it was the separate version, the agreement is partly of our own making.
+        out["validation first"] = {"compared": len(done), "same": sum(r["same"] for r in done), "newly the same": len(newly), "separate version changed": sum(abs(b["second"] - a["second"]) > 0.01 * abs(b["second"]) for a, b in newly)}
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)

@@ -46,16 +46,18 @@ AI agents that had not seen our rows wrote a small test-only version of the orig
 
 <!-- /table -->
 
-For each difference we went back to the published source and corrected what was wrong: our rows, the description of the task, or the separate version. Differences that remain:
+For each difference we went back to the published source and corrected what was wrong: our rows, the description of the task, or the separate version. Of the <!-- val validation first.newly the same -->11<!-- /val --> tricks that agree only since then, the separate version was among what changed in <!-- val validation first.separate version changed -->9<!-- /val -->. So part of the new agreement was made by us, and the count at the first try is the better measure of independent agreement. Differences that remain:
 
 - **Grenade jump (Quake III):** the grenade bounces a little differently.
-- **Car in the air (Trackmania):** the public source does not contain the weight of the car.
+- **Flying car with the gas held (Trackmania):** the public source does not contain the weight of the car.
 - **Side hop (Ocarina of Time), flip (Rocket League), sidestep (Mirror's Edge):** small differences; our car has no separate wheels.
 - **Train boost (Half-Life):** the published code gives no push unless something holds you. Our block now carries the badge "model".
 
 ## Packages by other people
 
 Gliding with wings (Minecraft) was compared with [prismarine-physics](https://github.com/PrismarineJS/prismarine-physics), and stacked lines (Line Rider) with [lr-core](https://github.com/conundrumer/lr-core). First <!-- val public first.same -->8<!-- /val --> of <!-- val public first.compared -->13<!-- /val --> runs agreed, after corrections <!-- val public.same -->15<!-- /val --> of <!-- val public.compared -->16<!-- /val -->.
+
+The package showed that many pushing red lines on exactly one spot push like a single one, so our row was wrong. It now describes lines a thousandth of a pixel apart, and six runs of this case replaced the three failed ones. One run still differs: 16 stacked lines, by 11%.
 
 <!-- table public -->
 

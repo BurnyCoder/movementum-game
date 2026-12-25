@@ -2,7 +2,7 @@
 \toprule
 Form & Formula \\
 \midrule
-Pull toward a speed & gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap\^{}2), at most reach x gap \\
+Pull toward a speed & gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap\^{}2) x time), at most reach x gap; base and share differ above and below the limit \\
 Kick & for each direction: new = clamp(keep x old + add, floor, ceiling) \\
 Turn & goal = blend of your motion and the new direction; move toward it by at most the largest change \\
 Memory & value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest) \\

@@ -11,27 +11,42 @@ from pathlib import Path
 
 DOIS = {
     "lederle2017strafe": "10.26503/todigra.v2i2.35", "demaine2018portal": "10.4230/LIPIcs.FUN.2018.19", "summerville2017charda": "10.24963/ijcai.2017/390", "fasterholdt2016jump": "10.26503/dl.v2016i1.771",
-    "wardrip2009logics": "10.26503/dl.v2009i1.490", "isaksen2018space": "10.1109/tciaig.2017.2750181", "cook2013miner": "10.1007/978-3-642-37192-9_29", "ebner2013vgdl": "10.4230/dfu.vol6.12191.85",
-    "knight1986": "10.1109/tse.1986.6312924", "lewis2010bugs": "10.1145/1822348.1822363", "ecoffet2021goexplore": "10.1038/s41586-020-03157-9", "pugh2016qd": "10.3389/frobt.2016.00040", "lehman2011novelty": "10.1162/evco_a_00025",
-    "muller2007pbd": "10.1016/j.jvcir.2007.01.005", "macklin2019steps": "10.1145/3309486.3340247", "krackhardt1988qap": "10.1016/0378-8733(88)90004-4", "clopper1934": "10.1093/biomet/26.4.404",
-    "cohen1960": "10.1177/001316446002000104", "morris2019ademp": "10.1002/sim.8086", "sims1994": "10.1145/192161.192167", "hairer2003": "10.1017/s0962492902000144", "zeller2002dd": "10.1109/32.988498",
-    "foucquier2015": "10.1002/prp2.149", "vanderweele2014": "10.1515/em-2013-0005", "berger1982": "10.1080/00401706.1982.10487790", "cameron2008": "10.1162/rest.90.3.414", "nosek2018": "10.1073/pnas.1708274114",
-    "richardson2011": "10.1016/j.pocean.2010.08.001", "fermi1949": "10.1103/physrev.75.1169", "puschl2018": "10.1088/1361-6404/aab982", "kogelbauer2024": "10.1103/physrevresearch.6.033132", "loftus1978": "10.3758/bf03197461",
+    "wardrip2009logics": "10.26503/dl.v2009i1.490", "isaksen2018space": "10.1109/tciaig.2017.2750181", "cook2013miner": "10.1007/978-3-642-37192-9_29", "ebner2013vgdl": "10.4230/dfu.vol6.12191.85", "schaul2013vgdl": "10.1109/CIG.2013.6633610", "bainbridge2007glitches": "10.1177/0894439306289510",
+    "forward2024mario": "10.1145/3643658.3643917", "pichlmair2020feel": "10.1109/TG.2021.3072241", "lehman2018creativity": "10.1162/artl_a_00319", "gordillo2021": "10.1109/CoG52621.2021.9619048",
+    "lu2022goexplore3d": "10.1109/TG.2022.3228401", "xiao2023phyfu": "10.1109/ASE56229.2023.00054", "phipson2010": "10.2202/1544-6115.1585",
+    "knight1986": "10.1109/tse.1986.6312924", "lewis2010bugs": "10.1145/1822348.1822363", "ecoffet2021goexplore": "10.1038/s41586-020-03157-9", "pugh2016qd": "10.3389/frobt.2016.00040",
+    "muller2007pbd": "10.1016/j.jvcir.2007.01.005", "krackhardt1988qap": "10.1016/0378-8733(88)90004-4", "clopper1934": "10.1093/biomet/26.4.404",
+    "cohen1960": "10.1177/001316446002000104", "hairer2003": "10.1017/s0962492902000144", "zeller2002dd": "10.1109/32.988498",
+    "foucquier2015": "10.1002/prp2.149", "vanderweele2014": "10.1515/em-2013-0005", "berger1982": "10.1080/00401706.1982.10487790", "nosek2018": "10.1073/pnas.1708274114",
+    "fermi1949": "10.1103/physrev.75.1169", "loftus1978": "10.3758/bf03197461",
 }
 ARXIV = {
-    "dernoncourt2014trackmania": "1411.5765", "bosboom2022zelda": "2203.17167", "pichlmair2020feel": "2011.09201", "forward2024mario": "2404.14870", "erdil2023": "2304.10004", "lehman2018creativity": "1803.03453", "baker2019hide": "1909.07528",
-    "lu2022goexplore3d": "2209.00570", "gordillo2021": "2103.13798", "raid2026": "2607.07498", "mouret2015": "1504.04909", "xiao2023phyfu": "2307.10818", "physixfails2025": "2507.22099", "phipson2016": "1603.05766", "jenkins2013": "1109.6640", "kim2025correlated": "2506.07962",
+    "dernoncourt2014trackmania": "1411.5765", "bosboom2022zelda": "2203.17167", "erdil2023": "2304.10004", "baker2019hide": "1909.07528",
+    "raid2026": "2607.07498", "mouret2015": "1504.04909", "kim2025correlated": "2506.07962",
 }
 SITES = {
     "chong": ("Jiangwei Chong", "Half-Life Physics Reference: Strafing", "https://www.jwchong.com/hl/strafing.html"), "quake": ("{id Software}", "Quake source code", "https://github.com/id-Software/Quake"),
-    "quake3": ("{id Software}", "Quake III Arena source code", "https://github.com/id-Software/Quake-III-Arena"), "halflife": ("{Valve}", "Half-Life 1 SDK", "https://github.com/ValveSoftware/halflife"),
+    "quake3": ("{id Software}", "Quake III Arena source code", "https://github.com/id-Software/Quake-III-Arena"), 
     "sdk2013": ("{Valve}", "Source SDK 2013", "https://github.com/ValveSoftware/source-sdk-2013"), "sm64": ("{n64decomp}", "Super Mario 64 decompilation", "https://github.com/n64decomp/sm64"),
-    "celeste": ("{NoelFB}", "Celeste player class", "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"), "momentum": ("{Momentum Mod team}", "Momentum Mod", "https://momentum-mod.org/"),
+    "momentum": ("{Momentum Mod team}", "Momentum Mod", "https://momentum-mod.org/"),
     "toolkit": ("{Game Maker's Toolkit}", "Platformer Toolkit", "https://gmtk.itch.io/platformer-toolkit"), "mover": ("{Epic Games}", "Mover features and concepts in Unreal Engine", "https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine"),
     "webstrafe": ("{yassinsolim}", "WebStrafe", "https://github.com/yassinsolim/WebStrafe"), "validator": ("{Skycrafter-dev}", "ForeverValidator", "https://github.com/Skycrafter-dev/ForeverValidator"), "kinoko": ("{vabold}", "Kinoko", "https://github.com/vabold/Kinoko"),
     "rocketsim": ("{ZealanL}", "RocketSim", "https://github.com/ZealanL/RocketSim"), "solver2d": ("E. Catto", "Solver2D", "https://box2d.org/posts/2024/02/solver2d/"), "fiedler": ("G. Fiedler", "Fix Your Timestep!", "https://gafferongames.com/post/fix_your_timestep/"),
     "mariowiki": ("{Super Mario Wiki}", "Category: Glitches", "https://www.mariowiki.com/Category:Glitches"), "zsr": ("{ZeldaSpeedRuns}", "ZeldaSpeedRuns", "https://www.zeldaspeedruns.com/"), "sourceruns": ("{SourceRuns}", "SourceRuns wiki", "https://wiki.sourceruns.org/"),
-    "drand": ("{League of Entropy}", "drand: distributed randomness beacon", "https://drand.love/"), "threejs": ("{three.js authors}", "three.js", "https://threejs.org/"), "pyribs": ("{ICAROS lab}", "pyribs", "https://github.com/icaros-usc/pyribs"),
+    "drand": ("{League of Entropy}", "drand: distributed randomness beacon", "https://drand.love/"), "threejs": ("{three.js authors}", "three.js", "https://threejs.org/"),
+    "xonotic": ("{Team Xonotic}", "Xonotic: settings files physicsQ.cfg, physicsQ2.cfg, physicsQ3.cfg, physicsCPMA.cfg and physicsWarsow.cfg", "https://gitlab.com/xonotic/xonotic-data.pk3dir"),
+    "nosebug": ("{Trackmania Wiki}", "Nosebug", "https://www.trackmania.wiki/wiki/Nosebug"), "fiedler2004": ("G. Fiedler", "Integration Basics", "https://gafferongames.com/post/integration_basics/"),
+}
+# Papers without an entry in a registry, copied from their title page.
+PAPERS = [
+    "@inproceedings{balla2020illuminating, title={{Illuminating Game Space Using MAP-Elites for Assisting Video Game Design}}, author={Balla, Martin and Barahona-R{\\'i}os, Adri{\\'a}n and Katona, Adam and Pe{\\~n}a P{\\'e}rez, Nuria and Spick, Ryan}, booktitle={11th AISB Symposium on AI and Games}, year={2020}, url={https://martinballa.github.io/files/AI-Games-20_paper_5.pdf} }",
+]
+# What the registries get wrong or leave out: key -> (what they say, what it should be).
+REPAIR = {
+    "demaine2018portal": [("journal = {LIPIcs, Volume 100, FUN 2018}", "booktitle = {9th International Conference on Fun with Algorithms (FUN 2018)},\n  series = {LIPIcs}"), ("Portal and Other 3D Video Games", "{Portal} and Other {3D} Video Games")],
+    "ebner2013vgdl": [("@book{", "@incollection{"), ("@inbook{", "@incollection{"), ("journal = {Dagstuhl Follow-Ups}", "booktitle = {Artificial and Computational Intelligence in Games},\n  series = {Dagstuhl Follow-Ups},\n  volume = {6},\n  pages = {85--100}")],
+    "summerville2017charda": [("CHARDA", "{CHARDA}")], "lehman2018creativity": [("Fŕenoy", "Frénoy"), ("Gagńe", "Gagné")], "wardrip2009logics": [("Digitial", "Digital")], "schaul2013vgdl": [("Inteligence", "Intelligence")],
+    "clopper1934": [("THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL", "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"), ("CLOPPER", "Clopper"), ("PEARSON", "Pearson")], "lederle2017strafe": [("Digitial", "Digital")], "xiao2023phyfu": [("PhyFu", "{PhyFu}")], "fasterholdt2016jump": [("Digitial", "Digital")],
 }
 AGENT = {"User-Agent": "movementum-research-agent/0.1"}
 
@@ -53,7 +68,9 @@ def main():
     for key, doi in DOIS.items():
         try:
             entry = get(f"https://doi.org/{doi}", "application/x-bibtex").strip().replace("&amp;", "\\&")
-            out.append(re.sub(r"^@(\w+)\s*\{[^,]*,", lambda m: f"@{m[1]}{{{key},", entry))
+            for wrong, right in REPAIR.get(key, []):
+                entry = entry.replace(wrong, right)
+            out.append(re.sub(r"^@(\w+)\s*\{[^,]*,", lambda m: f"@{m[1]}{{{key},", re.sub(r"month=(\w{3})\w*(/\w+)?", lambda m: f"month={m[1].lower()}", entry)))
         except OSError as e:
             failed.append((key, doi, str(e)))
     ns = {"a": "http://www.w3.org/2005/Atom"}
@@ -68,6 +85,7 @@ def main():
         title = " ".join(e.find("a:title", ns).text.split())
         out.append(f"@misc{{{key}, title={{{{{title}}}}}, author={{{authors}}}, year={{{e.find('a:published', ns).text[:4]}}}, howpublished={{arXiv:{number}}}, url={{https://arxiv.org/abs/{number}}} }}")
     out += [f"@misc{{{key}, title={{{{{title}}}}}, author={{{author}}}, howpublished={{Web page or source code, read in December 2026}}, url={{{url}}} }}" for key, (author, title, url) in SITES.items()]
+    out += PAPERS
     if failed:
         raise SystemExit(f"Nothing written, these are missing: {failed}")
     (Path(__file__).parent / "references.bib").write_text("\n\n".join(out) + "\n", encoding="utf8", newline="\n")

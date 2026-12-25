@@ -30,10 +30,12 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 \label{app:deviations}
 
 \begin{itemize}
-\item \textbf{All experiments.} The time of the Git tag is known only from our own clock, because GitHub does not publish it. The public event list shows the merge of the same version at 01:57:31 UTC on 25 December 2026. The random value was published at 02:07:36 UTC.
+\item \textbf{All experiments.} The time of the Git tag is known only from our own clock. The public event list shows the merge of the same version at 01:57:31 UTC on 25 December 2026. The random value was published at 02:07:36 UTC.
 \item \textbf{Experiment 1, raters.} The agents that wrote rules were new ones of the same two model families as those that had screened the entries, so that they could not recognise a mixed card.
 \item \textbf{Experiment 1, cards.} The author of the cards wrote ``what is gained'' and ``how it happens'' as separate texts and did not know which would be joined. A program joined them.
 \item \textbf{Experiment 1, blinding.} Both raters read the source code of the measuring program, whose comments say that ten decoys exist. We had planned to tell them only that some cards may make no sense. This can have made them stricter, not more generous. The zero accepted decoys are therefore weaker evidence than planned.
+\item \textbf{Experiment 1, frame.} Our program gave two parts of one website the wrong names: the pages of Link's Awakening were listed as those of its remake. The DX version was therefore counted as a separate game, and the frame has one game fewer than stated. No entry was wrongly kept or removed. The table above uses the right name.
+\item \textbf{Experiment 1, size of the gain.} The plan asked for a gain within 20\% of the source ``if the source gives a number''. The program did not test this. None of the cards that fit gives a number.
 \item \textbf{Experiment 1, judging.} Each rater saw all verdicts of the other one, also the reasons for ``no'', after storing their own.
 \item \textbf{Experiment 3, second labels.} The sheets for the blind labeller leave out sources, links and the demonstration of each block, in addition to the fields named in the plan.
 \end{itemize}
@@ -47,14 +49,21 @@ Node.js 24, Python 3.13 with \texttt{uv}, and a LaTeX installation are needed. T
 git clone https://github.com/BurnyCoder/movementum-game.git
 cd movementum-game && npm ci
 npm run check                      # style, names, all tests, build
-git checkout forms-frozen          # the version of the experiments
-npm run experiment -- cause        # experiment 2
-npm run experiment -- eligible     # experiment 3, first step
-npm run experiment -- pairs        # experiment 3, all pairs
-npm run experiment -- map          # experiment 4
-git checkout main
 npm run analysis                   # all numbers, tables and figures
 npm run paper                      # this paper
 \end{verbatim}}
 
-The runs are deterministic: the same version gives the same files. Experiment~1 depends on AI raters and cannot be repeated exactly. Its cards, rules, attempts and judgements are stored in the repository.
+The experiments run in a second folder, so that the results in the first one stay as they are:
+
+{\small\begin{verbatim}
+git worktree add ../frozen forms-frozen    # the version of the experiments
+cp results/beacon.json ../frozen/results/  # the public random value
+cp research/second-labels.json ../frozen/research/
+cd ../frozen && npm ci
+npm run experiment -- cause                # experiment 2
+npm run experiment -- eligible             # experiment 3, first step
+npm run experiment -- pairs                # experiment 3, all pairs
+npm run experiment -- map                  # experiment 4
+\end{verbatim}}
+
+The runs are deterministic: the same version gives the same result lines. Experiment~1 depends on AI raters and cannot be repeated exactly. Its cards, rules, attempts and judgements are stored in the repository.

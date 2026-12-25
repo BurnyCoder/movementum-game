@@ -84,7 +84,7 @@ export const FORMS: Record<FormId, FormInfo> = {
   pull: {
     title: 'Pull toward a speed',
     plain: 'Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine.',
-    formula: 'gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap^2), at most reach x gap',
+    formula: 'gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap^2) x time), at most reach x gap; base and share differ above and below the limit',
     slot: 'accelerate',
     sliders: {
       measure: axis('flat', 'Which part of your speed is compared with the limit: flat, total, or along a direction.'),

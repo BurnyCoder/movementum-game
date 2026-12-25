@@ -1,7 +1,7 @@
 \section{Background: why a limit can fail to limit}
 \label{sec:background}
 
-A game computes motion in short steps called \emph{ticks}. In each tick it changes the velocity by some rules and then moves the body. This section shows with the best known example how an ordinary rule can produce unlimited speed.
+A game computes motion in short steps called \emph{ticks}. In each tick it changes the velocity by some rules and then moves the body. This section shows with the best known example how an ordinary rule can fail to limit speed.
 
 \paragraph{In plain words.} Quake compares its speed limit in the air with your speed \emph{in the direction of the pressed keys}, not with your whole speed. If you press almost sideways to your motion, the game sees little speed in that direction and adds some more. Each addition makes the whole speed a little larger.
 
@@ -15,8 +15,8 @@ where $L$ is the limit, $M$ the wished speed and $A$ an acceleration setting~\ci
 \begin{equation}
 \lVert\mathbf v'\rVert=\sqrt{\lVert\mathbf v\rVert^2+L^2}.
 \end{equation}
-The square of the speed grows by the same amount in every tick, so the speed grows like the square root of time and has no upper end~\citep{chong}.
+The square of the speed grows by the same amount in every tick, so by this rule the speed grows like the square root of time and has no upper end~\citep{chong}. Quake separately cuts each component of the velocity at 2{,}000 units per second~\citep{quake}.
 
-Three things in this example recur in other games. First, the rule is a sensible speed limit. Secondly, the gain comes from what the limit \emph{measures}, not from a mistake in arithmetic. Thirdly, it can be removed by changing one value: measure the whole speed, and the same keys gain nothing. We call the changed value the \emph{cause} of the trick, and the changed setting its \emph{fix}.
+Three things in this example recur in other games. First, the rule is a sensible speed limit. Secondly, the gain comes from what the limit \emph{measures}, not from a mistake in arithmetic. Thirdly, it can be removed by changing one value: measure the whole speed, and the same keys gain nothing. We call the setting that has to be changed the \emph{cause} of the trick, and its ordinary value the \emph{fix}.
 
-Other causes are numerical. Explicit integration can add energy to a system at every step~\citep{hairer2003}. If a position is corrected and the velocity is then computed from the change of position, the correction becomes speed~\citep{muller2007pbd}. Penetration recovery that is too strong throws bodies out of each other~\citep{solver2d}. A result can depend on the frame rate if a rule is applied per tick and not per second~\citep{fiedler}. Programs that search in simulated worlds have exploited such errors without being told to~\citep{lehman2018creativity,baker2019hide}.
+Other causes are numerical. The explicit Euler method can add energy to a system at every step~\citep{fiedler2004}; other explicit methods keep it almost constant~\citep{hairer2003}. If a position is corrected and the velocity is then computed from the change of position, the correction becomes speed~\citep{muller2007pbd}. Penetration recovery that is too strong throws bodies out of each other~\citep{solver2d}. A result can depend on the frame rate, because the length of the step changes it~\citep{fiedler}. Programs that search in simulated worlds have exploited such errors without being told to~\citep{lehman2018creativity}. They also exploit rules that are correct but careless, such as being allowed to push oneself while in the air~\citep{baker2019hide}.

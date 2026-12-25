@@ -36,7 +36,7 @@ Moments inside one tick, in order: `input`, `timers`, `blast`, `stuck`, `ground`
 
 Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine. Used by 331 of 725 blocks.
 
-Formula: gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap^2), at most reach x gap
+Formula: gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap^2) x time), at most reach x gap; base and share differ above and below the limit
 
 | Slider | Takes | Does nothing at | Meaning |
 | --- | --- | --- | --- |

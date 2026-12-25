@@ -1,5 +1,5 @@
 /**
- * Moving a body through the world and deciding whether it stands. Up to four contacts per step with a crease rule for two surfaces,
+ * Moving a body through the world and deciding whether it stands. Up to five contacts per step (four in end-point mode) with a crease rule for two surfaces,
  * the scheme of Quake's slide move (PM_SlideMove, https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c, read, not copied).
  * What a contact does to your speed comes from the Hit response settings, never from here.
  */

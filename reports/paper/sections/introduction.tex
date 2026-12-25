@@ -1,25 +1,25 @@
 \section{Introduction}
 
-Many video games contain ways of moving that their makers did not plan. In Quake, players jump and turn in a certain rhythm and go faster than the game's own speed limit. In Super Mario 64, a character that jumps backwards under a low ceiling can reach more than a hundred times its running speed within a second. Cars in Trackmania gain speed when their nose touches the inside of a curved wall. Players call such effects \emph{speed glitches}. Some of them have become the point of whole games and competitions: bunny hopping, surfing and rocket jumping are now played for their own sake~\citep{momentum}.
+Many video games contain ways of moving that their makers did not plan. In Quake, players jump and turn in a certain rhythm and go faster than the game's own speed limit. In Super Mario 64, a character that jumps backwards under a low ceiling with frame-perfect input can reach more than a hundred times its running speed within a second~\citep{sm64}. In TrackMania Nations Forever, a car that stands on its nose at more than about 390\,km/h gains speed while accelerator, brake and steering are held~\citep{nosebug}. Players call such effects \emph{speed glitches}. Some of them have become the point of whole games and competitions: bunny hopping, surfing and rocket jumping are now played for their own sake~\citep{momentum}.
 
 Each of these tricks is usually explained on its own, in the words of its community and with the constants of its game. That raises a question which, as far as our searches show, nobody has tested: \textbf{are speed glitches from different games instances of a few common rules?} If they are, one can write a glitch as a list of parameter values, change it by moving a slider, carry it into another kind of game, and combine it with others. If they are not, a general description will need a new special case for each new trick.
 
 This paper describes Movementum, a movement simulation and a game built to answer that question. Its core knows twelve general \emph{forms}, such as ``pull a measured speed toward a limit'' or ``what a wall does to your speed''. A concrete trick is a \emph{block}: a few \emph{rules}, each of which is one form with values for its sliders. The core has no code for any game or trick and cannot see their names. The current version describes \val{project.blocks} blocks, among them tricks and rulesets from \val{project.games} games and \val{project.ideas} ideas of our own (\cref{sec:catalogue}).
 
-\Cref{fig:turn} shows the idea on one rule. Half-Life~2 limits the speed at which a player may jump by adding a push against the player's view whenever the speed is above the limit~\citep{sdk2013}. A player who looks forward is slowed down. A player who flies backwards is pushed further backwards. In our notation the speed limit and the glitch are the same rule, and only one slider differs: the direction of the push.
+\Cref{fig:turn} shows the idea on one rule. The current single-player version of Half-Life~2 limits the speed after a jump by adding a push against the player's view whenever the speed is above the limit~\citep{sdk2013}. A player who looks forward is slowed down. A player who flies backwards is pushed further backwards. In our notation the speed limit and the glitch are the same rule, and only one slider differs: the direction of the push.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.72\linewidth]{turn}
-\caption{One rule, two behaviours. The rule corrects speed above a limit at every jump. The horizontal axis is the only slider that changes: the direction in which the correction pushes. At $0^\circ$ it is a speed cap. At $180^\circ$ it is the back hop of Half-Life~2, which multiplies speed at every hop. The start is always 400 units per second (dashed). One unit is 0.025\,m here.}
+\caption{One rule, two behaviours. The rule corrects speed above a limit at every jump. The horizontal axis is the only slider that changes: the direction in which the correction pushes. At $0^\circ$ it is a speed cap. At $180^\circ$ it is the back hop of Half-Life~2, which doubles the excess over the limit at every hop. The start is always 400 units per second (dashed). One unit is 0.025\,m here.}
 \label{fig:turn}
 \end{figure}
 
 Being able to express known tricks proves little, because the forms were made while looking at those tricks. We therefore wrote down four tests before running them (\cref{sec:design}), with rules that could prove us wrong:
 
 \begin{enumerate}
-\item \textbf{Do the forms fit tricks they were not made for?} The forms were frozen. Then 30 glitches were drawn at random from public lists of games we had never looked at, and two raters tried to write them.
-\item \textbf{Is the cause we name the real cause?} For each trick we name one slider that makes it work and two rival explanations. We set each to its ordinary value and let a search program try again to gain speed.
+\item \textbf{Do the forms fit tricks they were not made for?} The forms were frozen. Then 30 glitches were drawn at random from public lists, without the games that our research notes mention, and two raters tried to write them.
+\item \textbf{Is the cause we name the real cause?} For many tricks we name one setting that makes them work and two rival explanations. For those whose rules we had read in published code, we set each to its ordinary value and let a search program try again to gain speed.
 \item \textbf{Do tricks with different causes combine better than tricks with the same cause?}
 \item \textbf{Does a search that keeps many different solutions find more ways to move fast} than random search and hill climbing?
 \end{enumerate}
@@ -27,7 +27,7 @@ Being able to express known tricks proves little, because the forms were made wh
 \paragraph{Contributions.}
 \begin{itemize}
 \item A small executable vocabulary for movement: \val{project.forms} forms with \val{project.sliders} sliders and \val{project.shared settings} shared settings, in a deterministic simulation that runs in the browser (\cref{sec:framework}).
-\item A catalogue of \val{project.blocks} blocks as plain data, of which \val{project.with a demo} have a demonstration and a control that removes the effect (\cref{sec:catalogue}).
+\item A catalogue of \val{project.blocks} blocks as plain data, of which \val{project.with a demo} have a demonstration and a control in which the effect is gone (\cref{sec:catalogue}).
 \item Comparisons with separately written versions of the original rules and with public packages, including the first, worse results (\cref{sec:validation}).
 \item Four preregistered experiments with their positive and negative results (\cref{sec:results}).
 \item A playable game with a sandbox, timed courses, puzzles and a glitch finder, in which each value can be changed while moving (\cref{sec:game}).

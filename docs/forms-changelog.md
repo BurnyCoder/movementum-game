@@ -1,10 +1,13 @@
 # Changes to the forms
 
-Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/vocabulary.ts) at commit `b939fe6`. This list says what was added or renamed since, and why. A new slider needs a neutral value and at least two unrelated uses.
+Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/vocabulary.ts) at commit `3eed87b`, the first one (144 sliders). This list says what was added, renamed or removed since, and why. A new slider needs a neutral value and at least two unrelated uses.
+
+**How well that rule held:** the column "Uses" names what we expected when the slider was added. In the finished catalogue 8 of the 15 new names are used by at least two games. `blast.aimedFrom`, `action.again` and `clock.gridWay` are used by one game, `spring.rounds`, `place.through`, `hit.edgeDrop` and `hit.uphill` by none so far. How often each slider is used stands in [framework.json](../results/framework.json).
 
 | Date | Change | Why | Uses |
 |---|---|---|---|
 | 2026-12-24 | Blast: `strength` renamed to `damage` | Every rule already has a slider called strength; a rocket jump went 1,954 m high | all blasts |
+| 2026-12-24 | Action: `lateBy` removed | The shared setting `late` covers it | late corrections of an action |
 | 2026-12-24 | Reading `flat speed before` | Rules that compare with the start of the tick | carry-over jumps, hop penalties |
 | 2026-12-24 | Move to a place: `what`, `direction`, target `nowhere` | Ropes, saved places and grabbed objects are moved like you | grapple, freeze-and-throw, held objects |
 | 2026-12-24 | Spring: `held` as a target | Objects you hold follow a point in front of you | prop flying, gravity gun |

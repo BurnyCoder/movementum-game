@@ -22,7 +22,7 @@
 | World Map out of bounds | Super Mario 3D World | no | no | the source gives no mechanism |
 | Pass through spikes | Yoshi's New Island | yes | no | disputed: restates the rule, no deeper cause |
 | Stuck under Clawgrip's rocks | Super Mario Bros. 2 | no | no | no gain in movement |
-| pitwalking | Link's Awakening (Switch) | no | no | the source gives no mechanism |
+| pitwalking | Link's Awakening | no | no | the source gives no mechanism |
 | floating link glitch | Four Swords Adventures | yes | yes | **fits** |
 | Quawks stuck in wall | Donkey Kong Country 3: Dixie Kong's Double Trouble! | no | no | the source gives no mechanism |
 | Grabbing air | New Super Mario Bros. 2 | no | no | the source gives no mechanism |

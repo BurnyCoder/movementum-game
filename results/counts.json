@@ -11,6 +11,9 @@
  "with sources": 651,
  "with a demo": 715,
  "with a control": 715,
+ "control changes one setting": 649,
+ "control changes several settings": 44,
+ "control switches the block off": 22,
  "with a cause": 543,
  "with rivals": 532,
  "causes": 8,
@@ -26,5 +29,5 @@
  "courses": 17,
  "puzzles": 24,
  "lines in the core": 2555,
- "lines in all": 6117
+ "lines in all": 6118
 }
