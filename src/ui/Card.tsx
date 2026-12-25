@@ -57,7 +57,7 @@ export function Card({ id }: { id: string }) {
           {on && !own && <button class="quiet" onClick={() => { removeBlock(id); }}>Turn off</button>}
           {own && <button class="quiet" onClick={() => (sure ? forgetBlock(id) : setSure(true))}>{sure ? 'Really delete?' : 'Delete'}</button>}
         </div>
-        {on && <Drag label="Strength" help="0 is off, 1 is the original, more exaggerates" x={pick.strength} lo={0} hi={3} text={show(pick.strength)} onDrag={(x) => editBlock(id, { strength: x })} />}
+        {on && <Drag label="Strength" help={`0 is off, 1 is the original, more ${base.replaces ? 'makes the rules below stronger' : 'exaggerates'}`} x={pick.strength} lo={0} hi={3} text={show(pick.strength)} onDrag={(x) => editBlock(id, { strength: x })} />}
         {on && <Morph b={base} to={pick.morph?.to} t={pick.morph?.t ?? 0} set={(to, t) => editBlock(id, { morph: to ? { to, t } : undefined })} />}
         <div class="row"><h3 class="grow">Made of {now.rules.length} {now.rules.length === 1 ? 'rule' : 'rules'}</h3><button class="small quiet" onClick={() => setAll(!all)}>{all ? 'Only used sliders' : 'All sliders'}</button></div>
         {mixed && <p class="fine dim">These rules are the mix. Move the morph back to 0% to change sliders, or save it as your own block.</p>}

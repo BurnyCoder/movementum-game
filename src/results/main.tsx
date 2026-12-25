@@ -40,8 +40,9 @@ const VERDICT: Record<Decision, string> = { supported: 'Supported by the rule we
 
 /** The latest run of an experiment, and the first one if there are two. */
 const runs = <K extends keyof Runs>(k: K): [now: Runs[K], first: Runs[K]] => (s[k] ? [s[k], s.first[k]] : [s.first[k], undefined]);
-/** Says what the first run gave, so that nobody has to look for it. */
-const Before = ({ was, children }: { was: { decision: Decision } | undefined; children: ComponentChildren }) => (was ? <p class="before"><b>The first run: {was.decision}.</b> {children} Afterwards we compared all tricks with their sources again, corrected the errors we found and ran the whole experiment a second time. This page shows the second run.</p> : null);
+/** Which version was tested: beside a second run what the first one gave, otherwise that the second one is still missing. */
+const Before = ({ was, children }: { was: { decision: Decision } | undefined; children: ComponentChildren }) => (was ? <p class="before"><b>The first run: {was.decision}.</b> {children} Afterwards we compared all tricks with their sources again, corrected the errors we found and ran the whole experiment a second time. This page shows the second run.</p>
+  : <p class="before"><b>This run tested a version with errors.</b> Afterwards we found mistakes in the rules of many tricks and in the simulation, and corrected them in the game. The experiment should be repeated with the corrected version. That is postponed, so what it would give is open.</p>);
 
 /** One experiment: its question, the verdict and the charts, or a note that it has not been run. */
 function Experiment({ id, title, why, decision, children }: { id: string; title: string; why: string; decision?: Decision | undefined; children?: ComponentChildren }) {

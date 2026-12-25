@@ -97,6 +97,7 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 - Settings on the way between two directions (`upward`, `oldWay`, `alongNormal`, `steepest`) and shares of a turn stop at 1, the second direction.
 - A memory that is `set` is set at every strength above 0, because half of a moment or of a yes would mean something else. If the same block lets this number run down with `leak` or with `add: -1`, it is a timer or a count, and keeps its pace at every strength. All other `add`, `keep`, `fill` and `leak` grow and shrink with the strength.
 - A `ground`, `hit` or `clock` rule that an event starts needs `lasts`. Without it the rule would never count, so the checker refuses it.
+- Above strength 1 a block that replaces a rule makes its own version stronger; the replaced rule stays off. So the style *Low gravity* at strength 2 has twice its low gravity, which is the ordinary one again.
 - A block that replaces a tag by 0 and brings its own jump switches off the ordinary jump at every strength above 0. Two jumps cannot share one take-off.
 - An action of N steps ends in the slot `timers`, N steps after the step in which it began. Slots before the one that started it miss the first of these steps, so they see it N - 1 times. Only `input`, which comes before `timers`, sees it once more at the end.
 
