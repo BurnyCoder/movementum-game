@@ -1,8 +1,0 @@
-{ "id": "rater-a-19", "name": "Squeezed by an ice block", "game": "unknown", "family": "Rater", "badge": "model", "sources": [],
-  "plain": "Swim between a wall and an ice block that comes down on you. The block has a hitbox of its own: it overlaps you, and you are pushed on into the wall until you are free, on the other side.",
-  "note": "The block comes down as a moving piece of the room; the rod and cancelling it are not shown.",
-  "replaces": { "push out": 0 },
-  "rules": [ { "form": "spring", "tag": "squeezed", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "direction": "-wall" } ],
-  "demo": { "on": "base", "with": ["swim"], "room": { "pieces": [ { "at": [0, -5, 0], "size": [200, 10, 200] }, { "at": [0, 4, -3.25], "size": [20, 8, 1] }, { "at": [0, 1.6, 0], "size": [60, 3.2, 60], "zone": true, "tags": ["water"] }, { "at": [0, 4, -1.8], "size": [1.5, 1, 1.5], "tags": ["ice"], "motion": { "by": [0, -2.5, 0], "every": 8, "shape": "sine" } }, { "at": [0, 2, -13.8], "size": [20, 4, 20], "zone": true, "tags": ["out of bounds"] } ], "spawn": [0, 0.2, 0] },
-    "seconds": 5, "hands": { "steps": [ { "hold": ["forward"], "for": 2 }, {} ] },
-    "read": "in:out of bounds", "expect": [1, 1], "control": { "rule": 0, "set": { "strength": 0 }, "expect": [0, 0] } } }

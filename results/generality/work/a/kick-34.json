@@ -1,6 +1,0 @@
-{ "id": "rater-a-kick-34", "name": "New direction after a hit, as a kick", "game": "unknown", "family": "Rater", "badge": "model", "sources": [],
-  "plain": "Hold up while a hit throws you. Once you may act again, push in any direction: your flat speed is wiped and given back in full that way.",
-  "note": "The hit is the start speed of the demo, the 0.4 s without control are a free number. The size of the new speed is the old speed, not a typed number.",
-  "rules": [ { "form": "kick", "tag": "new direction", "when": ["press:forward", "press:back", "press:left", "press:right"], "strength": "[key:jump]", "if": ["!standing", "[since:press:jump] >= 0.4", "[air time] >= 0.4"], "parts": [ { "axis": "travel", "keep": 0 }, { "axis": "keys", "add": "[flat speed before]" } ] } ],
-  "demo": { "on": "base", "start": { "speed": 12, "up": 12 }, "seconds": 1.1, "hands": { "steps": [ { "hold": ["jump"], "for": 0.45 }, { "hold": ["jump", "right"] } ] },
-    "read": "along side", "expect": [11.9, 12.1], "control": { "rule": 0, "set": { "strength": 0 }, "expect": [null, 7.1] } } }

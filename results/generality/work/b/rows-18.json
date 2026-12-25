@@ -1,9 +1,0 @@
-{"id":"r18","name":"Guard push","game":"unknown","family":"Rater","badge":"model","plain":"Leaving through the door puts you inside the guard standing there, who pushes you backward and out of bounds.",
-"replaces":{"push out":0},
-"rules":[
-{"form":"place","tag":"door","when":"enter:door","to":"exit","keep":0},
-{"form":"spring","tag":"guard push","slot":"stuck","if":["stuck"],"target":"overlap","direction":"-facing","result":"position","sum":1}
-],
-"demo":{"on":"base","room":{"pieces":[{"at":[20,-5,0],"size":[10,10,12]},{"at":[20,1,-3],"size":[2,2,0.5],"zone":true,"tags":["door"],"exit":{"at":[0,0,-0.2],"yaw":0}},{"at":[0,-5,-4.9],"size":[10,10,10.2]},{"at":[0,1.5,0.1],"size":[10,3,0.2]},{"at":[0,0.9,-0.35],"size":[0.7,1.8,0.7]}],"spawn":[20,0.001,0]},"seconds":2,
-"hands":{"steps":[{"hold":["forward"],"for":0.45},{}]},
-"read":"fallen","take":"most","expect":[2,null],"control":{"rule":1,"set":{"strength":0},"expect":[null,0.2]}}}
