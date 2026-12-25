@@ -2,6 +2,28 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-25, 01:20
+
+**In plain words:** before the real experiments we compared 45 runs with rules that other people published or that a second writer wrote from the same source. That uncovered mistakes in our tricks and two in the simulation. They are fixed. The experiment programs were reviewed too, and every finding is dealt with. No experiment has been run yet.
+
+| Step | State |
+|---|---|
+| Second versions of 29 tricks, written by agents that did not see our rules | done: 12 agreed within 1% at the first try, 23 after corrections on both sides |
+| Comparison with two public packages (Minecraft gliding, Line Rider) | done: 8 of 13 runs agreed at the first try, 15 of 16 now |
+| [Review of the experiment programs](reviews/2026-12-25-experiment-code.md) | done, all 12 findings fixed |
+| Rival explanations of 24 corrected tricks judged again | done |
+| Preregistration | version 4 |
+| New demo runs for 15 levels, because the corrected tricks move differently | done; all 42 levels that need a run have one |
+| Experiments | next, after this version is frozen |
+| Paper, poster, final README and audit | open |
+
+**What went wrong since the last entry**
+- Fuses of grenades and rockets burned one step too short.
+- Zones came one step late if you started inside them.
+- A crash during an experiment would have been skipped silently, and a trick could have passed because of it. The programs now stop instead.
+- The bot tapped keys at a rhythm counted in steps. A check at another step rate would have changed the rhythm as well.
+- One second version was wrong because our task sheet described a start that the original game does not allow. The sheet was corrected, not the trick.
+
 ## 2026-12-24, 23:50
 
 **In plain words:** every puzzle now really needs its trick, 44 more tricks are in, and the simulation is faster. The programs for the experiments are written and tested with invented data. No experiment has been run yet.
