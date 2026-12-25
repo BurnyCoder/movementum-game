@@ -1,6 +1,6 @@
 # Preregistration
 
-Version 2, written on 2026-12-24, before any of the experiments below was run. Version 1 is commit `8ce08b9`; an independent review ([reviews/2026-12-24-preregistration.md](reviews/2026-12-24-preregistration.md)) led to the changes listed near the end. This text fixes the questions, the measures, the tests, and what would prove us wrong. The background is in [literature-review.md](literature-review.md) and [standardized-methods-review.md](standardized-methods-review.md); "methods review" below means the second one.
+Version 3, written on 2026-12-25, before any of the experiments below was run. Version 1 is commit `8ce08b9`, version 2 is commit `cda263e`. All changes since version 1 are listed near the end with date, reason and what was known. This text fixes the questions, the measures, the tests, and what would prove us wrong. The background is in [literature-review.md](literature-review.md) and [standardized-methods-review.md](standardized-methods-review.md); "methods review" below means the second one.
 
 **In plain words.** Movementum says that very different speed tricks from games are special cases of twelve general rules. We ask four questions. Can the rules describe tricks they were not made for? Is the reason we give for each trick the real reason inside our simulation? Do tricks with different reasons combine better than tricks with the same reason? Does a map-based search find more kinds of fast movement than plain guessing?
 
@@ -19,7 +19,11 @@ These facts were known when this was written. They are not results of the experi
 - 49 number checks on an early engine all gave the expected values. Most expected values came from the same research as the rules, so this shows that the forms can *express* the tricks and nothing more.
 - 2,500 pairs of rows were run on that early engine, only to see whether numbers stay finite. We looked at crashes and limits, not at whether pairs combine well.
 - **Every block ships with a demo and a control.** The control sets the predicted cause to its ordinary value and must remove the effect, otherwise the block is not accepted. So one part of experiment 2, "the predicted fix removes the gain with the scripted demo hands", is known in advance and is not evidence. The rival fixes, the runs with all rivals fixed, and the repeated search after each fix have not been run.
-- One run of 5 seconds takes about 20 ms on one processor core. Budgets below follow from that.
+- One run of 5 seconds takes about 20 ms on one processor core. Budgets below follow from that. (Since then the simulation became faster; 15 workers manage about 1,200 runs per second.)
+- **Trial runs on 2026-12-24 and 25** tested the programs. They used the word "pilot" instead of the public random number. They looked at three things:
+  - *Experiment 2:* blocks with the badge "model", which are not part of the experiment, with and without the block. No cause and no rival was changed.
+  - *Experiment 3:* 58 of my own idea blocks alone on the course (26 were fast enough). No pair was run. The course was changed afterwards.
+  - *Experiment 4:* all three methods with 2 seeds and 2,000 runs instead of 20 and 20,000. This is a glimpse of hypothesis 4: the QD-scores were 203 and 197 for MAP-Elites, 194 and 183 for random search, 151 and 182 for hill climbing. Nothing was tuned afterwards.
 
 ## Validation (no hypothesis)
 
@@ -57,12 +61,18 @@ All mismatches are reported, also those that we then fix.
 
 **Hypothesis 2.** For at least 80% of the tested blocks, the predicted cause is needed for the gain and neither rival explanation is.
 
-- **Blocks.** All blocks in the frozen version that have the badge "source code", a named `cause`, a control and two `rivals`. The control must change named sliders; switching the block off does not count. Each block is measured in the room, for the time and with the reading of its own demo, as stored in the frozen version. The gain without fixes must be at least 1 m/s (or 0.5 m for height and distance), at least 10% over the same run without the block, and at least 20 times the standard deviation between seeds. The number that drop out is reported by reason.
-- **Rivals.** The author of each block wrote two other explanations, each as one changed setting, without running them. An agent that wrote no rows then checks the list for weak rivals and may add a third one. Both lists are stored in the frozen version, before any rival is run.
+- **Blocks.** All blocks in the frozen version that have the badge "source code", a named `cause`, a control and two `rivals`, at least one of them strong (see below), and whose demo reads a speed, a height or a distance; other readings cannot be judged by the thresholds. The control must change named sliders; switching the block off does not count. Each block is measured in the room, for the time and with the reading of its own demo, as stored in the frozen version. The gain without fixes must be at least 1 m/s (or 0.5 m for height and distance), at least 10% over the same run without the block, and at least 20 times the standard deviation between seeds. The number that drop out is reported by reason.
+- **Rivals.** The author of each block wrote two other explanations, each as one changed setting, without running them. Three agents that wrote no rows then judged every rival, without running anything, and could add a third one. All verdicts and additions are in [rival-review.json](../research/rival-review.json) in the frozen version. Of 502 rivals they called 134 *strong* (a serious other explanation, and the change really takes it away), 357 *weak*, and 11 *needed* (the trick cannot happen without it). They added 158. What follows from that:
+  - A block without any strong or added rival is not counted. This is known to remove 28 of 251 blocks.
+  - *Needed* rivals are dropped: they say nothing about the cause.
+  - *Weak* rivals stay. They can only make a block fail, never help it to pass.
 - **Conditions per block:** without the block; full block; predicted cause fixed; each rival fixed; all rivals fixed; and one slider of the block, drawn at random among those that are neither cause nor rival, set to its neutral value.
-- **Hands.** Every condition is played by the scripted demo hands and by the bot, which searches again from scratch in that condition (1,000 runs, 5 seeds). The best result counts, so a gain is not declared gone only because old inputs no longer fit.
+- **Hands.** Every condition is played by the scripted demo hands and by the bot, which searches again from scratch in that condition (1,000 runs, 5 seeds). The best result counts, so a gain is not declared gone only because old inputs no longer fit. For the standard deviation between seeds, the value of a seed is the better one of the scripted hands and the bot with that seed.
 - **Measure.** Remaining gain = (fixed − without) ÷ (full − without).
 - **A block passes** if less than 10% of the gain remains with the predicted cause fixed, and at least 50% remains with each rival fixed. If a rival leaves less than 10%, the block fails as "rival needed"; between 10% and 50% as "rival partly needed". **The hypothesis fails if more than 20% of the tested blocks fail.** With fewer than 20 blocks the result is inconclusive. The share of passing blocks is reported with a 95% Clopper–Pearson interval.
+- **Reported apart, named in advance.**
+  - Blocks with one strong rival, and with two or more.
+  - Blocks whose fix takes the whole push away (an amount set to 0), and blocks whose fix changes *how* the push works, such as its direction, its limit or what it measures. The first kind (86 of 251) only shows that the push is needed, which is little news. The second kind (165) is the real test.
 - **Weak rivals.** If the randomly drawn sliders leave the gain as often as the rivals do, the rivals were no real test, and the report says so.
 - **Scope.** This is an intervention, so it supports a causal claim, but only about our simulation and not about the original games.
 
@@ -72,7 +82,7 @@ All mismatches are reported, also those that we then fix.
 
 - **Blocks.** Four blocks for each of the eight causes. This makes 48 same-cause and 448 different-cause pairs. All run on the default person with the block `base`, at 120 ticks per second; a tick rate stored in a block is ignored here.
 - **Labels.** The cause of each block was written by its author. A second agent that is not told the hypothesis labels all eligible blocks again from their rules and texts. Blocks with two different labels are not eligible.
-- **Eligible** is a block that names a cause, has no `exclusive` word, does not change the body, does not reach the safety limit alone, and on the course reaches at least 1.1 times the score of the empty stack.
+- **Eligible** is a block that names a cause, has no `exclusive` word, does not change the body, does not reach the safety limit alone, and on the course reaches at least 1.1 times the score of the empty stack. This check uses the bot with 1,500 runs and 3 seeds; the median counts.
 - **Which four.** Eligible blocks are put in random order. Going down the list, a block is taken if
   1. its cause still needs blocks;
   2. no block with the same `variantOf` word was taken;
@@ -80,9 +90,9 @@ All mismatches are reported, also those that we then fix.
   4. neither it nor a taken block switches off a rule of the other (`replaces`).
 - **Bot check.** The bot must reach at least 80% of the speed of each block's own scripted hands on the course. A block that fails becomes ineligible and the whole selection is made again. All this happens before any pair is run, and every step is logged.
 - **Too few blocks.** A cause with fewer than four blocks is dropped and the numbers above change accordingly. With fewer than six causes the result is inconclusive.
-- **Course and start.** One course for all: flat ground, a wide corridor, ramps down and up, low ceilings, ice, stairs and a moving floor, repeated every 60 m. Start at 5 m/s, 5 seconds.
+- **Course and start.** One course for all: flat ground, a wide corridor, ramps down and up, low ceilings, ice, stairs and a moving belt, repeated every 60 m for 600 m in both directions and flat beyond that ([course.ts](../experiments/course.ts)). Start at 5 m/s, 5 seconds.
 - **Score of a run.** *S* is the highest speed that was held for a full second, counted as at least 1 m/s. In formula: the largest, over all one-second windows, of the smallest total speed in the window.
-- **Search.** Each search has 1,500 runs and is repeated with 10 seeds. Round 1: every block alone, and the empty stack. Round 2: the same again, starting from the best run of round 1. Pairs are searched once: five seeds start from the best round-1 run of the first block, five from that of the second, and in each group both stack orders occur. So every score rests on 3,000 runs. A value is the median over seeds.
+- **Search.** Each search has 1,500 runs and is repeated with 10 seeds. Round 1: every block alone, and the empty stack. Round 2: the same again; each seed starts from its own best run of round 1. Pairs are searched once, and each seed starts from the round-1 run of the same seed: five seeds take the one of the first block, five that of the second, and in each group both stack orders occur. So every score rests on 3,000 runs. A value is the median over seeds.
 - **Scores of a pair**, each zero if the two gains combine in the plainest way on that scale:
   - gains multiply: `log(S_ab · S_0 / (S_a · S_b))`
   - gains add: `log(S_ab / max(1, S_a + S_b − S_0))`
@@ -95,18 +105,18 @@ All mismatches are reported, also those that we then fix.
 - **Interval.** 95% from 10,000 bootstrap samples of whole causes; a second one from resampling all 32 blocks. Pairs of a block with itself that arise in resampling are dropped.
 - **Named in advance as secondary:** medians instead of means; the plain sum score `S_ab − S_a − S_b + S_0` in m/s; without pairs that hit the safety limit; same-form against different-form pairs, because blocks with one cause often share a form; the three averages (self, same cause, different cause).
 - **Pairs that hit the safety limit** (10⁶ m/s) stay in, counted at the limit, and their number is reported.
-- **Controls.** The empty stack; four neutral blocks (a real block with strength 0), whose scores must be 0 within the spread between seeds; random inputs instead of the bot.
+- **Controls.** The empty stack; four neutral blocks (a real block with strength 0), each with eight partners, whose scores must be 0 within the spread between seeds; random inputs instead of the bot (the median of 200 random plans).
 - **Sensitivity.** On 40 pairs drawn at random, with 4 seeds: tick rate 60, 120 and 240; strength 0.5, 1 and 1.5; budget × 0.25, × 1 and × 4.
 
 ## Experiment 4: does a map-based search find more?
 
 **Hypothesis 4.** With the same number of runs, MAP-Elites reaches a higher QD-score than random search and than hill climbing.
 
-- **Methods.** [MAP-Elites](https://arxiv.org/abs/1504.04909) keeps the best solution per kind of movement, picks a filled cell at random, changes its solution and tries again; its first 10% of runs are random. Hill climbing is the bot's own search with *S* as goal. Random search draws every solution afresh. A solution is a set of slider values inside the range seen in real rows, plus the bot's inputs. All three use the same changes and the same ranges.
+- **Methods.** [MAP-Elites](https://arxiv.org/abs/1504.04909) keeps the best solution per kind of movement, picks a filled cell at random, changes its solution and tries again; its first 10% of runs are random. Hill climbing is the bot's own search with *S* as goal. Random search draws every solution afresh. Each seed draws three blocks; all methods get the same three. A solution is a value for each of their number sliders, inside the range seen in real rows, plus the bot's inputs. Sliders for which the rows know only one value stay fixed. A change alters either the inputs or one to three sliders. All three methods use the same changes and the same ranges.
 - **The map** has 12 × 12 cells: share of time in the air (0 to 1), and how much the path turns (0 to 360° per second, more counts as 360). As in the cited paper, *every* solution that any of the three methods tries is entered into such a map with the same rules, so all are compared on what they found on the way.
 - **Score** of a cell: log *S*, with *S* as in experiment 3. **QD-score**: sum over all filled cells. Solutions that hit the safety limit, or whose *S* changes by more than 20% at half or double the tick rate, are not entered. These check runs count towards the budget.
 - **Budget.** 20,000 runs per method, 20 seeds each.
-- **Test.** Median QD-score with a 95% bootstrap interval of the difference (10,000 samples over seeds). **The hypothesis fails unless both intervals lie above zero.** Coverage and best score are reported too.
+- **Test.** Median QD-score with a 95% bootstrap interval of the difference (10,000 samples over seeds; a seed is drawn with all its methods, because they share the blocks). **The hypothesis fails unless both intervals lie above zero.** Coverage and best score are reported too.
 - **Finds.** A find is called *new* only after a web search for the same cause. That judgement is separate from this test and is exploratory.
 
 ## The bot
@@ -149,6 +159,7 @@ Every change is listed here with its date, its reason and its expected effect.
 | Date | Change | Reason | Known results at that time |
 |---|---|---|---|
 | 2026-12-24 | Version 2: rules for "fits", baseline and decoys; the statement about what we had seen of the lists was wrong and is corrected; draws use a public beacon; rivals must leave at least half of the gain; third scale and logarithmic scores; equal search effort; blind second labels; all methods of experiment 4 fill the same map | Independent review of version 1 | None. No experiment had been run |
+| 2026-12-25 | Version 3: the review of the rivals and what follows from it; blocks whose fix takes the whole push away are reported apart; budget of the eligibility check; which run each search starts from; standard deviation between seeds; the solution in experiment 4; the course has a belt instead of moving platforms and is 600 m long each way; paired resampling of seeds in experiment 4; number of partners of neutral blocks and of random plans | Writing the programs showed what version 2 had left open. The reviewers found that most rivals were weak, and that many fixes only remove the whole push. Belts cost less computing time than platforms | The trial runs named under "What we already know". No rival, no pair and no drawn glitch had been run |
 
 ## Limits
 
