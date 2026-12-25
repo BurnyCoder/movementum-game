@@ -12,7 +12,7 @@ The catalogue has \val{project.blocks} blocks with \val{project.rules} rules, th
 
 \paragraph{Demonstration and control.} \val{project.with a demo} blocks carry a demonstration: scripted inputs, a room, and a range in which the result must lie. Each also has a control, after which the effect should be gone: the same run with one named setting changed to its ordinary value (\val{project.control changes one setting} blocks), with several settings changed at once (\val{project.control changes several settings}), or with the whole block switched off (\val{project.control switches the block off}, none of which names a cause). In \val{project.control without effect} block the control no longer removes the effect since its rules were corrected (\cref{sec:validation}); we left it as a failed prediction. \Cref{fig:examples} shows twelve of them. The project's automatic tests run all of them. This is a check that a block does what its author says. It is no evidence that the original game works that way.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{examples}
 \caption{Twelve demonstrations: speed over time with the trick (blue) and with its named cause set to an ordinary value (orange). The first ten are tricks of existing games, the last two are ideas of ours. The word after the game says where the rule comes from. Vertical axes differ.}
@@ -21,7 +21,7 @@ The catalogue has \val{project.blocks} blocks with \val{project.rules} rules, th
 
 \paragraph{Eight causes.} For \val{project.with a cause} blocks we name why speed can grow, with one of the eight words in \cref{tab:causes}. We made this list ourselves by looking at the tricks. It is a working vocabulary, and experiment~3 tests one thing that it should predict.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{The eight causes. Our own ideas count as one game.}
 \label{tab:causes}

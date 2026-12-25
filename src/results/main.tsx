@@ -20,7 +20,7 @@ interface Task { task: number; title: string; game: string; source?: string; dec
 interface Difference { difference: number; interval: [number, number] }
 /** Experiments 2 to 4. They ran twice: on the frozen version, and again after errors in the tricks had been corrected. */
 interface Runs {
-  cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share };
+  cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share; 'single rival takes half': Share; 'random slider takes half': Share };
   pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale> };
   maps?: { decision: Decision; seeds: number; curves: Record<string, number[][]>; finals: Record<string, number[]>; 'qd: map-elites minus': Record<string, Difference> };
 }
@@ -84,7 +84,7 @@ function Cause() {
   const [c, was] = runs('cause'), tested = c?.blocks.filter((b) => !b.dropped) ?? [];
   const dots = (is: (key: string) => boolean): Point[] => tested.flatMap((b) => Object.entries(b.left).filter(([k]) => is(k)).map(([, v]) => ({ x: 100 * v, tip: [nameOf(b.block), `${percent(v)} of the gain is left`, `Named cause: ${b.cause}`, b.failed ? `Failed: ${b.failed}` : 'Prediction held'] })));
   return <Experiment id="cause" title="2. Is the cause we name the real one?" decision={c?.decision} why="For each trick with published source code we named one cause and at least two rival explanations before the test. Each was set to an ordinary value, and a search program tried again to gain speed. The cause should take over 90% of the gain away, no rival explanation more than half.">
-    {c && <><p>The prediction held for {c.passed.k} of {c.passed.n} tricks ({percent(c.passed.share)}; 95% interval {percent(c.passed.low)} to {percent(c.passed.high)}). At least 80% were needed.</p>
+    {c && <><p>The prediction held for {c.passed.k} of {c.passed.n} tricks ({percent(c.passed.share)}; 95% interval {percent(c.passed.low)} to {percent(c.passed.high)}). At least 80% were needed. The rival explanations took half of a gain no more often ({percent(c['single rival takes half'].share)}) than random sliders ({percent(c['random slider takes half'].share)}), so they were a weak test, and even the predictions that held say less than we had hoped.</p>
       <Before was={was}>The prediction held for {was?.passed.k} of {was?.passed.n} tricks.</Before>
       <div class="two"><Dots title="How much of a trick is left" unit="%" low={-20} high={140} marks={[10, 50]} rows={[['Cause fixed', dots((k) => k === 'cause')], ['One rival fixed', dots((k) => k.startsWith('rival'))], ['Random slider', dots((k) => k === 'random')], ['All rivals fixed', dots((k) => k === 'all rivals')]]} note="One dot per trick and change. White line: median. Values beyond the axis sit at its ends. Dashed lines: 10% and 50%." />
         <Shares title="Predictions that held, by cause" needed={0.8} rows={[['All tested tricks', c.passed], ['Fix changes the push', c['the fix changes how the push works']], ['Fix removes the push', c['the fix takes the whole push away']], ...Object.entries(c['by cause']).map(([k, v]): [string, Share] => [capital(k), v])]} /></div>
@@ -110,7 +110,7 @@ const PAIRS = '3. Do tricks with different causes combine better?', PAIRS_WHY = 
 const against = (m: NonNullable<Runs['maps']>): string => `${Object.entries(m['qd: map-elites minus']).map(([k, d]) => `Against ${k === 'random' ? 'random search' : 'hill climbing'}: ${d.difference > 0 ? '+' : ''}${short(d.difference)} points (95% interval ${d.interval.map(short).join(' to ')})`).join('. ')}.`;
 function Maps() {
   const [m, was] = runs('maps'), kinds: [string, string, string][] = [['map-elites', 'Map search', 'var(--series-1)'], ['random', 'Random search', 'var(--series-2)'], ['hill climbing', 'Hill climbing', 'var(--series-3)']];
-  return <Experiment id="finder" title="4. Which search finds the most ways to move fast?" decision={m?.decision} why="The glitch finder in the game mixes rules and changes their sliders. It keeps the best mix for each kind of movement (a method called MAP-Elites). We compared it with plain random search and with improving one mix step by step.">
+  return <Experiment id="finder" title="4. Which search finds the most ways to move fast?" decision={m?.decision} why="The glitch finder in the game keeps the best mix for each kind of movement (a method called MAP-Elites). We compared this way of searching with plain random search and with improving one solution step by step. For the test three tricks were given each time, and only their sliders and the key presses changed.">
     {m && <><p>{against(m)}</p>
       <Before was={was}>{was && against(was)}</Before>
       <div class="two"><Curves title="Points so far" across="Runs" up="" series={kinds.map(([k, name, color]) => ({ name, color, points: m.curves[k]! }))} />

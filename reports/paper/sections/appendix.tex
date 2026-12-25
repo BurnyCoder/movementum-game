@@ -3,7 +3,7 @@
 
 \Cref{tab:formulas} gives the main formula of each form as it stands in the program. The complete list of sliders with units and neutral values is generated from the code.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms.md}} $v$ is a velocity.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Main formulas.}
 \label{tab:formulas}
@@ -19,11 +19,20 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 
 \section{All glitches of experiment 1}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\footnotesize
 \caption{The 30 drawn glitches. ``Yes'' and ``no'' are what each rater claimed about their own rules. The entry fits if the other rater accepts them. The decoys are left out. Sources: \citet{mariowiki} and \citet{zsr}; the link of each entry is in \texttt{results/generality/tasks.json}.}
 \label{tab:generality-tasks}
 \input{tables/generality-tasks}
+\end{table}
+
+\section{Comparison with public packages}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Comparison with public packages after corrections.}
+\label{tab:public}
+\input{tables/public}
 \end{table}
 
 \section{Changes after the freeze}
@@ -37,6 +46,8 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 \item \textbf{Experiment 1, frame.} Our program gave two parts of one website the wrong names: the pages of Link's Awakening were listed as those of its remake. The DX version was therefore counted as a separate game, and the frame has one game fewer than stated. No entry was wrongly kept or removed. The table above uses the right name.
 \item \textbf{Experiment 1, size of the gain.} The plan asked for a gain within 20\% of the source ``if the source gives a number''. The program did not test this. None of the cards that fit gives a number.
 \item \textbf{Experiment 1, judging.} Each rater saw all verdicts of the other one, also the reasons for ``no'', after storing their own.
+\item \textbf{Experiment 2, controls.} The plan says that every control removes the effect in its own demonstration. In fact each demonstration only had to end in a range set by the author of the block, and some ranges leave more than a tenth of the gain. For \val{first.cause.control changes two sliders} of the \val{first.cause.passed.n} tested blocks the control sets two parameters of one rule instead of one, because they belong together.
+\item \textbf{Experiment 3, analysis.} Before anybody had opened the result, a reviewer tested the program on invented data. We then fixed what ``counted at the limit'' means, and added the six tests without pairs that touch the safety limit. The planned decision is unchanged.
 \item \textbf{Experiment 3, second labels.} The sheets for the blind labeller leave out sources, links and the demonstration of each block, in addition to the fields named in the plan.
 \end{itemize}
 

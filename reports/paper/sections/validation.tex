@@ -17,23 +17,16 @@ A second agent per group had to doubt every finding, look it up again and only t
 
 \paragraph{The simulation itself.} Correct rules help little if the program that runs them is wrong. After the first runs, fresh AI reviewers looked for faults in the simulation in four rounds. The first review led to repairs that changed \val{simulation repairs.changed} of \val{simulation repairs.demonstrations} demonstrations, \val{simulation repairs.by over one percent} of them by more than 1\%. The most serious fault: a trick that saves up time was pushed by an explosion once per saved step instead of once. The second review found \val{simulation repairs.second round.faults} more faults, two of them brought in by the first repairs. A third and a fourth round, by two reviewers each, found \val{simulation repairs.third round.faults} and \val{simulation repairs.fourth round.faults} more, again some that the repairs before them had brought in. Repairing the faults of the last three rounds changed \val{simulation repairs.second round.changed}, \val{simulation repairs.third round.changed} and \val{simulation repairs.fourth round.changed} demonstrations. They concerned combinations and strengths that no demonstration contains. For example, slow motion exaggerated beyond its original strength made time run backwards. So a demonstration for every trick says little about stacks of tricks, and stacks are what experiments 3 and~4 run. We cannot claim that no fault is left. Every fault that was found now has a test, and \href{\repo/blob/main/docs/forms-changelog.md}{the list is public}.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Differences between our source-code blocks and their published sources, before the correction.}
 \label{tab:source-check}
 \input{tables/source-check}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.8\linewidth]{validation}
-\caption{Difference between our rules and a separately written version of the original rule, after corrections. The dashed line is the tolerance of 1\%.}
+\caption{Difference between our rules and a separately written version of the original rule, at the first try (ring) and with the present rules (dot). The dashed line is the tolerance of 1\%.}
 \label{fig:validation}
 \end{figure}
-
-\begin{table}[t]
-\centering\small
-\caption{Comparison with public packages after corrections.}
-\label{tab:public}
-\input{tables/public}
-\end{table}

@@ -8,7 +8,7 @@ This paper describes Movementum, a movement simulation and a game built to answe
 
 \Cref{fig:turn} shows the idea on one rule. The current single-player version of Half-Life~2 limits the speed after a jump by adding a push against the player's view whenever the speed is above the limit~\citep{sdk2013}. A player who looks forward is slowed down. A player who flies backwards is pushed further backwards. In our notation the speed limit and the glitch are the same rule, and only one slider differs: the direction of the push.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.72\linewidth]{turn}
 \caption{One rule, two behaviours. The rule corrects speed above a limit at every jump. The horizontal axis is the only slider that changes: the direction in which the correction pushes. At $0^\circ$ it is a speed cap. At $180^\circ$ it is the back hop of Half-Life~2, which doubles the excess over the limit at every hop. The start is always 400 units per second (dashed). One unit is 0.025\,m here.}

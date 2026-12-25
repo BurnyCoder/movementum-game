@@ -74,11 +74,11 @@ The package showed that many pushing red lines on exactly one spot push like a s
 
 | Run | Package | Our rows (m/s) | Package (m/s) | Within 1% |
 | --- | --- | --- | --- | --- |
-| glide: level | prismarine-physics | up to 30.15 | never more than 1.4e−13 apart | yes |
-| glide: dive and pull up | prismarine-physics | up to 36.04 | never more than 0.012 apart | yes |
-| glide: spiral | prismarine-physics | up to 19.99 | never more than 0.048 apart | yes |
-| glide: steep and jerky | prismarine-physics | up to 42.66 | never more than 0.02 apart | yes |
-| glide: rocket, climbing turn | prismarine-physics | up to 33.11 | never more than 3e−14 apart | yes |
+| glide: level | prismarine-physics | up to 30.15 | at most 1.4e−13 apart | yes |
+| glide: dive and pull up | prismarine-physics | up to 36.04 | at most 0.012 apart | yes |
+| glide: spiral | prismarine-physics | up to 19.99 | at most 0.048 apart | yes |
+| glide: steep and jerky | prismarine-physics | up to 42.66 | at most 0.02 apart | yes |
+| glide: rocket, climbing turn | prismarine-physics | up to 33.11 | at most 3e−14 apart | yes |
 | 1 stacked lines, speed upwards | lr-core | 0 | 0 | yes |
 | 2 stacked lines, speed upwards | lr-core | 27.75 | 28 | yes |
 | 4 stacked lines, speed upwards | lr-core | 103.8 | 104 | yes |
@@ -92,6 +92,10 @@ The package showed that many pushing red lines on exactly one spot push like a s
 | 100 red lines, speed after 10 frames | lr-core | 413.2 | 413.2 | yes |
 
 <!-- /table -->
+
+## The same result everywhere
+
+The third check of the plan: the same inputs must give the same run on every machine. A [test](../../../tests/browser/site.spec.ts) plays every run that ships with the game in Chromium, Firefox and WebKit, and compares the final state with the fingerprint that Node.js stored, down to the last bit. It passes in all three, and it is repeated on every change of the program. You can try your own browser on [this page](https://burnycoder.github.io/movementum-game/check.html).
 
 ## How much this proves
 

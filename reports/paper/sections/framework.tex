@@ -13,7 +13,7 @@ A \emph{form} is a general rule with \emph{sliders}. A \emph{rule} is one form w
 \item \form{Spring and push-out} pulls toward a target or pushes away from it. The target can be a rope's anchor, a hover height, or the nearest way out of a solid object. A share of the overlap may become speed. This expresses swinging, suspension, and vehicles that are thrown out of closing gates.
 \end{itemize}
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{The twelve forms. ``Blocks'' and ``Games'' count how widely each form is used; our own ideas count as one game. The formulas are in \cref{app:formulas}.}
 \label{tab:forms}
@@ -30,7 +30,7 @@ All forms share \val{project.shared settings} settings: the event that starts th
 
 The list of sliders grew from \val{framework.since version 1.sliders in version 1} in the first version to \val{framework.sliders} in the frozen version while the catalogue was written: \val{framework.since version 1.sliders added.count} names were added and \val{framework.since version 1.sliders gone.count} went, one of them by renaming. In the finished catalogue, \val{framework.since version 1.sliders added that two games use.count} of the \val{framework.since version 1.sliders added.count} are used by at least two games, so the rule for additions was applied to what we expected and not always borne out. The changes are logged with their reasons.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms-changelog.md}}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[font=\small,>=Latex,
   box/.style={draw=blue!45!black,fill=blue!5,rounded corners=2pt,align=center,inner sep=5pt,minimum height=9mm},
@@ -59,7 +59,7 @@ The list of sliders grew from \val{framework.since version 1.sliders in version 
 
 The order of rules within a tick is part of many tricks. Bunny hopping, for example, works because the jump is handled before friction, so a player who jumps in the tick of landing never feels the brakes~\citep{sdk2013}. A tick therefore has 17 named moments (\cref{fig:tick}). Each form has a usual moment, and a rule can choose another.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[font=\footnotesize,>=Latex,node distance=3.2mm,
   s/.style={draw=blue!45!black,fill=blue!5,rounded corners=2pt,minimum height=6.5mm,inner xsep=4pt}]

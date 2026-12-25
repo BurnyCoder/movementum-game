@@ -148,7 +148,7 @@ def write_public(rows, name):
     """Comparison with public packages: paths of a glide (largest difference over the whole flight), or one speed."""
     def cells(r):
         if "ticks" in r:
-            return [r["what"], r["with"], f"up to {number(r['largest speed'], 4)}", f"never more than {number(r['largest difference'], 2)} apart", "yes" if r["same"] else "no"]
+            return [r["what"], r["with"], f"up to {number(r['largest speed'], 4)}", f"at most {number(r['largest difference'], 2)} apart", "yes" if r["same"] else "no"]
         return [r["what"], r["with"], number(r["ours"], 4), number(r["theirs"], 4), "yes" if r["same"] else "no"]
     table(name, ["Run", "Package", "Our rows (m/s)", "Package (m/s)", "Within 1%"], [cells(r) for r in rows])
     return {"compared": len(rows), "same": sum(r["same"] for r in rows), "different": [r["what"] for r in rows if not r["same"]]}
