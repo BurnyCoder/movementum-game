@@ -244,6 +244,8 @@ Two more reviewers then checked these repairs and found <!-- val simulation repa
 
 Two others checked the third round in the same way and found <!-- val simulation repairs.fourth round.faults -->20<!-- /val --> more ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. One matters for a repetition: a wall that gives back more speed than it takes could make the program hang at strengths of 1.5 and 2.
 
+A fifth round, again by two reviewers, found <!-- val simulation repairs.fifth round.faults -->?<!-- /val --> faults that we repaired ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Two matter for a repetition: at strengths of 1.5 and 2 a held thing could make the program hang, and kicks with a limit of their own went past it. The result of experiment 3 had still not been looked at.
+
 **Corrections to single rows after the same review.** None of them follows from a result of an experiment.
 
 - `snark-climb-half-life`: you could climb without throwing a snark. Each jump in the air now needs a snark thrown at most 0.3 seconds before.

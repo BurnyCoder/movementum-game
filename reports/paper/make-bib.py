@@ -45,7 +45,7 @@ PAPERS = [
 REPAIR = {
     "demaine2018portal": [("journal = {LIPIcs, Volume 100, FUN 2018}", "booktitle = {9th International Conference on Fun with Algorithms (FUN 2018)},\n  series = {LIPIcs}"), ("Portal and Other 3D Video Games", "{Portal} and Other {3D} Video Games")],
     "ebner2013vgdl": [("@book{", "@incollection{"), ("@inbook{", "@incollection{"), ("journal = {Dagstuhl Follow-Ups}", "booktitle = {Artificial and Computational Intelligence in Games},\n  series = {Dagstuhl Follow-Ups},\n  volume = {6},\n  pages = {85--100}")],
-    "summerville2017charda": [("CHARDA", "{CHARDA}")], "lehman2018creativity": [("Fŕenoy", "Frénoy"), ("Gagńe", "Gagné")], "wardrip2009logics": [("Digitial", "Digital")], "schaul2013vgdl": [("Inteligence", "Intelligence")],
+    "summerville2017charda": [("CHARDA", "{CHARDA}")], "summerville2017jumping": [("FDG′", "FDG '")], "lehman2018creativity": [("Fŕenoy", "Frénoy"), ("Gagńe", "Gagné")], "wardrip2009logics": [("Digitial", "Digital")], "schaul2013vgdl": [("Inteligence", "Intelligence")],
     "fermi1949": [("ENRICO", "Enrico")], "clopper1934": [("THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL", "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"), ("CLOPPER", "Clopper"), ("PEARSON", "Pearson")], "lederle2017strafe": [("Digitial", "Digital")], "xiao2023phyfu": [("PhyFu", "{PhyFu}")], "fasterholdt2016jump": [("Digitial", "Digital")],
 }
 AGENT = {"User-Agent": "movementum-research-agent/0.1"}

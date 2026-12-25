@@ -46,7 +46,7 @@ The hypothesis fails unless the 95% intervals of both differences lie above zero
 
 <!-- /table -->
 
-The difference is that of the two medians, with an interval from drawing seeds with repeats.
+The second table shows medians, with the middle half of the seeds in brackets (first to third quartile). The difference in the first table is that of the two medians, with an interval from drawing seeds with repeats.
 
 - **Against random search it is better in every way we measured.** It fills more boxes, and its best run was faster in <!-- val first.maps.best: map-elites minus.random.seeds ahead -->19<!-- /val --> of <!-- val first.maps.seeds -->20<!-- /val --> seeds.
 - **Against hill climbing it finds more kinds, but not faster single runs.** Its best run was faster in only <!-- val first.maps.best: map-elites minus.hill climbing.seeds ahead -->7<!-- /val --> of <!-- val first.maps.seeds -->20<!-- /val --> seeds, and the interval of the difference contains 0. If you want only the fastest run, a map brings nothing here.
