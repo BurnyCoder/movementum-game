@@ -9,7 +9,7 @@ import { copyWorld } from '../src/sim/snapshot';
 import { vec } from '../src/sim/vec';
 import type { Projectile, World } from '../src/sim/types';
 
-vi.mock('three', async (load) => ({ ...await load<typeof THREE>(), WebGLRenderer: class { shadowMap = {}; setPixelRatio(): void { /* no screen */ } render(): void { /* nothing is drawn */ } } }));
+vi.mock('three', async (load) => ({ ...await load<typeof THREE>(), WebGLRenderer: class { shadowMap = {}; ratio = 0; domElement = { clientWidth: 1300, clientHeight: 800 }; setPixelRatio(x: number): void { this.ratio = x; } setSize(): void { /* no screen */ } render(): void { /* nothing is drawn */ } } }));
 
 const reg = loadAll(), VIEW = { yaw: 0, pitch: 0, mode: 'third person', eye: 0.9, look: 'person', distance: 6, tilt: 0 };
 const enter = (id: string): Session => new Session(reg, { level: reg.level(id)!, chosen: [{ id: 'base', strength: 1 }], body: 'person' });
@@ -116,5 +116,12 @@ describe('sound', () => {
   it('stays silent when the first click is in the menu', () => {
     const s = new Sound(); s.hush(true); s.wake(); expect(made.map((c) => c.state)).toEqual(['suspended']);
     s.hush(false); expect(made.map((c) => c.state)).toEqual(['running']);
+  });
+});
+
+describe('the picture', () => {
+  it('stays sharp when the zoom of the page or the screen changes', () => {
+    const c = new Scene({} as HTMLCanvasElement), ratio = (): number => (c.renderer as unknown as { ratio: number }).ratio;
+    for (const [screen, used] of [[1, 1], [1.5, 1.5], [3, 2]] as const) { vi.stubGlobal('window', { ...window, devicePixelRatio: screen }); c.resize(); expect(ratio()).toBe(used); }
   });
 });

@@ -62,7 +62,6 @@ export class Scene {
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.scene.background = new THREE.Color(0xa9c4e6);
     this.scene.fog = new THREE.Fog(0xa9c4e6, 150, 1400);
@@ -83,6 +82,7 @@ export class Scene {
   resize(): void {
     const c = this.renderer.domElement, w = c.clientWidth, h = c.clientHeight;
     if (w === 0 || h === 0) return;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // it changes with the zoom of the page, or on another screen; twice is sharp enough
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
   }
 
