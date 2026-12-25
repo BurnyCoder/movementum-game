@@ -157,6 +157,17 @@ A sixth agent looked at the interface: storage, links between players, keys, dra
 
 You can now also turn your view with the keyboard (J and K).
 
+**A third check.** One more agent tried to break these repairs. It played 140 random games, and all of them ended as recorded when played again. It put 43 old faults back, and the tests caught 38. Two of the other five were gaps in the tests, two could not be noticed by a player, and one is caught by another test file. It found six smaller faults, all repaired, each with a test that failed before:
+
+| Weight | Fault | Now |
+| --- | --- | --- |
+| Medium | Key N, the Build button and "Put down" still spoiled a recording or demonstration that you watch | They do nothing then, and say why |
+| Medium | With a panel open at the goal the world went on. If you then fell, the result of the run disappeared | The world stands still at the end of a run |
+| Low | A link to a run of more than half an hour was called damaged | It is called too long, and such a run cannot be shared or saved as a file |
+| Low | Buttons that a recording refuses still left a new block of your own behind | Nothing is left behind |
+| Low | A key pressed during a demonstration was played in the first moment of your own turn | It is forgotten |
+| Low | After watching the first level, you started with the tricks that it hands out on the way | You start with those of the beginning. While repairing this we found the same after a fall back to a checkpoint |
+
 Not solved: a saved recording with your own tricks plays only in a browser that has them. A link carries them along.
 
 ## Did the reviewers of the tricks see results?
