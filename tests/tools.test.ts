@@ -1,6 +1,9 @@
 /** Morph, live label and links: they must leave known tricks exact and survive every pair of blocks. */
 import { describe, expect, it } from 'vitest';
-import { loadAll } from '../tools/data';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadAll, root } from '../tools/data';
+import { cataloguePage, formsPage } from '../tools/docs';
 import { compile, newWorld } from '../src/rows/compile';
 import { morph } from '../src/rows/morph';
 import { nearest } from '../src/rows/nearest';
@@ -81,4 +84,9 @@ describe('replays', () => {
     expect(new Rerun(reg, r).check()).toBe(true);
     expect(new Rerun(reg, { ...r, commands: r.commands.slice(1) }).check()).toBe(false);
   });
+});
+
+describe('reference pages', () => {
+  const stored = (f: string): string => readFileSync(join(root, 'docs', f), 'utf8').replaceAll('\r\n', '\n');
+  it('match the code and the data (otherwise run: npm run docs)', () => { expect(stored('forms.md') === formsPage(reg)).toBe(true); expect(stored('catalogue.md') === cataloguePage(reg)).toBe(true); });
 });
