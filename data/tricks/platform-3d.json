@@ -1037,7 +1037,7 @@
   "plain": "Two direction keys at once make every step 28 % longer. In the air your heading turns slowly, so swapping left and right quickly keeps you going straight ahead with the long steps of a diagonal.",
   "how": "Jump, hold W and swap between A and D as fast as you can.",
   "why": "The bonus looks at your keys. Your motion follows your heading. Swap fast enough and the two never meet.",
-  "note": "Swapping every tick gives 1.265 times the walking speed, every third tick 1.20, and on the ground, where he turns at once, only 0.90. Measured in the game: 1.25 to 1.28.",
+  "note": "Swapping every tick gives 1.265 times the walking speed, every third tick 1.20, and on the ground, where he turns at once, only 0.90. Measured in the game: 1.25 to 1.28. Between strength 0 and 1 the long step is not fully taken back, so the speed runs away.",
   "units": {"lim": 6, "t": 0.0333333333333},
   "replaces": {"diagonal": 0},
   "rules": [

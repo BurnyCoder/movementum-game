@@ -61,6 +61,8 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 150px); }
 .hint { max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
 .start-hint { background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
+/* An open panel (430 px wide) must not cover the boxes in the middle: they get the free width around the centre. */
+#ui:has(.side) :is(.hint, .start-hint) { max-width: clamp(220px, 100vw - 920px, 620px); }
 .wheel { width: 210px; background: var(--bg); border-radius: 12px; padding: 9px 13px; display: grid; gap: 5px; font-size: 14px; }
 .wheel > i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; } .wheel > i > i { display: block; height: 100%; background: var(--accent); }
 .pin { padding: 0 6px; margin-left: 6px; font-size: 11px; border-radius: 6px; color: var(--ink-2); background: none; }
