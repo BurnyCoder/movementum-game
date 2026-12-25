@@ -23,6 +23,12 @@ const rulesOf = (b: (typeof blocks)[number]): Record<string, unknown>[] => [...b
 const meet = (a: (number | null)[] | undefined, b: (number | null)[] | undefined): boolean => !!a && !!b && (a[0] ?? -Infinity) <= (b[1] ?? Infinity) && (b[0] ?? -Infinity) <= (a[1] ?? Infinity);
 const lines = (folder: string): number => readdirSync(join(root, folder), { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f)).reduce((n, f) => n + readFileSync(join(root, folder, f), 'utf8').split('\n').length, 0);
 const games = [...new Set(blocks.filter((b) => !b.idea).flatMap((b) => gamesOf(b.game)))].sort();
+
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(join(root, ...path), 'utf8')) as T;
+/** The map of the research: which block or world piece shows each researched trick, and where there is none, why. "catalogue" is the list of the plan, "finds" are the later web searches. */
+const research = json<Record<'catalogue' | 'finds', Record<string, { blocks: string[]; pieces?: string[]; note?: string }>>>('research', 'coverage.json');
+/** Entries that nothing in the game shows, because they were not built or because no source explains them. The rest without a block needs none (a plain box in the map editor, a tool, a note about sources), and its note says so. */
+const notBuilt = (part: keyof typeof research): number => Object.values(research[part]).filter((e) => !e.blocks.length && !e.pieces?.length && /not built|no known cause|only a lead/.test(e.note ?? '')).length;
 if (process.argv.includes('--games')) console.log(games.join('\n'));
 writeFileSync(join(root, 'results', 'counts.json'), `${JSON.stringify({
   blocks: blocks.length, games: games.length, families: new Set(blocks.map((b) => b.family)).size,
@@ -33,6 +39,8 @@ writeFileSync(join(root, 'results', 'counts.json'), `${JSON.stringify({
   // A control whose result may lie where the demo's result lies shows nothing.
   'control without effect': by((b) => b.demo?.control && meet(b.demo.expect, b.demo.control.expect)),
   forms: Object.keys(FORMS).length, sliders: Object.values(FORMS).reduce((n, f) => n + Object.keys(f.sliders).length, 0), 'shared settings': Object.keys(CARD).length, readings: Object.keys(READINGS).length, events: Object.keys(EVENTS).length, facts: Object.keys(FACTS).length, vocabulary: VOCABULARY_VERSION,
+  'catalogue entries': Object.keys(research.catalogue).length, 'catalogue entries not built': notBuilt('catalogue'), 'web finds': Object.keys(research.finds).length, 'web finds not built': notBuilt('finds'),
+  'games on the menu': json<unknown[]>('data', 'presets.json').length,
   pieces: kinds.length, courses: starting('course-'), puzzles: starting('puzzle-'), 'lines in the core': lines('src/forms') + lines('src/sim'), 'lines in all': lines('src'),
 }, null, 1)}\n`);
 
@@ -44,7 +52,7 @@ const forms = Object.entries(FORMS).map(([id, f]) => {
   return { form: id, title: f.title, plain: f.plain, formula: f.formula, blocks: users.length, games: gamesUsing(users), sliders };
 });
 /** What the list has more than the one of the first commit (3eed87b), whose names are kept in results/vocabulary-1.json. */
-const first = JSON.parse(readFileSync(join(root, 'results', 'vocabulary-1.json'), 'utf8')) as { forms: Record<string, string[]>; shared: string[]; readings: string[]; events: string[] };
+const first = json<{ forms: Record<string, string[]>; shared: string[]; readings: string[]; events: string[] }>('results', 'vocabulary-1.json');
 const more = (now: string[], then: string[]): string[] => now.filter((x) => !then.includes(x));
 const added = Object.entries(FORMS).flatMap(([id, f]) => more(Object.keys(f.sliders), first.forms[id] ?? []).map((s) => `${id}.${s}`)), wide = new Set(forms.flatMap((f) => f.sliders.filter((s) => s.games > 1).map((s) => `${f.form}.${s.slider}`)));
 const since = {

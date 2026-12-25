@@ -70,7 +70,7 @@ A second agent per group had to doubt every finding and look it up again before 
 
 <!-- /table -->
 
-All together, the rules of <!-- val source check.blocks whose rules changed -->244<!-- /val --> tricks changed, <!-- val source check.source-code blocks whose rules changed -->213<!-- /val --> of them with the badge "source code". The others copy a corrected rule or stand on a corrected way of walking. No predicted cause changed. A control or a rival was touched only where it had copied a formula that was then corrected ([list](../preregistration.md#the-repetition-of-experiments-2-to-4)). What the sliders cannot express now stands in the note of the card.
+All together, the rules of <!-- val source check.blocks whose rules changed -->248<!-- /val --> tricks changed, <!-- val source check.source-code blocks whose rules changed -->214<!-- /val --> of them with the badge "source code". The others copy a corrected rule or stand on a corrected way of walking. No predicted cause changed. A control or a rival was touched only where it had copied a formula that was then corrected ([list](../preregistration.md#the-repetition-of-experiments-2-to-4)). What the sliders cannot express now stands in the note of the card.
 
 Files: [all findings](../../results/validation/source-check/), [what became of each](../../results/validation/corrections/), [which tricks changed](../../results/validation/changed-rows.json).
 

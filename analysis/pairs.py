@@ -4,6 +4,7 @@ appendix of reports/standardized-methods-review.md: shuffling the labels of the 
 https://doi.org/10.1016/0378-8733(88)90004-4), and a t test on one contrast per cause after additive block effects are removed.
 """
 import json
+from collections import Counter
 from itertools import combinations
 
 import numpy as np
@@ -16,7 +17,7 @@ SCALES = {
     "gains add": lambda ab, a, b, o: np.log(ab / np.maximum(1, a + b - o)),
     "gains add in speed squared": lambda ab, a, b, o: np.log(ab / np.sqrt(np.maximum(1, a**2 + b**2 - o**2))),
 }
-LIMIT = 1e6 * 0.999
+LIMIT = 1e6 * 0.999  # a pair that holds this speed for a second in the median is kept at the safety limit
 
 
 def gap(s, same):
@@ -69,14 +70,21 @@ def medians(runs, prefix=""):
     return {k: float(np.median(v)) for k, v in by.items()}
 
 
-def scored(folder, stage, suffix=""):
-    """Scores of all pairs of one stage on every scale."""
-    one, both, runs = medians(lines(f"{folder}/{stage}-singles.jsonl"), "2|"), medians(lines(f"{folder}/{stage}.jsonl")), lines(f"{folder}/{stage}.jsonl")
-    fast = {k.rsplit("|", 1)[0] for k, r in runs.items() if r.get("runaway")}
+def fast(runs, prefix=""):
+    """Everything that touched the safety limit with at least one seed."""
+    return {k[len(prefix):].rsplit("|", 1)[0] for k, r in runs.items() if k.startswith(prefix) and r.get("runaway")}
+
+
+def scored(folder, stage, suffix="", size=None):
+    """Scores of all pairs of one stage on every scale. "size" is how many pairs the plan has, and with how many seeds each."""
+    runs = lines(f"{folder}/{stage}.jsonl")
+    one, both, limit = medians(lines(f"{folder}/{stage}-singles.jsonl"), "2|"), medians(runs), fast(runs)
+    if size and (len(both), {size[1]}) != (size[0], set(Counter(k.rsplit("|", 1)[0] for k in runs).values())):
+        raise ValueError(f"{folder}/{stage}.jsonl: not {size[0]} pairs with {size[1]} seeds each")
     rows = []
     for key, ab in both.items():
         a, b = key.split("|")
-        rows.append({"a": a.removesuffix(suffix), "b": b.removesuffix(suffix), "S_ab": ab, "S_a": one[a], "S_b": one[b], "S_0": one["empty"], "at the limit": key in fast} | {n: float(f(ab, one[a], one[b], one["empty"])) for n, f in SCALES.items()})
+        rows.append({"a": a.removesuffix(suffix), "b": b.removesuffix(suffix), "S_ab": ab, "S_a": one[a], "S_b": one[b], "S_0": one["empty"], "at the limit": key in limit} | {n: float(f(ab, one[a], one[b], one["empty"])) for n, f in SCALES.items()})
     return rows
 
 
@@ -89,7 +97,8 @@ def labels_again(folder):
     both = [(b["cause"], again[b["block"]]) for b in found["blocks"] if b["eligible"]]
     n, same = len(both), sum(x == y for x, y in both) / len(both)
     chance = sum(sum(x == c for x, _ in both) * sum(y == c for _, y in both) for c in {x for x, _ in both}) / n**2
-    return {"tried": found["tried"], "fast enough": n, "same label": sum(x == y for x, y in both), "agreement": same, "kappa": (same - chance) / (1 - chance),
+    unsure = json.loads((ROOT / "research" / "second-labels-doubts.json").read_text(encoding="utf8"))  # the labeller's own second choices
+    return {"tried": found["tried"], "fast enough": n, "doubtful": sum(b["block"] in unsure for b in found["blocks"] if b["eligible"]), "same label": sum(x == y for x, y in both), "agreement": same, "kappa": (same - chance) / (1 - chance),
             "by cause": {c: share(sum(x == y for x, y in both if x == c), sum(x == c for x, _ in both)) for c in sorted({x for x, _ in both})}}
 
 
@@ -108,7 +117,7 @@ def analyse(folder="pairs", seed=1):
     same = labels[i] == labels[j]
     single = medians(lines(f"{folder}/pairs-singles.jsonl"), "2|")
     strong = medians(lines(f"{folder}/strengths.jsonl", [f"{n}*{k}|{s}" for n in names for k in (0.5, 2) for s in seeds]))
-    rng, out = np.random.default_rng(seed), {}
+    rng, extra, out = np.random.default_rng(seed), np.random.default_rng(seed + 1), {}  # what was added later has random numbers of its own, so that the planned results do not depend on it
     limit = np.array([r["at the limit"] for r in rows])
     shared = np.array([bool(forms[a] & forms[b]) for a, b in zip(i, j)])
     for name, f in SCALES.items():
@@ -118,27 +127,48 @@ def analyse(folder="pairs", seed=1):
         out[name] = {
             "gap": float(gap(s, same)), "shuffle p": shuffle_test(s, i, j, labels, rng), "cause-level p": t_p, "contrast per cause": dict(zip(np.unique(labels).tolist(), contrasts)),
             "interval, whole causes": bootstrap(s, i, j, labels, rng), "interval, blocks": bootstrap(s, i, j, labels, rng, False),
-            "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)),
+            "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)), "median, trick with itself": float(np.median(self_)),
             "median gap": float(np.median(s[~same]) - np.median(s[same])),
-            "gap without pairs at the limit": float(gap(s[~limit], same[~limit])) if (same & ~limit).any() else None,
+            **without_limit(s, i, j, labels, ~limit, extra),
             "gap by form (no shared form minus shared form)": float(s[~shared].mean() - s[shared].mean()) if shared.any() and (~shared).any() else None,
         }
     plain = np.array([r["S_ab"] - r["S_a"] - r["S_b"] + r["S_0"] for r in rows])
-    ps = [x[k] for x in out.values() for k in ("shuffle p", "cause-level p")]
-    up = all(x["gap"] > 0 for x in out.values())
     return {
         "scales": out, "pairs": rows, "blocks": chosen["blocks"], "causes": chosen["causes"], "dropped causes": chosen["dropped"], "single": single, "strengths": strong,
-        "same-cause pairs": int(same.sum()), "different-cause pairs": int((~same).sum()), "at the limit": int(limit.sum()),
+        "same-cause pairs": int(same.sum()), "different-cause pairs": int((~same).sum()),
+        "at the limit": int(limit.sum()), "at the limit, same cause": int((limit & same).sum()), "at the limit in the median": sum(r["S_ab"] >= LIMIT for r in rows),
+        "single blocks at the limit": sorted(fast(lines(f"{folder}/pairs-singles.jsonl"), "2|")), "changed strengths at the limit": sorted(fast(lines(f"{folder}/strengths.jsonl"))),
         "plain sum score in m/s": {"mean gap": float(gap(plain, same)), "median gap": float(np.median(plain[~same]) - np.median(plain[same]))},
-        "decision": "inconclusive" if len(chosen["causes"]) < 6 else "supported" if up and max(ps) < 0.05 else "not supported" if min(ps) >= 0.05 else "inconclusive",
-        "controls": controls(folder, i, j, labels, names), "sensitivity": sensitivity(folder, names, labels),
+        "decision": decide(out, len(chosen["causes"])), "decision without pairs at the limit": decide(out, len(chosen["causes"]), " without pairs at the limit"),
+        "gap below zero on every scale": all(x["gap"] < 0 for x in out.values()),
+        "controls": controls(folder, labels, names, chosen["seeds"]), "sensitivity": sensitivity(folder, names, labels),
     }
 
 
-def controls(folder, i, j, labels, names):
+def decide(scales, causes, which=""):
+    """The rule of the preregistration: supported if the gap is above zero and all six tests pass, not supported if none passes, otherwise inconclusive."""
+    ps = [x[k + which] for x in scales.values() for k in ("shuffle p", "cause-level p")]
+    if causes < 6 or None in ps:
+        return "inconclusive"
+    if min(ps) >= 0.05:
+        return "not supported"
+    return "supported" if max(ps) < 0.05 and all(x["gap" + which] > 0 for x in scales.values()) else "inconclusive"
+
+
+def without_limit(s, i, j, labels, use, rng):
+    """Gap and both tests without the pairs that touched the safety limit. One such pair weighs as much as a hundred others, so the reader must see whether
+    the answer hangs on them. The cause-level test needs pairs of both kinds for every cause."""
+    s, i, j = s[use], i[use], j[use]
+    same = labels[i] == labels[j]
+    whole = all((same & (labels[i] == c)).any() and ((labels[i] == c) ^ (labels[j] == c)).any() for c in np.unique(labels))
+    found = {"gap": float(gap(s, same)), "shuffle p": shuffle_test(s, i, j, labels, rng)} if same.any() and not same.all() else {"gap": None, "shuffle p": None}
+    return {f"{k} without pairs at the limit": v for k, v in (found | {"cause-level p": cause_test(s, i, j, labels)[0] if whole else None}).items()}
+
+
+def controls(folder, labels, names, seeds):
     """Blocks at strength 0 do nothing, so their mean score must stay within 0.05 of 0, which is about 5% in speed. Random inputs show the gap that is
     left without a search."""
-    neutral, blind, at = scored(folder, "neutral"), scored(folder, "random-inputs"), {n: k for k, n in enumerate(names)}
+    neutral, blind, at = scored(folder, "neutral", size=(32, seeds)), scored(folder, "random-inputs", size=(len(names) * (len(names) - 1) // 2, 1)), {n: k for k, n in enumerate(names)}
     same = np.array([labels[at[r["a"]]] == labels[at[r["b"]]] for r in blind])
     means = {n: float(np.mean([r[n] for r in neutral])) for n in SCALES}
     return {"neutral blocks": {n: {"mean": means[n], "largest": float(np.max(np.abs([r[n] for r in neutral]))), "as it should be": abs(means[n]) <= 0.05} for n in SCALES},
@@ -146,17 +176,18 @@ def controls(folder, i, j, labels, names):
 
 
 def sensitivity(folder, names, labels):
-    """The same 40 pairs under other settings: how alike are the scores, and what is the gap?"""
+    """The same 40 pairs under other settings: how alike are the scores, and what is the gap? Compare a gap only with that of these pairs under the usual
+    settings: few of the 40 share a cause, so it can differ from the gap of all pairs."""
     def table(label):
         k = label.removeprefix("strength-") if label.startswith("strength") else ""
-        return {(r["a"], r["b"]): r for r in scored(folder, f"sensitivity-{label}", f"*{k}" if k else "")}
+        return {(r["a"], r["b"]): r for r in scored(folder, f"sensitivity-{label}", f"*{k}" if k else "", (40, 4))}
     usual, cause = table("usual"), dict(zip(names, labels))
     out = {}
-    for label in ("rate-60", "rate-240", "strength-0.5", "strength-1.5", "budget-0.25", "budget-4"):
+    for label in ("usual", "rate-60", "rate-240", "strength-0.5", "strength-1.5", "budget-0.25", "budget-4"):
         t = table(label)
         both = [p for p in usual if p in t]
         if len(both) > 2:
             same = np.array([cause[a] == cause[b] for a, b in both])
-            out[label] = {n: {"rank correlation": float(stats.spearmanr([usual[p][n] for p in both], [t[p][n] for p in both]).statistic), "mean score": float(np.mean([t[p][n] for p in both])), "usual mean score": float(np.mean([usual[p][n] for p in both])),
+            out[label] = {"same-cause pairs": int(same.sum())} | {n: {"rank correlation": float(stats.spearmanr([usual[p][n] for p in both], [t[p][n] for p in both]).statistic), "mean score": float(np.mean([t[p][n] for p in both])), "usual mean score": float(np.mean([usual[p][n] for p in both])),
                               "gap": float(gap(np.array([t[p][n] for p in both]), same)) if same.any() and not same.all() else None} for n in SCALES}
     return out

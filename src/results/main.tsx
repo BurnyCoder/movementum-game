@@ -26,7 +26,7 @@ interface Runs {
 }
 interface Summary extends Runs {
   project: Record<string, number>; names?: Record<string, { name: string; game: string }>;
-  validation?: Compared & { rows: { id: string; ours: number; second: number | null; off: number; same: boolean }[] }; 'validation first'?: Compared; public?: Compared; 'public first'?: Compared; frame?: { entries: number; games: number };
+  'validation frozen'?: Compared; validation?: Compared & { rows: { id: string; ours: number; second: number | null; off: number; same: boolean }[] }; 'validation first'?: Compared; public?: Compared; 'public first'?: Compared; frame?: { entries: number; games: number };
   generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; 'why not'?: Record<string, number>; tasks: Task[] };
   first: Runs;
 }
@@ -120,16 +120,16 @@ function Maps() {
 }
 
 function Page() {
-  const p = s.project, v = s.validation, first = s['validation first'];
+  const p = s.project, v = s.validation, first = s['validation first'], frozen = s['validation frozen'];
   return <>
     <header style={{ display: 'grid', gap: '16px' }}><h1>Are speed glitches all the same few rules?</h1>
       <p class="lead">Players of many games have found ways to go much faster than intended. We described {p['blocks']} tricks and rule sets from {p['games']} games with only {p['forms']} general rules and their sliders. Then we tried to prove ourselves wrong.</p>
       <nav><a href="./">Play the game</a><a href={file('reports/paper.pdf')}>Read the paper</a><a href={repo}>Code and data</a><a href={file('reports/preregistration.md')}>What we wrote down in advance</a></nav></header>
     <Turn /><Examples /><Generality /><Cause /><Pairs /><Maps />
     {v && <section id="compare"><h2>How close is it to the original games?</h2>
-      <p>AI agents who had not seen our rules wrote {v.compared} tricks a second time from the published source code. {first && `At first ${first.same} of ${first.compared} gave the same result within 1%. `}After we had looked for the reason of each difference, {v.same} of {v.compared} did.{s.public && s['public first'] && ` Public packages by other people: ${s['public first'].same} of ${s['public first'].compared} runs at first, then ${s.public.same} of ${s.public.compared}.`}</p>
+      <p>AI agents who had not seen our rules wrote {first?.compared} tricks, drawn at random, a second time from the published source code. {first && `At first ${first.same} of ${first.compared} gave the same result within 1%. `}{frozen && `After we had looked for the reason of each difference, ${frozen.same} did. `}With the present rules it is {v.same} of the {v.compared} that can still be compared: one agreement had been an error on both sides.{s.public && s['public first'] && ` Public packages by other people: ${s['public first'].same} of ${s['public first'].compared} runs at first, then ${s.public.same} of ${s.public.compared}.`}</p>
       <p class="dim">Agreement after a correction is weaker evidence than agreement at the first try.</p>
-      <Table label="All comparisons" head={['Trick', 'Ours', 'Second version', 'Difference, %', 'Within 1%']} rows={v.rows.map((r) => [nameOf(r.id), r.ours, r.second, r.second === null ? null : 100 * r.off, r.second === null ? 'no second version' : r.same ? 'yes' : 'no'])} /></section>}
+      <Table label="All comparisons" head={['Trick', 'Ours', 'Second version', 'Difference, %', 'Within 1%']} rows={v.rows.map((r) => [nameOf(r.id), r.ours, r.second, r.second === null ? null : 100 * r.off, r.second === null ? 'not comparable' : r.same ? 'yes' : 'no'])} /></section>}
     <section id="rules"><h2>The {framework.forms.length} rules</h2><Table label="Show them" head={['Rule', 'In plain words', 'Tricks and rule sets', 'Games']} rows={framework.forms.map((f) => [f.title, f.plain, f.blocks, f.games])} /></section>
     <section id="limits"><h2>What this does not show</h2>
       <p>One kind of AI wrote the rules, the experiments and these texts, and other AI agents did the ratings. The causes are shown in our simulation, not in the original games. The lists of the first experiment contain almost only games by one company. The search program is not a skilled player. We did not measure whether the game is fun.</p></section>

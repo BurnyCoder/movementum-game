@@ -35,6 +35,8 @@ Then start what you want to repeat. The times are those of our own run on 8 core
 
 A run that is stopped goes on where it was when you start it again. The environment variable `WORKERS` sets how many cores it takes.
 
+The comparison with other implementations takes seconds: `npm run experiment -- compare` (separately written versions) and `npm run experiment -- public` (packages by other people). It gives the numbers of the version you run it in: <!-- val validation frozen.same -->23<!-- /val --> of <!-- val validation frozen.compared -->29<!-- /val --> agreements with `forms-frozen`, <!-- val validation.same -->20<!-- /val --> of <!-- val validation.compared -->27<!-- /val --> with the present rules ([why fewer](../reports/experiments/0-validation/experiment.md)).
+
 ## Compare
 
 Stay in the second folder. `movementum-game` is the name that `git clone` gives the project folder; if yours has another name, write that instead.

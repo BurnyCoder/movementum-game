@@ -445,8 +445,8 @@
     },
     {
      "slider": "largest",
-     "blocks": 16,
-     "games": 9
+     "blocks": 15,
+     "games": 8
     },
     {
      "slider": "keep",
@@ -567,11 +567,6 @@
      "slider": "alongNormal",
      "blocks": 17,
      "games": 12
-    },
-    {
-     "slider": "contacts",
-     "blocks": 0,
-     "games": 0
     },
     {
      "slider": "snapDown",
@@ -988,6 +983,7 @@
   ],
   "sliders gone": [
    "blast.strength",
+   "ground.contacts",
    "action.lateBy"
   ],
   "shared settings added": [],

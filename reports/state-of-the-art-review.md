@@ -12,7 +12,7 @@ Scholarly work is in [literature-review.md](literature-review.md). Methods are i
 
 1. **Every single part of our plan exists somewhere.** Live movement sliders, several rulesets in one game, movement built from combinable pieces, bit-exact replays, exploit search, and surf in the browser have all been done.
 2. **We did not find the combination:** glitches from many games and genres written as values of one small shared rule set, which can be stacked, morphed and played, together with a test of whether that rule set is general.
-3. **The nearest relatives** are Momentum Mod (many rulesets, one game), the GMTK Platformer Toolkit (live sliders, one 2D character), Unreal's Mover plugin (movement from combinable pieces, no glitches) and WebStrafe (surf in the browser, one ruleset).
+3. **The closest system we found is the shooter Xonotic.** It writes the walking rules of Quake, Quake II, Quake III, a Quake III mod and Warsow as settings of one movement code. It covers one family of shooters, and whole rulesets and not single tricks. The first version of this review missed it; the [audit of our sources](reviews/2026-12-25-audit-of-sources.md) found it. **Other near relatives** are Momentum Mod (many rulesets, one game), the GMTK Platformer Toolkit (live sliders, one 2D character), Unreal's Mover plugin (movement from combinable pieces, no glitches) and WebStrafe (surf in the browser, one ruleset).
 4. **Some tools can check our rows.** Re-implementations of Trackmania, Mario Kart Wii and Rocket League physics are published under the MIT licence. The first claims to be bit-exact, the second is tested against recorded ghosts, and the third says openly that it is only a close approximation.
 
 ## Comparison table
@@ -22,6 +22,7 @@ Scholarly work is in [literature-review.md](literature-review.md). Methods are i
 | Software | Covers | Licence, last change | Idea reused | Missing for our purpose |
 |---|---|---|---|---|
 | **Games with several movement rulesets** | | | | |
+| [Xonotic](https://gitlab.com/xonotic/xonotic-data.pk3dir) (settings for [Quake](https://gitlab.com/xonotic/xonotic-data.pk3dir/-/raw/master/physicsQ.cfg), [Quake III](https://gitlab.com/xonotic/xonotic-data.pk3dir/-/raw/master/physicsQ3.cfg), [its mod CPMA](https://gitlab.com/xonotic/xonotic-data.pk3dir/-/raw/master/physicsCPMA.cfg), [Warsow](https://gitlab.com/xonotic/xonotic-data.pk3dir/-/raw/master/physicsWarsow.cfg)) **[read]** | Settings files that make one shared movement code walk like Quake, Quake II, Quake III, CPMA or Warsow. A server option lets each player choose a set | Licence and last change not checked; settings files read on 2026-12-25 | **The closest system to ours.** We found its settings files after our forms were written. Only the rule of its Bugrigs truck is a source of our rows | One family of shooters. Whole rulesets and not single tricks. The shared code has special branches, for example for the air control of CPMA. No test of generality |
 | [Momentum Mod](https://momentum-mod.org/) ([repository](https://github.com/momentum-mod/game), [docs](https://github.com/momentum-mod/docs)) **[read]** | Surf, bhop, climb, rocket and sticky jump, accelerated hop, conc, defrag, parkour, trick surf, with timers, replays and training aids | Repository has a custom licence. Current game code is [closed](https://blog.momentum-mod.org/post/636153097782280192/you-got-a-license-for-that); docs MIT | Ruleset list, run styles, training aids | Rulesets are separate modes. Players do not combine them or edit the underlying rule. |
 | [PROJECT_JUMP](https://store.steampowered.com/app/5043430/) **[read]** | First-person jump maps with frame-rate-dependent physics, a switch between physics rates in mid-run, a course editor and a TAS mode | Commercial; early access listed for 10 January 2027 | Shows that players enjoy the frame-rate effect as a choice | One family of rules; bhop, surf and climb are announced as separate modes. |
 | [Fragsurf 2](https://github.com/Fragsurf/Fragsurf-2) **[read]** | Unity game with surf and bhop | Custom, 2021 | – | Source family only |
@@ -59,6 +60,8 @@ Papers on automated game testing, such as RAID and Go-Explore, are in the litera
 ## What each group teaches us
 
 ### Rulesets
+Xonotic shows that the walking rules of several shooters fit into one movement code with different settings. So that part of our idea is not new; what we add is single tricks, other genres and a test.
+
 Momentum Mod shows that players accept several movement laws in one game when each has its own timer and maps. Its documentation is public but incomplete: the pages for defrag and for the history of trick surf still contain placeholders. Exact values must come from the older public code or from the original games, as our plan already says.
 
 ### Sliders
@@ -84,9 +87,9 @@ Some browser ports and mods build on engine code of unclear origin. We neither u
 | Element | Status | Closest precedent |
 |---|---|---|
 | Changing movement values live and feeling the result | **Not new** | Platformer Toolkit |
-| Describing movement of several games as parameters of one model | **Not new for 2D jumps** | [Fasterholdt and others](https://doi.org/10.26503/dl.v2016i1.771) |
+| Describing movement of several games as parameters of one model | **Not new for 2D jumps, nor for the walking rules of one family of shooters** | [Fasterholdt and others](https://doi.org/10.26503/dl.v2016i1.771); Xonotic |
 | Composing movement from general pieces | **Not new** | Unreal Mover; [operational logics](https://doi.org/10.26503/dl.v2009i1.490) |
-| Several real rulesets in one game | **Not new** | Momentum Mod |
+| Several real rulesets in one game | **Not new** | Momentum Mod, Xonotic |
 | Surf and bhop in the browser | **Not new** | WebStrafe |
 | Classifying glitches by cause | **Not new** | [Mario glitch study](https://arxiv.org/abs/2404.14870); [Lewis and others](https://doi.org/10.1145/1822348.1822363) |
 | Searching for exploits automatically | **Not new** | [RAID](https://arxiv.org/abs/2607.07498), [Go-Explore for 3D games](https://arxiv.org/abs/2209.00570) |
@@ -102,7 +105,7 @@ Some browser ports and mods build on engine code of unclear origin. We neither u
 ## Recommendations
 
 1. Add differential tests, which feed the same inputs to two programs and compare the results, against `hlstrafe`, `RocketSim`, `Kinoko` and `ForeverValidator` for the rows they cover.
-2. Name Mover, the Platformer Toolkit, Momentum Mod and WebStrafe in the README and the paper as the nearest prior work.
+2. Name Xonotic, Mover, the Platformer Toolkit, Momentum Mod and WebStrafe in the README and the paper as the nearest prior work.
 3. Test our MAP-Elites code against `pyribs` on a standard function before using it for results.
 4. State plainly why no physics engine is used for the player body.
 5. Look at WebStrafe and PROJECT_JUMP again before the paper is finished. Both are changing now.
@@ -115,4 +118,4 @@ Some browser ports and mods build on engine code of unclear origin. We neither u
 - Licences were read as reported by GitHub or by the project page. "Custom" and "mixed" licences need a full reading before any reuse.
 - Some sites, such as bhop.surf, refused automated access and were left out of the table.
 
-2026-12-24
+2026-12-24; Xonotic added on 2026-12-25

@@ -16,6 +16,8 @@
 
 <!-- /table -->
 
+The form `kick` alone ("at this moment, change the speed") fits half of the glitches that fit at all. The plan says what follows if the simplest rule does nearly as well: the twelve forms explain little. With so few fitting glitches we can only say that this sample gives no good evidence for the other eleven.
+
 ![Share of drawn glitches that fit](../../../results/figures/generality.png)
 
 ## Words used here
@@ -28,7 +30,7 @@
 
 ## What was done
 
-1. All pages with glitch lists of two public sites were listed in advance, without every game named in our research: <!-- val frame.entries -->1,457<!-- /val --> entries from <!-- val frame.games -->60<!-- /val --> games ([frame.json](../../../results/generality/frame.json)).
+1. All pages with glitch lists of two public sites were listed in advance, without every game named in our research: <!-- val frame.entries -->1,457<!-- /val --> entries from <!-- val frame.games -->59<!-- /val --> games ([frame.json](../../../results/generality/frame.json); the file counts one game twice, [see here](../../preregistration.md)).
 2. The forms were frozen, then a public random number put the list in order.
 3. Two raters read entry by entry whether it describes a gain in movement, until 30 were found, plus 10 more for the decoys. They agreed on <!-- val generality.agreement in screening.agreement.percent -->97%<!-- /val --> of the <!-- val generality.screened -->168<!-- /val --> entries they had to read (kappa <!-- val generality.agreement in screening.kappa -->0.93<!-- /val -->).
 4. Another agent rewrote each entry as a card in its own words. Ten decoys were mixed in.

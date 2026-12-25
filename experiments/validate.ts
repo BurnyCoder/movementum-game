@@ -18,6 +18,8 @@ import { sha } from './draw';
 import { log, writeJson } from './pool';
 
 const MANY = 30, TOLERANCE = 0.01, FOLDER = 'results/validation', FACTS = JSON.parse(readFileSync(join(root, 'experiments/second/facts.json'), 'utf8')) as Record<string, string>;
+/** Blocks whose test situation was corrected after their separate version had been written, with the reason. The two programs no longer play the same thing. */
+const OUTDATED = JSON.parse(readFileSync(join(root, 'experiments/second/outdated.json'), 'utf8')) as Record<string, string>;
 export interface Sheet {
   id: string; trick: string; game: string; sources: string[]; /** Names of the walking rules and other tricks that are on as well. */ alsoOn: string[];
   /** Size of the local units in metres and seconds, as far as the block defines any; "u" is 0.025 m. */ units: Record<string, number>;
@@ -49,7 +51,7 @@ export async function compare(reg: Registry): Promise<void> {
   buildSync({ entryPoints, bundle: true, platform: 'node', format: 'esm', outdir: join(root, 'build', 'second'), outExtension: { '.js': '.mjs' } });
   for (const part of ['a', 'b']) for (const file of readdirSync(join(root, FOLDER, 'sheets', part))) {
     const s = JSON.parse(readFileSync(join(root, FOLDER, 'sheets', part, file), 'utf8')) as Sheet, code = join(root, 'build', 'second', `${s.id}.mjs`), ours = runDemo(reg, reg.block(s.id)).value;
-    if (!existsSync(code)) { rows.push({ id: s.id, ours, second: null }); continue; }
+    if (!existsSync(code) || OUTDATED[s.id]) { rows.push({ id: s.id, ours, second: null, why: OUTDATED[s.id] ?? 'no separate version could be written' }); continue; }
     const { run } = (await import(pathToFileURL(code).href)) as { run: (s: Sheet) => { value: number } }, second = run(s).value, off = Math.abs(ours - second) / Math.max(1e-9, Math.abs(second));
     rows.push({ id: s.id, ours, second, off, same: off <= TOLERANCE });
   }

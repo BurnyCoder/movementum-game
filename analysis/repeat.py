@@ -4,6 +4,22 @@ result of the repetition existed. Only counts, no test: the two runs share most 
 """
 from scipy import stats
 
+from data import share
+
+
+def corrected(first, changed, blocks):
+    """
+    How did experiment 2 end for the blocks that were corrected afterwards, and for the others? Exploratory: chosen after its result was known.
+    A block counts as corrected if its rules, its control or its rivals differ from the frozen version, or only the rules of its way of walking do
+    (results/validation/changed-rows.json). Repairs of the simulation itself are not counted; they may touch any block.
+    """
+    touched, rules = {b for k in ("rules", "controls", "rivals") for b in changed[k]}, set(changed["rules"])
+    walks = {b["id"]: [b["demo"].get("on"), *b["demo"].get("with", [])] for b in blocks if b.get("demo")}
+    group = lambda i: "corrected later" if i in touched else "only the walking rules corrected later" if any(w in rules for w in walks.get(i, [])) else "never corrected"
+    tested = [x for x in first["cause"]["blocks"] if "dropped" not in x]
+    groups = {name: [x["passes"] for x in tested if group(x["block"]) == name] for name in ("corrected later", "only the walking rules corrected later", "never corrected")}
+    return {name: share(sum(passes), len(passes)) for name, passes in groups.items()}
+
 
 def between(first, again):
     """Compares the same blocks and pairs. `first` and `again` hold the analysed experiments by name; what is missing in one of them is left out."""

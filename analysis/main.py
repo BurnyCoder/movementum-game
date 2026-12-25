@@ -14,8 +14,10 @@ import generality
 import maps
 import pairs
 import repeat
-from data import RESULTS, ROOT, read
+from data import RESULTS, ROOT, read, share
 from fill import PAPER, fill, number, percent, tex_table
+
+TABLES = PAPER / "tables" if RESULTS == ROOT / "results" else RESULTS / "tables"  # tables of invented data never land in the paper
 
 
 def table(name, head, rows):
@@ -24,9 +26,8 @@ def table(name, head, rows):
     file = RESULTS / "tables" / f"{name}.md"
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text + "\n", encoding="utf8", newline="\n")
-    folder = PAPER / "tables" if RESULTS == ROOT / "results" else file.parent
-    folder.mkdir(exist_ok=True)
-    (folder / f"{name}.tex").write_text(tex_table(head, rows), encoding="utf8", newline="\n")
+    TABLES.mkdir(parents=True, exist_ok=True)
+    (TABLES / f"{name}.tex").write_text(tex_table(head, rows), encoding="utf8", newline="\n")
 
 
 def write_generality(r):
@@ -48,40 +49,74 @@ def write_generality(r):
 def write_cause(r, tag=""):
     table(f"{tag}cause", ["Blocks", "Prediction held"], [
         ["All tested blocks", percent(r["passed"])], ["The fix changes how the push works", percent(r["the fix changes how the push works"])], ["The fix takes the whole push away", percent(r["the fix takes the whole push away"])],
-        ["One strong rival", percent(r["one strong rival"])], ["Two or more strong rivals", percent(r["two or more strong rivals"])], ["With the blocks whose seeds differ too much", percent(r["with the blocks whose seeds differ too much"])]])
+        ["One strong rival", percent(r["one strong rival"])], ["Two or more strong rivals", percent(r["two or more strong rivals"])], ["With the blocks whose seeds differ too much", percent(r["with the blocks whose seeds differ too much"])],
+        ["Without blocks that reach the safety limit", percent(r["without blocks that reach the safety limit"])], ["Rivals that the trick needs anyway count too", percent(r["passed when needed rivals count too"])]])
     table(f"{tag}cause-conditions", ["What was fixed", "Gain gone (under 10% left)"], [
         ["The predicted cause", percent(r["cause removes the gain"])], ["All rivals together", percent(r["all rivals together remove the gain"])], ["A random slider of the block", percent(r["random slider removes the gain"])]])
+    table(f"{tag}cause-rivals", ["What was fixed", "Took at least half of the gain"], [
+        ["A random slider of the block", percent(r["random slider takes half"])], ["Any single rival", percent(r["single rival takes half"])],
+        ["Rivals named by the author", percent(r["own rival takes half"])], ["Rivals added by the reviewers", percent(r["added rival takes half"])]])
     table(f"{tag}cause-failed", ["Block", "Cause", "Why it failed", "Left with the cause fixed", "Least left with a rival fixed"], [
         [b["block"], b["cause"], b["failed"], f"{100 * b['left']['cause']:.0f}%", f"{100 * min(v for c, v in b['left'].items() if c.startswith('rival')):.0f}%"] for b in r["blocks"] if "dropped" not in b and b["failed"]])
     table(f"{tag}cause-dropped", ["Why a block was not tested", "Blocks"], sorted(r["dropped"].items(), key=lambda x: -x[1]))
+    table(f"{tag}cause-walking", ["Named cause", "Tricks that the walking rules already contain"], sorted(r["the walking rules already contain the trick, by cause"].items(), key=lambda x: -x[1]))
     figures.cause(r, f"{tag}cause")
 
 
 def write_pairs(r, tag=""):
-    keys = [("mean, different causes", "Mean, different causes"), ("mean, same cause", "Mean, same cause"), ("mean, trick with itself", "Mean, trick with itself"), ("gap", "Gap"), ("shuffle p", "p, shuffle test"), ("cause-level p", "p, cause-level test"), ("gap without pairs at the limit", "Gap without pairs at the limit"), ("gap by form (no shared form minus shared form)", "Gap by form instead of cause")]
-    rows = [[label, *[number(s[k]) for s in r["scales"].values()]] for k, label in keys]
+    keys = [("mean, different causes", "Mean, different causes"), ("mean, same cause", "Mean, same cause"), ("mean, trick with itself", "Mean, trick with itself"), ("gap", "Gap"), ("shuffle p", "p, shuffle test"), ("cause-level p", "p, cause-level test")]
+    line = lambda label, k: [label, *[number(s[k]) for s in r["scales"].values()]]
+    rows = [line(label, k) for k, label in keys]
     rows.insert(4, ["95% interval of the gap, over causes", *[" to ".join(number(x) for x in s["interval, whole causes"]) for s in r["scales"].values()]])
     table(f"{tag}pairs", ["Score where 0 means:", *r["scales"]], rows)
+    neutral, blind = r["controls"]["neutral blocks"], r["controls"]["random inputs"]
+    table(f"{tag}pairs-checks", ["Score where 0 means:", *r["scales"]], [
+        ["Pairs with a trick at strength 0, mean", *[number(neutral[k]["mean"]) for k in r["scales"]]], ["Is that within −0.05 to 0.05?", *["yes" if neutral[k]["as it should be"] else "no" for k in r["scales"]]],
+        ["Gap with random key presses instead of the bot", *[number(blind[k]) for k in r["scales"]]],
+        ["95% interval of the gap, over blocks", *[" to ".join(number(x) for x in s["interval, blocks"]) for s in r["scales"].values()]],
+        *[line(label, k) for label, k in [("Gap of the medians", "median gap"), ("Gap by form instead of cause", "gap by form (no shared form minus shared form)"), ("Median, trick with itself", "median, trick with itself"),
+          ("Gap without pairs at the limit *", "gap without pairs at the limit"), ("p, shuffle test, without them *", "shuffle p without pairs at the limit"), ("p, cause-level test, without them *", "cause-level p without pairs at the limit")]]])
     names = {b["block"]: b["cause"] for b in r["blocks"]}
     order = sorted(r["pairs"], key=lambda p: -p["gains multiply"])
     row = lambda p: [p["a"], p["b"], "same" if names[p["a"]] == names[p["b"]] else "different", *[number(p[k]) for k in ("S_a", "S_b", "S_ab")], number(p["gains multiply"], 2)]
     table(f"{tag}pairs-extremes", ["First trick", "Second trick", "Causes", "First alone, m/s", "Second alone, m/s", "Both, m/s", "Score"], [row(p) for p in order[:8] + order[-8:]])
-    table(f"{tag}pairs-sensitivity", ["Changed setting", "Rank correlation with the usual scores", "Gap"], [[k, number(v["gains multiply"]["rank correlation"], 2), number(v["gains multiply"]["gap"], 2)] for k, v in r["sensitivity"].items()])
+    table(f"{tag}pairs-sensitivity", ["Setting", "Rank correlation with the usual scores", "Gap of these 40 pairs"], [[k, "" if k == "usual" else number(v["gains multiply"]["rank correlation"], 2), number(v["gains multiply"]["gap"], 2)] for k, v in r["sensitivity"].items()])
     figures.pairs(r, f"{tag}pairs")
 
 
 def write_maps(r, tag=""):
     ends = r["methods"]
     table(f"{tag}maps", ["Method", "QD-score", "Filled cells", "Best speed, m/s"], [[m, *[f"{number(v[k]['median'])} ({' to '.join(number(q) for q in v[k]['quartiles'])})" for k in ("qd", "coverage", "best")]] for m, v in ends.items()])
-    table(f"{tag}maps-differences", ["MAP-Elites minus", "Difference in QD-score", "95% interval"], [[m, number(d["difference"]), " to ".join(number(x) for x in d["interval"])] for m, d in r["qd: map-elites minus"].items()])
+    names = {"qd": "QD-score", "coverage": "Filled cells", "best": "Best speed, m/s"}
+    table(f"{tag}maps-differences", ["MAP-Elites minus", "What", "Difference of the medians", "95% interval", "Seeds ahead"], [
+        [m, label, number(d["difference"]), " to ".join(number(x) for x in d["interval"]), f"{d['seeds ahead']} of {r['seeds']}"] for m in r["qd: map-elites minus"] for k, label in names.items() for d in [r[f"{k}: map-elites minus"][m]]])
     figures.maps(r, f"{tag}maps")
 
 
-def write_validation(rows):
+def compared(rows):
+    """Our rows next to the separate versions: how many could be compared, how many agree within 1%."""
     done = [r for r in rows if r["second"] is not None]
-    table("validation", ["Block", "Our rows", "Separate version", "Difference"], [[r["id"], number(r["ours"], 5), number(r["second"], 5), f"{100 * r['off']:.2g}%" if r["second"] else "the separate version gains nothing"] for r in sorted(done, key=lambda r: r["off"])])
-    figures.validation(rows)
-    return {"compared": len(done), "same": sum(r["same"] for r in done), "without a second version": [r["id"] for r in rows if r["second"] is None], "different": [r["id"] for r in done if not r["same"]], "rows": rows}
+    off = lambda x: sum(r["off"] > x for r in done)
+    return {"compared": len(done), "same": sum(r["same"] for r in done), "agree": share(sum(r["same"] for r in done), len(done)), "different": [r["id"] for r in done if not r["same"]], "off by over 5 percent": off(0.05), "off by over 10 percent": off(0.1), "off by over 30 percent": off(0.3), "rows": rows}
+
+
+def write_validation(first, frozen, now):
+    """The same comparison at three times: the first try, the frozen version that the experiments used, and the present version."""
+    out = {"validation first": compared(first), "validation frozen": compared(frozen), "validation": compared(now)}
+    at = [{r["id"]: r for r in rows if r["second"] is not None} for rows in (now, frozen, first)]
+    off = lambda r: "not comparable" if r is None else "under 0.001%" if r["off"] < 1e-5 else f"{100 * r['off']:.2g}%" if r["off"] < 1 else f"{100 * r['off']:.0f}%" if r["second"] else "the separate version gains nothing"
+    line = lambda b, r: [b, number(r["ours"], 5), number(r["second"], 5), *[off(x.get(b)) for x in at]]
+    table("validation", ["Block", "Our rows", "Separate version", "Difference now", "Frozen version", "First try"], [line(b, at[0].get(b, r)) for b, r in sorted(at[1].items(), key=lambda x: (x[0] not in at[0], at[0].get(x[0], x[1])["off"]))])
+    figures.validation(now, first)
+    newly = [(a, at[1][a["id"]]) for a in at[2].values() if not a["same"] and at[1].get(a["id"], {}).get("same")]
+    # Which side moved by more than the tolerance of 1%? If it was the separate version, the agreement is partly of our own making.
+    out["validation first"] |= {"newly the same": len(newly), "separate version changed": sum(abs(b["second"] - a["second"]) > 0.01 * abs(b["second"]) for a, b in newly)}
+    # The complete reading of the sources came later. In how many blocks that agreed in the frozen version did it find a difference all the same?
+    checked = [json.loads(f.read_text(encoding="utf8")) for f in (RESULTS / "validation/source-check").glob("*.json")]
+    agreed = {b for b, r in at[1].items() if r["same"]}
+    differ, large = {b["id"] for f in checked for b in f["blocks"] if b["verdict"] == "mismatch"}, {m["block"] for f in checked for m in f["findings"] if m["effect"].startswith("changes")}
+    out["validation frozen"] |= {"agreed but differs from the source": len(agreed & differ), "agreed but differs with a large effect": len(agreed & differ & large)}
+    return out
 
 
 def write_source_check():
@@ -138,7 +173,7 @@ def write_framework(r):
     table("causes", ["Cause", "Meaning", "Blocks", "Games"], [[f"`{c['cause']}`", CAUSES[c["cause"]], c["blocks"], c["games"]] for c in r["causes"]])
     table("formulas", ["Form", "Formula"], [[f["title"], f["formula"]] for f in r["forms"]])
     hop = next(b for b in blocks() if b["id"] == "back-hop")
-    (PAPER / "tables" / "back-hop.txt").write_text(json.dumps({k: hop[k] for k in ("id", "badge", "rules", "demo")}, indent=1).replace('"', ""), encoding="utf8", newline="\n")
+    (TABLES / "back-hop.txt").write_text(json.dumps({k: hop[k] for k in ("id", "badge", "rules", "demo")}, indent=1).replace('"', ""), encoding="utf8", newline="\n")
     figures.forms(r["forms"])
     sliders = [s for f in r["forms"] for s in f["sliders"]]
     return {"since version 1": r["since"], "sliders": len(sliders), "used by two or more games": sum(s["games"] > 1 for s in sliders), "used by one game": sum(s["games"] == 1 for s in sliders), "used by no named game": sum(s["games"] == 0 for s in sliders), "used by no block": sum(s["blocks"] == 0 for s in sliders)}
@@ -148,15 +183,16 @@ RUNS = {"cause": ("cause", cause.analyse, write_cause), "pairs": ("pairs", pairs
 
 
 def side_by_side(first, again):
-    """Experiments 2 to 4 on the frozen version beside their repetition with corrected rows."""
+    """Experiments 2 to 4 on the frozen version, beside their repetition with corrected rows if there is one (it is postponed, see the preregistration)."""
+    runs = [(title, r) for title, r in (("First run, frozen version", first), ("Repetition, corrected rows", again)) if any(n in r for n in RUNS)]
     scale = lambda n: lambda r: f"{number(r['scales'][n]['gap'], 2)} (p = {number(r['scales'][n]['shuffle p'], 2)} and {number(r['scales'][n]['cause-level p'], 2)})"
     against = lambda o: lambda r: (lambda d: f"{number(d['difference'])} ({' to '.join(number(x) for x in d['interval'])})")(r[f"qd: {maps.MINE} minus"][o])
     show = {
         "cause": [("Experiment 2: blocks for which the prediction held", lambda r: percent(r["passed"])), ("Experiment 2: fixing the cause removes the gain", lambda r: percent(r["cause removes the gain"]))],
         "pairs": [(f"Experiment 3: different minus same causes, {n}", scale(n)) for n in pairs.SCALES],
         "maps": [(f"Experiment 4: QD-score, MAP-Elites minus {o}", against(o)) for o in maps.OTHERS]}
-    rows = [[label, *[f(r[n]) if n in r else "not run yet" for r in (first, again)]] for n, about in show.items() for label, f in [*about, ("**Verdict**", lambda r: f"**{r['decision']}**")]]
-    table("side-by-side", ["", "First run, frozen version", "Repetition, corrected rows"], rows)
+    rows = [[label, *[f(r[n]) if n in r else "not run yet" for _, r in runs]] for n, about in show.items() for label, f in [*about, ("**Verdict**", lambda r: f"**{r['decision']}**")]]
+    table("side-by-side", ["", *[title for title, _ in runs]], rows)
 
 
 def main():
@@ -173,29 +209,34 @@ def main():
                 into[name] = result
                 print(f"{folder}{name}: {result['decision']}")
     side_by_side(out["first"], out)
+    if (changed := read("validation/changed-rows.json")) and "cause" in out["first"]:
+        out["first"]["cause"]["afterwards"] = repeat.corrected(out["first"], changed, blocks())
+        two = {b["id"] for b in blocks() if len(set(b.get("demo", {}).get("control", {}).get("set", {})) - {"then"}) > 1}
+        out["first"]["cause"]["control changes two sliders"] = sum("dropped" not in b and b["block"] in two for b in out["first"]["cause"]["blocks"])
+        print("experiment 2, blocks", {k: percent(v) for k, v in out["first"]["cause"]["afterwards"].items()})
     if between := repeat.between(out["first"], out):
         out["between the runs"] = between
-    if compared := read("validation/compare.json"):
-        out["validation"] = write_validation(compared)
-        print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
-    if first := read("validation/compare-first.json"):
-        done = [r for r in first if r["second"] is not None]
-        now = {r["id"]: r for r in compared or []}
-        newly = [(r, now[r["id"]]) for r in done if not r["same"] and now.get(r["id"], {}).get("same")]
-        # Which side moved by more than the tolerance of 1%? If it was the separate version, the agreement is partly of our own making.
-        out["validation first"] = {"compared": len(done), "same": sum(r["same"] for r in done), "newly the same": len(newly), "separate version changed": sum(abs(b["second"] - a["second"]) > 0.01 * abs(b["second"]) for a, b in newly)}
+    if all(tries := [read(f"validation/{file}.json") for file in ("compare-first", "compare-frozen", "compare")]):
+        out |= write_validation(*tries)
+        out["validation draw"] = read("validation/draw.json")
+        print("validation: " + ", ".join(f"{out[k]['same']} of {out[k]['compared']}" for k in ("validation first", "validation frozen", "validation")) + " the same (first try, frozen version, now)")
     if checked := write_source_check():
         out["source check"] = checked
         print(f"source check: {checked['findings']} differences in {checked['blocks']} blocks")
+    if repairs := read("validation/simulation-repairs.json"):  # what repairing the simulation did to single tricks
+        out["simulation repairs"] = {"demonstrations": repairs["demonstrations"], "changed": len(repairs["changed"]), "by over one percent": sum(c["by over one percent"] for c in repairs["changed"].values()), **{r: repairs[r] for r in ("second round", "third round", "fourth round")}, "out of range": sum(not c["still in the expected range"] for c in repairs["changed"].values())}
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)
             print(f"{key}: {out[key]['same']} of {out[key]['compared']} the same")
+    if "public first" in out:
+        was, now = ({r["what"]: r["same"] for r in read(f"validation/{file}.json")} for file in ("public-first", "public"))
+        out["public in both lists"] = {"compared": len(both := was.keys() & now.keys()), "first": sum(was[r] for r in both), "same": sum(now[r] for r in both)}
     if again := pairs.labels_again("first/pairs"):
         out["labels"] = again
         table("labels", ["Cause by the author", "Same label by the blind labeller"], [[f"`{c}`", percent(s)] for c, s in again["by cause"].items()])
     if frame := read("generality/frame.json"):
-        out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"] for e in frame["entries"]}), "removed games": len(frame["removed"])}
+        out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"].removesuffix(" DX").removesuffix(" (Switch)") for e in frame["entries"]}), "removed games": len(frame["removed"])}
     if framework := read("framework.json"):
         out["framework"] = write_framework(framework)
     # Names of the blocks that the results mention, for the results page.

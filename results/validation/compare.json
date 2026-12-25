@@ -22,10 +22,10 @@
  },
  {
   "id": "grapple-quake-2-ctf",
-  "ours": 16.18480966833891,
+  "ours": 15.376075343340236,
   "second": 16.19395729402431,
-  "off": 0.0005648789557309986,
-  "same": true
+  "off": 0.05050537900244308,
+  "same": false
  },
  {
   "id": "grenade-jump-quake-3",
@@ -44,7 +44,8 @@
  {
   "id": "line-rider-fling",
   "ours": 255.74999999999997,
-  "second": null
+  "second": null,
+  "why": "no separate version could be written"
  },
  {
   "id": "load-elevator-hl2-2013",
@@ -62,9 +63,9 @@
  },
  {
   "id": "prestrafe-simplekz",
-  "ours": 6.913580250000001,
+  "ours": 6.913580249999999,
   "second": 6.913580250000001,
-  "off": 0,
+  "off": 2.5693732844140346e-16,
   "same": true
  },
  {
@@ -112,15 +113,14 @@
  {
   "id": "boosted-uppercut",
   "ours": 8.6905299554526,
-  "second": 8.6905299554526,
-  "off": 0,
-  "same": true
+  "second": null,
+  "why": "The check against the source changed the keys: Space after a punch starts the wind-up now. The separate version still reads the punch key."
  },
  {
   "id": "climb-out-of-water-quake-3",
-  "ours": 0.9621999999999999,
+  "ours": 0.9622,
   "second": 0.9601200000000003,
-  "off": 0.002166395867182891,
+  "off": 0.002166395867183006,
   "same": true
  },
  {
@@ -160,9 +160,9 @@
  },
  {
   "id": "rl-flip-reset",
-  "ours": 13.523625407590705,
+  "ours": 13.575146214286253,
   "second": 13.721972019565767,
-  "off": 0.014454672527552519,
+  "off": 0.01070005135341766,
   "same": false
  },
  {
@@ -202,9 +202,8 @@
  },
  {
   "id": "wolf-slope-jump",
-  "ours": 14.708333333333332,
-  "second": 14.708333333333332,
-  "off": 0,
-  "same": true
+  "ours": 14.6878125,
+  "second": null,
+  "why": "The check against the source changed the slope (45 degrees, facing another way) and the walking rules. The separate version still expects 20 degrees."
  }
 ]

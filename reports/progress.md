@@ -2,6 +2,24 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-25, 10:50
+
+**In plain words:** all four experiments have run once. Two ideas failed, one passed, and nobody has looked at the fourth result yet. The project owner has **postponed the repetition** of experiments 2 to 4 with the corrected tricks. We finish the game, the paper and the README with the results of the first run, and say everywhere that they belong to a version with errors.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md) | **not supported**, 6 of 30 |
+| [Experiment 2](experiments/2-cause/experiment.md) | **not supported**, 33 of 87 (38%) |
+| [Experiment 3](experiments/3-pairs/experiment.md) | has run; is evaluated once the repaired version is published, so that its result cannot influence the repairs |
+| [Experiment 4](experiments/4-search/experiment.md) | **supported** |
+| All 367 source-code tricks corrected after the comparison with their sources | done |
+| [Faults in the simulation and the interface](reviews/2026-12-25-audit-of-the-game.md) | three rounds of repairs done; the fourth is under way |
+| Repetition of experiments 2 to 4 | **postponed** by the project owner; about 6 hours of computing when it is taken up again ([how](../docs/repeat-experiments.md)) |
+| Paper, README, posters, results page | texts changed to one run; experiment 3 is missing |
+
+**What went wrong since the last entry**
+- Every round of repairs of the simulation brought in new faults, which only the next reviewers found. One old fault could make the game hang for ever: a wall that gives back more speed than it takes.
+
 ## 2026-12-25, 05:45
 
 **In plain words:** two of our four ideas have failed the test, one has passed, and the last one is still running. An audit also found a wrong number in one of our main examples. So we compared every trick that claims to follow published code with that code, and are correcting what differs. Then experiments 2 to 4 run again, as our plan demands.

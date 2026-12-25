@@ -18,7 +18,7 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 ## Summary
 
 1. **The rule behind strafe jumping is known and has been derived mathematically, but outside peer review.** The best derivation we found is a community reference. We found no peer-reviewed optimal-control paper on it.
-2. **The closest scholarly precedent for "many games as parameter values" covers jumps in three 2D platformers.** We found none covering speed glitches across genres.
+2. **The closest scholarly precedent for "many games as parameter values" covers jumps in three 2D platformers.** We found none covering speed glitches across genres. The closest software is the shooter Xonotic, which is in the [review of software and games](state-of-the-art-review.md).
 3. **Several causes in our catalogue also appear in simulations outside games.** Evolved creatures have exploited integration error and penetration push-out, which are our Clock and Spring forms.
 4. **A published classification of 237 Mario glitches gives an independent vocabulary of causes** that we did not write, and a public list of glitches.
 5. **Three physical claims in our idea list need conditions.** Bouncing between moving walls does not always gain speed without limit. Pumping is not simply parametric resonance. Delay does not always destabilise.

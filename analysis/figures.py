@@ -89,12 +89,12 @@ def pairs(r, name="pairs"):
     left.spines[:].set_visible(False)
     left.set_title("Mean score of a pair, by cause (bold: same cause)")
     fig.colorbar(im, ax=left, shrink=0.75, pad=0.02, label="0 = the gains multiply")
-    for y, (key, name) in enumerate(reversed(names.items())):
+    for y, key in enumerate(reversed(names)):
         s = r["scales"][key]
         for what, lw, alpha in (("interval, whole causes", 2, 0.45), ("interval, blocks", 5, 0.25)):
             right.plot(s[what], [y, y], color=BLUE, lw=lw, alpha=alpha, solid_capstyle="round")
         right.plot(s["gap"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5)
-        right.text(s["gap"], y + 0.16, f"p {small(s['shuffle p'])} and {small(s['cause-level p'])}", ha="center", fontsize=8, color=SOFT)
+        right.text(s["gap"], y + 0.16, f"p {small(s['shuffle p'])} and {small(s['cause-level p'])}", ha="center", fontsize=8, color=SOFT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     right.axvline(0, color=INK, lw=1)
     right.set_yticks(range(len(names)), list(reversed(names.values())))
     right.set_ylim(-0.5, len(names) - 0.4)
@@ -130,17 +130,25 @@ def maps(r, name="maps"):
     save(fig, name)
 
 
-def validation(rows):
-    done = sorted((r for r in rows if r["second"] is not None), key=lambda r: -r["off"])
-    fig, ax = plt.subplots(figsize=(6.6, 0.4 + 0.19 * len(done)))
+def validation(rows, first):
+    """Difference now (filled) and at the first try (ring), per block."""
+    done, was = sorted((r for r in rows if r["second"] is not None), key=lambda r: -r["off"]), {r["id"]: r["off"] for r in first if r["second"] is not None}
+    fig, ax = plt.subplots(figsize=(6.6, 0.6 + 0.19 * len(done)))
+    place = lambda off: min(100, max(1e-4, 100 * off))
     for y, r in enumerate(done):
-        ax.plot(min(100, max(1e-4, 100 * r["off"])), y, "o", color=BLUE if r["same"] else ORANGE, ms=6, mec="white", mew=1)
+        if r["id"] in was:
+            ax.plot([place(was[r["id"]]), place(r["off"])], [y, y], color=GRID, lw=1.5, zorder=1)
+            ax.plot(place(was[r["id"]]), y, "o", mfc="none", mec=SOFT, ms=6, mew=1, zorder=2, label="first try" if y == 0 else None)
+        ax.plot(place(r["off"]), y, "o", color=BLUE if r["same"] else ORANGE, ms=6, mec="white", mew=1, zorder=3)
         if r["off"] > 1:  # the separate version gives 0, so there is no percentage
             ax.text(60, y, f"{r['ours']:.0f} m/s against {r['second']:.0f}", ha="right", va="center", fontsize=7, color=SOFT)
     ax.axvline(1, color=INK, lw=1, ls=(0, (4, 3)))
     ax.set_xscale("log")
-    ax.set_xticks([1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100], ["0.0001 or less", "0.001", "0.01", "0.1", "1", "10", "100"], fontsize=7.5)
+    ax.set_xticks([1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100], ["0.0001 or less", "0.001", "0.01", "0.1", "1", "10", "100 or more"], fontsize=7.5)
     ax.set_yticks(range(len(done)), [r["id"] for r in done], fontsize=7)
+    ax.plot([], [], "o", color=BLUE, ms=6, label="now, within 1%")
+    ax.plot([], [], "o", color=ORANGE, ms=6, label="now, not within 1%")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1), ncols=3, frameon=False, fontsize=7.5)
     ax.set_xlabel("Difference between our rows and the separate version, % (dashed: the allowed 1%)")
     save(fig, "validation")
 

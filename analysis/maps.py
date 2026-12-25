@@ -12,7 +12,13 @@ MINE, OTHERS = "map-elites", ("random", "hill climbing")
 def difference(x, y, rng, samples=10000):
     """Difference of the medians, with an interval from drawing seeds with repeats. Both methods had the same blocks in the same seed, so seeds are drawn together."""
     pick = rng.integers(0, len(x), (samples, len(x)))
-    return {"difference": float(np.median(x) - np.median(y)), "interval": percentiles(np.median(x[pick], axis=1) - np.median(y[pick], axis=1))}
+    return {"difference": float(np.median(x) - np.median(y)), "interval": percentiles(np.median(x[pick], axis=1) - np.median(y[pick], axis=1)), "seeds ahead": int((x > y).sum()), "median of the paired differences": float(np.median(x - y))}
+
+
+def lead(runs, seeds, at=(2000, 2500, 3000, 5000)):
+    """In how many seeds was MAP-Elites ahead of random search after so many runs?"""
+    score = {(x["method"], x["seed"]): np.interp(at, [h[0] for h in x["history"]], [h[1] for h in x["history"]]) for x in runs}
+    return {str(n): int(sum(score[MINE, s][i] > score["random", s][i] for s in seeds)) for i, n in enumerate(at)}
 
 
 def curve(runs, points=101):
@@ -33,6 +39,7 @@ def analyse(folder="map", seed=1):
     out = {"seeds": len(seeds), "pool": drawn["pool"], "badges in the pool": drawn["badges"], "methods": {m: {w: {"median": float(np.median(of(m, w))), "quartiles": [float(q) for q in np.percentile(of(m, w), [25, 75])]} for w in ("qd", "coverage", "best")} for m in (MINE, *OTHERS)}}
     for what in ("qd", "coverage", "best"):
         out[f"{what}: {MINE} minus"] = {o: difference(of(MINE, what), of(o, what), rng) for o in OTHERS}
+    out["ahead of random search after"] = lead(runs, seeds)
     out["curves"] = {m: curve([r for r in runs if r["method"] == m]) for m in drawn["methods"]}
     out["finals"] = {m: of(m, "qd").tolist() for m in drawn["methods"]}
     out["decision"] = "supported" if all(d["interval"][0] > 0 for d in out[f"qd: {MINE} minus"].values()) else "not supported"

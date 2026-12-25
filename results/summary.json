@@ -1,6 +1,36 @@
 {
  "first": {
   "cause": {
+   "added rival takes half": {
+    "high": 0.5448275552980563,
+    "k": 28,
+    "low": 0.2984894080834209,
+    "n": 67,
+    "share": 0.417910447761194
+   },
+   "afterwards": {
+    "corrected later": {
+     "high": 0.5145216934370633,
+     "k": 21,
+     "low": 0.24918406763770937,
+     "n": 56,
+     "share": 0.375
+    },
+    "never corrected": {
+     "high": 0.8129139715525956,
+     "k": 5,
+     "low": 0.1870860284474045,
+     "n": 10,
+     "share": 0.5
+    },
+    "only the walking rules corrected later": {
+     "high": 0.5696754829041243,
+     "k": 7,
+     "low": 0.14587694234309323,
+     "n": 21,
+     "share": 0.3333333333333333
+    }
+   },
    "all rivals together remove the gain": {
     "high": 0.22494015572281575,
     "k": 8,
@@ -36,6 +66,11 @@
      "spread": 0.962886476773367,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 13.899938614507631
     },
     {
@@ -53,6 +88,10 @@
      "spread": 1.2809491335957507e-14,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 60.8276253029828
     },
     {
@@ -83,6 +122,11 @@
      "spread": 0.9715760655808844,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 15.275694956895084
     },
     {
@@ -113,6 +157,11 @@
      "spread": 17.474783900673874,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -143,6 +192,11 @@
      "spread": 7.4752317445157415,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.717079536708262
     },
     {
@@ -172,6 +226,11 @@
      "spread": 0.47483965501713443,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 13.745078137282388
     },
     {
@@ -201,6 +260,11 @@
      "spread": 0.0006541641393961711,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -231,6 +295,11 @@
      "spread": 33.85687785651688,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -261,6 +330,11 @@
      "spread": 57.88883718405072,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -290,6 +364,10 @@
      "spread": 61.38336171573299,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -320,6 +398,11 @@
      "spread": 1.7566232815716214,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -350,6 +433,11 @@
      "spread": 142.43276117729658,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 14.422364798586878
     },
     {
@@ -380,6 +468,11 @@
      "spread": 70.0993315766545,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "needed",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -410,6 +503,11 @@
      "spread": 97.65675202707287,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 14.84788202316732
     },
     {
@@ -437,6 +535,11 @@
      "spread": 3.866026485753966,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.632889640408996
     },
     {
@@ -476,6 +579,11 @@
      "spread": 0.5118497806973614,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 9.858382058020027
     },
     {
@@ -504,6 +612,10 @@
      "spread": 0.21215046094698367,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 3.4369317581837646
     },
     {
@@ -532,6 +644,10 @@
      "spread": 0.19421833744830524,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 3.4369317581837646
     },
     {
@@ -561,6 +677,11 @@
      "spread": 0.10954451150103284,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.507500000000001
     },
     {
@@ -592,6 +713,11 @@
      "spread": 0.8250480956618271,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 15.775122414765576
     },
     {
@@ -622,6 +748,11 @@
      "spread": 0.8250480956618271,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 15.775122414765576
     },
     {
@@ -653,6 +784,11 @@
      "spread": 5.128217905879454,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 18.53394376160436
     },
     {
@@ -683,6 +819,11 @@
      "spread": 5.6906194035334465,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.578165324999983
     },
     {
@@ -713,6 +854,11 @@
      "spread": 0.9842737955040682,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 16.31008376913829
     },
     {
@@ -743,6 +889,11 @@
      "spread": 1.0675963034379996,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 15.99601592617884
     },
     {
@@ -774,6 +925,11 @@
      "spread": 1.0885940486352637,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 15.775122414765576
     },
     {
@@ -802,6 +958,11 @@
      "spread": 0.038574136981317446,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.616599965598219
     },
     {
@@ -819,6 +980,11 @@
      "spread": 0.25028075546013867,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "needed",
+      "strong"
+     ],
      "without": 12.393726868194062
     },
     {
@@ -847,6 +1013,11 @@
      "spread": 0.6577526199015686,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -877,6 +1048,11 @@
      "spread": 95.19615925077402,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.935156394799847
     },
     {
@@ -906,6 +1082,11 @@
      "spread": 1189.2343246951675,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 13.892725449191483
     },
     {
@@ -931,6 +1112,11 @@
      "spread": 0.28928563689586295,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 15.450638899328776
     },
     {
@@ -958,6 +1144,11 @@
      "spread": 0.25524546914271673,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 11.1751936437626
     },
     {
@@ -975,6 +1166,10 @@
      "spread": 3.8678801608150035,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 23.729665129438626
     },
     {
@@ -990,6 +1185,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.1400399999999993
     },
     {
@@ -1030,6 +1230,11 @@
      "spread": 6.997214429633154,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 16.319569054108662
     },
     {
@@ -1047,6 +1252,11 @@
      "spread": 0.2058155623388324,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 11.260153146334282
     },
     {
@@ -1076,6 +1286,10 @@
      "spread": 7.193361760671378,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 9.272895421783586
     },
     {
@@ -1091,6 +1305,11 @@
      "spread": 3.4339174720727024,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 21.295966111367488
     },
     {
@@ -1120,6 +1339,10 @@
      "spread": 0.4703009533577013,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 2.596412499999981
     },
     {
@@ -1149,6 +1372,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": -3.8249999999980906
     },
     {
@@ -1177,6 +1405,10 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 1.241277777777779
     },
     {
@@ -1206,6 +1438,11 @@
      "spread": 0.0054996047154420935,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.2412777777777801
     },
     {
@@ -1234,6 +1471,11 @@
      "spread": 9.887939340989814e-05,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 5.9232394863171915
     },
     {
@@ -1263,6 +1505,10 @@
      "spread": 5.745129185592824,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 5.769787689818408
     },
     {
@@ -1292,6 +1538,11 @@
      "spread": 0.3308280465343679,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 5.467598285079838
     },
     {
@@ -1322,6 +1573,11 @@
      "spread": 18.026701991616957,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 34.61887364671626
     },
     {
@@ -1339,6 +1595,11 @@
      "spread": 7.944109290391274e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 61.60047461939203
     },
     {
@@ -1367,6 +1628,11 @@
      "spread": 0.5190299416361206,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.968127777777789
     },
     {
@@ -1394,6 +1660,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 18.67517323768356
     },
     {
@@ -1423,6 +1694,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 18.67517323768356
     },
     {
@@ -1452,6 +1728,10 @@
      "spread": 4.150825129972871,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 18.67517323768356
     },
     {
@@ -1469,6 +1749,10 @@
      "spread": 7.944109290391274e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 60.00000000000001
     },
     {
@@ -1486,6 +1770,11 @@
      "spread": 9.930136612989092e-16,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.718250000000001
     },
     {
@@ -1503,6 +1792,11 @@
      "spread": 0.5535374024131731,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 7.669671730737067
     },
     {
@@ -1532,6 +1826,11 @@
      "spread": 0.577463441731039,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.548839043572947
     },
     {
@@ -1549,6 +1848,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": -20
     },
     {
@@ -1575,6 +1879,11 @@
      "spread": 0.5050432601589427,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.640586756323968
     },
     {
@@ -1590,6 +1899,11 @@
      "spread": 0.13026180757931932,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 2.9278833604785013
     },
     {
@@ -1618,6 +1932,11 @@
      "spread": 4.1217172698631134e-05,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 10.00000000000002
     },
     {
@@ -1646,6 +1965,11 @@
      "spread": 0.7260177048334993,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 10.000000000000009
     },
     {
@@ -1675,6 +1999,10 @@
      "spread": 2.6716100008269428,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 10.000000000000044
     },
     {
@@ -1704,6 +2032,11 @@
      "spread": 0.15878525058730475,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.093592592592593
     },
     {
@@ -1733,6 +2066,11 @@
      "spread": 0.008645850503299267,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.093592592592593
     },
     {
@@ -1761,6 +2099,10 @@
      "spread": 0.0791053419026249,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 1.093592592592593
     },
     {
@@ -1790,6 +2132,11 @@
      "spread": 0.219939015899452,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.093592592592593
     },
     {
@@ -1819,6 +2166,11 @@
      "spread": 0.20115498929639697,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.578165324999983
     },
     {
@@ -1855,6 +2207,11 @@
      "spread": 0.5022196567774424,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 19.398361576710734
     },
     {
@@ -1885,6 +2242,11 @@
      "spread": 0.7397346042215237,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.5761500000000022
     },
     {
@@ -1914,6 +2276,11 @@
      "spread": 0.0005188552787775318,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 11.250000000011253
     },
     {
@@ -1942,6 +2309,10 @@
      "spread": 0.09932636581835083,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 14.234732626689585
     },
     {
@@ -1971,6 +2342,11 @@
      "spread": 2.1778284258971027e-05,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 15.947043014242986
     },
     {
@@ -1999,6 +2375,10 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 8.166666666666666
     },
     {
@@ -2028,6 +2408,11 @@
      "spread": 2.3658273488389523,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 24
     },
     {
@@ -2058,6 +2443,11 @@
      "spread": 2.3658273488389523,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 24
     },
     {
@@ -2088,6 +2478,11 @@
      "spread": 3.1577507651936365,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 37.47513489657134
     },
     {
@@ -2118,6 +2513,11 @@
      "spread": 1.3219517226720372,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 7.426000000000003
     },
     {
@@ -2146,6 +2546,10 @@
      "spread": 0.983579638964452,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 5.382024455168858
     },
     {
@@ -2176,6 +2580,11 @@
      "spread": 2.766647590636651,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 17.8736261614247
     },
     {
@@ -2205,6 +2614,11 @@
      "spread": 0.1573242561314414,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 26.001136649122557
     },
     {
@@ -2222,6 +2636,10 @@
      "spread": 10.655904432764506,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 66.39760885403949
     },
     {
@@ -2251,6 +2669,11 @@
      "spread": 0.009128709291752492,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 2.7008000000000014
     },
     {
@@ -2278,6 +2701,10 @@
      "spread": 0.2266918503975166,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 35.96859183763526
     },
     {
@@ -2304,6 +2731,10 @@
      "spread": 1.4845298975457502,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 15.202726884824289
     },
     {
@@ -2344,6 +2775,11 @@
      "spread": 9.762197988264095,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 33.19536870190479
     },
     {
@@ -2371,6 +2807,11 @@
      "spread": 3.616382586704155,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 33.19536870190479
     },
     {
@@ -2409,6 +2850,10 @@
      "spread": 1.9860273225978185e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 12.899999999999999
     },
     {
@@ -2458,6 +2903,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 10
     },
     {
@@ -2503,6 +2953,10 @@
      "spread": 1.7763568394002505e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 12.716666666666667
     },
     {
@@ -2532,6 +2986,10 @@
      "spread": 7.742503184084263,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 6.633333333333334
     },
     {
@@ -2561,6 +3019,11 @@
      "spread": 2.3310531699742087,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 26.35759159602348
     },
     {
@@ -2590,6 +3053,11 @@
      "spread": 3.6596360857929744,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.789758335136094
     },
     {
@@ -2620,6 +3088,11 @@
      "spread": 0.7388899715516533,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.633333333333335
     },
     {
@@ -2649,6 +3122,10 @@
      "spread": 136.15011435701086,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 6.122807298275581
     },
     {
@@ -2677,6 +3154,10 @@
      "spread": 0.18993161717234336,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 15.529563920342364
     },
     {
@@ -2706,6 +3187,10 @@
      "spread": 136.15011435701086,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 7.264972055239452
     },
     {
@@ -2734,6 +3219,11 @@
      "spread": 0.0005968347814768554,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 4.79999999921636
     },
     {
@@ -2764,6 +3254,11 @@
      "spread": 43.56872634192088,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 24.13644190183639
     },
     {
@@ -2779,6 +3274,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 23.90600000002382
     },
     {
@@ -2796,6 +3296,11 @@
      "spread": 1.3193978584663353,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 14.36421094677103
     },
     {
@@ -2824,6 +3329,10 @@
      "spread": 3.552713678800501e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 9.600000000009606
     },
     {
@@ -2853,6 +3362,11 @@
      "spread": 2.5121479338940403e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 9.600000000009606
     },
     {
@@ -2883,6 +3397,11 @@
      "spread": 0.43783832970627384,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.840502516063955
     },
     {
@@ -2912,6 +3431,11 @@
      "spread": 0.19718012070217864,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 9000.405000009001
     },
     {
@@ -2929,6 +3453,10 @@
      "spread": 0.4467231861060915,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": -90.84890341142238
     },
     {
@@ -2958,6 +3486,11 @@
      "spread": 4.5288390936029406e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 4.500000000000001
     },
     {
@@ -2975,6 +3508,11 @@
      "spread": 6.936895214610187e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.500000000000021
     },
     {
@@ -3004,6 +3542,11 @@
      "spread": 1.9860273225978185e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 4.500000000000001
     },
     {
@@ -3032,6 +3575,11 @@
      "spread": 2.3498992183808826e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 4.500000000000002
     },
     {
@@ -3062,6 +3610,11 @@
      "spread": 1.7071273701748206,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 0.376
     },
     {
@@ -3090,6 +3643,11 @@
      "spread": 0.008136059929523135,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 11.310200617976715
     },
     {
@@ -3117,6 +3675,10 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": -47.87983799998556
     },
     {
@@ -3145,6 +3707,10 @@
      "spread": 1.1641532182693481e-10,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 90.00000000000054
     },
     {
@@ -3174,6 +3740,11 @@
      "spread": 1.4814251363289375,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.9675722222222256
     },
     {
@@ -3191,6 +3762,10 @@
      "spread": 0.8805958228817604,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 12.65928488254239
     },
     {
@@ -3206,6 +3781,11 @@
      "spread": 0.0033684937286567857,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 3.0760750000000043
     },
     {
@@ -3221,6 +3801,11 @@
      "spread": 0.1116061836742499,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 2.838912500003769
     },
     {
@@ -3261,6 +3846,11 @@
      "spread": 0.18664857935353796,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.633333333333334
     },
     {
@@ -3278,6 +3868,11 @@
      "spread": 0.5199626034087347,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 3.143700859126402
     },
     {
@@ -3305,6 +3900,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 10.22252393723985
     },
     {
@@ -3322,6 +3921,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 10.965855818260078
     },
     {
@@ -3339,6 +3942,10 @@
      "spread": 8.881784197001252e-16,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 10.08402181756428
     },
     {
@@ -3356,6 +3963,10 @@
      "spread": 0.05926296910655894,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 19.83022915598859
     },
     {
@@ -3373,6 +3984,10 @@
      "spread": 0.05926296910655894,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 19.83022915598859
     },
     {
@@ -3390,6 +4005,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 16.99999848140261
     },
     {
@@ -3407,6 +4026,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 19.073867326302256
     },
     {
@@ -3434,6 +4058,11 @@
      "spread": 0.9905345032334736,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 11.616183457366953
     },
     {
@@ -3469,6 +4098,11 @@
      "spread": 0.9718268228195122,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 14.2569300806598
     },
     {
@@ -3498,6 +4132,11 @@
      "spread": 3.432107871509943,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.56552781366732
     },
     {
@@ -3524,6 +4163,11 @@
      "spread": 7.974518798103663,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 14.2569300806598
     },
     {
@@ -3549,6 +4193,11 @@
      "spread": 0.0038554892252073104,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.296279357444114
     },
     {
@@ -3566,6 +4215,11 @@
      "spread": 0.3192299399968649,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.055822983336066
     },
     {
@@ -3583,6 +4237,11 @@
      "spread": 0.18059009533550038,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.433464483359618
     },
     {
@@ -3600,6 +4259,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 12.319236337889077
     },
     {
@@ -3617,6 +4281,10 @@
      "spread": 0.39804650220795007,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 10.874762377969526
     },
     {
@@ -3634,6 +4302,10 @@
      "spread": 0.08322329292877942,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 10.05470152401144
     },
     {
@@ -3691,6 +4363,11 @@
      "spread": 0.6108547958390591,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.71198677882604
     },
     {
@@ -3708,6 +4385,10 @@
      "spread": 0.004520324895765056,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 9.634450942276628
     },
     {
@@ -3723,6 +4404,10 @@
      "spread": 0.29555689990688444,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 18.105262066634552
     },
     {
@@ -3738,6 +4423,10 @@
      "spread": 0.13302633022074536,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 17.96854308428699
     },
     {
@@ -3755,6 +4444,11 @@
      "spread": 0.33425001965542184,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 15.909902290870624
     },
     {
@@ -3772,6 +4466,10 @@
      "spread": 0.0005341308672313839,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": -125.00136964712061
     },
     {
@@ -3789,6 +4487,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 13.799355213338123
     },
     {
@@ -3806,6 +4508,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 23.30940645988676
     },
     {
@@ -3823,6 +4529,11 @@
      "spread": 0.09462497727129153,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 12.464078337899432
     },
     {
@@ -3840,6 +4551,11 @@
      "spread": 0.34048550755913115,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 13.593569952888876
     },
     {
@@ -3857,6 +4573,10 @@
      "spread": 0.21942486918503584,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 13.32376801172145
     },
     {
@@ -3884,6 +4604,10 @@
      "spread": 0.1318036284411288,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 21.60605394134226
     },
     {
@@ -3901,6 +4625,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 18.559999999999956
     },
     {
@@ -3930,6 +4658,10 @@
      "spread": 0.6987313830317611,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 11.203541295937125
     },
     {
@@ -3945,6 +4677,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.1400399999999993
     },
     {
@@ -4003,6 +4740,10 @@
      "spread": 0.026608422029060903,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 0.9074028508688268
     },
     {
@@ -4032,6 +4773,11 @@
      "spread": 0.0007218750385958816,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.14165416165756
     },
     {
@@ -4061,6 +4807,11 @@
      "spread": 0.0029850800652559766,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.1459792710764636
     },
     {
@@ -4091,6 +4842,11 @@
      "spread": 0.4350964265815015,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 1.2184877412946145
     },
     {
@@ -4119,6 +4875,10 @@
      "spread": 0.0026643843254645773,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 1.2184678239708622
     },
     {
@@ -4148,6 +4908,11 @@
      "spread": 0.0007218750385958816,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.14165416165756
     },
     {
@@ -4165,6 +4930,11 @@
      "spread": 0.7912255364279929,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 10.857588942047855
     },
     {
@@ -4182,6 +4952,11 @@
      "spread": 0.399119079279605,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 10.373455151338963
     },
     {
@@ -4199,6 +4974,10 @@
      "spread": 1.1002329128780046,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 12.714371249552608
     },
     {
@@ -4226,6 +5005,10 @@
      "spread": 0.021361852208428376,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 12.033806155885587
     },
     {
@@ -4253,6 +5036,10 @@
      "spread": 1.642501989583083,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 61.13368395220666
     },
     {
@@ -4283,6 +5070,11 @@
      "spread": 5.842330900197551,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 13.410065905112996
     },
     {
@@ -4311,6 +5103,10 @@
      "spread": 0.03414921641094407,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak"
+     ],
      "without": 1.9681277777777908
     },
     {
@@ -4371,6 +5167,11 @@
      "spread": 1.3749878692540172,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -4400,6 +5201,10 @@
      "spread": 0.8408570216406256,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -4429,6 +5234,11 @@
      "spread": 0.013423116070699403,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -4458,6 +5268,11 @@
      "spread": 0.22901715149907348,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -4487,6 +5302,11 @@
      "spread": 3.428391322650014,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 8.862192510642846
     },
     {
@@ -4515,6 +5335,11 @@
      "spread": 0.014172321177635514,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.840720000005227
     },
     {
@@ -4543,6 +5368,11 @@
      "spread": 1.537359275654208,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -4572,6 +5402,11 @@
      "spread": 8.36080252848096,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 25.63599636444183
     },
     {
@@ -4587,6 +5422,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -4616,6 +5456,10 @@
      "spread": 5.401933239982736,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -4644,6 +5488,10 @@
      "spread": 0.024672210759257733,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 34.143989530591334
     },
     {
@@ -4672,6 +5520,10 @@
      "spread": 0.22754133140834124,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -4689,6 +5541,11 @@
      "spread": 2.5121479338940403e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 21.790191730751726
     },
     {
@@ -4718,6 +5575,11 @@
      "spread": 0.528114706151445,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 27.384110100669204
     },
     {
@@ -4735,6 +5597,11 @@
      "spread": 4.191682692697899,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 17.105168212925307
     },
     {
@@ -4764,6 +5631,11 @@
      "spread": 1.448964526325531,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 23.69907004368073
     },
     {
@@ -4793,6 +5665,11 @@
      "spread": 0.2766907406348623,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.8419950000051697
     },
     {
@@ -4822,6 +5699,11 @@
      "spread": 2.8717870684548044,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -4851,6 +5733,11 @@
      "spread": 3.080868384076227,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": -38.399999999980835
     },
     {
@@ -4881,6 +5768,11 @@
      "spread": 5.526973282051031,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -4909,6 +5801,11 @@
      "spread": 0.015831361283011807,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.8419950000051701
     },
     {
@@ -4938,6 +5835,11 @@
      "spread": 11.65685824628762,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 8.018639286059326
     },
     {
@@ -4968,6 +5870,11 @@
      "spread": 94.68138948852965,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.8555850000091954
     },
     {
@@ -4997,6 +5904,11 @@
      "spread": 0.2058924634640157,
      "strong": 2,
      "unit": "m",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 1.84259500000517
     },
     {
@@ -5027,6 +5939,11 @@
      "spread": 11.464572058829393,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.8419950000051697
     },
     {
@@ -5056,6 +5973,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -5086,6 +6008,11 @@
      "spread": 7.4269557867759275,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.925000000000151
     },
     {
@@ -5142,6 +6069,11 @@
      "spread": 0.018554212165086282,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -5168,6 +6100,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": -15
     },
     {
@@ -5197,6 +6134,11 @@
      "spread": 0.518461628189851,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.8059949999999974
     },
     {
@@ -5226,6 +6168,11 @@
      "spread": 0.2783220115669158,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.8059949999999974
     },
     {
@@ -5252,6 +6199,11 @@
      "spread": 0.013423116070699428,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -5282,6 +6234,11 @@
      "spread": 0.9407236713515768,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 8.20411696613007
     },
     {
@@ -5320,6 +6277,11 @@
      "spread": 0.5102094030340499,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 1.836610000003951
     },
     {
@@ -5349,6 +6311,11 @@
      "spread": 0.20167247348960712,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 6.702075739919102
     },
     {
@@ -5377,6 +6344,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 19.72941919582514
     },
     {
@@ -5408,6 +6380,11 @@
      "spread": 3.7269502116873143,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "needed",
+      "strong"
+     ],
      "without": 11.688818332976691
     },
     {
@@ -5425,6 +6402,11 @@
      "spread": 0.14704681154147675,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 25.742716780280627
     },
     {
@@ -5463,6 +6445,10 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 60.89751673971962
     },
     {
@@ -5492,6 +6478,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 76.66666666666667
     },
     {
@@ -5521,6 +6512,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 141.63896831620565
     },
     {
@@ -5538,6 +6534,11 @@
      "spread": 0.05795708883918638,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 85.28997706442009
     },
     {
@@ -5567,6 +6568,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 77.84444444444362
     },
     {
@@ -5596,6 +6602,11 @@
      "spread": 0.495604656031782,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 77.84444444444362
     },
     {
@@ -5625,6 +6636,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 79.24444444444349
     },
     {
@@ -5664,6 +6680,11 @@
      "spread": 0.0,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "weak",
+      "strong"
+     ],
      "without": 17.43564259296795
     },
     {
@@ -5692,6 +6713,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 32.974586719894425
     },
     {
@@ -5707,6 +6733,11 @@
      "spread": 168.62061758350262,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 898.3702652480548
     },
     {
@@ -5756,6 +6787,11 @@
      "spread": 0.0,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "needed",
+      "strong"
+     ],
      "without": 28
     },
     {
@@ -5784,6 +6820,10 @@
      "spread": 3.076740298213702e-15,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 27.99999999720001
     },
     {
@@ -5813,6 +6853,11 @@
      "spread": 3.552713678800501e-15,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "needed",
+      "strong"
+     ],
      "without": 28.000000000000004
     },
     {
@@ -5843,6 +6888,11 @@
      "spread": 9.853770179324621e-13,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "needed",
+      "weak",
+      "strong"
+     ],
      "without": 280.00000004285954
     },
     {
@@ -5871,6 +6921,10 @@
      "spread": 8.874675925196695e-14,
      "strong": 1,
      "unit": "m",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 90.89877786349298
     },
     {
@@ -5888,6 +6942,10 @@
      "spread": 0.23131229102864573,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong"
+     ],
      "without": 28
     },
     {
@@ -5915,6 +6973,11 @@
      "spread": 1.7690276583478612,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "strong",
+      "strong"
+     ],
      "without": 312.7617217709666
     },
     {
@@ -5943,6 +7006,11 @@
      "spread": 0.04015582430939998,
      "strong": 1,
      "unit": "m/s",
+     "verdicts": [
+      "weak",
+      "weak",
+      "strong"
+     ],
      "without": 14.312094559521308
     },
     {
@@ -6010,6 +7078,10 @@
      "spread": 1.7056655625043902,
      "strong": 2,
      "unit": "m/s",
+     "verdicts": [
+      "strong",
+      "strong"
+     ],
      "without": 432.41780133997537
     },
     {
@@ -6081,6 +7153,21 @@
      "share": 0.5652173913043478
     }
    },
+   "cause is not enough even for the scripted hands": 22,
+   "cause leaves at least half": {
+    "high": 0.2943197708023298,
+    "k": 17,
+    "low": 0.11814868576363059,
+    "n": 87,
+    "share": 0.19540229885057472
+   },
+   "cause leaves nearly all": {
+    "high": 0.11355344796666053,
+    "k": 4,
+    "low": 0.012667375820641412,
+    "n": 87,
+    "share": 0.04597701149425287
+   },
    "cause removes the gain": {
     "high": 0.733091110027178,
     "k": 55,
@@ -6095,6 +7182,7 @@
     "n": 87,
     "share": 0.6781609195402298
    },
+   "control changes two sliders": 3,
    "decision": "not supported",
    "dropped": {
     "fewer than two rivals": 5,
@@ -6116,6 +7204,13 @@
     "low": 0.25609350034389977,
     "n": 61,
     "share": 0.3770491803278688
+   },
+   "own rival takes half": {
+    "high": 0.1279487162405073,
+    "k": 13,
+    "low": 0.04159295319736166,
+    "n": 169,
+    "share": 0.07692307692307693
    },
    "passed": {
     "high": 0.48970072927562047,
@@ -6146,12 +7241,12 @@
     "share": 0.16666666666666666
    },
    "rivals": {
-    "added": 162,
+    "added": 158,
     "blocks": 249,
     "judged": 498,
-    "needed": 15,
-    "strong": 113,
-    "weak": 370
+    "needed": 13,
+    "strong": 129,
+    "weak": 356
    },
    "single rival takes half": {
     "high": 0.2282116759941837,
@@ -6160,7 +7255,22 @@
     "n": 236,
     "share": 0.17372881355932204
    },
+   "some rival takes half": {
+    "high": 0.5013447073174294,
+    "k": 34,
+    "low": 0.2879206814586148,
+    "n": 87,
+    "share": 0.39080459770114945
+   },
+   "strong rival takes half": {
+    "high": 0.36625667932680733,
+    "k": 31,
+    "low": 0.19461311299588968,
+    "n": 113,
+    "share": 0.2743362831858407
+   },
    "tested without a random slider": 9,
+   "the bot brought nearly all of it back": 3,
    "the bot brought the gain back": 10,
    "the fix changes how the push works": {
     "high": 0.4307580146186602,
@@ -6191,6 +7301,13 @@
     "n": 26,
     "share": 0.38461538461538464
    },
+   "weak rival takes half": {
+    "high": 0.14443432291829325,
+    "k": 10,
+    "low": 0.03967594966454074,
+    "n": 123,
+    "share": 0.08130081300813008
+   },
    "with the blocks whose seeds differ too much": {
     "high": 0.41978265640493384,
     "k": 53,
@@ -6207,6 +7324,12 @@
    }
   },
   "maps": {
+   "ahead of random search after": {
+    "2000": 7,
+    "2500": 17,
+    "3000": 19,
+    "5000": 20
+   },
    "badges in the pool": {
     "documented": 45,
     "model": 75,
@@ -6218,14 +7341,18 @@
      "interval": [
       -48.584193537329725,
       14.865980569133889
-     ]
+     ],
+     "median of the paired differences": -2.153140786452205,
+     "seeds ahead": 7
     },
     "random": {
      "difference": 12.378927963674705,
      "interval": [
       2.915724004477113,
       31.97341883397941
-     ]
+     ],
+     "median of the paired differences": 12.378927963674702,
+     "seeds ahead": 19
     }
    },
    "coverage: map-elites minus": {
@@ -6234,14 +7361,18 @@
      "interval": [
       0.17013888888888895,
       0.3090277777777778
-     ]
+     ],
+     "median of the paired differences": 0.23611111111111116,
+     "seeds ahead": 20
     },
     "random": {
      "difference": 0.13888888888888895,
      "interval": [
       0.09722222222222232,
       0.18055555555555558
-     ]
+     ],
+     "median of the paired differences": 0.11805555555555558,
+     "seeds ahead": 20
     }
    },
    "curves": {
@@ -8199,14 +9330,18 @@
      "interval": [
       106.21699111096304,
       226.86070394949684
-     ]
+     ],
+     "median of the paired differences": 143.90402848284748,
+     "seeds ahead": 20
     },
     "random": {
      "difference": 145.6776513128467,
      "interval": [
       81.00583363082995,
       186.043378749547
-     ]
+     ],
+     "median of the paired differences": 119.33542966936912,
+     "seeds ahead": 20
     }
    },
    "seeds": 20
@@ -8214,7 +9349,7 @@
  },
  "frame": {
   "entries": 1457,
-  "games": 60,
+  "games": 59,
   "removed games": 35
  },
  "framework": {
@@ -8256,13 +9391,14 @@
    ],
    "sliders gone": [
     "blast.strength",
+    "ground.contacts",
     "action.lateBy"
    ],
    "sliders in version 1": 144
   },
-  "sliders": 157,
-  "used by no block": 13,
-  "used by no named game": 15,
+  "sliders": 156,
+  "used by no block": 12,
+  "used by no named game": 14,
   "used by one game": 22,
   "used by two or more games": 120
  },
@@ -9291,6 +10427,7 @@
     "share": 0.875
    }
   },
+  "doubtful": 123,
   "fast enough": 283,
   "kappa": 0.5972284644194756,
   "same label": 188,
@@ -10364,32 +11501,37 @@
  },
  "project": {
   "blocks": 725,
+  "catalogue entries": 361,
+  "catalogue entries not built": 12,
   "causes": 8,
   "control changes one setting": 649,
   "control changes several settings": 44,
   "control switches the block off": 22,
   "control without effect": 1,
   "courses": 17,
-  "documented": 120,
-  "events": 16,
+  "documented": 119,
+  "events": 15,
   "facts": 11,
   "families": 22,
   "forms": 12,
   "games": 144,
+  "games on the menu": 43,
   "ideas": 59,
-  "lines in all": 6133,
-  "lines in the core": 2555,
-  "model": 239,
+  "lines in all": 7021,
+  "lines in the core": 2730,
+  "model": 240,
   "pieces": 91,
   "puzzles": 24,
   "readings": 45,
-  "rules": 2897,
+  "rules": 2898,
   "rulesets": 58,
   "shared settings": 21,
-  "sliders": 157,
+  "sliders": 156,
   "source code": 366,
-  "typed in": 2,
+  "typed in": 3,
   "vocabulary": 1,
+  "web finds": 240,
+  "web finds not built": 50,
   "with a cause": 543,
   "with a control": 715,
   "with a demo": 715,
@@ -10414,6 +11556,29 @@
   ],
   "same": 8
  },
+ "public in both lists": {
+  "compared": 10,
+  "first": 8,
+  "same": 9
+ },
+ "simulation repairs": {
+  "by over one percent": 5,
+  "changed": 12,
+  "demonstrations": 715,
+  "fourth round": {
+   "changed": 0,
+   "faults": 20
+  },
+  "out of range": 2,
+  "second round": {
+   "changed": 0,
+   "faults": 12
+  },
+  "third round": {
+   "changed": 0,
+   "faults": 18
+  }
+ },
  "source check": {
   "actions": {
    "badge changed": 1,
@@ -10424,8 +11589,8 @@
   },
   "blocks": 367,
   "blocks whose control sets something else": 6,
-  "blocks whose rivals set something else": 16,
-  "blocks whose rules changed": 244,
+  "blocks whose rivals set something else": 17,
+  "blocks whose rules changed": 248,
   "blocks with a confirmed large effect": 56,
   "blocks with a large effect": 56,
   "findings": 378,
@@ -10450,7 +11615,7 @@
    "partly": 6,
    "refuted": 3
   },
-  "source-code blocks whose rules changed": 213,
+  "source-code blocks whose rules changed": 214,
   "verdicts": {
    "could not check": 4,
    "disclosed simplification": 19,
@@ -10459,6 +11624,499 @@
   }
  },
  "validation": {
+  "agree": {
+   "high": 0.8888554371545816,
+   "k": 20,
+   "low": 0.5371512577238284,
+   "n": 27,
+   "share": 0.7407407407407407
+  },
+  "compared": 27,
+  "different": [
+   "grapple-quake-2-ctf",
+   "grenade-jump-quake-3",
+   "tm-air-gas",
+   "rl-flip-reset",
+   "side-hop-ocarina",
+   "sidestep-boost-mirrors-edge",
+   "train-boost-half-life"
+  ],
+  "off by over 10 percent": 1,
+  "off by over 30 percent": 1,
+  "off by over 5 percent": 2,
+  "rows": [
+   {
+    "id": "circle-jump-half-life",
+    "off": 9.501503108701103e-10,
+    "ours": 12.430160194280697,
+    "same": true,
+    "second": 12.430160182470177
+   },
+   {
+    "id": "double-jump-cpm",
+    "off": 0.0005494505494504402,
+    "ours": 9.095,
+    "same": true,
+    "second": 9.1
+   },
+   {
+    "id": "gauss-boost-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "grapple-quake-2-ctf",
+    "off": 0.05050537900244308,
+    "ours": 15.376075343340236,
+    "same": false,
+    "second": 16.19395729402431
+   },
+   {
+    "id": "grenade-jump-quake-3",
+    "off": 0.045419435738155704,
+    "ours": 5.337373378593719,
+    "same": false,
+    "second": 5.5913283576237385
+   },
+   {
+    "id": "ladder-half-life",
+    "off": 2.055081600625248e-11,
+    "ours": 9.659194264256207,
+    "same": true,
+    "second": 9.659194264057703
+   },
+   {
+    "id": "line-rider-fling",
+    "ours": 255.74999999999997,
+    "second": null,
+    "why": "no separate version could be written"
+   },
+   {
+    "id": "load-elevator-hl2-2013",
+    "off": 1.7458052475678368e-16,
+    "ours": -2.543749999999966,
+    "same": true,
+    "second": -2.5437499999999664
+   },
+   {
+    "id": "mkds-boost",
+    "off": 0.00026644401010324556,
+    "ours": 29.77305854435639,
+    "same": true,
+    "second": 29.765127804342967
+   },
+   {
+    "id": "prestrafe-simplekz",
+    "off": 2.5693732844140346e-16,
+    "ours": 6.913580249999999,
+    "same": true,
+    "second": 6.913580250000001
+   },
+   {
+    "id": "quickgauss-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "rampslide-half-life-2",
+    "off": 1.7450942660709562e-05,
+    "ours": 15.311946471009339,
+    "same": true,
+    "second": 15.311679267772398
+   },
+   {
+    "id": "side-hop-half-life-2",
+    "off": 1.749266902413628e-09,
+    "ours": 13.286557685643437,
+    "same": true,
+    "second": 13.286557708885173
+   },
+   {
+    "id": "superswim",
+    "off": 0.0033277870207964024,
+    "ours": -89.85000000016387,
+    "same": true,
+    "second": -90.15000000008897
+   },
+   {
+    "id": "tm-air-gas",
+    "off": 0.043829707283299615,
+    "ours": 241.38773446420205,
+    "same": false,
+    "second": 252.4526606849119
+   },
+   {
+    "id": "air-strafe-quake",
+    "off": 2.0742794756115874e-12,
+    "ours": 10.222523937239849,
+    "same": true,
+    "second": 10.222523937218645
+   },
+   {
+    "id": "boosted-uppercut",
+    "ours": 8.6905299554526,
+    "second": null,
+    "why": "The check against the source changed the keys: Space after a punch starts the wind-up now. The separate version still reads the punch key."
+   },
+   {
+    "id": "climb-out-of-water-quake-3",
+    "off": 0.002166395867183006,
+    "ours": 0.9622,
+    "same": true,
+    "second": 0.9601200000000003
+   },
+   {
+    "id": "conc-throw-fortress-forever",
+    "off": 0.0024657587716634694,
+    "ours": 23.275238660273793,
+    "same": true,
+    "second": 23.217988700973983
+   },
+   {
+    "id": "grappling-hook-tf2",
+    "off": 0.005652493826541673,
+    "ours": 18.750000000000004,
+    "same": true,
+    "second": 18.644611448886902
+   },
+   {
+    "id": "hyper-celeste",
+    "off": 7.686159401251077e-16,
+    "ours": 27.733333333333334,
+    "same": true,
+    "second": 27.733333333333356
+   },
+   {
+    "id": "left-right-zelda-2",
+    "off": 0,
+    "ours": 23.625,
+    "same": true,
+    "second": 23.625
+   },
+   {
+    "id": "red-lines-line-rider",
+    "off": 0,
+    "ours": 413.2,
+    "same": true,
+    "second": 413.2
+   },
+   {
+    "id": "rl-flip-reset",
+    "off": 0.01070005135341766,
+    "ours": 13.575146214286253,
+    "same": false,
+    "second": 13.721972019565767
+   },
+   {
+    "id": "side-hop-ocarina",
+    "off": 0.017742196453758706,
+    "ours": 18.509558506285106,
+    "same": false,
+    "second": 18.1868832507684
+   },
+   {
+    "id": "sidestep-boost-mirrors-edge",
+    "off": 0.011780697658096872,
+    "ours": 6.154416115294373,
+    "same": false,
+    "second": 6.227783752765713
+   },
+   {
+    "id": "slope-landing-fix-momentum",
+    "off": 1.2853584465401972e-15,
+    "ours": 2.763986721652116,
+    "same": true,
+    "second": 2.7639867216521194
+   },
+   {
+    "id": "train-boost-half-life",
+    "off": 26399999999.999996,
+    "ours": 26.4,
+    "same": false,
+    "second": 0
+   },
+   {
+    "id": "wallstrafe-half-life",
+    "off": 2.4565467301666604e-12,
+    "ours": 9.58484103601606,
+    "same": true,
+    "second": 9.584841036039606
+   },
+   {
+    "id": "wolf-slope-jump",
+    "ours": 14.6878125,
+    "second": null,
+    "why": "The check against the source changed the slope (45 degrees, facing another way) and the walking rules. The separate version still expects 20 degrees."
+   }
+  ],
+  "same": 20
+ },
+ "validation draw": {
+  "candidates": 252,
+  "commit": "d13388e",
+  "drawn": 30,
+  "how": "The 30 blocks were drawn at this commit: all blocks with published source code, a named cause, a control that changes a slider, a speed or length as reading and a source on GitHub, sorted by SHA-256 of 'validation:' and their id; the first 30. Counted from the data files of that commit.",
+  "source code blocks": 367
+ },
+ "validation first": {
+  "agree": {
+   "high": 0.6106372086031945,
+   "k": 12,
+   "low": 0.2352402097528952,
+   "n": 29,
+   "share": 0.41379310344827586
+  },
+  "compared": 29,
+  "different": [
+   "double-jump-cpm",
+   "grapple-quake-2-ctf",
+   "grenade-jump-quake-3",
+   "load-elevator-hl2-2013",
+   "mkds-boost",
+   "prestrafe-simplekz",
+   "side-hop-half-life-2",
+   "tm-air-gas",
+   "boosted-uppercut",
+   "climb-out-of-water-quake-3",
+   "conc-throw-fortress-forever",
+   "hyper-celeste",
+   "red-lines-line-rider",
+   "rl-flip-reset",
+   "side-hop-ocarina",
+   "sidestep-boost-mirrors-edge",
+   "train-boost-half-life"
+  ],
+  "newly the same": 11,
+  "off by over 10 percent": 10,
+  "off by over 30 percent": 9,
+  "off by over 5 percent": 12,
+  "rows": [
+   {
+    "id": "circle-jump-half-life",
+    "off": 9.501503108701103e-10,
+    "ours": 12.430160194280697,
+    "same": true,
+    "second": 12.430160182470177
+   },
+   {
+    "id": "double-jump-cpm",
+    "off": 0.37727272727272715,
+    "ours": 9.09,
+    "same": false,
+    "second": 6.6000000000000005
+   },
+   {
+    "id": "gauss-boost-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "grapple-quake-2-ctf",
+    "off": 16190958089.792732,
+    "ours": 16.190958089792733,
+    "same": false,
+    "second": 0
+   },
+   {
+    "id": "grenade-jump-quake-3",
+    "off": 0.5676060212148012,
+    "ours": 8.765000000000038,
+    "same": false,
+    "second": 5.5913283576237385
+   },
+   {
+    "id": "ladder-half-life",
+    "off": 2.055081600625248e-11,
+    "ours": 9.659194264256207,
+    "same": true,
+    "second": 9.659194264057703
+   },
+   {
+    "id": "line-rider-fling",
+    "ours": 255.74999999999997,
+    "second": null
+   },
+   {
+    "id": "load-elevator-hl2-2013",
+    "off": 0.4653460143973165,
+    "ours": -2.543749999999966,
+    "same": false,
+    "second": -4.757749999997753
+   },
+   {
+    "id": "mkds-boost",
+    "off": 0.13994695267515508,
+    "ours": 31.307106776399994,
+    "same": false,
+    "second": 36.4013671875
+   },
+   {
+    "id": "prestrafe-simplekz",
+    "off": 0.0522720788085628,
+    "ours": 6.931931060785042,
+    "same": false,
+    "second": 6.587584333353913
+   },
+   {
+    "id": "quickgauss-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "rampslide-half-life-2",
+    "off": 1.7450942660709562e-05,
+    "ours": 15.311946471009339,
+    "same": true,
+    "second": 15.311679267772398
+   },
+   {
+    "id": "side-hop-half-life-2",
+    "off": 0.576484532115413,
+    "ours": 13.286557685643437,
+    "same": false,
+    "second": 8.427965777637418
+   },
+   {
+    "id": "superswim",
+    "off": 0.001663893509979521,
+    "ours": -90.00000000016416,
+    "same": true,
+    "second": -90.15000000008897
+   },
+   {
+    "id": "tm-air-gas",
+    "off": 0.043829707283299615,
+    "ours": 241.38773446420205,
+    "same": false,
+    "second": 252.4526606849119
+   },
+   {
+    "id": "air-strafe-quake",
+    "off": 2.0742794756115874e-12,
+    "ours": 10.222523937239849,
+    "same": true,
+    "second": 10.222523937218645
+   },
+   {
+    "id": "boosted-uppercut",
+    "off": 0.0984177232171085,
+    "ours": 8.125,
+    "same": false,
+    "second": 7.397003733882804
+   },
+   {
+    "id": "climb-out-of-water-quake-3",
+    "off": 22.838897981505845,
+    "ours": 0.8709352515024543,
+    "same": false,
+    "second": -0.039880000000000054
+   },
+   {
+    "id": "conc-throw-fortress-forever",
+    "off": 0.0372448607642386,
+    "ours": 22.353237944580542,
+    "same": false,
+    "second": 23.217988700973983
+   },
+   {
+    "id": "grappling-hook-tf2",
+    "off": 0.005652493826541673,
+    "ours": 18.750000000000004,
+    "same": true,
+    "second": 18.644611448886902
+   },
+   {
+    "id": "hyper-celeste",
+    "off": 0.015625000000000763,
+    "ours": 27.3,
+    "same": false,
+    "second": 27.733333333333356
+   },
+   {
+    "id": "left-right-zelda-2",
+    "off": 0,
+    "ours": 23.625,
+    "same": true,
+    "second": 23.625
+   },
+   {
+    "id": "red-lines-line-rider",
+    "off": 16.583333333333332,
+    "ours": 253.2,
+    "same": false,
+    "second": 14.4
+   },
+   {
+    "id": "rl-flip-reset",
+    "off": 0.017077016442023647,
+    "ours": 13.487641677770654,
+    "same": false,
+    "second": 13.721972019565767
+   },
+   {
+    "id": "side-hop-ocarina",
+    "off": 0.3788530140158553,
+    "ours": 19.17228965883539,
+    "same": false,
+    "second": 13.904520252667721
+   },
+   {
+    "id": "sidestep-boost-mirrors-edge",
+    "off": 0.036744361489643024,
+    "ours": 6.456619690256662,
+    "same": false,
+    "second": 6.227783752765713
+   },
+   {
+    "id": "slope-landing-fix-momentum",
+    "off": 1.2853584465401972e-15,
+    "ours": 2.763986721652116,
+    "same": true,
+    "second": 2.7639867216521194
+   },
+   {
+    "id": "train-boost-half-life",
+    "off": 47.43371556596121,
+    "ours": 26.4,
+    "same": false,
+    "second": 0.5450748448990291
+   },
+   {
+    "id": "wallstrafe-half-life",
+    "off": 2.4565467301666604e-12,
+    "ours": 9.58484103601606,
+    "same": true,
+    "second": 9.584841036039606
+   },
+   {
+    "id": "wolf-slope-jump",
+    "off": 0,
+    "ours": 14.708333333333332,
+    "same": true,
+    "second": 14.708333333333332
+   }
+  ],
+  "same": 12,
+  "separate version changed": 9
+ },
+ "validation frozen": {
+  "agree": {
+   "high": 0.9200581511240756,
+   "k": 23,
+   "low": 0.6027530507727605,
+   "n": 29,
+   "share": 0.7931034482758621
+  },
+  "agreed but differs from the source": 11,
+  "agreed but differs with a large effect": 3,
   "compared": 29,
   "different": [
    "grenade-jump-quake-3",
@@ -10468,6 +12126,9 @@
    "sidestep-boost-mirrors-edge",
    "train-boost-half-life"
   ],
+  "off by over 10 percent": 1,
+  "off by over 30 percent": 1,
+  "off by over 5 percent": 1,
   "rows": [
    {
     "id": "circle-jump-half-life",
@@ -10678,15 +12339,6 @@
     "second": 14.708333333333332
    }
   ],
-  "same": 23,
-  "without a second version": [
-   "line-rider-fling"
-  ]
- },
- "validation first": {
-  "compared": 29,
-  "newly the same": 11,
-  "same": 12,
-  "separate version changed": 9
+  "same": 23
  }
 }

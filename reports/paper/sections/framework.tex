@@ -22,7 +22,7 @@ A \emph{form} is a general rule with \emph{sliders}. A \emph{rule} is one form w
 
 All forms share \val{project.shared settings} settings: the event that starts the rule (a key press, a landing, a hit, or every tick), conditions, the moment within the tick, strength, delay, duration, cooldown, number of uses, and tolerance for early and late input. Amounts may be formulas over \val{project.readings} \emph{readings}, such as the current speed, a stored value, the slope under the feet, or the speed a quarter of a second ago.
 
-\paragraph{Strength.} Each block has a strength $k$. A rule that would change a number from $a$ to $b$ sets it to $a+k(b-a)$. So 0 switches a trick off, 1 is the original, and for most rules more exaggerates it. Rules that start an action or move the body to another place are only on or off.
+\paragraph{Strength.} Each block has a strength $k$. A rule that would change a number from $a$ to $b$ sets it to $a+k(b-a)$. So 0 switches a trick off, 1 is the original, and for most rules more exaggerates it. If the block replaces rules of other blocks, these fade out from $k=0$ to $k=1$ and stay off above that, where only the block's own rules get stronger. Rules that start an action or move the body to another place are only on or off.
 
 \subsection{What the core does not know}
 

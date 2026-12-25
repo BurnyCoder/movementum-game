@@ -1,7 +1,7 @@
 {
  "since": "forms-frozen",
  "blocks": 725,
- "changed at all": 292,
+ "changed at all": 378,
  "rules": [
   "gravity-drive-space-engineers",
   "grapple-quake-2-ctf",
@@ -19,6 +19,7 @@
   "satchel-stack-half-life",
   "tripmine-jump-half-life",
   "rpg-jump-half-life",
+  "snark-climb-half-life",
   "conc-throw-momentum",
   "hop-cap-team-fortress-classic",
   "down-trimp-fortress-forever",
@@ -27,6 +28,7 @@
   "hop-cap",
   "back-hop",
   "rocket-jump-tf2",
+  "aimed-ejection",
   "base-parkour-momentum",
   "slide-hop-momentum",
   "wallrun-momentum",
@@ -112,6 +114,7 @@
   "hess",
   "megaflip",
   "bomb-hover",
+  "windbomb",
   "long-jump-attack",
   "base-crash",
   "hover-climb",
@@ -201,6 +204,7 @@
   "winger-tf2",
   "detonator-jump-tf2",
   "scorch-shot-tf2",
+  "caber-jump-tf2",
   "thermal-thruster-tf2",
   "airblast-tf2",
   "reflected-rocket-tf2",
@@ -424,6 +428,7 @@
   "winger-tf2",
   "detonator-jump-tf2",
   "scorch-shot-tf2",
+  "caber-jump-tf2",
   "thermal-thruster-tf2",
   "airblast-tf2",
   "reflected-rocket-tf2",
@@ -466,6 +471,7 @@
  "hands": [
   "unduck-boost-half-life-2",
   "coil-mirrors-edge",
+  "kick-glitch-mirrors-edge",
   "wall-jump-chain-tremulous",
   "backwards-takeoff-smb1",
   "wolf-slope-jump",
@@ -504,6 +510,7 @@
  ],
  "rivals": [
   "down-trimp-fortress-forever",
+  "aimed-ejection",
   "circle-jump-flying-crysis",
   "short-charge",
   "backwards-takeoff-smb1",
@@ -522,6 +529,7 @@
  ],
  "causes": [],
  "badges": [
-  "belt-speed-load-hl2"
+  "belt-speed-load-hl2",
+  "mantle-glide-deadlock"
  ]
 }
