@@ -75,7 +75,7 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
   const rules = P.sets[b.set]!;
   for (let i = 0; i < SLOTS.length; i++) {
     const slot = SLOTS[i]!;
-    if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); }
+    if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); if (w.tick === 1) zones(c); /* a run may start inside a zone, for example in water */ }
     if (slot === 'timers') timers(c);
     if (slot === 'blast') blasts(c);
     if (slot === 'stuck') stuckCheck(c);

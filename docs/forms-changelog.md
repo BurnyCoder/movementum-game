@@ -70,6 +70,9 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 - Bouncing between two close walls within one step counted as a corner and stopped you.
 - The event `catch` was listed but never raised; it is gone.
 - `place` with `to: exit` took the yaw of the entrance as its front, so walking into a portal that was not turned by hand sent you out backwards. The front is now the side you come from.
+- The clock of thrown things ran one step ahead of their motion, so a fuse of 3.81 s went off after 3.80 s. Found by comparing a thrown concussion grenade with a separate version of the published code.
+- Zones counted from the second step of a run on. If you started inside one, its rules came one step late. Found by comparing with lr-core.
+- Two times that should be equal could differ in the 16th digit, so a condition such as `[mem:until] > [time]` held one step too long. Comparisons in formulas now treat numbers within one billionth as equal.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.
