@@ -35,5 +35,5 @@
 {"at":[20.214,81.75,-982.188],"size":[25,1.5,1.5],"yaw":10,"color":"#35d07f","tags":["wall"]},
 {"at":[20.214,58.25,-982.188],"size":[25,1.5,1.5],"yaw":10,"color":"#35d07f","tags":["wall"]},
 {"at":[0,-1,0],"size":[3000,2,3000],"color":"#4f7a5b"},
-{"at":[15.005,74,-1011.732],"size":[0.2,0.2,0.2],"zone":true,"label":"Look to steer. Dive for speed, climb to turn it back into height"}
+{"at":[0,126,-30],"size":[0.2,0.2,0.2],"zone":true,"label":"W gives thrust, the mouse steers. Dive for speed, climb to turn it back into height"}
 ]}

@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { loadAll, root } from '../tools/data';
 import { cataloguePage, formsPage } from '../tools/docs';
 import { compile, newWorld } from '../src/rows/compile';
-import { morph } from '../src/rows/morph';
+import { morph, switches } from '../src/rows/morph';
+import { combine } from '../src/rows/own';
 import { nearest } from '../src/rows/nearest';
 import { checkBlock, type Block } from '../src/rows/schema';
 import { pack, unpack } from '../src/rows/share';
@@ -15,9 +16,9 @@ import { random } from '../src/finder/bot';
 import { Rerun, Session, type Replay } from '../src/game/session';
 
 const reg = loadAll(), blocks = reg.data.blocks;
-const speedAfter = (b: Block, ticks: number): number => {
+const speedAfter = (b: Block | Block[], ticks: number): number => {
   const level = reg.expand({ id: 'x', name: 'x', spawn: { at: [0, 0.001, 0] }, pieces: [{ at: [0, -5, 0], size: [2000, 10, 2000] }] });
-  const stack = reg.stack([{ id: 'base', strength: 1 }, { id: 'x', strength: 1, own: b }]), P = compile(stack, level), w = newWorld(P, stack, level);
+  const stack = reg.stack([{ id: 'base', strength: 1 }, ...[b].flat().map((own) => ({ id: own.id, strength: 1, own }))]), P = compile(stack, level), w = newWorld(P, stack, level);
   for (let i = 0; i < ticks; i++) step(P, w, { keys: i % 9 < 3 ? 0b11111 : 1, yaw: i / 50, pitch: 0 });
   return len(w.bodies[0]!.v);
 };
@@ -37,10 +38,35 @@ describe('morph', () => {
     const a = { ...reg.block('base'), id: 'a', units: undefined, rules: [{ form: 'pull', limit: 10, push: 'travel' }] } as Block, b = { ...a, id: 'b', rules: [{ form: 'pull', limit: '40 u/s', push: '-travel' }] } as Block;
     expect(morph(a, b, 0.5).rules).toEqual([{ form: 'pull', limit: 5.5, push: { of: 'travel', rotate: '90 deg' } }]);
   });
+  it('switches actions and places at half way, because they are only on or off', () => {
+    const plain = { ...reg.block('base'), id: 'a', rules: [{ form: 'pull', limit: 10 }] } as Block;
+    for (const [form, rule] of [['action', { form: 'action', name: 'roll', time: 1 }], ['place', { form: 'place', when: 'press:use', to: [0, 5, 0] }]] as const) {
+      const b = { ...plain, id: 'b', rules: [rule] } as unknown as Block, forms = (t: number): string[] => morph(plain, b, t).rules.map((r) => r.form);
+      expect(forms(0.4)).toEqual(['pull']); expect(forms(0.6)).toEqual(['pull', form]);
+      expect(switches(plain, b)).toContain(form === 'action' ? 'actions' : 'moves to another place');
+    }
+  });
   it('keeps the units of both games apart', () => {
     const a = { ...reg.block('base'), id: 'a', units: { w: 2 }, rules: [{ form: 'kick', add: '3 w + 0 * [flat speed]' }] } as Block, b = { ...a, id: 'b', units: { w: 5 } } as Block, m = morph(a, b, 0.5);
     const up = (x: Block): number => { const level = reg.expand({ id: 'x', name: 'x', spawn: { at: [0, 5, 0] }, pieces: [] }), stack = reg.stack([{ id: 'x', strength: 1, own: x }]), P = compile(stack, level), w = newWorld(P, stack, level); step(P, w, { keys: 0, yaw: 0, pitch: 0 }); return w.bodies[0]!.v.y; };
     expect(up(m)).toBeCloseTo((up(a) + up(b)) / 2, 6);
+  });
+});
+
+describe('press into one block', () => {
+  // A block with units of its own was once renamed only half: "u" stayed behind in formulas without a number, and names and sources were lost.
+  it('gives a valid block that does the same, for every block that can be pressed', () => {
+    for (const b of blocks.filter((x) => !x.exclusive)) {
+      const m = combine(reg, [{ id: b.id, strength: 1 }], 'My mix');
+      expect(checkBlock({ ...m, sources: ['https://example.org'] }), b.id).toEqual([]);
+      expect(speedAfter(m, 30), b.id).toBe(speedAfter(b, 30));
+    }
+  });
+  it('makes one block that does the same as three from different games', () => {
+    const three = ['triple-jump-odyssey', 'dash', 'back-hop'].map((id) => reg.block(id)), m = combine(reg, three.map(({ id }) => ({ id, strength: 1 })), 'My mix');
+    expect(three.filter((b) => b.units).length).toBeGreaterThan(1);
+    expect(checkBlock({ ...m, sources: ['https://example.org'] })).toEqual([]);
+    expect(speedAfter(m, 200)).toBe(speedAfter(three, 200)); expect(speedAfter(m, 200)).not.toBe(speedAfter([], 200));
   });
 });
 

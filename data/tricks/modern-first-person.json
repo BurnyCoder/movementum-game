@@ -569,7 +569,7 @@
    {"rule": 11, "set": {"strength": 0.9}, "why": "Maybe the push of the kick lifts you."},
    {"rule": 12, "set": {"longest": 0.2}, "why": "Maybe the length of the kick matters."}
   ],
-  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.5, 15, 0]}, "start": {"speed": "720 w/s", "yaw": -45}, "seconds": 0.9, "hands": {"steps": [{"hold": ["forward"], "until": "action:wallrun"}, {"hold": ["forward"], "view": "travel", "for": 0.4}, {"hold": ["forward", "fire"], "until": "action:walking for a moment"}, {"hold": ["forward", "jump"]}]}, "read": "up speed", "expect": [3, 6.35], "control": {"rule": 13, "set": {"standing": "as measured"}, "expect": [null, 0]}}
+  "demo": {"on": "base-mirrors-edge", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [1.5, 10, -50], "size": [1, 20, 200]}], "spawn": [0.5, 15, 0]}, "start": {"speed": "720 w/s", "yaw": -45}, "seconds": 0.9, "hands": {"steps": [{"hold": ["forward"], "until": "action:wallrun"}, {"hold": ["forward"], "view": "travel", "for": 0.4}, {"hold": ["forward", "fire"], "for": 0.3}, {"hold": ["forward", "jump"]}]}, "read": "up speed", "expect": [3, 6.35], "control": {"rule": 13, "set": {"standing": "as measured"}, "expect": [null, 0]}}
  },
  {
   "id": "grapple-titanfall-2", "name": "Grapple (Titanfall 2)", "game": "Titanfall 2", "family": "Modern first person", "badge": "model", "cause": "missing limit", "sources": ["https://github.com/Syampuuh/Titanfall2/blob/master/scripts/players/mp/pilot_base.set", "https://github.com/240hz/ApexConfigs", "https://tf2sr.github.io/TF2SR-Wiki/"],
@@ -687,7 +687,7 @@
  {
   "id": "base-tribes", "name": "Tribes running", "game": "Starsiege: Tribes", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://floodyberry.wordpress.com/2008/02/20/tribes-1-physics-part-one-overview/", "https://floodyberry.wordpress.com/2008/02/24/tribes-1-physics-part-two-movement/", "https://floodyberry.wordpress.com/2008/04/11/tribes-1-physics-part-three-collision/"],
   "plain": "Run 11 metres per second. The floor may change your speed by at most 1.28 per step, and only in the step after you touched it.",
-  "how": "WASD, Space, right mouse button for the jets.",
+  "how": "WASD to run, Space to jump. The jets have a card of their own.",
   "note": "From a player's analysis of the old engine.",
   "controls": {"forward": 11}, "body": {"half": 0.5, "height": 2.3}, "rate": 31.25,
   "rules": [
@@ -757,7 +757,7 @@
  {
   "id": "strafe-dash-deadlock", "name": "Strafe dash", "game": "Deadlock", "family": "Modern first person", "badge": "documented", "cause": "one-way limit", "sources": ["https://deadlock.wiki/Dashing/Strafe_Dashing", "https://github.com/IDemmoI/deadlock-wiki-notebooklm", "https://deadlock.wiki/Air_Strafing"],
   "plain": "The air dash is limited to 700, but only the speed along the dash is compared. Dash at an angle to your flight and the total grows past the limit.",
-  "how": "When you are fast, press the dash key with a side key held, 45 degrees or more away from your flight. The faster you are, the wider the angle.",
+  "how": "When you are fast, press E (dash) with a side key held, 45 degrees or more away from your flight. The faster you are, the wider the angle.",
   "why": "At an angle only part of your speed counts against the limit. Straight ahead the same dash would even slow you down.",
   "note": "The strength of the dash is not public; 268 is a guess that fits the best angles in the guide.",
   "rules": [

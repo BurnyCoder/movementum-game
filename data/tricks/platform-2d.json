@@ -872,6 +872,7 @@
   "game": "Mega Man 2",
   "family": "2D",
   "badge": "source code",
+  "clip": true,
   "sources": ["https://github.com/plasticsmoke/megaman2-disassembly-ca65", "https://tasvideos.org/GameResources/NES/Rockman"],
   "plain": "Inside a wall, stand still with your back to where you want to go. You shoot through the whole wall, twelve times as fast as you walk.",
   "how": "Get deep into a wall, let go of all keys, and look away from your goal.",

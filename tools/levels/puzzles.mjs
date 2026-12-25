@@ -6,9 +6,9 @@ import { laser, on, Path } from './parts.mjs';
 
 const C = { a: { color: '#5e8bd6' }, b: { color: '#7d8aa3' }, c: { color: '#d6a25e' }, d: { color: '#6db58a' }, e: { color: '#8f7bd6' }, wall: { color: '#4c566b', tags: ['wall'] } };
 const CHAPTERS = { one: '1 · Pick one', tune: '2 · Turn one slider', two: '3 · Put two together', broken: '4 · Break the world' };
-const puzzle = (id, chapter, name, about, fixed, offered, solution, p, { slots = 1, sliders, order, tip, spawn = {}, ...more } = {}) => ({
+const puzzle = (id, chapter, name, about, fixed, offered, solution, p, { slots = 1, sliders, order, start, tip, spawn = {}, ...more } = {}) => ({
   id: `puzzle-${id}`, name, mode: 'puzzle', about, stack: on(...fixed), floor: Math.min(...p.route.map((q) => q[1])) - 14, route: p.route, spawn: { at: [p.start[0], p.start[1] + 0.01, p.start[2]], yaw: p.start[3], ...spawn },
-  puzzle: { chapter: CHAPTERS[chapter], slots, blocks: offered, ...(sliders ? { sliders } : {}), ...(order ? { order } : {}), ...(tip ? { tip } : {}) },
+  puzzle: { chapter: CHAPTERS[chapter], slots, blocks: offered, ...(sliders ? { sliders } : {}), ...(order ? { order } : {}), ...(start ? { start } : {}), ...(tip ? { tip } : {}) },
   solution: [...on(...fixed), ...solution.map((s) => (typeof s === 'string' ? { id: s, strength: 1 } : { strength: 1, ...s }))], limit: 40, ...more, pieces: p.pieces,
 });
 const path = (back = 4) => new Path(0, 0, 0, 0, back);
@@ -18,6 +18,9 @@ const hole = (p, forward, low, high, top, w = 14, thick = 1) => p.box(forward, 0
 /** A red strip along the top of a wall, so that nobody walks over it. Same numbers as the wall's box. */
 const cap = (p, forward, right, up, w, l) => p.zone(undefined, forward, w + 0.6, 0.5, l + 0.6, { ...laser }, right, up);
 
+/** A long jump needs a run-up forwards or the moment after another long jump. In this hidden zone on the ground, l metres long around z, it is always that moment. */
+const afterLongJump = (z, l, more = {}) => ({ at: [0, 0.4, z], size: [8, 0.8, l], zone: true, hidden: true, rules: [{ form: 'action', if: ['standing'], name: 'long jump', priority: 1, ...more }, { form: 'action', slot: 'end', if: ['standing'], name: 'long jump', end: true }] });
+
 const levels = [];
 const add = (...a) => levels.push(puzzle(...a));
 
@@ -25,13 +28,13 @@ const add = (...a) => levels.push(puzzle(...a));
 { const p = path(8).floor(0, 14, 8, C.b); p.floor(10.5, 9, 8, C.d).goal(8, 5, 3, 3);
   add('gap', 'one', 'Too far', 'Your best jump covers seven metres. This gap has ten and a half.', ['base'], ['wallrun-momentum', 'double-jump-titanfall-2', 'coil-mirrors-edge'], ['double-jump-titanfall-2'], p, { tip: 'Time in the air is distance. What gives you more of it?' }); }
 { const p = path(8).floor(0, 14, 10, C.b).box(0, 0, -8, 10, 14.5, 10, C.wall); p.go(5, 0, 6.5).via(1, 4).goal(10, 5, 8, 1);
-  add('wall', 'one', 'The tall wall', 'Six and a half metres, straight up.', ['base'], ['wallrun-momentum', 'roll-odyssey', 'wall-climb-celeste'], ['wall-climb-celeste'], p, { tip: 'Hold E at the wall and press forward.' }); }
+  add('wall', 'one', 'The tall wall', 'Six and a half metres, straight up.', ['base'], ['wallrun-momentum', 'roll-odyssey', 'wall-climb-celeste'], ['wall-climb-celeste'], p, { tip: 'Hold F at the wall and press forward.' }); }
 { const p = path(8).floor(0, 14, 7, C.b).box(11, 3.6, -8, 1, 18, 34, C.wall); cap(p, 11, 3.6, 10, 1, 34); p.floor(20, 9, 7, C.d).goal(7, 5, 3, 3);
   add('side', 'one', 'No floor', 'Twenty metres of nothing, with a wall beside it.', ['base'], ['ground-dash', 'wallrun-momentum', 'roll-odyssey'], ['wallrun-momentum'], p, { tip: 'The wall is the floor.' }); }
 { const p = path(6).floor(0, 10, 10, C.b); hole(p, 13, 6, 9.5, 16); p.floor(13.5, 8, 10, C.d, { up: 6 }).goal(10, 5, 3, 3);
   add('window', 'one', 'The window', 'The opening is six metres up, on the other side of the gap.', ['base'], ['charge-jump', 'bullet-jump', 'wallrun-momentum'], ['bullet-jump'], p, { tip: 'You fly to where you look.' }); }
 { const p = path(8).floor(0, 14, 8, C.b).box(22, 0, 15, 10, 5, 14, C.wall); p.floor(40, 14, 12, C.d, { up: -2 }).goal(12, 5, 5, 5);
-  add('swing', 'one', 'Nothing but a ceiling', 'Forty metres across, and one block hanging above the middle.', ['base'], ['glider', 'rope-swing', 'double-jump-titanfall-2'], ['rope-swing'], p, { tip: 'Hold E while you look at the block. Let go on the way up.' }); }
+  add('swing', 'one', 'Nothing but a ceiling', 'Forty metres across, and one block hanging above the middle.', ['base'], ['glider', 'rope-swing', 'double-jump-titanfall-2'], ['rope-swing'], p, { tip: 'Hold F while you look at the block. Let go on the way up.' }); }
 { const p = path(4).floor(0, 7, 8, C.b).down(40, 8, 15, C.c); p.floor(21, 14, 12, C.d, { up: -6 }).goal(12, 5, 5, 5);
   add('hill', 'one', 'Use the hill', 'You run ten metres per second. The hill has more to give.', ['base'], ['double-jump-titanfall-2', 'turn-dash-warsow', 'oil-slide-ultrakill'], ['oil-slide-ultrakill'], p, { tip: 'Running holds you back at running speed, even downhill. Something has to switch the running off.' }); }
 
@@ -41,8 +44,7 @@ const add = (...a) => levels.push(puzzle(...a));
 { const p = path(6).floor(0, 14, 14, C.b).box(3, 0, 0, 14, 25, 6, C.wall).zone(undefined, 2, 14, 0.4, 10, { ...laser }, 0, 32).zone('no-weapons', 0, 14, 21, 20, {}, 0, 11); p.go(3, 0, 25).via(1, 4).goal(14, 5, 6, 0);
   add('blast', 'tune', 'Just enough powder', 'The ledge is 25 metres up. Seven metres above it is a red field, and on the way up your launcher is switched off.', ['base-tf2'], ['rocket-jump-tf2'], [{ id: 'rocket-jump-tf2', strength: 1.5 }], p, { sliders: [{ id: 'rocket-jump-tf2', path: 'strength', lo: 0.5, hi: 3, label: 'Strength of the blast' }], tip: 'Crouched in the air, the same rocket throws you half again as hard.' }); }
 { const p = path(3).floor(0, 5, 8, C.b); p.box(12, 0, 1.65, 8, 9, 24, C.wall); p.floor(0, 24, 8, C.a); p.floor(26, 12, 10, C.d, { up: -4 }).goal(10, 6, 8, 6); p.zone(undefined, 4, 14, 14, 0.5, { ...laser }, 0, -5);
-  // A long jump needs a run-up forwards or the moment after another long jump. In this hidden zone it is always that moment, so that the player can start the chain from the slide.
-  p.pieces.push({ at: [0, 0.4, 0], size: [8, 0.8, 6], zone: true, hidden: true, rules: [{ form: 'action', if: ['standing'], name: 'long jump', priority: 1 }, { form: 'action', slot: 'end', if: ['standing'], name: 'long jump', end: true }] });
+  p.pieces.push(afterLongJump(0, 6)); // so that the player can start the chain from the slide
   add('long-jump', 'tune', 'Backwards', 'You have just landed from a long jump and slide backwards. Every further one multiplies your speed, and only forwards has a limit. Too slow and you fall short, too fast and you hit the red field.', ['base-mario-64'], ['backwards-long-jump'], [{ id: 'backwards-long-jump', edits: { '0.keep': 1.25 } }], p, { sliders: [{ id: 'backwards-long-jump', path: '0.keep', lo: 1, hi: 1.35, start: 1, label: 'Speed kept by each jump' }], spawn: { yaw: 180, speed: -6 }, tip: 'Hold C and S and tap Space under the low ceiling.' }); }
 
 { const p = path(6).floor(0, 10, 9, C.b); p.pieces.push({ at: [-1.46, 1.5, 0.95], size: [1, 3, 1], ...C.wall }, { at: [2.96, 1.5, 0.95], size: [4, 3, 1], ...C.c, motion: { by: [-2, 0, 0], every: 4, shape: 'triangle' } });
@@ -63,7 +65,10 @@ const add = (...a) => levels.push(puzzle(...a));
 { const p = path(4).floor(0, 12, 8, C.b).box(5, 0, -1, 5, 1, 6, { kind: 'platform', ...C.c, motion: { by: [0, 0, -30], every: 4, shape: 'triangle' } }).go(23).via(1, 9).go(15); p.floor(22, 12, 10, C.d).goal(10, 5, 5, 4);
   add('train', 'two', 'The last stop', 'The train turns round long before the other side.', ['base'], ['platform-boost', 'double-jump-titanfall-2', 'coil-mirrors-edge', 'wallrun-momentum'], ['platform-boost', 'double-jump-titanfall-2'], p, { slots: 2, tip: 'Jump while the train is still at full speed.' }); }
 { const p = path(3).floor(0, 7, 8, C.b).box(5, 0, -1, 5, 1, 6, { kind: 'platform', ...C.c, motion: { by: [0, 0, -40], every: 4, shape: 'triangle' } }).go(28).via(1, 9).go(20); p.floor(45, 14, 10, C.d, { up: -3 }).goal(10, 5, 5, 4);
-  add('order', 'two', 'First things first', 'One trick gives you the speed of the train and then cuts it to 19 m/s. The other one multiplies your speed by one and a half. Both act in the same jump.', ['base'], ['backwards-long-jump', 'platform-jump-galaxy'], ['platform-jump-galaxy', 'backwards-long-jump'], p, { slots: 2, order: true, start: ['backwards-long-jump', 'platform-jump-galaxy'], tip: 'Blocks act from top to bottom. Hold C, look ahead and jump off the train.' }); }
+  // From z -24 to the far end of the train's way. Were the zone longer, the long jump alone would nearly do: one from the first half of the way lands on the train as it turns, and a second one from there falls short by only two metres.
+  // The action ends by itself, so that the train cannot carry it out of the zone.
+  p.pieces.push(afterLongJump(-38.5, 29, { longest: 0.02 }));
+  add('order', 'two', 'First things first', 'One trick gives you the speed of the train and then cuts it to 19 m/s. The other one multiplies your speed by one and a half, but forwards it has a limit. Both act in the same jump.', ['base'], ['backwards-long-jump', 'platform-jump-galaxy'], ['platform-jump-galaxy', 'backwards-long-jump'], p, { slots: 2, order: true, start: ['backwards-long-jump', 'platform-jump-galaxy'], tip: 'Blocks act from top to bottom. Stand still on the train and look straight back the way you came. Hold C and jump just before it turns round.' }); }
 { const p = path(6).floor(0, 10, 9, C.b); p.pieces.push({ at: [-1.46, 1.5, 0.95], size: [1, 3, 1], ...C.wall }, { at: [2.96, 1.5, 0.95], size: [4, 3, 1], ...C.c, motion: { by: [-2, 0, 0], every: 4, shape: 'triangle' } });
   p.floor(80, 40, 30, C.d, { up: -10 }).goal(30, 6, 30, 20);
   add('flying-car', 'two', 'The flying car', 'Eighty metres to the other side. A gate can throw the car half as far.', ['base-car'], ['gate-launch-gta5-wild', 'glider', 'drift', 'reverse-boost'], ['gate-launch-gta5-wild', 'glider'], p, { slots: 2, body: 'car', camera: 'third person', spawn: { yaw: 180 }, tip: 'Nobody said that gliders are for people only.' }); }
@@ -74,7 +79,7 @@ const add = (...a) => levels.push(puzzle(...a));
 { const p = path(4).floor(0, 60, 8, C.b).zone('booster', -20, 8, 3, 30, { rules: [{ form: 'pull', tag: 'boost', slot: 'force', measure: { vec: [0, 0, -1] }, limit: 110, baseBelow: 220 }] }); p.box(0, 0, -20, 60, 34, 0.2, C.wall); cap(p, 0, 0, 14, 60, 0.2); p.floor(0, 12, 8, C.d).goal(8, 5, 6, 3);
   add('thin', 'broken', 'Between two steps', 'A strip that throws you at a wall of twenty centimetres. The game looks at you 120 times per second.', ['base', 'auto-hop'], ['ground-dash', 'tunnelling-morrowind', 'coil-mirrors-edge'], ['tunnelling-morrowind'], p, { tip: 'At a hundred metres per second you are somewhere else at every look, almost a metre further on. If one look finds you in the wall, start a step earlier or later.' }); }
 { const p = path(4).floor(0, 14, 10, C.b).box(0, 0, -20, 60, 34, 0.6, C.wall); cap(p, 0, 0, 14, 60, 0.6); p.floor(0, 12, 10, C.d).goal(10, 5, 5, 3);
-  add('load', 'broken', 'Loading', 'For a moment after loading a save, walls are not there yet.', ['base'], ['ground-dash', 'load-wall-clip-oblivion', 'embedded-jump-openmw'], ['load-wall-clip-oblivion'], p, { tip: 'Run at the wall and press the load key right in front of it.' }); }
+  add('load', 'broken', 'Loading', 'For a moment after loading a save, walls are not there yet.', ['base'], ['ground-dash', 'load-wall-clip-oblivion', 'embedded-jump-openmw'], ['load-wall-clip-oblivion'], p, { tip: 'Run at the wall and press L (load) right in front of it.' }); }
 { const p = path(3); p.pieces.push({ at: [0, 5, 0], size: [10, 10, 10], ...C.wall }); p.go(0, 0, 10).via(1, 5).goal(10, 5, 10, 0);
   add('inside', 'broken', 'Built into the wall', 'You start inside a block of stone. The exit is on top.', ['base'], ['wall-climb-celeste', 'embedded-jump-openmw', 'charge-jump'], ['embedded-jump-openmw'], p, { tip: 'Inside something solid you count as standing.' }); }
 { const p = new Path(0, -0.52, 0, 0, 7); p.y = 0; p.floor(0, 14, 14, C.b, { thick: 3 }); p.box(0, 0, -3, 14, 8, 1, C.wall).box(-14, 0, -3, 14, 8, 1, C.wall).box(-7, 7, -3, 1, 8, 15, C.wall).box(-7, -7, -3, 1, 8, 15, C.wall).go(-7, 0, -9); p.pieces.push({ at: [0, -9.5, -3], size: [20, 1, 20], ...C.d }); p.via(1, 6).goal(18, 3, 18, 0);
@@ -82,6 +87,6 @@ const add = (...a) => levels.push(puzzle(...a));
 { const p = path(5).floor(0, 11, 14, C.b); p.pieces.push({ at: [0, 2.5, 0], size: [3, 3, 3], ...C.c, motion: { by: [18, 0, 0], every: 8, shape: 'pulse', phase: 0.7 } }); p.box(0, 0, -8, 14, 24, 8, C.wall).go(4, 0, 16).via(1, 4).goal(14, 5, 8, 0);
   add('stuck', 'broken', 'Saved up', 'You start inside a stone that slides away every eight seconds. The ledge is sixteen metres up.', ['base-half-life-2'], ['embedded-jump-openmw', 'stuck-launch-hl2-2013', 'charge-jump'], ['stuck-launch-hl2-2013'], p, { tip: 'While you are stuck, nothing takes your speed away. Drop as many grenades as you can.' }); }
 { const p = path(22).floor(0, 60, 60, C.b); p.floor(12, 14, 14, C.d).goal(14, 5, 6, 6);
-  add('ghost', 'broken', 'Meet yourself', 'The gap is two hops of an ordinary runner wide. Nobody here can help you, except yourself four seconds ago.', ['base', 'auto-hop'], ['ghost-ride', 'wall-climb-celeste', 'embedded-jump-openmw'], ['ghost-ride'], p, { spawn: { speed: 10 }, hands: { steps: [{ hold: ['jump', 'forward'], view: { of: 'travel', rotate: '-87.8 deg * [dt]' }, for: 3 }, { hold: ['jump', 'forward'], view: { of: 'travel', rotate: '-87.8 deg * [dt]' }, when: [{ if: 'past([distance], 4.1) < 0.3', hold: ['use'] }], for: 14 }] }, tip: 'Hop in a circle that takes just over four seconds, and press Use when you are back on your own track.' }); }
+  add('ghost', 'broken', 'Meet yourself', 'The gap is two hops of an ordinary runner wide. Nobody here can help you, except yourself four seconds ago.', ['base', 'auto-hop'], ['ghost-ride', 'wall-climb-celeste', 'embedded-jump-openmw'], ['ghost-ride'], p, { spawn: { speed: 10 }, hands: { steps: [{ hold: ['jump', 'forward'], view: { of: 'travel', rotate: '-87.8 deg * [dt]' }, for: 3 }, { hold: ['jump', 'forward'], view: { of: 'travel', rotate: '-87.8 deg * [dt]' }, when: [{ if: 'past([distance], 4.1) < 0.3', hold: ['use'] }], for: 14 }] }, tip: 'Hop in a circle that takes just over four seconds, and press F when you are back on your own track.' }); }
 
 export default levels;

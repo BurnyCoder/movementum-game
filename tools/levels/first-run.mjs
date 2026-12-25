@@ -20,7 +20,7 @@ for (let i = 0; i < 4; i++) p.turn(-7).floor(5 + i * 0.5, 13, 14, C.hop, { up: -
 p.turn(-6).down(26, 16, 8, C.hop).check(18, 10, 2, 1);
 
 // 3. The hop cap, and what happens when its direction turns.
-lesson('Many games repaired bunny hopping: every jump now cuts your speed back to 285 u/s, or 352 if you hold Shift. Hop through the orange arch: it gives you 120, the next jump takes it away.', { gives: ['hop-cap'] });
+lesson('Many games repaired bunny hopping: every jump now cuts your speed back to 285 u/s, or 352 if you hold Shift (u/s is units per second, 40 u/s are 1 m/s). Hop through the orange arch: it gives you 120, the next jump takes it away.', { gives: ['hop-cap'] });
 /** An arch that gives a little push: with the cap on you lose it at the next jump, with the cap turned round every jump makes more of it. */
 const arch = (forward, w) => p.box(forward, 0, 0, w, 7, 0.6, { zone: true, tags: ['booster'], rules: [{ form: 'kick', tag: 'gate', when: 'enter', axis: { vec: [0, 0, -1] }, add: '120 u/s' }] });
 arch(18, 22);

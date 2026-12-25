@@ -6,6 +6,8 @@ const surf = [ // A tower to the left; a portal at its foot leads to the top.
   ...row(7, (i) => surfRamp(-90 + (i % 2 ? 9 : -9) * (i > 0 ? 1 : 0.8), 55 - i * 7.5, -22 - i * 38, 34)),
   zone('water', -90, -8, -330, 60, 8, 60), slab(-90, -8, -330, 60, 60), wall(-120.5, -9, -330, 1, 9, 60), wall(-59.5, -9, -330, 1, 9, 60), wall(-90, -9, -360.5, 62, 9, 1), wall(-90, -9, -299.5, 62, 9, 1),
   zone('portal', -90, 0, 22, 4, 4, 1, { exit: { at: [-90, 60.2, 14] }, label: 'To the top of the surf tower' }),
+  // Surf without end: let go near the end of the last ramp and fall into this one. Its exit is in the air just in front of the tower: a touch of the tower's floor would brake you, and you would fall short of the first ramp.
+  zone('portal', -97, -4, -268, 40, 2, 60, { exit: { at: [-95.5, 57, -4] }, label: 'Drop in: back to the first ramp with all your speed' }),
 ];
 const climb = [ // Ledges that get higher and higher, for rocket jumps, wall climbs and grapples.
   sign('Climb it with rockets, stickies or walls', 80, 5, 20), ...row(8, (i) => wall(80 + i * 9, 0, 0, 9, 3 + i * i * 0.9 + i * 2, 20, { color: '#6d7f9e' })),

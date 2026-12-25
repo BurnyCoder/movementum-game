@@ -390,7 +390,7 @@
   "id": "sticky-charge-tf2", "name": "Charged sticky shot", "game": "Team Fortress 2", "family": "Sticky jumping", "badge": "source code", "variantOf": "sticky-jump-tf2",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_grenade_pipebomb.cpp", "https://wiki.teamfortress.com/wiki/Stickybomb_Launcher"],
   "plain": "Hold the button to throw a sticky harder. Falling fast, a normal sticky stays behind you; a charged one reaches the floor first and is there to catch you.",
-  "how": "Hold fire up to 4 seconds and let go. It goes by itself after 4 seconds.",
+  "how": "Hold the left mouse button for up to 4 seconds and let go. It goes by itself after 4 seconds.",
   "why": "A sticky does not get your own speed. It leaves at 900 u/s, or up to 2400 u/s when charged, however fast you move. It also flies 200 u/s toward the top of your view: forward, when you look straight down.",
   "note": "If you press too early, the press is remembered here until the sticky is ready; in the game it fails and you must press again. The game also adds up to 10 u/s of random speed to each shot and starts the sticky 8 u to your right; left out here. How strongly a sticky falls in flight (800 u/s2) is our estimate.",
   "rules": [
@@ -725,7 +725,7 @@
   "why": "The game takes yourself as the source of the push instead of the place of the blast. The way from a point 10 u below your middle to your middle is always straight up.",
   "note": "The strength is worked out from the published formula: about 472 u/s standing, 728 crouched. In the game you must hit something with it.",
   "rules": [
-   { "form": "kick", "tag": "weapon", "when": "press:fire", "slot": "end", "uses": 1, "refill": ["reset"], "axis": "up", "add": "min(75 * 0.75 * (1 - 0.25 * if([crouched], 14, 27) / 100) * 9 * if([crouched], 82 / 55, 1), 1000) * 1 u/s" }
+   { "form": "kick", "tag": "weapon", "when": "press:fire", "slot": "end", "uses": 1, "axis": "up", "add": "min(75 * 0.75 * (1 - 0.25 * if([crouched], 14, 27) / 100) * 9 * if([crouched], 82 / 55, 1), 1000) * 1 u/s" }
   ],
   "cause": "uncapped push",
   "rivals": [

@@ -204,7 +204,7 @@
   "demo": { "on": "base-half-life", "seconds": 4, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["alt"], "for": 1.5 }, { "pitch": "-90 deg", "hold": ["alt", "jump"], "for": 0.01 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [23.889, 25.879], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 1.2] } }
  },
  {
-  "id": "quickgauss-half-life", "name": "Quickgauss", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "gauss-boost-half-life",
+  "id": "quickgauss-half-life", "name": "Quickgauss", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "clip": true, "variantOf": "gauss-boost-half-life",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst", "https://www.jwchong.com/hl/"],
   "plain": "Save and load while the gauss gun is charging. After half a second it fires as if you had charged for 4 s.",
   "how": "Hold the right mouse button, press L to save and load, keep holding for half a second, press Space and let go.",
@@ -230,8 +230,8 @@
   "why": "A snark is a small solid box. For a moment you can stand on it in mid-air, and standing is all a jump needs.",
   "note": "The numbers of the snark are from the code, but nobody has written down how the climb works. That you jump off its back is our guess. Its bites, which also push you, are left out: their damage is not in our sources.",
   "rules": [
-   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "snarks", "add": 1, "delay": 0, "cooldown": 0.3, "then": ["throw:snark"] },
-   { "form": "kick", "tag": "snark step", "when": "press:jump", "if": ["!standing", "[since:press:fire] < 0.3"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] }
+   { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "snarks", "add": 1, "delay": 0, "cooldown": 0.3, "then": ["throw:snark", "x:snark"] },
+   { "form": "kick", "tag": "snark step", "when": "press:jump", "if": ["!standing", "[since:x:snark] < 0.3"], "uses": 1, "refill": ["x:snark"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] }
   ],
   "things": {
    "snark": { "speed": "200 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.5, "friction": 0.5, "look": "snark", "size": "8 u", "fuse": 15, "goesOff": ["fuse"], "rules": [
@@ -390,7 +390,7 @@
   "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 30, -30], "size": [40, 60, 10] }], "spawn": [0, 0.001, 0] }, "seconds": 1.46, "hands": { "steps": [{ "pitch": "20 deg", "hold": ["use"] }] }, "read": "speed", "expect": [11.194, 11.306], "control": { "rule": 2, "set": { "add": 0 }, "expect": [null, 0.5] } }
  },
  {
-  "id": "displacer-opposing-force", "name": "Displacer jump", "game": "Opposing Force", "family": "Half-Life boosts", "badge": "documented",
+  "id": "displacer-opposing-force", "name": "Displacer jump", "game": "Opposing Force", "family": "Half-Life boosts", "badge": "documented", "clip": true,
   "sources": ["https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/weapons/CDisplacer.cpp", "https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/triggers.cpp", "https://github.com/twhl-community/halflife-op4-updated/blob/HEAD/dlls/player.cpp"],
   "plain": "The displacer takes you to another place. Your weight stays at 60% afterwards, so you jump higher.",
   "how": "Press E to mark a place. Press the right mouse button and wait 1 s. Then jump.",
