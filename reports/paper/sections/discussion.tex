@@ -1,6 +1,13 @@
 \section{Discussion}
 \label{sec:discussion}
-\textcolor{red}{[to be written after the results]}
+
+\paragraph{Being able to write a trick down is not the same as explaining it.} The twelve forms were enough for \val{project.blocks} blocks from \val{project.games} games, among them tricks that at first look have nothing in common. That was our own choice of tricks, and we could work on each until it fit. For randomly drawn entries of public lists it mostly failed (\cref{sec:results}). We therefore claim that the forms are a useful language for speed tricks whose mechanism is known. We do not claim that they cover glitches in general.
+
+\paragraph{Why ``the'' cause of a glitch is often the wrong question.} Experiment~2 assumed that a trick has one setting that matters. The failures come in two kinds that the literature on causes knows well. \citet{halpern2005} discuss two arsonists who each drop a match in a forest. If one match suffices, putting out either changes nothing. If both are needed, putting out either saves the forest. The back hop is of the first kind: the rule has a wrong direction and a wrong sign, either one is enough for the glitch, and repairing one leaves the other. Tricks in which a rival also removes the gain are of the second kind: they are chains, and every link is needed. In neither case does one name describe what happens.
+
+\paragraph{What this means for repairing glitches.} A developer who fixes the reported way of performing a glitch and then tries that way again will see it gone. In \val{first.cause.the bot brought the gain back} of our tricks a simple search program, given the repaired rule, found another way within 1,000 attempts. We suggest that a repair be tested by searching for new inputs, not by replaying old ones. Searching for exploits is not new \citep{raid2026}; using the search to test a repair is a small step from there.
+
+\textcolor{red}{[experiments 3 and 4, after the repetition]}
 
 \subsection{Limitations}
 \label{sec:limitations}
