@@ -3,11 +3,12 @@ Experiment 2: is the predicted cause the real one? Rules: reports/preregistratio
 Remaining gain = (fixed - without) / (full - without). A block passes if less than 10% remains with the predicted cause fixed and at least 50%
 remains with every rival fixed.
 """
+import json
 from collections import Counter
 
 import numpy as np
 
-from data import lines, read, share
+from data import ROOT, lines, read, share
 
 NOISY = "seeds differ too much"
 SCRIPTED = "0"  # seed 0 stands for the scripted hands
@@ -53,6 +54,14 @@ def judge(about, v):
     return row | {"dropped": NOISY} if gain < 20 * noise else row
 
 
+def rivals(about):
+    """What the reviewers said about the other explanations before anything was run. Counts the blocks that could be tested if a rival was strong."""
+    said = json.loads((ROOT / "research" / "rival-review.json").read_text(encoding="utf8"))
+    judged = [said[a["block"]] for a in about if a.get("untested") in (None, "no strong rival") and a["block"] in said]
+    words = [w for x in judged for w in x["rivals"]]
+    return {"blocks": len(judged), "judged": len(words), "added": sum(bool(x.get("add")) for x in judged), **{w: words.count(w) for w in ("strong", "weak", "needed")}}
+
+
 def analyse(folder="cause"):
     about = read(f"{folder}/blocks.json")
     if not about:
@@ -69,7 +78,7 @@ def analyse(folder="cause"):
     among = lambda test: share(sum(r["passes"] for r in tested if test(r)), sum(map(test, tested)))
     result = share(passed, len(tested))
     return {
-        "blocks": rows,
+        "blocks": rows, "rivals": rivals(about["blocks"]),
         "dropped": Counter(r["dropped"] for r in rows if "dropped" in r),
         "the walking rules already contain the trick, by cause": Counter(r["cause"] for r in rows if r.get("dropped", "").startswith("the walking")),
         "tested without a random slider": sum(r["random"] is None for r in tested),

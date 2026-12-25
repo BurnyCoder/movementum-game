@@ -111,14 +111,6 @@ def write_framework(r):
     return {"since version 1": r["since"], "sliders": len(sliders), "used by two or more games": sum(s["games"] > 1 for s in sliders), "used by one game": sum(s["games"] == 1 for s in sliders), "used by no named game": sum(s["games"] == 0 for s in sliders)}
 
 
-def write_rivals(r):
-    """What the reviewers said about the other explanations of experiment 2, before anything was run. Two judged blocks have lost the badge "source code" since."""
-    proven = {b["id"] for b in blocks() if b["badge"] == "source code"}
-    r = {k: x for k, x in r.items() if k in proven}
-    words = [w for x in r.values() for w in x["rivals"]]
-    return {"judged": len(words), "added": sum(bool(x.get("add")) for x in r.values()), "blocks": len(r), **{w: words.count(w) for w in ("strong", "weak", "needed")}}
-
-
 def main():
     out = {"project": read("counts.json")} if read("counts.json") else {}
     for name, result, write in (("generality", generality.analyse(), write_generality), ("cause", cause.analyse(), write_cause), ("pairs", pairs.analyse(), write_pairs), ("maps", maps.analyse(), write_maps)):
@@ -139,7 +131,6 @@ def main():
     if again := pairs.labels_again("pairs"):
         out["labels"] = again
         table("labels", ["Cause by the author", "Same label by the blind labeller"], [[f"`{c}`", percent(s)] for c, s in again["by cause"].items()])
-    out["rivals"] = write_rivals(json.loads((ROOT / "research" / "rival-review.json").read_text(encoding="utf8")))
     if frame := read("generality/frame.json"):
         out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"] for e in frame["entries"]}), "removed games": len(frame["removed"])}
     if framework := read("framework.json"):

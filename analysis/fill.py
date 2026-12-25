@@ -1,7 +1,7 @@
 """
 Puts numbers and tables from the results into texts, so that nobody copies them by hand. Called by main.py.
 
-Markdown (README.md, reports/**/*.md): the text between the marks is replaced.
+Markdown and web pages (README.md, reports/**/*.md, docs/*.md, reports/images/*.html): the text between the marks is replaced.
     <!-- val cause.passed.text -->54 of 83<!-- /val -->        one value, by its path in results/summary.json
     <!-- table cause -->...<!-- /table -->                     a table from results/tables/
 LaTeX (reports/paper): numbers.tex defines \\val{cause.passed.text}; each table is also written as tables/<name>.tex.
@@ -73,7 +73,7 @@ def fill(summary):
     lines = [f"\\expandafter\\def\\csname val@{k}\\endcsname{{{tex(v)}}}" for k, v in sorted(values.items()) if "\\" not in k and "#" not in k and "%" not in k]
     (PAPER / "numbers.tex").write_text("% Written by npm run analysis.\n" + "\n".join(lines) + "\n", encoding="utf8", newline="\n")
     missing = []
-    for file in [ROOT / "README.md", *sorted((ROOT / "reports").rglob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]:
+    for file in [ROOT / "README.md", *sorted((ROOT / "reports").rglob("*.md")), *sorted((ROOT / "docs").glob("*.md")), *sorted((ROOT / "reports" / "images").glob("*.html"))]:
         old = file.read_text(encoding="utf8")
 
         def value(m):
