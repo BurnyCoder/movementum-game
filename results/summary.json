@@ -10,17 +10,17 @@
   "forms": 12,
   "games": 143,
   "ideas": 59,
-  "lines in all": 5894,
-  "lines in the core": 2551,
-  "model": 237,
+  "lines in all": 5902,
+  "lines in the core": 2555,
+  "model": 238,
   "pieces": 91,
   "puzzles": 24,
   "readings": 45,
-  "rules": 2627,
+  "rules": 2646,
   "rulesets": 58,
   "shared settings": 21,
   "sliders": 157,
-  "source code": 368,
+  "source code": 367,
   "typed in": 2,
   "vocabulary": 1,
   "with a cause": 543,
@@ -43,5 +43,230 @@
    "100 red lines on one spot, speed after one frame"
   ],
   "same": 8
+ },
+ "validation": {
+  "compared": 29,
+  "different": [
+   "grenade-jump-quake-3",
+   "tm-air-gas",
+   "rl-flip-reset",
+   "side-hop-ocarina",
+   "sidestep-boost-mirrors-edge",
+   "train-boost-half-life"
+  ],
+  "rows": [
+   {
+    "id": "circle-jump-half-life",
+    "off": 9.501503108701103e-10,
+    "ours": 12.430160194280697,
+    "same": true,
+    "second": 12.430160182470177
+   },
+   {
+    "id": "double-jump-cpm",
+    "off": 0.0005494505494504402,
+    "ours": 9.095,
+    "same": true,
+    "second": 9.1
+   },
+   {
+    "id": "gauss-boost-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "grapple-quake-2-ctf",
+    "off": 0.0005648789557309986,
+    "ours": 16.18480966833891,
+    "same": true,
+    "second": 16.19395729402431
+   },
+   {
+    "id": "grenade-jump-quake-3",
+    "off": 0.045419435738155704,
+    "ours": 5.337373378593719,
+    "same": false,
+    "second": 5.5913283576237385
+   },
+   {
+    "id": "ladder-half-life",
+    "off": 2.055081600625248e-11,
+    "ours": 9.659194264256207,
+    "same": true,
+    "second": 9.659194264057703
+   },
+   {
+    "id": "line-rider-fling",
+    "ours": 255.74999999999997,
+    "second": null
+   },
+   {
+    "id": "load-elevator-hl2-2013",
+    "off": 1.7458052475678368e-16,
+    "ours": -2.543749999999966,
+    "same": true,
+    "second": -2.5437499999999664
+   },
+   {
+    "id": "mkds-boost",
+    "off": 0.00026644401010324556,
+    "ours": 29.77305854435639,
+    "same": true,
+    "second": 29.765127804342967
+   },
+   {
+    "id": "prestrafe-simplekz",
+    "off": 0,
+    "ours": 6.913580250000001,
+    "same": true,
+    "second": 6.913580250000001
+   },
+   {
+    "id": "quickgauss-half-life",
+    "off": 0,
+    "ours": 25,
+    "same": true,
+    "second": 25
+   },
+   {
+    "id": "rampslide-half-life-2",
+    "off": 1.7450942660709562e-05,
+    "ours": 15.311946471009339,
+    "same": true,
+    "second": 15.311679267772398
+   },
+   {
+    "id": "side-hop-half-life-2",
+    "off": 1.749266902413628e-09,
+    "ours": 13.286557685643437,
+    "same": true,
+    "second": 13.286557708885173
+   },
+   {
+    "id": "superswim",
+    "off": 0.0033277870207964024,
+    "ours": -89.85000000016387,
+    "same": true,
+    "second": -90.15000000008897
+   },
+   {
+    "id": "tm-air-gas",
+    "off": 0.043829707283299615,
+    "ours": 241.38773446420205,
+    "same": false,
+    "second": 252.4526606849119
+   },
+   {
+    "id": "air-strafe-quake",
+    "off": 2.0742794756115874e-12,
+    "ours": 10.222523937239849,
+    "same": true,
+    "second": 10.222523937218645
+   },
+   {
+    "id": "boosted-uppercut",
+    "off": 0,
+    "ours": 8.6905299554526,
+    "same": true,
+    "second": 8.6905299554526
+   },
+   {
+    "id": "climb-out-of-water-quake-3",
+    "off": 0.002166395867182891,
+    "ours": 0.9621999999999999,
+    "same": true,
+    "second": 0.9601200000000003
+   },
+   {
+    "id": "conc-throw-fortress-forever",
+    "off": 0.0024657587716634694,
+    "ours": 23.275238660273793,
+    "same": true,
+    "second": 23.217988700973983
+   },
+   {
+    "id": "grappling-hook-tf2",
+    "off": 0.005652493826541673,
+    "ours": 18.750000000000004,
+    "same": true,
+    "second": 18.644611448886902
+   },
+   {
+    "id": "hyper-celeste",
+    "off": 7.686159401251077e-16,
+    "ours": 27.733333333333334,
+    "same": true,
+    "second": 27.733333333333356
+   },
+   {
+    "id": "left-right-zelda-2",
+    "off": 0,
+    "ours": 23.625,
+    "same": true,
+    "second": 23.625
+   },
+   {
+    "id": "red-lines-line-rider",
+    "off": 0,
+    "ours": 413.2,
+    "same": true,
+    "second": 413.2
+   },
+   {
+    "id": "rl-flip-reset",
+    "off": 0.014454672527552519,
+    "ours": 13.523625407590705,
+    "same": false,
+    "second": 13.721972019565767
+   },
+   {
+    "id": "side-hop-ocarina",
+    "off": 0.017742196453758706,
+    "ours": 18.509558506285106,
+    "same": false,
+    "second": 18.1868832507684
+   },
+   {
+    "id": "sidestep-boost-mirrors-edge",
+    "off": 0.011780697658096872,
+    "ours": 6.154416115294373,
+    "same": false,
+    "second": 6.227783752765713
+   },
+   {
+    "id": "slope-landing-fix-momentum",
+    "off": 1.2853584465401972e-15,
+    "ours": 2.763986721652116,
+    "same": true,
+    "second": 2.7639867216521194
+   },
+   {
+    "id": "train-boost-half-life",
+    "off": 26399999999.999996,
+    "ours": 26.4,
+    "same": false,
+    "second": 0
+   },
+   {
+    "id": "wallstrafe-half-life",
+    "off": 2.4565467301666604e-12,
+    "ours": 9.58484103601606,
+    "same": true,
+    "second": 9.584841036039606
+   },
+   {
+    "id": "wolf-slope-jump",
+    "off": 0,
+    "ours": 14.708333333333332,
+    "same": true,
+    "second": 14.708333333333332
+   }
+  ],
+  "same": 23,
+  "without a second version": [
+   "line-rider-fling"
+  ]
  }
 }

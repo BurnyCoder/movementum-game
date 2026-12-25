@@ -143,3 +143,41 @@ def validation(rows):
     ax.set_yticks(range(len(done)), [r["id"] for r in done], fontsize=7)
     ax.set_xlabel("Difference between our rows and the separate version, % (dashed: the allowed 1%)")
     save(fig, "validation")
+
+
+def examples(tricks):
+    """Speed over time of famous tricks: the shipped demo, and the same keys with the cause set to its ordinary value."""
+    fig, axes = plt.subplots(3, 4, figsize=(10.5, 6.6), layout="constrained")
+    for ax, t in zip(axes.flat, tricks):
+        for key, color, label in (("without", ORANGE, "cause set to its ordinary value"), ("with", BLUE, "with the trick")):
+            x, y = zip(*t[key])
+            y = np.abs(y)  # superswim and other backward glitches store a negative speed
+            ax.plot(x, y, color=color, lw=2, label=label)
+        ax.text(0, 1.0, f"{t['game'].replace('The Legend of ', '')} · {t['badge']}", transform=ax.transAxes, fontsize=7, color=SOFT, va="bottom")
+        ax.set_title(t["name"].split(" (")[0].split(",")[0], fontsize=9, pad=13)
+        ax.set_ylim(0, None)
+        ax.tick_params(labelsize=7.5)
+    for ax in axes[-1]:
+        ax.set_xlabel("seconds", fontsize=8)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("horizontal speed, m/s", fontsize=8)
+    fig.legend(*axes.flat[0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
+    save(fig, "examples")
+
+
+def turn(rows):
+    """One slider of one rule, from the speed cap (0 degrees) to the glitch (180 degrees). Speed after each of four hops that start at 400 u/s."""
+    fig, ax = plt.subplots(figsize=(6.2, 3.6), layout="constrained")
+    x = [r["degrees"] for r in rows]
+    for hop, shade in zip(range(4), (0.15, 0.4, 0.7, 1.0)):
+        y = [r["u/s after each hop"][hop] for r in rows]
+        ax.plot(x, y, color=BLUES(shade), lw=2)
+        ax.text(183, y[-1], f"hop {hop + 1}", va="center", fontsize=8.5, color=INK)
+    ax.axhline(400, color=INK, lw=1, ls=(0, (4, 3)))
+    ax.text(2, 430, "speed before the first hop", fontsize=8, color=SOFT, va="bottom")
+    ax.set_xticks(range(0, 181, 30), ["0°\nspeed cap", "30°", "60°", "90°", "120°", "150°", "180°\nback hop"])
+    ax.set_xlim(0, 200)
+    ax.set_ylim(0, None)
+    ax.set_ylabel("horizontal speed, u/s")
+    ax.set_xlabel("direction in which speed above the limit is pushed, measured from your travel")
+    save(fig, "turn")

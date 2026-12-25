@@ -95,6 +95,9 @@ def main():
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)
             print(f"{key}: {out[key]['same']} of {out[key]['compared']} the same")
+    if shown := read("illustrations.json"):
+        figures.examples(shown["tricks"])
+        figures.turn(shown["turns"])
     (RESULTS / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     fill(out)
 
