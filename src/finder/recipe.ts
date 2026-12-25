@@ -3,6 +3,7 @@ import type { Registry, Chosen } from '../rows/registry';
 import { checkBlock, type Block, type RuleData } from '../rows/schema';
 import { FORMS, type Slider } from '../forms/vocabulary';
 import { asPlain, marks, unitOf, show } from '../rows/sliders';
+import { exp } from '../sim/dmath';
 import { change, keysUsed, randomPlan, type Plan } from './bot';
 import type { Program } from '../forms/context';
 import type { Stack } from '../rows/compile';
@@ -38,11 +39,11 @@ function other(d: Dice, reg: Registry, b: Block, t: Spot): unknown {
   const p = asPlain(v ?? s.neutral, b.units);
   if (!p) { // a formula keeps its shape and is taken so many times, like its slider on the card
     if (typeof v !== 'string' || /none$/.test(v)) return undefined;
-    const [k, whole] = times(v), next = show(k * Math.exp((d() - 0.5) * 2));
+    const [k, whole] = times(v), next = show(k * exp((d() - 0.5) * 2));
     return next === '1' ? whole : `${next} * (${whole})`;
   }
   const known = marks(reg, t.rule.form, t.rule.tag, t.name), dice = d(), [lo, hi] = s.range ?? [0, 10];
-  const x = dice < 0.45 && known.length > 1 ? pick(d, known).x / p.size : dice < 0.8 && p.x !== 0 ? p.x * Math.exp((d() - 0.5) * 2.4) : dice < 0.88 && p.x !== 0 ? -p.x : (lo + (hi - lo) * d()) / p.size;
+  const x = dice < 0.45 && known.length > 1 ? pick(d, known).x / p.size : dice < 0.8 && p.x !== 0 ? p.x * exp((d() - 0.5) * 2.4) : dice < 0.88 && p.x !== 0 ? -p.x : (lo + (hi - lo) * d()) / p.size;
   const short = Number(x.toPrecision(3));
   return p.unit ? `${short} ${p.unit}` : short;
 }

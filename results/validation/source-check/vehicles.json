@@ -1,0 +1,852 @@
+{
+ "family": "vehicles",
+ "summary": "All 44 blocks with badge \"source code\" in data/tricks/vehicles.json were compared; none is missing. The other 35 blocks in the file have other badges and were not part of the task.\n\nResult: 12 match, 29 have at least one mismatch, 3 could not be checked (tm-wall-rub, tm-turbo, tm-turbo-red). For those three the logic is right, but their numbers (48/70 m/s2, 5x/250 ms, 20x/100 ms) sit in the game's car files and on the wiki, which I was told not to open. They are not in the cited code, so \"source code\" is too strong for them.\n\nNo central number is wrong in the way of 209 for 285. Most limits, factors and durations are correct. The errors are mostly missing conditions and values applied to the wrong thing.\n\nThese change what a demo shows by more than 1 %:\n1. rct-perpetual: the factor 1.363 belongs to tight three-tile curves. A straight 25 degree slope gives 1.13, the same as 60 degrees. With that the demo shows no gain (10.6 instead of 24.6 m/s).\n2. tm-drift: the tyre values are per wheel and four wheels add up. With four times the grip the shown slide disappears. base-trackmania has the same error, and its note calls it \"one axle\".\n3. gx-snaking and base-fzero-gx: the engine compares with the speed along the body, a side loss is missing, sliding grip is 0.2 and not 0.2 x 0.47, and full acceleration also changes acceleration, top speed and grip. My estimate is about 360 to 375 m/s instead of 412.\n4. mkds-grass-proof: a mushroom clears the switch after 90 frames; only pads can be kept alive. The demo uses the mushroom.\n5. mkds-snaking: counting starts after the hop, about 24 frames later.\n6. double-volt: the game takes a new lean only every 0.92 s, so the demo's three double presses in 0.75 s are impossible.\n7. swr-nose-down: at most 32 %, not 40 %.\n8. rl-stall: the fall is 0.155 m/s, not 0.1.\n\nLimits of this check: the sizes for F-Zero GX, RollerCoaster Tycoon and Line Rider come from small models I wrote from the published code, not from the games. The turning speed for Rocket League ignores tyre slip. Gravity and air drag of Trackmania are not in any code I read. The \"quote\" fields hold names and constants to search for instead of copied lines. No project file was changed; my notes and fetched files are in build/source-audit/vehicles/.",
+ "blocks": [
+  {
+   "id": "base-trackmania",
+   "verdict": "mismatch",
+   "checked": "Matches: 100 ticks/s and 0.3 m substeps, engine steps 16/11/7/5.5/1, side-friction curve 80/80/75/67/60/55, coasting loss 1+0.30v (feedback.cpp L264-310), 1000 km/h clamp before the forces (L595-608). Does not match: grip per wheel, wall rubbing 0.3, 'read in code' for gravity and air drag. Read: https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_feedback.cpp , scene_vehicle_car_legacy_models.cpp L884-990; https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md; https://github.com/Teero888/tmuf_physics sim.c L474, L779-800"
+  },
+  {
+   "id": "tm-donut",
+   "verdict": "mismatch",
+   "checked": "Entry window 3 m/s to 75 km/h, centre 5.266 m, pull v^2/d*exp((d-r0)-0.2w), 30 km/h target with factor 2: match. The end conditions and what happens after the donut do not fully match. Read: ForeverValidator scene_vehicle_car_handling.cpp L100-145, L197-285, L304-391 and model6.md (https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md)"
+  },
+  {
+   "id": "tm-donut-pull",
+   "verdict": "mismatch",
+   "checked": "The demonstrated pull was recalculated by me: 600 to 616.3 km/h, matches. Only the shared donut rules 7 and 8 differ (see tm-donut). Read: ForeverValidator scene_vehicle_car_handling.cpp L197-391, model6.md"
+  },
+  {
+   "id": "tm-bug-slide",
+   "verdict": "mismatch",
+   "checked": "The note discloses that grip returns at once instead of along a curve, but the 'why' text and rules 7 and 8 say more than the code does. Read: scene_vehicle_car_handling.cpp L101-141, L304-320, scene_vehicle_car_legacy_models.cpp L937-971, L1034-1128 (https://github.com/Skycrafter-dev/ForeverValidator); bugslide.md, candidates.md"
+  },
+  {
+   "id": "tm-uberbug",
+   "verdict": "mismatch",
+   "checked": "Kick formula, factors 55x at 20 m/s and 120x at 24 m/s, 20 % per wheel contact and recorded cases match uberbug.md and rammstein.md. Only the shared donut rules 7 and 8 differ. https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/uberbug.md"
+  },
+  {
+   "id": "tm-nosebug",
+   "verdict": "mismatch",
+   "checked": "Entry test on nose speed only and the per-pull numbers match noseboost.md / nosebug.md. Only the shared donut rules 7 and 8 differ. https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/noseboost.md"
+  },
+  {
+   "id": "tm-ice-slide",
+   "verdict": "matches",
+   "checked": "Surface table row Ice 1 / 0.1 / 0 / 0 in model6.md. https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md"
+  },
+  {
+   "id": "tm-wall-bang",
+   "verdict": "mismatch",
+   "checked": "Half of the approach speed removed per contact matches; the rubbing value 0.3 is not in the code. Read: tmuf_physics src/reference/car.c L402-420, L512-520, L608-634, src/common/vehicle_tuning.c L51-52; rammstein.md"
+  },
+  {
+   "id": "tm-wall-rub",
+   "verdict": "could not check",
+   "checked": "Logic read and correct: wheel contact with a side-facing surface sets a flag, 500 ms window, brake along the whole velocity (feedback.cpp L324-350; tmuf car.c L578, vehicle_tuning.c L65). The strengths 48 and 70 m/s2 and their speeds are a curve loaded from the game's car file; they are in none of the published repositories. The wiki was not opened (forbidden for this check)."
+  },
+  {
+   "id": "tm-turbo",
+   "verdict": "could not check",
+   "checked": "Logic read and correct: engine curve x scale, added on top, no gas needed, only with ground contact, clock restarts with every touch, x arrow direction (handling.cpp L621-662, legacy_models.cpp L1016-1090, feedback.cpp L784-859). The numbers 5x and 250 ms are not in the code: the code defaults are 3.0 and 1000 ms (tmuf vehicle_tuning.c L30-33) and are overwritten from the car file. Wiki not opened."
+  },
+  {
+   "id": "tm-turbo-red",
+   "verdict": "could not check",
+   "checked": "Same code as tm-turbo (pad B). 20x and 100 ms are not in the published code. Wiki not opened."
+  },
+  {
+   "id": "tm-turbo-roulette",
+   "verdict": "matches",
+   "checked": "Steps at 4/7 and 6/7 of a 1000 ms period, factors 1 / 1.5 / 2, one roll per pad, kept while on it: feedback.cpp L784-859, scene_vehicle_car_wheels.cpp L8-28 (ForeverValidator), car_forces.c L727-751 (tmuf_physics). With 10 ms ticks the borders 0.58 and 0.86 are exact. The base strength 5x is that of tm-turbo (could not be checked; the note says it is borrowed)."
+  },
+  {
+   "id": "tm-air-gas",
+   "verdict": "matches",
+   "checked": "feedback.cpp L264-310 has no ground check; force 1.0 + 0.30 v; published 909 to 839 / 525 in coast-drag.md. My integration of the block's rules gives 869 and 550 as the note says. https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/coast-drag.md"
+  },
+  {
+   "id": "tm-wall-climb",
+   "verdict": "mismatch",
+   "checked": "The ground test (only the sideways part of the normal) and the published example match; the force that lifts the car does not. https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/wallclimb.md (rules 1-3 and the 'Forces' paragraph); ForeverValidator scene_vehicle_car_legacy_models.cpp L884-990"
+  },
+  {
+   "id": "tm-drift",
+   "verdict": "mismatch",
+   "checked": "Limits 80 to 55 match model6.md, but they are per wheel. Halving while braking is openly a guess. Read: scene_vehicle_car_legacy_models.cpp L884-990; tmuf car_models.c L773-830; TMNF-C src/vehicle_model6_wheels.c L201, L366-375"
+  },
+  {
+   "id": "base-bugrigs",
+   "verdict": "mismatch",
+   "checked": "All numbers match (800, 400, power 2, 50, 950, 1e-5; my top speed 1,319 u/s). Snap direction, air driving and brake formula differ. Read in full: https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc and mutators.cfg L500-516"
+  },
+  {
+   "id": "bugrigs-reverse",
+   "verdict": "matches",
+   "checked": "bugrigs.qc and mutators.cfg L500-516: sqrt(800/0.00001) = 8,944 u/s; reverse stopping on; after 10 s about 6,380 u/s by my calculation."
+  },
+  {
+   "id": "base-fzero-gx",
+   "verdict": "mismatch",
+   "checked": "My re-implementation of the engine function gives 1,002.04 km/h, equal to the block. Blue Falcon record read (machine_table.c L137-138, field order in machine_parameters.h). Four details differ. Read: coli_b.c L232-280, L296-400, L1360, L2075-2165, L2241-2310, L2785-2800, L3047-3050 at https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c"
+  },
+  {
+   "id": "gx-snaking",
+   "verdict": "mismatch",
+   "checked": "Slip factor 2.0 at full acceleration is right, and so is 952 km/h straight in the note; the other values that change with that setting are missing. coli_b.c L296-400 (balance), L2792-2799 (slip), L2108-2139 (loss)"
+  },
+  {
+   "id": "gx-coasting",
+   "verdict": "matches",
+   "checked": "coli_b.c L2138-2139: loss share 0.05 + 0.95 x gas; break-even near 1,117 km/h by my calculation."
+  },
+  {
+   "id": "gx-reset",
+   "verdict": "matches",
+   "checked": "coli_b.c L3047-3050: above 9,990 km/h the momentum is set to length 46.25; 46.25 / 1260 x 216 = 7.93 km/h."
+  },
+  {
+   "id": "base-mkwii",
+   "verdict": "mismatch",
+   "checked": "60 frames, -3 per frame, hard limit 120 match (KartMove.cc L195-198, L1538-1553). Wall case lacks a factor (L1542, L3013-3047). https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc"
+  },
+  {
+   "id": "mkwii-mini-turbo",
+   "verdict": "mismatch",
+   "checked": "270 and +300, x1.2, 3 per frame, threefold length match (KartMove.cc L935-970, L2690-2711; KartBoost.cc L41-77). Charging conditions differ (L762-778, L950). 30 frames is disclosed as a guess."
+  },
+  {
+   "id": "mkwii-mushroom",
+   "verdict": "matches",
+   "checked": "x1.4, 7 per frame, 90 frames, limit 115 (KartBoost.cc L41-77; KartMove.cc L407, L2732)."
+  },
+  {
+   "id": "mkwii-zipper",
+   "verdict": "mismatch",
+   "checked": "x1.3, 6 per frame and 'last in the list wins' match (KartBoost.cc L41-77). The way the limit comes down differs (KartMove.cc L1544-1553)."
+  },
+  {
+   "id": "base-mkds",
+   "verdict": "mismatch",
+   "checked": "0.951 per frame matches (decomp/src/ITCM/kart_motion.c L605-617). Steering cost and grass work differently: ITCM/kart_gravity.c L28-52, Main/Kart/kart_drift.c L85, ITCM/kart_ground_contact.c L228-250. https://github.com/RonyxDumb/mkds-android/tree/757a34382532f30ce888e5c1e97649ba367874fa/decomp"
+  },
+  {
+   "id": "mkds-boost",
+   "verdict": "mismatch",
+   "checked": "x1.3, 0.951^4 = 1.063, 90 frames for a mushroom, karts move before the item key is read: match (kart_motion.c L583-617, include/Main/Kart/kart_drift.h L973, Main/Race/race.c L303-370). The pad has its own length (kart_drift.h L497)."
+  },
+  {
+   "id": "mkds-snaking",
+   "verdict": "mismatch",
+   "checked": "Four presses, 10 frames apart, away/toward alternating: match (Main/Kart/kart_participant_record.c L1863-1934). When counting starts differs (kart_drift.c L1286-1310, L1405-1415; kart_drift.h L981-982). 30 frames is disclosed as a guess."
+  },
+  {
+   "id": "mkds-grass-proof",
+   "verdict": "mismatch",
+   "checked": "The switch exists (kart_motion.c L583-587; set in kart_drift.c L1072-1095, cleared L1116-1126), but a mushroom clears it with its own 90-frame timer (ITCM/kart_ground_contact.c L277-284)."
+  },
+  {
+   "id": "mk64-mini-turbo",
+   "verdict": "matches",
+   "checked": "580, 0.2 rise, 0.01 decay, 31 ticks, 320^2/25 = 4,096, mushroom path without bonus: https://github.com/n64decomp/mk64/blob/58cfcb022e10f83bc3b889d7e97508cae6837098/src/player_controller.c L1123-1146, L3093-3127. Drift counting is disclosed as left out."
+  },
+  {
+   "id": "mk64-triple-tap",
+   "verdict": "mismatch",
+   "checked": "Rules match: five switches of 2 to 8 frames, 120 steps, factors 2/3/1.5, top speed unchanged (player_controller.c L3182-3420; src/data/kart_attributes.c L398-400). Only the step counts in the note are off."
+  },
+  {
+   "id": "dkr-downhill",
+   "verdict": "matches",
+   "checked": "https://github.com/DavidSM64/Diddy-Kong-Racing/blob/master/src/racer.c L5539-5555: divisor 4 minus 35 x (0 to 0.1 above sine 0.3), only with the nose down; no gas needed. Sine 0.3 = 17.5 deg, 0.4 = 23.6 deg. Only the car on the ground has it (update at L6463-6607 uses 4 both ways) and it is off while braking hard; the texts do not say so."
+  },
+  {
+   "id": "base-rocket-league",
+   "verdict": "mismatch",
+   "checked": "Gravity 6.5, 2.9167, 14.583, 0.2 s, sticky force, 23 m/s, air engine 0.667, 16 to 1.6 engine fade, 35 brake and 5.25 coasting match. Start of the jump, coasting in reverse and turning speed differ. https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp L360-495, L546-600, L681; src/RLConst.h; CarConfig/CarConfig.cpp L63, L74"
+  },
+  {
+   "id": "rl-boost",
+   "verdict": "mismatch",
+   "checked": "9.917 / 10.583 m/s2 and 33.3 per second match (RLConst.h; Car.cpp L498-543). Boost also presses the gas (Car.cpp L373-374). Refill is disclosed."
+  },
+  {
+   "id": "rl-flip",
+   "verdict": "mismatch",
+   "checked": "5 m/s, 0.65 per tick, 0.15 / 0.21 / 0.65 s and second jump 2.9167 match (Car.cpp L684-795). The time window differs (L696-704)."
+  },
+  {
+   "id": "rl-speedflip",
+   "verdict": "mismatch",
+   "checked": "1.9, 2.5 and 16/15 match; 7.47 m/s at 22 m/s matches the note (Car.cpp L744-770). The test for 'backwards' uses another speed."
+  },
+  {
+   "id": "rl-wavedash",
+   "verdict": "matches",
+   "checked": "Three wheels on the ground end the flip and give jump and flip back: Car.cpp L110-127, L546-556, L688-694."
+  },
+  {
+   "id": "rl-stall",
+   "verdict": "mismatch",
+   "checked": "Zero push and damping match (Car.cpp L735-790). Falling speed in the note and the use of the flip differ. Order damping, gravity, move: Arena.cpp L707-722."
+  },
+  {
+   "id": "rl-flip-reset",
+   "verdict": "matches",
+   "checked": "Timer only runs after a jump (Car.cpp L306-319, L698-704); wheel contact does not ask what was touched (btVehicleRL.cpp L146-147)."
+  },
+  {
+   "id": "rl-wall-drive",
+   "verdict": "mismatch",
+   "checked": "Sticky force (0.5 + 1 - up) x 6.5 matches (Car.cpp L481-495). Missing gravity is disclosed. The engine on the wall does not fade, which is not disclosed (Car.cpp L377, RLConst.h torque curve)."
+  },
+  {
+   "id": "line-rider-fling",
+   "verdict": "mismatch",
+   "checked": "40 steps, zone 10 deep, 6 passes, direction read once per step: match (https://github.com/conundrumer/lr-core/tree/ce48ebed967d24ff4582995b31342440901f913d/src : line-rider-engine/lines/SolidLine.js, grids/ClassicGrid.js, constants.js, line-engine/LineEngine.js). 8 lines give 260 m/s in my own model too. Only the count of lines per frame in the note is off."
+  },
+  {
+   "id": "rct-perpetual",
+   "verdict": "mismatch",
+   "checked": "I recalculated work per height from the published tables: vertical 4.21, 60 deg 4.60 to 4.75 match. VehicleGeometry.cpp L22-122, Vehicle.TrackMotion.cpp L880-980, L1390-1455, VehicleSubpositionData.cpp (table from L39333) at https://github.com/OpenRCT2/OpenRCT2/tree/9de72181a8629047c9299d73c3d757f36ef61e35/src/openrct2/ride"
+  },
+  {
+   "id": "double-volt",
+   "verdict": "mismatch",
+   "checked": "12, 3 and the two remembered values match; one double press gives -9 in my calculation as well. https://github.com/Smibu/eol2/blob/73300ca0ad3112f38d4fe4192ef4b071a508c3fd/src/elmaphys/Engine.cpp L157-220, Engine.h L90-91 and L215-240, DriverState.cpp L4, Constants.h L21"
+  },
+  {
+   "id": "swr-nose-down",
+   "verdict": "mismatch",
+   "checked": "1.5, 4.0 and thrust / (accel + thrust) match. https://github.com/tim-tim707/SW_RACER_RE/blob/07235cbc6181156d2f2a05d65c63f98076da3e26/src/Swr/swrRace.c L5884-5891, L6213-6226, L7205-7250, L8235-8282, L8488-8495, L8577-8597; src/engine_config.h L159-165"
+  }
+ ],
+ "findings": [
+  {
+   "block": "base-trackmania",
+   "where": "rules[5].baseAbove / baseBelow and note ('one box takes the grip of one axle')",
+   "ours": "side grip min(20 x side speed, 80 to 55) for the whole car, described as one axle",
+   "source": "Every touching wheel adds its own force 40 x 0.5 x side speed, capped by the curve 80 to 55. With four wheels the car gets up to 4 x that: 80 x side speed, capped at 320 (100 km/h) to 220 (500 km/h). The block has the share of ONE wheel, half an axle. Seen in three code bases (ForeverValidator, tmuf_physics, TMNF-C). model6.md writes 'per axle' once, but its own text also calls side force per wheel.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_legacy_models.cpp#L884-L990",
+   "quote": "look for: ApplyModel6ContactWheel, requestedSideForce, lateralForceScale, called in a loop over all wheels",
+   "kind": "wrong logic",
+   "fix": "\"baseAbove\" and \"baseBelow\": \"min(80 * abs([along side]), 4 * curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])\"; or keep the numbers and write in the note: 'here one box takes the grip of ONE of the four wheels'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "base-trackmania",
+   "where": "rules[1].lossAlong",
+   "ours": "0.3",
+   "source": "The code has no 0.3. For a body contact the part along the wall that enters the impulse direction is limited to 0.8 x the part into the wall (0.4 on metal; code defaults), and one impulse takes 50 % of the speed along that direction.",
+   "url": "https://github.com/Teero888/tmuf_physics/blob/9227640bc0089ad61c980a8ccf8caf8ee03e40c7/src/reference/car.c#L608-L634",
+   "quote": "look for: body_contact_tangent_limit, defaults 0.8 and 0.4 in vehicle_tuning.c L51-52",
+   "kind": "source does not support it",
+   "fix": "note: add 'the rubbing of 0.3 on walls is a house value'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "base-trackmania",
+   "where": "note ('gravity 30 on the ground and 25 in the air ... are read in code'), rules[7].shareAbove, rules[9].baseBelow",
+   "ours": "30 / 25 m/s2 and 3 % per second said to be read in code",
+   "source": "The code sets gravity -10 and multiplies it with a factor for ground or air that is loaded from the car file (code default 1.0). Air drag is linear with a factor from the same file (code default 0.1, not 0.03; coast-drag.md also names 0.1). 30, 25 and 3 % are in none of the code I read.",
+   "url": "https://github.com/Teero888/tmuf_physics/blob/9227640bc0089ad61c980a8ccf8caf8ee03e40c7/src/reference/sim.c#L474",
+   "quote": "look for: gravity_y, force_scale, airborne_solid_feedback0",
+   "kind": "source does not support it",
+   "fix": "note: 'Gravity 30 / 25 and the air drag of 3 % per second are from the wiki; the code only holds 10 times a factor from the car file'",
+   "effect": "unknown",
+   "confidence": "likely",
+   "nr": 3
+  },
+  {
+   "block": "tm-donut",
+   "where": "rules[7].if",
+   "ours": "the donut ends when gas, brake or steering is released or the car leaves the ground",
+   "source": "It also ends when the steering changes sides, on water, on a free-wheel surface, and when a side-facing wheel contact or a body contact happened in the call before.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L304-L323",
+   "quote": "look for: burnoutDirection != SignNonNegative(visualSteerYaw)",
+   "kind": "missing condition",
+   "fix": "remember the side in a memory rule on x:donut ({\"form\":\"memory\",\"when\":\"x:donut\",\"name\":\"donut side\",\"smallest\":-1,\"set\":\"[steer]\"}) and add \"[steer] * [mem:donut side] < 0\" to the inner list of rules[7].if",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "tm-donut",
+   "where": "rules[8].mutes and rules[9]",
+   "ours": "engine 0, brake 0, grip x0.01 for 0.5 s from the start of the donut, then all back at once",
+   "source": "During the donut the tyre, engine and brake forces are skipped completely (0, not 0.01). After it, the DEMANDED side force is multiplied by 1 - 0.99 cos(pi t / 1 s) for 0.5 s with a fresh clock that starts at the END of the donut; the cap is unchanged. The engine is already back, times 1 - 0.5 sin(pi t / 0.5 s), and the brake acts.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L107-L141",
+   "quote": "look for: BurnoutDriveFade, BurnoutSideForceFade, HandleModel6CircularBurnout",
+   "kind": "wrong logic",
+   "fix": "mute engine, brake and grip to 0 only while anchored; for 0.5 s after x:donut over use engine strength \"1 - 0.5 * sin(180 deg * [since:x:donut over] / 0.5)\" and side demand \"20 * abs([along side]) * (1 - 0.99 * cos(180 deg * [since:x:donut over]))\" under the same cap",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "tm-donut-pull",
+   "where": "rules[7] and rules[8] (shared with tm-donut)",
+   "ours": "see tm-donut",
+   "source": "Same two differences as in tm-donut: no end when the steering changes sides; forces after the donut. The demo lasts 0.02 s on a floor without grip, so its number stays right (616 km/h).",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L304-L323",
+   "quote": "look for: ApplyCircularBurnoutForces",
+   "kind": "missing condition",
+   "fix": "same as tm-donut",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "tm-bug-slide",
+   "where": "why ('sets the side grip to 1 % for half a second and switches the engine off'), rules[8].mutes, rules[9]",
+   "ours": "grip 1 % for 0.5 s; engine and brake off for 0.5 s",
+   "source": "After the donut only the demanded force shrinks, not the limit. At 300 km/h sideways each wheel demands 20 x 83.3 = 1,667 against a limit of 67. The demand is above the limit again as soon as 1 - 0.99 cos(pi t) > 0.040, that is after about 80 ms. From then on the tyres hold with full force unless a new donut starts. Engine (fading to half and back) and brake work in that time.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_legacy_models.cpp#L937-L971",
+   "quote": "look for: burnoutSideScale multiplies requestedSideForce, not maxStaticSideForce",
+   "kind": "wrong logic",
+   "fix": "why: 'During the donut the tyres do nothing. Right after it they ask for only 1 % of their force, and at 300 km/h full grip is back after about 0.08 s, so only a chain of new donuts keeps you sliding.' Rules as in tm-donut.",
+   "effect": "unknown",
+   "confidence": "certain",
+   "nr": 7
+  },
+  {
+   "block": "tm-bug-slide",
+   "where": "rules[7].if",
+   "ours": "no end when the steering changes sides",
+   "source": "See tm-donut: a changed steering side, a side-facing wheel contact or a body contact ends it.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L313-L320",
+   "quote": "look for: lateralSlowDownContactActive, bodyContactPresent",
+   "kind": "missing condition",
+   "fix": "same as tm-donut rules[7]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "tm-uberbug",
+   "where": "rules[7] and rules[8] (shared with tm-donut)",
+   "ours": "see tm-donut",
+   "source": "Same two differences as in tm-donut. That a body hit ends the donut is disclosed in the note.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L304-L323",
+   "quote": "look for: ApplyCircularBurnoutForces",
+   "kind": "missing condition",
+   "fix": "same as tm-donut",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "tm-nosebug",
+   "where": "rules[7] and rules[8] (shared with tm-donut)",
+   "ours": "see tm-donut",
+   "source": "Same two differences as in tm-donut. The published nose rides change the steering side almost every tick, which ends one donut and allows the next, so the side condition matters here.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L304-L323",
+   "quote": "look for: burnoutDirection",
+   "kind": "missing condition",
+   "fix": "same as tm-donut",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 10
+  },
+  {
+   "block": "tm-wall-bang",
+   "where": "rules[0].lossAlong and why ('Rubbing takes 0.3 x the speed into the wall on top')",
+   "ours": "0.3",
+   "source": "Not in the code. Limit of the part along the wall: 0.8 x the part into the wall, 0.4 on metal (defaults), inside an impulse that takes half of the speed along the combined direction.",
+   "url": "https://github.com/Teero888/tmuf_physics/blob/9227640bc0089ad61c980a8ccf8caf8ee03e40c7/src/reference/car.c#L608-L634",
+   "quote": "look for: tmax = nl * limit; defaults 0.8 and 0.4",
+   "kind": "source does not support it",
+   "fix": "why / note: 'the rubbing of 0.3 is chosen so that about 6 % is lost, as in the wiki's test; the code limits it to 0.8 (metal 0.4) times the hit'",
+   "effect": "unknown",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "tm-wall-climb",
+   "where": "rules[2] (measure up, push up), plain ('lets the engine push you up') and note ('Gravity 30 minus the engine's 11 to 16')",
+   "ours": "the engine reads the upward speed and pushes straight up with 16 / 11 / 7",
+   "source": "The engine acts along the car's nose and reads the speed along the nose; it does not turn upward on the wall. The lift comes from suspension and tyre grip along the car's own up axis. Measured average in the published climb: -4.8 sideways, +31.3 along the car's up axis, +10.0 forward (m/s2). Only one front wheel touches, and the car is yawed about 45 degrees and pitched up.",
+   "url": "https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/wallclimb.md",
+   "quote": "look for: the paragraph 'Forces [sim]' and rule 3",
+   "kind": "wrong logic",
+   "fix": "rules[2]: \"measure\": \"facing\", \"push\": \"facing\" with the usual engine steps, plus a second pull along the car's up axis for suspension and grip (about 31 m/s2 in the example). Smallest honest change: note 'In the game the lift comes from suspension and grip of one wheel; here the engine's force stands in for it.'",
+   "effect": "unknown",
+   "confidence": "likely",
+   "nr": 12
+  },
+  {
+   "block": "tm-drift",
+   "where": "rules[0].baseAbove / baseBelow, why",
+   "ours": "20 x side speed, at most 80 to 55 for the whole car",
+   "source": "These values are per wheel; four wheels add up to 80 x side speed and 320 to 220. Test with the block's own demo: with 4 x the grip the largest slip falls from 0.212 to 0.016 (control: 0.010), so the shown slide depends on the missing factor.",
+   "url": "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_legacy_models.cpp#L884-L990",
+   "quote": "look for: ApplyModel6ContactForces, loop over wheelCount",
+   "kind": "wrong logic",
+   "fix": "use 80 and 4 * curve(...) as in base-trackmania and find a new way to break grip (the code has a separate factor for wheels that already slip, slippingSideFrictionScale, default 0.6, and one for slipping while braking); or say in the note that the grip is that of one of four wheels",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "base-bugrigs",
+   "where": "rules[0].snapDown / snapUp and note ('snap to the ground of 1,024 units')",
+   "ours": "snapDown 1024 u, snapUp 1024 u",
+   "source": "The truck is lifted by up to 1,024 u, moved flat, and traced down only as far as it was lifted (plus its own falling in that tick). So it climbs steps, but it is never pulled down below its old height: over a drop it falls normally. If more than half of the lift remains blocked the move is undone, so it climbs at most about 512 u.",
+   "url": "https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc#L221-L235",
+   "quote": "look for: trace_endpos - up (line 229) and trace_fraction < 0.5 (line 231)",
+   "kind": "wrong logic",
+   "fix": "\"snapDown\": 0 (or the small probe value), \"snapUp\": \"512 u\"; note: 'it is lifted over steps of up to about 512 units; off a ledge it simply falls'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "base-bugrigs",
+   "where": "rules[3], rules[4], rules[5], rules[6] ('standing')",
+   "ours": "engine, brake, grip and friction only on the ground",
+   "source": "The driving part runs when on the ground OR when air steering is on, and the mode's config sets it to 1. So the truck drives, brakes and steers in the air too.",
+   "url": "https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc#L132",
+   "quote": "look for: PHYS_BUGRIGS_AIR_STEERING; mutators.cfg g_bugrigs_air_steering 1",
+   "kind": "missing condition",
+   "fix": "remove \"standing\" from the \"if\" of rules 3 to 6",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "base-bugrigs",
+   "where": "rules[4].baseAbove",
+   "ours": "950 u (plus 50 u friction)",
+   "source": "Pressing back while rolling forward slows by floor friction 50 + brake 950 + the engine term 800 / (1 + (v/400)^2). At 400 u/s: 1,400 instead of 1,000 u/s2.",
+   "url": "https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc",
+   "quote": "look for: PHYS_BUGRIGS_FRICTION_BRAKE and the acceleration factor in the same block",
+   "kind": "wrong logic",
+   "fix": "\"baseAbove\": \"950 u + 800 u / (1 + ([along facing] / 400 u)^2)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "base-fzero-gx",
+   "where": "rules[8].set (D)",
+   "ours": "[mem:E] - speed along the turned thrust direction / 60",
+   "source": "The engine compares with the speed along the machine's body, not along the turned direction. The turned frame is used only for the slip relief. Same when driving straight; different in every slide.",
+   "url": "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c#L1360",
+   "quote": "look for: drive = -p->local_momentum.z, filled at L2792",
+   "kind": "wrong logic",
+   "fix": "\"set\": \"[mem:E] - [along facing] / 60\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "base-fzero-gx",
+   "where": "rules[9].set",
+   "ours": "engine loss without a side term",
+   "source": "Loss = (1 - slip) x (D x response + side speed x acceleration x side_speed_drag). Blue Falcon: side_speed_drag 0.02, acceleration 0.45. The second term is missing.",
+   "url": "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c#L2138",
+   "quote": "look for: side * car->side_speed_drag",
+   "kind": "missing condition",
+   "fix": "\"set\": \"[mem:E] - (1 - [mem:slip]) * [mem:loss share] * ([mem:D] * [mem:E] / 40 * 4 * 0.45 * (0.6 + 0.45) + abs([along side]) / 60 * 0.45 * 0.02) - 0.01\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "base-fzero-gx",
+   "where": "rules[12] and note ('0.47 m per frame and a fifth of it while sliding')",
+   "ours": "0.47 per frame, x0.2 = 0.094 while sliding",
+   "source": "drift_grip_limit is 0.2 m per frame itself, not 0.2 times 0.47: 43 % of the normal limit. Each of four corners then gives only its grip factor (about 0.10 to 0.12) of the limited side movement, in total about 0.08 (slide) and about 0.19 to 0.23 (grip) m per frame each frame.",
+   "url": "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c#L2241-L2310",
+   "quote": "look for: grip_limit = car->drift_grip_limit; record values 0.47, 0.2, 0.12",
+   "kind": "wrong number",
+   "fix": "note: '0.47 m per frame, 0.2 while sliding (43 % of it); each of four corners applies about 12 % of that'. For the rule: \"min(abs(side) / 60, if([key:sprint], 0.2, 0.47)) * 0.4 * 3600\" for both sides",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 19
+  },
+  {
+   "block": "base-fzero-gx",
+   "where": "rules[13].baseAbove",
+   "ours": "60 m/s2, not named as chosen",
+   "source": "The brake does not push on the machine. It lowers the hidden engine speed by brake x 0.5 x response, at most 0.12 per frame.",
+   "url": "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c#L2140-L2160",
+   "quote": "look for: brake_drop, limit 0.12",
+   "kind": "source does not support it",
+   "fix": "memory rule on E: \"max(0, [mem:E] - min(0.12, 0.5 * [mem:E] / 40 * 4 * 0.45 * (0.6 + 0.45)))\" with key:back; or add 'the brake is a house value' to the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "gx-snaking",
+   "where": "rules[0] / missing rules for full acceleration",
+   "ours": "only the slip factor changes to 2; acceleration 0.45, top speed 0.1 and grip stay",
+   "source": "The same setting also raises acceleration to 0.735, lowers the top-speed value to 0.0921 and cuts both grip limits by 12.5 %. My own point model of the demo: block rules 415 m/s; with D along the body 388; with the side loss 377; with these values too 362; with grip per corner 370 m/s = 1,331 km/h (the published four-tyre test in the note: 1,403).",
+   "url": "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c#L296-L400",
+   "quote": "look for: accel_power, top_speed_factor and grip_limit in car_phys_apply_balance",
+   "kind": "missing condition",
+   "fix": "in this block: rule 7 of the base as \"[mem:E] + if([key:forward], 40 * 0.735 / 348, 0)\"; rule 9 with \"/ 39.685 * 4 * 0.735 * (0.6 + 0.735)\" and side term x 0.735; grip limits x 0.875; then set the expected range anew (about 360 to 375 m/s)",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "base-mkwii",
+   "where": "rules[4].set",
+   "ours": "84 wu on a wall hit",
+   "source": "The limit is also multiplied by 0.4 x (1 + cos of the angle between travel and wall normal); 0.7 instead of 0.4 for the third wall type. A head-on hit gives a limit near 0, a grazing hit near 0.4 x 84.",
+   "url": "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc#L3013-L3047",
+   "quote": "look for: calcWallCollisionSpeedFactor, WALL_COLLISION_SPEED_FACTOR",
+   "kind": "missing condition",
+   "fix": "\"set\": \"84 wu * 0.4 * (1 - [speed into wall] / max(0.01, [speed]))\" (use the reading for the share of the speed that goes into the wall)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "mkwii-mini-turbo",
+   "where": "rules[0].if and rules[0].add, note ('5 with the stick well over, 2 otherwise')",
+   "ours": "5 per frame for a hard stick to either side; nothing with a neutral stick",
+   "source": "Every drift frame gives 2, also with a neutral stick. The extra 3 come only when the stick points into the drift; to the outside the extra is 0.",
+   "url": "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc#L762-L778",
+   "quote": "look for: calcMtChargeBonus, inward 3, outward 0",
+   "kind": "missing condition",
+   "fix": "remember the side at press:jump (\"drift side\"), drop \"[steer] != 0\", and use \"add\": \"2 + if([steer] * [mem:drift side] > 0.4, 3, 0)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "mkwii-zipper",
+   "where": "rules[1].set",
+   "ours": "limit set to 1.3 x 84 at once",
+   "source": "A lower target is reached by 3 units per frame: from 117.6 to 109.2 in 3 frames.",
+   "url": "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc#L1544-L1553",
+   "quote": "look for: m_softSpeedLimit - 3.0f",
+   "kind": "wrong logic",
+   "fix": "\"set\": \"max(1.3 * 84 wu, <limit of the frame before> - 3 wu)\" (keep the old limit in a second memory, because rule 1 of the mushroom writes 1.4 x 84 first)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 24
+  },
+  {
+   "block": "base-mkds",
+   "where": "rules[7].limit, factor (1 - 0.12 x steer), and note ('the 12 % is documented')",
+   "ours": "steering lowers the speed limit to 0.88 at once, on ground and in air",
+   "source": "The 12 % is in the code (0x1ec / 0x1000 = 0.12). It does not touch the stored speed: only the distance moved in that frame is cut by 0.12 x turn ratio. The turn ratio is eased (0.4 per frame, x0.9 after release). It applies only on the ground, not while drifting, and only above a speed of 3 units. When you stop steering the speed is back at once.",
+   "url": "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/ITCM/kart_gravity.c#L28-L52",
+   "quote": "look for: ReduceKartSpeedByTurnRatio, gSpeedReductionAtFullTurnRatio",
+   "kind": "wrong logic",
+   "fix": "take \"(1 - 0.12 * ...)\" out of rules[7].limit and scale only the movement of the tick by 1 - 0.12 * |turn ratio| if standing and not key:jump, with turn ratio = memory eased by 0.4 per frame; note: 'the 12 % is read in code'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "base-mkds",
+   "where": "rules[7].limit, grass factor",
+   "ours": "half limit at once on grass",
+   "source": "The surface factor moves 30 % of the way per frame toward the value of the ground, and the limit itself sinks by at most 4.9 % per frame. So half speed is reached after about 14 frames or more, not in one. Leaving the grass restores the factor at once.",
+   "url": "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/ITCM/kart_ground_contact.c#L228-L250",
+   "quote": "look for: mSpeedLimitFactor, ratio 3/10",
+   "kind": "wrong logic",
+   "fix": "put the grass into rule 3: \"set\": \"max(28 * (1 - 0.5 * [on:grass] * (1 - [mem:grass proof])), [mem:limit] * 0.951)\" and drop the factor from rule 7",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "mkds-boost",
+   "where": "rules[0] for enter:boost pad",
+   "ours": "1.5 s (90 frames) for the item and for the pad",
+   "source": "90 frames belong to the mushroom; a boost surface gives 60 frames.",
+   "url": "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/include/Main/Kart/kart_drift.h#L497",
+   "quote": "look for: KART_SURFACE_BOOST_FRAMES 60, KART_KINOKO_BOOST_FRAMES 0x5a",
+   "kind": "wrong number",
+   "fix": "split the rule: press:use keeps \"[time] + 1.5 + [dt]\"; enter:boost pad gets \"max([mem:boost until], [time] + 1 + [dt])\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "mkds-snaking",
+   "where": "rules[0] to rules[2] (start of counting)",
+   "ours": "presses count from the moment the drift key is pressed",
+   "source": "The drift key starts a hop. The counters are cleared then, and the drift (and with it the counting) starts only on landing, if R and a direction are still held and the kart is faster than 55 % of its top speed. Hop: 2.10 up, gravity 0.170 per frame, so about 24 frames. One charged drift needs about 24 + 3 x 10 + 3 = 57 frames or more; the demo does it in 41.",
+   "url": "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/Main/Kart/kart_drift.c#L1286-L1310",
+   "quote": "look for: KART_MOTION_DRIFTING set only with KART_MOTION_ON_GROUND",
+   "kind": "missing condition",
+   "fix": "rules[2].if: add \"[since:press:jump] > 24 / 60\"; demo: wait 0.4 s after each start of a drift before rocking and set a new expected range (about 5 % less distance)",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 28
+  },
+  {
+   "block": "mkds-grass-proof",
+   "where": "rules[0], rules[1] (press:use), why, note ('Item boost 30 frames ... guesses')",
+   "ours": "grass-proof stays until the shared boost clock is zero, also after a mushroom",
+   "source": "The switch is real, but a mushroom has a second timer of its own: after 90 frames it clears the grass-proof flag, even if mini-turbos keep the shared clock running. Only boost surfaces and start boosts (no own timer) can be kept alive by mini-turbos. The demo uses the item key, so in the game it would lose grass-proof after 1.5 s.",
+   "url": "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/ITCM/kart_ground_contact.c#L277-L284",
+   "quote": "look for: mKinokoBoostTimer, clears KART_DRIVE_ITEM_BOOST",
+   "kind": "wrong logic",
+   "fix": "add a rule: {\"form\":\"memory\",\"tag\":\"boost\",\"slot\":\"timers\",\"when\":\"press:use\",\"delay\":1.5,\"name\":\"grass proof\",\"set\":0}; start the demo on a boost pad instead of the item key; note: 'boost pad 60 frames, mushroom 90 frames, both read in code; it works with pads, not with mushrooms'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 29
+  },
+  {
+   "block": "mk64-triple-tap",
+   "where": "note ('Mario needs 191 steps instead of 312')",
+   "ours": "191 and 312",
+   "source": "The ten speed ranges are ten separate ifs, not else-ifs: a step that crosses into the next range also gets that range's push. With this my count for Mario at top speed 310 is 173 and 303; with else-ifs I get exactly your 191 and 312.",
+   "url": "https://github.com/n64decomp/mk64/blob/58cfcb022e10f83bc3b889d7e97508cae6837098/src/player_controller.c#L3302-L3410",
+   "quote": "look for: player_accelerate_alternative, plain ifs one after the other",
+   "kind": "wrong number",
+   "fix": "note: 'Mario needs 173 steps instead of 303 (top speed 310)'",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 30
+  },
+  {
+   "block": "base-rocket-league",
+   "where": "rules[8].if and rules[8].baseBelow",
+   "ours": "14.583 m/s2 while the key is held, from the first tick",
+   "source": "In the first 0.025 s the push is only 62 % of that, and it runs for at least 0.025 s even if you let go at once. My calculation: held jump 2.28 m instead of 2.40 m (5 % less), tap 0.75 m instead of 0.70 m.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L560-L592",
+   "quote": "look for: JUMP_PRE_MIN_ACCEL_SCALE 0.62, JUMP_MIN_TIME",
+   "kind": "missing condition",
+   "fix": "\"if\": [[\"key:jump\", \"[since:jump] < 0.025\"], \"[since:jump] < 0.2\"], \"baseBelow\": \"14.583 * if([since:jump] < 0.025, 0.62, 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 31
+  },
+  {
+   "block": "base-rocket-league",
+   "where": "rules[6].if",
+   "ours": "coasting brake 5.25 whenever W is not held, also with S",
+   "source": "The coasting brake acts only with no gas in either direction. With S the car gets 35 (not 40.25) while still rolling forward and the full 16 (not 10.75) when reversing.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L376-L408",
+   "quote": "look for: COASTING_BRAKE_FACTOR in the else branch of the throttle test",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"!key:forward\", \"!key:back\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 32
+  },
+  {
+   "block": "base-rocket-league",
+   "where": "controls.turnRate",
+   "ours": "rad/s: 2.64 at 5 m/s, 2.0 at 14, 1.2 at 23",
+   "source": "Steering angle table and wheel base (51.25 + 33.75 = 85) give v x tan(angle) / 0.85 m: 1.94 at 5 m/s, 2.27 at 8, 2.00 at 14, 1.76 at 18, 1.70 at 23 (without tyre slip). So the car turns about 30 % too slowly at full speed and too fast at 5 m/s. The note calls only fade, grip and brakes simplified.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/RLConst.h",
+   "quote": "look for: STEER_ANGLE_FROM_SPEED_CURVE; CarConfig.cpp lines 63 and 74",
+   "kind": "wrong number",
+   "fix": "\"turnRate\": \"if([along facing] < 0, -1, 1) * curve(abs([along facing]), 0, 0, 2, 1.13, 5, 1.94, 8, 2.27, 14, 2, 18, 1.76, 23, 1.7)\"; or name turning speed as a house value in the note",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 33
+  },
+  {
+   "block": "rl-boost",
+   "where": "rules[1] / missing engine",
+   "ours": "boost without W gives only the rocket, and the coasting brake keeps acting",
+   "source": "While you boost with fuel left, the game sets the gas to full: engine on, no coasting brake. A boost also lasts at least 0.1 s. The demo holds W too, so its number stays right.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L373-L374",
+   "quote": "look for: realThrottle = 1 after the test of controls.boost",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"pull\",\"tag\":\"engine\",\"if\":[\"standing\",\"key:sprint\",\"!key:forward\",\"[mem:boost] > 0\"],\"measure\":\"facing\",\"push\":\"facing\",\"limit\":14.1,\"baseBelow\":\"curve([along facing], 0, 16, 14, 1.6)\"} and exclude boosting from the base's friction rule",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "rl-flip",
+   "where": "rules[0].set and how ('within 1.4 s')",
+   "ours": "always 1.45 s after the jump",
+   "source": "The 1.25 s start when the push of the jump ends: after 0.2 s if held (1.45 s in all), after 0.025 s for a tap (1.275 s in all).",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L696-L704",
+   "quote": "look for: airTimeSinceJump, DOUBLEJUMP_MAX_DELAY 1.25",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"memory\",\"tag\":\"flip\",\"when\":\"release:jump\",\"if\":[\"[since:jump] < 0.2\",\"[mem:flip until] > [time]\"],\"name\":\"flip until\",\"largest\":10000000,\"set\":\"[time] + max(0, 0.025 - [since:jump]) + 1.25\"}; how: 'within 1.25 s after the jump push ends'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 35
+  },
+  {
+   "block": "rl-speedflip",
+   "where": "rules[0], test [throttle] * [along facing] < 0",
+   "ours": "backward bonus is decided with the speed AFTER the normal push",
+   "source": "The game decides with the speed before the push. Below about 5 m/s the first push has already turned the sign, so the block gives no bonus where the game does. Below 1 m/s the game counts any backward flip as backward (x16/15).",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L744-L751",
+   "quote": "look for: shouldDodgeBackwards, border 100",
+   "kind": "wrong logic",
+   "fix": "with v0 = [along facing] - 5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer]))): use \"if(abs(v0) < 1, [throttle] < 0, [throttle] * v0 < 0)\" as the test",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 36
+  },
+  {
+   "block": "rl-stall",
+   "where": "note ('you fall at about 0.1 m/s') and slot of rules[1]",
+   "ours": "0.1 m/s; braking after gravity",
+   "source": "Order in the game: brake the speed x0.65, then add gravity 6.5/120 = 0.0542, then move. Steady fall: 0.0542 / 0.35 = 0.155 m/s. Demo: 0.406 m fallen in my calculation, the block shows 0.384 (5 % less).",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L783-L790",
+   "quote": "look for: FLIP_Z_DAMP_120 in _UpdateDoubleJumpOrFlip; Arena.cpp L707-718 for the order",
+   "kind": "wrong number",
+   "fix": "note: 'While it lasts you fall at about 0.15 m/s'; rules[1] in a slot before gravity acts, with gravity in full before the move",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 37
+  },
+  {
+   "block": "rl-stall",
+   "where": "rules[0].if / uses",
+   "ours": "a stall has its own store and no time limit after a jump",
+   "source": "A stall IS the flip: it needs an unused flip inside the 1.25 s window and uses it up. In the block you can stall and still flip afterwards.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L704-L727",
+   "quote": "look for: hasFlipped = true also for zero direction",
+   "kind": "missing condition",
+   "fix": "needs rl-flip; add \"[mem:flip until] > [time]\" to rules[0].if and {\"form\":\"memory\",\"tag\":\"stall\",\"when\":\"start:stall\",\"name\":\"flip until\",\"set\":0}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 38
+  },
+  {
+   "block": "rl-wall-drive",
+   "where": "rules[2].baseBelow",
+   "ours": "16 m/s2 up to 14.1 m/s",
+   "source": "The engine fades on a wall as on the ground: 16 at rest to 1.6 at 14 m/s (torque factor 1.0 to 0.1), zero at 14.1. The base block has this curve, this one does not.",
+   "url": "https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp#L377",
+   "quote": "look for: DRIVE_SPEED_TORQUE_FACTOR_CURVE",
+   "kind": "wrong number",
+   "fix": "\"baseBelow\": \"curve([speed], 0, 16, 14, 1.6)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 39
+  },
+  {
+   "block": "line-rider-fling",
+   "where": "note ('the throw ends after 10 or 11 lines') and rules[0].set (cap 11)",
+   "ours": "10 or 11 lines",
+   "source": "Lines are looked up in 3 x 3 cells of 14 units, six times per frame. A point rises to the top line of the next cell each time, so 74.5 to 98 units in all: 9, 10 or 11 lines at 9.5 units spacing. My model over 400 start heights: 9 lines in 45 %, 10 in 52 %, 11 in 3 %.",
+   "url": "https://github.com/conundrumer/lr-core/blob/ce48ebed967d24ff4582995b31342440901f913d/src/line-rider-engine/grids/ClassicGrid.js",
+   "quote": "look for: GRID_SIZE 14, getCellsNearEntity; ITERATE 6 in constants.js",
+   "kind": "wrong number",
+   "fix": "note: 'the throw ends after 9 to 11 lines, depending on where you come in'; the cap of 11 can stay",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 40
+  },
+  {
+   "block": "rct-perpetual",
+   "where": "note ('5.62 to 5.86 on large gentle curves')",
+   "ours": "large gentle curves",
+   "source": "5.62 to 5.86 belongs to the SMALL quarter turns (3 tiles) at 25 degrees: about 68 steps for 31 height units. The large ones (5 tiles, about 114 steps for 64 units) give 4.86 to 4.92, hardly more than a 60 degree slope.",
+   "url": "https://github.com/OpenRCT2/OpenRCT2/blob/9de72181a8629047c9299d73c3d757f36ef61e35/src/openrct2/ride/VehicleSubpositionData.cpp#L39333",
+   "quote": "look for: list LeftQuarterTurn3TilesUp25 (8E26BE) and LeftQuarterTurn5TilesUp25 (8D047E)",
+   "kind": "wrong number",
+   "fix": "note: '... 5.62 to 5.86 on tight (three-tile) curves of 25 degrees; large curves only 4.9'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 41
+  },
+  {
+   "block": "rct-perpetual",
+   "where": "rules[0].baseBelow, value 1.363 at 25 degrees; how ('Roll down slopes of about 25 degrees')",
+   "ours": "every 25 degree slope pays 1.363 x height",
+   "source": "A straight 25 degree slope: 243,318 x (16 x 8,716 + 16 x 10,905) / 16 = 4.77, the same as a straight 60 degree slope (4.77 with the joint). So 1.13, not 1.363; the gain exists only on tight curves. The demo uses straight slopes. With 1.134 and 1.13 it ends at 10.6 m/s instead of 24.6 (control 10.5): no gain.",
+   "url": "https://github.com/OpenRCT2/OpenRCT2/blob/9de72181a8629047c9299d73c3d757f36ef61e35/src/openrct2/ride/VehicleGeometry.cpp#L22-L70",
+   "quote": "look for: kSubpositionTranslationDistances 8716 / 10905, slope value 243318",
+   "kind": "missing condition",
+   "fix": "tie 1.363 to pieces tagged as tight curve and use 1.13 on straight 25 degree slopes: \"curve([slope], 0, 1, 0.5, 1.13, 0.906, if([on:tight curve], 1.363, 1.134))\", tag the downhill pieces of the demo, and write 'Roll down tight curves of about 25 degrees'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 42
+  },
+  {
+   "block": "double-volt",
+   "where": "rules[6].set",
+   "ours": "after any lean the spin loses 3 toward zero",
+   "source": "The loss depends on the key: after undoing a right lean (-12) 3 are lost only if the spin is above 0; after undoing a left lean (+12) only if it is below 0. A lean in the direction you already spin costs nothing. Example: spin -9, one single lean of -12: game stays at -9, block goes to -6. The double press gives -9 in both.",
+   "url": "https://github.com/Smibu/eol2/blob/73300ca0ad3112f38d4fe4192ef4b071a508c3fd/src/elmaphys/Engine.cpp#L161-L202",
+   "quote": "look for: rotationSpeed > 0.0 in the first branch, < 0.0 in the second",
+   "kind": "missing condition",
+   "fix": "two rules in this order: after rules[4] {\"when\":\"press:left\",\"delay\":0.1,\"set\":\"if([mem:spin] > 0, max(0, [mem:spin] - 3), [mem:spin])\"}, after rules[5] {\"when\":\"press:right\",\"delay\":0.1,\"set\":\"if([mem:spin] < 0, min(0, [mem:spin] + 3), [mem:spin])\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 43
+  },
+  {
+   "block": "double-volt",
+   "where": "rules[0] to rules[3] (no lock between leans), rules[4] to rules[6] delay, demo",
+   "ours": "any press counts; way back after 0.1 s; three double presses in 0.75 s",
+   "source": "A new lean is accepted only 0.4 time units after the last one; one unit is 2.289 s, so 0.92 s. The way back comes after a quarter of that, 0.23 s (the 0.1 s is disclosed as chosen, but the code has the value). In 0.75 s the game takes one double press: spin -9, not -27.",
+   "url": "https://github.com/Smibu/eol2/blob/73300ca0ad3112f38d4fe4192ef4b071a508c3fd/src/elmaphys/Engine.h#L215-L240",
+   "quote": "look for: rotationDelay 0.4 (DriverState.cpp L4), factor625273 = 2.289 (Constants.h L21)",
+   "kind": "missing condition",
+   "fix": "give the pair of leans a common lock of 0.916 s (cooldown that lets left and right through in the same tick), \"delay\": 0.229 in rules 4 to 6, demo loop of 0.95 s or more with three rounds; note: 'the game takes a new lean only every 0.92 s'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 44
+  },
+  {
+   "block": "swr-nose-down",
+   "where": "rules[0].fill (0.4), plain ('40 % faster'), note ('0.4 for the nose')",
+   "ours": "nose fully down: x1.4",
+   "source": "0.4 is multiplied by the stick value, and that is scaled by and capped at 0.8. The most you get is 1 + 0.4 x 0.8 = 1.32. Demo with 0.32: 76.4 instead of 78.3 m/s.",
+   "url": "https://github.com/tim-tim707/SW_RACER_RE/blob/07235cbc6181156d2f2a05d65c63f98076da3e26/src/Swr/swrRace.c#L5884-L5891",
+   "quote": "look for: pitchForward capped by SWR_CTL_STEER_SCALE 0.8; SWR_CTL_PITCH_THROTTLE_TRIM -0.4",
+   "kind": "wrong number",
+   "fix": "\"fill\": \"if([key:forward], if([key:sprint], 4, 1.5) * (1 + 0.32 * clamp(-[view pitch] / (45 deg), 0, 1)), 0)\"; plain: 'the engine fills up to 32 % faster'; note: '0.4 x the stick, which reaches 0.8'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 45
+  },
+  {
+   "block": "swr-nose-down",
+   "where": "rules[0].fill, clamp to 0..1",
+   "ours": "raising the nose changes nothing",
+   "source": "Nose up on the ground lowers the fill in the same way, down to x0.68. In the air it does not.",
+   "url": "https://github.com/tim-tim707/SW_RACER_RE/blob/07235cbc6181156d2f2a05d65c63f98076da3e26/src/Swr/swrRace.c#L6221-L6226",
+   "quote": "look for: pitchForward < SWR_CTL_PITCH_LO and the test for AIRBORNE",
+   "kind": "missing condition",
+   "fix": "\"clamp(-[view pitch] / (45 deg), if([standing], -1, 0), 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 46
+  },
+  {
+   "block": "swr-nose-down",
+   "where": "boost (key:sprint in rules[0].fill), how ('Hold Shift to boost')",
+   "ours": "Shift boosts at any time; it only fills the thrust faster",
+   "source": "A boost must first be charged: gas and the stick more than 0.7 forward for 1 s, then press. While it runs it also adds a speed of its own, boost thrust x b / (b + 0.33) with b growing by 1.5 per second; that part fades after the boost. Only the thrust part stays, as you write.",
+   "url": "https://github.com/tim-tim707/SW_RACER_RE/blob/07235cbc6181156d2f2a05d65c63f98076da3e26/src/Swr/swrRace.c#L8577-L8597",
+   "quote": "look for: swrRace_ApplyBoost (0.33) and swrRace_BoostCharge (L7205-7250)",
+   "kind": "missing condition",
+   "fix": "at least in the note: 'In the game you must hold the nose down for a second first, and the boost also adds a speed of its own that fades afterwards; both are left out here'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 47
+  },
+  {
+   "block": "swr-nose-down",
+   "where": "rules[1].shareBelow / shareAbove (8) and rules[0].leak (3)",
+   "ours": "speed follows with a lag of 1/8 s; thrust leaks 3 per second without gas; neither is named as chosen",
+   "source": "The speed is set to the formula in the same tick, without lag. In the demo: 79.5 instead of 78.3 m/s at x1.4. Without gas the thrust shrinks by a share per tick that depends on the pod, not by a fixed amount.",
+   "url": "https://github.com/tim-tim707/SW_RACER_RE/blob/07235cbc6181156d2f2a05d65c63f98076da3e26/src/Swr/swrRace.c#L8241-L8282",
+   "quote": "look for: swrRace_UpdateSpeed, stdMath_Decelerator with deceleration_interval",
+   "kind": "wrong logic",
+   "fix": "rules[1]: \"baseBelow\": \"none\", \"baseAbove\": \"none\" instead of the shares; rules[0]: \"leakShare\" instead of \"leak\"; or name lag and leak as chosen in the note",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 48
+  }
+ ]
+}

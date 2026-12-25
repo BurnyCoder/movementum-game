@@ -1,0 +1,841 @@
+{
+ "family": "platform-3d",
+ "summary": "All 34 blocks with the badge \"source code\" in platform-3d.json were checked against the published code; none is missing. Six match (quarter-step-tunnel, sign-blind-limit-repaired, wall-kick-odyssey, superswim, ess-slide, zigzag, zipzag make seven with zigzag's unverifiable measurement sentence), and 27 have at least one difference, most of them small.\n\nDifferences that change a demonstrated number by more than 1 %:\n1. wall-kick-mario-64 stores the speed before air drag. With \"[drive]\" the demo gives 10.260 instead of 10.665 m/s (I ran it); the claim itself still holds.\n2. hover-climb: the side trick also gives the 0.9 m push (about 26.0 instead of 24.2 m in my recalculation). Tricks also need 1 m of height above the ground. With that test the present demo never starts to climb, so its first steps must change.\n\nWrong statements in texts or notes that should be corrected even though the demos hold: base-ocarina (running stops with 1.5 per tick, not 8), dive-slide-boost-sunshine (a dive in the air sets 48, it does not add 15), superslide, hess and megaflip (protection starts after 5 ticks; 8 is an animation picture), boosted-uppercut (the wind-up belongs to the uppercut after Space, not to the punch), long-jump-odyssey (\"always starts at 14\" is not supported), backwards-long-jump-slope (ends near 730, not 670), platform-jump-galaxy (15 % only at full running speed), bomb-hover (you do not hang below about 0.75 m).\n\nShared gap: the five backwards-long-jump blocks (pedro-spot included) let any crouched jump be a long jump. The game needs forward speed above 10 in a crouch slide, or the landing of an earlier long jump.\n\nCould not be checked: the measured range in zigzag and the forum post in base-crash (TASVideos may not be fetched), the Odyssey functions that are not decompiled, and the push of a shot in speed-zoomer. A few line links point to a file or function rather than an exact line, and for broad-jump-sunshine, base-wind-waker, platform-jump-galaxy, long-jump-attack, long-jump-odyssey and base-crash the short quotes name the spot from my reading notes, so confirm the wording before citing it. No project file was changed.",
+ "blocks": [
+  {
+   "id": "base-mario-64",
+   "verdict": "mismatch",
+   "checked": "mario_actions_moving.c L26-60, L283-336, L339 ff., L501 ff., L1037-1060, L1758 ff.; mario_actions_airborne.c L110, L185-260; mario.c L606-640; mario_step.c L258-480; surface_collision.c L288, L459 (https://github.com/n64decomp/sm64/tree/master/src/game). Matching: stick 32, turning 0x800 per tick = 337.5 deg/s, walking 1.1 - v/43, -1 above target, cap 48, jump 42 + 0.25v then x0.8, gravity 4 / terminal 75, air 0.35 / 1.5 / limit 32 or 48 / +2 below -16, crouch slide 0.92, slope 1.7 / 2.7 / 5.3, snap 100 down and 78 up, 38 deg = 0.788, four steps with end points only."
+  },
+  {
+   "id": "backwards-long-jump",
+   "verdict": "mismatch",
+   "checked": "mario.c L860-880 (ACT_LONG_JUMP: x1.5, cap 48 forwards only, up 30); mario_actions_moving.c L46-48, L1452-1480, L1847-1870; mario_actions_airborne.c (gravity 2 for the long jump). All numbers match, and -16 to -4,603 after 15 presses was recalculated. Only the condition for the long jump is missing. https://github.com/n64decomp/sm64/blob/master/src/game/mario.c#L860"
+  },
+  {
+   "id": "backwards-long-jump-slope",
+   "verdict": "mismatch",
+   "checked": "Same files as backwards-long-jump, plus surface_collision.c L459 and mario_step.c L388 ff. -428 after 11 ticks was recalculated; 38 deg and 7.5 per quarter step are right. Missing long-jump condition (shared), and the end value in the note leaves out the 7.5 that Mario rises first."
+  },
+  {
+   "id": "backwards-long-jump-lift",
+   "verdict": "mismatch",
+   "checked": "mario.c, mario_actions_moving.c, mario_step.c as above; also elevator.inc.c L46-47 (approaches 10 per tick, +2 per tick) and platform_displacement.c L120-121 (only the flat velocity is added), which support both extra claims of the note. 7.5 units per tick is right. Only the shared long-jump condition is missing. https://github.com/n64decomp/sm64/blob/master/src/game/behaviors/elevator.inc.c#L46"
+  },
+  {
+   "id": "backwards-long-jump-patched",
+   "verdict": "mismatch",
+   "checked": "mario_actions_moving.c L1847-1853: under VERSION_SH / VERSION_CN a negative forwardVel becomes 0 in the landing action of the long jump. The repair and both named versions match. Only the shared long-jump condition is missing. https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1847-L1853"
+  },
+  {
+   "id": "hyper-speed-walking",
+   "verdict": "mismatch",
+   "checked": "mario_actions_moving.c L283-336 (apply_slope_accel); mario.c L606-640 and the slide / water checks. Gain 2.7 x sin 45 - 1.1 = 0.809 per tick and water depth 40-100 are right. The push direction and the slope threshold per floor class differ; the demo is not affected (straight slope of 45 deg)."
+  },
+  {
+   "id": "pedro-spot",
+   "verdict": "mismatch",
+   "checked": "mario_step.c L388-480: a gap of 160 or less refuses the step (test at L432); mario.c L860-880. The refusal rule, the point-against-box remark and the growth to about 642 m/s are right. Only the shared long-jump condition is missing. https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L432"
+  },
+  {
+   "id": "quarter-step-tunnel",
+   "verdict": "matches",
+   "checked": "mario_step.c L258-345 and L388-650: four quarter steps, only end points are checked, wall radius 50 on each side, so more than 400 units per tick for a thin wall. The 434 is declared as a measurement in this game. https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L388"
+  },
+  {
+   "id": "wall-kick-mario-64",
+   "verdict": "mismatch",
+   "checked": "mario_actions_airborne.c L370-410 (common_air_action_step), L618 ff. (wall kick), L1148, L1309-1345 (air hit wall, timer 5); mario.c L834 and L1407; mario_step.c (within 45 deg of head-on). 62 up, max(24, speed) on the first tick, later 24, window of 5 ticks and 45 deg are right. The stored speed is taken too early. I ran the demo with the fix: 10.260 instead of 10.665 m/s."
+  },
+  {
+   "id": "dive-mario-64",
+   "verdict": "mismatch",
+   "checked": "mario_actions_airborne.c L100-115 and L1353 ff.; mario_actions_moving.c L138-142, L219-281, L1510-1530, L1557-1590; mario.c (ACT_DIVE +15 capped at 48). 29 on the ground, 20 up, +15 to 48, rollout 30 up and slide factor 0.92 are right."
+  },
+  {
+   "id": "base-mario-sunshine",
+   "verdict": "mismatch",
+   "checked": "MarioRun.cpp L327-450, L452-470, L503-552, L1490-1580; MarioMove.cpp (jump, dive, broad jump); MarioPhysics.cpp L127 ff., L474-530; MarioInit.cpp L469, L502, L599-604, L744 (https://github.com/doldecomp/sms/tree/main/src/Player). Matching: 120 calls per second with a quarter of the speed each, jump 42 + 0.25v and x0.8, gravity 0.8 per call, terminal 75, air x0.999, -0.2 above 32, +0.4 below -16, limit 80, backward speed wiped while running."
+  },
+  {
+   "id": "sign-blind-limit-repaired",
+   "verdict": "matches",
+   "checked": "MarioPhysics.cpp L474-490 (jumpProcess): size of the flat velocity is scaled down to mJumpingMax = 80. Remark: the game limits only the movement (mVel), not the stored forward speed; that is stated in base-mario-sunshine but not in this block. The x0.8 on jumps is right. https://github.com/doldecomp/sms/blob/main/src/Player/MarioPhysics.cpp#L474"
+  },
+  {
+   "id": "dive-slide-boost-sunshine",
+   "verdict": "mismatch",
+   "checked": "MarioJump.cpp L296-309 (dive in the air), MarioMove.cpp L553-566 (JUMP_CATCH), MarioRun.cpp L102-110 (dive from the ground), L390-450 (sliding), belly-slide jump in MarioRun.cpp, MarioInit.cpp L590 and L862. 60 / 20 and the test above 30 for the belly jump are right."
+  },
+  {
+   "id": "broad-jump-sunshine",
+   "verdict": "mismatch",
+   "checked": "MarioRun.cpp and MarioJump.cpp (turbo run and broad jump), MarioMove.cpp L568-572, MarioInit.cpp defaults: 120 calls = 1 s of run-up at full speed, speed set to 60, broad jump above 59 with 80 / 30. All numbers match; the key for the nozzle is missing in the rule."
+  },
+  {
+   "id": "wall-kick-sunshine",
+   "verdict": "mismatch",
+   "checked": "MarioJump.cpp L205-260 (contact), L602-640 (stayWall); MarioPhysics.cpp L419 (contact angle); MarioInit.cpp L511 and L589; MarioMove.cpp (24 / 62). Kick 24 / 62 and the speeds 16 and 50 are right. The 0.5 s is a disclosed guess, but the code shows there is no time limit."
+  },
+  {
+   "id": "wall-kick-odyssey",
+   "verdict": "matches",
+   "checked": "PlayerConst.cpp L286-289: gravity 0.95, flat speed 8.6, power 23, 25 ticks without input. PlayerStateNormalWallJump.cpp: velocity 8.6 away from the wall. Remark, not proven: gravity 0.95 is handed over once and the state ends only on the ground, so it probably holds for the whole jump, while ours ends it after 25 ticks; the class that uses it is not decompiled. The 0.15 s is a disclosed guess. https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp#L286-L289"
+  },
+  {
+   "id": "long-jump-odyssey",
+   "verdict": "mismatch",
+   "checked": "PlayerConst.cpp L191, L265-278; PlayerStateLongJump.cpp L46-50. 14, 12, 0.48, 0.25 and 23 are in the code. The function that sets the starting speed (rs::setupLongJumpVelocity) is not decompiled, so \"always starts at 14\" cannot be confirmed and the parameters speak against it."
+  },
+  {
+   "id": "platform-jump-galaxy",
+   "verdict": "mismatch",
+   "checked": "MarioJump.cpp L259-281, L475 ff., L2133-2134; MarioEnforce.cpp L516-534; MarioConst.cpp L41. 100 % / 65 % / 15 % at full running speed (12.5) and the sideways limit 32 are right. 60 ticks per second is disclosed as assumed."
+  },
+  {
+   "id": "slide-flip-mario-64",
+   "verdict": "mismatch",
+   "checked": "mario_actions_moving.c L219-281 (update_sliding). -900, -21,800 and -62,700, the threshold and the late limit of 100 were recalculated and match. Only the brake at backward speed differs. https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L219-L281"
+  },
+  {
+   "id": "base-wind-waker",
+   "verdict": "mismatch",
+   "checked": "d_a_player_HIO_data.inc L8-12, L125-129; d_a_player_main.cpp L2299-2348, L2803-2829; d_a_player_swim.inc L19-90, L126, L137-141; c_lib.cpp (cLib_addCalc). 17 / 18, push 3.5 and 3, brake 0.6 with 1.8-2.5 and 0.02 with 0.5-2.0, turning 494 deg/s and the swimming turn (diff/17, 6.6-27.5 deg, 135 deg at once), x0.75 on entering, gravity 2.5 and fall limit 175 are right."
+  },
+  {
+   "id": "superswim",
+   "verdict": "matches",
+   "checked": "d_a_player_swim.inc L19-90, L126, L407 ff.: -3 per flip, only the upper limit is checked, 900 ticks of air. -299.5 units per tick = -89.85 m/s was reproduced. https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_swim.inc#L19-L90"
+  },
+  {
+   "id": "base-ocarina",
+   "verdict": "mismatch",
+   "checked": "z_player.c L6551 ff., L6994, L7160-7190, L8801-8825, L9582, L9808; z_player_lib.c L33-53. +2 / -1.5 / limit 6, gravity 1, fall limit 20, ground turning 329.6 deg/s, air +0.05 / -0.1 and the factor 1.5 at 20 ticks per second are right."
+  },
+  {
+   "id": "superslide",
+   "verdict": "mismatch",
+   "checked": "z_player.c L4893-4918, L6351-6353, L9254-9259, L9699-9701, L10131-10154, L11708-11709; z_skelanime.c L1245-1252; z_en_bom.c L192. -18 on the shield, speed wiped first, no brake while putting away, 8 per tick when staggered and 10 ticks of protection are right. Remark, unsure: the blast radius grows to about 80 units in the game, ours reaches 160 (also in hess, megaflip, bomb-hover)."
+  },
+  {
+   "id": "ess-slide",
+   "verdict": "matches",
+   "checked": "z_player.c L6776-6777, L8320, L8661-8690: turning on the spot never touches the speed; 1200 x 1.5 = 9.89 deg per tick; one idle tick costs 8 (18 to 10). https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L8661-L8690"
+  },
+  {
+   "id": "hess",
+   "verdict": "mismatch",
+   "checked": "z_player.c L4893-4918, L8661-8690, L9699-9701. -18 kept while turning on the spot is right, and so is the window of about two ticks. Only the start of the protection in the roll differs."
+  },
+  {
+   "id": "megaflip",
+   "verdict": "mismatch",
+   "checked": "z_player.c L4893-4918, L5845-5861, L6367-6379, L7175, L9581, L9699-9701. Backflip 6.0 / 5.8, blast -18, the skipped air limit and the clamp to 6 without protection are right. Only the start of the protection in the roll differs."
+  },
+  {
+   "id": "bomb-hover",
+   "verdict": "mismatch",
+   "checked": "z_player.c L1732-1735, L5843-5850, L11851-11852 and func_8083AA10; page https://zeldaspeedruns.com/oot/tech/hovering. Being put back each tick, speed 6.0 / 5.8 and at most 21 units per flip are right ((4.8+3.8+2.8+1.8+0.8) x 1.5)."
+  },
+  {
+   "id": "long-jump-attack",
+   "verdict": "mismatch",
+   "checked": "d_a_alink_cut.inc L849-882, d_a_alink_HIO_data.inc L477-499 and L1021. 500 limit, 27 up, gravity 3.4, rise 6.94 ticks, peak 81.9, 72.04 against 36.02 and running 23 are right. The distance is measured to a slightly different point."
+  },
+  {
+   "id": "base-crash",
+   "verdict": "mismatch",
+   "checked": "gool.c L83-109, L1936-2050, L3694-3740 (https://github.com/wurlyfox/c1/blob/master/src/gool.c). 4.167 / 4.167 on the ground, 2.083 / 1.042 in the air, 337.5 deg/s, 175 deg and 1.277 are right. Walking speed and jump are disclosed as own. The TASVideos post may not be fetched, so it was not checked."
+  },
+  {
+   "id": "zigzag",
+   "verdict": "matches",
+   "checked": "gool.c L83-109, L1936-2050: 0x147 / 0x100 = 1.277; swapping every tick gives 1.265, every third tick 1.20 (recalculated). The sentence \"measured in the game: 1.25 to 1.28\" rests only on the TASVideos post, which may not be fetched: could not check."
+  },
+  {
+   "id": "zipzag",
+   "verdict": "matches",
+   "checked": "gool.c L1960-2008: 2.083 per second against the heading, only the upper end is limited; 90 ticks give -6.25 times the limit, x1.277 = -47.9 m/s (recalculated). Letting go wipes it, and the heading jumps near speed zero. https://github.com/wurlyfox/c1/blob/master/src/gool.c#L1936-L2008"
+  },
+  {
+   "id": "speed-zoomer",
+   "verdict": "mismatch",
+   "checked": "hvehicle-physics.gc L440-556, bike.gc L78-131 and L283-324, rigid-body.gc L216-227, wiki page Speed_Zoomer. Share 0.75 x sqrt(speed / 40), taken from the push along the flat motion after all other forces: right; more than 100 % above 71.1 m/s: right. I rebuilt the author's drag model from the fin list and damping 0.995 per 1/60 s: 106.9 sideways and 226.6 forward, so the note is right near the ground. Out of reach of the ground (more than 5 m) the vertical fin counts ten times and forward starts at about 143. The second term of the limiter needs engine thrust, which this block does not have. Only the 10 m/s per shot has no source."
+  },
+  {
+   "id": "hover-climb",
+   "verdict": "mismatch",
+   "checked": "board-states.gc L124-283, L1543-1595, L1714-1735; target.gc L480-540, L558-600; board-h.gc L237-247; target-board.gc L1634-1665, L1842, L1915-1928; pad.gc L275-299. Matching: 0.9 m, sized with gravity 60 (+0.5), flown with 36, only while rising, 0.05 s apart, mark set before the clean-up of the old trick wipes it, own ending stops the rise. 0.6 s is a disclosed guess. My own recalculation gave 24.234 m, the demo 24.235."
+  },
+  {
+   "id": "boosted-uppercut",
+   "verdict": "mismatch",
+   "checked": "surface-h.gc L202-222, L627-650, L910-958, L1109-1129; logic-target.gc L418-430; target.gc L1235-1385, L1493-1530; collide-reaction-target.gc L80-100, L143-148. Friction 37.5 / 7.5 / 5.8, growth above 1.25 m/s but not on ice, a tenth in the wind-up, 7 pictures: right. 10 m/s to 8.69 (edge) and 4.97 (stone) recalculated."
+  }
+ ],
+ "findings": [
+  {
+   "block": "wall-kick-mario-64",
+   "where": "rules[0].set",
+   "ours": "[flat speed before]: the speed before this tick's air drag. Demo 39.6 units per tick, 10.665 m/s.",
+   "source": "common_air_action_step first updates the air speed, then steps, then goes to ACT_AIR_HIT_WALL. The wall kick on the first tick uses this updated forwardVel: 38.25 units per tick. With the fix the demo gives 10.260 m/s, still in the expected range (control unchanged at 6.885).",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c#L370-L410",
+   "quote": "update_air_without_turn(m);",
+   "kind": "wrong logic",
+   "fix": "\"set\": \"[drive]\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "wall-kick-mario-64",
+   "where": "rules[0].if[1]",
+   "ours": "[impact speed] > 16 w/t (only the part of the speed that goes into the wall)",
+   "source": "The game compares the whole forwardVel with 16; the angle is a separate test (45 degrees). At 45 degrees ours needs 22.6.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c#L391",
+   "quote": "if (m->forwardVel > 16.0f) {",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"!standing\", \"[drive] > 16 w/t\", \"[impact speed] > 0.707 * [flat speed before]\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "hover-climb",
+   "where": "rules (missing kick for the side trick, rules[3])",
+   "ours": "The side trick (press:alt) only switches to the light gravity and gives no push.",
+   "source": "target-board-trickx uses the same enter code as the other tricks, with a jump height of 0.9 m, so it also sets the up speed to about sqrt(old^2 + 108) + 0.5. In my recalculation (which reproduces the demo's 24.23 m) this one push gives 26.0 m after 3 s, +7 %.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/board/board-states.gc#L1714-L1716",
+   "quote": ":enter (-> target-board-hold enter)",
+   "kind": "missing condition",
+   "fix": "Add before rules[3]: {\"form\":\"kick\",\"tag\":\"trick\",\"when\":\"press:alt\",\"if\":[\"!standing\",\"[up speed] > 0\"],\"uses\":1,\"refill\":\"land\",\"axis\":\"up\",\"keep\":0,\"add\":\"sqrt([up speed]^2 + 2 * 60 * 0.9) + 0.5\"}. Its mark is not wiped by other tricks. Set the expected range of the demo again.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 3
+  },
+  {
+   "block": "hover-climb",
+   "where": "rules[0].if and rules[3].if",
+   "ours": "Tricks work at any height above the ground. The demo's first click comes at about 0.55 m.",
+   "source": "Both kinds of trick need at least 4096 units = 1 m of height above the ground and more than 0.165 s until landing. With this test in rules[0] the present demo never starts to climb (0.001 m), so its first steps must wait longer.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/board/board-states.gc#L238-L245",
+   "quote": "(>= (target-height-above-ground) 4096.0)",
+   "kind": "missing condition",
+   "fix": "Add \"[above ground] >= 1\" to rules[0].if and rules[3].if (and to the new kick). In the demo hold jump for about 0.24 s before the side trick, or start on a higher jump.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "hover-climb",
+   "where": "how / note",
+   "ours": "\"press the right mouse button (side trick), then click again and again\"",
+   "source": "The up/down trick needs the mark of the side trick below 0.5. That mark holds how far the stick was tilted (0 at 64, 1 at 110 of 128) and is wiped only on the ground. So after a side trick with the stick fully tilted the chain is refused; the stick must be between about 50 % and 68 %.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/board/board-states.gc#L233-L235",
+   "quote": "(< (fabs (-> self board unknown-float00)) 0.5)",
+   "kind": "missing condition",
+   "fix": "Add to the note: \"In the game the first side trick must be made with the stick only about half tilted; a full tilt blocks the next trick until you land.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "hover-climb",
+   "where": "rules[0].add and note",
+   "ours": "sqrt([up speed]^2 + 108) + 0.5",
+   "source": "init-var-jump adds gravity / 600 = 0.1 m/s to the old speed before squaring: sqrt((old + 0.1)^2 + 108) + 0.5. Demo 24.430 instead of 24.235 m (+0.8 %).",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak2/engine/target/target.gc#L490-L498",
+   "quote": "(+ (/ (-> self control dynam gravity-length) 600)",
+   "kind": "wrong number",
+   "fix": "\"add\": \"sqrt(([up speed] + 0.1)^2 + 2 * 60 * 0.9) + 0.5\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "boosted-uppercut",
+   "where": "rules[1], rules[2] and note",
+   "ours": "\"The wind-up of the punch, 7 pictures\": the friction works from the click until Space ends it at once, so a quick Space skips the loss.",
+   "source": "The 7 pictures and the tenth of the friction belong to target-attack-uppercut, the state entered when jump is pressed during the punch. The punch itself has no friction; its speed is set by the animation each tick. So the 0.233 s always come after Space, before lift-off. The demo number is the same because it only measures 0.233 s of friction.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/target.gc#L1493-L1514",
+   "quote": "(set! (-> self control mod-surface) *turn-around-mods*)",
+   "kind": "wrong logic",
+   "fix": "Start the action of 0.2333 s at press:jump during the punch (mutes friction, walk and jump), use it in rules[0].if, and lift off when it ends; delete rules[2]. Note: \"The wind-up of the uppercut, 7 pictures of 1/30 s after you press jump, takes a tenth of all that.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 7
+  },
+  {
+   "block": "boosted-uppercut",
+   "where": "rules[0].baseAbove",
+   "ours": "[support] < 0.5: edge as soon as the middle of the foot is over the drop",
+   "source": "The surface becomes edge when coverage (cosine between contact direction and floor normal) is below 0.95 with the stick not pointing back, that is, when the middle of the foot sphere is more than 0.31 of its radius past the edge: about a third of the foot still has ground.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/collide-reaction-target.gc#L85-L94",
+   "quote": "(< f0-21 0.95) (>= f30-0 0.0)",
+   "kind": "wrong number",
+   "fix": "\"if([support] < 0.35, 7.5, 37.5)\", and in the note \"less than about a third of your foot\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 8
+  },
+  {
+   "block": "boosted-uppercut",
+   "where": "rules (ice) and note",
+   "ours": "On ice you keep whatever speed is left.",
+   "source": "On lift-off from ice a speed above 32768 units = 8 m/s is set to 8 m/s.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/target.gc#L1521-L1522",
+   "quote": "(set-forward-vel (the-as float 32768.0))",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"kick\",\"tag\":\"attack\",\"when\":\"jump\",\"if\":[\"action:attack\",\"on:ice\"],\"axis\":\"facing\",\"ceiling\":8} before rules[2], or say so in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "speed-zoomer",
+   "where": "rules[2].add and how",
+   "ours": "\"each click gives 10 m/s, like a shot at the frozen bike\"",
+   "source": "I read both cited files and the wiki page: none holds a number for the push of a shot. The note does not say that 10 is made up. The demo starts at 90 and uses no shot.",
+   "url": "https://github.com/open-goal/jak-project/blob/master/goal_src/jak3/levels/factory/car/hvehicle-physics.gc#L440-L556",
+   "quote": "(-> s4-0 handling speed-limiting-drag)",
+   "kind": "source does not support it",
+   "fix": "Add to the note: \"10 m/s per shot is my own number.\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 10
+  },
+  {
+   "block": "base-mario-64",
+   "where": "rules[17].baseAbove",
+   "ours": "4 per tick at 16 and faster, then 1 per tick below 16. From 32: about 17 ticks, 166 units.",
+   "source": "Letting go at 16 or faster enters ACT_BRAKING, which slows by 4 per tick (2 x 2) all the way to 0. From 32: 8 ticks, 112 units.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1037-L1060",
+   "quote": "if (apply_slope_decel(m, 2.0f)) {",
+   "kind": "wrong logic",
+   "fix": "Add a memory \"braking\": 1 when the keys are let go at [drive] >= 16 w/t, 0 when keys are pressed or [drive] reaches 0. Then \"baseAbove\": \"if([mem:braking] > 0, 4, if([since:land] < 3.5 t, 0, 1)) * 1 w/t/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "base-mario-64",
+   "where": "rules[15]-rules[19], the 5.5 t (and 6.5 t in rules[16])",
+   "ours": "5.5 ticks of landing after every jump",
+   "source": "sJumpLandAction and sFreefallLandAction last 4 = 3 ticks of x0.98; only sLongJumpLandAction has 6 = 5 ticks.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L26-L48",
+   "quote": "4, 5, ACT_FREEFALL, ACT_JUMP_LAND_STOP,",
+   "kind": "wrong number",
+   "fix": "Use 3.5 t (4.5 t in rules[16]) after an ordinary jump or fall and keep 5.5 t / 6.5 t only after a long jump.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "base-mario-64",
+   "where": "rules[20] (and the same slope test in rules[15])",
+   "ours": "Pull along the downhill direction, projected on the nose (cosine), from [slope] < 0.9659 on every floor",
+   "source": "The game adds or subtracts the full slopeAccel x steepness along the nose, whatever the angle. The threshold depends on the floor: 0.9962 very slippery, 0.9848 slippery, 0.9659 default.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L314-L318",
+   "quote": "m->forwardVel += slopeAccel * steepness;",
+   "kind": "wrong logic",
+   "fix": "Test: \"[slope] <= if([on:ice], 0.9962, if([on:slippery], 0.9848, 0.9659))\". Push along the facing with the full value and the sign of (downhill . facing).",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "hyper-speed-walking",
+   "where": "rules[0].if and rules[0].push",
+   "ours": "Slope test 0.9659 for every floor, pull projected on the nose",
+   "source": "Same code as in base-mario-64: 0.9962 / 0.9848 / 0.9659 by floor, and the full value along the nose at every angle. On the demo's straight 45 degree slope both give 0.809 per tick.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c#L606-L635",
+   "quote": "normY = 0.9848077f; // ~cos(10 deg)",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"standing\", \"[slope] <= if([on:ice], 0.9962, if([on:slippery], 0.9848, 0.9659))\"], and push the full value along the facing with the sign of (downhill . facing)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "base-mario-64",
+   "where": "rules[13].reach (and rules[19] baseAbove)",
+   "ours": "The -1 above the limit stops at the limit (default reach 1).",
+   "source": "The game takes a whole 1.0 away, even when that goes below the limit. Mean speed in the air is therefore 0.5 to 0.85 units per tick lower (1.5 to 2.7 %). The demo walks and is not affected.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c#L235",
+   "quote": "if (m->forwardVel > dragThreshold) {",
+   "kind": "wrong logic",
+   "fix": "\"reach\": 100 in rules[13]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "backwards-long-jump",
+   "where": "rules[0].if, rules[1].if, rules[2].if",
+   "ours": "[\"key:crouch\"]: every crouched jump is a long jump, also from a stand or while going backwards",
+   "source": "A long jump starts only from a crouch slide at forwardVel > 10 within 30 ticks, or by a press with Z held during the landing of a long jump. So the chain needs a first real long jump. The note does not say this.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1452-L1466",
+   "quote": "if (m->forwardVel > 10.0f) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"key:crouch\", [\"[drive] > 10 w/t\", \"[since:end:long jump] < 6 t\"]] in all three rules (the demo then has to start inside a long jump), or state it in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "backwards-long-jump-slope",
+   "where": "rules[0].if, rules[1].if, rules[2].if",
+   "ours": "[\"key:crouch\"]",
+   "source": "Same as in backwards-long-jump.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1452-L1466",
+   "quote": "if (m->forwardVel > 10.0f) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"key:crouch\", [\"[drive] > 10 w/t\", \"[since:end:long jump] < 6 t\"]] in all three rules, or state it in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "backwards-long-jump-slope",
+   "where": "note",
+   "ours": "\"On such a slope it ends near 670, when a quarter step rises more than 78\"",
+   "source": "In the first quarter step Mario has already risen 7.5, and the floor search accepts floors up to 78 above that height: 85.5 in all. On 25 degrees: 85.5 / tan 25 = 183 per quarter step = about 733 units per tick.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/surface_collision.c#L459",
+   "quote": "if (y - (height + -78.0f) < 0.0f) {",
+   "kind": "wrong number",
+   "fix": "\"On such a slope it ends near 730, when a quarter step rises more than 85.5 (78 plus the 7.5 of the hop)\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 18
+  },
+  {
+   "block": "backwards-long-jump-lift",
+   "where": "rules[0].if, rules[1].if, rules[2].if",
+   "ours": "[\"key:crouch\"]",
+   "source": "Same as in backwards-long-jump.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1452-L1466",
+   "quote": "if (m->forwardVel > 10.0f) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"key:crouch\", [\"[drive] > 10 w/t\", \"[since:end:long jump] < 6 t\"]] in all three rules, or state it in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 19
+  },
+  {
+   "block": "backwards-long-jump-patched",
+   "where": "rules[0].if, rules[1].if, rules[2].if",
+   "ours": "[\"key:crouch\"]",
+   "source": "Same as in backwards-long-jump.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1452-L1466",
+   "quote": "if (m->forwardVel > 10.0f) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"key:crouch\", [\"[drive] > 10 w/t\", \"[since:end:long jump] < 6 t\"]] in all three rules, or state it in a note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "pedro-spot",
+   "where": "rules[0].if, rules[1].if, rules[2].if",
+   "ours": "[\"key:crouch\"]",
+   "source": "Same as in backwards-long-jump.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1452-L1466",
+   "quote": "if (m->forwardVel > 10.0f) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"key:crouch\", [\"[drive] > 10 w/t\", \"[since:end:long jump] < 6 t\"]] in all three rules, or state it in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "dive-mario-64",
+   "where": "rules[0].if",
+   "ours": "In the air a dive is allowed at any speed. The demo's first dive comes at about 26.",
+   "source": "From the air the game dives only above 28; at 28 or less the same key gives a jump kick.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c#L110",
+   "quote": "m->forwardVel > 28.0f ? ACT_DIVE : ACT_JUMP_KICK",
+   "kind": "missing condition",
+   "fix": "\"if\": [[\"!standing\",\"[drive] >= 29 w/t\"], [\"standing\",\"[drive] > 28 w/t\"], \"!action:dive\", \"!action:rollout\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "dive-mario-64",
+   "where": "rules[3], rules[4] and how",
+   "ours": "After the rollout you can click for the next dive while still in the air.",
+   "source": "act_forward_rollout does not look at the B button. Mario must land first and then dive from the ground at 29 or faster.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c#L1353",
+   "quote": "s32 act_forward_rollout(struct MarioState *m) {",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"action\",\"tag\":\"dive\",\"when\":\"x:rollout\",\"slot\":\"end\",\"name\":\"rollout\"} and end it on land; put \"!action:rollout\" in rules[0].if; change how to \"land, then click again\".",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "dive-mario-64",
+   "where": "rules[5].if",
+   "ours": "The belly slide ends after 10 ticks.",
+   "source": "The slide lasts until the speed is below 8 (and the animation is over); it has no time limit.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1573",
+   "quote": "if (update_sliding(m, 8.0f) && is_anim_at_end(m)) {",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"standing\", \"action:dive\", \"[since:x:dive] > 10 t\", \"abs([drive]) < 8 w/t\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 24
+  },
+  {
+   "block": "slide-flip-mario-64",
+   "where": "rules[1].keep",
+   "ours": "0.92 + 0.02 * [throttle] * if([throttle] * [drive] < 0, 0.5 + 0.5 * abs([drive]) / 100 w/t, 1)",
+   "source": "The game measures the stick against the direction of motion and strengthens the brake only while forwardVel >= 0. At backward speed, holding back is \"along the motion\" (+0.02) and holding forward is a plain -0.02. The demo starts forwards and is not affected.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L227-L240",
+   "quote": "if (forward < 0.0f && m->forwardVel >= 0.0f) {",
+   "kind": "wrong logic",
+   "fix": "\"keep\": \"0.92 + 0.02 * if([drive] >= 0, [throttle] * if([throttle] < 0, 0.5 + 0.5 * [drive] / 100 w/t, 1), -[throttle])\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "base-mario-sunshine",
+   "where": "rules[10].baseBelow and baseAbove",
+   "ours": "0.5 per call in both directions",
+   "source": "Below the target the game adds 1.1 - v x 0.02326 per call (120 per second), so 32 is reached sooner. Above it, on flat ground, it takes away mRunParams.mDecBrake (1.0) and mYoshiParams.mDecBrake (1.0) = 2 per call. The note does not name this. The demo jumps at 32 and is not affected.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp#L503-L521",
+   "quote": "mForwardVel -= mYoshiParams.mDecBrake.get();",
+   "kind": "wrong number",
+   "fix": "\"baseBelow\": \"1.1 w/t/k - max(0, [drive]) / 43 k\", \"baseAbove\": \"if([slope] >= 0.95, 2 w/t/k, 0)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "base-mario-sunshine",
+   "where": "rules (missing ground limit)",
+   "ours": "No upper limit on the ground",
+   "source": "slopeProcess clamps the forward speed to mRunningMax = 45 while running.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp#L468-L469",
+   "quote": "mForwardVel = mDeParams.mRunningMax.get();",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"kick\",\"tag\":\"speed cap\",\"slot\":\"accelerate\",\"if\":[\"standing\",\"keys pressed\"],\"axis\":\"facing\",\"ceiling\":\"45 w/t\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "base-mario-sunshine",
+   "where": "rules (missing landing)",
+   "ours": "No loss on landing",
+   "source": "After a jump the landing state multiplies the speed by 0.98 on 15 calls while the stick is held: 0.98^15 = 0.74, a loss of 26 %. Without the stick it brakes by 4.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp#L1490-L1500",
+   "quote": "doSlipping(0.98f);",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"pull\",\"tag\":\"friction\",\"slot\":\"friction\",\"if\":[\"standing\",\"keys pressed\",\"[since:land] < 15.5 k\"],\"measure\":\"drive\",\"limit\":0,\"shareAbove\":\"0.02 / k\",\"shareBelow\":\"0.02 / k\"} and switch rules[10] off during these 15 calls.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 28
+  },
+  {
+   "block": "base-mario-sunshine",
+   "where": "controls.turnRate, rules[9] and note",
+   "ours": "Turning 337.5 deg/s and stopping \"taken from Mario 64\"",
+   "source": "Both are in the code: the turning rate grows with speed from mRunningRotSpMin to mRunningRotSpMax, 337.5 deg/s at rest to 675 deg/s at 32. After a long run the brake is 4 per call instead of 1.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp#L526-L538",
+   "quote": "s16 base = mDeParams.mRunningRotSpMin.get();",
+   "kind": "wrong number",
+   "fix": "\"turnRate\": \"if([standing], 337.5 deg * (1 + [drive] / 32 w/t), 0.001 deg)\"; delete \"and how fast you turn\" from the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 29
+  },
+  {
+   "block": "base-mario-sunshine",
+   "where": "rules[2].steepest and snapUp",
+   "ours": "steepest 0.788 (38 degrees), snapUp 78 w",
+   "source": "Default mSlipStart = 0.342, so an ordinary floor makes Mario slide only from 70 degrees. The floor search on the ground starts 30 above his feet, plus the 78 of the search itself: 108.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioInit.cpp#L502",
+   "quote": "PARAM_INIT(mSlipStart, 0.34202015f)",
+   "kind": "wrong number",
+   "fix": "\"steepest\": 0.342, \"snapUp\": \"108 w\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 30
+  },
+  {
+   "block": "dive-slide-boost-sunshine",
+   "where": "rules[0] and plain",
+   "ours": "\"A dive adds 15 up to 48, as in Mario 64\": keep 1, add 15, ceiling 48, only in the air",
+   "source": "In the air the game first sets the speed to mJumpJumpCatchSp = 50, then adds 15 and cuts to 48: always exactly 48, also from slow speeds. From the ground (faster than 15, stick above 0.75) it adds 15 up to 48 and goes up with 20. The demo's end value of 60 is not affected.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioJump.cpp#L296-L305",
+   "quote": "setPlayerVelocity(mJumpParams.mJumpJumpCatchSp.get());",
+   "kind": "wrong logic",
+   "fix": "rules[0]: \"keep\": 0, \"add\": \"48 w/t\" (drop the ceiling). Plain: \"A dive in the air sets you to 48.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 31
+  },
+  {
+   "block": "dive-slide-boost-sunshine",
+   "where": "rules (missing belly friction)",
+   "ours": "No friction on the belly; the slide ends after 0.33 s.",
+   "source": "The slide multiplies the speed by 0.9 + 0.02 x stick on each of 120 calls per second. With the stick forward 48 falls below 30 after 6 calls (0.05 s), so the belly jump must come at once.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp#L426",
+   "quote": "(0.02f * (mIntendedMag / 32.0f * cs)) + slipFr",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"pull\",\"tag\":\"dive slide\",\"slot\":\"friction\",\"if\":[\"standing\",\"action:dive\"],\"measure\":\"drive\",\"limit\":0,\"shareAbove\":\"(0.1 - 0.02 * [throttle]) / k\",\"shareBelow\":\"(0.1 - 0.02 * [throttle]) / k\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 32
+  },
+  {
+   "block": "broad-jump-sunshine",
+   "where": "rules[0].if",
+   "ours": "[\"standing\",\"[drive] > 31 w/t\"]: the turbo loads by running alone. How says \"W and Shift\".",
+   "source": "The run-up timer counts only while the turbo nozzle is spraying. Without that key nothing happens in the game.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioRun.cpp",
+   "quote": "TMario::doRunning()",
+   "kind": "missing condition",
+   "fix": "Add \"key:sprint\" to rules[0].if and hold sprint in the demo.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 33
+  },
+  {
+   "block": "wall-kick-sunshine",
+   "where": "rules[0].if",
+   "ours": "[impact speed] (the part into the wall) between 16 and 50",
+   "source": "The game compares the whole forward speed with 16 and 50. The angle is a separate test: up to mClashAngle = 0x3555 = 75 degrees from head-on.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioJump.cpp#L237",
+   "quote": "if (mForwardVel > 16.0f && mStatus != MARIO_STATUS_ROCKET_LANDING) {",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"!standing\", \"[flat speed before] > 16 w/t\", \"[flat speed before] <= 50 w/t\", \"[impact speed] > 0.259 * [flat speed before]\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "wall-kick-sunshine",
+   "where": "rules[0].longest and note",
+   "ours": "0.5 s, \"my guess\"",
+   "source": "stayWall has no time limit; it ends on the ground, without a wall, or with a kick. For the first 10 calls (0.083 s) the vertical speed is 0, then Mario slides down with 10, growing by 0.5 per call to 30.",
+   "url": "https://github.com/doldecomp/sms/blob/main/src/Player/MarioJump.cpp#L602-L621",
+   "quote": "mVel.y = -mStatusTimer * 0.5f;",
+   "kind": "wrong number",
+   "fix": "\"longest\": \"none\", \"mutes\": {\"gravity\": 0}, and hold the up speed at 0 for the first 10 k, then at -min(30, 0.5 x ticks) w/t. Note: \"You can cling until you reach the ground.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 35
+  },
+  {
+   "block": "long-jump-odyssey",
+   "where": "rules[0].parts[0] and plain",
+   "ours": "\"The long jump always starts at 14\": keep 0, add 14",
+   "source": "The state hands five numbers to rs::setupLongJumpVelocity: inertia rate, move power 4.0, lowest speed 2.5, initial speed 14 and jump power 12. That function is not decompiled. The move power and the lowest speed make sense only if the start depends on your running speed and 14 is the most. From 11.67 + 4 the demo would also start at 14.",
+   "url": "https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerStateLongJump.cpp#L46-L50",
+   "quote": "rs::setupLongJumpVelocity",
+   "kind": "source does not support it",
+   "fix": "Plain: \"The long jump starts at 14 when you run\". Note: \"How a slow run changes the start is not published; the code also names a push of 4 and a lowest speed of 2.5.\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 36
+  },
+  {
+   "block": "long-jump-odyssey",
+   "where": "rules[3].limit and rules[2]",
+   "ours": "No fall limit, no brake",
+   "source": "The same constants hold a fall limit of 35 per tick and a brake of 0.5 per tick for the long jump when you hold back.",
+   "url": "https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp#L265-L278",
+   "quote": "mLongJumpBrake",
+   "kind": "missing condition",
+   "fix": "\"limit\": \"35 w/t\" in rules[3]; name the brake of 0.5 in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 37
+  },
+  {
+   "block": "platform-jump-galaxy",
+   "where": "rules[0].up",
+   "ours": "1: the whole upward motion is always given",
+   "source": "In a normal jump the whole platform motion is first multiplied by the share, then split into flat and up. Only the long jump gives the full upward part. For a platform that moves only up, the angle is undefined, so that case stays open.",
+   "url": "https://github.com/SMGCommunity/Petari/blob/master/src/Game/Player/MarioJump.cpp#L259-L281",
+   "quote": "_8DC = _184 * param",
+   "kind": "wrong logic",
+   "fix": "\"up\": \"curve(div([along giver], [flat speed], 1), 0, 0.15, 0.7071, 0.65, 1, 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 38
+  },
+  {
+   "block": "platform-jump-galaxy",
+   "where": "rules[0].sideways and note",
+   "ours": "Shares fixed at 100 / 65 / 15 %, linear in the cosine between",
+   "source": "Share = (1 - angle / 90 deg) + clamp(1 - (speed - 4) / 10), at most 1. The 15 % holds only at the full running speed of 12.5; at 4 or slower everything is given in every direction. It is linear in the angle: 30 degrees gives 0.817, ours 0.84.",
+   "url": "https://github.com/SMGCommunity/Petari/blob/master/src/Game/Player/MarioJump.cpp#L259-L281",
+   "quote": "_8DC = _184 * param",
+   "kind": "missing condition",
+   "fix": "\"sideways\": \"min(1, curve(div([along giver], [flat speed], 1), 0, 0, 0.2588, 0.167, 0.5, 0.333, 0.7071, 0.5, 0.866, 0.667, 0.9659, 0.833, 1, 1) + clamp(1 - ([flat speed] / 1 w/t - 4) / 10, 0, 1))\". Note: \"at full running speed\".",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 39
+  },
+  {
+   "block": "base-wind-waker",
+   "where": "rules[5].baseBelow",
+   "ours": "3.5 per tick, whatever the angle",
+   "source": "The push is multiplied by the cosine between stick and heading, but at least 0.7 above half speed and at least 0 below it.",
+   "url": "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_main.cpp#L2803-L2829",
+   "quote": "cM_scos(",
+   "kind": "missing condition",
+   "fix": "\"baseBelow\": \"3.5 w/t/t * max(if([drive] > 8.5 w/t, 0.7, 0), cos([keys to travel]))\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 40
+  },
+  {
+   "block": "base-wind-waker",
+   "where": "rules[5].largest",
+   "ours": "3.5 per tick also when slowing down to the limit",
+   "source": "Slowing down uses the brake values: share 0.6, least 1.8, most 2.5 per tick.",
+   "url": "https://github.com/zeldaret/tww/blob/main/src/d/actor/d_a_player_main.cpp#L2299-L2348",
+   "quote": "cLib_addCalc(",
+   "kind": "wrong number",
+   "fix": "\"largest\": \"if([drive] > [wish speed], 2.5 w/t, 3.5 w/t)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 41
+  },
+  {
+   "block": "base-ocarina",
+   "where": "rules[4] and plain",
+   "ours": "\"brakes by 8 per tick, so he stops at once\"",
+   "source": "Letting go while running keeps Link in the walking action, which steers the speed to 0 with 1.5 per tick: 6 to 0 in 4 ticks, about 13.5 units. The 8 belongs to standing, the shield and turning by more than 135 degrees.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L8801-L8825",
+   "quote": "func_8083DF68(this, speedTarget, yawTarget);",
+   "kind": "wrong logic",
+   "fix": "Add a memory \"walking\" (1 while keys are pressed on the ground, 0 when [drive] is 0 or key:alt). rules[4] \"baseAbove\" and \"baseBelow\": \"if([mem:walking] > 0, 1.5 v/t, 8 v/t)\". Plain: \"Link runs at 6 and stops within 4 ticks; with the shield up he brakes by 8 per tick.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 42
+  },
+  {
+   "block": "base-ocarina",
+   "where": "rules[6]",
+   "ours": "Speed is cut to 6 at once while walking.",
+   "source": "The clamp to 6 is only in the function for the air. On the ground too much speed falls by 1.5 per tick, which rules[5] already does.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L7166-L7190",
+   "quote": "CLAMP(this->speedXZ, -R_RUN_SPEED_LIMIT / 100.0f,",
+   "kind": "wrong logic",
+   "fix": "Delete rules[6].",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 43
+  },
+  {
+   "block": "base-ocarina",
+   "where": "controls.turnRate",
+   "ours": "330 deg/s also in the air",
+   "source": "In the air Link turns by 200 x 1.5 = 300 = 1.65 degrees per tick = 33 deg/s; the 330 holds only on the ground (2000 x 1.5).",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L7183",
+   "quote": "Math_ScaledStepToS(&this->yaw, *arg2, 200);",
+   "kind": "wrong number",
+   "fix": "\"turnRate\": \"if([key:alt], 0.001 deg, if([standing], 330 deg, 33 deg))\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 44
+  },
+  {
+   "block": "superslide",
+   "where": "rules[4].delay and note",
+   "ours": "\"8 t\", \"After 8 ticks of a roll\"",
+   "source": "8 is a picture of the roll animation, not a tick. The roll plays at 1.25 x 1.5 = 1.875 pictures per tick, so picture 8 is reached in the 5th tick. The demo's blast at tick 14 is still protected.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L9699-L9701",
+   "quote": "if (LinkAnimation_OnFrame(&this->skelAnime, 8.0f)) {",
+   "kind": "wrong unit or rate",
+   "fix": "\"delay\": \"5 t\", and note \"After 5 ticks of a roll\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 45
+  },
+  {
+   "block": "hess",
+   "where": "rules[4].delay",
+   "ours": "\"8 t\"",
+   "source": "Same as in superslide: picture 8 at 1.875 pictures per tick is the 5th tick. The protection then lasts from tick 5 to about 15.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L9699-L9701",
+   "quote": "if (LinkAnimation_OnFrame(&this->skelAnime, 8.0f)) {",
+   "kind": "wrong unit or rate",
+   "fix": "\"delay\": \"5 t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 46
+  },
+  {
+   "block": "megaflip",
+   "where": "rules[4].delay",
+   "ours": "\"8 t\"",
+   "source": "Same as in superslide: picture 8 at 1.875 pictures per tick is the 5th tick.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L9699-L9701",
+   "quote": "if (LinkAnimation_OnFrame(&this->skelAnime, 8.0f)) {",
+   "kind": "wrong unit or rate",
+   "fix": "\"delay\": \"5 t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 47
+  },
+  {
+   "block": "bomb-hover",
+   "where": "rules[0] and rules[10]",
+   "ours": "You hang for ever at any height.",
+   "source": "Only the flat speed is wiped. The fall speed keeps growing to 20 (30 units per tick), and the floor check runs after the move and before you are put back. Below about 30 units (0.75 m) you therefore land after about height / 1.5 ticks. The guide also says one bomb from flat ground is not high enough.",
+   "url": "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c#L5843-L5850",
+   "quote": "Player_ZeroSpeedXZ(this);",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"action\",\"tag\":\"hang\",\"name\":\"hang\",\"end\":true,\"if\":[\"action:hang\",\"[above ground] < min(30 w, 1.5 w * [since:blast] / 1 t)\"]}, and to the note: \"Below 30 units above the floor you drop again.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 48
+  },
+  {
+   "block": "long-jump-attack",
+   "where": "rules[5].parts[1].add",
+   "ours": "min(500 w, aim length x cos(pitch)): distance to the point you look at",
+   "source": "The game takes a point 70 units in front of the target, and the height of the floor under that point (+50), or the height of the target's eyes if there is no floor. The demo stays above 500, so its 72 units per tick are not affected.",
+   "url": "https://github.com/zeldaret/tp/blob/main/src/d/actor/d_a_alink_cut.inc#L849-L882",
+   "quote": "70.0f",
+   "kind": "missing condition",
+   "fix": "\"add\": \"min(500 w, max(0, [mem:aim length] * cos([view pitch]) - 70 w)) / [mem:flight time]\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 49
+  },
+  {
+   "block": "base-crash",
+   "where": "rules[12].if and floor",
+   "ours": "Uses the speed before this tick's push and stops at 0.",
+   "source": "The code tests the speed after the push. A push below zero stays negative, and then the heading jumps to the keys.",
+   "url": "https://github.com/wurlyfox/c1/blob/master/src/gool.c#L1977-L1991",
+   "quote": "if (obj->speed > 0x100)",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"!standing\", \"keys pressed\", \"[mem:gap] >= 175 deg\", \"[drive] > 0.0006 lim\"]; rules[6] is then not needed.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 50
+  },
+  {
+   "block": "base-crash",
+   "where": "rules[7]-rules[9]",
+   "ours": "A turn by more than 90 degrees on the ground wipes the speed and, in the same tick, turns and accelerates.",
+   "source": "The game only sets the speed to 0 in that tick; turning and pushing start in the next one, so the turn costs one tick more (1/30 s).",
+   "url": "https://github.com/wurlyfox/c1/blob/master/src/gool.c#L1999-L2002",
+   "quote": "obj->speed = 0;",
+   "kind": "wrong logic",
+   "fix": "Add a memory \"turned\" set to 1 by rules[7] and to 0 at the start of each tick, and \"[mem:turned] < 1\" to rules[8].if and rules[9].if.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 51
+  }
+ ]
+}

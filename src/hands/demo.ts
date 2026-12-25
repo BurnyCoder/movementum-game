@@ -4,6 +4,7 @@ import { reading, forwardOf } from '../forms/readings';
 import { compile, newWorld, num, type Stack } from '../rows/compile';
 import type { Registry, Chosen } from '../rows/registry';
 import { ruleAt, type Block, type Demo, type LevelData, type PieceData, type Units } from '../rows/schema';
+import { cos, PI } from '../sim/dmath';
 import { context } from '../sim/schedule';
 import type { World } from '../sim/types';
 import { add, mul, vec } from '../sim/vec';
@@ -26,9 +27,9 @@ export const picksOf = (b: Block, on = true): Chosen[] => [...(b.demo?.on ? [{ i
 /** Give the player the starting speed and facing of a demo. */
 export function start(P: Program, w: World, demo: Demo, units: Units = {}): void {
   const me = w.bodies[0]!, speed = num(demo.start?.speed, units)(context(P, w, me)), up = num(demo.start?.up, units)(context(P, w, me));
-  if (demo.start?.face !== undefined) me.face = (demo.start.face * Math.PI) / 180;
+  if (demo.start?.face !== undefined) me.face = (demo.start.face * PI) / 180;
   me.v = add(mul(forwardOf(me.yaw), speed), vec(0, up, 0));
-  me.drive = demo.start?.face !== undefined ? speed * Math.cos(me.face - me.yaw) : speed;
+  me.drive = demo.start?.face !== undefined ? speed * cos(me.face - me.yaw) : speed;
 }
 
 /** What stays the same from run to run: the compiled stack, the room and the demo. */

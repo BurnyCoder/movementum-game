@@ -6,6 +6,7 @@ results/first/ holds experiments 2 to 4 on the version frozen before any result,
 been corrected (reports/preregistration.md, "What was done differently"). Both are judged by the same rules and shown side by side.
 """
 import json
+from collections import Counter
 
 import cause
 import figures
@@ -82,6 +83,28 @@ def write_validation(rows):
     return {"compared": len(done), "same": sum(r["same"] for r in done), "without a second version": [r["id"] for r in rows if r["second"] is None], "different": [r["id"] for r in done if not r["same"]], "rows": rows}
 
 
+def write_source_check():
+    """Every block with the badge "source code" against its source: what the checkers found, and what a second agent per family confirmed and did."""
+    found = [json.loads(f.read_text(encoding="utf8")) for f in sorted((RESULTS / "validation/source-check").glob("*.json"))]
+    fixed = {f.stem: json.loads(f.read_text(encoding="utf8")) for f in (RESULTS / "validation/corrections").glob("*.json")}
+    if not found:
+        return None
+    blocks, findings = [b for f in found for b in f["blocks"]], [(f["family"], m) for f in found for m in f["findings"]]
+    large = {m["block"] for _, m in findings if m["effect"].startswith("changes")}
+    out = {"blocks": len(blocks), "verdicts": Counter(b["verdict"] for b in blocks), "findings": len(findings), "kinds": Counter(m["kind"] for _, m in findings), "blocks with a large effect": len(large)}
+    table("source-check", ["Kind of difference", "Findings"], [[k.capitalize(), n] for k, n in out["kinds"].most_common()])
+    if fixed:
+        again = [(family, x) for family, f in fixed.items() for x in f["findings"]]
+        out |= {"looked at again": len(again), "second verdicts": Counter(x["verdict"] for _, x in again), "actions": Counter(x["action"] for _, x in again)}
+        effect = {(f, m["nr"]): m["effect"].startswith("changes") for f, m in findings}
+        real = {x["block"] for f, x in again if x["verdict"] in ("confirmed", "partly") and effect.get((f, x["nr"]))}
+        out["blocks with a confirmed large effect"] = len(real)
+        out["blocks whose rules changed"] = len({x["block"] for _, x in again if x["action"].startswith("row corrected")} | {b["block"] for f in fixed.values() for b in f["otherBlocks"]})
+        table("source-check-second", ["View of the second agent", "Findings"], [[k.capitalize(), n] for k, n in out["second verdicts"].most_common()])
+        table("source-check-actions", ["What was done", "Findings"], [[k.capitalize(), n] for k, n in out["actions"].most_common()])
+    return out
+
+
 def write_public(rows, name):
     """Comparison with public packages: paths of a glide (largest difference over the whole flight), or one speed."""
     def cells(r):
@@ -155,6 +178,9 @@ def main():
         newly = [(r, now[r["id"]]) for r in done if not r["same"] and now.get(r["id"], {}).get("same")]
         # Which side moved by more than the tolerance of 1%? If it was the separate version, the agreement is partly of our own making.
         out["validation first"] = {"compared": len(done), "same": sum(r["same"] for r in done), "newly the same": len(newly), "separate version changed": sum(abs(b["second"] - a["second"]) > 0.01 * abs(b["second"]) for a, b in newly)}
+    if checked := write_source_check():
+        out["source check"] = checked
+        print(f"source check: {checked['findings']} differences in {checked['blocks']} blocks")
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)

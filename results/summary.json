@@ -9230,71 +9230,6 @@
    "the source gives no mechanism": 13
   }
  },
- "labels": {
-  "agreement": 0.6643109540636042,
-  "by cause": {
-   "height into speed": {
-    "high": 0.9822054845168084,
-    "k": 12,
-    "low": 0.5718708390903011,
-    "n": 14,
-    "share": 0.8571428571428571
-   },
-   "misdirected correction": {
-    "high": 0.8371141278449004,
-    "k": 12,
-    "low": 0.3835779233144064,
-    "n": 19,
-    "share": 0.631578947368421
-   },
-   "missing limit": {
-    "high": 0.5000775816319688,
-    "k": 10,
-    "low": 0.16118472408822937,
-    "n": 32,
-    "share": 0.3125
-   },
-   "one-way limit": {
-    "high": 0.8888554371545816,
-    "k": 20,
-    "low": 0.5371512577238284,
-    "n": 27,
-    "share": 0.7407407407407407
-   },
-   "repeated bonus": {
-    "high": 0.7127223942432322,
-    "k": 30,
-    "low": 0.4320472040031123,
-    "n": 52,
-    "share": 0.5769230769230769
-   },
-   "skipped loss": {
-    "high": 0.7637563889572884,
-    "k": 33,
-    "low": 0.489558956311552,
-    "n": 52,
-    "share": 0.6346153846153846
-   },
-   "stale or coarse number": {
-    "high": 0.8362364016253636,
-    "k": 15,
-    "low": 0.4273439630364944,
-    "n": 23,
-    "share": 0.6521739130434783
-   },
-   "uncapped push": {
-    "high": 0.944457208820398,
-    "k": 56,
-    "low": 0.7684736940339959,
-    "n": 64,
-    "share": 0.875
-   }
-  },
-  "fast enough": 283,
-  "kappa": 0.5972284644194756,
-  "same label": 188,
-  "tried": 543
- },
  "names": {
   "ad-strafe-cpm": {
    "game": "Quake III: Challenge ProMode",
@@ -10375,13 +10310,13 @@
   "forms": 12,
   "games": 143,
   "ideas": 59,
-  "lines in all": 6118,
+  "lines in all": 6133,
   "lines in the core": 2555,
   "model": 238,
   "pieces": 91,
   "puzzles": 24,
   "readings": 45,
-  "rules": 2646,
+  "rules": 2647,
   "rulesets": 58,
   "shared settings": 21,
   "sliders": 157,
@@ -10411,6 +10346,25 @@
    "100 red lines on one spot, speed after one frame"
   ],
   "same": 8
+ },
+ "source check": {
+  "blocks": 367,
+  "blocks with a large effect": 56,
+  "findings": 378,
+  "kinds": {
+   "missing condition": 162,
+   "source does not support it": 18,
+   "wrong game version named": 7,
+   "wrong logic": 114,
+   "wrong number": 73,
+   "wrong unit or rate": 4
+  },
+  "verdicts": {
+   "could not check": 4,
+   "disclosed simplification": 19,
+   "matches": 120,
+   "mismatch": 224
+  }
  },
  "validation": {
   "compared": 29,
