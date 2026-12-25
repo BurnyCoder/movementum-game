@@ -13,6 +13,7 @@ import figures
 import generality
 import maps
 import pairs
+import repeat
 from data import RESULTS, ROOT, read
 from fill import PAPER, fill, number, percent, tex_table
 
@@ -172,6 +173,8 @@ def main():
                 into[name] = result
                 print(f"{folder}{name}: {result['decision']}")
     side_by_side(out["first"], out)
+    if between := repeat.between(out["first"], out):
+        out["between the runs"] = between
     if compared := read("validation/compare.json"):
         out["validation"] = write_validation(compared)
         print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
