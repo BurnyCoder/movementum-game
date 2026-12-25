@@ -21,14 +21,14 @@
  },
  {
   "id": "stuck-launch-hl2-2004", "variantOf": "stuck-launch-hl2-2013", "name": "Stuck launch with saved-up blasts", "game": "Half-Life 2 (2004 to 2006 engine)", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Pauseboosting"],
-  "plain": "The older engine looks only every 0.4 s whether you are stuck, and forgets it right away. In between it wipes your speed, so blasts hardly add up.",
+  "plain": "The older engine looks only every 0.39 s whether you are stuck, and forgets it right away. In between it wipes your speed, so blasts hardly add up.",
   "how": "Same as the 2013 version. Compare the two: this one lets you drop.",
   "why": "The save-up needs a game that stays in its stuck state. This one goes back to wiping your speed on the very next step.",
-  "note": "The 0.4 s were read in the older public code for Episode One, not in the 2004 game itself. The link goes to the newer code that the reading was compared with. Players use pause boosts in the old engine instead.",
+  "note": "The code for Episode One says 0.4 s, but it counts whole steps of 0.015 s, and 26 of them make 0.39 s. The 2004 game itself is not public. The link goes to the newer code that the reading was compared with. Players use pause boosts in the old engine instead.",
   "replaces": { "push out": 0 },
   "rules": [
    { "form": "memory", "tag": "stuck check", "slot": "timers", "name": "noticed", "set": 0 },
-   { "form": "memory", "tag": "stuck check", "slot": "stuck", "every": 0.4, "if": ["stuck"], "name": "noticed", "set": 1 },
+   { "form": "memory", "tag": "stuck check", "slot": "stuck", "every": 0.39, "if": ["stuck"], "name": "noticed", "set": 1 },
    { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": "[mem:noticed]", "blocked": "stay" },
    { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["stuck", "[mem:noticed] > 0"], "name": "held", "standing": "never", "mutes": { "gravity": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0, "jump": 0, "ground stop": 0 } },
    { "form": "action", "tag": "stuck hold", "slot": "stuck", "if": ["[mem:noticed] < 1"], "name": "held", "end": true },
@@ -40,7 +40,7 @@
  {
   "id": "stuck-launch-hops", "name": "Stuck launch by repeated hops", "game": "Half-Life 2, Portal (2007 engine)", "family": "Stuck and squeezed", "badge": "model", "sources": ["https://wiki.sourceruns.org/Stucklaunching.html"],
   "plain": "Wedge yourself in a tilted prop and keep tapping jump while facing backwards. Every tap counts as a hop and adds speed, though you do not move. Free yourself and the speed is real.",
-  "how": "Switch on Back hop. Jump into something that holds you, look away from where you were going, tap jump, then get rid of the prop. Each extra tap makes the launch about twice as strong.",
+  "how": "Switch on Back hop. Jump into something that holds you, look away from where you were going, tap jump, then get rid of the prop. Each extra tap doubles the speed you have above the hop limit.",
   "why": "The back hop doubles your extra speed at every hop. Nothing takes speed away while you are stuck: no floor, no friction, no distance to cover.",
   "note": "The wiki says that repeated jumps while stuck build the speed. Why the speed survives inside the prop is not known; that part is our model. No speeds are published.",
   "replaces": { "push out": 0 }, "cause": "repeated bonus",
@@ -49,7 +49,7 @@
    { "form": "action", "tag": "stuck hold", "when": "unstuck", "name": "wedged", "end": true },
    { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 1, "blocked": "stay" }
   ],
-  "demo": { "on": "base-half-life-2", "with": ["back-hop"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.9 } }], "spawn": [0, 1.5, 0] }, "start": { "speed": "352 u/s" }, "seconds": 1.2, "hands": { "steps": [{ "tap": ["jump"], "tapEvery": 6, "view": { "of": "travel", "rotate": "180 deg" }, "for": 0.7 }, { "view": { "of": "travel", "rotate": "180 deg" } }] }, "expect": [61.5, 62.6], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 1] } },
+  "demo": { "on": "base-half-life-2", "with": ["back-hop"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2.5, 0], "size": [3, 3, 3], "motion": { "by": [90, 0, 0], "every": 10, "shape": "pulse", "phase": 0.9 } }], "spawn": [0, 1.5, 0] }, "start": { "speed": "352 u/s" }, "seconds": 1.2, "hands": { "steps": [{ "tap": ["jump"], "tapEvery": 6, "view": { "of": "travel", "rotate": "180 deg" }, "for": 0.7 }, { "view": { "of": "travel", "rotate": "180 deg" } }] }, "expect": [33.6, 34.2], "control": { "rule": 2, "set": { "whenStuck": 0 }, "expect": [null, 1] } },
   "rivals": [ { "rule": 0, "set": { "mutes": { "friction": 0, "ground": 0, "ground stop": 0 } }, "why": "Maybe missing gravity is what builds the speed." }, { "rule": 2, "set": { "blocked": "slide" }, "why": "Maybe it only works because you are held in place." } ]
  },
  {
@@ -153,25 +153,26 @@
   "id": "push-out-source", "variantOf": "push-out-unity", "name": "Nudging free in Source and Half-Life", "game": "Half-Life, Source games", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "These games do not push you out at all. They try a few tiny side steps, and if none is free you stay stuck.",
   "how": "Get stuck a hair deep and you pop free. Get stuck deeper and you stay, which is what stuck launches need.",
-  "why": "Only your place changes, never your speed. The largest steps are 2 units sideways and 6 units up.",
-  "note": "The table in the code also holds slanted steps; here only straight ones are tried.",
+  "why": "Only your place changes, never your speed. First come steps of an eighth of a unit, then 1 and 6 units up, then 2 units sideways.",
+  "note": "Half-Life in single player tries all places in one step, as here. Source games try one place every 0.05 s, so a push of 2 units sideways takes about a second. The table in the code also holds slanted steps; here only straight ones are tried.",
   "replaces": { "push out": 0 },
   "rules": [
    { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["down", "up", { "vec": [1, 0, 0] }, { "vec": [-1, 0, 0] }, { "vec": [0, 0, 1] }, { "vec": [0, 0, -1] }], "step": "0.125 u", "furthest": "0.125 u", "onFail": "go back" },
+   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["up"], "step": "1 u", "furthest": "1 u", "onFail": "go back" },
+   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["up"], "step": "6 u", "furthest": "6 u", "onFail": "go back" },
    { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": [{ "vec": [1, 0, 0] }, { "vec": [-1, 0, 0] }, { "vec": [0, 0, 1] }, { "vec": [0, 0, -1] }], "step": "2 u", "furthest": "2 u", "onFail": "go back" },
-   { "form": "place", "tag": "push out", "slot": "stuck", "if": ["stuck"], "every": 0.05, "to": "search", "search": ["up"], "step": "1 u", "furthest": "6 u", "onFail": "go back" },
    { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
   ],
-  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0.36] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "depth", "expect": [0, 0.0012], "control": { "rule": 1, "set": { "furthest": 0 }, "expect": [0.039, 0.041] } }
+  "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0.36] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "depth", "expect": [0, 0.0012], "control": { "rule": 3, "set": { "furthest": 0 }, "expect": [0.039, 0.041] } }
  },
  {
   "id": "push-out-sm64", "variantOf": "push-out-unity", "name": "Push-out in Super Mario 64", "game": "Super Mario 64", "family": "Stuck and squeezed", "badge": "source code", "sources": ["https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c"],
-  "plain": "A wall moves you out to exactly half a metre from it, in one go and without giving speed. Further in than that, it does not notice you.",
+  "plain": "A wall moves you out in one go and without giving speed, until your middle is half a metre away from it. If your middle is more than half a metre behind the wall, it does not notice you.",
   "how": "Get a little inside a wall and you are set down next to it.",
   "why": "Only your place changes. All walls you touch are added up.",
-  "note": "The reach is 50 units, and 24 at a lower second height that is left out here. One unit is taken as 1 cm.",
+  "note": "The reach is 50 units to both sides of the wall, and 24 at a lower second height that is left out here. One unit is taken as 1 cm. Our body is 40 units from the middle to the side, so here you end 40 units from the wall, not 50.",
   "replaces": { "push out": 0 }, "units": { "w": 0.01 },
-  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck", "[depth] < 50 w"], "target": "overlap", "result": "position", "sum": 1 } ],
+  "rules": [ { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck", "[depth] < 90 w"], "target": "overlap", "result": "position", "sum": 1 } ],
   "demo": { "on": "base", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 2, -10], "size": [40, 4, 20] }], "spawn": [0, 0.001, 0] }, "seconds": 0.5, "hands": { "steps": [{}] }, "read": "depth", "expect": [0, 0.0012], "control": { "rule": 0, "set": { "strength": 0 }, "expect": [0.39, 0.41] } }
  },
  {
@@ -488,7 +489,7 @@
    { "form": "carry", "tag": "current", "every": 0.01, "if": ["in:stream"], "giver": "zone", "as": "your speed", "sideways": "(1 + 0.01 / 2) * (1 + [crouched])" },
    { "form": "pull", "tag": "water drag", "slot": "friction", "if": ["in:stream", "crouched", "!standing"], "measure": "speed", "limit": 0, "shareAbove": 4 }
   ],
-  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.25, 0], "size": [2000, 0.5, 2000], "zone": true, "tags": ["stream"], "flow": { "dir": [0, 0, -1], "speed": "50 u/s" } }], "spawn": [0, 0.001, 0] }, "seconds": 0.35, "hands": { "steps": [{ "hold": ["crouch"] }] }, "expect": [45.5, 48], "control": { "rule": 0, "set": { "as": "moves you" }, "expect": [null, 0.1] } },
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.25, 0], "size": [2000, 0.5, 2000], "zone": true, "tags": ["stream"], "flow": { "dir": [0, 0, -1], "speed": "50 u/s" } }], "spawn": [0, 0.001, 0] }, "seconds": 0.75, "hands": { "steps": [{ "hold": ["crouch"] }] }, "expect": [52.5, 55.1], "control": { "rule": 0, "set": { "as": "moves you" }, "expect": [null, 0.1] } },
   "rivals": [ { "rule": 1, "set": { "shareAbove": 0 }, "why": "Maybe it is the drag of the water that matters." }, { "rule": 0, "set": { "sideways": "1 + [crouched]" }, "why": "Maybe the extra half step on leaving a push zone does it." } ]
  },
  {
@@ -527,27 +528,29 @@
   "plain": "Outside the map everything counts as solid. You cannot walk there, but every load moves you a bit deeper, until you drop into a room below.",
   "how": "Stand in the void and tap L. Hold C as well: crouched you sink nine times faster.",
   "why": "In the void your speed is wiped every step, so walking gets you nowhere. A load does not walk: it tries to free you by shifting you, and leaves you where the try ended.",
-  "note": "18 units crouched is read from the code; about 2 units standing is a wiki figure. The wipe down to 4.5 units a second is documented.",
+  "note": "That a crouched load looks 17 units up and then leaves you 18 units lower is read from the code; about 2 units standing is a wiki figure. The wipe down to 4.5 units a second is documented.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
   "rules": [
-   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up", "down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up"], "step": "1 u", "furthest": "17 u", "onFail": "go back" },
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
    { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "!crouched"], "to": "here", "offset": ["down", "2 u"] },
    { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
   ],
-  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 5, 0], "size": [200, 6, 200], "tags": ["void"] }], "spawn": [0, 3, 0] }, "seconds": 3, "hands": { "steps": [{ "tap": ["load"], "tapEvery": 2, "for": 0.6 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [0, 0.05], "control": { "rule": 0, "set": { "onFail": "go back" }, "expect": [3.2, null] } }
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 5, 0], "size": [200, 6, 200], "tags": ["void"] }], "spawn": [0, 3, 0] }, "seconds": 3, "hands": { "steps": [{ "tap": ["load"], "tapEvery": 2, "for": 0.6 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [0, 0.05], "control": { "rule": 1, "set": { "onFail": "go back" }, "expect": [3.2, null] } }
  },
  {
   "id": "load-elevator-hl2-2013", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator", "game": "Half-Life 2 (2013 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
   "plain": "Get your feet into the floor, crouch and keep loading. Every load lowers you by exactly 18 units, until you fall out below.",
-  "how": "You need to be at least 18 units deep. Hold C and tap L. A floor of 64 units takes five loads.",
-  "why": "A load looks for free space up to 18 units above you, then up to 18 units below. After the second search it forgets to put you back.",
-  "note": "Read from the code. If you are less deep than 18 units, the first search finds the space above, and you are back on top. In the original you must be crouched before you get into the floor, because a stuck player cannot start to crouch; here you can.",
+  "how": "You need to be more than 17 units deep. Hold C and tap L. A floor of 64 units takes five loads.",
+  "why": "A load looks for free space up to 17 units above you, then below. If it finds none there either, it forgets to put you back and leaves you 18 units lower.",
+  "note": "Read from the code. If you are 17 units deep or less, the first search finds the space above, and you are back on top. In the original you must be crouched before you get into the floor, because a stuck player cannot start to crouch; here you can.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
   "rules": [
-   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up", "down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up"], "step": "1 u", "furthest": "17 u", "onFail": "go back" },
+   { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },
    { "form": "hit", "tag": "stuck hold", "if": ["stuck"], "whenStuck": 0, "blocked": "stay" }
   ],
-  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.8, 0], "size": [200, 1.6, 200] }], "spawn": [0, -1.36, 0] }, "seconds": 1, "hands": { "steps": [{ "hold": ["crouch"], "for": 0.06 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [-2.6, -2.49], "control": { "rule": 0, "set": { "onFail": "go back" }, "expect": [-0.5, -0.4] } }
+  "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -0.8, 0], "size": [200, 1.6, 200] }], "spawn": [0, -1.36, 0] }, "seconds": 1, "hands": { "steps": [{ "hold": ["crouch"], "for": 0.06 }, { "hold": ["crouch"], "tap": ["load"], "tapEvery": 8 }] }, "read": "height", "expect": [-2.6, -2.49], "control": { "rule": 1, "set": { "onFail": "go back" }, "expect": [-0.5, -0.4] } }
  },
  {
   "id": "load-elevator-hl2-2004", "variantOf": "void-clip-hl2-2009", "name": "Crouched-load elevator, upward", "game": "Half-Life 2 (2004 to 2006 engine)", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"], "links": ["https://wiki.sourceruns.org/en/Source/Saveload_Clipping"],
@@ -688,11 +691,11 @@
   "demo": { "on": "base", "rate": 30, "room": { "pieces": [{ "at": [0, -5, 0], "size": [4000, 10, 4000] }, { "at": [0, 0, -9], "size": [40, 40, 0.2] }], "spawn": [0, 6, 0] }, "start": { "speed": "800 w/t" }, "seconds": 0.2, "hands": { "steps": [{}] }, "read": "travelled", "expect": [40, 49], "control": { "rule": 1, "set": { "substeps": 16 }, "expect": [null, 9] } }
  },
  {
-  "id": "noclip-hl2", "name": "Noclip", "game": "Half-Life 2 and others", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "id": "noclip-hl2", "name": "Noclip", "game": "Half-Life 2 and others", "family": "Void and clipping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/movevars_shared.cpp"],
   "plain": "Fly through everything. This is no glitch but a tool for the makers of the game.",
   "how": "Hold the right mouse button, look where you want to go and hold W.",
   "why": "Walls and gravity are ignored. What is left is a push along your view, a limit, and friction in the air.",
-  "note": "The rule is read from the code; the two factors of 5 (limit and push) are from memory. In the game you switch it on and off with one key press.",
+  "note": "The rule and its two factors of 5 (limit and push) are read from the code. In the game you switch it on and off with one key press.",
   "cause": "skipped loss",
   "rules": [
    { "form": "place", "tag": "noclip", "if": ["key:alt"], "slot": "input", "to": "here", "throughFor": 0.03 },

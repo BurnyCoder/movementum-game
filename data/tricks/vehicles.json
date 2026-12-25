@@ -6,10 +6,10 @@
   "family": "Vehicles",
   "badge": "source code",
   "exclusive": "base",
-  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator", "https://www.trackmania.wiki/wiki/Physics"],
+  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json", "https://www.trackmania.wiki/wiki/Physics"],
   "plain": "A car whose engine gets weaker in steps as it gets faster, with a hard limit of 1000 km/h that is checked before the other forces, not after them.",
   "how": "W gas, S brake, A and D steer. Let go of W and it slows down, even in the air.",
-  "note": "Engine steps, side grip, coasting loss, gravity 30 on the ground and 25 in the air, 1000 km/h limit, 100 ticks per second and the 0.3 m steps are read in code. The game has four wheels; here one box takes the grip of one axle. Brake force, turning speed and the size of the box are house values.",
+  "note": "Engine steps, side grip, coasting loss, gravity 30 on the ground and 25 in the air, 1000 km/h limit, 100 ticks per second and the 0.3 m steps are read in code and in the car's published values. Here one box takes the grip of all four wheels, as if each carried the same load. Tyres that slide, for example after hard braking, hold only 35 %, and 7 % while you brake. Brake force, turning speed and the size of the box are house values.",
   "rate": 100,
   "controls": {"forward": "1000 km/h", "faces": "steering", "turnRate": "clamp([along facing] / 6, -1, 1) * curve([flat speed], 0, 2.6, 20, 2.1, 60, 1.1, 120, 0.6) * if([standing], 1, 0.2)"},
   "body": {"half": 0.95, "height": 1.1, "mass": 1200, "look": "car", "camera": "third person", "eye": 1.2},
@@ -19,12 +19,15 @@
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "baseBelow": "if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"},
    {"form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 12, "baseBelow": "if([along facing] > 0, 32, 10)"},
-   {"form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "baseAbove": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])", "baseBelow": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])"},
+   {"form": "memory", "tag": "tyres", "slot": "move", "each": "substep", "name": "tyre limit", "set": "4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]"},
+   {"form": "memory", "tag": "tyres", "slot": "move", "each": "substep", "if": ["standing"], "name": "tyres slide", "largest": 2, "set": "if(80 * abs([along side]) > [mem:tyre limit] * if([mem:tyres slide] > 0, if([key:back], 0.07, 0.35), 1), [mem:tyres slide] + 1, 0)"},
+   {"form": "pull", "tag": "grip", "slot": "move", "each": "substep", "if": ["standing"], "measure": "side", "limit": 0, "baseAbove": "min(80 * abs([along side]), 0.982 * [mem:tyre limit] * if([mem:tyres slide] > 1, if([key:back], 0.07, 0.35), 1) + 1.44 * abs([along side]))", "baseBelow": "min(80 * abs([along side]), 0.982 * [mem:tyre limit] * if([mem:tyres slide] > 1, if([key:back], 0.07, 0.35), 1) + 1.44 * abs([along side]))"},
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["!key:forward"], "measure": "speed", "limit": 0, "baseAbove": 1, "shareAbove": 0.3},
    {"form": "pull", "tag": "air drag", "slot": "friction", "if": ["!standing"], "measure": "speed", "limit": 0, "shareAbove": 0.03},
    {"form": "pull", "tag": "speed cap", "slot": "move", "each": "substep", "measure": "speed", "limit": "1000 km/h", "baseAbove": "none"},
    {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "if([standing], 30, 25)"},
-   {"form": "clock", "tag": "steps", "travel": 0.3}
+   {"form": "clock", "tag": "steps", "travel": 0.3},
+   {"form": "memory", "tag": "tyres", "slot": "move", "each": "substep", "if": ["standing", "key:back", "1 + 1.75 * [along facing] > 30", "[mem:tyres slide] = 0"], "name": "tyres slide", "largest": 2, "set": 1}
   ],
   "demo": {"on": null, "seconds": 6, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [66.5, 69.3], "control": {"rule": 3, "set": {"baseBelow": 0}, "expect": [null, 0.5]}}
  },
@@ -38,7 +41,7 @@
   "plain": "Gas, brake and steering together make the car circle round a point 5.3 m to its side at 30 km/h. This harmless parking-lot rule is the engine of the bug slide, the uberbug and the nosebug.",
   "how": "Drive slowly, then hold W, S and A (or D).",
   "why": "The pull to the middle is speed squared over distance, times e to the power of (stretch + 0.2 x speed away from the middle). At walking pace that is a soft spring.",
-  "note": "A real wheel contact is replaced by the whole box standing. The state also ends in the game when the ground tilts by more than 20 degrees; that is left out.",
+  "note": "A real wheel contact is replaced by the whole box standing. In the game the donut also ends when the ground tilts by more than 20 degrees, in water, or when the body or the side of a wheel touches something; that is left out.",
   "rate": 100,
   "rules": [
    {"form": "clock", "tag": "steps", "travel": 0.3},
@@ -48,11 +51,14 @@
    {"form": "memory", "tag": "donut", "when": "x:donut over", "name": "donut", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:donut] = 0", "[along facing] > 3", "[along facing] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:donut"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:donut] = 2"], "name": "donut", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:donut] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:donut over"]},
-   {"form": "action", "tag": "donut", "when": "x:donut", "name": "donut", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:donut", "!anchored", "[since:x:donut] > 0.5"], "name": "donut", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:donut] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:donut side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:donut over"]},
+   {"form": "action", "tag": "donut", "when": "x:donut", "name": "donut", "mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:donut over]))", "brake": "if([anchored], 0, 1)", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:donut", "!anchored", "[since:x:donut over] > 0.5"], "name": "donut", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:donut", "name": "donut", "largest": 2, "set": 1},
-   {"form": "memory", "tag": "meter", "when": "x:donut pull", "name": "speed after the first donut pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]}
+   {"form": "memory", "tag": "meter", "when": "x:donut pull", "name": "speed after the first donut pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
+   {"form": "memory", "tag": "donut", "when": "x:donut", "name": "donut side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "donut tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:donut over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:donut", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:donut tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:donut tyres], [mem:donut tyres])", "baseBelow": "if([mem:donut tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:donut tyres], [mem:donut tyres])"}
   ],
   "demo": {"on": "base-trackmania", "start": {"speed": 8}, "seconds": 3, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "read": "distance", "expect": [5.1, 5.6], "control": {"rule": 1, "set": {"stiffness": 0}, "expect": [10, null]}}
  },
@@ -65,10 +71,10 @@
   "cause": "stale or coarse number",
   "variantOf": "tm-donut",
   "sources": ["https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_handling.cpp#L304-L378", "https://github.com/Skycrafter-dev/ForeverProof"],
-  "plain": "The same donut rule at 600 km/h, with the car sideways. One single pull lifts 600 km/h to about 616. At 300 km/h it costs a little instead.",
+  "plain": "The same donut rule at 600 km/h, with the car sideways. One single pull lifts 600 km/h to about 614. At 300 km/h it costs a little instead.",
   "how": "Slide almost square to your way at high speed and tap W, S and the key toward your nose.",
   "why": "The middle point is set in one step and the pull comes in the next. In between the car drives 0.28 m straight on, so it already moves away from the point at 9 m/s, and e to the power of 0.2 x 9 makes the pull six times too strong. With tiny steps there is nothing to catch up with.",
-  "note": "The gate asks for a nose speed between 11 and 75 km/h, never for the total speed. The test floor has no grip, as in the published calculation: one pull without a hit takes 300 to 298.6, 400 to 400.4, 600 to 616, 1000 to 1366 km/h.",
+  "note": "The gate asks for a nose speed between 11 and 75 km/h, never for the total speed. The test floor has no grip, but sliding tyres keep 1.8 % of their force even then, and that costs about 2 km/h. In the published calculation without tyres one pull takes 300 to 298.6, 400 to 400.4, 600 to 616, 1000 to 1366 km/h.",
   "rate": 100,
   "rules": [
    {"form": "clock", "tag": "steps", "travel": 0.3},
@@ -78,13 +84,16 @@
    {"form": "memory", "tag": "donut", "when": "x:donut over", "name": "donut", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:donut] = 0", "[along facing] > 3", "[along facing] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:donut"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:donut] = 2"], "name": "donut", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:donut] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:donut over"]},
-   {"form": "action", "tag": "donut", "when": "x:donut", "name": "donut", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:donut", "!anchored", "[since:x:donut] > 0.5"], "name": "donut", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:donut] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:donut side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:donut over"]},
+   {"form": "action", "tag": "donut", "when": "x:donut", "name": "donut", "mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:donut over]))", "brake": "if([anchored], 0, 1)", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:donut", "!anchored", "[since:x:donut over] > 0.5"], "name": "donut", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:donut", "name": "donut", "largest": 2, "set": 1},
-   {"form": "memory", "tag": "meter", "when": "x:donut pull", "name": "speed after the first donut pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]}
+   {"form": "memory", "tag": "meter", "when": "x:donut pull", "name": "speed after the first donut pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
+   {"form": "memory", "tag": "donut", "when": "x:donut", "name": "donut side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "donut tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:donut over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:donut", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:donut tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:donut tyres], [mem:donut tyres])", "baseBelow": "if([mem:donut tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:donut tyres], [mem:donut tyres])"}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "friction": 0}], "spawn": [0, 0.001, 0]}, "start": {"speed": "600 km/h", "face": 85}, "seconds": 0.02, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "read": "mem:speed after the first donut pull", "expect": [170.8, 171.5], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 167]}},
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "friction": 0}], "spawn": [0, 0.001, 0]}, "start": {"speed": "600 km/h", "face": 85}, "seconds": 0.02, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "read": "mem:speed after the first donut pull", "expect": [170.3, 171], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 167]}},
   "rivals": [
    {"rule": 2, "set": {"limit": "none"}, "why": "Maybe the push along the circle does it, not the pull to the middle."},
    {"rule": 1, "set": {"factor": "exp(0.2 * [along -anchor])"}, "why": "Maybe it is the stretched distance to the middle."}
@@ -98,10 +107,10 @@
   "badge": "source code",
   "cause": "skipped loss",
   "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/bugslide.md", "https://github.com/Skycrafter-dev/ForeverProof", "https://www.trackmania.wiki/wiki/Bugslide"],
-  "plain": "Slide almost sideways and hold gas, brake and steer: the car believes it is spinning donuts on a parking lot and its tyres let go. You keep sliding at full speed instead of being stopped.",
+  "plain": "Slide almost sideways and hold gas, brake and steer: the car believes it is spinning donuts on a parking lot and its tyres let go. You slide on much longer instead of being stopped.",
   "how": "Turn the nose 75 to 88 degrees away from your way (at 300 km/h), then hold W, S and the key toward your nose.",
-  "why": "The donut check reads only the speed along the nose, which is small while you slide sideways. The donut then sets the side grip to 1 % for half a second and switches the engine off.",
-  "note": "The grip comes back along a curve in the game; here it comes back at once after 0.5 s. Each pull costs 1 to 2 km/h near 300 km/h.",
+  "why": "The donut check reads only the speed along the nose, which is small while you slide sideways. During the donut the tyres, the engine and the brake do nothing. Right after it the tyres ask for only 1 % of their force, but at 300 km/h they pull hard again after about 0.1 s, so you need donut after donut.",
+  "note": "The game also twists the car during a donut. Here only your steering turns it, so the next donut comes later. Each pull costs 1 to 2 km/h near 300 km/h.",
   "rate": 100,
   "rules": [
    {"form": "clock", "tag": "steps", "travel": 0.3},
@@ -111,16 +120,19 @@
    {"form": "memory", "tag": "donut", "when": "x:bug slide over", "name": "bug slide", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:bug slide] = 0", "[along facing] > 3", "[along facing] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:bug slide"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:bug slide] = 2"], "name": "bug slide", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:bug slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:bug slide over"]},
-   {"form": "action", "tag": "donut", "when": "x:bug slide", "name": "bug slide", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:bug slide", "!anchored", "[since:x:bug slide] > 0.5"], "name": "bug slide", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:bug slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:bug slide side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:bug slide over"]},
+   {"form": "action", "tag": "donut", "when": "x:bug slide", "name": "bug slide", "mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:bug slide over]))", "brake": "if([anchored], 0, 1)", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:bug slide", "!anchored", "[since:x:bug slide over] > 0.5"], "name": "bug slide", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:bug slide", "name": "bug slide", "largest": 2, "set": 1},
-   {"form": "memory", "tag": "meter", "when": "x:bug slide pull", "name": "speed after the first bug slide pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]}
+   {"form": "memory", "tag": "meter", "when": "x:bug slide pull", "name": "speed after the first bug slide pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
+   {"form": "memory", "tag": "donut", "when": "x:bug slide", "name": "bug slide side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "bug slide tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:bug slide over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:bug slide", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:bug slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:bug slide tyres], [mem:bug slide tyres])", "baseBelow": "if([mem:bug slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:bug slide tyres], [mem:bug slide tyres])"}
   ],
-  "demo": {"on": "base-trackmania", "start": {"speed": "300 km/h", "face": 80}, "seconds": 0.4, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "expect": [77, 86], "control": {"rule": 8, "set": {"mutes": {"engine": 0, "brake": 0, "grip": 1}}, "expect": [null, 68]}},
+  "demo": {"on": "base-trackmania", "start": {"speed": "300 km/h", "face": 80}, "seconds": 0.4, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "expect": [41.5, 50.5], "control": {"rule": 8, "set": {"mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:bug slide over]))", "brake": "if([anchored], 0, 1)", "grip": 1}}, "expect": [null, 38]}},
   "rivals": [
    {"rule": 1, "set": {"stiffness": 0}, "why": "Maybe the pull to the side keeps the speed up, not the missing grip."},
-   {"rule": 8, "set": {"mutes": {"engine": 1, "brake": 1, "grip": 0.01}}, "why": "Maybe it is the muted engine and brake."}
+   {"rule": 8, "set": {"mutes": {"engine": 1, "brake": 1, "grip": 0}}, "why": "Maybe it is the muted engine and brake."}
   ]
  },
  {
@@ -144,15 +156,18 @@
    {"form": "memory", "tag": "donut", "when": "x:uberbug over", "name": "uberbug", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:uberbug] = 0", "[along facing] > 3", "[along facing] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:uberbug"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:uberbug] = 2"], "name": "uberbug", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:uberbug] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:uberbug over"]},
-   {"form": "action", "tag": "donut", "when": "x:uberbug", "name": "uberbug", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:uberbug", "!anchored", "[since:x:uberbug] > 0.5"], "name": "uberbug", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:uberbug] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:uberbug side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:uberbug over"]},
+   {"form": "action", "tag": "donut", "when": "x:uberbug", "name": "uberbug", "mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:uberbug over]))", "brake": "if([anchored], 0, 1)", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:uberbug", "!anchored", "[since:x:uberbug over] > 0.5"], "name": "uberbug", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:uberbug", "name": "uberbug", "largest": 2, "set": 1},
    {"form": "memory", "tag": "meter", "when": "x:uberbug pull", "name": "speed after the first uberbug pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
    {"form": "hit", "tag": "wheel hit", "where": "wall", "if": ["anchored"], "bounce": "1 - 0.8^4", "lossAlong": 0, "blocked": "stay", "stepUp": 0},
-   {"form": "hit", "tag": "wheel hit", "where": "wall", "if": ["!anchored", "[since:x:uberbug pull] < 0.1"], "stepUp": 0.5}
+   {"form": "hit", "tag": "wheel hit", "where": "wall", "if": ["!anchored", "[since:x:uberbug pull] < 0.1"], "stepUp": 0.5},
+   {"form": "memory", "tag": "donut", "when": "x:uberbug", "name": "uberbug side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "uberbug tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:uberbug over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:uberbug", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:uberbug tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:uberbug tyres], [mem:uberbug tyres])", "baseBelow": "if([mem:uberbug tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:uberbug tyres], [mem:uberbug tyres])"}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-1.232, 0.2, -1.232], "size": [8, 0.4, 0.6], "yaw": 45}], "spawn": [0, 0.001, 0]}, "start": {"speed": "276 km/h", "face": 82}, "seconds": 0.1, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "read": "speed", "take": "most", "expect": [140, 311], "control": {"rule": 1, "set": {"factor": "exp([distance] - 5.266)"}, "expect": [null, 90]}},
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-1.232, 0.2, -1.232], "size": [8, 0.4, 0.6], "yaw": 45}], "spawn": [0, 0.001, 0]}, "start": {"speed": "276 km/h", "face": 82}, "seconds": 0.1, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "read": "speed", "take": "most", "expect": [131, 291], "control": {"rule": 1, "set": {"factor": "exp([distance] - 5.266)"}, "expect": [null, 90]}},
   "rivals": [
    {"rule": 12, "set": {"bounce": 2}, "why": "Maybe the wall itself bounces the car away."},
    {"rule": 1, "set": {"factor": "exp(0.2 * [along -anchor])"}, "why": "Maybe it is the stretched distance to the middle."}
@@ -169,7 +184,7 @@
   "plain": "Stand the car on its nose at 400 km/h or more. Pointing straight down, its nose speed is tiny at any pace, so the donut pull fires again and again, and each pull adds more than the one before.",
   "how": "Look steeply down (83 to 88 degrees) in the direction you move and hold W, S and A or D. Any fast body can do it.",
   "why": "The donut check reads only the speed along the nose. On the nose that part stays small however fast you go, so the check never closes.",
-  "note": "The box cannot tip over, so your view plays the part of the nose. Published: below 391 km/h it costs speed, between 432 and 440 it stalls, then +7 km/h per pull at 500 and +108 at 800.",
+  "note": "The box cannot tip over, so your view plays the part of the nose, and engine and brake push only as far as you look forward. Published: below 391 km/h it costs speed, between 432 and 440 it stalls, then +7 km/h per pull at 500 and +108 at 800.",
   "rate": 100,
   "controls": {"faces": "view"},
   "rules": [
@@ -180,16 +195,19 @@
    {"form": "memory", "tag": "donut", "when": "x:nosebug over", "name": "nosebug", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:nosebug] = 0", "[along view] > 3", "[along view] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]", "[view pitch] < -70 deg"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:nosebug"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:nosebug] = 2"], "name": "nosebug", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:nosebug] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:nosebug over"]},
-   {"form": "action", "tag": "donut", "when": "x:nosebug", "name": "nosebug", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:nosebug", "!anchored", "[since:x:nosebug] > 0.5"], "name": "nosebug", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:nosebug] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:nosebug side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:nosebug over"]},
+   {"form": "action", "tag": "donut", "when": "x:nosebug", "name": "nosebug", "mutes": {"engine": "if([anchored], 0, cos([view pitch]) * (1 - 0.5 * sin(360 deg * [since:x:nosebug over])))", "brake": "if([anchored], 0, cos([view pitch]))", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:nosebug", "!anchored", "[since:x:nosebug over] > 0.5"], "name": "nosebug", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:nosebug", "name": "nosebug", "largest": 2, "set": 1},
-   {"form": "memory", "tag": "meter", "when": "x:nosebug pull", "name": "speed after the first nosebug pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]}
+   {"form": "memory", "tag": "meter", "when": "x:nosebug pull", "name": "speed after the first nosebug pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
+   {"form": "memory", "tag": "donut", "when": "x:nosebug", "name": "nosebug side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "nosebug tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:nosebug over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:nosebug", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:nosebug tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:nosebug tyres], [mem:nosebug tyres])", "baseBelow": "if([mem:nosebug tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:nosebug tyres], [mem:nosebug tyres])"}
   ],
   "demo": {"on": "base-trackmania", "start": {"speed": "500 km/h"}, "seconds": 0.5, "hands": {"steps": [{"view": "travel", "pitch": "-85 deg", "hold": ["forward", "back", "left"]}]}, "read": "speed", "take": "most", "expect": [270, 400], "control": {"rule": 5, "set": {"if": ["!anchored", "standing", "key:forward", "key:back", "[mem:nosebug] = 0", "[speed] > 3", "[speed] < 75 km/h"]}, "expect": [null, 142]}},
   "rivals": [
    {"rule": 2, "set": {"shareAbove": 0}, "why": "Maybe the brake along the circle matters."},
-   {"rule": 8, "set": {"mutes": {"engine": 1, "grip": 0.01, "brake": 0}}, "why": "Maybe the muted engine and brake make the speed."}
+   {"rule": 8, "set": {"mutes": {"engine": 1, "grip": 0, "brake": "if([anchored], 0, cos([view pitch]))"}}, "why": "Maybe the muted engine and brake make the speed."}
   ]
  },
  {
@@ -215,14 +233,17 @@
    {"form": "memory", "tag": "donut", "when": "x:nose slide over", "name": "nose slide", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:nose slide] = 0", "[along view] > 3", "[along view] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]", "[view pitch] < -70 deg"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:nose slide"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:nose slide] = 2"], "name": "nose slide", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:nose slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:nose slide over"]},
-   {"form": "action", "tag": "donut", "when": "x:nose slide", "name": "nose slide", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:nose slide", "!anchored", "[since:x:nose slide] > 0.5"], "name": "nose slide", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:nose slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:nose slide side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:nose slide over"]},
+   {"form": "action", "tag": "donut", "when": "x:nose slide", "name": "nose slide", "mutes": {"engine": "if([anchored], 0, cos([view pitch]) * (1 - 0.5 * sin(360 deg * [since:x:nose slide over])))", "brake": "if([anchored], 0, cos([view pitch]))", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:nose slide", "!anchored", "[since:x:nose slide over] > 0.5"], "name": "nose slide", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:nose slide", "name": "nose slide", "largest": 2, "set": 1},
    {"form": "memory", "tag": "meter", "when": "x:nose slide pull", "name": "speed after the first nose slide pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
-   {"form": "pull", "tag": "front springs", "slot": "force", "if": ["standing", "[view pitch] < -70 deg"], "measure": "travel", "baseBelow": 2}
+   {"form": "pull", "tag": "front springs", "slot": "force", "if": ["standing", "[view pitch] < -70 deg"], "measure": "travel", "baseBelow": 2},
+   {"form": "memory", "tag": "donut", "when": "x:nose slide", "name": "nose slide side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "nose slide tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:nose slide over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:nose slide", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:nose slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:nose slide tyres], [mem:nose slide tyres])", "baseBelow": "if([mem:nose slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:nose slide tyres], [mem:nose slide tyres])"}
   ],
-  "demo": {"on": "base-trackmania", "start": {"speed": "450 km/h"}, "seconds": 1.1, "hands": {"steps": [{"view": "travel", "pitch": "-85 deg", "hold": ["forward", "back", "left"], "for": 0.05}, {"view": "travel", "pitch": "-85 deg", "hold": ["forward", "back", "right"], "for": 0.05}], "loop": 0}, "read": "speed", "take": "most", "expect": [270, 400], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 132]}},
+  "demo": {"on": "base-trackmania", "start": {"speed": "450 km/h"}, "seconds": 1.1, "hands": {"steps": [{"view": "travel", "pitch": "-87 deg", "hold": ["forward", "back", "left"], "for": 0.05}, {"view": "travel", "pitch": "-87 deg", "hold": ["forward", "back", "right"], "for": 0.05}], "loop": 0}, "read": "speed", "take": "most", "expect": [270, 400], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 132]}},
   "rivals": [
    {"rule": 12, "set": {"baseBelow": 0}, "why": "Maybe the push of the front springs is what makes it fast."},
    {"rule": 5, "set": {"to": "last place"}, "why": "Maybe it matters exactly where the middle of the donut is put."}
@@ -251,14 +272,17 @@
    {"form": "memory", "tag": "donut", "when": "x:island slide over", "name": "island slide", "largest": 2, "set": 2},
    {"form": "place", "tag": "donut", "slot": "move", "each": "substep", "if": ["!anchored", "standing", "key:forward", "key:back", "[steer] != 0", "[mem:island slide] = 0", "[along facing] > 3", "[along facing] < 75 km/h", "[steer] * [along side] <= 0.174 * [speed]"], "what": "anchor", "to": "here", "offset": [{"blend": [["beside travel", "-5.266 * [steer]"], ["up", "[body height] / 2"]]}, "sqrt(5.266^2 + ([body height] / 2)^2)"], "then": ["x:island slide"]},
    {"form": "memory", "tag": "donut", "slot": "move", "each": "substep", "if": ["[mem:island slide] = 2"], "name": "island slide", "largest": 2, "set": 0},
-   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:island slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0"]], "what": "anchor", "to": "nowhere", "then": ["x:island slide over"]},
-   {"form": "action", "tag": "donut", "when": "x:island slide", "name": "island slide", "mutes": {"engine": 0, "brake": 0, "grip": 0.01, "friction": 0, "walk": 0, "top speed": 0}},
-   {"form": "action", "tag": "donut", "if": ["action:island slide", "!anchored", "[since:x:island slide] > 0.5"], "name": "island slide", "end": true},
+   {"form": "place", "tag": "donut", "slot": "state", "if": ["anchored", "[mem:island slide] = 1", ["!standing", "!key:forward", "!key:back", "[steer] = 0", "[steer] * [mem:island slide side] < 0"]], "what": "anchor", "to": "nowhere", "then": ["x:island slide over"]},
+   {"form": "action", "tag": "donut", "when": "x:island slide", "name": "island slide", "mutes": {"engine": "if([anchored], 0, 1 - 0.5 * sin(360 deg * [since:x:island slide over]))", "brake": "if([anchored], 0, 1)", "grip": 0, "friction": 0, "walk": 0, "top speed": 0}},
+   {"form": "action", "tag": "donut", "if": ["action:island slide", "!anchored", "[since:x:island slide over] > 0.5"], "name": "island slide", "end": true},
    {"form": "memory", "tag": "donut", "when": "x:island slide", "name": "island slide", "largest": 2, "set": 1},
    {"form": "memory", "tag": "meter", "when": "x:island slide pull", "name": "speed after the first island slide pull", "set": "[speed]", "largest": 1000, "uses": 1, "refill": ["press:left", "press:right"]},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "if([standing], 25, 40)"}
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "if([standing], 25, 40)"},
+   {"form": "memory", "tag": "donut", "when": "x:island slide", "name": "island slide side", "smallest": -1, "set": "[steer]"},
+   {"form": "memory", "tag": "returning tyres", "slot": "state", "name": "island slide tyres", "set": "80 * (1 - 0.99 * cos(180 deg * [since:x:island slide over])) * abs([along side])"},
+   {"form": "pull", "tag": "returning tyres", "slot": "friction", "if": ["standing", "action:island slide", "!anchored"], "measure": "side", "limit": 0, "baseAbove": "if([mem:island slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:island slide tyres], [mem:island slide tyres])", "baseBelow": "if([mem:island slide tyres] > [mem:tyre limit], 0.982 * [mem:tyre limit] * if([key:back], 0.07, 0.35) + 0.018 * [mem:island slide tyres], [mem:island slide tyres])"}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "friction": 0}], "spawn": [0, 0.001, 0]}, "start": {"speed": "550 km/h", "face": 85}, "seconds": 0.1, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "take": "most", "expect": [154, 180], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 152.9]}},
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "friction": 0}], "spawn": [0, 0.001, 0]}, "start": {"speed": "550 km/h", "face": 85}, "seconds": 0.1, "hands": {"steps": [{"hold": ["forward", "back", "left"]}]}, "take": "most", "expect": [153.5, 179.5], "control": {"rule": 0, "set": {"travel": 0.01}, "expect": [null, 152.9]}},
   "rivals": [
    {"rule": 12, "set": {"baseBelow": 30}, "why": "Maybe it is the lighter gravity of the Island car."},
    {"rule": 2, "set": {"limit": "none"}, "why": "Maybe the push along the circle does it."}
@@ -271,18 +295,18 @@
   "family": "Vehicles",
   "badge": "documented",
   "cause": "missing limit",
-  "sources": ["https://github.com/TomashuTTTT7/TM-AlgoCrack/blob/main/cracks/speedslide_writeup.md", "https://github.com/Teero888/tmuf_physics", "https://www.trackmania.wiki/wiki/Speedslide"],
+  "sources": ["https://github.com/TomashuTTTT7/TM-AlgoCrack/blob/main/cracks/speedslide_writeup.md", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json", "https://www.trackmania.wiki/wiki/Speedslide"],
   "plain": "Above 400 km/h the engine is weak, but a car that slides gets a different engine that never gets weaker. Slide just a little and you speed up faster than driving straight.",
-  "how": "Above 400 km/h turn in gently and hold about 3 degrees of slide: tap the steering key so that you stay in a wide curve.",
-  "why": "The game asks how much side grip the tyres want compared with what they have. At exactly twice the grip you get the full sliding engine, 10 m/s2, instead of 5.5.",
-  "note": "Meter, grip limits and both engines are read in code. The net gain also depends on how much grip a sliding tyre keeps, which sits in the game's data files; here the car has the grip of one axle.",
+  "how": "Above 400 km/h turn in gently, tap the brake if the car does not start to slide, and hold 2 to 3 degrees of slide: tap the steering key so that you stay in a wide curve.",
+  "why": "The game asks how much side grip the tyres want compared with what they have. At exactly twice the grip you get the full sliding engine, 10 m/s2, instead of 5.5. The sliding tyres take back 3 to 5 of that, so it pays more the faster you are.",
+  "note": "Meter, grip limits, both engines and the 35 % of grip that a sliding tyre keeps are read in code and in the car's published values. The base car steers with a house value that can hold the slide only from about 500 km/h, so the test starts there.",
   "rate": 100,
   "replaces": {"engine": 0},
   "rules": [
-   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)"},
+   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)"},
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "baseBelow": "10 * [mem:slide] + (1 - [mem:slide]) * if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}
   ],
-  "demo": {"on": "base-trackmania", "start": {"speed": "420 km/h"}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "when": [{"if": "abs([along side]) < 5.9", "hold": ["left"]}]}]}, "expect": [134, 139], "control": {"rule": 1, "set": {"baseBelow": "if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}, "expect": [null, 127]}},
+  "demo": {"on": "base-trackmania", "start": {"speed": "500 km/h", "face": 2.4}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "when": [{"if": "abs([along side]) < 5.5", "hold": ["left"]}]}]}, "expect": [155.6, 160.6], "control": {"rule": 1, "set": {"baseBelow": "if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}, "expect": [null, 148.5]}},
   "rivals": [
    {"rule": 0, "set": {"set": "0.2"}, "why": "Maybe any slide helps, and the exact angle does not matter."},
    {"rule": 1, "set": {"push": "travel"}, "why": "Maybe it matters that the engine pushes along the nose and not along the way."}
@@ -304,10 +328,10 @@
   "rate": 100,
   "replaces": {"engine": 0},
   "rules": [
-   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)", "if": ["!on:ice", "[surface friction] > 0.1"]},
+   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)", "if": ["!on:ice", "[surface friction] > 0.1"]},
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "baseBelow": "10 * [mem:slide] + (1 - [mem:slide]) * if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}
   ],
-  "demo": {"on": "base-trackmania", "start": {"speed": "420 km/h"}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "when": [{"if": "abs([along side]) < 5.9", "hold": ["left"]}]}]}, "expect": [134, 139], "control": {"rule": 1, "set": {"baseBelow": "if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}, "expect": [null, 127]}},
+  "demo": {"on": "base-trackmania", "start": {"speed": "500 km/h", "face": 2.4}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "when": [{"if": "abs([along side]) < 5.5", "hold": ["left"]}]}]}, "expect": [155.6, 160.6], "control": {"rule": 1, "set": {"baseBelow": "if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}, "expect": [null, 148.5]}},
   "rivals": [
    {"rule": 0, "set": {"set": "0.2"}, "why": "Maybe any slide helps."},
    {"rule": 1, "set": {"push": "travel"}, "why": "Maybe the direction of the push matters."}
@@ -328,7 +352,7 @@
   "rate": 100,
   "replaces": {"engine": 0},
   "rules": [
-   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)"},
+   {"form": "memory", "tag": "slide meter", "slot": "state", "name": "slide", "set": "if([standing], clamp(20 * abs([along side]) / max(0.01, curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]) - 1, 0, 1), 0)"},
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "baseBelow": "10 * [mem:slide] + (1 - [mem:slide]) * if([on:dirt], 0.9, 1) * if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}
   ],
   "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "friction": 0.25, "tags": ["dirt"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "250 km/h"}, "seconds": 4, "hands": {"steps": [{"hold": ["forward"], "when": [{"if": "[along side] < 1.8", "hold": ["left"]}], "for": 0.5}, {"hold": ["forward"], "when": [{"if": "[along side] > -1.8", "hold": ["right"]}], "for": 0.5}], "loop": 0}, "expect": [98, 109], "control": {"rule": 1, "set": {"baseBelow": "0.9 * if([along facing] < 101 km/h, 16, if([along facing] < 201 km/h, 11, if([along facing] < 401 km/h, 7, if([along facing] < 801 km/h, 5.5, 1))))"}, "expect": [null, 96]}},
@@ -377,7 +401,7 @@
    {"form": "memory", "tag": "steering average", "name": "steering", "smallest": -1, "set": "[mem:steering] + ([steer] - [mem:steering]) * [dt] / 0.3"},
    {"form": "pull", "tag": "bobsleigh", "if": ["on:ice", "key:forward"], "measure": "travel", "baseBelow": "2 * max(0, 1 - abs(abs([mem:steering]) - 0.375) / 0.1)"}
   ],
-  "demo": {"on": "base-trackmania", "with": ["tm-ice-slide"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["ice"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 50}, "seconds": 5, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.03}, {"hold": ["forward"], "for": 0.05}], "loop": 0}, "expect": [54, 63], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null, 53.5]}},
+  "demo": {"on": "base-trackmania", "with": ["tm-ice-slide"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["ice"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 50}, "seconds": 5, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.03}, {"hold": ["forward"], "for": 0.05}], "loop": 0}, "expect": [21.5, 28.5], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null, 20.5]}},
   "rivals": [
    {"rule": 1, "set": {"baseBelow": 2}, "why": "Maybe any steering on ice pays."},
    {"rule": 0, "set": {"set": "[steer]"}, "why": "Maybe the moment you steer counts, not the average."}
@@ -389,17 +413,18 @@
   "game": "TrackMania Nations / United Forever",
   "family": "Vehicles",
   "badge": "source code",
-  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Teero888/tmuf_physics"],
-  "plain": "On ice the engine has a tenth of its force, the brakes do nothing and the tyres do not hold sideways. You keep your speed and your direction, whatever way the car points.",
-  "how": "Set your direction before the ice. On it you can turn the car freely.",
-  "why": "Without side grip nothing stops a slide, so an angle costs no speed.",
-  "note": "Ice row of the surface table: top speed 1, engine 0.1, brake 0, grip 0.",
+  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json"],
+  "plain": "On ice the engine has a tenth of its force, the brakes do nothing and the tyres hold almost nothing sideways. A slide fades over a second or two instead of stopping at once, whatever way the car points.",
+  "how": "Set your direction before the ice. On it you can turn the car and still slide on for a while.",
+  "why": "With a grip of 0 only 1.8 % of the tyre force is left. It takes about three quarters of your sideways speed per second.",
+  "note": "Ice row of the surface table: top speed 1, engine 0.1, brake 0, grip 0. The 1.8 % is one of the published values of the car.",
   "rate": 100,
   "rules": [
    {"form": "action", "tag": "ice", "if": ["on:ice"], "name": "ice", "mutes": {"engine": 0.1, "brake": 0, "grip": 0}},
-   {"form": "action", "tag": "ice", "if": ["!on:ice", "action:ice"], "name": "ice", "end": true}
+   {"form": "action", "tag": "ice", "if": ["!on:ice", "action:ice"], "name": "ice", "end": true},
+   {"form": "pull", "tag": "ice tyres", "slot": "friction", "if": ["standing", "on:ice"], "measure": "side", "limit": 0, "shareAbove": 1.44, "shareBelow": 1.44}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["ice"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "200 km/h", "face": 60}, "seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [54, 58], "control": {"rule": 0, "set": {"mutes": {"engine": 0.1, "brake": 0, "grip": 1}}, "expect": [null, 40]}}
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["ice"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "200 km/h", "face": 60}, "seconds": 0.5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [34.7, 38.7], "control": {"rule": 0, "set": {"mutes": {"engine": 0.1, "brake": 0, "grip": 1}}, "expect": [null, 32]}}
  },
  {
   "id": "tm20-icy-tyres",
@@ -420,9 +445,9 @@
    {"form": "memory", "tag": "tyres", "when": "leave:ice", "name": "frozen water", "set": "min([mem:icy], [mem:wet])"},
    {"form": "memory", "tag": "tyres", "name": "frozen water", "largest": "if([in:water], 0, [mem:wet])"},
    {"form": "memory", "tag": "tyres", "name": "icy", "fill": "if([on:ice], 1, 0)", "leak": "if([on:ice], 0, 0.5)", "smallest": "[mem:frozen water]", "largest": 1},
-   {"form": "pull", "tag": "tyre grip", "slot": "friction", "if": ["standing"], "strength": "1 - 0.9 * [mem:icy]", "measure": "side", "limit": 0, "baseAbove": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])", "baseBelow": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])"}
+   {"form": "pull", "tag": "tyre grip", "slot": "friction", "if": ["standing"], "strength": "1 - 0.9 * [mem:icy]", "measure": "side", "limit": 0, "baseAbove": "min(80 * abs([along side]), 0.982 * if(80 * abs([along side]) > 4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction], 0.35, 1) * 4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction] + 1.44 * abs([along side]))", "baseBelow": "min(80 * abs([along side]), 0.982 * if(80 * abs([along side]) > 4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction], 0.35, 1) * 4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction] + 1.44 * abs([along side]))"}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 160], "tags": ["ice"], "friction": 0}, {"at": [0, -5, -580], "size": [400, 10, 1000], "tags": ["road"], "friction": 1}], "spawn": [0, 0.001, 0]}, "start": {"speed": 50, "face": 60}, "seconds": 2.2, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "along side", "expect": [25, 60], "control": {"rule": 3, "set": {"fill": 0}, "expect": [null, 10]}},
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 160], "tags": ["ice"], "friction": 0}, {"at": [0, -5, -580], "size": [400, 10, 1000], "tags": ["road"], "friction": 1}], "spawn": [0, 0.001, 0]}, "start": {"speed": 50, "face": 60}, "seconds": 2.4, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "along side", "expect": [8.5, 21], "control": {"rule": 3, "set": {"fill": 0}, "expect": [null, 3.5]}},
   "rivals": [
    {"rule": 0, "set": {"fill": 0}, "why": "Maybe it is water, not ice."},
    {"rule": 4, "set": {"strength": "1 - 0.9 * [on:ice]"}, "why": "Maybe only the ground under the wheels counts."}
@@ -435,16 +460,16 @@
   "family": "Vehicles",
   "badge": "source code",
   "cause": "skipped loss",
-  "sources": ["https://www.trackmania.wiki/wiki/Wallbang", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics"],
+  "sources": ["https://www.trackmania.wiki/wiki/Wallbang", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json"],
   "plain": "Hit a wall at a shallow angle and it turns you at once. You lose only the part of your speed that went into the wall and a little by rubbing: about 6 % in the wiki's test.",
   "how": "Touch the outer wall at 5 to 10 degrees instead of braking for the curve.",
-  "why": "A wall takes the speed that goes into it. At 8 degrees that is 14 % of your speed, but the total shrinks by only 1 %. Rubbing takes 0.3 x the speed into the wall on top.",
+  "why": "A wall takes the speed that goes into it. At 8 degrees that is 14 % of your speed, but the total shrinks by only 1 %. Rubbing takes at most 0.3 x the speed into the wall on top (0.2 on metal).",
   "note": "One contact takes half of the speed into the wall; several follow each other, so this row takes all of it. The game does it at the point that touches and turns part of it into spin. The wiki measured 93.6 % kept at 290 km/h and gives no angle.",
   "rate": 100,
   "rules": [
    {"form": "hit", "tag": "wall", "where": "wall", "bounce": 1, "lossAlong": 0.3}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 2, -40], "size": [6, 4, 80], "yaw": -8}], "spawn": [2, 0.001, 20]}, "start": {"speed": "290 km/h"}, "seconds": 0.7, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [74, 82], "control": {"rule": 0, "set": {"lossAlong": 10}, "expect": [null, 20]}},
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 2, -40], "size": [6, 4, 80], "yaw": -8}], "spawn": [2, 0.001, 20]}, "start": {"speed": "290 km/h"}, "seconds": 0.7, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [70.9, 78.9], "control": {"rule": 0, "set": {"lossAlong": 10}, "expect": [null, 20]}},
   "rivals": [
    {"rule": 0, "set": {"bounce": 0.99}, "why": "Maybe the wall gives a push of its own."},
    {"rule": 0, "set": {"stepUp": 0.3}, "why": "Maybe the car climbs a little and saves speed that way."}
@@ -456,16 +481,16 @@
   "game": "TrackMania Nations / United Forever",
   "family": "Vehicles",
   "badge": "source code",
-  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/tmnf-physics.md", "https://github.com/Teero888/tmuf_physics"],
-  "plain": "If a wheel instead of the body scrapes along the wall, you are braked hard for half a second: 48 m/s2 above 200 km/h and 70 above 400.",
+  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/tmnf-physics.md", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json"],
+  "plain": "If a wheel instead of the body scrapes along the wall, you are braked hard for half a second: 12 m/s2 above 50 km/h, 24 above 100, 48 above 200 and 70 above 400.",
   "how": "Avoid it: hit walls with the body, not with a front wheel turned toward them.",
   "why": "A steep wheel contact sets a flag that lives for 0.5 s and slows the whole car.",
   "note": "The box has no wheels, so every wall counts as a wheel contact here.",
   "rate": 100,
   "rules": [
-   {"form": "pull", "tag": "wheel rub", "slot": "friction", "when": "wall", "lasts": 0.5, "measure": "flat", "limit": 0, "baseAbove": "if([flat speed] > 400 km/h, 70, if([flat speed] > 200 km/h, 48, 0))"}
+   {"form": "pull", "tag": "wheel rub", "slot": "friction", "when": "wall", "lasts": 0.5, "measure": "flat", "limit": 0, "baseAbove": "if([flat speed] > 400 km/h, 70, if([flat speed] > 200 km/h, 48, if([flat speed] > 100 km/h, 24, if([flat speed] > 50 km/h, 12, 0))))"}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 2, -40], "size": [6, 4, 80], "yaw": -8}], "spawn": [2, 0.001, 20]}, "start": {"speed": "290 km/h"}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward"], "until": "touching wall"}, {"hold": ["forward", "right"], "for": 0.16}, {"hold": ["forward"]}]}, "expect": [53, 65], "control": {"rule": 0, "set": {"baseAbove": 0}, "expect": [74, 90]}}
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 2, -40], "size": [6, 4, 80], "yaw": -8}], "spawn": [2, 0.001, 20]}, "start": {"speed": "290 km/h"}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward"], "until": "touching wall"}, {"hold": ["forward", "right"], "for": 0.16}, {"hold": ["forward"]}]}, "expect": [51, 63], "control": {"rule": 0, "set": {"baseAbove": 0}, "expect": [74, 90]}}
  },
  {
   "id": "tm20-wall-penalty",
@@ -485,7 +510,7 @@
    {"form": "action", "tag": "penalty", "if": ["[mem:penalty] > 0"], "name": "weak engine", "mutes": {"engine": 0.5}},
    {"form": "action", "tag": "penalty", "if": ["[mem:penalty] <= 0", "action:weak engine"], "name": "weak engine", "end": true}
   ],
-  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-9.6, 2, -12], "size": [6, 4, 2.5], "yaw": -20}], "spawn": [-6, 0.001, 0]}, "start": {"speed": 25}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [27.5, 30.2], "control": {"rule": 2, "set": {"mutes": {"engine": 1}}, "expect": [30.3, 34]}}
+  "demo": {"on": "base-trackmania", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-9.6, 2, -12], "size": [6, 4, 2.5], "yaw": -20}], "spawn": [-6, 0.001, 0]}, "start": {"speed": 25}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [24.2, 26.9], "control": {"rule": 2, "set": {"mutes": {"engine": 1}}, "expect": [27.9, 31.6]}}
  },
  {
   "id": "tm-seam",
@@ -517,7 +542,7 @@
   "family": "Vehicles",
   "badge": "source code",
   "cause": "repeated bonus",
-  "sources": ["https://www.trackmania.wiki/wiki/Turbo", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics"],
+  "sources": ["https://www.trackmania.wiki/wiki/Turbo", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json"],
   "plain": "Five times your engine on top, until a quarter of a second after you last touched the pad.",
   "how": "Drive over a yellow pad (zones tagged turbo) with the wheels on the ground, and stay on it as long as you can.",
   "why": "The push is a multiple of what the engine gives at that speed, and the clock starts again with every touch.",
@@ -540,7 +565,7 @@
   "badge": "source code",
   "cause": "repeated bonus",
   "variantOf": "tm-turbo",
-  "sources": ["https://www.trackmania.wiki/wiki/Turbo", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics"],
+  "sources": ["https://www.trackmania.wiki/wiki/Turbo", "https://www.trackmania.wiki/wiki/Physics", "https://github.com/Teero888/tmuf_physics", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json"],
   "plain": "Twenty times your engine, but only until a tenth of a second after the pad.",
   "how": "Drive over a red pad (zones tagged red turbo).",
   "why": "Same rule as the yellow pad with other numbers: 20 x for 100 ms instead of 5 x for 250 ms.",
@@ -628,10 +653,10 @@
   "badge": "source code",
   "cause": "one-way limit",
   "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/wallclimb.md", "https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/wheel-ground-test.md"],
-  "plain": "Drive up a vertical wall that is straight ahead. The game thinks your wheels stand on ground and lets the engine push you up.",
+  "plain": "Drive up a vertical wall that is straight ahead. The game thinks a wheel stands on ground, so springs, grip and engine keep working and hold you up for a while.",
   "how": "Keep a wheel on a wall in front of you and hold W. It is a head start that fades, not a way to climb for ever.",
   "why": "The check for 'is this ground?' looks only at the left-right lean of the surface. A wall ahead leans forward, so it passes.",
-  "note": "Published example: 16.4 m of climbing while slowing from 121 to 87 km/h. Gravity 30 minus the engine's 11 to 16 m/s2 gives the same. A rolling wheel does not rub, so the row removes the rubbing of the box. You need upward speed from somewhere, for example a ramp.",
+  "note": "Published example: 16.4 m of climbing while slowing from 121 to 87 km/h. Gravity 30 minus the engine's 11 to 16 m/s2 gives the same, so here the engine's force stands in for the lift. In the game the engine pushes along the nose, and most of the lift comes from the spring and the grip of the wheel that touches. A rolling wheel does not rub, so the row removes the rubbing of the box. You need upward speed from somewhere, for example a ramp.",
   "rate": 100,
   "rules": [
    {"form": "action", "tag": "climb", "if": ["[since:wall] < 0.05", "[view to wall] < 45 deg", "key:forward"], "name": "climb", "standing": "always"},
@@ -669,15 +694,18 @@
   "family": "Vehicles",
   "badge": "source code",
   "variantOf": "drift",
-  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Teero888/tmuf_physics"],
+  "sources": ["https://github.com/cheatoskar/trackmania-internals/blob/main/physics/model6.md", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/engine/scene/scene_vehicle_car_legacy_models.cpp#L884-L990", "https://github.com/Skycrafter-dev/ForeverValidator/blob/25c2ab1519d918a5eacda6bbe1a50f6e2d5079ff/src/twin/model/stadiumcar-values.json", "https://github.com/Teero888/tmuf_physics"],
   "plain": "Tap the brake while steering and the Stadium car slides round the corner. The tyres can only hold up to a fixed limit, and that limit gets lower the faster you go.",
   "how": "Steer, tap S, keep steering with the gas pressed.",
-  "why": "The tyres ask for 20 x your side speed. Above the limit (80 m/s2 at 100 km/h, 55 at 500) they give no more, so the rest stays as a slide.",
-  "note": "The limits are read in code. That braking halves the grip while the brake is held is a guess: the game sets a slipping state whose grip is not published.",
+  "why": "The four tyres together ask for 80 x your side speed, up to a limit (320 m/s2 at 100 km/h, 220 at 500). Steering alone stays below it. Hard braking makes them all slide, and a sliding tyre holds only 35 %, or 7 % while you brake.",
+  "note": "The limits, the 35 % and the 7 % are read in code and in the car's published values. Braking makes the tyres slide from about 60 km/h on. How hard each wheel is pressed down is left out.",
   "rate": 100,
-  "replaces": {"grip": 0},
+  "replaces": {"grip": 0, "tyres": 0},
   "rules": [
-   {"form": "pull", "tag": "tyre grip", "slot": "friction", "if": ["standing"], "strength": "if([key:back], 0.5, 1)", "measure": "side", "limit": 0, "baseAbove": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])", "baseBelow": "min(20 * abs([along side]), curve([flat speed], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction])"}
+   {"form": "pull", "tag": "tyre grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "baseAbove": "min(80 * abs([along side]), 0.982 * [mem:tyre limit] * if([mem:tyres slide] > 1, if([key:back], 0.07, 0.35), 1) + 1.44 * abs([along side]))", "baseBelow": "min(80 * abs([along side]), 0.982 * [mem:tyre limit] * if([mem:tyres slide] > 1, if([key:back], 0.07, 0.35), 1) + 1.44 * abs([along side]))"},
+   {"form": "memory", "tag": "tyres", "slot": "state", "name": "tyre limit", "set": "4 * curve([along facing], 0, 80, 100 km/h, 80, 200 km/h, 75, 300 km/h, 67, 400 km/h, 60, 500 km/h, 55) * [surface friction]"},
+   {"form": "memory", "tag": "tyres", "slot": "state", "if": ["standing"], "name": "tyres slide", "largest": 2, "set": "if(80 * abs([along side]) > [mem:tyre limit] * if([mem:tyres slide] > 0, if([key:back], 0.07, 0.35), 1), [mem:tyres slide] + 1, 0)"},
+   {"form": "memory", "tag": "tyres", "slot": "force", "if": ["standing", "key:back", "1 + 1.75 * [along facing] > 30", "[mem:tyres slide] = 0"], "name": "tyres slide", "largest": 2, "set": 1}
   ],
   "demo": {"on": "base-trackmania", "start": {"speed": "300 km/h"}, "seconds": 0.8, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.2}, {"hold": ["left", "back"], "for": 0.3}, {"hold": ["forward", "left"]}]}, "read": "slip", "take": "most", "expect": [0.12, 0.6], "control": {"rule": 0, "set": {"baseAbove": "none", "baseBelow": "none"}, "expect": [null, 0.05]}}
  },
@@ -689,19 +717,19 @@
   "badge": "source code",
   "exclusive": "base",
   "sources": ["https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc", "https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/mutators.cfg"],
-  "plain": "A free game's rebuild of the worst racing game ever made. The engine fades as you get faster, and hills cost nothing: the truck is moved flat and then dropped onto the ground.",
+  "plain": "A free game's rebuild of the worst racing game ever made. The engine fades as you get faster, and hills cost nothing: the truck is lifted, moved flat and set down on whatever is there. It even drives and steers in the air.",
   "how": "W and S drive, A and D steer. Add the row 'Reverse without a limit' for the famous glitch.",
-  "note": "Engine 800 / (1 + (v / 400)^2), floor friction 50, air drag 0.00001 v^2, brakes 950 and the snap to the ground of 1,024 units are read in code, in units of 2.5 cm. Steering and the box are house values.",
+  "note": "Engine 800 / (1 + (v / 400)^2), floor friction 50, air drag 0.00001 v^2 and brakes 950 plus the engine are read in code, in units of 2.5 cm. The truck climbs steps of up to about 512 units; off a ledge it simply falls. Steering and the box are house values.",
   "controls": {"forward": "1319 u/s", "faces": "steering", "turnRate": "clamp([along facing] / 6, -1, 1) * curve([flat speed], 0, 2.6, 20, 2.1, 60, 1.1, 120, 0.6)"},
   "body": {"half": 0.95, "height": 1.6, "mass": 9000, "look": "car", "camera": "third person", "eye": 1.8},
   "rules": [
-   {"form": "ground", "tag": "ground", "probe": 0.08, "snapDown": "1024 u", "liftOff": "none", "alongNormal": 1, "steepest": 0.5, "snapUp": "1024 u"},
+   {"form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0, "liftOff": "none", "alongNormal": 1, "steepest": 0.5, "snapUp": "512 u"},
    {"form": "hit", "tag": "wall", "where": "wall", "bounce": 1},
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
-   {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "baseBelow": "800 u / (1 + ([along facing] / 400 u)^2)"},
-   {"form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "facing", "push": "facing", "limit": 0, "baseAbove": "950 u"},
-   {"form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "baseAbove": "none", "baseBelow": "none"},
-   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "speed", "limit": 0, "baseAbove": "if([along facing] >= 0, 50 u, 0)"},
+   {"form": "pull", "tag": "engine", "if": ["key:forward"], "measure": "facing", "push": "facing", "baseBelow": "800 u / (1 + ([along facing] / 400 u)^2)"},
+   {"form": "pull", "tag": "brake", "if": ["key:back"], "measure": "facing", "push": "facing", "limit": 0, "baseAbove": "950 u + 800 u / (1 + ([along facing] / 400 u)^2)"},
+   {"form": "pull", "tag": "grip", "slot": "friction", "measure": "side", "limit": 0, "baseAbove": "none", "baseBelow": "none"},
+   {"form": "pull", "tag": "friction", "slot": "friction", "measure": "facing", "limit": 0, "baseAbove": "50 u"},
    {"form": "pull", "tag": "air drag", "slot": "friction", "measure": "speed", "limit": 0, "drag": "0.00001 / u"},
    {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u"}
   ],
@@ -716,12 +744,12 @@
   "cause": "one-way limit",
   "sources": ["https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/qcsrc/common/mutators/mutator/bugrigs/bugrigs.qc", "https://raw.githubusercontent.com/xonotic/xonotic-data.pk3dir/master/mutators.cfg"],
   "plain": "Forwards the truck tops out at 1,319 units per second. In reverse nobody told the engine to get weaker: 8,944.",
-  "how": "Hold S. Press W to stop at once.",
+  "how": "Hold S. Let go of it, or press W, to stop at once.",
   "why": "The fading engine and the floor friction exist only for the forward gear. Backwards just a tiny air drag is left.",
   "note": "8,944 is where 800 = 0.00001 v^2. After 10 s you do about 6,388. Works for a person running backwards too.",
   "rules": [
-   {"form": "pull", "tag": "reverse", "if": ["standing", "key:back", "[along facing] <= 0.1"], "measure": "-facing", "push": "-facing", "limit": "none", "baseBelow": "800 u"},
-   {"form": "kick", "tag": "reverse", "when": "press:forward", "if": ["[along facing] < 0"], "axis": "motion", "keep": 0}
+   {"form": "pull", "tag": "reverse", "if": ["key:back", "[along facing] <= 0.1"], "measure": "-facing", "push": "-facing", "limit": "none", "baseBelow": "800 u"},
+   {"form": "kick", "tag": "reverse", "when": ["release:back", "press:forward"], "if": ["[along facing] < 0"], "axis": "facing", "keep": 0}
   ],
   "demo": {"on": "base-bugrigs", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 60000]}], "spawn": [0, 0.001, 0]}, "seconds": 60, "hands": {"steps": [{"hold": ["back"]}]}, "expect": [221, 224], "control": {"rule": 0, "set": {"limit": "1319 u"}, "expect": [32, 33.5]}},
   "rivals": [
@@ -809,7 +837,7 @@
   "sources": ["https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c", "https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/machine_table.c", "https://tasvideos.org/GameResources/GC/FZeroGX"],
   "plain": "A hidden engine speed runs ahead of the machine and pulls it along. The engine loses speed in proportion to what it pulls, which makes the top speed.",
   "how": "W gas, A and D steer, Shift with A or D slides to that side.",
-  "note": "Blue Falcon: mass 1260, acceleration 0.45, top speed 0.1. Engine, loss and drag 8 v^2 / mass are read in code, in metres per frame at 60 frames. The tyre grip is simplified: one contact instead of four, 0.47 m per frame and a fifth of it while sliding. Turning speed and gravity are house values.",
+  "note": "Blue Falcon: mass 1260, acceleration 0.45, top speed 0.1. Engine, loss and drag 8 v^2 / mass are read in code, in metres per frame at 60 frames. Each frame the tyres take 48 % of the side speed. They let go above 0.47 m per frame and then count only 0.2 until the slide is over; one contact stands for all four. The brake slows the hidden engine, not the machine. Turning speed and gravity are house values.",
   "rate": 60,
   "controls": {"forward": "1002 km/h", "faces": "steering", "turnRate": 1.4},
   "body": {"half": 1.2, "height": 1, "mass": 1260, "look": "car", "camera": "third person", "eye": 1.5},
@@ -821,14 +849,20 @@
    {"form": "memory", "tag": "engine", "slot": "state", "name": "thrust turn", "smallest": "-45 deg", "largest": "45 deg", "set": "[steer] * (10 deg + if([key:sprint], 35 deg, 0))"},
    {"form": "memory", "tag": "slip relief", "slot": "state", "name": "slip", "set": "if([speed] > 10 km/h, min(1, 0.4 * (1 - (([along facing] * cos([mem:thrust turn]) + [along side] * sin([mem:thrust turn])) / max(0.01, [speed]))^2)), 0)"},
    {"form": "memory", "tag": "held share", "slot": "state", "name": "loss share", "set": 1},
-   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "E", "smallest": 0, "set": "[mem:E] + if([key:forward], 40 * 0.45 / 348, 0)"},
-   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "D", "smallest": -1000, "set": "[mem:E] - ([along facing] * cos([mem:thrust turn]) + [along side] * sin([mem:thrust turn])) / 60"},
-   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "E", "smallest": 0, "set": "[mem:E] - (1 - [mem:slip]) * [mem:loss share] * [mem:D] * [mem:E] / 40 * 4 * 0.45 * (0.6 + 0.45) - 0.01"},
-   {"form": "pull", "tag": "engine", "slot": "accelerate", "if": ["standing"], "measure": {"of": "facing", "rotate": "-[mem:thrust turn]"}, "push": {"of": "facing", "rotate": "-[mem:thrust turn]"}, "baseBelow": "if([mem:D] > 0, 1, 0.15) * [mem:D] * 1000 / 1260 * 3600"},
+   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "E", "smallest": 0, "set": "[mem:E] + if([key:forward], if([key:back], 0, 40 * [mem:acceleration] / 348), 0)"},
+   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "D", "smallest": -1000, "set": "[mem:E] - [mem:nose speed]"},
+   {"form": "memory", "tag": "engine", "slot": "accelerate", "name": "E", "smallest": 0, "set": "[mem:E] - (1 - [mem:slip]) * [mem:loss share] * ([mem:D] * [mem:E] / (36 + 40 * [mem:top speed]) * 4 * [mem:acceleration] * (0.6 + [mem:acceleration]) + 0.02 * [mem:acceleration] * [mem:side speed]) - 0.01"},
+   {"form": "pull", "tag": "engine", "slot": "accelerate", "if": ["standing"], "measure": {"of": "facing", "rotate": "-[mem:thrust turn]"}, "push": {"of": "facing", "rotate": "-[mem:thrust turn]"}, "baseBelow": "if([mem:D] > 0, 1, if([key:back], 1, 0.15)) * [mem:D] * 1000 / 1260 * 3600"},
    {"form": "pull", "tag": "air drag", "slot": "force", "measure": "speed", "limit": 0, "drag": "8 / 1260"},
-   {"form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": {"of": "side", "rotate": "-[mem:thrust turn] / 2"}, "limit": 0, "baseAbove": "0.47 * 3600 * if([key:sprint], 0.2, 1)", "baseBelow": "0.47 * 3600 * if([key:sprint], 0.2, 1)"},
-   {"form": "pull", "tag": "brake", "slot": "friction", "if": ["standing", "key:back"], "measure": "flat", "limit": 0, "baseAbove": 60},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30}
+   {"form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": {"of": "side", "rotate": "-[mem:thrust turn] / 2"}, "limit": 0, "shareAbove": 28.8, "shareBelow": 28.8, "largest": "28.8 * [mem:tyres] * if([mem:tyres slide] > 1, 0.2, if([mem:tyres slide] > 0, 0.47, 1000))"},
+   {"form": "memory", "tag": "brake", "slot": "accelerate", "if": ["key:back"], "name": "E", "smallest": 0, "set": "[mem:E] - min(0.12, 0.5 * [mem:E] / (36 + 40 * [mem:top speed]) * 4 * [mem:acceleration] * (0.6 + [mem:acceleration]))"},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "acceleration", "set": 0.45},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "top speed", "set": 0.1},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "tyres", "set": 1},
+   {"form": "memory", "tag": "engine", "slot": "state", "name": "nose speed", "smallest": -1000, "set": "[along facing] / 60"},
+   {"form": "memory", "tag": "engine", "slot": "state", "name": "side speed", "set": "abs([along side]) / 60"},
+   {"form": "memory", "tag": "tyres", "slot": "state", "name": "tyres slide", "largest": 2, "set": "if(abs([along side] * cos([mem:thrust turn] / 2) - [along facing] * sin([mem:thrust turn] / 2)) / 60 > if([mem:tyres slide] > 0, 0.2 * [mem:tyres], if(abs([steer]) > 0.7, if([key:sprint], 20, 0.47 * [mem:tyres]), 1000)), [mem:tyres slide] + 1, 0)"}
   ],
   "demo": {"on": null, "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 60000]}], "spawn": [0, 0.001, 0]}, "seconds": 12, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [272, 285], "control": {"rule": 9, "set": {"set": "[mem:E]"}, "expect": [400, null]}}
  },
@@ -841,14 +875,17 @@
   "cause": "skipped loss",
   "sources": ["https://github.com/karamzov123/fzero-gx-decomp/blob/main/src/rel/main_rel/coli_b.c", "https://tasvideos.org/GameResources/GC/FZeroGX", "https://kb.speeddemosarchive.com/F-Zero_GX"],
   "plain": "Set the machine to full acceleration and weave: left with a left slide, right with a right slide. The more sideways you slide, the less the engine slows down. At 45 degrees it does not slow down at all.",
-  "how": "Hold W and Shift and swing A and D, a quarter to half a second each.",
+  "how": "Hold W and steer until the tyres slide, then hold Shift and swing A and D, 0.2 to 0.4 seconds each. If the tyres grip again, let go of Shift for a moment.",
   "why": "So that slides do not feel slow, the game takes away engine loss by 2 x sin^2 of the slide angle. At 45 degrees that is all of it, and the engine winds up for ever.",
-  "note": "Published test with four tyres: straight 952 km/h, best weave 1,403, 788 with the relief off. A limiter that reads only one part of the speed is not the cause; that was tested and failed.",
+  "note": "Published test with four tyres: straight 952 km/h, best weave 1,403, 788 with the relief off. Here: 952, about 1,360 and 720. Full acceleration also means engine 0.735 instead of 0.45, top speed 0.0921 instead of 0.1 and 12.5 % less grip. A limiter that reads only one part of the speed is not the cause; that was tested and failed.",
   "rate": 60,
   "rules": [
-   {"form": "memory", "tag": "slip relief", "slot": "state", "name": "slip", "set": "if([speed] > 10 km/h, min(1, 2 * (1 - (([along facing] * cos([mem:thrust turn]) + [along side] * sin([mem:thrust turn])) / max(0.01, [speed]))^2)), 0)"}
+   {"form": "memory", "tag": "slip relief", "slot": "state", "name": "slip", "set": "if([speed] > 10 km/h, min(1, 2 * (1 - (([along facing] * cos([mem:thrust turn]) + [along side] * sin([mem:thrust turn])) / max(0.01, [speed]))^2)), 0)"},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "acceleration", "set": 0.735},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "top speed", "set": 0.0921},
+   {"form": "memory", "tag": "set-up", "slot": "state", "name": "tyres", "set": 0.875}
   ],
-  "demo": {"on": "base-fzero-gx", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 60000]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "1000 km/h"}, "seconds": 20, "hands": {"steps": [{"hold": ["forward", "sprint", "left"], "for": 0.2}, {"hold": ["forward", "sprint", "right"], "for": 0.4}, {"hold": ["forward", "sprint", "left"], "for": 0.4}], "loop": 1}, "expect": [330, 700], "control": {"rule": 0, "set": {"set": 0}, "expect": [null, 285]}},
+  "demo": {"on": "base-fzero-gx", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 60000]}], "spawn": [0, 0.001, 0]}, "start": {"speed": "1000 km/h"}, "seconds": 20, "hands": {"steps": [{"hold": ["forward", "left"], "for": 0.1}, {"hold": ["forward", "sprint", "left"], "for": 0.1}, {"hold": ["forward", "sprint", "right"], "for": 0.4}, {"hold": ["forward", "sprint", "left"], "for": 0.4}], "loop": 2}, "expect": [330, 640], "control": {"rule": 0, "set": {"set": 0}, "expect": [null, 285]}},
   "rivals": [
    {"rule": 0, "set": {"set": 1}, "why": "Maybe any slide angle gives the full relief."},
    {"rule": 0, "set": {"set": "if([key:sprint], 0.4, 0)"}, "why": "Maybe it is the slide key and not the angle."}
@@ -925,7 +962,7 @@
   "badge": "source code",
   "exclusive": "base",
   "sources": ["https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc", "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartDynamics.cc"],
-  "plain": "A kart with one speed number along its nose and a top speed that can be raised. A raised top speed sinks back by 3 units each frame, or at once when you hit a wall.",
+  "plain": "A kart with one speed number along its nose and a top speed that can be raised. A raised top speed sinks back by 3 units each frame. A wall cuts your speed at once: to 40 % when you only scrape along it, to nothing when you drive straight into it.",
   "how": "W and S drive, A and D steer, Space drifts.",
   "note": "60 frames per second; 1 unit = a third of a metre per second. The way the limit falls and the hard limit of 120 are read in code. The ordinary top speed of 84, the engine and steering are chosen.",
   "units": {"wu": 0.3333333333},
@@ -941,8 +978,10 @@
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "drive", "limit": 28, "shareBelow": 1.4},
    {"form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 8, "baseBelow": 25},
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward"], "measure": "flat", "limit": 0, "baseAbove": 6},
-   {"form": "pull", "tag": "top speed", "slot": "force", "measure": "flat", "limit": "min([mem:limit], 120 wu)", "baseAbove": "none"},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30}
+   {"form": "pull", "tag": "top speed", "slot": "force", "measure": "flat", "limit": "min([mem:limit], 120 wu) * (1 - [mem:wall cut])", "baseAbove": "none"},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30},
+   {"form": "memory", "tag": "soft limit", "when": "wall", "name": "wall cut", "set": "1 - 0.4 * (1 - min(1, [impact speed] / max(0.01, [flat speed before])))"},
+   {"form": "memory", "tag": "soft limit", "slot": "before move", "name": "wall cut", "set": 0}
   ],
   "demo": {"on": null, "seconds": 5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [27, 28.1], "control": {"rule": 5, "set": {"shareBelow": 0}, "expect": [null, 0.5]}}
  },
@@ -955,17 +994,18 @@
   "cause": "repeated bonus",
   "sources": ["https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc", "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartBoost.cc", "https://www.mariowiki.com/Mini-Turbo"],
   "plain": "Drift through a curve, let go, and you get a short boost to 1.2 times your top speed. A longer drift charges a second level that lasts three times as long.",
-  "how": "Hold Space and steer for about a second (two seconds for the second level), then let go of Space.",
+  "how": "Hold Space and keep steering into the curve for about a second (two seconds for the second level), then let go of Space.",
   "why": "The boost does not add speed. It raises the limit for a while, and the limit sinks slowly afterwards, so the next boost starts from above.",
-  "note": "Charge 5 per frame with the stick well over, 2 otherwise; ready at 270 and again 300 later; engine 3 units per frame. The length depends on the kart, 30 frames are a guess.",
+  "note": "Charge 5 per frame while you steer into the drift, 2 otherwise; ready at 270 and again 300 later; engine 3 units per frame. The length depends on the kart, 30 frames are a guess.",
   "units": {"wu": 0.3333333333},
   "rate": 60,
   "rules": [
-   {"form": "memory", "tag": "charge", "slot": "state", "if": ["key:jump", "standing", "[steer] != 0"], "name": "charge", "add": "if(abs([steer]) > 0.4, 5, 2)"},
+   {"form": "memory", "tag": "charge", "slot": "state", "if": ["key:jump", "standing", "[mem:drift side] != 0"], "name": "charge", "add": "2 + if([steer] * [mem:drift side] > 0.4, 3, 0)"},
    {"form": "memory", "tag": "boost", "when": "release:jump", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + if([mem:charge] > 570, 1.5, if([mem:charge] > 270, 0.5, 0)))"},
    {"form": "memory", "tag": "charge", "when": "release:jump", "name": "charge", "set": 0},
    {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:boost until] > [time]"], "name": "limit", "set": "max([mem:limit], 1.2 * 84 wu)"},
-   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "1.2 * 84 wu", "baseBelow": "3 * 60 wu"}
+   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "1.2 * 84 wu", "baseBelow": "3 * 60 wu"},
+   {"form": "memory", "tag": "charge", "slot": "timers", "name": "drift side", "smallest": -1, "set": "if([key:jump], if([mem:drift side] = 0, [steer], [mem:drift side]), 0)"}
   ],
   "demo": {"on": "base-mkwii", "start": {"speed": 28}, "seconds": 1.6, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 1}, {"hold": ["forward"]}]}, "take": "most", "expect": [33, 33.7], "control": {"rule": 3, "set": {"set": 28}, "expect": [null, 28.1]}},
   "rivals": [
@@ -1009,13 +1049,14 @@
   "plain": "A trick boost gives 1.3 times your top speed. If you do one while a mushroom (1.4 times) is running, you get slower: the last boost in the list wins, not the strongest.",
   "how": "Do not drive over a zone tagged zipper while a mushroom runs.",
   "why": "The game walks through its list of boosts and each running one overwrites the one before.",
-  "note": "x1.3 with an engine of 6 units per frame. The time of 1 s is chosen.",
+  "note": "x1.3 with an engine of 6 units per frame. The limit sinks to it by 3 units per frame, so it takes 3 frames. The time of 1 s is chosen.",
   "units": {"wu": 0.3333333333},
   "rate": 60,
   "rules": [
    {"form": "memory", "tag": "boost", "when": "enter:zipper", "name": "zipper until", "largest": 10000000.0, "set": "[time] + 1"},
-   {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:zipper until] > [time]"], "name": "limit", "set": "1.3 * 84 wu"},
-   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:zipper until] > [time]"], "measure": "facing", "push": "facing", "limit": "1.3 * 84 wu", "baseBelow": "6 * 60 wu"}
+   {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:zipper until] > [time]"], "name": "limit", "set": "max(1.3 * 84 wu, [mem:limit before] - 3 wu)"},
+   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:zipper until] > [time]"], "measure": "facing", "push": "facing", "limit": "1.3 * 84 wu", "baseBelow": "6 * 60 wu"},
+   {"form": "memory", "tag": "boost", "slot": "timers", "name": "limit before", "set": "[mem:limit]"}
   ],
   "demo": {"on": "base-mkwii", "with": ["mkwii-mushroom"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [0, 1, -30], "size": [20, 2, 4], "zone": true, "tags": ["zipper"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 28}, "seconds": 1.2, "hands": {"steps": [{"hold": ["forward", "use"]}]}, "expect": [36, 36.6], "control": {"rule": 1, "set": {"set": "max([mem:limit], 1.3 * 84 wu)"}, "expect": [38.9, 39.3]}}
  },
@@ -1052,10 +1093,10 @@
   "family": "Vehicles",
   "badge": "source code",
   "exclusive": "base",
-  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://tasvideos.org/GameResources/DS/MarioKartDS"],
-  "plain": "A kart whose raised top speed sinks back by 4.9 % each frame. Steering costs 12 % of the top speed unless you drift, and grass halves it.",
+  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/ITCM/kart_gravity.c", "https://tasvideos.org/GameResources/DS/MarioKartDS"],
+  "plain": "A kart whose raised top speed sinks back by 4.9 % each frame. While you steer you cover 12 % less ground unless you drift, and grass halves the top speed within a quarter of a second.",
   "how": "W and S drive, A and D steer, Space drifts (steering is then free).",
-  "note": "The 4.9 % per frame is read in code, the 12 % is documented. The top speed of 28 m/s, the engine, steering and the half speed on grass are chosen.",
+  "note": "The 4.9 % per frame and the 12 % are read in code. The 12 % count only on the ground and above about half speed, and the kart does not forget its speed: straighten and all of it is back. The top speed of 28 m/s, the engine, steering and the half speed on grass are chosen.",
   "rate": 60,
   "controls": {"forward": 28, "faces": "steering", "turnRate": "clamp([along facing] / 4, -1, 1) * if([key:jump], 2.9, 1.9)"},
   "body": {"stores": "drive", "half": 0.6, "height": 1, "mass": 200, "look": "kart", "camera": "third person", "eye": 1.3},
@@ -1067,8 +1108,14 @@
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "drive", "limit": 28, "shareBelow": 1.4},
    {"form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 8, "baseBelow": 25},
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward"], "measure": "flat", "limit": 0, "baseAbove": 6},
-   {"form": "pull", "tag": "top speed", "slot": "force", "measure": "flat", "limit": "[mem:limit] * (1 - 0.12 * ([steer] != 0) * (1 - [key:jump])) * (1 - 0.5 * [on:grass] * (1 - [mem:grass proof]))", "baseAbove": "none"},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30}
+   {"form": "pull", "tag": "top speed", "slot": "force", "measure": "flat", "limit": "[mem:limit now]", "baseAbove": "none"},
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 30},
+   {"form": "memory", "tag": "surface", "slot": "state", "if": ["standing"], "name": "grass loss", "set": "if([on:grass] * (1 - [mem:grass proof]) > 0, [mem:grass loss] + 0.3 * (0.5 - [mem:grass loss]), 0)"},
+   {"form": "memory", "tag": "soft limit", "slot": "friction", "name": "limit now", "set": "max([mem:limit] * (1 - [mem:grass loss]), [mem:limit now] * 0.951)"},
+   {"form": "memory", "tag": "steering cost", "slot": "state", "name": "turn", "smallest": -1, "largest": 1, "set": "if([steer] != 0, [mem:turn] + 0.4 * [steer], 0.9 * [mem:turn])"},
+   {"form": "memory", "tag": "steering cost", "slot": "force", "name": "turn cost", "set": "if([air time] > 0, 0, if([key:jump], 0, if([along facing] > 13, 0.12 * abs([mem:turn]), 0)))"},
+   {"form": "kick", "tag": "steering cost", "slot": "before move", "axis": "motion", "keep": "1 - [mem:turn cost]"},
+   {"form": "kick", "tag": "steering cost", "slot": "after move", "axis": "motion", "keep": "1 / (1 - [mem:turn cost])"}
   ],
   "demo": {"on": null, "seconds": 5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [27, 28.1], "control": {"rule": 4, "set": {"shareBelow": 0}, "expect": [null, 0.5]}}
  },
@@ -1084,12 +1131,13 @@
   "plain": "A boost (E) lifts the top speed to 1.3 times at once. After it, the top speed does not drop back but sinks by 4.9 % each frame.",
   "how": "Press E, or drive over a zone tagged boost pad.",
   "why": "The game multiplies the raised limit by 0.951 per frame until it is back at the ordinary one. That takes about 6 frames.",
-  "note": "The boost lasts 90 frames, as with a mushroom; other boosts are shorter. It starts one frame after the key, because the game moves the karts first and reads the item key after that. Four frames after it 1.3 x 0.951^4 = 1.063 times the top speed is left.",
+  "note": "The boost lasts 90 frames, as with a mushroom, or 60 frames after a boost pad. It starts one frame after the key, because the game moves the karts first and reads the item key after that. Four frames after it 1.3 x 0.951^4 = 1.063 times the top speed is left.",
   "rate": 60,
   "rules": [
-   {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "slot": "end", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 1.5 + [dt])"},
+   {"form": "memory", "tag": "boost", "when": "press:use", "slot": "end", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 1.5 + [dt])"},
    {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:boost until] > [time]"], "name": "limit", "set": "28 * 1.3"},
-   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.3", "baseBelow": 60}
+   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.3", "baseBelow": 60},
+   {"form": "memory", "tag": "boost", "slot": "end", "if": ["in:boost pad"], "name": "boost until", "largest": 10000000.0, "set": "[time] + 1 + [dt]"}
   ],
   "demo": {"on": "base-mkds", "start": {"speed": 28}, "seconds": 1.584, "hands": {"steps": [{"hold": ["forward", "use"]}]}, "expect": [29.5, 30.1], "control": {"rule": 1, "set": {"set": 28}, "expect": [null, 28.1]}},
   "rivals": [
@@ -1106,20 +1154,20 @@
   "cause": "repeated bonus",
   "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/Main/Kart/kart_participant_record.c", "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://www.mariowiki.com/List_of_Mario_Kart_DS_glitches", "https://www.mariowiki.com/Mini-Turbo"],
   "plain": "Drift left, drift right, and rock the steering during each drift: away, toward, away, toward. Every drift then ends in a boost, even on a straight road.",
-  "how": "Hold Space and A, press D, A, D, A with at least a sixth of a second between them, let go of Space, then the other way round.",
+  "how": "Hold Space and A. After a quarter of a second press D, A, D, A with at least a sixth of a second between them, let go of Space, then the other way round.",
   "why": "The boost is charged by counted key presses and not by time. Fast hands charge the next boost before the last one is over.",
-  "note": "Four presses, at least 10 frames apart. How long the boost lasts differs per kart and was not found; 30 frames are a guess. Calculated gain over driving straight: 9 to 30 %.",
+  "note": "Four presses, at least 10 frames apart. The drift key first makes a hop of 14 frames, and presses count only after the landing; the hop itself is not shown here. How long the boost lasts differs per kart and was not found; 30 frames are a guess. Calculated gain over driving straight: 7 to 30 % for boosts of 10 to 51 frames.",
   "rate": 60,
   "rules": [
    {"form": "memory", "tag": "charge", "when": "press:jump", "name": "drift side", "smallest": -1, "set": "[steer]"},
    {"form": "memory", "tag": "charge", "when": "press:jump", "name": "rock", "set": 0},
-   {"form": "memory", "tag": "charge", "when": ["press:left", "press:right"], "if": ["key:jump", "standing", "[steer] * [mem:drift side] * (1 - 2 * ([mem:rock] - 2 * floor([mem:rock] / 2))) < 0"], "name": "rock", "add": 1, "cooldown": "10 / 60"},
+   {"form": "memory", "tag": "charge", "when": ["press:left", "press:right"], "if": ["key:jump", "standing", "[since:press:jump] > 14.5 / 60", "[steer] * [mem:drift side] * (1 - 2 * ([mem:rock] - 2 * floor([mem:rock] / 2))) < 0"], "name": "rock", "add": 1, "cooldown": "10 / 60"},
    {"form": "memory", "tag": "boost", "when": "release:jump", "if": ["[mem:rock] >= 4"], "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 0.5)", "then": ["x:mini-turbo"]},
    {"form": "memory", "tag": "boost", "when": "release:jump", "name": "rock", "set": 0},
    {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:boost until] > [time]"], "name": "limit", "set": "max([mem:limit], 28 * 1.3)"},
    {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.3", "baseBelow": 60}
   ],
-  "demo": {"on": "base-mkds", "start": {"speed": 28}, "seconds": 10, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.03333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.03333333333333333}], "loop": 0}, "read": "travelled", "expect": [312, 355], "control": {"rule": 2, "set": {"add": 0}, "expect": [null, 283]}},
+  "demo": {"on": "base-mkds", "start": {"speed": 28}, "seconds": 10, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 0.25}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.03333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.25}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.03333333333333333}], "loop": 0}, "read": "travelled", "expect": [301, 342.5], "control": {"rule": 2, "set": {"add": 0}, "expect": [null, 283]}},
   "rivals": [
    {"rule": 5, "set": {"set": 28}, "why": "Maybe the stronger engine makes the speed and not the raised limit."},
    {"rule": 2, "set": {"cooldown": 0}, "why": "Maybe the rhythm of 10 frames is part of the gain."}
@@ -1132,18 +1180,19 @@
   "family": "Vehicles",
   "badge": "source code",
   "cause": "skipped loss",
-  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://www.mariowiki.com/List_of_Mario_Kart_DS_glitches"],
-  "plain": "An item boost lets you cross grass at full speed until the boost ends. Mini-turbos keep that boost alive, so you can cut across grass for as long as you keep snaking.",
-  "how": "Start a drift, take a boost during it, then snake without a gap over the grass.",
-  "why": "All boosts share one clock. The item switches grass-proof on, and only the clock reaching zero switches it off. A mini-turbo winds the clock up again but never asks who started it.",
-  "note": "One of the research checks could not find the switch in the code again, so treat the cause as likely, not certain. Item boost 30 frames and mini-turbo 42 frames are guesses; the trick works only if they outlast a drift.",
+  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/ITCM/kart_ground_contact.c", "https://github.com/RonyxDumb/mkds-android/blob/757a34382532f30ce888e5c1e97649ba367874fa/decomp/src/Main/Kart/kart_drift.c", "https://www.mariowiki.com/List_of_Mario_Kart_DS_glitches"],
+  "plain": "A boost pad lets you cross grass at full speed until the boost ends. Mini-turbos keep that boost alive, so you can cut across grass for as long as you keep snaking.",
+  "how": "Drive over a zone tagged boost pad, then snake without a gap over the grass. A mushroom (E) does not work: it ends after 1.5 seconds, whatever you do.",
+  "why": "All boosts share one clock. The pad switches grass-proof on, and only the clock reaching zero switches it off. A mini-turbo winds the clock up again but never asks who started it. Only the mushroom has a second clock of its own.",
+  "note": "The switch, the 60 frames of the pad and the 90 frames of the mushroom are read in code. How long a mini-turbo lasts is not published. 52 frames is a guess: the trick works only if it outlasts a whole drift, about 48 frames, and players say it needs a kart with long mini-turbos.",
   "rate": 60,
   "rules": [
    {"form": "memory", "tag": "boost", "slot": "timers", "if": ["[mem:boost until] <= [time]"], "name": "grass proof", "set": 0},
    {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "slot": "end", "name": "grass proof", "set": 1},
-   {"form": "memory", "tag": "boost", "when": "x:mini-turbo", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 42 / 60)"}
+   {"form": "memory", "tag": "boost", "when": "x:mini-turbo", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 52 / 60)"},
+   {"form": "memory", "tag": "boost", "slot": "timers", "if": ["abs([since:press:use] - 1.5 - [dt]) < [dt] / 2"], "name": "grass proof", "set": 0}
   ],
-  "demo": {"on": "base-mkds", "with": ["mkds-boost", "mkds-snaking"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["grass"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 28}, "seconds": 5, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right", "use"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}], "loop": 6}, "read": "travelled", "expect": [130, 185], "control": {"rule": 1, "set": {"set": 0}, "expect": [null, 100]}},
+  "demo": {"on": "base-mkds", "with": ["mkds-boost", "mkds-snaking"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["grass"]}, {"at": [0, 1, -3], "size": [20, 2, 4], "zone": true, "tags": ["boost pad"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 28}, "seconds": 5, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 0.25}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.25}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.25}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}], "loop": 6}, "read": "travelled", "expect": [137.5, 195.5], "control": {"rule": 1, "set": {"set": 0}, "expect": [null, 100]}},
   "rivals": [
    {"rule": 0, "set": {"if": []}, "why": "Maybe being fast is enough to ignore the grass."},
    {"rule": 2, "set": {"set": "max([mem:boost until], [time] + 0.2)"}, "why": "Maybe any mini-turbo does, however short."}
@@ -1218,7 +1267,7 @@
   "plain": "Tap the gas in a quick rhythm and the engine is twice as strong for two seconds. The top speed stays the same, you just get there sooner.",
   "how": "After losing speed press W, let go, press, let go, press and hold. Each part must last 2 to 8 frames (0.03 to 0.13 s).",
   "why": "The game counts five on and off switches in the right rhythm and then multiplies the engine for 120 steps.",
-  "note": "x2 is Mario and Luigi; Yoshi, Toad, Peach and Bowser get x3, DK and Wario x1.5. Calculated from the code: Mario needs 191 steps instead of 312.",
+  "note": "x2 is Mario and Luigi; Yoshi, Toad, Peach and Bowser get x3, DK and Wario x1.5. Calculated from the code: Mario needs 173 steps instead of 303 in the 100cc class.",
   "rate": 60,
   "rules": [
    {"form": "memory", "tag": "taps", "when": ["press:forward", "release:forward"], "name": "taps", "largest": 5, "set": "if(abs(max([since:press:forward], [since:release:forward]) - 5 / 60) < 3.1 / 60, [mem:taps] + 1, 1)"},
@@ -1247,11 +1296,12 @@
   "note": "The three times are documented. How long each level takes to charge and the 1.2 times top speed are copied from Mario Kart Wii.",
   "rate": 60,
   "rules": [
-   {"form": "memory", "tag": "charge", "slot": "state", "if": ["key:jump", "standing", "[steer] != 0"], "name": "charge", "add": "if(abs([steer]) > 0.4, 5, 2)"},
+   {"form": "memory", "tag": "charge", "slot": "state", "if": ["key:jump", "standing", "[mem:drift side] != 0"], "name": "charge", "add": "2 + if([steer] * [mem:drift side] > 0.4, 3, 0)"},
    {"form": "memory", "tag": "boost", "when": "release:jump", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + if([mem:charge] > 870, 2.633, if([mem:charge] > 570, 1.674, if([mem:charge] > 270, 0.621, 0))))"},
    {"form": "memory", "tag": "charge", "when": "release:jump", "name": "charge", "set": 0},
    {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:boost until] > [time]"], "name": "limit", "set": "max([mem:limit], 28 * 1.2)"},
-   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.2", "baseBelow": 180}
+   {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.2", "baseBelow": 180},
+   {"form": "memory", "tag": "charge", "slot": "timers", "name": "drift side", "smallest": -1, "set": "if([key:jump], if([mem:drift side] = 0, [steer], [mem:drift side]), 0)"}
   ],
   "demo": {"on": "base-mkwii", "start": {"speed": 28}, "seconds": 5.5, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 3}, {"hold": ["forward"]}]}, "expect": [33, 33.7], "control": {"rule": 1, "set": {"set": "[time] + if([mem:charge] > 270, 0.621, 0)"}, "expect": [null, 28.1]}},
   "rivals": [
@@ -1325,23 +1375,23 @@
   "sources": ["https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp", "https://github.com/ZealanL/RocketSim/blob/main/src/RLConst.h"],
   "plain": "A light car under weak gravity that can jump. It never goes faster than 23 m/s, and it sticks to whatever its wheels touch.",
   "how": "W and S drive, A and D steer, Space jumps (hold it for more height). Add the rows for boost and flip.",
-  "note": "1 unit of the game is 1 cm. Gravity 6.5, jump 2.92 plus 14.6 m/s2 while held for up to 0.2 s, the sticky force, the weak engine in the air and the limit of 23 m/s are read in a rebuild of the game. How the engine fades toward 14.1 m/s, the grip and the brakes are simplified.",
+  "note": "1 unit of the game is 1 cm. Gravity 6.5, jump 2.92 plus 14.6 m/s2 while held for up to 0.2 s (62 % of it in the first 0.025 s, which even a tap gets), the sticky force, the engine that fades toward 14.1 m/s, the brakes, the weak engine in the air and the limit of 23 m/s are read in a rebuild of the game. The turning speed is worked out from its steering angle for tyres that do not slip; the grip is simplified.",
   "rate": 120,
-  "controls": {"forward": 14.1, "faces": "steering", "turnRate": "clamp([along facing] / 5, -1, 1) * curve([flat speed], 0, 3, 14, 2, 23, 1.2)"},
+  "controls": {"forward": 14.1, "faces": "steering", "turnRate": "if([along facing] < 0, -1, 1) * curve(abs([along facing]), 0, 0, 2, 1.13, 5, 1.94, 8, 2.27, 14, 2, 18, 1.76, 23, 1.7)"},
   "body": {"half": 0.6, "height": 0.6, "mass": 180, "look": "car", "camera": "third person", "eye": 1.1},
   "rules": [
    {"form": "ground", "tag": "ground", "probe": 0.08, "snapDown": 0.35, "liftOff": 1.5, "alongNormal": 1, "steepest": 0.5},
    {"form": "hit", "tag": "wall", "where": "wall", "bounce": 1, "stepUp": 0.1},
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
    {"form": "pull", "tag": "engine", "if": ["standing", "key:forward"], "measure": "facing", "push": "facing", "limit": 14.1, "baseBelow": "curve([along facing], 0, 16, 14, 1.6)"},
-   {"form": "pull", "tag": "brake", "if": ["standing", "key:back"], "measure": "-facing", "push": "-facing", "limit": 14.1, "baseBelow": "if([along facing] > 0, 35, 16)"},
+   {"form": "pull", "tag": "brake", "if": ["standing", "key:back", "[key:sprint] * [mem:boost] = 0"], "measure": "-facing", "push": "-facing", "limit": 14.1, "baseBelow": "if([along facing] > 0, 35, 16)"},
    {"form": "pull", "tag": "grip", "slot": "friction", "if": ["standing"], "measure": "side", "limit": 0, "shareAbove": 10, "shareBelow": 10},
-   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward"], "measure": "flat", "limit": 0, "baseAbove": 5.25},
+   {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "!key:forward", "!key:back", "[key:sprint] * [mem:boost] = 0"], "measure": "flat", "limit": 0, "baseAbove": 5.25},
    {"form": "kick", "tag": "jump", "when": "press:jump", "if": ["standing"], "slot": "jump", "axis": "up", "add": 2.9167, "then": ["jump"]},
-   {"form": "pull", "tag": "jump", "slot": "force", "if": ["key:jump", "[since:jump] < 0.2"], "measure": "up", "push": "up", "baseBelow": 14.583},
+   {"form": "pull", "tag": "jump", "slot": "force", "if": ["[since:jump] < 0.199", ["[since:jump] < 0.024", "[since:release:jump] > [since:jump]"]], "measure": "up", "push": "up", "baseBelow": "14.583 * if([since:jump] < 0.024, 0.62, 1)"},
    {"form": "pull", "tag": "sticky wheels", "slot": "force", "if": ["standing", "[since:jump] > 0.05"], "measure": "-normal", "push": "-normal", "baseBelow": "(0.5 + 1 - [slope]) * 6.5"},
    {"form": "pull", "tag": "speed cap", "slot": "after move", "measure": "speed", "limit": 23, "baseAbove": "none"},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 6.5},
+   {"form": "pull", "tag": "gravity", "slot": "before move", "measure": "down", "push": "down", "baseBelow": 6.5},
    {"form": "pull", "tag": "air engine", "if": ["!standing", ["key:forward", "key:back"]], "measure": "facing", "push": "facing", "baseBelow": "0.6667 * [throttle]"}
   ],
   "demo": {"on": null, "seconds": 5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [13.9, 14.15], "control": {"rule": 3, "set": {"baseBelow": 0}, "expect": [null, 0.5]}}
@@ -1357,12 +1407,13 @@
   "plain": "A rocket at the back. It empties a store of 100 in three seconds and does not care about the top speed of the engine.",
   "how": "Hold Shift. In the game you fill the store on pads; here it fills up by itself on the ground when you do not use it.",
   "why": "The engine stops pushing at 14.1 m/s. The rocket has no such limit, only the car as a whole has one at 23.",
-  "note": "9.92 m/s2 on the ground, 10.58 in the air, 33.3 of the store per second: read in a rebuild of the game. Filling up on the ground (20 per second) is a house rule.",
+  "note": "9.92 m/s2 on the ground, 10.58 in the air, 33.3 of the store per second, for at least 0.1 s: read in a rebuild of the game. While you boost the game holds the gas down for you, so W is not needed. Filling up on the ground (20 per second) is a house rule.",
   "rate": 120,
   "rules": [
    {"form": "memory", "tag": "boost store", "name": "boost", "largest": 100, "set": 100, "uses": 1},
-   {"form": "pull", "tag": "boost", "slot": "force", "if": ["key:sprint", "[mem:boost] > 0"], "measure": "facing", "push": "facing", "limit": "none", "baseBelow": "if([standing], 9.9167, 10.5833)"},
-   {"form": "memory", "tag": "boost store", "name": "boost", "largest": 100, "fill": "if([key:sprint], 0, if([standing], 20, 0))", "leak": "if([key:sprint], 33.3, 0)"}
+   {"form": "pull", "tag": "boost", "slot": "force", "if": [["key:sprint", "[since:press:sprint] < 0.096"], "[mem:boost] > 0"], "measure": "facing", "push": "facing", "limit": "none", "baseBelow": "if([standing], 9.9167, 10.5833)"},
+   {"form": "memory", "tag": "boost store", "name": "boost", "largest": 100, "fill": "if([key:sprint], 0, if([standing], 20, 0))", "leak": "if([key:sprint], 33.3, if([since:press:sprint] < 0.096, 33.3, 0))"},
+   {"form": "pull", "tag": "engine", "if": ["standing", "key:sprint", "!key:forward", "[mem:boost] > 0"], "measure": "facing", "push": "facing", "limit": 14.1, "baseBelow": "curve([along facing], 0, 16, 14, 1.6)"}
   ],
   "demo": {"on": "base-rocket-league", "seconds": 2.5, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [22.9, 23.05], "control": {"rule": 1, "set": {"limit": 14.1}, "expect": [13.9, 14.3]}},
   "rivals": [
@@ -1379,9 +1430,9 @@
   "cause": "uncapped push",
   "sources": ["https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp", "https://github.com/ZealanL/RocketSim/blob/main/src/RLConst.h"],
   "plain": "Jump, then press jump again with a direction: 5 m/s for free, at any speed below the total limit. It costs no boost.",
-  "how": "Space, then W and Space within 1.4 s. Without a direction you get a second jump.",
+  "how": "Space, then W and Space, at most 1.25 s after the push of the jump has ended. Without a direction you get a second jump.",
   "why": "The push is a fixed amount added to what you have. It is not compared with your speed.",
-  "note": "The spin of the car is left out. After 0.15 s the game brakes your rising and falling, x0.65 per tick; this is in the row. While the flip lasts (0.65 s) you cannot jump: in the game a landing ends it, which is the row 'Wavedash' here.",
+  "note": "The spin of the car is left out. A flip to the side or backwards gets more, see the row 'Diagonal flip'. After 0.15 s the game brakes your rising and falling, x0.65 per tick; this is in the row. While the flip lasts (0.65 s) you cannot jump: in the game a landing ends it, which is the row 'Wavedash' here.",
   "rate": 120,
   "rules": [
    {"form": "memory", "tag": "flip", "when": "jump", "name": "flip until", "largest": 10000000.0, "set": "[time] + 1.45"},
@@ -1389,7 +1440,8 @@
    {"form": "kick", "tag": "flip", "when": "press:jump", "if": ["!standing", "[mem:flip until] > [time]", "[keys held] = 0"], "axis": "up", "add": 2.9167, "then": ["x:second jump"]},
    {"form": "memory", "tag": "flip", "when": ["x:flip", "x:second jump"], "name": "flip until", "set": 0},
    {"form": "action", "tag": "flip", "when": "x:flip", "name": "flip", "longest": 0.65, "mutes": {"jump": 0}},
-   {"form": "kick", "tag": "flip", "slot": "after move", "if": ["action:flip", "[since:x:flip] >= 0.15", ["[since:x:flip] < 0.21", "falling"]], "axis": "up", "keep": 0.65}
+   {"form": "kick", "tag": "flip", "slot": "force", "if": ["action:flip", "[since:x:flip] + [dt] > 0.149", ["[since:x:flip] + [dt] < 0.21", "falling"]], "axis": "up", "keep": 0.65},
+   {"form": "memory", "tag": "flip", "when": "release:jump", "if": ["[since:jump] < 0.2"], "name": "flip until", "largest": 10000000.0, "set": "min([mem:flip until], [time] + max(0, 0.025 - [since:jump]) + 1.25)"}
   ],
   "demo": {"on": "base-rocket-league", "start": {"speed": 10}, "seconds": 0.5, "hands": {"steps": [{"hold": ["jump"], "for": 0.02}, {"for": 0.2}, {"hold": ["forward", "jump"], "for": 0.02}, {}]}, "expect": [14.8, 15.2], "control": {"rule": 1, "set": {"parts": [{"axis": "facing", "add": 0}]}, "expect": [null, 10.1]}},
   "rivals": [
@@ -1408,16 +1460,17 @@
   "plain": "Flips to the side and backwards push harder the faster you go: up to 1.9 times to the side and 2.7 times backwards. So a diagonal flip gives more speed in total than a straight one.",
   "how": "With the flip row: Space, then W, D and Space together.",
   "why": "The side part of the push is multiplied by 1 + 0.9 x speed / 23, the part against your way by 16/15 x (1 + 1.5 x speed / 23).",
-  "note": "At 22 m/s a diagonal flip gives 7.5 m/s in all and a straight one 5. The other half of the trick, turning the spin off so that the rocket keeps pointing forward, cannot be shown by a box that does not spin.",
+  "note": "The speed just before the flip counts; below 1 m/s any flip backwards gets the 16/15. At 22 m/s a diagonal flip gives 7.5 m/s in all and a straight one 5. The other half of the trick, turning the spin off so that the rocket keeps pointing forward, cannot be shown by a box that does not spin.",
   "needs": ["rl-flip"],
   "rate": 120,
   "rules": [
-   {"form": "kick", "tag": "flip", "when": "x:flip", "parts": [{"axis": "facing", "add": "5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer]))) * if([throttle] * [along facing] < 0, 16 / 15 * (1 + 1.5 * (abs([along facing] - 5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer])))) / 23)) - 1, 0)"}, {"axis": "side", "add": "5 * [steer] / max(1, sqrt(abs([throttle]) + abs([steer]))) * 0.9 * (abs([along facing] - 5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer])))) / 23)"}]}
+   {"form": "kick", "tag": "flip", "when": "x:flip", "parts": [{"axis": "facing", "add": "5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer]))) * if([throttle] * if(abs([mem:speed before]) < 1, 1, [mem:speed before]) < 0, 16 / 15 * (1 + 1.5 * abs([mem:speed before]) / 23) - 1, 0)"}, {"axis": "side", "add": "5 * [steer] / max(1, sqrt(abs([throttle]) + abs([steer]))) * 0.9 * abs([mem:speed before]) / 23"}]},
+   {"form": "memory", "tag": "flip", "slot": "timers", "name": "speed before", "smallest": -1000, "set": "[along facing]"}
   ],
   "demo": {"on": "base-rocket-league", "with": ["rl-flip"], "start": {"speed": 12}, "seconds": 0.4, "hands": {"steps": [{"hold": ["jump"], "for": 0.02}, {"for": 0.2}, {"hold": ["forward", "right", "jump"], "for": 0.005}, {}]}, "read": "along side", "expect": [4.9, 5.3], "control": {"rule": 0, "set": {"parts": [{"axis": "side", "add": 0}]}, "expect": [3.2, 3.6]}},
   "rivals": [
    {"rule": 0, "set": {"parts": [{"axis": "side", "add": "5 * [steer] / max(1, sqrt(abs([throttle]) + abs([steer]))) * 0.9"}]}, "why": "Maybe the bonus does not depend on your speed."},
-   {"rule": 0, "set": {"parts": [{"axis": "travel", "add": "5 * 0.9 * (abs([along facing] - 5 * [throttle] / max(1, sqrt(abs([throttle]) + abs([steer])))) / 23)"}]}, "why": "Maybe the bonus goes along your way and not to the side."}
+   {"rule": 0, "set": {"parts": [{"axis": "travel", "add": "5 * 0.9 * abs([mem:speed before]) / 23"}]}, "why": "Maybe the bonus goes along your way and not to the side."}
   ]
  },
  {
@@ -1453,11 +1506,12 @@
   "plain": "A flip with no direction. You are not pushed anywhere, but the game still brakes your fall as if you were flipping, so you hang in the air for half a second.",
   "how": "In the air hold A and D together and press Space.",
   "why": "In the game you roll one way and turn the other; the two cancel to nothing. The push is zero, the braking of the fall (x0.65 per tick) runs anyway.",
-  "note": "While it lasts you fall at about 0.1 m/s.",
+  "note": "While it lasts you fall at about 0.15 m/s. A stall uses up your flip, and after a jump it needs the same 1.25 s.",
   "rate": 120,
   "rules": [
-   {"form": "action", "tag": "stall", "when": "press:jump", "if": ["!standing", "key:left", "key:right"], "uses": 1, "refill": ["land"], "name": "stall", "longest": 0.65, "mutes": {"jump": 0}},
-   {"form": "kick", "tag": "stall", "slot": "after move", "if": ["action:stall", "[since:start:stall] >= 0.15", ["[since:start:stall] < 0.21", "falling"]], "axis": "up", "keep": 0.65}
+   {"form": "action", "tag": "stall", "when": "press:jump", "if": ["!standing", "key:left", "key:right", "[since:x:flip] > [air time]", "[since:x:second jump] > [air time]", ["[since:jump] > [air time] + 0.1", "[since:jump] < 1.25 + clamp([since:jump] - [since:release:jump], 0.025, 0.2)"]], "uses": 1, "refill": ["land"], "name": "stall", "longest": 0.65, "mutes": {"jump": 0}},
+   {"form": "kick", "tag": "stall", "slot": "force", "if": ["action:stall", "[since:start:stall] + [dt] > 0.149", ["[since:start:stall] + [dt] < 0.21", "falling"]], "axis": "up", "keep": 0.65},
+   {"form": "memory", "tag": "stall", "when": "start:stall", "name": "flip until", "set": 0}
   ],
   "demo": {"on": "base-rocket-league", "room": "air", "seconds": 0.9, "hands": {"steps": [{"for": 0.1}, {"hold": ["left", "right", "jump"]}]}, "read": "fallen", "expect": [0.25, 0.55], "control": {"rule": 1, "set": {"keep": 1}, "expect": [2.4, 2.9]}}
  },
@@ -1500,7 +1554,7 @@
   "rules": [
    {"form": "action", "tag": "wall drive", "if": ["!standing", "[since:wall] < 0.05", "key:forward"], "name": "wall drive", "mutes": {"gravity": 0, "air engine": 0}},
    {"form": "pull", "tag": "sticky wheels", "slot": "force", "if": ["action:wall drive"], "measure": "-wall", "push": "-wall", "baseBelow": "1.5 * 6.5"},
-   {"form": "pull", "tag": "engine", "if": ["action:wall drive"], "measure": "speed", "push": "view", "limit": 14.1, "baseBelow": 16},
+   {"form": "pull", "tag": "engine", "if": ["action:wall drive"], "measure": "speed", "push": "view", "limit": 14.1, "baseBelow": "curve([speed], 0, 16, 14, 1.6)"},
    {"form": "turn", "tag": "grip", "if": ["action:wall drive"], "toward": "view", "rate": 3, "vertical": true},
    {"form": "action", "tag": "wall drive", "if": ["action:wall drive", ["standing", "[since:wall] >= 0.05", "!key:forward"]], "name": "wall drive", "end": true}
   ],
@@ -1563,7 +1617,7 @@
   "plain": "Draw many lines just under each other. Slide into the stack from the side and you leave through the top at hundreds of km/h.",
   "how": "Fall or slide into a zone tagged lines. The slider for the number of lines decides how fast you leave.",
   "why": "Each line puts you back on its surface if you move into it, and in this game being moved is speed. Which way you move is looked up once per step. So after the first line has thrown you up, the next one still thinks you are falling and throws again.",
-  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game looks for lines only near you, six times per frame, so the throw ends after 10 or 11 lines, depending on where you come in; 11 is the limit here.",
+  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game looks for lines only near you, six times per frame, so the throw ends after 9 to 11 lines, depending on where you come in; 11 is the limit here.",
   "rate": 40,
   "rules": [
    {"form": "memory", "tag": "lines", "slot": "after move", "if": ["in:lines", "falling"], "cooldown": 1, "name": "lines left", "smallest": -1, "set": "min(8, 11) - 1", "then": ["x:line"]},
@@ -1585,20 +1639,20 @@
   "badge": "source code",
   "cause": "misdirected correction",
   "sources": ["https://github.com/OpenRCT2/OpenRCT2/blob/develop/src/openrct2/ride/VehicleGeometry.cpp", "https://forums.openrct2.org/topic/3431-perpetual-motion-coaster", "https://forums.openrct2.org/topic/6023-level-to-slope-pieces-cause-non-newtonian-speed-gain"],
-  "plain": "Go down a gentle curve and up a steep one. The gentle one pays about a quarter more than the steep one costs, so you go round for ever and get faster.",
-  "how": "Roll down slopes of about 25 degrees and up slopes of about 60.",
-  "why": "The pull of a slope is read from one table and the length of the way from another. Nobody made sure that the two fit together, so a metre of height is worth 4.7 on a 60 degree slope and about 5.7 on a gentle curve.",
-  "note": "The worth of a metre (4.21 upright, 4.6 to 4.75 at 60 degrees, 5.62 to 5.86 on large gentle curves) was calculated from the tables of the game, before friction. Gravity 20 is chosen. The row keeps speed in the kinks and holds the box on the road.",
+  "plain": "Go down through tight curves and up a straight steep hill. The curves pay about a fifth more than the hill costs, so you go round for ever and get faster.",
+  "how": "Roll down slopes of about 25 degrees that are tagged tight curve, and up straight slopes of about 60.",
+  "why": "The pull of a slope is read from one table and the length of the way from another. Nobody made sure that the two fit together, so a metre of height is worth about 4.75 on a straight 60 degree slope and about 5.7 on a tight 25 degree curve.",
+  "note": "The worth of a metre was calculated from the tables of the game, before friction: 4.21 upright, 4.75 on straight slopes of 60 degrees, 4.77 on straight slopes of 25, 5.62 to 5.86 on tight (three-tile) curves of 25. Large curves give only 4.9. So a straight gentle slope gains nothing, only the tight curve does. In the demo a straight slope with the tag stands in for the curve. Gravity 20 is chosen. The row keeps speed in the kinks and holds the box on the road.",
   "rate": 60,
   "replaces": {"gravity": 0, "top speed": 0, "friction": 0, "air drag": 0},
   "rules": [
-   {"form": "pull", "tag": "slope", "slot": "force", "if": ["standing"], "measure": "downhill", "push": "downhill", "baseBelow": "20 * sqrt(1 - [slope]^2) * curve([slope], 0, 1, 0.5, 1.11, 0.906, 1.363)"},
+   {"form": "pull", "tag": "slope", "slot": "force", "if": ["standing"], "measure": "downhill", "push": "downhill", "baseBelow": "20 * sqrt(1 - [slope]^2) * if([on:tight curve], curve([slope], 0, 1, 0.5, 1.1, 0.906, 1.363), curve([slope], 0, 1, 0.5, 1.13))"},
    {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 20},
    {"form": "turn", "tag": "road", "slot": "state", "if": ["standing"], "what": "velocity", "toward": "slope travel", "share": 1, "goalLength": 1, "vertical": true},
    {"form": "hit", "tag": "road", "where": "floor", "bounce": 1, "givenBack": 1, "stepUp": 0},
    {"form": "ground", "tag": "ground", "snapDown": 3, "liftOff": "none", "steepest": 0.2}
   ],
-  "demo": {"on": "base-kart", "room": {"pieces": [{"at": [0, 19.0, 10.0], "size": [60, 2, 20.0]}, {"at": [0, 9.0937, -21.0225], "size": [60, 2, 47.324], "pitch": -25.0}, {"at": [0, -1.0, -46.8901], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -53.9882], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -61.8598], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 9.0937, -86.9237], "size": [60, 2, 47.324], "pitch": -25.0}, {"at": [0, -1.0, -112.7914], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -119.8895], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -127.761], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 9.0937, -152.8249], "size": [60, 2, 47.324], "pitch": -25.0}, {"at": [0, -1.0, -178.6926], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -185.7907], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -193.6623], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 19.0, -3197.7037], "size": [60, 2, 6000.0]}], "spawn": [0, 20.01, 0]}, "start": {"speed": 10}, "seconds": 16, "hands": {"steps": [{}]}, "read": "speed", "expect": [24, 28.5], "control": {"rule": 0, "set": {"baseBelow": "20 * sqrt(1 - [slope]^2)"}, "expect": [null, 14]}},
+  "demo": {"on": "base-kart", "room": {"pieces": [{"at": [0, 19.0, 10.0], "size": [60, 2, 20.0]}, {"at": [0, 9.0937, -21.0225], "size": [60, 2, 47.324], "pitch": -25.0, "tags": ["tight curve"]}, {"at": [0, -1.0, -46.8901], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -53.9882], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -61.8598], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 9.0937, -86.9237], "size": [60, 2, 47.324], "pitch": -25.0, "tags": ["tight curve"]}, {"at": [0, -1.0, -112.7914], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -119.8895], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -127.761], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 9.0937, -152.8249], "size": [60, 2, 47.324], "pitch": -25.0, "tags": ["tight curve"]}, {"at": [0, -1.0, -178.6926], "size": [60, 2, 8.0]}, {"at": [0, 0.634, -185.7907], "size": [60, 2, 6.0], "pitch": 30.0}, {"at": [0, 11.0, -193.6623], "size": [60, 2, 19.6299], "pitch": 60.0}, {"at": [0, 19.0, -3197.7037], "size": [60, 2, 6000.0]}], "spawn": [0, 20.01, 0]}, "start": {"speed": 10}, "seconds": 16, "hands": {"steps": [{}]}, "read": "speed", "expect": [25.3, 29.8], "control": {"rule": 0, "set": {"baseBelow": "20 * sqrt(1 - [slope]^2)"}, "expect": [null, 14]}},
   "rivals": [
    {"rule": 0, "set": {"baseBelow": "20 * sqrt(1 - [slope]^2) * 1.363"}, "why": "Maybe gravity is just strong, up and down alike."},
    {"rule": 2, "set": {"goalLength": 0}, "why": "Maybe the kinks between the pieces give the speed."}
@@ -1856,22 +1910,22 @@
   "family": "Vehicles",
   "badge": "source code",
   "cause": "stale or coarse number",
-  "sources": ["https://github.com/Smibu/eol2/blob/master/src/elmaphys/Engine.cpp"],
+  "sources": ["https://github.com/Smibu/eol2/blob/master/src/elmaphys/Engine.cpp", "https://github.com/Smibu/eol2/blob/master/src/elmaphys/Engine.h"],
   "plain": "Lean left and right in the same instant and you keep spinning, faster with every double press.",
-  "how": "Press A and D together, again and again.",
+  "how": "Press A and D together, about once per second, or keep both held.",
   "why": "A lean turns you at once and is taken back a moment later, but never past the spin you had when you pressed. With both keys the two remembered values do not fit together: the first way back is cut off, the second is paid in full.",
-  "note": "Spin only, in the game's own units: a lean is 12, and 3 are lost on the way back. The rows were written from a description of the rule, no code was copied. The time of 0.1 s and the look of the tilt are chosen.",
+  "note": "Spin only, in the game's own units: a lean is 12, and on the way back 3 are lost if you then spin against that lean. The way back comes after 0.23 s, and the game takes the next lean only after 0.92 s. The rows were written from a description of the rule, no code was copied. The look of the tilt is chosen.",
   "rules": [
-   {"form": "memory", "tag": "volt", "when": "press:left", "name": "spin before left", "smallest": -1000000.0, "largest": 1000000.0, "set": "[mem:spin]"},
-   {"form": "memory", "tag": "volt", "when": "press:left", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "add": -12},
-   {"form": "memory", "tag": "volt", "when": "press:right", "name": "spin before right", "smallest": -1000000.0, "largest": 1000000.0, "set": "[mem:spin]"},
-   {"form": "memory", "tag": "volt", "when": "press:right", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "add": 12},
-   {"form": "memory", "tag": "volt", "slot": "timers", "when": "press:left", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.1, "set": "min([mem:spin] + 12, [mem:spin before left])"},
-   {"form": "memory", "tag": "volt", "slot": "timers", "when": "press:right", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.1, "set": "max([mem:spin] - 12, [mem:spin before right])"},
-   {"form": "memory", "tag": "volt", "slot": "timers", "when": ["press:left", "press:right"], "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.1, "cooldown": 0.01, "set": "if([mem:spin] > 0, max(0, [mem:spin] - 3), min(0, [mem:spin] + 3))"},
+   {"form": "memory", "tag": "volt", "slot": "timers", "if": ["key:left", "[since:x:lean right] > 0.916"], "cooldown": 0.916, "name": "spin before left", "smallest": -1000000.0, "largest": 1000000.0, "set": "[mem:spin]", "then": ["x:lean left"]},
+   {"form": "memory", "tag": "volt", "when": "x:lean left", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "add": -12},
+   {"form": "memory", "tag": "volt", "slot": "timers", "if": ["key:right", ["[since:x:lean left] > 0.916", "[since:x:lean left] = 0"]], "cooldown": 0.916, "name": "spin before right", "smallest": -1000000.0, "largest": 1000000.0, "set": "[mem:spin]", "then": ["x:lean right"]},
+   {"form": "memory", "tag": "volt", "when": "x:lean right", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "add": 12},
+   {"form": "memory", "tag": "volt", "slot": "timers", "when": "x:lean left", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.229, "set": "min([mem:spin] + 12, [mem:spin before left])"},
+   {"form": "memory", "tag": "volt", "slot": "timers", "when": "x:lean right", "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.229, "set": "max([mem:spin] - 12, [mem:spin before right])"},
+   {"form": "memory", "tag": "volt", "slot": "timers", "when": ["x:lean left", "x:lean right"], "name": "spin", "smallest": -1000000.0, "largest": 1000000.0, "delay": 0.229, "cooldown": 0.01, "set": "if([since:x:lean right] < 0.5, max([mem:spin], min(0, [mem:spin] + 3)), min([mem:spin], max(0, [mem:spin] - 3)))"},
    {"form": "spring", "tag": "volt", "slot": "force", "target": "tilt", "stiffness": 0.01, "damping": 20, "rest": "[mem:spin] * 500"}
   ],
-  "demo": {"on": "base", "seconds": 0.75, "hands": {"steps": [{"hold": ["left", "right"], "for": 0.05}, {"for": 0.2}], "loop": 0}, "read": "mem:spin", "expect": [-27.5, -26.5], "control": {"rule": 4, "set": {"set": "[mem:spin] + 12"}, "expect": [-1, 1]}},
+  "demo": {"on": "base", "seconds": 2.4, "hands": {"steps": [{"hold": ["left", "right"], "for": 0.05}, {"for": 0.9}], "loop": 0}, "read": "mem:spin", "expect": [-27.5, -26.5], "control": {"rule": 4, "set": {"set": "[mem:spin] + 12"}, "expect": [-1, 1]}},
   "rivals": [
    {"rule": 6, "set": {"set": "[mem:spin]"}, "why": "Maybe the small loss on the way back makes the difference."},
    {"rule": 1, "set": {"add": -24}, "why": "Maybe one of the two leans is stronger."}
@@ -1926,15 +1980,20 @@
   "family": "Vehicles",
   "badge": "source code",
   "sources": ["https://github.com/tim-tim707/SW_RACER_RE/blob/main/src/Swr/swrRace.c", "https://tasvideos.org/7026S"],
-  "plain": "Push the nose down on straights: the engine fills 40 % faster. A boost fills it almost three times as fast, and that part stays when the boost ends.",
-  "how": "Hold W and look down. Hold Shift to boost.",
+  "plain": "Push the nose down on straights: the engine fills up to 32 % faster. A boost fills it almost three times as fast, and that part stays when the boost ends.",
+  "how": "Hold W and look down. After one second of that, press Shift to boost until you let go of W.",
   "why": "Speed is not pushed directly. A hidden thrust fills up, and speed follows it as thrust / (4 + thrust). The nose adds to the gas that fills it.",
-  "note": "Fill 1.5 per second, 0.4 for the nose and 4.0 while boosting are read in code. Top speed 130 m/s and the 4 depend on the pod and are chosen here. In the game a low nose also costs turning.",
+  "note": "Read in code: the fill of 1.5 per second and 4 while boosting, the 32 % for the nose (0.4 x a stick that counts at most 0.8), up or down, the second of charging, and that the speed follows the thrust at once. While it runs, a boost also adds a speed of its own that fades afterwards. Top speed 130 m/s, the 4, that extra speed (75 m/s) and how fast the thrust runs down depend on the pod and are chosen here. In the game a low nose also costs turning, and a long boost overheats the engines.",
   "replaces": {"engine": 0, "friction": 0},
   "rules": [
-   {"form": "memory", "tag": "thrust", "name": "thrust", "largest": 100, "fill": "if([key:forward], if([key:sprint], 4, 1.5) * (1 + 0.4 * clamp(-[view pitch] / (45 deg), 0, 1)), 0)", "leak": "if([key:forward], 0, 3)"},
-   {"form": "pull", "tag": "engine", "measure": "facing", "push": "facing", "limit": "130 * [mem:thrust] / (4 + [mem:thrust])", "shareBelow": 8, "shareAbove": 8}
+   {"form": "memory", "tag": "thrust", "name": "thrust", "largest": 100, "fill": "[mem:gas] * if([mem:boosting] > 0, 4, 1.5)", "leakShare": "if([mem:gas] > 0, if([mem:thrust] * (1 - [mem:gas]) > [mem:gas], 0.42, 0), if([mem:thrust] < 0.2, 3.3, 0.42)) + if([key:back], 1.1, 0)"},
+   {"form": "pull", "tag": "engine", "measure": "facing", "push": "facing", "limit": "130 * [mem:thrust] / (4 + [mem:thrust]) + 75 * [mem:boost] / ([mem:boost] + 0.33)", "baseBelow": "none", "baseAbove": "none"},
+   {"form": "memory", "tag": "thrust", "slot": "timers", "name": "gas", "set": "if([key:forward], 1 + 0.32 * clamp(-[view pitch] / (45 deg), if([above ground] < 2.2, -1, 0), 1), 0)"},
+   {"form": "memory", "tag": "boost", "name": "charge", "largest": 1, "keep": "if([key:forward] * (1 - [mem:boosting]) > 0, if(-[view pitch] > 31.5 deg, 1, 0), 0)", "fill": 1},
+   {"form": "memory", "tag": "boost", "if": ["key:sprint", "[mem:charge] >= 1"], "name": "boosting", "set": 1},
+   {"form": "memory", "tag": "boost", "if": [["!key:forward", "key:back"]], "name": "boosting", "set": 0},
+   {"form": "memory", "tag": "boost", "name": "boost", "fill": "1.5 * [mem:boosting]", "leakShare": "6.7 * (1 - [mem:boosting])"}
   ],
-  "demo": {"on": "base-hover", "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "pitch": "-45 deg"}]}, "expect": [76, 80.5], "control": {"rule": 0, "set": {"fill": "if([key:forward], 1.5, 0)"}, "expect": [65, 70]}}
+  "demo": {"on": "base-hover", "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "pitch": "-45 deg"}]}, "expect": [75.4, 79.9], "control": {"rule": 0, "set": {"fill": "if([key:forward], 1.5, 0)"}, "expect": [66.3, 71.3]}}
  }
 ]

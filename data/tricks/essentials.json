@@ -7,19 +7,21 @@
   "demo": { "on": "base", "seconds": 4, "hands": { "steps": [{ "hold": ["jump", "forward"] }] }, "read": "mem:auto presses", "expect": [4, 8], "control": { "off": true, "expect": [0, 0] } }
  },
  {
-  "id": "air-strafe", "name": "Air strafing", "game": "Quake, Half-Life, Source", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "id": "air-strafe", "name": "Air strafing", "game": "Quake, Half-Life, Source", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/movevars_shared.cpp"],
   "plain": "In the air the game limits only your speed in the direction you press. Press sideways while turning and there is always room for more.",
   "how": "In the air let go of W, hold A or D, and turn the view smoothly to the same side.",
   "why": "The limit is compared with one component of your speed. Speed across it is never looked at, so the total grows.",
+  "note": "The push of 100 is a common server setting. The games as published use 10, so there you gain less in every step.",
   "replaces": { "air": 0, "air cap": 0 },
   "rules": [ { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "100 * [wish speed]", "verticalChanges": 0 } ],
   "demo": { "on": "base", "room": "air", "start": { "speed": "320 u/s" }, "seconds": 2, "hands": { "steps": [{ "hold": ["right"], "view": "travel", "for": 0.4 }, { "hold": ["left"], "view": "travel", "for": 0.4 }], "loop": 0 }, "expect": [11, 15], "control": { "rule": 0, "set": { "measure": "flat", "push": "keys" }, "expect": [7.5, 9] } }
  },
  {
-  "id": "bhop", "name": "Bunny hopping", "game": "Quake, Half-Life, Counter-Strike", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://adrianb.io/2015/02/14/bunnyhop.html"], "links": ["https://www.youtube.com/@SourceJump"],
+  "id": "bhop", "name": "Bunny hopping", "game": "QuakeWorld, Half-Life, Counter-Strike", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c", "https://adrianb.io/2015/02/14/bunnyhop.html"], "links": ["https://www.youtube.com/@SourceJump"],
   "plain": "Jump again in the same tick you land, before friction can slow you, and air strafe between the jumps. Speed adds up hop after hop.",
   "how": "Run, then keep Space held with Auto-hop on. In the air hold A or D and turn that way; switch sides every hop.",
   "why": "The jump is handled before friction, so a perfect hop never touches the brakes.",
+  "note": "The push of 100 is a common server setting; the games as published use 10. The very first Quake handles the jump after friction, so there every hop costs one step of braking.",
   "replaces": { "air": 0, "air cap": 0 },
   "rules": [
    { "form": "memory", "tag": "helper", "slot": "ground", "if": ["key:jump", "standing"], "name": "auto presses", "add": 1, "then": ["press:jump"] },
@@ -28,32 +30,35 @@
   "demo": { "on": "base", "start": { "speed": 7 }, "seconds": 8, "hands": { "steps": [{ "hold": ["jump", "right"], "view": "travel", "for": 0.68 }, { "hold": ["jump", "left"], "view": "travel", "for": 0.68 }], "loop": 0 }, "expect": [18, null], "control": { "rule": 0, "set": { "strength": 0, "then": [] }, "expect": [null, 7.5] } }
  },
  {
-  "id": "hop-cap", "name": "Hop speed cap", "game": "Half-Life 2 (2007)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
+  "id": "hop-cap", "name": "Hop speed cap", "game": "Half-Life 2 (2007)", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/shared/gamemovement.cpp"],
   "plain": "The repair against bunny hopping: when you jump, speed above the limit is taken away along your own travel.",
-  "rules": [ { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 104.5, if([key:sprint], 352, 209)) * 1 u/s", "baseAbove": "none", "push": { "of": "travel", "rotate": "0 deg" }, "verticalChanges": 0 } ],
+  "note": "The limit is 285 u/s, 352 with sprint and 209 crouched. This is the repair as it was meant. The published code takes the excess away along your view, which is what makes the back hop possible, and it does so only in single player. The small speed bonus of every jump is left out.",
+  "rules": [ { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 209, if([key:sprint], 352, 285)) * 1 u/s", "baseAbove": "none", "push": { "of": "travel", "rotate": "0 deg" }, "verticalChanges": 0 } ],
   "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "400 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump", "sprint"] }] }, "expect": [8.75, 8.85], "control": { "off": true, "expect": [9.9, 10.1] } }
  },
  {
-  "id": "back-hop", "name": "Back hop (accelerated back hop)", "game": "Half-Life 2, Portal", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Accelerated_Back_Hopping"], "links": ["https://youtu.be/W_njta_BJpE?t=448", "https://www.youtube.com/watch?v=YHK0Ox_iTWM", "https://www.youtube.com/watch?v=EMe4xRacYKY"],
+  "id": "back-hop", "name": "Back hop (accelerated back hop)", "game": "Half-Life 2, Portal", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/shared/gamemovement.cpp", "https://wiki.sourceruns.org/wiki/Accelerated_Back_Hopping"], "links": ["https://youtu.be/W_njta_BJpE?t=448", "https://www.youtube.com/watch?v=YHK0Ox_iTWM", "https://www.youtube.com/watch?v=EMe4xRacYKY"],
   "plain": "The hop cap takes your extra speed away along your view instead of your travel. Face backwards and the correction pushes you forward.",
   "how": "Get above the cap, turn round so that you fly backwards, and keep hopping without pressing any direction.",
   "why": "One slider separates it from the hop cap: the direction of the correction. Backwards, new speed = 2 x speed - limit.",
+  "note": "The limit is 285 u/s, 352 with sprint and 209 crouched. Single player only. The speed bonus for pressing W or S during a jump is left out; it is in \"Accelerated back hop, all stances\". No part of the speed can pass 3500 u/s.",
   "rules": [
-   { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 104.5, if([key:sprint], 352, 209)) * 1 u/s", "baseAbove": "none", "push": "facing", "verticalChanges": 0 },
-   { "form": "pull", "tag": "top speed", "slot": "end", "measure": "flat", "limit": "3500 u/s", "baseAbove": "none", "verticalChanges": 0 }
+   { "form": "pull", "tag": "hop cap", "when": "jump", "measure": "flat", "limit": "if([action:crouch], 209, if([key:sprint], 352, 285)) * 1 u/s", "baseAbove": "none", "push": "facing", "verticalChanges": 0 },
+   { "form": "clock", "tag": "top speed", "largestSpeed": "3500 u/s" }
   ],
-  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s" }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["jump"], "view": { "of": "travel", "rotate": "180 deg" } }] }, "take": "most", "expect": [62, 87.6], "control": { "rule": 0, "set": { "push": "travel" }, "expect": [null, 8.9] } }
+  "demo": { "on": "base-half-life-2", "with": ["auto-hop"], "start": { "speed": "352 u/s" }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["jump"], "view": { "of": "travel", "rotate": "180 deg" } }] }, "take": "most", "expect": [60, 61.5], "control": { "rule": 0, "set": { "push": "travel" }, "expect": [null, 8.9] } }
  },
  {
-  "id": "rocket-jump-tf2", "name": "Rocket jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp"],
+  "id": "rocket-jump-tf2", "name": "Rocket jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "source code", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp"],
   "plain": "Your own rocket pushes you away from where it explodes. The push is added to your speed, and nothing limits it.",
   "how": "Look down and a little behind you, jump, crouch and click at almost the same time. Crouched you are thrown half again as hard.",
   "why": "Damage becomes speed: 6 u/s per point in the air, 5 on the ground, 10 in water, times 1.49 for the smaller crouched body.",
+  "note": "The rocket leaves from the middle of your view, as with the launcher called The Original. The usual one shoots from 12 units further right. When you look straight down, its start here is up to 8 units off.",
   "rules": [ { "form": "memory", "tag": "weapon", "when": "tick", "if": ["key:fire"], "slot": "end", "name": "rockets", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] } ],
-  "things": { "rocket": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "121 u",
-    "rules": [ { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] } },
+  "things": { "rocket": { "speed": "1100 u/s", "aim": "view", "from": "(if([crouched], 45, 68) + if([crouched], 8, -3) * (cos([view pitch]) + sin([view pitch])^2 / max(cos([view pitch]), 0.26))) / if([crouched], 62, 82)", "prestep": "(23.5 - if([crouched], 8, -3) * sin([view pitch]) / max(cos([view pitch]), 0.26)) / 1100 - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "121 u",
+    "rules": [ { "form": "blast", "tag": "blast", "damage": 90, "reach": "121 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "walls": "block it", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] } },
   "cause": "uncapped push",
   "rivals": [ { "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }, { "rule": "rocket.0", "set": { "perPoint": "5 * if([crouched], 82 / 55, 1) * 1 u/s" }, "why": "Maybe it only works because the push is stronger in the air." } ],
-  "demo": { "on": "base-tf2", "seconds": 1.2, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["crouch"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump", "crouch", "fire"], "for": 0.06 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [10, 26], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [null, 3] } }
+  "demo": { "on": "base-tf2", "seconds": 1.2, "hands": { "steps": [{ "pitch": "-89 deg", "hold": ["crouch"], "for": 0.03 }, { "pitch": "-89 deg", "hold": ["jump", "crouch", "fire"], "for": 0.06 }, { "pitch": "-89 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [13.7, 15.1], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [null, 3] } }
  }
 ]

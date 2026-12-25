@@ -2,10 +2,10 @@
  {
   "id": "rocket-jump-quake", "name": "Rocket jump (Quake)", "game": "Quake", "family": "Rocket jumping", "badge": "source code",
   "sources": ["https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/weapons.qc", "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/combat.qc", "https://github.com/id-Software/Quake/blob/master/QW/progs/combat.qc"],
-  "plain": "The first rocket jump. Shoot the floor under you while you jump and the blast carries you four times as high as a jump.",
+  "plain": "The first rocket jump. Shoot the floor under you while you jump and the blast carries you almost six times as high as a jump.",
   "how": "Look straight down, press Space and click at the same moment.",
   "why": "A blast has 120 points, minus half a point per unit of distance. You take half of them yourself, and every point you take becomes 8 u/s away from the blast. Nothing limits the result.",
-  "note": "The height comes from this law and hand steps of 1/72 s: about 6.5 m, 0.3 m more or less for a click one tick earlier or later. The game looks for walls between you and the blast with one line; here three lines are tried.",
+  "note": "The height comes from this law and hand steps of 1/72 s: about 6.5 m, 0.3 m more or less for a click one tick earlier or later. The game looks for walls between you and the blast with up to five lines; here three lines are tried.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "first rockets", "add": 1, "cooldown": 0.8, "then": ["throw:first rocket"] }
   ],
@@ -26,7 +26,7 @@
   "plain": "Same blast as the rocket, but it waits 2.5 seconds. Let the grenade come to rest at your feet and jump just before it goes off.",
   "how": "Look almost straight up and click, so that the grenade falls back on you. Press Space 2.47 s after the click.",
   "why": "120 points minus half the distance, halved for yourself, times 8 u/s. The grenade is below your middle when it goes off, so all of that points up and is added to your jump.",
-  "note": "The grenade leaves with 600 u/s along your view and 200 u/s upwards from it, so a view 71.6 degrees up throws it straight up. The small random sideways part of the throw is left out. In Deathmatch Classic it also slows down along the floor.",
+  "note": "The grenade leaves with 600 u/s along your view and 200 u/s upwards from it, so a view 71.6 degrees up throws it straight up. The small random sideways part of the throw is left out. The game stops the grenade when it bounces up slower than 60 u/s; here it slides on. In Deathmatch Classic it also slows down along the floor.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "first grenades", "add": 1, "cooldown": 0.6, "then": ["throw:first grenade"] }
   ],
@@ -66,44 +66,44 @@
  {
   "id": "rocket-jump-quakeworld-tf", "name": "Rocket jump (QuakeWorld Team Fortress)", "game": "QuakeWorld Team Fortress", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-quake",
   "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip", "https://github.com/id-Software/Quake/blob/master/QW/progs/combat.qc"],
-  "plain": "The soldier's rocket is weaker than Quake's, but it hurts yourself more, and what hurts you pushes you. So the jump is higher.",
+  "plain": "The soldier's rocket is weaker than Quake's, but it hurts yourself more, and what hurts you pushes you. So the jump is about as high.",
   "how": "Look straight down, press Space and click at the same moment.",
-  "why": "92 points minus half the distance. You take three quarters of them instead of half, which makes 6 u/s per point instead of 4. Armour does not weaken the push.",
-  "note": "Where the rocket starts, its speed of 1000 u/s and the 0.8 s between shots are taken over from Quake.",
+  "why": "92 points minus half the distance. You take three quarters of them instead of half, and every hit by a player counts nine tenths: 5.4 u/s per point instead of 4. Ordinary armour does not weaken the push, blast-proof armour halves it.",
+  "note": "The rocket flies at 900 u/s, a little slower than in Quake. After four rockets you must reload for 5 s; that is left out.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "soldier rockets", "add": 1, "cooldown": 0.8, "then": ["throw:soldier rocket"] }
   ],
   "things": {
-   "soldier rocket": { "speed": "1000 u/s", "aim": "view", "from": 0.7143, "prestep": "8 u / 1000 u/s", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "132 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": "max(0, 92 - 0.5 * [blast distance] / 1 u)", "reach": "132 u", "measuredTo": "centre", "walls": "block it", "aimOffset": "-4 u", "perPoint": "0.75 * 8 u/s" } ] }
+   "soldier rocket": { "speed": "900 u/s", "aim": "view", "from": 0.7143, "prestep": "8 u / 900 u/s", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "132 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "max(0, 92 - 0.5 * [blast distance] / 1 u)", "reach": "132 u", "measuredTo": "centre", "walls": "block it", "aimOffset": "-4 u", "perPoint": "0.9 * 0.75 * 8 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
    { "rule": 0, "set": { "cooldown": 1.6 }, "why": "Maybe it is how fast the launcher shoots." },
    { "rule": "soldier rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
   ],
-  "demo": { "on": "base-quake", "seconds": 2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump", "fire"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [6.85, 7.65], "control": { "rule": "soldier rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.2] } }
+  "demo": { "on": "base-quake", "seconds": 2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump", "fire"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [5.95, 6.75], "control": { "rule": "soldier rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.2] } }
  },
  {
   "id": "rocket-jump-fortress-forever", "name": "Rocket jump (Fortress Forever)", "game": "Fortress Forever", "family": "Rocket jumping", "badge": "source code", "variantOf": "rocket-jump-quake",
-  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp", "https://github.com/fortressforever/fortressforever-scripts/blob/HEAD/scripts/ff_weapon_rpg.txt"],
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp", "https://github.com/fortressforever/fortressforever-scripts/blob/HEAD/scripts/ff_weapon_rpg.txt", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/weapons/ff_weapon_rpg.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/basegrenade_shared.cpp"],
   "plain": "A rocket jump that cannot fail badly: however poorly you hit, the push is never under 450 u/s.",
   "how": "Look straight down, press Space and click at the same moment.",
   "why": "102 points minus half the distance to your body, two thirds of them for yourself, times 8 u/s. That is 544 u/s at best, and the game raises everything under 450 to 450.",
-  "note": "Where the rocket starts is not in the files read: here at your eyes, so the exact height is a little uncertain. The Heavy gets only 15 percent of the push.",
+  "note": "The rocket starts 23 u above the middle of your body, 5 u when you duck; the game also starts it 8 u further right. The game counts from a point 32 u above the floor you hit, so the blast is still close when you have left the ground. It aims the push at a random height 14 to 31 u above your middle; here it is always 22.4 u. The Heavy gets only 15 percent of the push.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "forever rockets", "add": 1, "cooldown": 0.7, "then": ["throw:forever rocket"] }
   ],
   "things": {
-   "forever rocket": { "speed": "1000 u/s", "aim": "view", "from": 0.889, "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "102 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": "max(0, 102 - 0.5 * [blast distance] / 1 u)", "reach": "102 u", "measuredTo": "your surface", "walls": "block it", "perPoint": "0.66666 * 8 u/s", "smallest": "450 u/s" } ] }
+   "forever rocket": { "speed": "1000 u/s", "aim": "view", "from": "if([crouched], 23 / 36, 59 / 72)", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "100 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "max(0, 102 - 0.5 * [blast distance] / 1 u)", "reach": "100 u", "measuredTo": "your surface", "walls": "block it", "lift": "32 u", "aimedFrom": "where it hit", "aimOffset": "if([crouched], 9.6, 22.4) * 1 u", "perPoint": "0.66666 * 8 u/s", "smallest": "450 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
    { "rule": 0, "set": { "cooldown": 1.4 }, "why": "Maybe it is how fast the launcher shoots." },
    { "rule": "forever rocket.0", "set": { "smallest": 0 }, "why": "Maybe it is the smallest push of 450." }
   ],
-  "demo": { "on": "base-fortress-forever", "seconds": 2.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump", "fire"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [7.5, 8.7], "control": { "rule": "forever rocket.0", "set": { "after": 0 }, "expect": [null, 1.2] } }
+  "demo": { "on": "base-fortress-forever", "seconds": 2.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["jump", "fire"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [8.6, 9.8], "control": { "rule": "forever rocket.0", "set": { "after": 0 }, "expect": [null, 1.2] } }
  },
  {
   "id": "double-jump-fortress-forever", "name": "Double jump (Fortress Forever)", "game": "Fortress Forever", "family": "Concussion", "badge": "source code",
@@ -146,14 +146,14 @@
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/crossbow.cpp", "https://github.com/Matherunner/hldoc/blob/master/source/weapons.rst", "https://github.com/Matherunner/hldoc/blob/master/source/explosions.rst"],
   "plain": "In multiplayer the bolt of the crossbow explodes a tenth of a second after it hits. Shoot the floor, jump and duck over it.",
   "how": "Look straight down and click. Press Space right after it and hold C.",
-  "why": "40 points at the centre and 0 at 128 u. Each point pushes a ducked body with 10 u/s, so at most 400 u/s are added to your jump, and you can shoot again after 0.75 s.",
-  "note": "Only the shot without zoom does this. The fuse is worked out for shots at level floor; at walls it may go off a little too early or too late. No guide was found that uses it, the height is arithmetic.",
+  "why": "40 points at the centre and 0 at 128 u, rounded down to whole points. Each point pushes a ducked body with 10 u/s, so at most 400 u/s are added to your jump, and you can shoot again after 0.75 s.",
+  "note": "Only the shot without zoom does this. The fuse is worked out for shots at level floor; at walls it may go off a little too early or too late. Armour would weaken the push; here you wear none. No guide was found that uses it, the height is arithmetic.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "bolts", "add": 1, "cooldown": 0.75, "then": ["throw:bolt"] }
   ],
   "things": {
-   "bolt": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 0.778, 0.861)", "look": "sticky", "size": "0.2 u", "sticks": true, "fuse": "0.1 + div([above ground] + if([crouched], 28, 62) * 1 u, 2000 u/s * max(0.1, -sin([view pitch])), 0)", "goesOff": ["fuse"], "reach": "128 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 40, "falloff": [[0, 1], [1, 0]], "reach": "128 u", "measuredTo": "your surface", "lift": "12 u", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "bolt": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], (30 - 2 * cos([view pitch])) / 36, (64 - 2 * cos([view pitch])) / 72)", "look": "sticky", "size": "0.2 u", "sticks": true, "fuse": "0.1 + div([above ground] + (if([crouched], 30, 64) - 2 * cos([view pitch])) * 1 u, 2000 u/s * max(0.1, -sin([view pitch])), 0)", "goesOff": ["fuse"], "reach": "128 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 40 - 40 * [blast distance] / 128 u))", "reach": "128 u", "measuredTo": "your surface", "lift": "13 u", "aimOffset": "11 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -170,7 +170,7 @@
   "why": "The game thinks you are pulling a crate and cuts your speed to 30 percent in every step. After four steps less than one percent is left.",
   "note": "Not a way to get faster: runners use it to stop on a small spot. It works only on the ground. The newest published version of the game changed it: there the key only lowers your top speed to a third.",
   "rules": [
-   { "form": "kick", "tag": "use brake", "slot": "jump", "if": ["standing", "key:use"], "parts": [{ "axis": "travel", "keep": 0.3 }] }
+   { "form": "kick", "tag": "use brake", "slot": "ground", "if": ["standing", "key:use"], "parts": [{ "axis": "travel", "keep": 0.3 }] }
   ],
   "demo": { "on": "base-half-life", "start": { "speed": "800 u/s" }, "seconds": 0.1, "hands": { "steps": [{ "hold": ["use"] }] }, "read": "flat speed", "expect": [null, 0.05], "control": { "off": true, "expect": [12, 20] } }
  },
@@ -179,28 +179,28 @@
   "sources": ["https://raw.githubusercontent.com/ioquake/ioq3/main/code/game/bg_pmove.c", "https://raw.githubusercontent.com/momentum-mod/blog/main/content/posts/changelog/0.10.5/index.md"],
   "plain": "A power-up that lets you swim through the air: you go where you look, up and down included, and gravity is off.",
   "how": "Hold W and look where you want to go. Space goes up, C goes down.",
-  "why": "In flight the game pushes you along your view up to 320 u/s and brakes your whole speed with a friction of 3. The push is stronger than the friction, so you reach the full 320.",
-  "note": "A way to travel, not a speed trick: speed from before is braked away. In Defrag maps it is a pickup; how long it lasts there is not published, so here it lasts as long as the block is on.",
+  "why": "In flight the game pushes you along your view up to 320 u/s and brakes your whole speed with a friction of 3. The push is stronger than the friction, so you reach the full 320. Space and C push straight up and down on top of W: look 45 degrees up and hold W and Space, and it is 418.",
+  "note": "A way to travel, not a speed trick: speed from before is braked away. Along the floor the friction of walking is added and you reach only about 285. In Defrag maps it is a pickup; how long it lasts there is not published, so here it lasts as long as the block is on.",
   "rules": [
-   { "form": "action", "tag": "flight", "if": ["!action:flight"], "name": "flight", "beside": true, "mutes": { "gravity": 0, "air": 0, "walk": 0, "friction": 0, "jump": 0 } },
+   { "form": "action", "tag": "flight", "if": ["!action:flight"], "name": "flight", "beside": true, "mutes": { "gravity": 0, "air": 0, "walk": 0, "jump": 0 } },
    { "form": "pull", "tag": "flight brake", "slot": "friction", "measure": "speed", "limit": 0, "shareAbove": 3 },
-   { "form": "pull", "tag": "flight push", "slot": "accelerate", "if": [["key:forward", "key:back", "key:left", "key:right", "key:jump", "key:crouch"]], "measure": { "blend": [["view", "[throttle]"], ["side", "[steer]"], ["up", "[key:jump] - [key:crouch]"]] }, "limit": "320 u/s", "baseBelow": "8 * 320 u/s2" }
+   { "form": "pull", "tag": "flight push", "slot": "accelerate", "if": [["key:forward", "key:back", "key:left", "key:right", "key:jump", "key:crouch"]], "measure": { "blend": [["view", "[throttle]"], ["side", "[steer]"], ["up", "[key:jump] - [key:crouch]"]] }, "limit": "320 u/s * sqrt(1 + 2 * [throttle] * ([key:jump] - [key:crouch]) * sin([view pitch]) / max(1, abs([throttle]) + abs([steer]) + abs([key:jump] - [key:crouch])))", "baseBelow": "8 * 320 u/s2 * sqrt(1 + 2 * [throttle] * ([key:jump] - [key:crouch]) * sin([view pitch]) / max(1, abs([throttle]) + abs([steer]) + abs([key:jump] - [key:crouch])))" }
   ],
   "demo": { "on": "base-quake-3", "seconds": 3, "hands": { "steps": [{ "pitch": "45 deg", "hold": ["forward"] }] }, "read": "height", "take": "most", "expect": [14.9, 17], "control": { "off": true, "expect": [null, 0.1] } }
  },
  {
   "id": "cow-mangler-charged-tf2", "name": "Charged Cow Mangler jump", "game": "Team Fortress 2", "family": "Rocket jumping", "badge": "documented", "variantOf": "rocket-jump-tf2",
-  "sources": ["https://github.com/chrb22/abounce", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp"],
+  "sources": ["https://github.com/chrb22/abounce", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_projectile_energy_ball.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_particle_cannon.cpp"],
   "plain": "The only launcher whose own blast reaches further: 161 instead of 121 units. It still throws you when you are high above the floor.",
   "how": "Look down and press the right mouse button when you are about 3 m above the ground.",
   "why": "The damage falls to half over the whole reach. A longer reach means both that you are hit from further away and that the push at a given distance is stronger.",
-  "note": "The reach is the number that a community calculator uses, 1.33 times 121. That the charged shot counts with the ordinary 90 points for yourself, and flies as fast as a rocket, is assumed. Charging the shot is left out.",
+  "note": "The reach of 1.33 times 121, the speed of a rocket and that you take only the ordinary damage are read in code. That this is 90 points comes from a community calculator. The game shoots from 8 units further left. Charging the shot is left out.",
   "rules": [
    { "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:alt"], "name": "charged shots", "add": 1, "cooldown": 0.8, "then": ["throw:charged shot"] }
   ],
   "things": {
-   "charged shot": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], 0.855, 0.79)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "160.93 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 90, "reach": "160.93 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
+   "charged shot": { "speed": "1100 u/s", "aim": "view", "from": "if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)", "prestep": "23.5 u / 1100 u/s - [dt]", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "160.93 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": 90, "reach": "160.93 u", "falloff": [[0, 1], [1, 0.5]], "measuredTo": "nearest of feet and centre", "reachTo": "your surface", "walls": "block it", "aimOffset": "10 u", "lift": "0.9 u", "perPoint": "if([standing], 5, if([in:water], 10, 6)) * if([crouched], 82 / 55, 1) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -211,14 +211,14 @@
  },
  {
   "id": "triple-jump-mario-64", "name": "Triple jump", "game": "Super Mario 64", "family": "3D platformer", "badge": "source code",
-  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c"],
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_airborne.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c"],
   "plain": "Three jumps in a row, each right after landing. The second is higher, the third almost twice as high as the first.",
   "how": "Run and press Space again each time you touch the ground.",
-  "why": "The game counts jumps that follow within five ticks of landing. The first two give 42 and 52 plus a quarter of your speed. The third always gives 69, but only if you are faster than 20.",
+  "why": "The game counts jumps that follow within four ticks of landing. The first two give 42 and 52 plus a quarter of your speed. The third always gives 69, but only if you are faster than 20.",
   "note": "An ordinary move of the game, no glitch. Each jump costs a fifth of your speed.",
   "units": { "w": 0.01, "t": 0.0333333333333 }, "rate": 30,
   "rules": [
-   { "form": "memory", "tag": "jump count", "when": "jump", "name": "jumps in a row", "set": "if([since:land] < 5.5 t, if([mem:jumps in a row] = 1, 2, if([mem:jumps in a row] = 2, if([drive] > 0.8 * 20 w/t, 3, 1), 1)), 1)" },
+   { "form": "memory", "tag": "jump count", "when": "jump", "name": "jumps in a row", "set": "if([since:land] < 4.5 t, if([mem:jumps in a row] = 1, 2, if([mem:jumps in a row] = 2, if([drive] > 0.8 * 20 w/t, 3, 1), 1)), 1)" },
    { "form": "kick", "tag": "second jump", "when": "jump", "if": ["[mem:jumps in a row] = 2"], "axis": "up", "add": "10 w/t" },
    { "form": "kick", "tag": "third jump", "when": "jump", "if": ["[mem:jumps in a row] = 3"], "axis": "up", "keep": 0, "add": "69 w/t" }
   ],
@@ -241,7 +241,7 @@
  },
  {
   "id": "shell-ride-mario-64", "name": "Backwards on a shell", "game": "Super Mario 64", "family": "3D platformer", "badge": "source code",
-  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c"],
+  "sources": ["https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c", "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c"],
   "plain": "On a turtle shell you never fall into a slide, however steep the slope. Look up the slope and roll down backwards, and nothing limits your speed.",
   "how": "Stand on a steep slippery slope, look up it and hold W. Roll backwards as long as the slope lasts.",
   "why": "The shell limits your speed to 64 forwards. Nobody wrote a limit for backwards. The slope pulls along your nose with 2.7 times its sine, more than the 1.1 per tick that the stick gives back.",
@@ -252,7 +252,7 @@
   "rules": [
    { "form": "pull", "tag": "shell drive", "if": ["standing"], "measure": "drive", "limit": "if([keys held] > 0, 64, 24) * 1 w/t", "baseBelow": "if([drive] <= 0, 1.1 w/t/t, 1.1 w/t/t - [drive] / 58 t)", "baseAbove": "if([slope] >= 0.95, 1 w/t/t, 0)" },
    { "form": "kick", "tag": "shell limit", "slot": "accelerate", "if": ["standing"], "axis": "facing", "ceiling": "64 w/t" },
-   { "form": "pull", "tag": "shell slope", "if": ["standing", "[slope] < 0.9659"], "measure": "drive", "push": { "of": "downhill", "flat": true }, "baseBelow": "if([on:ice], 5.3, if([on:slippery], 2.7, 1.7)) * sqrt(1 - [slope]^2) * 1 w/t/t" },
+   { "form": "pull", "tag": "shell slope", "if": ["standing", "[slope] <= if([on:ice], 0.9962, if([on:slippery], 0.9848, 0.9659))"], "measure": "drive", "baseBelow": "sign([drive] * [along downhill]) * if([on:ice], 5.3, if([on:slippery], 2.7, 1.7)) * sqrt(1 - [slope]^2) * 1 w/t/t" },
    { "form": "ground", "tag": "shell grip", "slot": "landing", "steepest": 0.2 }
   ],
   "cause": "one-way limit",
@@ -264,14 +264,14 @@
  },
  {
   "id": "crouch-jump-odyssey", "name": "Crouch jump with a backflip", "game": "Super Mario Odyssey", "family": "3D platformer", "badge": "source code",
-  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp"],
+  "sources": ["https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerConst.cpp", "https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerStateSquat.cpp"],
   "plain": "Stand still, crouch and jump: Mario flips backwards and much higher than in a normal jump.",
   "how": "Stand still, hold C and press Space.",
   "why": "It starts at 32 instead of 17 to 19.5, and gravity is only 1 instead of 1.5.",
-  "note": "Code defaults, which the data of the game may override. Up to which speed you still get this jump instead of the long jump is a guess (1 unit per tick).",
+  "note": "Code defaults, which the data of the game may override. Faster than 3.5 units per tick you get the long jump instead.",
   "units": { "w": 0.01, "t": 0.0166666666667 },
   "rules": [
-   { "form": "kick", "tag": "crouch jump", "when": "jump", "if": ["key:crouch", "[flat speed] < 1 w/t"], "parts": [{ "axis": "facing", "keep": 0, "add": "-5 w/t" }, { "axis": "up", "keep": 0, "add": "32 w/t" }], "then": ["x:crouch jump"] },
+   { "form": "kick", "tag": "crouch jump", "when": "jump", "if": ["key:crouch", "[flat speed] <= 3.5 w/t"], "parts": [{ "axis": "facing", "keep": 0, "add": "-5 w/t" }, { "axis": "up", "keep": 0, "add": "32 w/t" }], "then": ["x:crouch jump"] },
    { "form": "action", "tag": "crouch jump", "when": "x:crouch jump", "name": "crouch jump", "priority": 2, "mutes": { "gravity": 0, "air": 0 } },
    { "form": "pull", "tag": "crouch jump", "if": ["action:crouch jump", "keys pressed"], "measure": "keys", "limit": "9 w/t", "baseBelow": "0.2 w/t/t", "verticalChanges": 0 },
    { "form": "pull", "tag": "crouch jump", "slot": ["before move", "after move"], "strength": 0.5, "if": ["action:crouch jump"], "measure": "down", "push": "down", "limit": "35 w/t", "baseBelow": "1 w/t/t" },
@@ -437,15 +437,16 @@
   "plain": "On a bike you can lift the front wheel. For up to three seconds the top speed is 15% higher, but you can hardly steer.",
   "how": "Drive straight and press Shift. A drift (Space) or a wall ends it.",
   "why": "The wheelie raises the limit, not the speed. The engine then pulls you up to the new limit.",
-  "note": "15%, 180 frames, the wait of 20 frames, the steering at a fifth and the least speed of 30% are read in code. The pull of the engine is the one of our kart.",
+  "note": "15%, 180 frames, 20 frames from one start to the next, the steering at a fifth, and that it ends after 15 frames if you are slower than 30% of the top speed: all read in code. The pull of the engine is the one of our kart.",
   "units": { "wu": 0.3333333333 },
   "rate": 60,
   "controls": { "turnRate": "clamp([along facing] / 4, -1, 1) * if([key:jump], 2.9, 1.9) * if([action:bike wheelie], 0.2, 1)" },
   "rules": [
-   { "form": "action", "tag": "wheelie", "when": "press:sprint", "if": ["standing", "[drive] > 0.3 * 84 wu", "!key:jump", "[since:end:bike wheelie] > 20 / 60"], "name": "bike wheelie", "longest": 3, "mutes": { "engine": 0 } },
+   { "form": "action", "tag": "wheelie", "when": "press:sprint", "if": ["standing", "!key:jump", "[since:start:bike wheelie] >= 20 / 60"], "name": "bike wheelie", "longest": 3, "mutes": { "engine": 0 } },
    { "form": "action", "tag": "wheelie", "when": ["press:jump", "wall"], "name": "bike wheelie", "end": true },
    { "form": "memory", "tag": "wheelie", "slot": "state", "if": ["action:bike wheelie"], "name": "limit", "set": "max([mem:limit], 1.15 * 84 wu)" },
-   { "form": "pull", "tag": "wheelie", "if": ["action:bike wheelie", "standing", "key:forward"], "measure": "drive", "limit": "1.15 * 84 wu", "shareBelow": 1.4 }
+   { "form": "pull", "tag": "wheelie", "if": ["action:bike wheelie", "standing", "key:forward"], "measure": "drive", "limit": "1.15 * 84 wu", "shareBelow": 1.4 },
+   { "form": "action", "tag": "wheelie", "if": ["action:bike wheelie", "[since:start:bike wheelie] >= 15 / 60", "[drive] < 0.3 * 84 wu"], "name": "bike wheelie", "end": true }
   ],
   "demo": { "on": "base-mkwii", "start": { "speed": 28 }, "seconds": 2.95, "hands": { "steps": [{ "hold": ["forward"], "for": 0.05 }, { "hold": ["forward", "sprint"] }] }, "expect": [32, 32.3], "control": { "rule": 2, "set": { "set": "84 wu" }, "expect": [27, 28.1] } }
  },
@@ -526,18 +527,18 @@
   "family": "Modern first person",
   "badge": "source code",
   "cause": "skipped loss",
-  "sources": ["https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/gameshared/gs_pmove.c", "https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/gameshared/gs_public.h"],
+  "sources": ["https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/gameshared/gs_pmove.c", "https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/gameshared/gs_public.h", "https://raw.githubusercontent.com/TeamForbiddenLLC/warfork-qfusion/master/source/game/g_main.cpp"],
   "plain": "Push off a wall just before you hit it. You turn along the wall and keep all of your speed.",
   "how": "Fly at a wall at an angle and hold E.",
   "why": "The game notes how fast you were, turns only the direction, and then gives you the whole speed back. An ordinary hit takes the part that points into the wall.",
-  "note": "The push of 0.3 away from the wall, the least speed of 240 and the 330 upwards are read in code. The game asks a moment before the hit, here it happens at the hit. The wait of one second between two wall jumps is a guess; it is a server setting.",
+  "note": "The push of 0.3 away from the wall, the least speed of 240 and the 350.6 upwards (for the game's gravity of 850) are read in code. The game asks a moment before the hit, here it happens at the hit. You can do it again after 1.3 s or after touching the ground, and must press E anew. Less than 18 u above the floor it works only with Space held, or when you are faster than 450 u/s and rising.",
   "rules": [
-   { "form": "memory", "tag": "wall jump", "when": "wall", "if": ["!standing", ["key:dash", "[since:press:dash] * [impact speed] < 16 u + 0.015 * [impact speed]"]], "cooldown": 1, "name": "speed at the wall", "set": "max([flat speed before], 240 u/s)", "then": ["x:off the wall"] },
+   { "form": "memory", "tag": "wall jump", "when": "wall", "if": ["!standing", ["key:dash", "[since:press:dash] * [impact speed] < 16 u + 0.015 * [impact speed]"], "[since:press:dash] < [since:x:off the wall]", ["[above ground] > 18 u", "key:jump", "([flat speed before] > 450 u/s) * ([up speed] > 8 u/s) > 0"]], "cooldown": 1.3, "reset": ["jump", "land"], "name": "speed at the wall", "set": "max([flat speed before], 240 u/s)", "then": ["x:off the wall"] },
    { "form": "memory", "tag": "wall jump", "when": "x:off the wall", "name": "share along the wall", "set": "min(1, div([flat speed], [flat speed before], 0))" },
    { "form": "kick", "tag": "wall jump", "when": "x:off the wall", "parts": [
     { "axis": "along wall", "keep": 0, "add": "[mem:speed at the wall] * [mem:share along the wall] / sqrt([mem:share along the wall] * [mem:share along the wall] + 0.09)" },
     { "axis": "wall", "keep": 0, "add": "[mem:speed at the wall] * 0.3 / sqrt([mem:share along the wall] * [mem:share along the wall] + 0.09)" },
-    { "axis": "up", "floor": "330 u/s" }] }
+    { "axis": "up", "floor": "350.625 u/s" }] }
   ],
   "rivals": [{ "rule": 0, "set": { "set": "max([flat speed], 480 u/s)" }, "why": "Maybe the least speed of the wall jump is what makes you fast." }, { "rule": 0, "set": { "cooldown": 0 }, "why": "Maybe you can push off again and again." }],
   "demo": { "on": "base", "room": "corridor", "start": { "speed": 20, "yaw": 45, "at": [0, 10, 0] }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["dash"] }] }, "expect": [19.5, 20.1], "control": { "rule": 0, "set": { "set": "max([flat speed], 240 u/s)" }, "expect": [null, 14.6] } }
@@ -548,18 +549,18 @@
   "game": "Trackmania",
   "family": "Vehicles",
   "badge": "source code",
-  "sources": ["https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/effects.rs", "https://www.trackmania.wiki/wiki/Gameplay_Effects"],
+  "sources": ["https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/effects.rs", "https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/forces/drag.rs", "https://www.trackmania.wiki/wiki/Gameplay_Effects"],
   "plain": "After this gate your engine is dead until a reset gate or a checkpoint. You roll on, and boosters still push.",
   "how": "Drive through a zone with the label \"engine off\". A zone with the label \"reset\" or \"checkpoint\" ends it.",
-  "why": "No engine means that you slow down as if you had let go of the gas.",
-  "note": "What the gate does is read in code; the car underneath is the one of the older game, with its rolling loss.",
+  "why": "With a dead engine only a small steady loss slows you, 1 m/s every second. The part that grows with speed, which slows you more when you just let go of the gas, is missing.",
+  "note": "What the gate does is read in code; the car underneath is the one of the older game, with its rolling loss. In the game the gas key also brakes a car that rolls backwards; that is left out.",
   "rate": 100,
   "rules": [
-   { "form": "action", "tag": "engine off", "when": "enter:engine off", "name": "engine off", "beside": true, "mutes": { "engine": 0 } },
+   { "form": "action", "tag": "engine off", "when": "enter:engine off", "name": "engine off", "beside": true, "mutes": { "engine": 0, "friction": 0, "brake": "if([along facing] > 0, 1, 0)" } },
    { "form": "action", "tag": "engine off", "when": ["enter:reset", "enter:checkpoint"], "name": "engine off", "end": true },
-   { "form": "pull", "tag": "engine off", "slot": "friction", "if": ["action:engine off", "key:forward"], "measure": "speed", "limit": 0, "baseAbove": 1, "shareAbove": 0.3 }
+   { "form": "pull", "tag": "engine off", "slot": "friction", "if": ["action:engine off"], "measure": "speed", "limit": 0, "baseAbove": 1 }
   ],
-  "demo": { "on": "base-trackmania", "room": { "pieces": [{ "at": [0, -5, 0], "size": [20000, 10, 20000] }, { "at": [0, 1, -5], "size": [20, 2, 4], "zone": true, "tags": ["engine off"] }], "spawn": [0, 0.001, 0] }, "start": { "speed": 40 }, "seconds": 3, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [14, 15.5], "control": { "off": true, "expect": [64, null] } }
+  "demo": { "on": "base-trackmania", "room": { "pieces": [{ "at": [0, -5, 0], "size": [20000, 10, 20000] }, { "at": [0, 1, -5], "size": [20, 2, 4], "zone": true, "tags": ["engine off"] }], "spawn": [0, 0.001, 0] }, "start": { "speed": 40 }, "seconds": 3, "hands": { "steps": [{ "hold": ["forward"] }] }, "expect": [37.2, 38.7], "control": { "off": true, "expect": [64, null] } }
  },
  {
   "id": "tm-full-gas",

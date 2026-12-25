@@ -5,12 +5,12 @@
   "plain": "Hold a hand grenade until it is almost ready, drop it at your feet, jump and duck. It throws you up.",
   "how": "Look straight down and hold the left mouse button for 2.4 s. Let go, wait half a second, press Space, then hold C.",
   "why": "Each damage point pushes you 5 u/s, or 10 when you are fully ducked, because the push is divided by the size of your body. The push is added to your jump. Only a limit of 1000 u/s per blast stops it.",
-  "note": "The game looks at the fuse every 0.1 s, so it goes off 3.1 to 3.2 s after you pull the pin; here always 3.1 s. The older game throws weaker (4 instead of 6.5 u/s per degree, at most 500). The game starts the grenade 16 u in front of your eyes.",
+  "note": "The game counts whole points of damage only, so its push is up to 10 u/s weaker; left out here. The game looks at the fuse every 0.1 s, so it goes off 3.1 to 3.2 s after you pull the pin; here always 3.1 s. The older game throws weaker (4 instead of 6.5 u/s per degree, at most 500). The game starts the grenade 16 u in front of your eyes.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "cooked grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:cooked grenade"] }
   ],
   "things": {
-   "cooked grenade": { "speed": "max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
+   "cooked grenade": { "speed": "min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s)", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
@@ -31,8 +31,8 @@
    { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "running grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:running grenade"] }
   ],
   "things": {
-   "running grenade": { "speed": "max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "running grenade": { "speed": "min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s)", "inherits": 1, "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 100 - 100 * [blast distance] / 250 u))", "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -47,20 +47,20 @@
   "plain": "Hold a grenade as long as you like. It never goes off in your hand, but the moment you let go it does.",
   "how": "Hold the left mouse button for 3 s or longer. Run, jump, hold C and let go of the button at the top of the jump.",
   "why": "The fuse burns while you hold it. When you let go, nothing is left of it: the grenade stays where it is and goes off 0.1 s later. By then you are past it, so it kicks you forward.",
-  "note": "The 0.1 s follows from how the grenade code waits; it is not written down as a number. Near a floor the game pulls the blast 45.6 u off it, left out here.",
+  "note": "The 0.1 s follows from how the grenade code waits; it is not written down as a number. Near a floor the game pulls the blast 45.6 u off it, left out here. Let go before 2.9 s and it is an ordinary throw.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:fire", "slot": "end", "name": "held grenades", "add": 1, "delay": "max(0, 0.5 - [since:press:fire])", "cooldown": 0.5, "then": ["throw:held grenade"] }
   ],
   "things": {
-   "held grenade": { "speed": "1 u/s", "inherits": "if([since:press:fire] > 2.9, 0, 1)", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "prestep": "16 u / 1 u/s", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "held grenade": { "speed": "if([since:press:fire] > 2.9, 1 u/s, min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s))", "inherits": "if([since:press:fire] > 2.9, 0, 1)", "aim": { "of": "view", "tilt": "10 deg - abs([view pitch]) / 9" }, "from": "if([crouched], 0.833, 0.889)", "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "grenade", "size": "0.2 u", "fuse": "max(0.1, 3.1 - [since:press:fire])", "goesOff": ["fuse"], "reach": "250 u", "prestep": "if([since:press:fire] > 2.9, 16 u / 1 u/s, 0)", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 100 - 100 * [blast distance] / 250 u))", "reach": "250 u", "measuredTo": "your surface", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
    { "rule": "held grenade.0", "set": { "reach": "60 u" }, "why": "Maybe it is how far the blast reaches." },
    { "rule": 0, "set": { "cooldown": 0 }, "why": "Maybe it is how fast you can throw." }
   ],
-  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 3.7, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["forward", "fire"], "for": 3.2 }, { "pitch": "0 deg", "hold": ["forward", "fire", "jump"], "for": 0.01 }, { "pitch": "0 deg", "hold": ["forward", "fire", "crouch"], "for": 0.3 }, { "pitch": "0 deg", "hold": ["forward", "crouch"] }] }, "read": "flat speed", "expect": [31.291, 33.899], "control": { "rule": "held grenade.0", "set": { "perPoint": 0 }, "expect": [7.9, 8.1] } }
+  "demo": { "on": "base-half-life", "start": { "speed": "320 u/s" }, "seconds": 3.7, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["forward", "fire"], "for": 3.2 }, { "pitch": "0 deg", "hold": ["forward", "fire", "jump"], "for": 0.01 }, { "pitch": "0 deg", "hold": ["forward", "fire", "crouch"], "for": 0.3 }, { "pitch": "0 deg", "hold": ["forward", "crouch"] }] }, "read": "flat speed", "expect": [30.435, 32.971], "control": { "rule": "held grenade.0", "set": { "perPoint": 0 }, "expect": [7.9, 8.1] } }
  },
  {
   "id": "contact-grenade-half-life", "name": "Contact grenade jump", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code", "variantOf": "grenade-jump-half-life",
@@ -74,7 +74,7 @@
   ],
   "things": {
    "contact grenade": { "speed": "800 u/s", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "prestep": "16 u / 800 u/s", "gravity": "400 u/s2", "look": "grenade", "size": "0.2 u", "goesOff": ["contact"], "reach": "250 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 100, "falloff": [[0, 1], [1, 0]], "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 100 - 100 * [blast distance] / 250 u))", "reach": "250 u", "measuredTo": "your surface", "lift": "46.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -95,8 +95,8 @@
    { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "satchel detonations", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["x:fire satchel"] }
   ],
   "things": {
-   "satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.05, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 150 - 150 * [blast distance] / 375 u))", "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -117,8 +117,8 @@
    { "form": "memory", "tag": "detonator", "when": "press:alt", "slot": "end", "name": "stack detonations", "add": 1, "delay": 0, "cooldown": 0.5, "then": ["x:fire stacked satchel"] }
   ],
   "things": {
-   "stacked satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.2, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "stacked satchel": { "speed": "274 u/s", "inherits": 1, "aim": "view", "from": 0.5, "gravity": "400 u/s2", "bounce": 0.2, "friction": 0.05, "look": "satchel", "size": "0.2 u", "arm": 0.5, "goesOff": ["button"], "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 150 - 150 * [blast distance] / 375 u))", "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "repeated bonus",
   "rivals": [
@@ -140,7 +140,7 @@
   ],
   "things": {
    "tripmine": { "speed": "3000 u/s", "aim": "view", "from": "if([crouched], 0.833, 0.889)", "look": "mine", "size": "0.2 u", "arm": 2.5, "goesOff": ["button"], "sticks": true, "most": 5, "tooMany": "new one refused", "reach": "375 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 150, "falloff": [[0, 1], [1, 0]], "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "2 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 150 - 150 * [blast distance] / 375 u))", "reach": "375 u", "measuredTo": "your surface", "lift": "76.6 u", "aimedFrom": "where it hit", "aimOffset": "2 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -155,20 +155,20 @@
   "plain": "Shoot a rocket at the floor in front of you, jump and duck. It throws you up and back.",
   "how": "Look straight down and click. Press Space 0.15 s later and hold C.",
   "why": "The rocket leaves slowly, 30 degrees above where you look, and lands a little in front of you. Its 120 damage gives a ducked body the full 1000 u/s.",
-  "note": "120 damage is the multiplayer value; the single-player one is not in the published code. After 0.4 s the engine of the rocket starts and it speeds up to 2000 u/s; here it does so evenly, by 4000 u/s each second. The part of your speed along your view that the rocket takes with it is left out.",
+  "note": "120 damage is the multiplayer value; the single-player one is not in the published code. After 0.4 s the engine of the rocket starts and it speeds up to 2000 u/s; here it does so evenly, by 4000 u/s each second. From then on the real rocket no longer falls and turns to where you looked or to your laser dot; here it goes on falling. It also starts 8 u to your right in the game, here in the middle. The part of your speed along your view that the rocket takes with it is left out.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "slow rockets", "add": 1, "delay": 0, "cooldown": 1.5, "then": ["throw:slow rocket"] }
   ],
   "things": {
-   "slow rocket": { "speed": "250 u/s", "aim": { "of": "view", "tilt": "30 deg" }, "from": "if([crouched], 0.833, 0.889)", "engine": "4000 u/s2", "engineAfter": 0.4, "topSpeed": "2000 u/s", "gravity": "400 u/s2", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "300 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": 120, "falloff": [[0, 1], [1, 0]], "reach": "300 u", "measuredTo": "your surface", "lift": "58.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
+   "slow rocket": { "speed": "250 u/s", "aim": { "of": "view", "tilt": "30 deg" }, "from": "if([crouched], 0.833, 0.889) + (16 * sin([view pitch]) - 8 * cos([view pitch]) - (16 * cos([view pitch]) + 8 * sin([view pitch])) * sin([view pitch] + 30 deg) / max(0.5, cos([view pitch] + 30 deg))) * 1 u / [body height]", "prestep": "(16 * cos([view pitch]) + 8 * sin([view pitch])) / max(0.5, cos([view pitch] + 30 deg)) * 1 u / 250 u/s", "engine": "4000 u/s2", "engineAfter": 0.4, "topSpeed": "2000 u/s", "gravity": "400 u/s2", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "300 u", "rules": [
+     { "form": "blast", "tag": "blast", "damage": "floor(max(0, 120 - 120 * [blast distance] / 300 u))", "reach": "300 u", "measuredTo": "your surface", "lift": "58.6 u", "aimedFrom": "where it hit", "aimOffset": "10 u", "perPoint": "if([crouched], 10, 5) * 1 u/s", "largest": "1000 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
    { "rule": "slow rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." },
    { "rule": 0, "set": { "cooldown": 0.5 }, "why": "Maybe it is how fast you can shoot." }
   ],
-  "demo": { "on": "base-half-life", "seconds": 3.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 0.14 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [18.363, 21.556], "control": { "rule": "slow rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
+  "demo": { "on": "base-half-life", "seconds": 3.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.02 }, { "pitch": "-89.9 deg", "for": 0.14 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.01 }, { "pitch": "-89.9 deg", "hold": ["crouch"] }] }, "read": "height", "take": "most", "expect": [21.459, 25.191], "control": { "rule": "slow rocket.0", "set": { "perPoint": 0 }, "expect": [null, 1.65] } }
  },
  {
   "id": "gauss-boost-half-life", "name": "Gauss boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
@@ -340,7 +340,7 @@
   "plain": "The same trick still works in Half-Life 2: duck and stand up at the edge of a push zone.",
   "how": "Be in the air at the top edge of the zone and tap C as fast as you can.",
   "why": "Inside, the zone only carries you. When you leave it, the game turns the whole push into your own speed. Ducking lifts your feet out and standing up puts them back in, so you leave it again and again.",
-  "note": "On the ground ducking takes 0.2 to 0.4 s in the game, in the air it is instant. Our base ducks at once everywhere.",
+  "note": "On the ground ducking takes 0.4 s, in the air no time at all. So only in the air can you do it again and again so quickly.",
   "rules": [
    { "form": "carry", "tag": "push zone", "if": ["in:push"], "giver": "zone", "sideways": 1 },
    { "form": "carry", "tag": "push zone", "when": "leave:push", "giver": "zone", "sideways": "1 + [dt] / 2", "as": "your speed" }
@@ -434,7 +434,7 @@
   "id": "unduck-boost-half-life-2", "name": "Unduck boost", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
   "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamerules.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/weapon_frag.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp"],
   "plain": "A grenade at your feet cannot lift you while you stand. Stand up from a duck in that very moment and it does.",
-  "how": "Throw a grenade at your feet, hold C and let go exactly when it goes off, 3 s after the throw.",
+  "how": "Throw a grenade at your feet, hold C for half a second and let go exactly when it goes off, 3 s after the throw.",
   "why": "A blast gives at most 250 u/s up, and you only leave the ground above 250. At the end of a duck the game checks the ground once more, and this check lets you go above 140.",
   "note": "The push is from the code, but the damage of the grenade is not in our sources: 100 points within 250 u are a guess. Here you must let go one tick before the blast.",
   "rules": [
@@ -450,7 +450,7 @@
    { "rule": "unduck grenade.0", "set": { "perPoint": "10 u/s" }, "why": "Maybe it is the stronger push on a ducked body." },
    { "rule": "unduck grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
   ],
-  "demo": { "on": "base-half-life-2", "seconds": 3.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.67 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.3 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [1.25, 1.354], "control": { "rule": 1, "set": { "liftOff": "250 u/s" }, "expect": [null, 0.1] } }
+  "demo": { "on": "base-half-life-2", "seconds": 3.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.49 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.48 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [1.25, 1.354], "control": { "rule": 1, "set": { "liftOff": "250 u/s" }, "expect": [null, 0.1] } }
  },
  {
   "id": "double-blast-half-life-2", "name": "Double blast", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
@@ -690,16 +690,16 @@
   "plain": "The same conc in Momentum Mod: it bounces a little less, and you must hold it a little longer.",
   "how": "Press F, let go after 0.8 s, wait a moment, then run past it. Jump right before the 3.8 s are over.",
   "why": "A conc does not add to your speed, it replaces it. The further away it is, the faster you go, up to 280 u; most blasts work the other way round.",
-  "note": "The time runs from the moment you press the key: 3.81 s. Earliest throw 0.8 s, 100 ticks per second. Shown with the walking rules of Fortress Forever. The limit of 2000 u/s along each axis of the map is left out.",
+  "note": "In your hand it gives no extra push when you stand still, unlike in Fortress Forever. The time runs from the moment you press the key: 3.81 s. Earliest throw 0.8 s, 100 ticks per second. Shown with the walking rules of Fortress Forever. The limit of 2000 u/s along each axis of the map is left out.",
   "rate": 100,
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "momentum conc throws", "add": 1, "delay": "max(0, 0.8 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:momentum conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": 2.74 }, { "axis": "up", "keep": 4.1 }] }
   ],
   "things": {
    "momentum conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.6, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
-     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
+     { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, 2.74, 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))" }] } ] }
   },
   "cause": "uncapped push",
   "rivals": [
@@ -760,7 +760,7 @@
   "why": "The check runs only inside the jump. Above 1.7 times your run speed it cuts you to 65% of that limit, and it looks at your whole speed, falling included.",
   "note": "The rule is in the shared code of Half-Life; the 400 u/s of the scout are taken from Fortress Forever.",
   "rules": [
-   { "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "early": 0.12, "if": ["standing", "[speed] > 1.7 * 400 u/s"], "measure": "speed", "limit": "0.65 * 1.7 * 400 u/s", "baseAbove": "none" }
+   { "form": "pull", "tag": "hop cap", "when": "press:jump", "slot": "ground", "if": ["standing", "[speed] > 1.7 * 400 u/s"], "measure": "speed", "limit": "0.65 * 1.7 * 400 u/s", "baseAbove": "none" }
   ],
   "demo": { "on": "base-team-fortress-classic", "start": { "speed": "800 u/s" }, "seconds": 0.3, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "flat speed", "expect": [10.94, 11.161], "control": { "off": true, "expect": [19.8, 20.1] } }
  },
@@ -800,13 +800,14 @@
   "plain": "Jump while you run down a slope. You get a fifth more speed and a lower jump.",
   "how": "Run down a slope and press Space.",
   "why": "The same check as for the trimp, the other way round: if the slope falls away in front of you, your flat speed is multiplied by 1.2 and your jump divided by 1.2.",
+  "note": "Numbers for the scout with 400 u/s. More than 850 u/s never survives the jump.",
   "rules": [
    { "form": "memory", "tag": "trimp", "slot": "ground", "if": ["standing"], "name": "downhill", "set": "[along normal] / max(1 u/s, [flat speed])" },
-   { "form": "kick", "tag": "trimp", "when": "jump", "if": ["[mem:downhill] > 0.15", "[flat speed] > 50 u/s"], "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1.2 }] }
+   { "form": "kick", "tag": "trimp", "when": "jump", "if": ["[mem:downhill] > 0.15", "[flat speed] > 50 u/s"], "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1.2, "ceiling": "850 u/s" }] }
   ],
   "cause": "repeated bonus",
   "rivals": [
-   { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1 }] }, "why": "Maybe the lower jump alone makes you faster." },
+   { "rule": 1, "set": { "parts": [{ "axis": "up", "keep": 0, "add": "268.6 u/s / 1.2" }, { "axis": "travel", "keep": 1, "ceiling": "850 u/s" }] }, "why": "Maybe the lower jump alone makes you faster." },
    { "rule": 0, "set": { "slot": "landing" }, "why": "Maybe it needs the slope of the last landing." }
   ],
   "demo": { "on": "base-fortress-forever", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 4000], "pitch": -20 }], "spawn": [0, 0.4865, 0] }, "start": { "speed": "400 u/s" }, "seconds": 0.1, "hands": { "steps": [{ "hold": ["jump"], "for": 0.03 }, { }] }, "read": "flat speed", "expect": [11.88, 12.12], "control": { "rule": 1, "set": { "parts": [{ "axis": "up" }] }, "expect": [9.9, 10.1] } }
@@ -838,7 +839,7 @@
   "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip"],
   "plain": "The first pipe jump: lay pipebombs, jump and set them off together.",
   "how": "Look down and press the left mouse button a few times. Press Space, then the right mouse button.",
-  "why": "Each pipe pushes 6 u/s per damage point, up to 720. The pushes add up, and armour does not weaken them.",
+  "why": "Each pipe pushes 5.4 u/s per damage point, up to 648. The pushes add up, and ordinary armour does not weaken them.",
   "note": "The push is from the code. How the pipe flies is taken from the conc of the same game; the time between shots and the number of six are taken from Fortress Forever.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "press:fire", "slot": "end", "name": "old pipes", "add": 1, "delay": 0, "cooldown": 0.6, "then": ["throw:old pipe"] },
@@ -846,14 +847,14 @@
   ],
   "things": {
    "old pipe": { "speed": "600 u/s", "aim": "view", "from": 0.5, "gravity": "800 u/s2", "bounce": 0.5, "friction": 0, "look": "grenade", "size": "0.2 u", "arm": 0, "goesOff": ["button"], "most": 6, "tooMany": "oldest goes off", "up": "200 u/s", "reach": "160 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": "120 - 0.5 * [blast distance] / 1 u", "reach": "160 u", "measuredTo": "centre", "perPoint": "6 u/s" } ] }
+     { "form": "blast", "tag": "blast", "damage": "120 - 0.5 * [blast distance] / 1 u", "reach": "160 u", "measuredTo": "centre", "walls": "block it", "aimOffset": "-4 u", "perPoint": "0.9 * 0.75 * 8 u/s" } ] }
   },
   "cause": "repeated bonus",
   "rivals": [
    { "rule": "old pipe.0", "set": { "reach": "80 u" }, "why": "Maybe it is how far the blast reaches." },
    { "rule": 0, "set": { "cooldown": 0.3 }, "why": "Maybe it is how fast you can lay them." }
   ],
-  "demo": { "on": "base-quake", "seconds": 3.6, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.6 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.75 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.014 }, { "pitch": "-89.9 deg", "for": 0.11 }, { "pitch": "-89.9 deg", "hold": ["alt"] }] }, "read": "height", "take": "most", "expect": [23.677, 26.699], "control": { "rule": "old pipe.0", "set": { "perPoint": 0 }, "expect": [null, 1.2] } }
+  "demo": { "on": "base-quake", "seconds": 3.6, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.6 }, { "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 0.75 }, { "pitch": "-89.9 deg", "hold": ["jump"], "for": 0.014 }, { "pitch": "-89.9 deg", "for": 0.11 }, { "pitch": "-89.9 deg", "hold": ["alt"] }] }, "read": "height", "take": "most", "expect": [18.916, 21.938], "control": { "rule": "old pipe.0", "set": { "perPoint": 0 }, "expect": [null, 1.2] } }
  },
  {
   "id": "detpack-jump-fortress-forever", "name": "Detpack jump", "game": "Fortress Forever", "family": "Concussion", "badge": "model",
@@ -879,22 +880,22 @@
  {
   "id": "detpack-jump-quakeworld-tf", "name": "Detpack jump", "game": "QuakeWorld Team Fortress", "family": "Concussion", "badge": "model", "variantOf": "detpack-jump-fortress-forever",
   "sources": ["https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip"],
-  "plain": "The detpack of the first Team Fortress has a push of up to 9000 u/s and hardly loses any of it on the way.",
+  "plain": "The detpack of the first Team Fortress has a push of up to 8100 u/s and hardly loses any of it on the way.",
   "how": "Press Q to put it down and run. After 5 s jump just before it goes off.",
-  "why": "It is an ordinary blast with 1500 damage points and 6 u/s for each. Every unit of distance takes away only half a point.",
+  "why": "It is an ordinary blast with 1500 damage points and 5.4 u/s for each. Every unit of distance takes away only half a point.",
   "note": "The time of 5 s is a guess. You would hardly survive this without help; damage is not modelled.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "press:swap", "slot": "end", "name": "old detpacks", "add": 1, "delay": 0, "then": ["throw:old detpack"] }
   ],
   "things": {
    "old detpack": { "speed": 0, "aim": "view", "from": 0.02, "gravity": "800 u/s2", "look": "satchel", "size": "0.2 u", "fuse": 5, "goesOff": ["fuse"], "most": 1, "tooMany": "new one refused", "reach": "1540 u", "rules": [
-     { "form": "blast", "tag": "blast", "damage": "1500 - 0.5 * [blast distance] / 1 u", "reach": "1540 u", "measuredTo": "centre", "perPoint": "6 u/s" } ] }
+     { "form": "blast", "tag": "blast", "damage": "1500 - 0.5 * [blast distance] / 1 u", "reach": "1540 u", "measuredTo": "centre", "walls": "block it", "aimOffset": "-4 u", "perPoint": "0.9 * 0.75 * 8 u/s" } ] }
   },
   "cause": "uncapped push",
   "rivals": [
    { "rule": "old detpack.0", "set": { "reach": "700 u" }, "why": "Maybe it is how far it reaches." },
    { "rule": "old detpack.0", "set": { "falloff": [[0, 1], [1, 0]] }, "why": "Maybe the push gets weaker with distance." }
   ],
-  "demo": { "on": "base-quake", "seconds": 5.1, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["swap"], "for": 0.03 }, { "pitch": "0 deg", "for": 3.36 }, { "pitch": "0 deg", "hold": ["forward"], "for": 1.5 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.014 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [191.826, 199.655], "control": { "rule": "old detpack.0", "set": { "perPoint": 0 }, "expect": [null, 8.1] } }
+  "demo": { "on": "base-quake", "seconds": 5.1, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["swap"], "for": 0.03 }, { "pitch": "0 deg", "for": 3.36 }, { "pitch": "0 deg", "hold": ["forward"], "for": 1.5 }, { "pitch": "0 deg", "hold": ["forward", "jump"], "for": 0.014 }, { "pitch": "0 deg" }] }, "read": "flat speed", "expect": [171.924, 179.752], "control": { "rule": "old detpack.0", "set": { "perPoint": 0 }, "expect": [null, 8.1] } }
  }
 ]

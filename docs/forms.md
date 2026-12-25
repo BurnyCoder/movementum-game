@@ -34,7 +34,7 @@ Moments inside one tick, in order: `input`, `timers`, `blast`, `stuck`, `ground`
 
 ## Pull toward a speed (`pull`)
 
-Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine. Used by 331 of 725 blocks.
+Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine. Used by 335 of 725 blocks.
 
 Formula: gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap^2) x time), at most reach x gap; base and share differ above and below the limit
 
@@ -63,7 +63,7 @@ Formula: gap = limit - measured speed; change = min(largest, (base + share x gap
 
 ## Kick (`kick`)
 
-A change at one moment: keep part of the old speed, add some, hold it between a floor and a ceiling. Used by 342 of 725 blocks.
+A change at one moment: keep part of the old speed, add some, hold it between a floor and a ceiling. Used by 344 of 725 blocks.
 
 Formula: for each direction: new = clamp(keep x old + add, floor, ceiling)
 
@@ -81,7 +81,7 @@ Formula: for each direction: new = clamp(keep x old + add, floor, ceiling)
 
 ## Turn (`turn`)
 
-Steer without paying speed. Used by 37 of 725 blocks.
+Steer without paying speed. Used by 38 of 725 blocks.
 
 Formula: goal = blend of your motion and the new direction; move toward it by at most the largest change
 
@@ -100,7 +100,7 @@ Formula: goal = blend of your motion and the new direction; move toward it by at
 
 ## Memory (`memory`)
 
-A stored number: charge, timer, buff or leftover. Used by 262 of 725 blocks.
+A stored number: charge, timer, buff or leftover. Used by 278 of 725 blocks.
 
 Formula: value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest)
 
@@ -191,7 +191,7 @@ Formula: for each direction: change = share x min(cap, giver's speed - already x
 
 ## Ground check (`ground`)
 
-When you count as standing. Used by 85 of 725 blocks.
+When you count as standing. Used by 86 of 725 blocks.
 
 Formula: standing = floor within the probe, slope not too steep, not moving away faster than the lift-off speed
 
@@ -233,7 +233,7 @@ Formula: v = v - bounce x (part into the surface); then part of the lost speed i
 
 ## Action (`action`)
 
-What your body is doing: a slide, a dash, a shield, being held in a wall. Used by 222 of 725 blocks.
+What your body is doing: a slide, a dash, a shield, being held in a wall. Used by 223 of 725 blocks.
 
 Formula: enter on an event; while active other rules are scaled, your shape changes and standing may be forced
 
@@ -253,7 +253,7 @@ Formula: enter on an event; while active other rules are scaled, your shape chan
 
 ## Clock and number grid (`clock`)
 
-How often the game thinks and how coarsely it stores numbers. Used by 47 of 725 blocks.
+How often the game thinks and how coarsely it stores numbers. Used by 50 of 725 blocks.
 
 Formula: substeps = max(fixed, floor(travel / largest travel) + 1); stored = round(value / grid) x grid
 

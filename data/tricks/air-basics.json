@@ -162,14 +162,15 @@
   "family": "Air",
   "badge": "source code",
   "cause": "uncapped push",
-  "sources": ["https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/SpaceEngineers.Game/Entities/Blocks/MyGravityGeneratorBase.cs"],
+  "sources": ["https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/SpaceEngineers.Game/Entities/Blocks/MyGravityGeneratorBase.cs", "https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/SpaceEngineers/Content/Data/Environment.sbc"],
   "plain": "Put gravity machines and heavy blocks on the same ship. The machines pull the blocks, the blocks drag the ship along, and nothing pushes back. A ship that falls into its own gravity for ever.",
   "how": "You are the ship, far from any planet. Hold W and look where you want to go.",
   "why": "Every machine pulls every block, but no block pulls the machine. The missing push back is the whole engine.",
-  "note": "From the code: one machine and one large block give 490.5 kilonewtons, and four of each count 16 times. A ship of 500 tonnes is my choice. Near a planet it fades to nothing; that is left out.",
+  "note": "From the code: one machine and one large block give 490.5 kilonewtons, and four of each count 16 times. A ship of 500 tonnes is my choice. No ship gets past 100 m/s; that limit stands in the settings of the game. Near a planet it fades to nothing; that is left out.",
   "replaces": {"gravity": 0, "air": 0, "air cap": 0},
   "rules": [
-   {"form": "pull", "tag": "gravity drive", "slot": "force", "if": ["key:forward"], "measure": "view", "baseBelow": "50000 * 9.81 * 4 * 4 / 500000"}
+   {"form": "pull", "tag": "gravity drive", "slot": "force", "if": ["key:forward"], "measure": "view", "baseBelow": "50000 * 9.81 * 4 * 4 / 500000"},
+   {"form": "pull", "tag": "ship limit", "slot": "before move", "measure": "speed", "limit": 100, "baseAbove": "none"}
   ],
   "rivals": [{"rule": 0, "set": {"baseBelow": "50000 * 9.81 * (4 + 4) / 500000"}, "why": "Maybe the machines simply add up instead of multiplying."}, {"rule": 0, "set": {"limit": 100}, "why": "Maybe a top speed is what players reach."}],
   "demo": {"on": "base", "room": "air", "seconds": 3, "hands": {"steps": [{"hold": ["forward"]}]}, "read": "speed", "expect": [46.2, 48], "control": {"rule": 0, "set": {"baseBelow": "(50000 - 50000) * 9.81 * 4 * 4 / 500000"}, "expect": [null, 0.1]}}
@@ -602,18 +603,19 @@
   "cause": "uncapped push",
   "variantOf": "grappling-hook-tf2",
   "sources": ["https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.c", "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.h"],
-  "plain": "The hook drags you to the wall at 650, twice as fast as running. Let go halfway and you keep that speed.",
+  "plain": "The hook drags you to the wall at about 650, twice as fast as running. Let go halfway and you keep that speed.",
   "how": "Aim at a wall and hold F. Let go to fly on.",
-  "why": "As long as the hook holds, your speed is set to 650 toward it in every step. What you did before does not matter.",
+  "why": "As long as the hook holds, your speed is set to 650 toward it in every step, less 80 downward for gravity. What you did before does not matter.",
   "note": "The speed is read in the code. It never stops pulling, even right at the hook. The hook itself flies at 650 too, so a far wall takes a while.",
   "rules": [
    {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100, "then": ["x:ctf hook"]},
    {"form": "place", "tag": "ctf grapple", "when": "release:use", "what": "anchor", "to": "nowhere"},
    {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use", "[time] >= [mem:ctf hook lands]"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]},
-   {"form": "memory", "tag": "ctf grapple", "when": "x:ctf hook", "name": "ctf hook lands", "set": "[time] + [distance] / 650 u/s"}
+   {"form": "memory", "tag": "ctf grapple", "when": "x:ctf hook", "name": "ctf hook lands", "set": "[time] + [distance] / 650 u/s"},
+   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use", "[time] >= [mem:ctf hook lands]"], "axis": "up", "add": "-80 u/s"}
   ],
   "rivals": [{"rule": 0, "set": {"furthest": 60}, "why": "Maybe it is how far the hook reaches."}, {"rule": 2, "set": {"parts": [{"axis": "anchor", "add": "650 u/s"}], "total": "650 u/s"}, "why": "Maybe your old speed is part of it."}],
-  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -15], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -15], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [15.2, 15.6], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
  },
  {
   "id": "ground-dash",
