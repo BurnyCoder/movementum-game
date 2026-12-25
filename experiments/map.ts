@@ -9,8 +9,8 @@ import { compile } from '../src/rows/compile';
 import type { Registry, Chosen } from '../src/rows/registry';
 import { asPlain, marks } from '../src/rows/sliders';
 import { onCourse, RATE } from './pairs';
-import { drawn } from './draw';
-import { runJobs, type Job } from './pool';
+import { beacon, drawn } from './draw';
+import { runJobs, writeJson, type Job } from './pool';
 
 export const RUNS = 20000, SEEDS = 20, METHODS = ['map-elites', 'hill climbing', 'random'] as const, BLOCKS = 3;
 interface MapJob extends Job { method: (typeof METHODS)[number]; seed: number; blocks: string[]; runs: number }
@@ -74,5 +74,6 @@ export function mapWork(reg: Registry, job: Job): Record<string, unknown> {
 export async function mapExperiment(reg: Registry, folder: string, seeds = SEEDS, runs = RUNS): Promise<void> {
   const pool = usable(reg, 'person').filter((b) => !b.body && dialsOf(reg, [b.id]).length > 0), jobs: MapJob[] = [];
   for (let seed = 1; seed <= seeds; seed++) { const blocks = drawn(pool, (b) => b.id, `map ${seed}:`).slice(0, BLOCKS).map((b) => b.id); for (const method of METHODS) jobs.push({ kind: 'map', key: `${method}|${seed}`, method, seed, blocks, runs }); }
+  writeJson(`${folder}/drawn.json`, { beacon: beacon(), seeds, methods: METHODS, pool: pool.length, badges: Object.fromEntries([...new Set(pool.map((b) => b.badge))].sort().map((x) => [x, pool.filter((b) => b.badge === x).length])) });
   await runJobs(`${folder}/runs.jsonl`, jobs);
 }

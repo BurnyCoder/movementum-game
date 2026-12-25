@@ -13,8 +13,8 @@ import { CAUSES, type Block } from '../src/rows/schema';
 import { quantize } from '../src/sim/replay';
 import { root } from '../tools/data';
 import { course } from './course';
-import { drawn } from './draw';
-import { log, runJobs, writeJson, type Job, type Outcome } from './pool';
+import { beacon, drawn } from './draw';
+import { log, readLines, runJobs, writeJson, type Job, type Outcome } from './pool';
 
 export const RUNS = 1500, SEEDS = 10, SECONDS = 5, SPEED = 5, RATE = 120, PER_CAUSE = 4, TRIALS = 3;
 export type Piece = [id: string, strength: number];
@@ -52,8 +52,8 @@ const kin = (b: Block): string => b.variantOf ?? b.id;
 export async function eligible(reg: Registry, folder: string, only?: (b: Block) => boolean): Promise<Block[]> {
   const list = allowed(reg).filter((b) => !only || only(b)), jobs: CourseJob[] = [];
   for (const s of [[], ...list.map((b): Piece[] => [[b.id, 1]])]) for (const seed of seeds(TRIALS)) jobs.push({ kind: 'course', key: `1|${name(s)}|${seed}`, stack: s, seed, runs: RUNS });
-  const got = await runJobs(`${folder}/round-1.jsonl`, jobs), of = (id: string): Outcome[] => seeds(TRIALS).map((s) => got.get(`1|${id}|${s}`)!), value = (id: string): number => median(of(id).map((r) => Number(r.held ?? 1)));
-  const floor = value('empty') * 1.1, good = list.filter((b) => !of(b.id).some((r) => r.runaway || r.error) && value(b.id) >= floor);
+  const got = await runJobs(`${folder}/round-1.jsonl`, jobs), of = (id: string): Outcome[] => seeds(TRIALS).map((s) => got.get(`1|${id}|${s}`)!), value = (id: string): number => median(of(id).map((r) => Number(r.held)));
+  const floor = value('empty') * 1.1, good = list.filter((b) => !of(b.id).some((r) => r.runaway) && value(b.id) >= floor);
   writeJson(`${folder}/eligible.json`, { empty: value('empty'), tried: list.length, blocks: list.map((b) => ({ block: b.id, cause: b.cause, held: value(b.id), runaway: of(b.id).some((r) => r.runaway), eligible: good.includes(b) })) });
   log(`experiment 3: ${good.length} of ${list.length} blocks are at least 1.1 times as fast as walking (${value('empty').toFixed(2)} m/s)`);
   return good;
@@ -79,7 +79,7 @@ export async function choose(folder: string, good: Block[]): Promise<Block[]> {
     const bot = (JSON.parse(readFileSync(join(root, folder, 'eligible.json'), 'utf8')) as { blocks: { block: string; held: number }[] }).blocks, weak = taken.filter((b) => bot.find((x) => x.block === b.id)!.held < 0.8 * Number(hands.get(`hands|${b.id}`)!.held));
     if (weak.length === 0) {
       const full = CAUSES.filter((c) => taken.filter((b) => b.cause === c).length === PER_CAUSE), chosen = taken.filter((b) => full.includes(b.cause!));
-      writeJson(`${folder}/chosen.json`, { causes: full, dropped: CAUSES.filter((c) => !full.includes(c)), blocks: chosen.map((b) => ({ block: b.id, name: b.name, game: b.game, cause: b.cause, forms: [...new Set(b.rules.map((r) => r.form))] })), notes: [...notes, ...round] });
+      writeJson(`${folder}/chosen.json`, { beacon: beacon(), seeds: SEEDS, causes: full, dropped: CAUSES.filter((c) => !full.includes(c)), blocks: chosen.map((b) => ({ block: b.id, name: b.name, game: b.game, cause: b.cause, forms: [...new Set(b.rules.map((r) => r.form))] })), notes: [...notes, ...round] });
       log(`experiment 3: ${chosen.length} blocks of ${full.length} causes chosen`);
       return chosen;
     }
@@ -103,8 +103,9 @@ const all = <T>(x: T[]): [T, T][] => x.flatMap((a, i) => x.slice(i + 1).map((b):
 export async function pairExperiment(folder: string, chosen: Block[]): Promise<void> {
   const one = (b: Block, k = 1): Piece => [b.id, k], ones = chosen.map((b) => one(b)), pairs = all(ones), neutral = drawn(chosen, (b) => b.id, 'neutral:').slice(0, 4);
   await stage(folder, 'pairs', [[], ...ones.map((p) => [p])], pairs, SEEDS);
-  // Each block at other strengths: the doubled block stands for a pair with itself.
-  await stage(folder, 'strengths', chosen.flatMap((b) => [0.5, 2].map((k) => [one(b, k)])), [], SEEDS);
+  // Each block at other strengths. The doubled block stands for a pair with itself, so it gets what a pair gets: one search from the best run of the single block.
+  const solo = new Map(readLines(`${folder}/round-1.jsonl`).map((r) => [r.key, r.plan as Plan]));
+  await runJobs(`${folder}/strengths.jsonl`, chosen.flatMap((b) => [0.5, 2].flatMap((k) => seeds(SEEDS).map((seed): CourseJob => ({ kind: 'course', key: `${name([one(b, k)])}|${seed}`, stack: [one(b, k)], seed: seed + 2000, runs: RUNS, from: solo.get(`1|${b.id}|${seed}`) })))));
   // Four blocks at strength 0, each with eight partners. A neutral block does nothing, so every score should be 0 up to the spread between seeds.
   const partners = (b: Block): Piece[] => drawn(ones.filter(([id]) => id !== b.id), ([id]) => id, `partners of ${b.id}:`).slice(0, 8), near = neutral.map((b): [Block, Piece[]] => [b, partners(b)]);
   await stage(folder, 'neutral', [[], ...ones.filter(([id]) => near.some(([, p]) => p.some((x) => x[0] === id))).map((p) => [p]), ...neutral.map((b) => [one(b, 0)])], near.flatMap(([b, p]) => p.map((x): [Piece, Piece] => [one(b, 0), x])), SEEDS);
