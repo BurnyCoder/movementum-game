@@ -1,0 +1,110 @@
+{
+ "what": "Every demonstration and control run with the simulation before and after the first round of repairs of 2026-12-25 (docs/forms-changelog.md). The rows are the same except for corrected key letters in texts. \"second round\" compares the simulation after the first round with the one after the second, \"third round\" the one after the second with the one after the third.",
+ "demonstrations": 715,
+ "changed": {
+  "cloak-trick-eve": {
+   "before": 299.26293060897666,
+   "after": 295.0900700818812,
+   "control before": 31.15453814543194,
+   "control after": 31.15453814543194,
+   "still in the expected range": true,
+   "by over one percent": true
+  },
+  "whirlwind-wait-skyrim": {
+   "before": 51.930079133540154,
+   "after": 50.97174580020682,
+   "control before": 23.563412466873604,
+   "control after": 23.371745800206938,
+   "still in the expected range": true,
+   "by over one percent": true
+  },
+  "gravity-seam-wild": {
+   "before": 19.99999999999974,
+   "after": 20.166666666666412,
+   "control before": 14.000000000000222,
+   "control after": 14.000000000000222,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "kick-glitch-mirrors-edge": {
+   "before": 3.7666666666666737,
+   "after": -2.6666666666666683,
+   "control before": -9.95416666666665,
+   "control after": -9.95416666666665,
+   "still in the expected range": false,
+   "by over one percent": true
+  },
+  "mkwii-start-boost": {
+   "before": 33.59999999664,
+   "after": 33.59999999664,
+   "control before": 21.04665779030131,
+   "control after": 21.208902441860946,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "super-wavedash": {
+   "before": 65.6607200925088,
+   "after": 65.6607200925088,
+   "control before": 12.78,
+   "control after": 12.780000000000001,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "windbomb": {
+   "before": 39.876877393330645,
+   "after": 0.3999999999999998,
+   "control before": 1.8849044417047953,
+   "control after": 0.3999999999999998,
+   "still in the expected range": false,
+   "by over one percent": true
+  },
+  "zoom-walk": {
+   "before": 3999.995138888889,
+   "after": 3999.980555555556,
+   "control before": 3994.8444444444503,
+   "control after": 3994.8444444444503,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "load-wall-clip-oblivion": {
+   "before": 2.8078717345106123,
+   "after": 2.807871734510612,
+   "control before": 0.5492,
+   "control after": 0.5492,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "tm-wall-rub": {
+   "before": 53.60338743850536,
+   "after": 53.363387438505356,
+   "control before": 79.07785497866166,
+   "control after": 79.07785497866166,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "mk64-mini-turbo": {
+   "before": 30.191297267338772,
+   "after": 30.171043055557973,
+   "control before": 28.216434458755305,
+   "control after": 28.204858983840484,
+   "still in the expected range": true,
+   "by over one percent": false
+  },
+  "rl-stall": {
+   "before": 0.3892169784598991,
+   "after": 0.39734197846019015,
+   "control before": 2.656875000000582,
+   "control after": 2.656875000000582,
+   "still in the expected range": true,
+   "by over one percent": true
+  }
+ },
+ "second round": {
+  "faults": 12,
+  "changed": 0
+ },
+ "third round": {
+  "faults": 18,
+  "changed": 0
+ }
+}

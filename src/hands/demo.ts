@@ -52,11 +52,11 @@ function measured(P: Program, demo: Demo, units?: Units): ReturnType<typeof read
 
 /** One run on a stage. "tick" presses the keys of one tick and lets it pass: the demo's hands, or a bot. */
 export function runStage(s: Stage, tick: (P: Program, w: World) => void): { value: number; world: World; trace: number[] } {
-  const { P, demo } = s, w = begin(s), f = measured(P, demo, s.units), trace: number[] = [], ticks = Math.round(demo.seconds / P.dt), c = context(P, w, w.bodies[0]!);
-  let value = f(c);
+  const { P, demo } = s, w = begin(s), f = measured(P, demo, s.units), trace: number[] = [], ticks = Math.round(demo.seconds / P.dt), read = (): number => f(context(P, w, w.bodies[0]!));
+  let value = read();
   for (let i = 0; i < ticks; i++) {
     tick(P, w);
-    const x = f(c);
+    const x = read();
     trace.push(x);
     value = demo.take === 'most' ? Math.max(value, x) : demo.take === 'least' ? Math.min(value, x) : x;
   }

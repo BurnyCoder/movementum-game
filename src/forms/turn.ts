@@ -11,10 +11,10 @@ import type { Ctx, Rule } from './context';
 import { yawOf } from './readings';
 
 export function turn(c: Ctx, r: Rule, k: number): void {
-  const b = c.b, n = r.n, target = r.d.toward!(c);
+  const b = c.b, n = r.n, target = r.d.toward!(c), use = r.clock === 'tick' ? 1 : c.dt;
   if (len(target) === 0) return;
   if (r.s.what === 'facing') {
-    const gap = wrapAngle(yawOf(target) - b.face), most = n.rate!(c) * c.dt * k, byShare = n.share!(c) * k * gap;
+    const gap = wrapAngle(yawOf(target) - b.face), most = n.rate!(c) * use * k, share = n.share!(c), byShare = Math.min(Math.max(1, share), share * k) * gap; // a strong rule stops at the goal too
     b.face = wrapAngle(b.face + (n.rate!(c) > 0 ? Math.max(-most, Math.min(most, gap)) : byShare));
     return;
   }
@@ -22,11 +22,11 @@ export function turn(c: Ctx, r: Rule, k: number): void {
   if (speed === 0) return;
   let goal: Vec;
   if (n.rate!(c) > 0) { // turn by an angle: rotate toward the target in the plane both share
-    const now = unit(v), cosine = dot(now, way), most = n.rate!(c) * c.dt * k;
+    const now = unit(v), cosine = dot(now, way), most = n.rate!(c) * use * k;
     goal = mul(whole ? towards(now, way, most) : rotate(now, clampAbs(wrapAngle(yawOf(way) - yawOf(now)), most)), speed);
     if (cosine > 0.999999) goal = v;
   } else if (n.push!(c) > 0) { // push sideways, then stretch back to the old speed
-    goal = mul(unit(add(v, mul(way, n.push!(c) * k * (r.clock === 'tick' ? 1 : c.dt)))), speed);
+    goal = mul(unit(add(v, mul(way, n.push!(c) * k * use))), speed);
   } else {
     const s = Math.min(1, n.share!(c) * k);
     goal = add(mul(v, 1 - s), mul(way, speed * s));

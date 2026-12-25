@@ -50,7 +50,7 @@ export const CARD: Record<string, Slider> = {
   if: list('Conditions that must all hold. A list inside the list means "one of these".'),
   slot: { kind: 'list', neutral: null, help: 'Where in the tick the rule runs. Several slots are allowed.' },
   tag: text('What part this rule plays (friction, gravity, limit ...), so that an action can mute it.'),
-  strength: num('factor', 1, 0, 3, '0 is off, 1 is the original, more exaggerates.'),
+  strength: num('factor', 1, 0, 3, '0 is off, 1 is the original, more exaggerates as far as it can. What kicks, blasts, memories and settings take away goes on by equal shares. A pull does more of the same in each step and can stop you. Actions, places, choices, stored numbers that are set, timers and limits that are normally "none" are only on or off: any strength above 0 is the original.'),
   delay: num('time', 0, 0, 2, 'Wait this long after the event.'),
   lasts: num('time', 0, 0, 5, 'Keep running this long after the event instead of once.'),
   spread: num('time', 0, 0, 2, 'Pay the change out over this long instead of at once.'),
@@ -66,11 +66,16 @@ export const CARD: Record<string, Slider> = {
   then: list('Events this rule raises after it ran.'),
   each: pick(['tick', 'substep'], 'Run once per tick, or once per collision substep.'),
   clock: pick(['time', 'tick'], 'Amounts are per second, or a fixed amount per use.'),
-  on: pick(['self', 'other', 'both'], 'Which body the rule moves: you, the thing you touch, or both.'),
+  on: pick(['self', 'other', 'both'], 'Only for the rules of thrown things: whom it moves when it goes off. You, everybody else, or both.'),
 };
 
 export const FORM_IDS = ['pull', 'kick', 'turn', 'memory', 'blast', 'spring', 'carry', 'ground', 'hit', 'action', 'clock', 'place'] as const;
 export type FormId = (typeof FORM_IDS)[number];
+/** Rules of these forms do nothing themselves. They answer questions of the simulation, such as "how steep may a floor be?". */
+export const ANSWERS = ['ground', 'hit', 'clock'] as const satisfies readonly FormId[];
+const ACTING = ['slot', 'spread', 'early', 'late', 'cooldown', 'uses', 'refill', 'reset', 'every', 'repeat', 'keepIf', 'then', 'each', 'clock'];
+/** Sliders of the rule card without a meaning for this form: what says how or how often a rule acts. The ground is asked about in two slots, so that one counts. */
+export const idle = (form: FormId, key: string): boolean => (ANSWERS as readonly string[]).includes(form) && ACTING.includes(key) && !(form === 'ground' && key === 'slot');
 
 export interface FormInfo {
   title: string;
@@ -99,8 +104,8 @@ export const FORMS: Record<FormId, FormInfo> = {
       largest: num('speed', 'none', 0, 50, 'Largest change per use.'),
       reach: num('factor', 1, 0, 3, 'How far it may go toward the limit. More than 1 overshoots.'),
       sideways: num('factor', 0, 0, 1.5, 'How much of the speed crosswise to the measured direction is corrected as well.'),
-      relativeTo: axis(null, 'Measure speed against this moving thing instead of the world (ground, wind, giver).'),
-      relativeScale: num('factor', 1, -5, 5, 'Multiple of that reference speed.'),
+      relativeTo: axis(null, 'Measure speed against this moving thing instead of the world (ground, touched, held, wind, giver), or against a direction.'),
+      relativeScale: num('factor', 1, -5, 5, 'Multiple of that thing\'s speed. For a direction it is the speed itself.'),
       verticalCounts: num('factor', 1, 0, 1, 'How much of your up and down speed is measured.'),
       verticalChanges: num('factor', 1, 0, 1, 'How much of the correction reaches your up and down speed.'),
       test: pick(['from here on', 'only exactly here'], 'Whether the limit stops you beyond it, or only when hit exactly.'),
@@ -220,7 +225,7 @@ export const FORMS: Record<FormId, FormInfo> = {
     formula: "for each direction: change = share x min(cap, giver's speed - already x your speed)",
     slot: 'before move',
     sliders: {
-      giver: pick(['ground', 'zone', 'touched', 'held', 'anchor', 'trail', 'wind'], 'Whose motion you take on.'),
+      giver: pick(['ground', 'zone', 'touched', 'held', 'trail', 'wind'], 'Whose motion you take on.'),
       sideways: num('factor', 0, -1, 3, 'Share of its sideways speed.'),
       up: num('factor', 0, -1, 3, 'Share of its upward speed.'),
       down: num('factor', 0, -1, 3, 'Share of its downward speed.'),
@@ -241,7 +246,6 @@ export const FORMS: Record<FormId, FormInfo> = {
       steepest: num('factor', 0.7, 0, 1, 'Smallest upward part of the floor normal that you can stand on (1 is flat).'),
       liftOff: num('speed', 'none', 0, 20, 'Moving away faster than this means you are not standing.'),
       alongNormal: num('factor', 0, 0, 1, 'Lift-off is measured straight up (0) or along the floor normal (1).'),
-      contacts: num('count', 1, 1, 8, 'Contact points needed.'),
       snapDown: num('length', 0, 0, 1, 'Pulled down onto floor this close.'),
       snapUp: num('length', 0, 0, 30, 'Lifted onto floor this far above your feet.'),
       wipeUp: flag('Standing sets your up and down speed to zero.'),
@@ -395,9 +399,13 @@ export const AXES: Record<string, string> = {
   'downhill': 'down the slope under you', 'slope travel': 'your motion laid onto the slope under you',
   'anchor': 'toward the anchor point', 'around anchor': 'square to the line to the anchor, flat',
   'blast': 'away from the blast point', 'giver': 'the way the thing you touch moves', 'wind': 'the way the wind blows',
-  'old motion': 'your motion a set time ago', 'exit': 'out of the exit', 'gravity': 'the way gravity pulls',
+  'old motion': 'your motion at the start of this step', 'exit': 'out of the exit', 'gravity': 'the way gravity pulls',
 };
 
+/** Moving things that a Pull can measure your speed against ("relativeTo"). */
+export const MOVERS: Record<string, string> = {
+  'ground': 'what you stand on', 'touched': 'what you touched last', 'held': 'the thing you hold', 'wind': 'the wind', 'giver': 'whatever carried you last',
+};
 /** Things that can be measured by a Pull besides a direction. */
 export const MEASURES = ['flat', 'speed', 'drive'] as const;
 
@@ -407,7 +415,7 @@ export const EVENTS: Record<string, string> = {
   'wall': 'you touched a wall', 'ceiling': 'you touched a ceiling', 'hit': 'you touched anything',
   'stuck': 'you are inside a solid', 'unstuck': 'you got free', 'blast': 'a blast reached you',
   'place': 'you were moved to a place', 'throw': 'you threw something',
-  'pause': 'the game was paused', 'resume': 'the game went on', 'load': 'a saved state was loaded', 'reset': 'you respawned',
+  'pause': 'the game was paused', 'resume': 'the game went on', 'load': 'a saved state was loaded',
 };
 export const EVENT_PREFIXES = ['press', 'release', 'enter', 'leave', 'start', 'end', 'x'] as const;
 

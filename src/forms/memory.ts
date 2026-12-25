@@ -1,17 +1,28 @@
-/** Memory: a stored number (charge, timer, buff, leftover). value = clamp(keep x value + add + (fill - leak - leakShare x value) x time). */
+/**
+ * Memory: a stored number (charge, timer, buff, leftover). value = clamp(keep x value + add + (fill - leak - leakShare x value) x time).
+ * A rule that sets the number does so at every strength: half of a moment or of a yes would mean something else. The same goes for a rule that lets such a
+ * number run down, a timer or a countdown: stronger does not mean shorter. All other changes grow with the strength,
+ * and what is taken away as a share goes on by equal shares, so that a stored value never swings.
+ */
 import type { Ctx, Rule } from './context';
 import { tame } from './formula';
+import { blended } from './settings';
 
 export function memory(c: Ctx, r: Rule, k: number): void {
   const n = r.n, name = r.s.name!, old = c.b.mem[name] ?? 0, use = r.clock === 'tick' ? 1 : c.dt;
-  const low = n.smallest!(c), high = n.largest!(c);
+  const low = n.smallest!(c), high = n.largest!(c), wraps = r.s.beyond === 'wrap' && high !== Infinity;
+  const within = (x: number): number => Math.min(high, Math.max(low, x)), scaled = k !== 1 && !r.given.has('set') && !r.countdown;
   let x = r.given.has('set') ? n.set!(c) : n.keep!(c) * old + n.add!(c);
   x += (n.fill!(c) - n.leakShare!(c) * x) * use;
   const leak = n.leak!(c) * use; // a leak never carries the value past its lower end
   if (leak > 0) x = x > low ? Math.max(low, x - leak) : x;
-  x = old + (x - old) * k;
-  if (r.s.beyond === 'wrap' && high !== Infinity) { const span = high - low; x = x - span * Math.floor((x - low) / span); }
-  else x = Math.min(high, Math.max(low, x));
+  if (scaled) {
+    if (!wraps && k < 1) x = within(x); // a weak rule also has weak limits; above 1 they stay where they are
+    const kept = n.keep!(c) * (1 - n.leakShare!(c) * use) * old; // what this rule leaves of the old value
+    x = blended(old, kept, k) + (x - kept) * k;
+  }
+  if (wraps) { const span = high - low; x = x - span * Math.floor((x - low) / span); }
+  else if (!scaled || k > 1) x = within(x);
   const grid = n.grid!(c);
   c.b.mem[name] = tame(grid > 0 ? Math.round(x / grid) * grid : x);
 }

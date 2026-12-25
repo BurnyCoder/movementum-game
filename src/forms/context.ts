@@ -17,6 +17,8 @@ export interface Rule {
   /** Piece this rule belongs to, or -1. */
   piece: number;
   on: string[]; tick: boolean; atOnce: boolean;
+  /** Lets a stored number run down that the same block sets, a timer or a count. It keeps its pace at every strength. */
+  countdown: boolean;
   slots: Set<Slot>;
   test: Test;
   k: Num;
@@ -80,7 +82,11 @@ export interface Program {
   wind: Vec;
 }
 export interface Ctx {
-  P: Program; w: World; b: Body; dt: number;
+  P: Program; w: World; b: Body;
+  /** Seconds that one use of a rule stands for right now, and how long the whole step of this body is. */
+  dt: number; step: number;
+  /** This body's own clock. Loose things live on the one that slow motion slows; yours is behind by the time you have saved up. */
+  now: number;
   /** Raises an event on the current body. Set by the schedule. */
   raise: (name: string) => void;
 }

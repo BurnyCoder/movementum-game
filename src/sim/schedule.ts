@@ -11,7 +11,7 @@ import { memory } from '../forms/memory';
 import { place } from '../forms/place';
 import { pull } from '../forms/pull';
 import { forwardOf } from '../forms/readings';
-import { settings } from '../forms/settings';
+import { settings, spanTime } from '../forms/settings';
 import { spring } from '../forms/spring';
 import { turn } from '../forms/turn';
 import { KEYS, SLOTS } from '../forms/vocabulary';
@@ -19,56 +19,73 @@ import { groundCheck, leaveGround, moveBody, stuckCheck } from './move';
 import { launch, moveThings } from './things';
 import { readControls } from './controls';
 import { overlaps, pointInside } from './collide';
+import { begin, reached } from './time';
 import { SPEED_LIMIT, type Body, type Input, type World } from './types';
 import { add, dot, isFinite3, len, mad, mul, vec, UP, ZERO } from './vec';
 
 const RUN: Partial<Record<Rule['form'], (c: Ctx, r: Rule, k: number) => void>> = { pull, kick, turn, memory, blast, spring, carry, place, action };
 /** Rules may trigger rules, but only this many times per tick, so that a loop cannot hang the game. */
 const MOST_EVENTS = 300;
+/** A rule on its own clock may be faster than the tick; this is the most it is used in one. */
+const MOST_USES = 100;
 let eventsLeft = MOST_EVENTS;
 
 export function step(P: Program, w: World, input: Input): void {
   w.tick++; w.time += P.dt; w.events = [];
-  const player = w.bodies[0]!, c0 = context(P, w, player);
-  const clock = settings(c0, 'clock');
-  w.pieceTime += P.dt * clock.n.world!;
+  syncSolids(P, w); // a program can serve several worlds (look-ahead, rewind), so its solids may still stand where another one left them
+  const player = w.bodies[0]!, c0 = context(P, w, player, P.dt, w.time); // the clock is asked about the world's time
+  const clock = settings(c0, 'clock', undefined, undefined, P.dt), dt = P.dt * clock.n.world!; // dt is the step of everything but you
+  w.pace = clock.n.world!; w.pieceTime += dt;
   for (const piece of P.moving) if (piece.motion) {
     const m = piece.motion(w.pieceTime);
-    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, clock.n.world!) };
+    w.movers[piece.mover] = { offset: m.offset, velocity: mul(m.velocity, w.pace) };
   }
   syncSolids(P, w);
-  moveThings(P, w, P.dt * clock.n.world!);
+  moveThings(P, w, dt);
   // Blasts set off from here on (an oldest sticky that has to go, for example) wait for the next tick, so that every body feels them once.
   const due = (w.due = w.blasts.length);
-  for (const b of w.bodies) if (b.id > 0 && clock.n.world! > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 });
-  if (w.bodies.length > 1) syncSolids(P, w); // loose things have moved just now
+  const loose = w.bodies.length > 1;
+  if (loose && dt > 0) {
+    syncSolids(P, w, w.pace); // loose things are slowed down themselves, so to them everything else moves at its true speed
+    for (const b of w.bodies) if (b.id > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 }, dt, w.pieceTime);
+  }
+  if (dt > 0 || !loose) felt(w, due, 'feltByThings');
+  if (loose) syncSolids(P, w); // they have moved just now
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
   const seen = player.keys;
   player.keys = input.keys; // so that a key can hold the time and let it go again
-  const holding = P.sets[0]!.settings.clock.find((r) => r.hold?.(c0));
+  const holding = P.sets[0]!.settings.clock.find((r) => r.hold?.(c0)), most = Math.floor(clock.n.bank! + 1e-9); // only whole steps can be saved
   player.keys = seen;
-  if (holding && clock.n.bank! > 0) { w.bank = Math.min(clock.n.bank!, w.bank + 1); return; }
+  if (holding && most > 0) { w.bank = Math.min(most, w.bank + 1); return; }
   const runs = Math.min(w.bank + 1, Math.max(1, Math.round(clock.n.spend!)));
+  for (let i = 0; i < runs; i++) { w.yourTime += P.dt; runBody(P, w, player, input, P.dt, w.yourTime); if (i === 0) felt(w, due, 'feltByYou'); }
   w.bank += 1 - runs;
-  for (let i = 0; i < runs; i++) runBody(P, w, player, input);
-  w.blasts = w.blasts.slice(due);
+  w.blasts = w.blasts.filter((q) => !(q.feltByYou && q.feltByThings));
 }
+/** Marks the blasts of this tick, so that saved-up time does not push you once per saved tick. Copies share blasts, so they are replaced, not changed. */
+function felt(w: World, due: number, by: 'feltByYou' | 'feltByThings'): void { w.blasts = w.blasts.map((q, i) => (i < due && !q[by] ? { ...q, [by]: true } : q)); }
 
-export function context(P: Program, w: World, b: Body): Ctx {
-  const c: Ctx = { P, w, b, dt: P.dt, raise: (name) => raise(c, name) };
+/** "step" is how long this body's step is, "now" the time on its own clock. */
+export function context(P: Program, w: World, b: Body, step = P.dt, now = b.id > 0 ? w.pieceTime : w.yourTime): Ctx {
+  const c: Ctx = { P, w, b, dt: step, step, now, raise: (name) => raise(c, name) };
   return c;
 }
 
-/** Solids of movers and loose things follow their state. */
-export function syncSolids(P: Program, w: World): void {
+/**
+ * Solids of movers, conveyors and loose things follow their state. Their speeds are the ones that somebody sees whose own time runs at the pace
+ * "seenAt": yours is 1, so to you they are slowed down with everything else.
+ */
+export function syncSolids(P: Program, w: World, seenAt = 1): void {
+  const pace = w.pace / seenAt;
   for (const piece of P.moving) {
-    if (piece.mover >= 0) for (const s of [...piece.solids, ...piece.zone]) { s.offset = w.movers[piece.mover]!.offset; s.velocity = add(w.movers[piece.mover]!.velocity, (piece.look.flow as typeof ZERO | undefined) ?? ZERO); }
-    if (piece.loose >= 0) { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = b.v; } }
+    const flow = mul((piece.look.flow as typeof ZERO | undefined) ?? ZERO, pace), m = w.movers[piece.mover];
+    if (piece.loose < 0) for (const s of [...piece.solids, ...piece.zone]) { if (m) s.offset = m.offset; s.velocity = m ? add(mul(m.velocity, 1 / seenAt), flow) : flow; }
+    else { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = mul(b.v, pace); } }
   }
 }
 
-function runBody(P: Program, w: World, b: Body, input: Input): void {
-  const c = context(P, w, b);
+function runBody(P: Program, w: World, b: Body, input: Input, dt: number, now: number): void {
+  const c = context(P, w, b, dt, now);
   eventsLeft = MOST_EVENTS;
   b.p0 = b.p; b.v0 = b.v; b.carry = ZERO; b.impact = 0; b.lost = 0;
   if (P.memory > 0) { b.past.push(b.p.x, b.p.y, b.p.z, b.v.x, b.v.y, b.v.z); if (b.past.length > 6 * P.memory) b.past.splice(0, b.past.length - 6 * P.memory); }
@@ -86,7 +103,7 @@ function runBody(P: Program, w: World, b: Body, input: Input): void {
     for (const r of rules.tick[i]!) attempt(c, r);
   }
   if (!b.standing) b.highest = Math.max(b.highest, b.p.y);
-  b.tilt += b.tiltRate * P.dt;
+  b.tilt += b.tiltRate * dt;
   safety(c);
 }
 
@@ -95,6 +112,13 @@ function rebuild(c: Ctx): void {
   if (!c.P.signed || c.b.id > 0) return;
   const f = forwardOf(c.b.face);
   c.b.v = vec(f.x * c.b.drive, c.b.v.y, f.z * c.b.drive);
+}
+
+/** After a change to such a body: a new speed along its way or a new way decides its velocity, a push decides its speed along the way. */
+function follow(c: Ctx, old: Body['v'], drive: number, face: number): void {
+  const b = c.b;
+  if (!c.P.signed || b.id > 0) return;
+  if (b.drive !== drive || b.face !== face) rebuild(c); else if (b.v !== old) b.drive = dot(b.v, forwardOf(b.face));
 }
 
 function keyEvents(c: Ctx): void {
@@ -110,10 +134,10 @@ function keyEvents(c: Ctx): void {
 function timers(c: Ctx): void {
   const a = c.b.action;
   for (const [name, x] of Object.entries(c.b.also)) {
-    if (c.w.time - x.since >= x.longest) endBeside(c, name);
+    if (reached(c.now, x.since + x.longest)) endBeside(c, name);
     else for (const [tag, f] of c.P.sets[c.b.set]!.all[x.rule]?.mutes ?? []) x.mutes[tag] = f(c);
   }
-  if (a && c.w.time - a.since >= a.longest) { endAction(c); return; }
+  if (a && reached(c.now, a.since + a.longest)) { endAction(c); return; }
   if (a) for (const [tag, f] of c.P.sets[c.b.set]!.all.find((r) => r.index === a.rule)?.mutes ?? []) a.mutes[tag] = f(c);
   fitHeight(c);
 }
@@ -121,12 +145,13 @@ function timers(c: Ctx): void {
 function blasts(c: Ctx): void {
   for (const q of c.w.blasts.slice(0, c.w.due)) {
     const T = c.P.things[q.thing]!, b = c.b;
+    if (b.id === 0 ? q.feltByYou : q.feltByThings) continue;
     b.blastFrom = q.p; b.blastHit = q.hit; b.blastSource = q.thing;
     b.blastDistance = q.direct === b.id ? 0 : len(mad(q.p, b.p, -1));
     if (len(mad(mad(b.p, UP, b.height / 2), q.p, -1)) > T.reach(c) + b.height) continue;
     b.mem['blast strength'] = q.strength;
     const before = len(b.v), was = b.v;
-    for (const r of T.rules) if ((r.target !== 'self' || q.owner === b.id) && r.test(c)) RUN[r.form]?.(c, r, r.k(c));
+    for (const r of T.rules) if ((r.target !== 'self' || q.owner === b.id) && r.test(c)) { const old = b.v, drive = b.drive, face = b.face, k = r.k(c) * muted(b, r.tag); if (k !== 0) RUN[r.form]?.(c, r, k); follow(c, old, drive, face); }
     credit(c, T.key, before);
     if (b.v !== was) c.raise('blast');
   }
@@ -134,8 +159,9 @@ function blasts(c: Ctx): void {
 function payments(c: Ctx): void {
   const b = c.b;
   if (!b.payments.length) return;
-  for (const p of b.payments) { const before = len(b.v); b.v = add(b.v, p.dv); credit(c, p.source, before); }
-  b.payments = b.payments.flatMap((p) => (p.left > 1 ? [{ ...p, left: p.left - 1 }] : []));
+  const parts = (p: Body['payments'][0]): number => Math.min(p.left, c.step / p.step); // the clock of a thing may run slower or faster by now
+  for (const p of b.payments) { const old = b.v; b.v = mad(b.v, p.dv, parts(p)); follow(c, old, b.drive, b.face); credit(c, p.source, len(old)); }
+  b.payments = b.payments.flatMap((p) => { const left = p.left - parts(p); return left > 1e-9 ? [{ ...p, left }] : []; });
 }
 
 /** Which zones the body is inside of, and which solid pieces it touches. Raises enter and leave events with the pieces' tags. */
@@ -161,11 +187,11 @@ function meets(c: Ctx, z: Ctx['P']['solids'][number]): boolean {
 /** Tell every rule that listens. Rules without a wait run at once; the others keep a due time. */
 export function raise(c: Ctx, name: string): void {
   if (eventsLeft-- <= 0) return;
-  const b = c.b, now = c.w.time;
+  const b = c.b, now = c.now;
   b.seen[name] = now;
   if (b.id === 0) c.w.events.push({ name, body: b.id, p: b.p });
   // A jump uses up the grace time ("late") of every waiting press, otherwise a second tap would jump again from the same take-off.
-  if (name === 'jump') { b.mem['#jumped'] = c.w.tick; if (b.standing) leaveGround(c); for (const st of b.rules) st.okAt = -1e5; }
+  if (name === 'jump') { b.mem['#jumped'] = c.now; if (b.standing) leaveGround(c); for (const st of b.rules) st.okAt = -1e5; }
   if (name.startsWith('throw:')) launch(c, Number(name.slice(6)));
   if (name.startsWith('x:fire#')) for (const q of c.w.projectiles) if (q.owner === b.id && q.thing === Number(name.slice(7))) q.fire = true;
   for (const r of c.P.sets[b.set]!.hearing(name)) {
@@ -174,40 +200,46 @@ export function raise(c: Ctx, name: string): void {
     if (r.reset.includes(name)) { st.readyAt = 0; st.clock = 0; }
     if (r.tick || !r.on.includes(name)) continue;
     if (r.piece >= 0 && !name.includes('#') && !b.inside.includes(r.piece)) continue;
-    const at = now + r.delay(c), lasts = r.lasts(c);
-    if (lasts > 0) st.windowEnd = at + lasts;
-    if (r.atOnce) { if (r.test(c)) fire(c, r); }
-    else if (lasts === 0) st.due.push(at);
-    else st.due = [at];
+    st.window = r.lasts(c);
+    if (!RUN[r.form] && st.window <= 0) continue; // a setting that lasts no time is never asked for
+    if (!r.atOnce) st.due.push(spanTime(c, r) + r.delay(c));
+    else if (r.test(c)) fire(c, r);
   }
+}
+
+/** Do the conditions hold, or did they until a moment ago ("late")? */
+function ready(c: Ctx, r: Rule): boolean {
+  const st = c.b.rules[r.index]!, late = r.late(c);
+  if (r.test(c)) { st.okAt = c.now; return true; }
+  return late > 0 && reached(st.okAt + late, c.now);
+}
+/** A rule that acts all the time, or all through a time span: once per step, or as often as its own clock says. Several slots share the step between them. */
+function goOn(c: Ctx, r: Rule, usable: boolean): void {
+  const st = c.b.rules[r.index]!, every = r.every(c), dt = c.dt;
+  if (every <= 0) { if (usable) fire(c, r); return; }
+  st.clock += dt / r.slots.size; c.dt = every;
+  for (let i = 0; reached(st.clock, every); i++) {
+    if (i === MOST_USES) { st.clock = 0; break; }
+    st.clock -= every;
+    if (i === 0 ? usable : ready(c, r)) fire(c, r);
+  }
+  c.dt = dt;
 }
 
 /** Should this rule run in this slot now? Ordinary rules: yes, on their own clock. Event rules: while due or inside their window. */
 function attempt(c: Ctx, r: Rule): void {
-  const st = c.b.rules[r.index]!, now = c.w.time, late = r.late(c);
-  const ok = r.test(c);
-  if (ok) st.okAt = now;
-  const usable = ok || (late > 0 && now - st.okAt <= late);
-  if (r.tick) {
-    const every = r.every(c);
-    if (every > 0) {
-      st.clock += c.dt;
-      if (st.clock < every - 1e-9) return;
-      st.clock -= every;
-      const dt = c.dt; c.dt = every;
-      if (usable) fire(c, r);
-      c.dt = dt;
-    } else if (usable) fire(c, r);
-    return;
-  }
-  if (st.windowEnd >= now && st.due.length && st.due[0]! <= now) { if (usable) fire(c, r); return; }
+  const st = c.b.rules[r.index]!, now = c.now, usable = ready(c, r);
+  if (r.tick) { goOn(c, r, usable); return; }
+  const over = reached(now, st.windowEnd);
+  if (begin(st, now) && over) st.clock = Math.max(0, r.every(c) - c.dt / r.slots.size); // so that the first use comes at once
+  if (!reached(now, st.windowEnd)) { goOn(c, r, usable); return; }
   if (r.lasts(c) > 0) return;
   const early = r.early(c), waiting: number[] = [];
   let done = false;
   for (const t of st.due) {
-    if (t > now + 1e-9) waiting.push(t);
+    if (!reached(now, t)) waiting.push(t);
     else if (!done && usable) { done = true; fire(c, r); }
-    else if (!usable && now - t < early) waiting.push(t);
+    else if (!usable && !reached(now, t + early)) waiting.push(t);
   }
   st.due = waiting;
 }
@@ -215,18 +247,24 @@ function attempt(c: Ctx, r: Rule): void {
 /** Run a rule for real: check uses, cooldown and mutes, apply it, keep the books, raise what follows. */
 function fire(c: Ctx, r: Rule): void {
   const b = c.b, st = b.rules[r.index]!, run = RUN[r.form];
-  if (!run || c.w.time < st.readyAt - 1e-9 || st.usesLeft <= 0) return;
+  if (!run || !reached(c.now, st.readyAt) || st.usesLeft <= 0) return;
   const k = r.k(c) * muted(b, r.tag);
   if (k === 0) return;
-  const before = len(b.v), old = b.v, drive = b.drive, face = b.face, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
+  const before = len(b.v), old = b.v, drive = b.drive, face = b.face, owed = b.payments.length, count = Math.min(500, Math.max(1, Math.round(r.repeat(c))));
   const was = r.keepIf ? r.keepIf[0](c) : 0;
   for (let i = 0; i < count; i++) run(c, r, k);
-  if (c.P.signed && b.id === 0) { if (b.drive !== drive || b.face !== face) rebuild(c); else if (b.v !== old) b.drive = dot(b.v, forwardOf(b.face)); }
-  if (r.keepIf && (r.keepIf[1] === 'up' ? r.keepIf[0](c) < was : r.keepIf[0](c) > was)) { b.v = old; return; }
+  follow(c, old, drive, face);
+  if (r.keepIf) {
+    const now = b.v;
+    for (const p of b.payments.slice(owed)) b.v = mad(b.v, p.dv, p.left); // judged by the whole change, also when it is paid out over time
+    const after = r.keepIf[0](c);
+    b.v = now;
+    if (r.keepIf[1] === 'up' ? after < was : after > was) { b.v = old; b.drive = drive; b.face = face; b.payments = b.payments.slice(0, owed); return; }
+  }
   if (!isFinite3(b.v)) b.v = old;
   if (len(b.v) > SPEED_LIMIT) { b.v = mul(b.v, SPEED_LIMIT / len(b.v)); c.w.runaway ??= r.key; }
   credit(c, r.key, before);
-  st.readyAt = c.w.time + r.cooldown(c);
+  st.readyAt = c.now + r.cooldown(c);
   if (r.uses !== null) st.usesLeft--;
   for (const e of r.then) c.raise(e);
 }

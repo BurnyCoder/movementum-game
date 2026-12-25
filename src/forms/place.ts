@@ -39,7 +39,8 @@ export function place(c: Ctx, r: Rule): void {
   const s = len(v), low = n.smallest!(c), high = n.largest!(c);
   if (s > high) v = mul(v, high / s); else if (s < low) v = mul(s > 1e-9 ? unit(v) : r.s.to === 'exit' ? exitWay(c) : forwardOf(b.yaw), low);
   b.v = v;
-  if (n.throughFor!(c) > 0) { b.ghostUntil = c.w.time + n.throughFor!(c); b.ghostPiece = r.s.through === 'what you touch' ? c.P.solids[b.standing ? b.floorSolid : b.touched]?.piece ?? -1 : -1; }
+  if (c.P.signed && b.id === 0) b.drive = dot(v, forwardOf(b.face)); // a body that stores one speed along its front stores the new one
+  if (n.throughFor!(c) > 0) { b.ghostUntil = c.now + n.throughFor!(c); b.ghostPiece = r.s.through === 'what you touch' ? c.P.solids[b.standing ? b.floorSolid : b.touched]?.piece ?? -1 : -1; }
   c.raise('place');
 }
 
@@ -88,7 +89,8 @@ function through(c: Ctx, r: Rule): boolean {
     const inR = rightOf(inYaw), outR = rightOf(e.yaw), inU = cross(inR, inN), outU = cross(outR, outN);
     const turned = add(add(mul(outN, -dot(b.v, inN)), mul(outR, -dot(b.v, inR))), mul(outU, dot(b.v, inU)));
     b.v = add(mul(b.v, 1 - t), mul(turned, t));
-    b.yaw += t * (e.yaw - inYaw + Math.PI);
+    const by = t * (e.yaw - inYaw + Math.PI);
+    b.yaw += by; b.face += by; // bodies that store one driving speed go where they face
   }
   b.p = vec(e.at.x, e.at.y, e.at.z);
   return true;

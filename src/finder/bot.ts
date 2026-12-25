@@ -43,7 +43,11 @@ const randomPitch = (d: Dice): number => pick(d, [0, 0, -1.5, between(d, -1.5, 1
 /** Keys besides walking that some rule or thrown thing listens to. Only those are searched, so that extra keys do not waste tries. */
 export function keysUsed(P: Program, stack: Stack): Key[] {
   const text = JSON.stringify(stack.blocks) + JSON.stringify(stack.body);
-  return KEYS.filter((k) => !['forward', 'back', 'left', 'right'].includes(k) && k !== 'load' && k !== 'pause' && (P.controls.allowed & (1 << KEYS.indexOf(k))) !== 0 && new RegExp(`(press|release|key|doubletap|double):${k}\\b`).test(text));
+  return KEYS.filter((k) => !['forward', 'back', 'left', 'right'].includes(k) && k !== 'load' && k !== 'pause' && (P.controls.allowed & (1 << KEYS.indexOf(k))) !== 0 && hears(text, k));
+}
+/** Do these rows, written out as text, listen to a key: "press:use", "key:use"? The load and pause keys also raise events of their own. */
+export function hears(rows: string, k: Key): boolean {
+  return new RegExp(`(press|release|key|doubletap|double):${k}\\b`).test(rows) || (k === 'load' && rows.includes('"load"')) || (k === 'pause' && /"(pause|resume)"/.test(rows));
 }
 export function randomSegment(d: Dice, keys: Key[]): Segment {
   return { seconds: between(d, 0.1, 1.25), forward: pick(d, [1, 1, 0, -1] as const), side: pick(d, [0, 1, -1] as const), follows: d() < 0.5, press: Object.fromEntries(keys.map((k) => [k, randomPress(d)])), view: randomView(d), pitch: randomPitch(d) };

@@ -13,11 +13,14 @@ import { forwardOf, middle, reading } from './readings';
 
 const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 
+/** Seconds that a force acts per use; 1 if its amounts are meant per use. */
+const acting = (c: Ctx, r: Rule): number => (r.clock === 'tick' ? 1 : c.dt);
+
 export function spring(c: Ctx, r: Rule, k: number): void {
   const b = c.b;
   switch (r.s.target) {
     case 'overlap': for (let i = Math.max(1, Math.round(r.n.rounds!(c))); i > 0; i--) if (!pushOut(c, r, k)) return; return;
-    case 'tilt': b.tiltRate += k * c.dt * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
+    case 'tilt': b.tiltRate += k * acting(c, r) * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
     case 'height': return stretch(c, r, k, aboveGround(c) - r.n.rest!(c), DOWN);
     case 'path': { const q = nearestOnPath(c, r.n.letsGoAt!(c)); if (!q) return; b.anchor = q.at; ride(c, r, k, q); return; }
     case 'held': return hold(c, r, k);
@@ -31,7 +34,7 @@ function hold(c: Ctx, r: Rule, k: number): void {
   if (!q || b.held <= 0) return;
   const goal = mad(mad(b.p, UP, b.height * 0.85), forwardOf(b.yaw, b.pitch), r.n.rest!(c)), d = sub(goal, middleOf(q)), x = len(d), way = unit(d);
   if (x > r.n.letsGoAt!(c)) { b.held = -1; c.raise('x:drop'); return; }
-  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / c.dt)), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), c.dt);
+  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / c.dt)), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
   q.v = mad(q.v, want, k);
   b.v = mad(b.v, want, (-k * r.n.other!(c) * q.mass) / b.mass);
 }
@@ -47,7 +50,7 @@ function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
   const way = r.d.direction ? r.d.direction(c) : mul(dir, x < 0 ? -1 : 1);
   if (r.s.result === 'position') { b.p = mad(b.p, way, size * k); return; }
   let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / c.dt - dot(b.v, way))
-    : tame((n.stiffness!(c) * pow(size, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, way)) * c.dt);
+    : tame((n.stiffness!(c) * pow(size, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, way)) * acting(c, r));
   dv = Math.min(dv, n.largest!(c)) * k;
   b.v = mad(b.v, way, dv);
   const other = b.held >= 0 ? c.w.bodies[b.held] : undefined, share = n.other!(c);
@@ -72,7 +75,7 @@ function pushOut(c: Ctx, r: Rule, k: number): boolean {
     if (r.s.snapTo === 'grid line ahead') { out = r.d.direction ? mainAxis(out) : vec(b.v.x < 0 ? -1 : 1, 0, 0); far = toNextLine(dot(b.p, out), n.grid!(c) || 1); } // old tile games move you to the next tile edge
     if (r.s.result === 'position') move = mad(move, out, (far + (depth > 0 && !r.s.snapTo?.startsWith('grid') ? SKIN : 0)) * w * k); // a hair further, so that you touch it from outside
     else if (r.s.result === 'speed') speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / c.dt) * w * k);
-    else speed = mad(speed, out, tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * c.dt) * w * k);
+    else speed = mad(speed, out, Math.min(n.largest!(c), tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * acting(c, r))) * w * k);
     const other = c.w.bodies.find((q) => q.id === c.P.pieces[o.solid.piece]?.loose);
     if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / c.dt) * b.mass) / other.mass);
   });
@@ -103,9 +106,9 @@ function nearestOnPath(c: Ctx, reach: number): OnPath | null {
  * counts, so gravity pays as on a slope without friction, and bends turn your speed without costing any.
  */
 function ride(c: Ctx, r: Rule, k: number, q: OnPath): void {
-  const b = c.b, m = b.mem, riding = c.w.tick - (m['#rail'] ?? -10) <= 1, before = riding ? vec(m['#rail x'], m['#rail y'], m['#rail z']) : unit(b.v);
+  const b = c.b, m = b.mem, riding = c.now - (m['#rail'] ?? -1e5) <= 1.5 * c.step, before = riding ? vec(m['#rail x'], m['#rail y'], m['#rail z']) : unit(b.v);
   const way = dot(before, q.along) < 0 ? mul(q.along, -1) : q.along, s = dot(b.v, before);
-  m['#rail'] = c.w.tick; m['#rail x'] = way.x; m['#rail y'] = way.y; m['#rail z'] = way.z;
+  m['#rail'] = c.now; m['#rail x'] = way.x; m['#rail y'] = way.y; m['#rail z'] = way.z;
   if (r.s.result === 'position') b.p = mad(b.p, sub(q.at, b.p), Math.min(1, k));
   b.v = add(mul(b.v, 1 - Math.min(1, k)), mul(way, s * Math.min(1, k)));
 }

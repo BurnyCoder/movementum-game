@@ -40,18 +40,20 @@ export interface Gauge { label: string; share: number; text: string }
 export function gauges(w: World, ends: Map<string, number>, fuses: Map<number, number>): Gauge[] {
   const b = w.bodies[0]!, out: Gauge[] = [];
   for (const [name, end] of ends) { const x = b.mem[name] ?? 0; if (x !== 0) out.push({ label: name, share: Math.min(1, Math.abs(x) / end), text: x.toFixed(2) }); }
-  for (const q of w.projectiles) if (q.owner === 0 && Number.isFinite(q.fuseAt)) { const left = Math.max(0, q.fuseAt - w.time); if (!fuses.has(q.id)) fuses.set(q.id, left); out.push({ label: 'fuse', share: left / Math.max(1e-6, fuses.get(q.id)!), text: `${left.toFixed(1)} s` }); }
+  for (const q of w.projectiles) if (q.owner === 0 && Number.isFinite(q.fuseAt)) { const left = Math.max(0, q.fuseAt - w.pieceTime); if (!fuses.has(q.id)) fuses.set(q.id, left); out.push({ label: 'fuse', share: left / Math.max(1e-6, fuses.get(q.id)!), text: `${left.toFixed(1)} s` }); }
   return out.slice(0, 6);
 }
 
 /** How far each jump press was from the landing before or after it. */
 export class Timing {
-  private landed = -9; private pressed = -9; private before = false;
+  private landed = -9; private pressed = -9; private before = false; private time = 0;
   /** Late is above zero, early below. In seconds. */
   last: { off: number; at: number } | null = null; all: number[] = [];
   tick(w: World): void {
     const b = w.bodies[0]!, down = (b.keys & JUMP) !== 0, press = down && !this.before, land = w.events.some((e) => e.body === 0 && e.name === 'land');
     this.before = down;
+    if (w.time < this.time) this.landed = this.pressed = -9; // a restart or a rewind: what was before has nothing to do with this run
+    this.time = w.time;
     if (land) { this.landed = w.time; if (w.time - this.pressed < 0.2) this.put(this.pressed - w.time, w.time); }
     if (press) { this.pressed = w.time; if (!land && w.time - this.landed < 0.2) this.put(w.time - this.landed, w.time); }
   }

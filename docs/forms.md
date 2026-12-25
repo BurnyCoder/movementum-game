@@ -12,7 +12,7 @@ A slider that is left out does nothing. Numbers may be formulas such as `"min([w
 | `if` | list | left out | Conditions that must all hold. A list inside the list means "one of these". |
 | `slot` | list | left out | Where in the tick the rule runs. Several slots are allowed. |
 | `tag` | text | left out | What part this rule plays (friction, gravity, limit ...), so that an action can mute it. |
-| `strength` | number, × | `1` | 0 is off, 1 is the original, more exaggerates. |
+| `strength` | number, × | `1` | 0 is off, 1 is the original, more exaggerates as far as it can. What kicks, blasts, memories and settings take away goes on by equal shares. A pull does more of the same in each step and can stop you. Actions, places, choices, stored numbers that are set, timers and limits that are normally "none" are only on or off: any strength above 0 is the original. |
 | `delay` | number, s | `0` | Wait this long after the event. |
 | `lasts` | number, s | `0` | Keep running this long after the event instead of once. |
 | `spread` | number, s | `0` | Pay the change out over this long instead of at once. |
@@ -28,7 +28,7 @@ A slider that is left out does nothing. Numbers may be formulas such as `"min([w
 | `then` | list | left out | Events this rule raises after it ran. |
 | `each` | `tick`, `substep` | `tick` | Run once per tick, or once per collision substep. |
 | `clock` | `time`, `tick` | `time` | Amounts are per second, or a fixed amount per use. |
-| `on` | `self`, `other`, `both` | `self` | Which body the rule moves: you, the thing you touch, or both. |
+| `on` | `self`, `other`, `both` | `self` | Only for the rules of thrown things: whom it moves when it goes off. You, everybody else, or both. |
 
 Moments inside one tick, in order: `input`, `timers`, `blast`, `stuck`, `ground`, `jump`, `state`, `friction`, `accelerate`, `force`, `before move`, `move`, `hit`, `after move`, `late force`, `landing`, `end`.
 
@@ -52,8 +52,8 @@ Formula: gap = limit - measured speed; change = min(largest, (base + share x gap
 | `largest` | number, m/s | `none` | Largest change per use. |
 | `reach` | number, × | `1` | How far it may go toward the limit. More than 1 overshoots. |
 | `sideways` | number, × | `0` | How much of the speed crosswise to the measured direction is corrected as well. |
-| `relativeTo` | direction | left out | Measure speed against this moving thing instead of the world (ground, wind, giver). |
-| `relativeScale` | number, × | `1` | Multiple of that reference speed. |
+| `relativeTo` | direction | left out | Measure speed against this moving thing instead of the world (ground, touched, held, wind, giver), or against a direction. |
+| `relativeScale` | number, × | `1` | Multiple of that thing's speed. For a direction it is the speed itself. |
 | `verticalCounts` | number, × | `1` | How much of your up and down speed is measured. |
 | `verticalChanges` | number, × | `1` | How much of the correction reaches your up and down speed. |
 | `test` | `from here on`, `only exactly here` | `from here on` | Whether the limit stops you beyond it, or only when hit exactly. |
@@ -179,7 +179,7 @@ Formula: for each direction: change = share x min(cap, giver's speed - already x
 
 | Slider | Takes | Does nothing at | Meaning |
 | --- | --- | --- | --- |
-| `giver` | `ground`, `zone`, `touched`, `held`, `anchor`, `trail`, `wind` | `ground` | Whose motion you take on. |
+| `giver` | `ground`, `zone`, `touched`, `held`, `trail`, `wind` | `ground` | Whose motion you take on. |
 | `sideways` | number, × | `0` | Share of its sideways speed. |
 | `up` | number, × | `0` | Share of its upward speed. |
 | `down` | number, × | `0` | Share of its downward speed. |
@@ -201,7 +201,6 @@ Formula: standing = floor within the probe, slope not too steep, not moving away
 | `steepest` | number, × | `0.7` | Smallest upward part of the floor normal that you can stand on (1 is flat). |
 | `liftOff` | number, m/s | `none` | Moving away faster than this means you are not standing. |
 | `alongNormal` | number, × | `0` | Lift-off is measured straight up (0) or along the floor normal (1). |
-| `contacts` | number | `1` | Contact points needed. |
 | `snapDown` | number, m | `0` | Pulled down onto floor this close. |
 | `snapUp` | number, m | `0` | Lifted onto floor this far above your feet. |
 | `wipeUp` | flag | `false` | Standing sets your up and down speed to zero. |
@@ -372,7 +371,7 @@ A slider can read any of these with square brackets, for example `[flat speed]`.
 | `blast` | away from the blast point |
 | `giver` | the way the thing you touch moves |
 | `wind` | the way the wind blows |
-| `old motion` | your motion a set time ago |
+| `old motion` | your motion at the start of this step |
 | `exit` | out of the exit |
 | `gravity` | the way gravity pulls |
 
@@ -395,7 +394,6 @@ A slider can read any of these with square brackets, for example `[flat speed]`.
 | `pause` | the game was paused |
 | `resume` | the game went on |
 | `load` | a saved state was loaded |
-| `reset` | you respawned |
 
 ## Conditions
 

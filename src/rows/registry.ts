@@ -30,14 +30,15 @@ export class Registry {
     const b = this.edited(c);
     return c.morph && c.morph.t > 0 && this.has(c.morph.to) ? morph(b, this.block(c.morph.to), c.morph.t) : b;
   }
-  /** Changes are keyed "rule.slider" or "controls.slider" and so on. */
+  /** Changes are keyed "rule.slider" or "controls.slider" and so on. The value null takes a slider back to neutral, as in the controls of the demos. */
   edited(c: Chosen): Block {
     const b = structuredClone(c.own ?? this.block(c.id));
     for (const [path, v] of Object.entries(c.edits ?? {})) {
       const [head, ...rest] = path.split('.');
       let at: Record<string, unknown> = /^\d+$/.test(head!) ? (b.rules[Number(head)] as Record<string, unknown>) : ((b as unknown as Record<string, Record<string, unknown>>)[head!] ??= {});
       for (const k of rest.slice(0, -1)) at = (at[k] ??= {}) as Record<string, unknown>;
-      if (at !== undefined) at[rest[rest.length - 1]!] = v;
+      const last = rest[rest.length - 1]!;
+      if (at !== undefined) { if (v === null) delete at[last]; else at[last] = v; }
     }
     return b;
   }

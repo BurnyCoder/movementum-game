@@ -12,7 +12,8 @@ import { acos, asin, atan2, cos, exp, pow, sin, PI } from '../sim/dmath';
 export const UNITS: Record<string, number> = {
   m: 1, cm: 0.01, km: 1000, u: 0.025, s: 1, ms: 0.001, h: 3600, deg: PI / 180, rad: 1, kg: 1, mph: 0.44704, kmh: 1 / 3.6,
 };
-export type Fn<C> = (c: C) => number;
+/** "fixed" marks one that is always the same. */
+export interface Fn<C> { (c: C): number; fixed?: true }
 export interface Reader<C> {
   reading(name: string): Fn<C>;
   /** Value of a reading some seconds ago, or its mean, low or high over a span. */
@@ -102,7 +103,8 @@ export function parse<C>(src: string, read: Reader<C>, local: Record<string, num
       if (['past', 'mean', 'low', 'high'].includes(t.text)) {
         const r = ts[i]!; if (r.kind !== 'read') fail(`${t.text}() needs a [reading]`);
         i++; need(',');
-        const span = sum(); need(')');
+        const from = i, span = sum(), plain = ts.slice(from, i).every((x) => x.kind !== 'read'); need(')');
+        if (plain) span.fixed = true;
         return read.history(r.text, t.text as 'past', span);
       }
       const args: Fn<C>[] = [compare()];

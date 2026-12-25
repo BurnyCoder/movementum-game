@@ -18,7 +18,9 @@ A trick is a **block** in `data/tricks/<family>.json`: a few **rules**, each one
 
 - **badge**: `source code` (numbers read in published code or a decompilation), `documented` (guides, measurements), `model` (cause or numbers unknown). `idea: true` marks inventions of this project. `typedIn: true` marks a row that simply types in the final speed; avoid it, and give it the badge `model`.
 - **sources** are needed for every badge except `model`. Never invent a link: use only links that stand in `research/`.
-- **plain, how, why** are shown to players. Short, everyday words, no jargon without explanation.
+- **plain, how, why** are shown to players. Short, everyday words, no jargon without explanation. Name keys by their letter in the default layout (`src/game/input.ts`), with the role in brackets where it helps: "press L (load)", not "press the load key"; E is `dash`, F is `use`, Q is `swap`, O is `pause`. `tests/keys.test.ts` checks that the rules, thrown things or demo hands of the card really hear every key it names, and the same for puzzle tips and signs.
+- **clip**: `true` for a block that teleports the player, goes through walls, or gains something from saving and loading. Loading that only undoes a loss does not count. Runs with it have a record list of their own. A block that only moves the body by a little (a step up, a nudge out of a wall) does not get it.
+- **needs**: ids of other blocks, or of pieces in `data/world/pieces.json`, without which the trick cannot work. The card shows them and offers to add what is missing.
 - **units**: `w` = metres per length unit of the game, `t` = seconds per tick of the game. Then write `"4 w/t"` for 4 units per tick and `"1.5 w/t/t"` for 1.5 units per tick per tick (use `t` once per tick). Without them use the built-in units: `m/s`, `m/s2`, `u/s`, `u/s2`, `u` (0.025 m), `km/h`, `deg`, `ms`.
 - **exclusive**: blocks with the same word replace each other. Only for things that cannot exist twice: `base` (whole walking rulesets), `body`, `style` (run styles). Everything else must stack.
 - **variantOf**: id of the block that this one is a game variant of, such as the hop cap of another game. Leave it out for the main variant.
@@ -63,7 +65,7 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 
 **Vehicles** are the same upright body with a facing: `controls` with `"faces": "steering", "turnRate": ...`; the engine is a pull along `facing`; tyre grip is a pull of the `side` speed to 0.
 
-**Thrown things** (`things`): `speed`, `up`, `inherits`, `aim`, `from` (share of body height), `gravity` (m/s2), `bounce`, `fuse`, `arm`, `goesOff` (`contact`, `body`, `fuse`, `button`), `sticks`, `most`, `reach`, `size`, `look`, `rules`. A rule throws one with `"then": ["throw:rocket"]` and sets them off with `"then": ["x:fire rocket"]`.
+**Thrown things** (`things`): `speed`, `up`, `inherits`, `aim`, `from` (share of body height), `gravity` (m/s2), `bounce`, `fuse`, `arm`, `goesOff` (`contact`, `rest`, `fuse`, `button`), `sticks`, `most`, `reach`, `size`, `look`, `rules`. A rule throws one with `"then": ["throw:rocket"]` and sets them off with `"then": ["x:fire rocket"]`.
 
 **Ropes and hooks**: `{ "form": "place", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 60 }` sets the anchor, `"when": "release:use", "to": "nowhere"` lets go, and a `spring` with `target: anchor`, `acts: "too far"` pulls. **Grabbing**: `what: "held thing"` with `to: "aim"`, then a `spring` with `target: held`.
 
@@ -87,6 +89,15 @@ Ground, hit and clock rules are settings: later ones win, slider by slider.
 - On the default base, small upward pushes add up while you stand, until they pass the lift-off speed (3.5 m/s). That is why jetpacks and hovers can lift you gently.
 - `then` fires whenever the rule ran, even if the form found nothing to change.
 - `prestep` of a thrown thing is flown, not skipped: a wall in between stops it.
+- `relativeTo` of a pull measures your speed against something that moves: `ground`, `touched`, `held`, `wind` or `giver`. A direction works too and counts as a speed of 1 m/s, scaled by `relativeScale`.
+- `on` (`self`, `other`, `both`) works only in the rules of a thrown thing: it says whether the thing or whoever it touches is moved.
+- Every body has a clock of its own. Slow motion with `world` below 1 slows loose things and their times. Saved-up steps (`bank`) hold back yours. Times in your rules count on your clock. Only the time spans (`lasts`) of clock rules count on the clock of the world, because a rule that holds your time could otherwise never end. So do `[time]` and `[since:...]` where they decide about `world`, `bank`, `spend` or `hold`, but not where they decide about `moving`. While steps are saved the two clocks differ by the saved time; `lasts` is the safe choice.
+- Strength k above 1 goes on in equal steps when something grows (a factor of 2 becomes 3 at k = 2) and in equal shares when it shrinks (a half becomes a quarter), so kicks, blasts, memories and settings that take something away never turn it round. It is the outcome that counts: a kick that leaves your speed as it is does so at every strength, whatever its `keep` and `add` say. A kick with a negative `keep` does turn you round, and at k = 2 twice as hard. A pull is different: its strength multiplies the change of each step. With a limit of 0 it stops you, and with `baseAbove: none` and `push: travel` it can push you past zero.
+- Settings on the way between two directions (`upward`, `oldWay`, `alongNormal`, `steepest`) and shares of a turn stop at 1, the second direction.
+- A memory that is `set` is set at every strength above 0, because half of a moment or of a yes would mean something else. If the same block lets this number run down with `leak` or with `add: -1`, it is a timer or a count, and keeps its pace at every strength. All other `add`, `keep`, `fill` and `leak` grow and shrink with the strength.
+- A `ground`, `hit` or `clock` rule that an event starts needs `lasts`. Without it the rule would never count, so the checker refuses it.
+- A block that replaces a tag by 0 and brings its own jump switches off the ordinary jump at every strength above 0. Two jumps cannot share one take-off.
+- An action of N steps ends in the slot `timers`, N steps after the step in which it began. Slots before the one that started it miss the first of these steps, so they see it N - 1 times. Only `input`, which comes before `timers`, sees it once more at the end.
 
 **Levels that teach**: a zone may carry `hint` (text while you are inside), `gives` and `takes` (blocks), `tune` (one slider under the mouse wheel, with `best` for the solver) and `hidden` (not drawn). See `tools/levels/first-run.mjs`.
 

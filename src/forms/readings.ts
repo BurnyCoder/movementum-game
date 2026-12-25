@@ -4,7 +4,7 @@ import { footSupport, sweep } from '../sim/collide';
 import { add, cross, dot, flat, flatLen, len, mad, mix, mul, sub, unit, vec, UP, ZERO, type Vec } from '../sim/vec';
 import { rotate } from '../sim/brush';
 import { solidOf, type Ctx, type Dir, type Num, type Test } from './context';
-import { AXES, EVENTS, FACTS, KEYS, READINGS, type Key } from './vocabulary';
+import { AXES, EVENTS, FACTS, KEYS, MOVERS, READINGS, type Key } from './vocabulary';
 
 /** Yaw 0 looks along -z and turns left (counter-clockwise seen from above), as in three.js. */
 export const forwardOf = (yaw: number, pitch = 0): Vec => { const c = cos(pitch); return vec(-sin(yaw) * c, sin(pitch), -cos(yaw) * c); };
@@ -30,10 +30,10 @@ const AIR: Record<string, (c: Ctx) => number> = {
   'giver speed': (c) => len(giverVelocity(c, 'ground')) || len(giverVelocity(c, 'touched')),
   'gravity': (c) => gravityHere(c),
   'dt': (c) => c.dt,
-  'time': (c) => c.w.time,
-  'air time': (c) => (c.b.standing ? 0 : c.w.time - c.b.airSince),
-  'ground time': (c) => (c.b.standing ? c.w.time - c.b.groundSince : 0),
-  'stuck time': (c) => (c.b.stuck ? c.w.time - c.b.stuckSince : 0),
+  'time': (c) => c.now,
+  'air time': (c) => (c.b.standing ? 0 : c.now - c.b.airSince),
+  'ground time': (c) => (c.b.standing ? c.now - c.b.groundSince : 0),
+  'stuck time': (c) => (c.b.stuck ? c.now - c.b.stuckSince : 0),
   'height': (c) => c.b.p.y,
   'above ground': (c) => heightAbove(c),
   'fallen': (c) => Math.max(0, c.b.highest - c.b.p.y),
@@ -100,20 +100,23 @@ function shareIn(c: Ctx, tag: string): number {
   return Math.max(0, most) / c.b.height;
 }
 function slopeTravel(c: Ctx): Vec {
-  const n = c.b.standing || c.b.airSince === c.w.time ? c.b.floorN : UP, t = flat(c.b.v); // the jump of this tick still knows its slope
+  const n = c.b.standing || c.b.airSince === c.now ? c.b.floorN : UP, t = flat(c.b.v); // the jump of this tick still knows its slope
   return unit(mad(t, n, -dot(t, n)));
 }
 /** Velocity of whatever may carry you. Kept for a moment after contact so that late jumps still profit. */
 export function giverVelocity(c: Ctx, who: string): Vec {
-  const b = c.b;
+  const b = c.b, pace = b.id > 0 ? 1 : c.w.pace; // to you, things and the wind are slowed down with the world; solids already are (syncSolids)
   switch (who) {
-    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : b.airSince === c.w.time && b.giverAt === c.w.time ? b.giver : ZERO;
+    case 'ground': return b.standing ? solidOf(c, b.floorSolid)?.velocity ?? ZERO : b.airSince === c.now && b.giverAt === c.now ? b.giver : ZERO;
     case 'touched': return solidOf(c, b.touched)?.velocity ?? ZERO;
-    case 'held': return b.held >= 0 ? c.w.bodies[b.held]?.v ?? ZERO : ZERO;
-    case 'wind': return c.P.wind;
+    case 'held': return b.held >= 0 ? mul(c.w.bodies[b.held]?.v ?? ZERO, pace) : ZERO;
+    case 'wind': return mul(c.P.wind, pace);
     default: return b.giver;
   }
 }
+
+/** Moving things that a speed can be measured against. Any other name there is a direction, and "relativeScale" is its speed. */
+export const velocityOf = (who: string): Dir | null => (who in MOVERS ? (c) => giverVelocity(c, who) : null);
 
 const DIRS: Record<string, Dir> = {
   'up': () => UP, 'down': () => vec(0, -1), 'gravity': () => vec(0, -1),
@@ -144,7 +147,7 @@ export function reading(name: string): Num {
   if (name.startsWith('share in:')) { const tag = name.slice(9); return (c) => shareIn(c, tag); }
   if (name.startsWith('drop ahead:')) { const far = Number(name.slice(11)); if (!(far >= 0)) throw new Error('"drop ahead:" takes a distance in metres'); return (c) => dropAhead(c, far); }
   if (name.startsWith('mem:')) { const k = name.slice(4); return (c) => c.b.mem[k] ?? 0; }
-  if (name.startsWith('since:')) { const k = name.slice(6); return (c) => c.w.time - (c.b.seen[k] ?? -1e5); }
+  if (name.startsWith('since:')) { const k = name.slice(6); return (c) => c.now - (c.b.seen[k] ?? -1e5); }
   if (name.startsWith('along ')) { const d = direction(name.slice(6)); return (c) => dot(c.b.v, d(c)); }
   const f = fact(name);
   return (c) => (f(c) ? 1 : 0);
@@ -160,7 +163,7 @@ export function history(name: string, how: 'past' | 'mean' | 'low' | 'high', spa
     return f({ ...c, b });
   };
   return (c) => {
-    const n = Math.max(0, Math.round(span(c) / c.P.dt));
+    const n = Math.max(0, Math.round(span(c) / c.step));
     if (how === 'past') return at(c, n);
     const count = Math.min(n, c.b.past.length / 6 - 1);
     let sum = 0, lo = Infinity, hi = -Infinity;
@@ -183,7 +186,7 @@ export function direction(d: DirData, num: (x: number | string) => Num = (x) => 
   if ('vec' in d) { const v = unit(vec(...d.vec)); return () => v; }
   if ('past' in d) {
     const f = direction(d.past, num), ago = num(d.ago);
-    return (c) => { const h = c.b.past, i = Math.max(0, h.length / 6 - 1 - Math.round(ago(c) / c.P.dt)) * 6; return h.length ? f({ ...c, b: { ...c.b, p: vec(h[i], h[i + 1], h[i + 2]), v: vec(h[i + 3], h[i + 4], h[i + 5]) } }) : f(c); };
+    return (c) => { const h = c.b.past, i = Math.max(0, h.length / 6 - 1 - Math.round(ago(c) / c.step)) * 6; return h.length ? f({ ...c, b: { ...c.b, p: vec(h[i], h[i + 1], h[i + 2]), v: vec(h[i + 3], h[i + 4], h[i + 5]) } }) : f(c); };
   }
   if ('blend' in d) {
     const parts = d.blend.map(([x, w]) => [direction(x, num), num(w)] as const);

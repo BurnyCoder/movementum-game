@@ -49,7 +49,7 @@ export class SolidGrid {
     for (const s of this.large) if (meets(s)) visit(s);
     for (const s of this.moving) if (meets(s)) visit(s);
     const i0 = Math.floor(min.x / this.size), i1 = Math.floor(max.x / this.size), j0 = Math.floor(min.z / this.size), j1 = Math.floor(max.z / this.size);
-    if (i1 - i0 > 64 || j1 - j0 > 64) { // a very fast body: walk over the filled cells instead of an enormous empty range
+    if (!(i1 - i0 <= 64 && j1 - j0 <= 64)) { // a very fast body, or one whose place is no longer a number: walk over the filled cells instead of an enormous empty range
       const done = new Set<Solid>();
       for (const c of this.cells.values()) for (const s of c) if (!done.has(s) && meets(s)) { done.add(s); visit(s); }
       return;
