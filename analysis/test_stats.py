@@ -5,6 +5,7 @@ False alarms must stay near 5% when both tests are required, a real gap must be 
 import numpy as np
 
 from cause import judge
+from generality import kappa, measured
 from pairs import bootstrap, cause_test, gap, shuffle_test
 
 rng = np.random.default_rng(3)
@@ -40,4 +41,7 @@ assert judge(about, runs(10, 10.5, 10, 14, 20))["dropped"] == "gain too small"
 assert judge(about | {"sign": -1}, runs(-10, -20, -10, -20, -20))["passes"]
 assert judge(about | {"strong": 0}, runs(10, 20, 10, 20, 20))["dropped"] == "no strong rival"
 assert abs(gap(np.array([1.0, 3.0]), np.array([True, False])) - 2) < 1e-12
+
+assert abs(kappa([1, 1, 0, 0], [1, 1, 0, 0])["kappa"] - 1) < 1e-12 and abs(kappa([1, 1, 0, 0], [1, 0, 1, 0])["kappa"]) < 1e-12
+assert measured({"problems": [], "gain": 0.3, "left": 0.05}) and not measured({"problems": [], "gain": 0.05, "left": 0}) and not measured({"problems": [], "gain": 0.3, "left": 0.4})
 print("all checks passed")

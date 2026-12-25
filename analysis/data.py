@@ -1,12 +1,13 @@
 """Reads the raw results that the experiments wrote (results/), and small helpers that all analyses share."""
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results"
+RESULTS = Path(os.environ.get("RESULTS", ROOT / "results"))  # the checks point this to invented data
 
 
 def lines(path):

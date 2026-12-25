@@ -1,0 +1,68 @@
+"""
+Experiment 1: do the forms fit glitches they were not made for? Rules: reports/preregistration.md, "Experiment 1".
+An entry fits if a stored attempt of one rater passes the measured tests and the other rater accepts the rows.
+"""
+import json
+
+from data import RESULTS, read, share
+
+FOLDER = "generality"
+RATERS = {"a": "b", "b": "a"}  # rater -> who judges the rows
+
+
+def kappa(x, y):
+    """Cohen's kappa of two lists of yes and no (Cohen 1960, https://doi.org/10.1177/001316446002000104)."""
+    n = len(x)
+    agree = sum(p == q for p, q in zip(x, y)) / n
+    chance = (sum(x) * sum(y) + (n - sum(x)) * (n - sum(y))) / n**2
+    return {"agreement": agree, "kappa": (agree - chance) / (1 - chance) if chance < 1 else None, "n": n}
+
+
+def measured(attempt, less=False):
+    """Conditions 1, 4 (at least 10% more, or less where less is the gain) and 5 (under 10% of the gain is left without the cause)."""
+    if attempt["problems"] or attempt["gain"] is None:
+        return False
+    return (-attempt["gain"] if less else attempt["gain"]) >= 0.1 and attempt["left"] < 0.1
+
+
+def attempts():
+    """(rater, kind, task) -> stored attempts, in order"""
+    out = {}
+    for file in sorted((RESULTS / FOLDER / "attempts").glob("*/*.json")):
+        a = json.loads(file.read_text(encoding="utf8"))
+        out.setdefault((a["rater"], a["kind"], a["task"]), []).append(a)
+    return out
+
+
+def analyse():
+    tasks = read(f"{FOLDER}/tasks.json")
+    judged = {r: read(f"{FOLDER}/judge-{r}.json") for r in RATERS}
+    if not tasks or not all(judged.values()):
+        return None
+    tried = attempts()
+    said = {("rows", r): read(f"{FOLDER}/verdict-{r}.json") for r in RATERS} | {("kick", r): read(f"{FOLDER}/verdict-kick-{r}.json") for r in RATERS}
+    rows = []
+    for t in tasks:
+        n, row = str(t["task"]), dict(t)
+        for kind in ("rows", "kick"):
+            for rater, judge in RATERS.items():
+                claims = said[kind, rater][n]
+                passes = any(measured(a, claims.get("less", False)) for a in tried.get((rater, kind, t["task"]), []))
+                verdict = judged[judge].get(n, {})
+                row[f"{kind} {rater}"] = bool(claims["fits"] and passes and verdict.get(kind) and not verdict.get("disputed"))
+                row[f"{kind} {rater} claimed"] = bool(claims["fits"])
+            row[kind] = row[f"{kind} a"] or row[f"{kind} b"]
+        rows.append(row)
+    real, decoys = [r for r in rows if not r["decoy"]], [r for r in rows if r["decoy"]]
+    count = lambda what, among: share(sum(r[what] for r in among), len(among))
+    screens = [read(f"{FOLDER}/screen-{r}.json") for r in RATERS]
+    last = max(max(t["gain"], t["cause"]) for t in tasks)
+    fits = count("rows", real)
+    return {
+        "tasks": rows, "fits": fits, "only kicks": count("kick", real), "decoys that fit": count("rows", decoys),
+        "decision": "supported" if fits["k"] >= 24 else "not supported",
+        "claimed by rater": {r: count(f"rows {r} claimed", real) for r in RATERS}, "accepted by rater": {r: count(f"rows {r}", real) for r in RATERS},
+        "agreement on the claims": kappa([r["rows a claimed"] for r in rows], [r["rows b claimed"] for r in rows]),
+        "screened": last, "agreement in screening": kappa(*[[bool(s[str(n)]) for n in range(1, last + 1)] for s in screens]),
+        "attempts": {f"{kind} {r}": sum(len(v) for (rr, k, _), v in tried.items() if rr == r and k == kind) for kind in ("rows", "kick") for r in RATERS},
+    }

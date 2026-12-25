@@ -1,0 +1,145 @@
+"""Figures of the paper and the README. Each function takes the finished numbers of one analysis and draws them; it computes nothing new."""
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from data import RESULTS
+
+OUT = RESULTS / "figures"  # beside the results, so that figures of invented data can never land among real ones
+BLUE, ORANGE, GREEN, INK, SOFT, GRID = "#2a78d6", "#eb6834", "#1baf7a", "#0b0b0b", "#52514e", "#e1e0d9"
+BLUES = matplotlib.colors.LinearSegmentedColormap.from_list("blues", ["#cde2fb", "#256abf", "#0d366b"])
+DIVERGING = matplotlib.colors.LinearSegmentedColormap.from_list("diverging", ["#c4501f", "#f3b89f", "#f0efec", "#9ec5f4", "#1c5cab"])
+plt.rcParams.update({
+    "font.size": 9, "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.edgecolor": GRID, "axes.labelcolor": SOFT, "text.color": INK, "xtick.color": SOFT, "ytick.color": SOFT,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True, "figure.dpi": 100, "savefig.dpi": 200, "svg.fonttype": "none", "svg.hashsalt": "movementum",
+})
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{name}.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
+    plt.close(fig)
+
+
+def shares(ax, rows, limit=None, note=None):
+    """Horizontal shares with their 95% intervals. rows: (label, share dictionary)."""
+    rows = [(label, s) for label, s in rows if s["n"]]
+    for y, (label, s) in enumerate(reversed(rows)):
+        ax.plot([100 * s["low"], 100 * s["high"]], [y, y], color=BLUE, lw=2, alpha=0.45, solid_capstyle="round")
+        ax.plot(100 * s["share"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5)
+        ax.text(102, y, f"{s['k']} of {s['n']}", va="center", color=INK, fontsize=8.5)
+    ax.set_yticks(range(len(rows)), [label for label, _ in reversed(rows)])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.grid(axis="y", visible=False)
+    if limit:
+        ax.axvline(limit, color=INK, lw=1, ls=(0, (4, 3)))
+        ax.text(limit, len(rows) - 0.42, note, ha="center", va="bottom", fontsize=8, color=SOFT)
+
+
+def generality(r):
+    fig, ax = plt.subplots(figsize=(6.4, 1.9))
+    shares(ax, [("Twelve forms", r["fits"]), ("Only the form \"kick\"", r["only kicks"]), ("Decoys (wrong cause)", r["decoys that fit"])], 80, "needed: 80%")
+    ax.set_xlabel("Drawn glitches that could be written as rows, %")
+    save(fig, "generality")
+
+
+def cause(r):
+    tested = [b for b in r["blocks"] if "dropped" not in b]
+    kinds = [("Predicted cause fixed", lambda c: c == "cause"), ("One rival fixed", lambda c: c.startswith("rival")), ("Random slider\nof the block", lambda c: c == "random"), ("All rivals fixed", lambda c: c == "all rivals")]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.9), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.62})
+    rng = np.random.default_rng(0)
+    for y, (_, test) in enumerate(reversed(kinds)):
+        x = np.clip([100 * v for b in tested for c, v in b["left"].items() if test(c)], -20, 140)
+        left.plot(x, y + rng.uniform(-0.28, 0.28, len(x)), "o", color=BLUE, ms=4, alpha=0.45, mew=0)
+        left.plot([np.median(x)] * 2, [y - 0.36, y + 0.36], color=INK, lw=2)
+    left.set_yticks(range(len(kinds)), [k for k, _ in reversed(kinds)])
+    left.axvline(10, color=SOFT, lw=1, ls=(0, (4, 3)))
+    left.axvline(50, color=SOFT, lw=1, ls=(0, (4, 3)))
+    left.set_xlim(-25, 145)
+    left.grid(axis="y", visible=False)
+    left.set_xlabel("Gain that is left, % (values beyond the axis sit at its ends; black: median)")
+    left.set_title("What is left of a trick")
+    shares(right, [("All tested blocks", r["passed"]), ("Fix changes how it works", r["the fix changes how the push works"]), ("Fix takes the push away", r["the fix takes the whole push away"])] + [(c[0].upper() + c[1:], s) for c, s in r["by cause"].items()], 80, "needed: 80%")
+    right.set_xlabel("Blocks for which the predicted cause holds, %")
+    right.set_title("Predictions that held", pad=16)
+    save(fig, "cause")
+
+
+def small(p):
+    return "< 0.001" if p < 0.001 else f"= {p:.3f}"
+
+
+def pairs(r):
+    causes, by = r["causes"], {b["block"]: b["cause"] for b in r["blocks"]}
+    names = {"gains multiply": "Gains multiply", "gains add": "Gains add", "gains add in speed squared": "Gains add in speed squared"}
+    table = np.array([[np.mean([p["gains multiply"] for p in r["pairs"] if {by[p["a"]], by[p["b"]]} == {x, y}]) for x in causes] for y in causes])
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11.5, 5), gridspec_kw={"width_ratios": [1.9, 1], "wspace": 0.62})
+    top = np.abs(table).max()
+    im = left.imshow(np.where(np.tri(len(causes), dtype=bool), table, np.nan), cmap=DIVERGING, vmin=-top, vmax=top, aspect="auto")
+    for y in range(len(causes)):
+        for x in range(y + 1):
+            left.text(x, y, f"{table[y, x]:.2f}".replace("-", "−"), ha="center", va="center", fontsize=7, color="white" if abs(table[y, x]) > 0.75 * top else INK, fontweight="bold" if x == y else "normal")
+    left.set_xticks(range(len(causes)), causes, rotation=40, ha="right")
+    left.set_yticks(range(len(causes)), causes)
+    left.grid(visible=False)
+    left.spines[:].set_visible(False)
+    left.set_title("Mean score of a pair, by cause (bold: same cause)")
+    fig.colorbar(im, ax=left, shrink=0.75, pad=0.02, label="0 = the gains multiply")
+    for y, (key, name) in enumerate(reversed(names.items())):
+        s = r["scales"][key]
+        for what, lw, alpha in (("interval, whole causes", 2, 0.45), ("interval, blocks", 5, 0.25)):
+            right.plot(s[what], [y, y], color=BLUE, lw=lw, alpha=alpha, solid_capstyle="round")
+        right.plot(s["gap"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5)
+        right.text(s["gap"], y + 0.16, f"p {small(s['shuffle p'])} and {small(s['cause-level p'])}", ha="center", fontsize=8, color=SOFT)
+    right.axvline(0, color=INK, lw=1)
+    right.set_yticks(range(len(names)), list(reversed(names.values())))
+    right.set_ylim(-0.5, len(names) - 0.4)
+    right.grid(axis="y", visible=False)
+    right.set_xlabel("Mean score of different causes minus same cause\n(thin: 95% interval over causes, thick: over blocks)")
+    right.set_title("Do different causes combine better?")
+    save(fig, "pairs")
+
+
+def maps(r, runs):
+    colours = {"map-elites": BLUE, "random": ORANGE, "hill climbing": GREEN}
+    names = {"map-elites": "MAP-Elites", "random": "Random search", "hill climbing": "Hill climbing"}
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.4), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.45})
+    for method, colour in colours.items():
+        mine = [x for x in runs if x["method"] == method]
+        at = np.linspace(0, max(x["history"][-1][0] for x in mine), 101)[1:]
+        lines = np.array([np.interp(at, [h[0] for h in x["history"]], [h[1] for h in x["history"]]) for x in mine])
+        low, mid, high = np.percentile(lines, [25, 50, 75], axis=0)
+        left.fill_between(at, low, high, color=colour, alpha=0.15, lw=0)
+        left.plot(at, mid, color=colour, lw=2, label=names[method])
+        y = list(reversed(colours)).index(method)
+        final = [x["qd"] for x in mine]
+        right.plot(final, y + np.random.default_rng(0).uniform(-0.2, 0.2, len(final)), "o", color=colour, ms=5, alpha=0.6, mew=0)
+        right.plot([np.median(final)] * 2, [y - 0.32, y + 0.32], color=INK, lw=2)
+    left.set_xlabel("Runs")
+    left.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5))
+    left.xaxis.set_major_formatter("{x:,.0f}")
+    left.set_ylabel("QD-score")
+    left.set_ylim(bottom=0)
+    left.legend(frameon=False, loc="lower right")
+    left.set_title("Found so far (median, band: quartiles)")
+    right.set_yticks(range(3), [names[m] for m in reversed(colours)])
+    right.grid(axis="y", visible=False)
+    right.set_xlabel("QD-score at the end, one dot per seed")
+    right.set_title("End of the search")
+    save(fig, "maps")
+
+
+def validation(rows):
+    done = sorted((r for r in rows if r["second"] is not None), key=lambda r: -r["off"])
+    fig, ax = plt.subplots(figsize=(6.6, 0.4 + 0.19 * len(done)))
+    for y, r in enumerate(done):
+        ax.plot(max(1e-4, 100 * r["off"]), y, "o", color=BLUE if r["same"] else ORANGE, ms=6, mec="white", mew=1)
+    ax.axvline(1, color=INK, lw=1, ls=(0, (4, 3)))
+    ax.set_xscale("log")
+    ax.set_yticks(range(len(done)), [r["id"] for r in done], fontsize=7)
+    ax.set_xlabel("Difference between our rows and the separate version, % (dashed: the allowed 1%)")
+    save(fig, "validation")

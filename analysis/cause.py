@@ -9,6 +9,7 @@ import numpy as np
 
 from data import lines, read, share
 
+NOISY = "seeds differ too much"
 SCRIPTED = "0"  # seed 0 stands for the scripted hands
 
 
@@ -41,12 +42,12 @@ def judge(about, v):
         return row | {"dropped": "gain too small"}
     if gain < 0.1 * abs(best["without"]):
         return row | {"dropped": "gain under 10%"}
-    if gain < 20 * spread:
-        return row | {"dropped": "seeds differ too much"}
     left = {c: (x - best["without"]) / gain for c, x in best.items() if c not in ("without", "full")}
     rivals = [x for c, x in left.items() if c.startswith("rival")]
     failed = "cause does not matter enough" if left["cause"] >= 0.1 else "rival needed" if min(rivals) < 0.1 else "rival partly needed" if min(rivals) < 0.5 else None
-    return row | {"left": left, "passes": failed is None, "failed": failed}
+    row |= {"left": left, "passes": failed is None, "failed": failed}
+    # Judged as well, because the share is also reported with these blocks, but they do not count for the hypothesis.
+    return row | {"dropped": NOISY} if gain < 20 * spread else row
 
 
 def analyse(folder="cause"):
@@ -72,6 +73,7 @@ def analyse(folder="cause"):
         "random slider removes the gain": under("random", 0.1),
         "random slider takes half": under("random", 0.5),
         "single rival takes half": share(sum(x < 0.5 for r in tested for c, x in r["left"].items() if c.startswith("rival")), sum(c.startswith("rival") for r in tested for c in r["left"])),
+        "with the blocks whose seeds differ too much": share(sum(r.get("passes", False) for r in rows), sum("passes" in r for r in rows)),
         "one strong rival": among(lambda r: r["strong"] == 1),
         "two or more strong rivals": among(lambda r: r["strong"] >= 2),
         "the fix takes the whole push away": among(lambda r: r["allOff"]),

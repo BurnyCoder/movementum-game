@@ -52,7 +52,7 @@ All mismatches are reported, also those that we then fix.
   4. the run shows the described gain: within 20% if the source gives a number, otherwise in the described direction and at least 10% over the same run without the rows. For "reaches a closed place", success is getting there;
   5. the gain is gone (less than 10% of it is left) when the described cause is removed.
 
-  An entry counts as fitting only if at least one rater's rows pass the judgement of the other rater, and the judge would not call the rater's own entry unfit for the same reason. Disputes that remain count as *not fitting*.
+  An entry counts as fitting if this holds for at least one rater: a stored attempt meets conditions 1, 4 and 5 as measured by the [same program](../experiments/generality.ts) for everyone, and the *other* rater judges that conditions 2 and 3 hold too. A judge who accepts something that made them give up or reject their own rows must say so; then the entry is disputed and counts as *not fitting*.
 - **Baseline.** For the same 30 entries the raters may use only the form `kick`. If that fits nearly as many, the twelve forms explain little.
 - **Decoys.** The next ten entries get the "how it happens" of another decoy. They are mixed into the 30 in random order, and the raters are told only that some cards may not make sense. How many decoys "fit" shows how easily raters accept rows.
 - **Result.** The number of fitting entries out of 30 with a 95% Clopper–Pearson interval, the baseline and decoy counts, raw agreement and Cohen's kappa. **The hypothesis fails if fewer than 24 of 30 fit.**

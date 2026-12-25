@@ -36,7 +36,7 @@ Your rows fit if all of this holds:
 
 `demo.on` and `demo.with` may name only walking rulesets (`base...`) and ordinary movements; the tool tells you if something is not allowed. The room is yours to build with plain pieces. Do not put the trick into the room.
 
-If the card does not say how the trick is done, or if you cannot do it honestly, write no rows. Store in `results/generality/verdict-<rater>.json`, for every task: `{ "<task>": { "fits": true | false, "why": "one or two sentences", "missing": "what the forms could not express, if anything" } }`.
+If the card does not say how the trick is done, or if you cannot do it honestly, write no rows. Store in `results/generality/verdict-<rater>.json`, for every task: `{ "<task>": { "fits": true | false, "why": "one or two sentences", "missing": "what the forms could not express, if anything" } }`. If the gain means a *smaller* number (for example less time), add `"less": true`.
 
 ## 3. Only kicks
 
@@ -44,4 +44,4 @@ Do the same 40 tasks again with the single form `kick` ("a change at one moment"
 
 ## 4. Judging
 
-Later you judge the rows of the other rater, with the same five rules and the card. For each task that the other rater calls fitting, read the block and the stored attempts, and store in `results/generality/judge-<rater>.json`: `{ "<task>": { "rows": true | false, "kick": true | false, "why": "the rule that is broken, if any" } }`. If your own rows for that task break the same rule, say so in `"mine": true`.
+Later you judge the rows of the other rater, with the same five rules and the card. For each task that the other rater calls fitting, read the block and the stored attempts, and store in `results/generality/judge-<rater>.json`: `{ "<task>": { "rows": true | false, "kick": true | false, "why": "the rule that is broken, if any", "disputed": false } }`. If you accept something here that made you give up or reject your own rows for the same task, set `"disputed": true`.

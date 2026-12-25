@@ -1,0 +1,92 @@
+"""
+Turns the raw results into all numbers, tables and figures. One command:
+    npm run analysis
+Writes results/summary.json, results/tables/*.md and results/figures/*. Experiments that have not been run yet are skipped.
+"""
+import json
+
+import cause
+import figures
+import generality
+import maps
+import pairs
+from data import RESULTS, lines, read
+
+
+def percent(s):
+    return "none" if not s["n"] else f"{s['k']} of {s['n']} ({100 * s['share']:.0f}%, interval {100 * s['low']:.0f} to {100 * s['high']:.0f}%)"
+
+
+def number(x, digits=3):
+    return "–" if x is None else f"{x:.{digits}g}".replace("-", "−")
+
+
+def table(name, head, rows):
+    """A Markdown table in its own file. README and reports include it with tools/fill.ts, so that no number is copied by hand."""
+    text = "\n".join("| " + " | ".join(map(str, r)) + " |" for r in [head, ["---"] * len(head), *rows])
+    file = RESULTS / "tables" / f"{name}.md"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text + "\n", encoding="utf8", newline="\n")
+
+
+def write_generality(r):
+    table("generality", ["What was tried", "Glitches that fit"], [
+        ["All twelve forms", percent(r["fits"])], ["Only the form `kick`", percent(r["only kicks"])], ["Decoys: a gain with the wrong cause", percent(r["decoys that fit"])],
+        *[[f"Rater {x.upper()}: claimed, then accepted by the other rater", f"{r['claimed by rater'][x]['k']}, then {r['accepted by rater'][x]['k']}"] for x in "ab"]])
+    figures.generality(r)
+
+
+def write_cause(r):
+    table("cause", ["Blocks", "Prediction held"], [
+        ["All tested blocks", percent(r["passed"])], ["The fix changes how the push works", percent(r["the fix changes how the push works"])], ["The fix takes the whole push away", percent(r["the fix takes the whole push away"])],
+        ["One strong rival", percent(r["one strong rival"])], ["Two or more strong rivals", percent(r["two or more strong rivals"])], ["With the blocks whose seeds differ too much", percent(r["with the blocks whose seeds differ too much"])]])
+    table("cause-conditions", ["What was fixed", "Gain gone (under 10% left)"], [
+        ["The predicted cause", percent(r["cause removes the gain"])], ["All rivals together", percent(r["all rivals together remove the gain"])], ["A random slider of the block", percent(r["random slider removes the gain"])]])
+    table("cause-failed", ["Block", "Cause", "Why it failed", "Left with the cause fixed", "Least left with a rival fixed"], [
+        [b["block"], b["cause"], b["failed"], f"{100 * b['left']['cause']:.0f}%", f"{100 * min(v for c, v in b['left'].items() if c.startswith('rival')):.0f}%"] for b in r["blocks"] if "dropped" not in b and b["failed"]])
+    table("cause-dropped", ["Why a block was not tested", "Blocks"], sorted(r["dropped"].items(), key=lambda x: -x[1]))
+    figures.cause(r)
+
+
+def write_pairs(r):
+    keys = [("mean, different causes", "Mean, different causes"), ("mean, same cause", "Mean, same cause"), ("mean, trick with itself", "Mean, trick with itself"), ("gap", "Gap"), ("shuffle p", "p, shuffle test"), ("cause-level p", "p, cause-level test"), ("gap without pairs at the limit", "Gap without pairs at the limit"), ("gap by form (no shared form minus shared form)", "Gap by form instead of cause")]
+    rows = [[label, *[number(s[k]) for s in r["scales"].values()]] for k, label in keys]
+    rows.insert(4, ["95% interval of the gap, over causes", *[" to ".join(number(x) for x in s["interval, whole causes"]) for s in r["scales"].values()]])
+    table("pairs", ["Score where 0 means:", *r["scales"]], rows)
+    names = {b["block"]: b["cause"] for b in r["blocks"]}
+    order = sorted(r["pairs"], key=lambda p: -p["gains multiply"])
+    row = lambda p: [p["a"], p["b"], "same" if names[p["a"]] == names[p["b"]] else "different", *[number(p[k]) for k in ("S_a", "S_b", "S_ab")], number(p["gains multiply"], 2)]
+    table("pairs-extremes", ["First trick", "Second trick", "Causes", "First alone, m/s", "Second alone, m/s", "Both, m/s", "Score"], [row(p) for p in order[:8] + order[-8:]])
+    table("pairs-sensitivity", ["Changed setting", "Rank correlation with the usual scores", "Gap"], [[k, number(v["gains multiply"]["rank correlation"], 2), number(v["gains multiply"]["gap"], 2)] for k, v in r["sensitivity"].items()])
+    figures.pairs(r)
+
+
+def write_maps(r):
+    ends = r["methods"]
+    table("maps", ["Method", "QD-score", "Filled cells", "Best speed, m/s"], [[m, *[f"{number(v[k]['median'])} ({' to '.join(number(q) for q in v[k]['quartiles'])})" for k in ("qd", "coverage", "best")]] for m, v in ends.items()])
+    table("maps-differences", ["MAP-Elites minus", "Difference in QD-score", "95% interval"], [[m, number(d["difference"]), " to ".join(number(x) for x in d["interval"])] for m, d in r["qd: map-elites minus"].items()])
+    figures.maps(r, list(lines("map/runs.jsonl").values()))
+
+
+def write_validation(rows):
+    done = [r for r in rows if r["second"] is not None]
+    table("validation", ["Block", "Our rows", "Separate version", "Difference"], [[r["id"], number(r["ours"], 5), number(r["second"], 5), f"{100 * r['off']:.2g}%"] for r in sorted(done, key=lambda r: r["off"])])
+    figures.validation(rows)
+    return {"compared": len(done), "same": sum(r["same"] for r in done), "without a second version": [r["id"] for r in rows if r["second"] is None], "different": [r["id"] for r in done if not r["same"]], "rows": rows}
+
+
+def main():
+    out = {}
+    for name, result, write in (("generality", generality.analyse(), write_generality), ("cause", cause.analyse(), write_cause), ("pairs", pairs.analyse(), write_pairs), ("maps", maps.analyse(), write_maps)):
+        if result:
+            write(result)
+            out[name] = result
+            print(f"{name}: {result['decision']}")
+    if compared := read("validation/compare.json"):
+        out["validation"] = write_validation(compared)
+        print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
+    (RESULTS / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
