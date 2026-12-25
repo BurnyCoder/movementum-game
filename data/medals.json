@@ -1,18 +1,18 @@
 {
  "course-ahop": {
-  "gold": 16.6,
-  "silver": 20.2,
-  "bronze": 28.8
+  "gold": 16.4,
+  "silver": 19.9,
+  "bronze": 28.4
  },
  "course-car": {
-  "gold": 32.9,
-  "silver": 40.1,
-  "bronze": 57.2
+  "gold": 23.1,
+  "silver": 28.1,
+  "bronze": 40.1
  },
  "course-climb": {
   "gold": 20.9,
-  "silver": 25.5,
-  "bronze": 36.4
+  "silver": 25.4,
+  "bronze": 36.3
  },
  "course-conc": {
   "gold": 25.4,
@@ -25,34 +25,34 @@
   "bronze": 28.5
  },
  "course-defrag": {
-  "gold": 15.3,
-  "silver": 18.6,
-  "bronze": 26.6
+  "gold": 23.2,
+  "silver": 28.2,
+  "bronze": 40.3
  },
  "course-hills": {
-  "gold": 24.8,
-  "silver": 30.2,
-  "bronze": 43.1
+  "gold": 24.9,
+  "silver": 30.3,
+  "bronze": 43.3
  },
  "course-hop": {
-  "gold": 24.8,
-  "silver": 30.2,
-  "bronze": 43.1
+  "gold": 24.3,
+  "silver": 29.5,
+  "bronze": 42.2
  },
  "course-kart": {
-  "gold": 31.3,
-  "silver": 38.1,
-  "bronze": 54.3
+  "gold": 31.7,
+  "silver": 38.6,
+  "bronze": 55.1
  },
  "course-mixed": {
-  "gold": 14.3,
-  "silver": 17.4,
-  "bronze": 24.8
+  "gold": 13.6,
+  "silver": 16.5,
+  "bronze": 23.6
  },
  "course-parkour": {
-  "gold": 11.7,
-  "silver": 14.2,
-  "bronze": 20.3
+  "gold": 11.8,
+  "silver": 14.4,
+  "bronze": 20.5
  },
  "course-plane": {
   "gold": 16.8,
@@ -60,33 +60,33 @@
   "bronze": 29.2
  },
  "course-rocket": {
-  "gold": 31.2,
-  "silver": 38,
-  "bronze": 54.3
+  "gold": 16,
+  "silver": 19.5,
+  "bronze": 27.8
  },
  "course-sticky": {
-  "gold": 15.2,
-  "silver": 18.6,
-  "bronze": 26.5
+  "gold": 15.6,
+  "silver": 19,
+  "bronze": 27.2
  },
  "course-stuck": {
-  "gold": 6.4,
-  "silver": 7.8,
-  "bronze": 11.1
+  "gold": 6.5,
+  "silver": 7.9,
+  "bronze": 11.2
  },
  "course-surf": {
-  "gold": 18.7,
-  "silver": 22.7,
-  "bronze": 32.5
+  "gold": 18.6,
+  "silver": 22.6,
+  "bronze": 32.3
  },
  "course-trick-surf": {
-  "gold": 15.1,
-  "silver": 18.3,
-  "bronze": 26.1
+  "gold": 15.3,
+  "silver": 18.6,
+  "bronze": 26.6
  },
  "first-run": {
-  "gold": 27.3,
-  "silver": 33.2,
-  "bronze": 47.4
+  "gold": 27.9,
+  "silver": 34,
+  "bronze": 48.5
  }
 }

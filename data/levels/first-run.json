@@ -13,7 +13,7 @@
 {"at":[19.58,110.5,-176.033],"size":[14,1,13],"yaw":-28,"color":"#5e8bd6"},
 {"at":[29.819,106.522,-192.428],"size":[16,1,27.203],"pitch":-17.103,"yaw":-34,"color":"#5e8bd6"},
 {"at":[36.613,108,-202.497],"size":[18,10,2],"yaw":-34,"kind":"checkpoint"},
-{"at":[38.85,119,-205.813],"size":[40,40,6],"yaw":-34,"zone":true,"hidden":true,"hint":"Many games repaired bunny hopping: every jump now cuts your speed back to 352 u/s. Hop through the orange arch: it gives you 120, the next jump takes it away.","gives":["hop-cap"]},
+{"at":[38.85,119,-205.813],"size":[40,40,6],"yaw":-34,"zone":true,"hidden":true,"hint":"Many games repaired bunny hopping: every jump now cuts your speed back to 285 u/s, or 352 if you hold Shift. Hop through the orange arch: it gives you 120, the next jump takes it away.","gives":["hop-cap"]},
 {"at":[47.237,106.5,-218.249],"size":[22,7,0.6],"yaw":-34,"zone":true,"tags":["booster"],"rules":[{"form":"kick","tag":"gate","when":"enter","axis":{"vec":[0,0,-1]},"add":"120 u/s"}]},
 {"at":[49.474,102.5,-221.565],"size":[22,1,44],"yaw":-34,"color":"#8f7bd6"},
 {"at":[62.894,119,-241.462],"size":[40,40,6],"yaw":-34,"zone":true,"hidden":true,"hint":"Turn the mouse wheel (or press + and −). The cut points backwards at 0°. Turn it to 180° and hop through the arches again: the repair becomes the glitch.","tune":{"id":"hop-cap","path":"0.push.rotate","lo":0,"hi":180,"unit":"deg","label":"Direction of the hop cap","best":180}},
