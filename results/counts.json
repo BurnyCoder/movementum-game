@@ -1,10 +1,10 @@
 {
  "blocks": 725,
- "games": 143,
+ "games": 144,
  "families": 22,
- "source code": 367,
+ "source code": 366,
  "documented": 120,
- "model": 238,
+ "model": 239,
  "ideas": 59,
  "typed in": 2,
  "rulesets": 58,
@@ -17,7 +17,8 @@
  "with a cause": 543,
  "with rivals": 532,
  "causes": 8,
- "rules": 2646,
+ "rules": 2897,
+ "control without effect": 1,
  "forms": 12,
  "sliders": 157,
  "shared settings": 21,
@@ -29,5 +30,5 @@
  "courses": 17,
  "puzzles": 24,
  "lines in the core": 2555,
- "lines in all": 6118
+ "lines in all": 6133
 }

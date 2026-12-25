@@ -5,42 +5,42 @@
    "title": "Pull toward a speed",
    "plain": "Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine.",
    "formula": "gap = limit - measured speed; change = min(largest, (base + share x gap + drag x gap^2) x time), at most reach x gap; base and share differ above and below the limit",
-   "blocks": 331,
+   "blocks": 335,
    "games": 96,
    "sliders": [
     {
      "slider": "measure",
-     "blocks": 331,
+     "blocks": 335,
      "games": 96
     },
     {
      "slider": "limit",
-     "blocks": 289,
-     "games": 84
+     "blocks": 294,
+     "games": 85
     },
     {
      "slider": "push",
-     "blocks": 145,
+     "blocks": 147,
      "games": 64
     },
     {
      "slider": "baseBelow",
-     "blocks": 255,
-     "games": 85
+     "blocks": 263,
+     "games": 86
     },
     {
      "slider": "baseAbove",
-     "blocks": 106,
-     "games": 41
+     "blocks": 116,
+     "games": 43
     },
     {
      "slider": "shareBelow",
-     "blocks": 25,
+     "blocks": 26,
      "games": 13
     },
     {
      "slider": "shareAbove",
-     "blocks": 117,
+     "blocks": 121,
      "games": 44
     },
     {
@@ -51,17 +51,17 @@
     {
      "slider": "lowest",
      "blocks": 50,
-     "games": 19
+     "games": 18
     },
     {
      "slider": "largest",
-     "blocks": 1,
-     "games": 1
+     "blocks": 3,
+     "games": 2
     },
     {
      "slider": "reach",
-     "blocks": 4,
-     "games": 2
+     "blocks": 8,
+     "games": 5
     },
     {
      "slider": "sideways",
@@ -85,7 +85,7 @@
     },
     {
      "slider": "verticalChanges",
-     "blocks": 175,
+     "blocks": 177,
      "games": 54
     },
     {
@@ -95,8 +95,8 @@
     },
     {
      "slider": "stopBelow",
-     "blocks": 0,
-     "games": 0
+     "blocks": 4,
+     "games": 2
     },
     {
      "slider": "wholeShrinks",
@@ -115,38 +115,38 @@
    "title": "Kick",
    "plain": "A change at one moment: keep part of the old speed, add some, hold it between a floor and a ceiling.",
    "formula": "for each direction: new = clamp(keep x old + add, floor, ceiling)",
-   "blocks": 342,
-   "games": 99,
+   "blocks": 344,
+   "games": 101,
    "sliders": [
     {
      "slider": "parts",
-     "blocks": 106,
+     "blocks": 109,
      "games": 46
     },
     {
      "slider": "axis",
-     "blocks": 214,
-     "games": 84
+     "blocks": 219,
+     "games": 85
     },
     {
      "slider": "keep",
-     "blocks": 174,
-     "games": 68
+     "blocks": 180,
+     "games": 71
     },
     {
      "slider": "add",
-     "blocks": 218,
-     "games": 78
+     "blocks": 221,
+     "games": 79
     },
     {
      "slider": "floor",
-     "blocks": 26,
+     "blocks": 27,
      "games": 19
     },
     {
      "slider": "ceiling",
-     "blocks": 30,
-     "games": 19
+     "blocks": 33,
+     "games": 21
     },
     {
      "slider": "largest",
@@ -170,22 +170,22 @@
    "title": "Turn",
    "plain": "Steer without paying speed.",
    "formula": "goal = blend of your motion and the new direction; move toward it by at most the largest change",
-   "blocks": 37,
+   "blocks": 38,
    "games": 16,
    "sliders": [
     {
      "slider": "what",
-     "blocks": 12,
+     "blocks": 13,
      "games": 9
     },
     {
      "slider": "toward",
-     "blocks": 37,
+     "blocks": 38,
      "games": 16
     },
     {
      "slider": "share",
-     "blocks": 16,
+     "blocks": 17,
      "games": 14
     },
     {
@@ -230,28 +230,28 @@
    "title": "Memory",
    "plain": "A stored number: charge, timer, buff or leftover.",
    "formula": "value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest)",
-   "blocks": 262,
-   "games": 79,
+   "blocks": 278,
+   "games": 83,
    "sliders": [
     {
      "slider": "name",
-     "blocks": 262,
-     "games": 79
+     "blocks": 278,
+     "games": 83
     },
     {
      "slider": "set",
-     "blocks": 167,
-     "games": 67
+     "blocks": 184,
+     "games": 72
     },
     {
      "slider": "keep",
-     "blocks": 9,
-     "games": 7
+     "blocks": 10,
+     "games": 8
     },
     {
      "slider": "add",
-     "blocks": 131,
-     "games": 40
+     "blocks": 129,
+     "games": 39
     },
     {
      "slider": "fill",
@@ -261,21 +261,21 @@
     {
      "slider": "leak",
      "blocks": 22,
-     "games": 14
+     "games": 13
     },
     {
      "slider": "leakShare",
-     "blocks": 3,
-     "games": 2
+     "blocks": 4,
+     "games": 3
     },
     {
      "slider": "smallest",
-     "blocks": 22,
-     "games": 14
+     "blocks": 36,
+     "games": 22
     },
     {
      "slider": "largest",
-     "blocks": 59,
+     "blocks": 62,
      "games": 33
     },
     {
@@ -305,7 +305,7 @@
     },
     {
      "slider": "falloff",
-     "blocks": 43,
+     "blocks": 35,
      "games": 3
     },
     {
@@ -320,13 +320,13 @@
     },
     {
      "slider": "aimedFrom",
-     "blocks": 8,
-     "games": 1
+     "blocks": 9,
+     "games": 2
     },
     {
      "slider": "walls",
-     "blocks": 5,
-     "games": 4
+     "blocks": 41,
+     "games": 7
     },
     {
      "slider": "reachTo",
@@ -335,12 +335,12 @@
     },
     {
      "slider": "aimOffset",
-     "blocks": 52,
-     "games": 8
+     "blocks": 55,
+     "games": 9
     },
     {
      "slider": "lift",
-     "blocks": 36,
+     "blocks": 37,
      "games": 3
     },
     {
@@ -545,7 +545,7 @@
    "title": "Ground check",
    "plain": "When you count as standing.",
    "formula": "standing = floor within the probe, slope not too steep, not moving away faster than the lift-off speed",
-   "blocks": 85,
+   "blocks": 86,
    "games": 45,
    "sliders": [
     {
@@ -560,13 +560,13 @@
     },
     {
      "slider": "liftOff",
-     "blocks": 61,
+     "blocks": 62,
      "games": 36
     },
     {
      "slider": "alongNormal",
-     "blocks": 16,
-     "games": 11
+     "blocks": 17,
+     "games": 12
     },
     {
      "slider": "contacts",
@@ -685,17 +685,17 @@
    "title": "Action",
    "plain": "What your body is doing: a slide, a dash, a shield, being held in a wall.",
    "formula": "enter on an event; while active other rules are scaled, your shape changes and standing may be forced",
-   "blocks": 222,
+   "blocks": 223,
    "games": 75,
    "sliders": [
     {
      "slider": "name",
-     "blocks": 222,
+     "blocks": 223,
      "games": 75
     },
     {
      "slider": "end",
-     "blocks": 181,
+     "blocks": 185,
      "games": 63
     },
     {
@@ -705,8 +705,8 @@
     },
     {
      "slider": "longest",
-     "blocks": 68,
-     "games": 44
+     "blocks": 67,
+     "games": 43
     },
     {
      "slider": "shortest",
@@ -720,12 +720,12 @@
     },
     {
      "slider": "mutes",
-     "blocks": 158,
+     "blocks": 160,
      "games": 63
     },
     {
      "slider": "standing",
-     "blocks": 17,
+     "blocks": 16,
      "games": 13
     },
     {
@@ -735,13 +735,13 @@
     },
     {
      "slider": "headStays",
-     "blocks": 41,
+     "blocks": 42,
      "games": 17
     },
     {
      "slider": "beside",
-     "blocks": 5,
-     "games": 2
+     "blocks": 8,
+     "games": 3
     }
    ]
   },
@@ -750,8 +750,8 @@
    "title": "Clock and number grid",
    "plain": "How often the game thinks and how coarsely it stores numbers.",
    "formula": "substeps = max(fixed, floor(travel / largest travel) + 1); stored = round(value / grid) x grid",
-   "blocks": 47,
-   "games": 22,
+   "blocks": 50,
+   "games": 23,
    "sliders": [
     {
      "slider": "rate",
@@ -795,7 +795,7 @@
     },
     {
      "slider": "largestSpeed",
-     "blocks": 15,
+     "blocks": 18,
      "games": 4
     },
     {
@@ -934,8 +934,8 @@
   {
    "cause": "repeated bonus",
    "blocks": 103,
-   "games": 54,
-   "source code": 50
+   "games": 55,
+   "source code": 49
   },
   {
    "cause": "height into speed",
@@ -979,6 +979,7 @@
    "pull.wholeShrinks",
    "pull.eachAxis",
    "blast.damage",
+   "blast.aimedFrom",
    "blast.walls",
    "blast.reachTo",
    "action.beside",

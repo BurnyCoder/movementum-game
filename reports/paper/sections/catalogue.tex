@@ -1,7 +1,7 @@
 \section{The catalogue}
 \label{sec:catalogue}
 
-The catalogue has \val{project.blocks} blocks with \val{project.rules} rules in \val{project.families} families. They cover walking rulesets, jumps, shooters, platform games in two and three dimensions, cars, karts, flight, explosions, launches out of tight places, and exploits of saves and number formats. The variant of a trick in another game is a block of its own.
+The catalogue has \val{project.blocks} blocks with \val{project.rules} rules, those of thrown things included, in \val{project.families} families. They cover walking rulesets, jumps, shooters, platform games in two and three dimensions, cars, karts, flight, explosions, launches out of tight places, and exploits of saves and number formats. The variant of a trick in another game is a block of its own.
 
 \paragraph{How a block is written.} We read the published source code, a decompilation, or a player's documentation, and write the rule anew in our own terms. We copy no code. \val{project.with sources} blocks list their sources. The others carry the badge ``model'': rules of our own, ideas, and some tricks for which we found no source. The badges are:
 \begin{itemize}
@@ -10,7 +10,7 @@ The catalogue has \val{project.blocks} blocks with \val{project.rules} rules in 
 \item \textbf{model} (\val{project.model}): the effect is known but its cause in the game is not, or the block is an idea of ours.
 \end{itemize}
 
-\paragraph{Demonstration and control.} \val{project.with a demo} blocks carry a demonstration: scripted inputs, a room, and a range in which the result must lie. Each also has a control, after which the effect must be gone: the same run with one named setting changed to its ordinary value (\val{project.control changes one setting} blocks), with several settings changed at once (\val{project.control changes several settings}), or with the whole block switched off (\val{project.control switches the block off}, none of which names a cause). \Cref{fig:examples} shows twelve of them. The project's automatic tests run all of them. This is a check that a block does what its author says. It is no evidence that the original game works that way.
+\paragraph{Demonstration and control.} \val{project.with a demo} blocks carry a demonstration: scripted inputs, a room, and a range in which the result must lie. Each also has a control, after which the effect should be gone: the same run with one named setting changed to its ordinary value (\val{project.control changes one setting} blocks), with several settings changed at once (\val{project.control changes several settings}), or with the whole block switched off (\val{project.control switches the block off}, none of which names a cause). In \val{project.control without effect} block the control no longer removes the effect since its rules were corrected (\cref{sec:validation}); we left it as a failed prediction. \Cref{fig:examples} shows twelve of them. The project's automatic tests run all of them. This is a check that a block does what its author says. It is no evidence that the original game works that way.
 
 \begin{figure}[t]
 \centering

@@ -99,7 +99,10 @@ def write_source_check():
         effect = {(f, m["nr"]): m["effect"].startswith("changes") for f, m in findings}
         real = {x["block"] for f, x in again if x["verdict"] in ("confirmed", "partly") and effect.get((f, x["nr"]))}
         out["blocks with a confirmed large effect"] = len(real)
-        out["blocks whose rules changed"] = len({x["block"] for _, x in again if x["action"].startswith("row corrected")} | {b["block"] for f in fixed.values() for b in f["otherBlocks"]})
+        changed = json.loads((RESULTS / "validation/changed-rows.json").read_text(encoding="utf8"))  # written by analysis/changed_rows.py
+        out |= {"blocks whose rules changed": len(changed["rules"]), "source-code blocks whose rules changed": len(changed["rules of source-code blocks"]), "blocks whose control sets something else": len(changed["controls"]), "blocks whose rivals set something else": len(changed["rivals"])}
+        second = json.loads((RESULTS / "validation/second-rival-review.json").read_text(encoding="utf8"))  # written by analysis/merge_rival_reviews.py
+        out["second rival review"] = {k: v if isinstance(v, int) else len(v) for k, v in second.items()}
         table("source-check-second", ["View of the second agent", "Findings"], [[k.capitalize(), n] for k, n in out["second verdicts"].most_common()])
         table("source-check-actions", ["What was done", "Findings"], [[k.capitalize(), n] for k, n in out["actions"].most_common()])
     return out

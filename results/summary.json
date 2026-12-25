@@ -6146,12 +6146,12 @@
     "share": 0.16666666666666666
    },
    "rivals": {
-    "added": 158,
+    "added": 162,
     "blocks": 249,
     "judged": 498,
-    "needed": 13,
-    "strong": 129,
-    "weak": 356
+    "needed": 15,
+    "strong": 113,
+    "weak": 370
    },
    "single rival takes half": {
     "high": 0.2282116759941837,
@@ -8247,6 +8247,7 @@
     "pull.wholeShrinks",
     "pull.eachAxis",
     "blast.damage",
+    "blast.aimedFrom",
     "blast.walls",
     "blast.reachTo",
     "action.beside",
@@ -8260,10 +8261,10 @@
    "sliders in version 1": 144
   },
   "sliders": 157,
-  "used by no block": 14,
-  "used by no named game": 16,
-  "used by one game": 24,
-  "used by two or more games": 117
+  "used by no block": 13,
+  "used by no named game": 15,
+  "used by one game": 22,
+  "used by two or more games": 120
  },
  "generality": {
   "accepted by rater": {
@@ -9676,7 +9677,7 @@
    "name": "Jurf"
   },
   "ladder-half-life": {
-   "game": "Half-Life, Source games",
+   "game": "Half-Life",
    "name": "Ladder and ladder boost"
   },
   "landing-lock-quake-2": {
@@ -9956,7 +9957,7 @@
    "name": "Satchel stack"
   },
   "saved-time-burst-source": {
-   "game": "Half-Life 2, Source engine servers",
+   "game": "Source engine multiplayer servers (Half-Life 2: Deathmatch)",
    "name": "Saved-up time burst"
   },
   "scorch-shot-tf2": {
@@ -10302,25 +10303,26 @@
   "control changes one setting": 649,
   "control changes several settings": 44,
   "control switches the block off": 22,
+  "control without effect": 1,
   "courses": 17,
   "documented": 120,
   "events": 16,
   "facts": 11,
   "families": 22,
   "forms": 12,
-  "games": 143,
+  "games": 144,
   "ideas": 59,
   "lines in all": 6133,
   "lines in the core": 2555,
-  "model": 238,
+  "model": 239,
   "pieces": 91,
   "puzzles": 24,
   "readings": 45,
-  "rules": 2647,
+  "rules": 2897,
   "rulesets": 58,
   "shared settings": 21,
   "sliders": 157,
-  "source code": 367,
+  "source code": 366,
   "typed in": 2,
   "vocabulary": 1,
   "with a cause": 543,
@@ -10348,7 +10350,18 @@
   "same": 8
  },
  "source check": {
+  "actions": {
+   "badge changed": 1,
+   "note or text corrected": 40,
+   "row corrected": 169,
+   "row corrected and note added": 156,
+   "source link corrected": 12
+  },
   "blocks": 367,
+  "blocks whose control sets something else": 6,
+  "blocks whose rivals set something else": 16,
+  "blocks whose rules changed": 244,
+  "blocks with a confirmed large effect": 56,
   "blocks with a large effect": 56,
   "findings": 378,
   "kinds": {
@@ -10359,6 +10372,20 @@
    "wrong number": 73,
    "wrong unit or rate": 4
   },
+  "looked at again": 378,
+  "second rival review": {
+   "looked at again": 134,
+   "no longer testable": 2,
+   "testable now": 1,
+   "third rivals changed": 21,
+   "verdicts changed": 19
+  },
+  "second verdicts": {
+   "confirmed": 369,
+   "partly": 6,
+   "refuted": 3
+  },
+  "source-code blocks whose rules changed": 213,
   "verdicts": {
    "could not check": 4,
    "disclosed simplification": 19,
