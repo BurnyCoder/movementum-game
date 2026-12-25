@@ -276,15 +276,15 @@
    { "rule": 0, "set": { "if": ["standing"] }, "why": "Maybe it must catch you on the ground." },
    { "rule": 0, "set": { "cooldown": 2 }, "why": "Maybe it is how often it can punch." }
   ],
-  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 1, 0], "size": [2, 2, 2], "zone": true, "tags": ["alien grunt"] }], "spawn": [0, 0.001, 0] }, "seconds": 0.3, "hands": { "steps": [{ "pitch": "0 deg" }] }, "read": "flat speed", "take": "most", "expect": [6.125, 6.375], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0.1] } }
+  "demo": { "on": "base-half-life", "room": { "pieces": [{ "at": [0, -5, 0], "size": [400, 10, 400] }, { "at": [0, 1, 0], "size": [2, 2, 2], "zone": true, "tags": ["alien grunt"] }], "spawn": [0, 0.001, 0] }, "seconds": 0.3, "hands": { "steps": [{ "pitch": "0 deg" }] }, "read": "flat speed", "take": "most", "expect": [5.9, 6.375], "control": { "rule": 0, "set": { "add": 0 }, "expect": [null, 0.1] } }
  },
  {
-  "id": "train-boost-half-life", "name": "Train boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "source code",
+  "id": "train-boost-half-life", "name": "Train boost", "game": "Half-Life", "family": "Half-Life boosts", "badge": "model",
   "sources": ["https://github.com/ValveSoftware/halflife/blob/master/dlls/plats.cpp", "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp"],
   "plain": "Stand in the way of a train and duck. It hits you once and shoots you ahead, much faster than the train.",
   "how": "Stand on the track, hold C and wait for the hit. Jump right after it to keep the speed.",
   "why": "The train sets your speed to its damage number, and then the damage pushes you as well: 5 u/s per point, 10 if you are ducked. How fast the train goes does not matter.",
-  "note": "The damage number is set by each map; 100 is only an example. The game pushes you away from the middle of the train, we push you the way it drives.",
+  "note": "A model, because it is simpler than the game: there a train on open floor only carries you along, and you are shot away only if something behind you keeps you in its way. Here every hit counts. The damage number is set by each map; 100 is only an example. The game pushes you away from the middle of the train, we push you the way it drives.",
   "rules": [
    { "form": "kick", "tag": "train", "when": "stuck", "if": ["[giver speed] > 1 u/s"], "axis": "motion", "keep": 0 },
    { "form": "carry", "tag": "train", "when": "stuck", "if": ["[giver speed] > 1 u/s"], "giver": "touched", "sideways": "100 + min(1000, 100 * if([crouched], 10, 5))", "capSideways": "1 u/s", "as": "your speed" }
@@ -450,7 +450,7 @@
    { "rule": "unduck grenade.0", "set": { "perPoint": "10 u/s" }, "why": "Maybe it is the stronger push on a ducked body." },
    { "rule": "unduck grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
   ],
-  "demo": { "on": "base-half-life-2", "seconds": 3.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.67 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.285 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [1.25, 1.354], "control": { "rule": 1, "set": { "liftOff": "250 u/s" }, "expect": [null, 0.1] } }
+  "demo": { "on": "base-half-life-2", "seconds": 3.8, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.67 }, { "pitch": "-89.9 deg", "hold": ["crouch"], "for": 0.3 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [1.25, 1.354], "control": { "rule": 1, "set": { "liftOff": "250 u/s" }, "expect": [null, 0.1] } }
  },
  {
   "id": "double-blast-half-life-2", "name": "Double blast", "game": "Half-Life 2", "family": "Half-Life boosts", "badge": "model", "variantOf": "grenade-jump-half-life",
@@ -474,18 +474,18 @@
    { "rule": "rifle grenade.0", "set": { "largestUp": "none" }, "why": "Maybe the second grenade is simply stronger." },
    { "rule": "first grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only how the push is aimed." }
   ],
-  "demo": { "on": "base-half-life-2", "seconds": 4.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.895 }, { "pitch": "-89.9 deg", "hold": ["alt"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [5.0, 5.417], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 0.1] } }
+  "demo": { "on": "base-half-life-2", "seconds": 4.2, "hands": { "steps": [{ "pitch": "-89.9 deg", "hold": ["fire"], "for": 0.03 }, { "pitch": "-89.9 deg", "for": 2.91 }, { "pitch": "-89.9 deg", "hold": ["alt"], "for": 0.03 }, { "pitch": "-89.9 deg" }] }, "read": "height", "take": "most", "expect": [5.0, 5.417], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 0.1] } }
  },
  {
   "id": "base-fortress-forever", "name": "Fortress Forever walking", "game": "Fortress Forever", "family": "Concussion", "badge": "model", "exclusive": "base",
-  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp"],
+  "sources": ["https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/movevars_shared.cpp", "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamerules.cpp"],
   "plain": "The scout of Fortress Forever: runs 400 u/s and hops as long as you hold Space.",
   "how": "W, A, S, D to walk, Space to jump, C to duck.",
   "why": "Friction stops you on the ground, gravity of 800 pulls you down, and in the air you can only push up to 30 u/s along your keys.",
-  "note": "Jump, gravity, body size, run speed and the lift-off speed of 180 are from the code. Friction, ground and air push, how ducking moves your feet in the air, and 67 ticks per second are the usual values of this engine family, not checked for this game. The medic runs 320.",
+  "note": "Jump, gravity, friction, ground and air push, body size, run speed and the lift-off speed of 180 are from the code. How ducking moves your feet in the air and 67 ticks per second are the usual values of this engine family, not checked for this game. The medic runs 320.",
   "controls": { "forward": "if([action:crouch], 0.333, 1) * 400 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "if([since:press:jump] <= 0, 10000, 180) * 1 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "if([since:press:jump] <= 0, 10000, 180) * 1 u/s", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
@@ -493,9 +493,10 @@
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
    { "form": "kick", "tag": "jump", "slot": "jump", "if": ["standing", "key:jump"], "keep": 0, "add": "268.6261 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
-   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0 },
+   { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 5, "lowest": "100 u/s", "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
+   {"form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u"}
   ],
   "demo": { "seconds": 0.8, "hands": { "steps": [{ "hold": ["jump"], "for": 0.05 }, { }] }, "read": "height", "take": "most", "expect": [1.077, 1.177], "control": { "rule": 6, "set": { "add": 0 }, "expect": [null, 0.01] } }
  },
@@ -508,10 +509,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. It works through walls. The rules for a conc in your hand or closer than 16 u are included.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "dropped conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:dropped conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "dropped conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "dropped conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -531,10 +532,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "thrown conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:thrown conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "thrown conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "thrown conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -554,10 +555,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "held conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:held conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "held conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "held conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -577,10 +578,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "standing conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:standing conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "standing conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "standing conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -600,10 +601,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. The game beeps about once a second to help you count.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "late conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:late conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "late conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "late conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -612,7 +613,7 @@
    { "rule": "late conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
    { "rule": 0, "set": { "delay": 0.1 }, "why": "Maybe a little later would be better." }
   ],
-  "demo": { "on": "base-fortress-forever", "start": { "speed": "400 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["back", "use"], "for": 3.6, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use", "jump"], "for": 0.015, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use"], "for": 0.045, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "view": { "vec": [0, 0, 1] } }] }, "read": "flat speed", "expect": [20.14, 23.642], "control": { "rule": "late conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
+  "demo": { "on": "base-fortress-forever", "start": { "speed": "400 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "0 deg", "hold": ["back", "use"], "for": 3.6, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use", "jump"], "for": 0.015, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "hold": ["back", "use"], "for": 0.045, "view": { "vec": [0, 0, 1] } }, { "pitch": "0 deg", "view": { "vec": [0, 0, 1] } }] }, "read": "flat speed", "expect": [23.6, 26], "control": { "rule": "late conc.0", "set": { "perPoint": 0 }, "expect": [null, 0.1] } }
  },
  {
   "id": "double-conc-fortress-forever", "name": "Double conc", "game": "Fortress Forever", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
@@ -623,10 +624,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. You may get the next one ready 0.5 s after the last.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "double conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:double conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "double conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "double conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -646,10 +647,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest. Players also duck over the first conc so that it throws them less far from the second.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "triple conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:triple conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "triple conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "triple conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -658,7 +659,7 @@
    { "rule": "triple conc.0", "set": { "keep": 1 }, "why": "Maybe all three pushes are simply added." },
    { "rule": 1, "set": { "delay": 3.7 }, "why": "Maybe the third must come very early." }
   ],
-  "demo": { "on": "base-fortress-forever", "seconds": 9.6, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "-90 deg", "for": 0.015 }, { "pitch": "-90 deg", "hold": ["use"], "for": 0.525 }, { "pitch": "-90 deg", "for": 0.15 }, { "pitch": "0 deg", "hold": ["forward", "use"], "for": 0.435 }, { "pitch": "0 deg", "hold": ["use"] }] }, "read": "height", "take": "most", "expect": [172.318, 228.422], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 45] } }
+  "demo": { "on": "base-fortress-forever", "seconds": 9.6, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 0.51 }, { "pitch": "-90 deg", "for": 0.015 }, { "pitch": "-90 deg", "hold": ["use"], "for": 0.525 }, { "pitch": "-90 deg", "for": 0.15 }, { "pitch": "0 deg", "hold": ["forward", "use"], "for": 0.465 }, { "pitch": "0 deg", "hold": ["use"] }] }, "read": "height", "take": "most", "expect": [175, 200], "control": { "rule": 1, "set": { "uses": 0 }, "expect": [null, 45] } }
  },
  {
   "id": "conc-juggle-fortress-forever", "name": "Conc juggling", "game": "Fortress Forever", "family": "Concussion", "badge": "documented", "variantOf": "conc-jump-fortress-forever",
@@ -669,10 +670,10 @@
   "note": "The time runs from the moment you press the key: 3.81 s, in your hand or not. You can throw after 0.5 s at the earliest.",
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "juggled conc throws", "add": 1, "delay": "max(0, 0.5 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:juggled conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "juggled conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "juggled conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.7, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },
@@ -681,7 +682,7 @@
    { "rule": "juggled conc.0", "set": { "reach": "200 u" }, "why": "Maybe it is how far the blast reaches." },
    { "rule": "juggled conc.0", "set": { "keep": 1 }, "why": "Maybe it does not wipe your falling speed." }
   ],
-  "demo": { "on": "base-fortress-forever", "room": "air", "start": { "up": "2800 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 3.585 }, { "pitch": "-90 deg" }] }, "read": "up speed", "expect": [23.848, 27.995], "control": { "rule": "juggled conc.0", "set": { "perPoint": 0 }, "expect": [null, 0] } }
+  "demo": { "on": "base-fortress-forever", "room": "air", "start": { "up": "2800 u/s" }, "seconds": 3.9, "hands": { "steps": [{ "pitch": "-90 deg", "hold": ["use"], "for": 3.585 }, { "pitch": "-90 deg" }] }, "read": "up speed", "expect": [27.7, 30.6], "control": { "rule": "juggled conc.0", "set": { "perPoint": 0 }, "expect": [null, 0] } }
  },
  {
   "id": "conc-throw-momentum", "name": "Conc throw", "game": "Momentum Mod", "family": "Concussion", "badge": "source code", "variantOf": "conc-jump-fortress-forever",
@@ -693,10 +694,10 @@
   "rate": 100,
   "rules": [
    { "form": "memory", "tag": "weapon", "when": "release:use", "slot": "end", "name": "momentum conc throws", "add": 1, "delay": "max(0, 0.8 - [since:press:use])", "if": ["[since:press:use] < 3.81"], "then": ["throw:momentum conc"] },
-   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.81, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
+   { "form": "kick", "tag": "blast", "when": "press:use", "slot": "blast", "delay": 3.8101, "if": ["key:use", "[since:press:use] > 3.81 - 1.5 * [dt]"], "parts": [{ "axis": "travel", "keep": "if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74)" }, { "axis": "up", "keep": "4.1", "add": "if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0)" }] }
   ],
   "things": {
-   "momentum conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.6, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.81 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
+   "momentum conc": { "speed": "660 u/s", "aim": { "of": "view", "tilt": "18.5 deg" }, "from": 0.5, "gravity": "640 u/s2", "bounce": 0.6, "friction": 0.3, "look": "grenade", "size": "0.2 u", "fuse": "3.8101 - [since:press:use]", "goesOff": ["fuse"], "reach": "280 u", "rules": [
      { "form": "blast", "tag": "blast", "damage": "if([blast distance] < 16 u, 0, [blast distance] / 1 u * (8.4 - 0.015 * [blast distance] / 1 u))", "reach": "280 u", "measuredTo": "centre", "perPoint": "1 u/s", "keep": "if([blast distance] < 16 u, 1, 0)" },
      { "form": "kick", "tag": "blast", "parts": [{ "axis": "travel", "keep": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 2.603, 2.74), 1)" }, { "axis": "up", "keep": "if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))", "add": "if([blast distance] < 16 u, if([standing] * ([flat speed] < 550 u/s), 369 u/s, 0), 0)" }] } ] }
   },

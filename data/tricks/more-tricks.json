@@ -320,23 +320,25 @@
   "id": "side-hop-ocarina", "name": "Side hop chain", "game": "The Legend of Zelda: Ocarina of Time", "family": "3D platformer", "badge": "source code",
   "sources": ["https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c"],
   "plain": "Link hops sideways faster than he runs: 8.5 instead of 6. So people cross fields hopping sideways.",
-  "how": "Hold the right mouse button and D, and press Space again each time you land. With S you flip backwards instead: slower, but higher.",
+  "how": "Hold the right mouse button and D, and press Space again just after each landing. With S you flip backwards instead: slower, but higher.",
   "why": "Running and flying have a limit of 6. The hop sets its own speed, and while it lasts neither limit is looked at.",
-  "note": "The hop sets 8.5 sideways and 3.5 up, the backflip 6 back and 5.8 up. Here Link turns to the side to hop, in the game only his motion does. If you press Space late, the brake of 8 per tick stops you at once. How long the landing really holds you up is not in the block.",
+  "note": "The hop sets 8.5 sideways and 3.5 up, the backflip 6 back and 5.8 up. Here Link turns to the side to hop, in the game only his motion does. In the tick of the landing the game takes 1 off your speed and hears no key, in the next one you can hop again. If you press Space later than that, the brake of 8 per tick stops you at once.",
   "units": { "w": 0.025, "t": 0.05, "v": 0.75 }, "rate": 20,
   "rules": [
-   { "form": "turn", "tag": "side hop", "when": "press:jump", "if": ["standing", "key:alt", ["key:left", "key:right"], "!key:back"], "what": "facing", "toward": "keys", "share": 1 },
-   { "form": "kick", "tag": "side hop", "when": "press:jump", "if": ["standing", "key:alt", ["key:left", "key:right"], "!key:back"], "parts": [{ "axis": "facing", "keep": 0, "add": "8.5 v" }, { "axis": "up", "keep": 0, "add": "3.5 v" }], "then": ["x:hop"] },
-   { "form": "kick", "tag": "back flip", "when": "press:jump", "if": ["standing", "key:alt", "key:back"], "parts": [{ "axis": "facing", "keep": 0, "add": "-6 v" }, { "axis": "up", "keep": 0, "add": "5.8 v" }], "then": ["x:hop"] },
+   { "form": "turn", "tag": "side hop", "when": "press:jump", "if": ["standing", "[since:land] > 1.5 * [dt]", "key:alt", ["key:left", "key:right"], "!key:back"], "what": "facing", "toward": "keys", "share": 1 },
+   { "form": "kick", "tag": "side hop", "when": "press:jump", "if": ["standing", "[since:land] > 1.5 * [dt]", "key:alt", ["key:left", "key:right"], "!key:back"], "parts": [{ "axis": "facing", "keep": 0, "add": "8.5 v" }, { "axis": "up", "keep": 0, "add": "3.5 v" }], "then": ["x:hop"] },
+   { "form": "kick", "tag": "back flip", "when": "press:jump", "if": ["standing", "[since:land] > 1.5 * [dt]", "key:alt", "key:back"], "parts": [{ "axis": "facing", "keep": 0, "add": "-6 v" }, { "axis": "up", "keep": 0, "add": "5.8 v" }], "then": ["x:hop"] },
    { "form": "action", "tag": "side hop", "when": "x:hop", "name": "side hop", "priority": 1, "mutes": { "jump": 0, "air": 0, "air cap": 0 } },
-   { "form": "action", "tag": "side hop", "when": "land", "name": "side hop", "end": true }
+   { "form": "action", "tag": "side hop", "when": "land", "name": "side hop", "end": true },
+   { "form": "action", "tag": "landing", "when": "end:side hop", "name": "landing", "priority": 1, "longest": "1.5 * [dt]", "mutes": { "jump": 0, "walk": 0, "friction": 0 } },
+   { "form": "pull", "tag": "landing", "slot": "friction", "if": ["action:landing"], "measure": "drive", "limit": 0, "baseAbove": "1 v/t", "baseBelow": "1 v/t" }
   ],
   "cause": "missing limit",
   "rivals": [
    { "rule": 1, "set": { "parts": [{ "axis": "facing", "keep": 0, "add": "8.5 v" }, { "axis": "up", "keep": 0, "add": "2.5 v" }] }, "why": "Maybe it is the height of the hop." },
    { "rule": 3, "set": { "mutes": { "jump": 0, "air": 1, "air cap": 0 } }, "why": "Maybe it is that you cannot brake in the air." }
   ],
-  "demo": { "on": "base-ocarina", "seconds": 3, "hands": { "steps": [{ "hold": ["alt", "right"], "when": [{ "if": "standing", "hold": ["jump"] }] }] }, "read": "travelled", "expect": [15.5, 20], "control": { "rule": 3, "set": { "mutes": { "jump": 0, "air": 0 } }, "expect": [null, 14.6] } }
+  "demo": { "on": "base-ocarina", "seconds": 3, "hands": { "steps": [{ "hold": ["alt", "right"], "when": [{ "if": "[standing] * ([since:land] > 0.03) > 0", "hold": ["jump"] }] }] }, "read": "travelled", "expect": [18, 19], "control": { "rule": 3, "set": { "mutes": { "jump": 0, "air": 0 } }, "expect": [null, 14.6] } }
  },
  {
   "id": "spin-jump-sunshine", "name": "Spin jump", "game": "Super Mario Sunshine", "family": "3D platformer", "badge": "source code",

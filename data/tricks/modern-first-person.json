@@ -6,7 +6,7 @@
   "note": "The numbers come from an open fan re-creation and from dumped data files, not from the game's own code. The walking speed without Shift is a guess (160).",
   "controls": {"forward": "if([action:crouch], 80, if([key:sprint], 243, 160)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"}, "rate": 128,
   "rules": [
-   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "wipeUp": true},
    {"form": "hit", "tag": "wall", "stepUp": "18 u"},
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
    {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
@@ -15,7 +15,8 @@
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
    {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "2500 u/s2", "verticalChanges": 0},
    {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "500 u/s2", "verticalChanges": 0},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"}
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"},
+   {"form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u"}
   ],
   "demo": {"seconds": 0.5, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [6.0, 6.1], "control": {"rule": 7, "set": {"limit": "160 u/s"}, "expect": [3.9, 4.1]}}
  },
@@ -145,7 +146,7 @@
   "note": "The numbers were measured by players in the running game; the rules behind them are a reading of those measurements. How quickly you reach full speed on the ground and the walking speed without Shift (170) are guesses.",
   "controls": {"forward": "if([action:crouch], 80, if([key:sprint], 299, 170)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"},
   "rules": [
-   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "wipeUp": true},
    {"form": "hit", "tag": "wall", "stepUp": "18 u"},
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
    {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
@@ -154,7 +155,8 @@
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
    {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0},
    {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 60 u/s)", "baseBelow": "495 u/s2", "verticalChanges": 0},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"}
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "562.5 u/s2"},
+   {"form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u"}
   ],
   "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [7.4, 7.5], "control": {"rule": 7, "set": {"limit": "170 u/s"}, "expect": [4.2, 4.3]}}
  },
@@ -259,7 +261,7 @@
   "note": "The air limit of 30 is the usual one of this engine.",
   "controls": {"forward": "if([action:crouch], 55, if([key:sprint], 242.5, 162.5)) * 1 u/s"}, "body": {"half": "16 u", "height": "72 u"}, "rate": 66.6666666667,
   "rules": [
-   {"form": "ground", "tag": "ground", "probe": "2 u", "snapDown": "2 u", "liftOff": "140 u/s", "wipeUp": true},
+   {"form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "wipeUp": true},
    {"form": "hit", "tag": "wall", "stepUp": "18 u"},
    {"form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1},
    {"form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.6, "headStays": 1},
@@ -268,7 +270,8 @@
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "verticalChanges": 0},
    {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "15 * [wish speed]", "verticalChanges": 0},
    {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "8 * [wish speed]", "verticalChanges": 0},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "600 u/s2"}
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "600 u/s2"},
+   {"form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u"}
   ],
   "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward", "sprint"]}]}, "expect": [6.0, 6.1], "control": {"rule": 7, "set": {"limit": "162.5 u/s"}, "expect": [4.0, 4.1]}}
  },
@@ -386,7 +389,7 @@
   "id": "base-mirrors-edge", "name": "Mirror's Edge running", "game": "Mirror's Edge", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md", "https://speeddemosarchive.com/MirrorsEdge.html"],
   "plain": "You start quickly up to 360 and then need four more seconds to reach full speed at 720. Turning costs speed. Jumps are high and short.",
   "how": "Hold W and keep the line straight.",
-  "note": "Read in a published analysis of the decompiled game. How you slow down without keys and how much you can steer in the air are guesses.",
+  "note": "Read in a published analysis of the decompiled game. How you slow down without keys is a guess.",
   "units": {"w": 0.01}, "controls": {"forward": "if([action:crouch], 0.2, 1) * 720 w/s"},
   "rules": [
    {"form": "ground", "tag": "ground", "probe": 0.05, "snapDown": 0.3, "liftOff": 1, "wipeUp": true},
@@ -400,7 +403,7 @@
    {"form": "pull", "tag": "friction", "slot": "friction", "if": ["standing", "keys pressed"], "measure": "flat", "limit": 0, "shareAbove": "10 * [keys to travel] / 180 deg", "verticalChanges": 0},
    {"form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "curve([flat speed], 288 w/s, 1000 w/s2, 360 w/s, 674.8 w/s2, 432 w/s, 200 w/s2, 504 w/s, 200 w/s2, 576 w/s, 52 w/s2, 648 w/s, 44.6 w/s2, 720 w/s, 0)", "verticalChanges": 0},
    {"form": "pull", "tag": "ground cap", "slot": "state", "if": ["standing"], "measure": "flat", "limit": "720 w/s", "baseAbove": "none", "verticalChanges": 0},
-   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "100 w/s2", "verticalChanges": 0},
+   {"form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "baseBelow": "if([flat speed] < 720 w/s, 2 * min(153.6 w/s2, curve([flat speed], 288 w/s, 1000 w/s2, 360 w/s, 674.8 w/s2, 432 w/s, 200 w/s2, 504 w/s, 200 w/s2, 576 w/s, 52 w/s2, 648 w/s, 44.6 w/s2, 720 w/s, 0)), 2 w/s2)", "verticalChanges": 0},
    {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "1600 w/s2"}
   ],
   "demo": {"seconds": 1, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [5.0, 5.35], "control": {"rule": 9, "set": {"baseBelow": 10}, "expect": [7.1, 7.25]}}
@@ -513,11 +516,12 @@
   "plain": "A dodge throws you sideways at 600 at once. Turn the view that way in the air and you land running at almost full speed.",
   "how": "Hold D or A without W, press Space, turn the view to that side by a quarter turn, then hold W.",
   "why": "Running up to 600 takes two seconds. The dodge sets the speed directly, and once you look along it, it counts as running.",
-  "note": "Read in a published analysis of the decompiled game. From rest it gives 21.6 km/h, which players have measured as well.",
+  "note": "Read in a published analysis of the decompiled game. From rest it gives 21.6 km/h, which players have measured as well. For the rest of the tick in which you land the game pushes at full strength; that is left out.",
   "units": {"w": 0.01},
   "rules": [
    {"form": "kick", "tag": "dodge", "when": "press:jump", "if": ["standing", "!key:forward", "!key:back", ["key:left", "key:right"]], "parts": [{"axis": "travel", "keep": 0.3}, {"axis": "side", "add": "600 w/s * [steer]"}, {"axis": "up", "keep": 0, "add": "300 w/s"}], "then": ["x:dodge", "x:free jump", "jump"]},
-   {"form": "action", "tag": "dodge", "when": "x:dodge", "name": "dodge", "priority": 1, "longest": 0.12, "mutes": {"jump": 0}}
+   {"form": "action", "tag": "dodge", "when": "x:dodge", "name": "dodge", "priority": 1, "mutes": {"jump": 0, "walk": 0, "friction": 0, "air": 0}},
+   {"form": "action", "tag": "dodge", "if": ["action:dodge", ["[up speed] < -190 w/s", "standing"]], "name": "dodge", "end": true}
   ],
   "rivals": [
    {"rule": 0, "set": {"parts": [{"axis": "travel", "keep": 0}, {"axis": "side", "add": "600 w/s * [steer]"}, {"axis": "up", "keep": 0, "add": "300 w/s"}]}, "why": "Maybe the speed kept from before the dodge matters."},
@@ -1030,7 +1034,7 @@
    {"form": "memory", "tag": "stamina", "name": "tired", "leak": 19},
    {"form": "kick", "tag": "stamina", "slot": "friction", "if": ["standing"], "axis": "travel", "keep": "pow(1 - [mem:tired] / 100, 70 * [dt])"}
   ],
-  "demo": {"on": "base-css", "with": ["auto-hop"], "seconds": 1.1, "hands": {"steps": [{"hold": ["jump"]}]}, "read": "height", "expect": [1.08, 1.18], "control": {"rule": 0, "set": {"strength": 0}, "expect": [1.36, 1.45]}}
+  "demo": {"on": "base-css", "with": ["auto-hop"], "seconds": 1.1, "hands": {"steps": [{"hold": ["jump"]}]}, "read": "height", "expect": [1.08, 1.18], "control": {"rule": 0, "set": {"strength": 0}, "expect": [1.36, 1.47]}}
  },
  {
   "id": "dodge-ut99", "name": "Dodge that keeps side speed", "game": "Unreal Tournament (1999)", "family": "Modern first person", "badge": "source code", "cause": "one-way limit", "sources": ["https://raw.githubusercontent.com/Slipyx/UT99/master/Engine/PlayerPawn.uc"],

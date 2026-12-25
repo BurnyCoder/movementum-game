@@ -605,14 +605,15 @@
   "plain": "The hook drags you to the wall at 650, twice as fast as running. Let go halfway and you keep that speed.",
   "how": "Aim at a wall and hold F. Let go to fly on.",
   "why": "As long as the hook holds, your speed is set to 650 toward it in every step. What you did before does not matter.",
-  "note": "The speed is read in the code. It never stops pulling, even right at the hook. The flight time of the hook itself is left out: it holds at once.",
+  "note": "The speed is read in the code. It never stops pulling, even right at the hook. The hook itself flies at 650 too, so a far wall takes a while.",
   "rules": [
-   {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100},
+   {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100, "then": ["x:ctf hook"]},
    {"form": "place", "tag": "ctf grapple", "when": "release:use", "what": "anchor", "to": "nowhere"},
-   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]}
+   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use", "[time] >= [mem:ctf hook lands]"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]},
+   {"form": "memory", "tag": "ctf grapple", "when": "x:ctf hook", "name": "ctf hook lands", "set": "[time] + [distance] / 650 u/s"}
   ],
   "rivals": [{"rule": 0, "set": {"furthest": 60}, "why": "Maybe it is how far the hook reaches."}, {"rule": 2, "set": {"parts": [{"axis": "anchor", "add": "650 u/s"}], "total": "650 u/s"}, "why": "Maybe your old speed is part of it."}],
-  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -45], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1.5, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -15], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
  },
  {
   "id": "ground-dash",

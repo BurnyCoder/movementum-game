@@ -34,7 +34,7 @@ Moments inside one tick, in order: `input`, `timers`, `blast`, `stuck`, `ground`
 
 ## Pull toward a speed (`pull`)
 
-Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine. Used by 329 of 725 blocks.
+Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine. Used by 331 of 725 blocks.
 
 Formula: gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap^2), at most reach x gap
 
@@ -100,7 +100,7 @@ Formula: goal = blend of your motion and the new direction; move toward it by at
 
 ## Memory (`memory`)
 
-A stored number: charge, timer, buff or leftover. Used by 258 of 725 blocks.
+A stored number: charge, timer, buff or leftover. Used by 262 of 725 blocks.
 
 Formula: value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest)
 
@@ -191,7 +191,7 @@ Formula: for each direction: change = share x min(cap, giver's speed - already x
 
 ## Ground check (`ground`)
 
-When you count as standing. Used by 83 of 725 blocks.
+When you count as standing. Used by 85 of 725 blocks.
 
 Formula: standing = floor within the probe, slope not too steep, not moving away faster than the lift-off speed
 
