@@ -18,9 +18,10 @@
    {"form": "action", "tag": "elytra", "when": "land", "name": "elytra", "end": true},
    {"form": "pull", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "measure": "down", "push": "down", "baseBelow": "(0.08 - 0.06 * cos([view pitch])^2) * 1 w/t/t"},
    {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra", "falling"], "parts": [{"axis": "up", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}, {"axis": "facing", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}]},
-   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra", "[view pitch] > 0"], "parts": [{"axis": "up", "add": "3.2 * 0.04 * sin([view pitch]) * [flat speed before]"}, {"axis": "facing", "add": "-0.04 * sin([view pitch]) * [flat speed before]"}]},
-   {"form": "pull", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "clock": "tick", "measure": "flat", "limit": 0, "shareAbove": 0.1, "relativeTo": "facing", "relativeScale": "[flat speed before]", "verticalChanges": 0},
-   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "parts": [{"axis": "travel", "keep": 0.99}, {"axis": "up", "keep": 0.98}]}
+   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra", "[view pitch] > 0"], "parts": [{"axis": "up", "add": "3.2 * 0.04 * sin([view pitch]) * [mem:glide speed]"}, {"axis": "facing", "add": "-0.04 * sin([view pitch]) * [mem:glide speed]"}]},
+   {"form": "pull", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "clock": "tick", "measure": "flat", "limit": 0, "shareAbove": 0.1, "relativeTo": "facing", "relativeScale": "[mem:glide speed]", "verticalChanges": 0},
+   {"form": "kick", "tag": "elytra", "slot": "force", "if": ["action:elytra"], "parts": [{"axis": "travel", "keep": 0.99}, {"axis": "up", "keep": 0.98}]},
+   {"form": "memory", "tag": "elytra", "slot": "accelerate", "name": "glide speed", "set": "[flat speed]"}
   ],
   "rivals": [{"rule": 6, "set": {"parts": [{"axis": "travel", "keep": 0.98}, {"axis": "up", "keep": 0.98}]}, "why": "Maybe it is only that the air hardly brakes you."}, {"rule": 5, "set": {"shareAbove": 0}, "why": "Maybe the speed comes from turning toward where you look."}],
   "demo": {"on": "base", "room": "air", "start": {"speed": 20}, "seconds": 30, "hands": {"steps": [{"for": 0.1}, {"hold": ["jump"], "for": 0.2}, {"pitch": 0}]}, "expect": [29.6, 30.8], "control": {"rule": 3, "set": {"parts": [{"axis": "up", "add": "0.1 * cos([view pitch])^2 * [fall speed]"}]}, "expect": [null, 1]}}
@@ -30,16 +31,16 @@
   "name": "Elytra with a rocket",
   "game": "Minecraft (Java)",
   "family": "Air",
-  "badge": "model",
-  "sources": ["https://minecraft.wiki/w/Elytra"],
+  "badge": "source code",
+  "sources": ["https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js", "https://minecraft.wiki/w/Elytra"],
   "plain": "A firework rocket pushes you along your view while you glide, up to 33.5 metres per second. It also carries you straight up.",
   "how": "Glide with the elytra and hold the left mouse button.",
   "why": "The rocket pulls half of the missing speed in every step, so it has a top speed. It is a motor, not a glitch.",
-  "note": "Needs the card Elytra glide. The wiki gives 33.5 in level flight. The step (a tenth of a block plus half of the way to 1.5 blocks along the view) is written from memory and gives 33.5 by hand. A real rocket burns out after a second or two; here it burns as long as you hold the button.",
+  "note": "Needs the card Elytra glide. The wiki gives 33.5 in level flight. The step (a tenth of a block plus half of the way to 1.5 blocks along the view) is the one of the open physics package. A real rocket burns out after a second or two; here it burns as long as you hold the button.",
   "rate": 20,
   "units": {"w": 1, "t": 0.05},
   "rules": [
-   {"form": "kick", "tag": "elytra rocket", "slot": "accelerate", "if": ["key:fire", "action:elytra"], "parts": [{"axis": "motion", "keep": 0.5}, {"axis": "view", "add": "(0.1 + 0.5 * 1.5) * 1 w/t"}]}
+   {"form": "kick", "tag": "elytra rocket", "slot": "friction", "if": ["key:fire", "action:elytra"], "parts": [{"axis": "motion", "keep": 0.5}, {"axis": "view", "add": "(0.1 + 0.5 * 1.5) * 1 w/t"}]}
   ],
   "demo": {"on": "base", "with": ["elytra-minecraft"], "room": "air", "start": {"speed": 20}, "seconds": 6, "hands": {"steps": [{"for": 0.1}, {"hold": ["jump"], "for": 0.2}, {"hold": ["fire"], "pitch": 0}]}, "expect": [33, 34], "control": {"rule": 0, "set": {"parts": []}, "expect": [null, 29]}}
  },
@@ -604,14 +605,15 @@
   "plain": "The hook drags you to the wall at 650, twice as fast as running. Let go halfway and you keep that speed.",
   "how": "Aim at a wall and hold F. Let go to fly on.",
   "why": "As long as the hook holds, your speed is set to 650 toward it in every step. What you did before does not matter.",
-  "note": "The speed is read in the code. It never stops pulling, even right at the hook. The flight time of the hook itself is left out: it holds at once.",
+  "note": "The speed is read in the code. It never stops pulling, even right at the hook. The hook itself flies at 650 too, so a far wall takes a while.",
   "rules": [
-   {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100},
+   {"form": "place", "tag": "ctf grapple", "when": "press:use", "what": "anchor", "to": "aim", "furthest": 100, "then": ["x:ctf hook"]},
    {"form": "place", "tag": "ctf grapple", "when": "release:use", "what": "anchor", "to": "nowhere"},
-   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]}
+   {"form": "kick", "tag": "ctf grapple", "slot": "force", "if": ["anchored", "key:use", "[time] >= [mem:ctf hook lands]"], "parts": [{"axis": "motion", "keep": 0}, {"axis": "anchor", "add": "650 u/s"}]},
+   {"form": "memory", "tag": "ctf grapple", "when": "x:ctf hook", "name": "ctf hook lands", "set": "[time] + [distance] / 650 u/s"}
   ],
   "rivals": [{"rule": 0, "set": {"furthest": 60}, "why": "Maybe it is how far the hook reaches."}, {"rule": 2, "set": {"parts": [{"axis": "anchor", "add": "650 u/s"}], "total": "650 u/s"}, "why": "Maybe your old speed is part of it."}],
-  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -45], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1.5, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0, -5, 0], "size": [400, 10, 400]}, {"at": [0, 30, -15], "size": [40, 60, 10]}], "spawn": [0, 0.001, 0]}, "seconds": 1, "hands": {"steps": [{"pitch": "20 deg", "hold": ["use"]}]}, "read": "speed", "expect": [16, 16.4], "control": {"rule": 2, "set": {"parts": [{"axis": "motion", "keep": 0}]}, "expect": [null, 1]}}
  },
  {
   "id": "ground-dash",

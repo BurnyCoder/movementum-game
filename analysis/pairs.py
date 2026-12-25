@@ -3,6 +3,8 @@ Experiment 3: do tricks with different causes combine better? Rules: reports/pre
 appendix of reports/standardized-methods-review.md: shuffling the labels of the blocks (the idea of QAP tests, Krackhardt 1988,
 https://doi.org/10.1016/0378-8733(88)90004-4), and a t test on one contrast per cause after additive block effects are removed.
 """
+from itertools import combinations
+
 import numpy as np
 from scipy import stats
 
@@ -61,7 +63,7 @@ def medians(runs, prefix=""):
     """Median over seeds, by the key without its seed."""
     by = {}
     for key, r in runs.items():
-        if key.startswith(prefix) and "error" not in r:
+        if key.startswith(prefix):
             by.setdefault(key[len(prefix):].rsplit("|", 1)[0], []).append(r["held"])
     return {k: float(np.median(v)) for k, v in by.items()}
 
@@ -79,28 +81,30 @@ def scored(folder, stage, suffix=""):
 
 def analyse(folder="pairs", seed=1):
     chosen = read(f"{folder}/chosen.json")
-    rows = scored(folder, "pairs") if chosen else []
-    if not rows:
+    if not chosen:
         return None
-    names = [b["block"] for b in chosen["blocks"]]
+    names, seeds = [b["block"] for b in chosen["blocks"]], range(1, chosen["seeds"] + 1)
+    lines(f"{folder}/pairs.jsonl", [f"{a}|{b}|{s}" for a, b in combinations(names, 2) for s in seeds])
+    lines(f"{folder}/pairs-singles.jsonl", [f"2|{n}|{s}" for n in ["empty", *names] for s in seeds])
+    rows = scored(folder, "pairs")
     at = {n: k for k, n in enumerate(names)}
     labels = np.array([b["cause"] for b in chosen["blocks"]])
     forms = [set(b["forms"]) for b in chosen["blocks"]]
     i, j = np.array([at[r["a"]] for r in rows]), np.array([at[r["b"]] for r in rows])
     same = labels[i] == labels[j]
     single = medians(lines(f"{folder}/pairs-singles.jsonl"), "2|")
-    strong = medians(lines(f"{folder}/strengths-singles.jsonl"), "2|")
+    strong = medians(lines(f"{folder}/strengths.jsonl", [f"{n}*{k}|{s}" for n in names for k in (0.5, 2) for s in seeds]))
     rng, out = np.random.default_rng(seed), {}
     limit = np.array([r["at the limit"] for r in rows])
     shared = np.array([bool(forms[a] & forms[b]) for a, b in zip(i, j)])
     for name, f in SCALES.items():
         s = np.array([r[name] for r in rows])
         t_p, contrasts = cause_test(s, i, j, labels)
-        self_ = [float(f(strong[f"{n}*2"], single[n], single[n], single["empty"])) for n in names if f"{n}*2" in strong]
+        self_ = [float(f(strong[f"{n}*2"], single[n], single[n], single["empty"])) for n in names]
         out[name] = {
             "gap": float(gap(s, same)), "shuffle p": shuffle_test(s, i, j, labels, rng), "cause-level p": t_p, "contrast per cause": dict(zip(np.unique(labels).tolist(), contrasts)),
             "interval, whole causes": bootstrap(s, i, j, labels, rng), "interval, blocks": bootstrap(s, i, j, labels, rng, False),
-            "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)) if self_ else None,
+            "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)),
             "median gap": float(np.median(s[~same]) - np.median(s[same])),
             "gap without pairs at the limit": float(gap(s[~limit], same[~limit])) if (same & ~limit).any() else None,
             "gap by form (no shared form minus shared form)": float(s[~shared].mean() - s[shared].mean()) if shared.any() and (~shared).any() else None,
@@ -118,15 +122,13 @@ def analyse(folder="pairs", seed=1):
 
 
 def controls(folder, i, j, labels, names):
-    """Neutral blocks must score 0; random inputs show what is left without a search."""
-    neutral = scored(folder, "neutral")
-    out = {"neutral blocks": {n: {"mean": float(np.mean([r[n] for r in neutral])), "largest": float(np.max(np.abs([r[n] for r in neutral])))} for n in SCALES} if neutral else None}
-    blind = scored(folder, "random-inputs")
-    if blind:
-        at = {n: k for k, n in enumerate(names)}
-        same = np.array([labels[at[r["a"]]] == labels[at[r["b"]]] for r in blind])
-        out["random inputs"] = {n: float(gap(np.array([r[n] for r in blind]), same)) for n in SCALES}
-    return out
+    """Blocks at strength 0 do nothing, so their mean score must stay within 0.05 of 0, which is about 5% in speed. Random inputs show the gap that is
+    left without a search."""
+    neutral, blind, at = scored(folder, "neutral"), scored(folder, "random-inputs"), {n: k for k, n in enumerate(names)}
+    same = np.array([labels[at[r["a"]]] == labels[at[r["b"]]] for r in blind])
+    means = {n: float(np.mean([r[n] for r in neutral])) for n in SCALES}
+    return {"neutral blocks": {n: {"mean": means[n], "largest": float(np.max(np.abs([r[n] for r in neutral]))), "as it should be": abs(means[n]) <= 0.05} for n in SCALES},
+            "random inputs": {n: float(gap(np.array([r[n] for r in blind]), same)) for n in SCALES}}
 
 
 def sensitivity(folder, names, labels):

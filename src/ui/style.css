@@ -50,7 +50,7 @@ kbd { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--line); bord
 .keys i { height: 30px; border-radius: 7px; background: rgba(14, 19, 31, 0.5); display: grid; place-items: center; font: 650 12px system-ui; color: #fff; }
 .keys i.down { background: var(--accent); color: var(--accent-ink); }
 .keys i.wide { grid-column: span 3; }
-.top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 90px); }
+.top { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(50vw - 45px); }
 .hint { max-width: min(620px, 88vw); background: var(--bg); padding: 11px 17px; border-radius: 12px; text-align: center; }
 .start-hint { background: var(--bg); padding: 12px 20px; border-radius: 12px; text-align: center; }
 .wheel { position: absolute; right: 16px; bottom: 150px; width: 210px; background: var(--bg); border-radius: 12px; padding: 9px 13px; display: grid; gap: 5px; font-size: 14px; }
@@ -99,6 +99,7 @@ select { min-width: 0; }
 .chart text { fill: var(--ink-2); font-size: 11px; }
 .ledger { display: grid; gap: 7px; } .ledger .b { height: 9px; border-radius: 0 4px 4px 0; background: var(--series-1); } .ledger .b.neg { background: var(--series-2); }
 table.simple { border-collapse: collapse; width: 100%; font-size: 13px; } table.simple td, table.simple th { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 1240px) { .clock { top: 62px; } }
 @media (max-width: 760px) { .keys, .on-list { display: none; } .top { max-width: 70vw; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 

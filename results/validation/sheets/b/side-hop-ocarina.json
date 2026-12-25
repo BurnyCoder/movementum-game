@@ -1,0 +1,231 @@
+{
+ "id": "side-hop-ocarina",
+ "trick": "Side hop chain",
+ "game": "The Legend of Zelda: Ocarina of Time",
+ "sources": [
+  "https://github.com/zeldaret/oot/blob/main/src/overlays/actors/ovl_player_actor/z_player.c"
+ ],
+ "alsoOn": [
+  "Ocarina walking (The Legend of Zelda: Ocarina of Time)"
+ ],
+ "units": {
+  "w": 0.025,
+  "t": 0.05,
+  "v": 0.75
+ },
+ "tick": 0.05,
+ "seconds": 3,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "travelled",
+ "counts": "end",
+ "unit": "m",
+ "inputs": [
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 2
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 6
+  },
+  {
+   "keys": [
+    "right",
+    "jump",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right",
+    "alt"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  }
+ ]
+}

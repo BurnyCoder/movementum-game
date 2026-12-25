@@ -1309,15 +1309,15 @@
   "game": "Jak and Daxter",
   "family": "3D platformer",
   "badge": "source code",
-  "sources": ["https://wiki.jakspeedruns.com/Boosted_Uppercut", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc"],
-  "plain": "On the very edge of a ledge the floor counts as \"edge\", with a fifth of the friction of stone. Attack there and you keep your speed for the jump.",
+  "sources": ["https://wiki.jakspeedruns.com/Boosted_Uppercut", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/collide/surface-h.gc", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/logic-target.gc", "https://github.com/open-goal/jak-project/blob/master/goal_src/jak1/engine/target/target.gc"],
+  "plain": "On the very edge of a ledge the floor counts as \"edge\", with a fifth of the friction of stone. Attack there and you keep much of your speed for the jump.",
   "how": "Run along the edge of a wall or kerb and click, then press Space.",
-  "why": "Friction is chosen by what is under your foot, and an edge has nearly the friction of ice.",
-  "note": "Friction in the code: stone 37.5, edge 7.5, ice 5.8 m/s per second; running is 10 m/s. The attack is a plain stop of 0.3 s here; \"edge\" means less than half of your foot has ground.",
+  "why": "Friction is chosen by what is under your foot, and an edge has a fifth of the friction of stone.",
+  "note": "Friction in the code: stone 37.5, edge 7.5, ice 5.8 m/s per second. On stone and edges it grows with your speed above 1.25 m/s, on ice it does not. The wind-up of the punch, 7 pictures of 1/30 s, takes a tenth of all that. It holds with the stick let go; \"edge\" means less than half of your foot has ground.",
   "units": {},
   "rules": [
-   {"form": "pull", "tag": "edge friction", "slot": "friction", "if": ["standing", "action:attack"], "measure": "flat", "limit": 0, "baseAbove": "if([on:ice], 5.8, if([support] < 0.5, 7.5, 37.5))", "verticalChanges": 0},
-   {"form": "action", "tag": "attack", "when": "press:fire", "if": ["standing"], "name": "attack", "priority": 1, "longest": 0.3, "mutes": {"friction": 0, "walk": 0}},
+   {"form": "pull", "tag": "edge friction", "slot": "friction", "if": ["standing", "action:attack"], "measure": "flat", "limit": 0, "baseAbove": "0.1 * if([on:ice], 5.8, if([support] < 0.5, 7.5, 37.5) * max(1, [flat speed] / 1.25))", "verticalChanges": 0},
+   {"form": "action", "tag": "attack", "when": "press:fire", "if": ["standing"], "name": "attack", "priority": 1, "longest": 0.2333, "mutes": {"friction": 0, "walk": 0}},
    {"form": "action", "tag": "attack", "when": "jump", "name": "attack", "end": true}
   ],
   "cause": "skipped loss",
@@ -1325,7 +1325,7 @@
    {"rule": 1, "set": {"longest": 0.5}, "why": "Maybe it is about how long the attack lasts."},
    {"rule": 1, "set": {"mutes": {"walk": 0}}, "why": "Maybe the attack itself has no friction."}
   ],
-  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-0.5,-20], "size": [0.2,1,80]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 0.2584, "hands": {"steps": [{"hold": ["forward", "sprint"], "until": "standing"}, {"hold": ["fire"]}]}, "expect": [7.9,8.4], "control": {"rule": 0, "set": {"baseAbove": 37.5}, "expect": [null,1]}}
+  "demo": {"on": "base", "room": {"pieces": [{"at": [0,-0.5,-20], "size": [0.2,1,80]}], "spawn": [0,0.001,0]}, "start": {"speed": 10}, "seconds": 0.2417, "hands": {"steps": [{"hold": ["forward", "sprint"], "until": "standing"}, {"hold": ["fire"]}]}, "expect": [8.5,8.9], "control": {"rule": 0, "set": {"baseAbove": "3.75 * max(1, [flat speed] / 1.25)"}, "expect": [null,5.2]}}
  },
  {
   "id": "zoom-walk",

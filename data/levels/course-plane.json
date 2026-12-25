@@ -1,4 +1,4 @@
-{"id":"course-plane","name":"Air race","mode":"speedrun","about":"Through the gates: dive for speed, climb for height.","stack":[{"id":"base-plane","strength":1}],"glitchless":[{"id":"base-plane","strength":1}],"floor":-20,"route":[[0,90,-90,11],[68.829,50,-188.298,11],[57.499,75,-317.803,11],[-22.802,105,-432.484,11],[-9.729,60,-581.913,11],[70.572,80,-696.594,11],[47.998,60,-824.619,11]],"spawn":{"at":[0,120,0],"yaw":0,"speed":40},"pieces":[
+{"id":"course-plane","name":"Air race","mode":"speedrun","about":"Through the gates: dive for speed, climb for height.","stack":[{"id":"base-plane","strength":1}],"glitchless":[{"id":"base-plane","strength":1}],"floor":-10,"route":[[0,90,-90,11],[68.829,50,-188.298,11],[57.499,75,-317.803,11],[-22.802,105,-432.484,11],[-9.729,60,-581.913,11],[70.572,80,-696.594,11],[47.998,60,-824.619,11]],"spawn":{"at":[0,120,0],"yaw":0,"speed":40},"pieces":[
 {"at":[-12,90,-90],"size":[1.5,24,1.5],"color":"#ffd166","tags":["wall"]},
 {"at":[12,90,-90],"size":[1.5,24,1.5],"color":"#ffd166","tags":["wall"]},
 {"at":[0,101.75,-90],"size":[25,1.5,1.5],"color":"#ffd166","tags":["wall"]},

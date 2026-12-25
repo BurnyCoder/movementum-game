@@ -36,8 +36,11 @@ function tokens(src: string): Token[] {
   return out;
 }
 
+/** Two numbers this close count as equal: thirty steps of 1/60 s are half a second, although their rounded sum is a hair off. */
+const SAME = 1e-9;
 const COMPARE: Record<string, (a: number, b: number) => boolean> = {
-  '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b, '=': (a, b) => a === b, '!=': (a, b) => a !== b,
+  '<': (a, b) => a < b - SAME, '>': (a, b) => a > b + SAME, '<=': (a, b) => a <= b + SAME, '>=': (a, b) => a >= b - SAME,
+  '=': (a, b) => a === b || Math.abs(a - b) <= SAME, '!=': (a, b) => a !== b && !(Math.abs(a - b) <= SAME),
 };
 const ONE: Record<string, (x: number) => number> = {
   abs: Math.abs, exp, sqrt: (x) => Math.sqrt(Math.max(0, x)), sin, cos, round: Math.round, atan: (x) => atan2(x, 1),

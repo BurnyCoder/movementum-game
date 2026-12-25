@@ -6,7 +6,7 @@ const nice = (x: number): number => { const p = 10 ** Math.floor(Math.log10(Math
 
 export function LineChart({ values, step, unit, title, height = 120 }: Props) {
   const [at, setAt] = useState<number | null>(null), svg = useRef<SVGSVGElement>(null);
-  const W = 380, left = 40, bottom = 18, top = nice(Math.max(1, ...values)), n = Math.max(2, values.length);
+  const W = 380, left = 40, bottom = 18, top = nice(Math.max(10, ...values)), n = Math.max(2, values.length);
   const x = (i: number): number => left + ((W - left - 6) * i) / (n - 1), y = (v: number): number => 6 + (height - bottom - 6) * (1 - v / top);
   const line = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
   const move = (e: MouseEvent): void => { const r = svg.current!.getBoundingClientRect(), i = Math.round((((e.clientX - r.left) / r.width) * W - left) / ((W - left - 6) / (n - 1))); setAt(i >= 0 && i < values.length ? i : null); };

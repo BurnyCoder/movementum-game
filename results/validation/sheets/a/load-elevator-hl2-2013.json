@@ -1,0 +1,133 @@
+{
+ "id": "load-elevator-hl2-2013",
+ "trick": "Crouched-load elevator",
+ "game": "Half-Life 2 (2013 engine)",
+ "sources": [
+  "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"
+ ],
+ "alsoOn": [
+  "Half-Life 2 walking (Half-Life 2)"
+ ],
+ "units": {},
+ "tick": 0.0149999999999925,
+ "seconds": 1,
+ "start": {
+  "position": [
+   0,
+   -1.36,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -0.8,
+    0
+   ],
+   "size": [
+    200,
+    1.6,
+    200
+   ]
+  }
+ ],
+ "measured": "height",
+ "counts": "end",
+ "unit": "m",
+ "facts": "The player crouched where there was room and then got into the solid floor. So at the start the duck is already complete: the body is 36 units high and its feet are at y = -0.46 m, not at the position given above. A load happens on the spot, once per press.",
+ "inputs": [
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 4
+  },
+  {
+   "keys": [
+    "crouch",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 3
+  },
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 8
+  },
+  {
+   "keys": [
+    "crouch",
+    "load"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 4
+  }
+ ]
+}

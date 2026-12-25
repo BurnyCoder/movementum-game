@@ -1,0 +1,848 @@
+{
+ "id": "circle-jump-half-life",
+ "trick": "Circle jump (Half-Life)",
+ "game": "Half-Life",
+ "sources": [
+  "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c",
+  "https://github.com/Matherunner/hldoc/blob/master/source/strafing.rst"
+ ],
+ "alsoOn": [
+  "Half-Life walking (Half-Life)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 1,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -8
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 29.998169,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 32.733765,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 35.354004,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 47.658691,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 50.828247,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 53.909912,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 56.920166,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 63.83606,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 66.950684,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 70.015869,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 76.030884,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 79.161987,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 82.254639,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 85.308838,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 90.32959,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 93.422241,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 96.49292,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 99.536133,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 103.551636,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 106.600342,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 109.627075,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 112.637329,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 116.630859,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 119.657593,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 122.667847,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 125.667114,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 128.660889,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 132.632446,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 135.6427,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 138.647461,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 141.646729,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 144.640503,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 147.623291,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 150.606079,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 153.577881,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 156.544189,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 159.510498,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 163.43811,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 166.431885,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 169.425659,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 172.419434,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 175.407715,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 178.395996,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -178.615723,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -175.632935,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -172.650146,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -169.667358,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -166.690063,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -163.712769,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -160.735474,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -157.763672,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -154.786377,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -151.814575,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -148.842773,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -145.876465,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -142.904663,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -139.938354,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -136.972046,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -134.005737,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -131.044922,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -128.078613,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -125.117798,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -122.156982,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -119.190674,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -116.235352,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -113.274536,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -110.313721,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -107.358398,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -104.397583,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -101.442261,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -98.486938,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -95.531616,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -92.576294,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -89.620972,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -86.665649,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -83.710327,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -80.760498,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -77.805176,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -74.855347,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -71.900024,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -68.950195,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -66.000366,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -63.050537,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -60.100708,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -57.150879,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -54.20105,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -51.251221,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -48.301392,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -45.351563,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -42.401733,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -39.457397,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -36.507568,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -33.557739,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -30.613403,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -27.663574,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -24.719238,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -21.769409,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -18.825073,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -15.875244,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": -12.930908,
+   "pitch": 0,
+   "ticks": 1
+  }
+ ]
+}

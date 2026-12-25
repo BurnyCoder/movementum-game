@@ -1,0 +1,94 @@
+{
+ "id": "side-hop-half-life-2",
+ "trick": "Accelerated side hop",
+ "game": "Half-Life 2 (2007), Episodes",
+ "sources": [
+  "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp",
+  "https://wiki.sourceruns.org/en/Source/Accelerated_Hop"
+ ],
+ "alsoOn": [
+  "Half-Life 2 walking (Half-Life 2)",
+  "Auto-hop (Many servers)"
+ ],
+ "units": {},
+ "tick": 0.0149999999999925,
+ "seconds": 2.3,
+ "start": {
+  "position": [
+   0,
+   0.5,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -8.8
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "jump",
+    "crouch"
+   ],
+   "yaw": 90,
+   "pitch": 0,
+   "ticks": 30
+  },
+  {
+   "keys": [
+    "jump",
+    "crouch"
+   ],
+   "yaw": 67.890015,
+   "pitch": 0,
+   "ticks": 35
+  },
+  {
+   "keys": [
+    "jump",
+    "crouch"
+   ],
+   "yaw": 43.665161,
+   "pitch": 0,
+   "ticks": 36
+  },
+  {
+   "keys": [
+    "jump",
+    "crouch"
+   ],
+   "yaw": 17.177124,
+   "pitch": 0,
+   "ticks": 35
+  },
+  {
+   "keys": [
+    "jump",
+    "crouch"
+   ],
+   "yaw": -11.678467,
+   "pitch": 0,
+   "ticks": 17
+  }
+ ]
+}

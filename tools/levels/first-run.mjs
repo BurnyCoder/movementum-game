@@ -2,7 +2,7 @@
  * The first run: one downhill course that hands out one trick at a time. Zones with "gives" and "takes" change your stack, a zone with "tune"
  * lets you turn one slider. "best" is the value the level is built for; the solver uses it, players find it themselves.
  */
-import { on, Path } from './parts.mjs';
+import { fallLimit, on, Path } from './parts.mjs';
 
 const C = { start: { color: '#7d8aa3' }, hop: { color: '#5e8bd6' }, tune: { color: '#8f7bd6' }, rocket: { color: '#d6a25e' }, wall: { color: '#59657a', tags: ['wall'] }, end: { color: '#6db58a' } };
 const p = new Path(0, 120, 0, 0, 5);
@@ -50,5 +50,5 @@ p.floor(56, 30, 30, C.end, { up: -9 }).goal(30, 12, 14, 12);
 export default {
   id: 'first-run', name: 'First run', mode: 'first run', about: 'One run downhill that hands you a new trick every half minute.', limit: 70,
   after: 'That was one rule card per trick. Press Tab, add anything from the list, or drag a slider, and beat your time.',
-  stack: on('base'), glitchless: on('base'), floor: 40, route: p.route, pieces: p.pieces, spawn: { at: [0, 120.01, 0], yaw: 0 },
+  stack: on('base'), glitchless: on('base'), floor: fallLimit(p.pieces), route: p.route, pieces: p.pieces, spawn: { at: [0, 120.01, 0], yaw: 0 },
 };

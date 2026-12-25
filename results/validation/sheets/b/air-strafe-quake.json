@@ -1,0 +1,624 @@
+{
+ "id": "air-strafe-quake",
+ "trick": "Air strafe (Quake)",
+ "game": "Quake, QuakeWorld",
+ "sources": [
+  "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c",
+  "https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"
+ ],
+ "alsoOn": [
+  "Quake walking (Quake)"
+ ],
+ "units": {},
+ "tick": 0.013888888888888888,
+ "seconds": 1,
+ "start": {
+  "position": [
+   0,
+   4000,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -8
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -5.355835,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -10.689697,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -16.001587,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -21.286011,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -26.548462,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -31.78894,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -37.007446,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -42.203979,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -47.384033,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -52.542114,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -57.678223,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -62.792358,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -67.890015,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -72.965698,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -78.019409,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -83.056641,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -88.071899,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -93.070679,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -98.047485,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -103.007813,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -107.95166,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -112.873535,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -117.778931,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -122.667847,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -127.53479,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -132.385254,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -137.219238,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -142.036743,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -146.837769,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -151.622314,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -156.390381,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -161.141968,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -165.877075,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -170.595703,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -175.297852,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": -179.983521,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 175.34729,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 170.689087,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 166.047363,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 161.422119,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 156.813354,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 152.215576,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 147.634277,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 143.069458,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 138.515625,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 133.978271,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 129.457397,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 124.94751,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 120.454102,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 115.97168,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 111.505737,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 107.050781,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 102.612305,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 98.184814,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 93.768311,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 89.368286,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 84.979248,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 80.601196,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 76.239624,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 71.889038,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 67.549438,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 63.226318,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 58.914185,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 54.613037,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 50.322876,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 46.043701,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 41.781006,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 37.529297,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 33.288574,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 29.058838,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [
+    "right"
+   ],
+   "yaw": 24.840088,
+   "pitch": 0,
+   "ticks": 1
+  }
+ ]
+}

@@ -27,8 +27,8 @@
   "note": "Air limit 60 and air acceleration 15 are documented by a speedrun tool. The run speed was not found; 190, as in Half-Life 2, is a guess.",
   "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
@@ -49,8 +49,8 @@
   "note": "No published code shows the exact rules of this game. The numbers of Half-Life are combined with the order of steps of the Source engine: a guess.",
   "controls": { "forward": "if([action:crouch], 0.333, 1) * 320 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
@@ -71,8 +71,8 @@
   "note": "The air limit 60, the third of the speed when crouched and the ban on braking come from a speedrun tool. Run speed, jump and air acceleration were not found and are taken over from the Portal block. The original still lets you brake along a map direction in which you fly slower than 150.",
   "controls": { "forward": "if([action:crouch], 63.33, 190) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },

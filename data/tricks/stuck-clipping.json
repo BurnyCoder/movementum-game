@@ -454,7 +454,8 @@
   "cause": "misdirected correction",
   "rules": [
    { "form": "memory", "tag": "gravity gun", "when": "press:fire", "if": ["[view pitch] < 0"], "name": "punches", "add": 1, "cooldown": 0.5, "then": ["throw:punch"] },
-   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 }
+   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 },
+   { "form": "ground", "tag": "push of things", "slot": "landing", "if": ["[since:stuck] < 0.1"], "snapDown": 0 }
   ],
   "things": { "punch": { "speed": "15000 u/s", "aim": "view", "size": 0.05, "look": "spark", "goesOff": ["contact"], "reach": 1, "rules": [ { "form": "blast", "on": "other", "if": ["[mass] <= 250"], "damage": 1, "reach": 1, "measuredTo": "centre", "perPoint": "(15000 / [mass] + 600) * 1 u/s", "after": -0.65 } ] } },
   "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.41, 0], "size": [0.8, 0.8, 0.8], "tags": ["prop"], "loose": { "mass": 100, "rules": [ { "form": "ground", "probe": 0.03, "liftOff": 1, "wipeUp": true }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 0.83, 0] }, "seconds": 1, "hands": { "steps": [{ "pitch": "-89 deg", "for": 0.5 }, { "pitch": "-89 deg", "hold": ["fire"] }] }, "read": "up speed", "take": "most", "expect": [11, 12.3], "control": { "rule": 1, "set": { "up": 0 }, "expect": [null, 0.5] } },
@@ -469,7 +470,8 @@
   "cause": "uncapped push",
   "rules": [
    { "form": "memory", "tag": "weapon", "if": ["key:fire"], "slot": "end", "name": "orbs", "add": 1, "cooldown": 1, "then": ["throw:orb"] },
-   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 }
+   { "form": "carry", "tag": "push of things", "if": ["stuck"], "giver": "touched", "as": "your speed", "up": 1, "already": 1 },
+   { "form": "ground", "tag": "push of things", "slot": "landing", "if": ["[since:stuck] < 0.1"], "snapDown": 0 }
   ],
   "things": { "orb": { "speed": "1000 u/s", "aim": "up", "from": -0.9, "size": 0.3, "look": "ball", "goesOff": ["contact"], "reach": 1.5, "rules": [ { "form": "blast", "on": "both", "if": ["[mass] > 200"], "damage": 150, "reach": 1.5, "measuredTo": "centre", "perPoint": "1000 / (150 + [mass]) * 1 u/s" } ] } },
   "demo": { "on": "base-half-life-2", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [-1.4, 1, 0], "size": [0.4, 2, 2] }, { "at": [1.4, 1, 0], "size": [0.4, 2, 2] }, { "at": [0, 2.11, 0], "size": [3, 0.2, 2], "tags": ["prop"], "loose": { "mass": 250, "rules": [ { "form": "ground", "probe": 0.03, "liftOff": 1, "wipeUp": true }, { "form": "hit" }, { "form": "pull", "slot": "before move", "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": 15 } ] } }], "spawn": [0, 2.22, 0] }, "seconds": 0.8, "hands": { "steps": [{ "for": 0.2 }, { "hold": ["fire"] }] }, "read": "up speed", "take": "most", "expect": [8, 9.5], "control": { "rule": 1, "set": { "up": 0 }, "expect": [null, 0.5] } },
@@ -539,7 +541,7 @@
   "plain": "Get your feet into the floor, crouch and keep loading. Every load lowers you by exactly 18 units, until you fall out below.",
   "how": "You need to be at least 18 units deep. Hold C and tap L. A floor of 64 units takes five loads.",
   "why": "A load looks for free space up to 18 units above you, then up to 18 units below. After the second search it forgets to put you back.",
-  "note": "Read from the code. If you are less deep than 18 units, the first search finds the space above, and you are back on top.",
+  "note": "Read from the code. If you are less deep than 18 units, the first search finds the space above, and you are back on top. In the original you must be crouched before you get into the floor, because a stuck player cannot start to crouch; here you can.",
   "replaces": { "push out": 0 }, "cause": "misdirected correction",
   "rules": [
    { "form": "place", "tag": "load", "when": "load", "if": ["stuck", "crouched"], "to": "search", "search": ["up", "down"], "step": "1 u", "furthest": "18 u", "onFail": "stay there" },

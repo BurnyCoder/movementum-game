@@ -1,0 +1,47 @@
+{
+ "project": {
+  "blocks": 725,
+  "causes": 8,
+  "courses": 17,
+  "documented": 120,
+  "events": 16,
+  "facts": 11,
+  "families": 22,
+  "forms": 12,
+  "games": 143,
+  "ideas": 59,
+  "lines in all": 5894,
+  "lines in the core": 2551,
+  "model": 237,
+  "pieces": 91,
+  "puzzles": 24,
+  "readings": 45,
+  "rules": 2627,
+  "rulesets": 58,
+  "shared settings": 21,
+  "sliders": 157,
+  "source code": 368,
+  "typed in": 2,
+  "vocabulary": 1,
+  "with a cause": 543,
+  "with rivals": 532
+ },
+ "public": {
+  "compared": 16,
+  "different": [
+   "16 stacked lines, speed upwards"
+  ],
+  "same": 15
+ },
+ "public first": {
+  "compared": 13,
+  "different": [
+   "glide: rocket, climbing turn",
+   "16 stacked lines, speed upwards",
+   "1 red lines on one spot, speed after one frame",
+   "10 red lines on one spot, speed after one frame",
+   "100 red lines on one spot, speed after one frame"
+  ],
+  "same": 8
+ }
+}

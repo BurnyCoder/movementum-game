@@ -1,0 +1,74 @@
+{
+ "id": "red-lines-line-rider",
+ "trick": "Stacked red lines",
+ "game": "Line Rider",
+ "sources": [
+  "https://github.com/conundrumer/lr-core"
+ ],
+ "alsoOn": [
+  "Comfortable walking (Movementum)"
+ ],
+ "units": {
+  "w": 0.1,
+  "t": 0.025
+ },
+ "tick": 0.025,
+ "seconds": 0.25,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -13.2
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ],
+   "friction": 0
+  },
+  {
+   "at": [
+    0,
+    1,
+    -60
+   ],
+   "size": [
+    6,
+    2,
+    130
+   ],
+   "zone": true,
+   "tags": [
+    "red lines"
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "facts": "The zone stands for 100 red lines, 0.001 pixels apart. The other pieces have no friction.",
+ "inputs": [
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 10
+  }
+ ]
+}

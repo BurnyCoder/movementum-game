@@ -1,0 +1,8 @@
+{
+  "name": "movementum-public-references",
+  "private": true,
+  "description": "Public re-implementations of game physics that our rows are compared with. Kept apart because one of them brings a large data package.",
+  "type": "module",
+  "scripts": { "reference": "node reference.mjs" },
+  "dependencies": { "lr-core": "0.8.2", "prismarine-physics": "1.11.1" }
+}

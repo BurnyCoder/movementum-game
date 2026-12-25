@@ -28,14 +28,15 @@ function explode(P: Program, w: World, q: Projectile, normal: { x: number; y: nu
 }
 
 export function moveThings(P: Program, w: World, dt: number): void {
-  const left: Projectile[] = [];
+  // Things move after the bodies of a step. That is done here at the start of the next one, so their time is still that of the step before.
+  const left: Projectile[] = [], now = w.time - P.dt;
   for (const q of w.projectiles) {
-    const T = P.things[q.thing]!, armed = w.time - q.born >= T.arm;
-    if (T.goesOff.has('fuse') && w.time >= q.fuseAt - 1e-9) { explode(P, w, q, UP, -1); continue; }
+    const T = P.things[q.thing]!, armed = now - q.born >= T.arm - 1e-9;
+    if (T.goesOff.has('fuse') && now >= q.fuseAt - 1e-9) { explode(P, w, q, UP, -1); continue; }
     if (q.fire && armed && T.goesOff.has('button')) { explode(P, w, q, UP, -1); continue; }
     q.fire = q.fire && T.goesOff.has('button');
     if (q.stuckTo >= 0) { q.p = mad(q.p, P.solids[q.stuckTo]!.velocity, dt); left.push(q); continue; }
-    if (T.engine !== 0 && w.time - q.born >= T.engineAfter) { const s = len(q.v), next = Math.max(0, T.engine > 0 ? Math.max(s, Math.min(T.topSpeed, s + T.engine * dt)) : s + T.engine * dt); if (s > 1e-6) q.v = mul(q.v, next / s); }
+    if (T.engine !== 0 && now - q.born >= T.engineAfter - 1e-9) { const s = len(q.v), next = Math.max(0, T.engine > 0 ? Math.max(s, Math.min(T.topSpeed, s + T.engine * dt)) : s + T.engine * dt); if (s > 1e-6) q.v = mul(q.v, next / s); }
     if (T.gravity !== 0) q.v = vec(q.v.x, q.v.y - T.gravity * dt, q.v.z);
     let time = dt, gone = false;
     for (let i = 0; i < 4 && time > 1e-9; i++) {

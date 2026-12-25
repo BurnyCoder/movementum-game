@@ -22,7 +22,7 @@ export function random(seed: number): () => number {
 }
 
 export const SEGMENTS = 8;
-/** Off, held, or tapped: pressed and released every so many ticks. */
+/** Off, held, or tapped: pressed and released every so many seconds, but never faster than every tick. */
 export type Press = { how: 'off' | 'hold' | 'tap'; every: number };
 export type View = { how: 'turn' | 'weave' | 'to travel'; rate: number; period: number; angle: number };
 export interface Segment { seconds: number; forward: -1 | 0 | 1; side: -1 | 0 | 1; /** Side key follows the view turn, as in air strafing. */ follows: boolean; press: Partial<Record<Key, Press>>; view: View; pitch: number }
@@ -33,7 +33,9 @@ const pick = <T>(d: Dice, l: readonly T[]): T => l[Math.floor(d() * l.length)]!;
 const between = (d: Dice, lo: number, hi: number): number => lo + d() * (hi - lo);
 /** Small turning rates are more common than large ones. */
 const cube = (x: number): number => x * x * x;
-const randomPress = (d: Dice): Press => ({ how: pick(d, ['off', 'hold', 'tap', 'tap'] as const), every: Math.floor(between(d, 1, 41)) });
+/** Rhythms come in steps of 1/120 s, and in seconds instead of ticks, so that a plan taps equally fast at every tick rate. */
+const BEAT = 1 / 120;
+const randomPress = (d: Dice): Press => ({ how: pick(d, ['off', 'hold', 'tap', 'tap'] as const), every: Math.floor(between(d, 1, 41)) * BEAT });
 const randomView = (d: Dice): View => ({ how: pick(d, ['turn', 'weave', 'to travel'] as const), rate: cube(between(d, -1, 1)) * 4 * PI, period: between(d, 0.1, 1.5), angle: pick(d, [0, 0, PI, between(d, -PI, PI), between(d, -PI, PI)]) });
 /** Pitch: mostly level, or straight down for blasts. */
 const randomPitch = (d: Dice): number => pick(d, [0, 0, -1.5, between(d, -1.5, 1.2)]);
@@ -56,7 +58,7 @@ export function change(d: Dice, plan: Plan, keys: Key[]): Plan {
     if (dice < 0.15) s.seconds = Math.min(1.25, Math.max(0.1, s.seconds * between(d, 0.6, 1.6)));
     else if (dice < 0.25) s.forward = pick(d, [1, 0, -1] as const);
     else if (dice < 0.35) { s.side = pick(d, [0, 1, -1] as const); s.follows = d() < 0.5; }
-    else if (dice < 0.6 && keys.length) { const k = pick(d, keys), old = s.press[k]; s.press[k] = old && old.how === 'tap' && d() < 0.5 ? { how: 'tap', every: Math.max(1, Math.min(60, Math.round(old.every * between(d, 0.7, 1.4)))) } : randomPress(d); }
+    else if (dice < 0.6 && keys.length) { const k = pick(d, keys), old = s.press[k]; s.press[k] = old && old.how === 'tap' && d() < 0.5 ? { how: 'tap', every: BEAT * Math.max(1, Math.min(60, Math.round((old.every / BEAT) * between(d, 0.7, 1.4)))) } : randomPress(d); }
     else if (dice < 0.75) { s.view.rate *= between(d, 0.6, 1.5); s.view.period = Math.min(2, Math.max(0.05, s.view.period * between(d, 0.7, 1.4))); s.view.angle = wrapAngle(s.view.angle + between(d, -0.4, 0.4)); }
     else if (dice < 0.85) s.view = randomView(d);
     else if (dice < 0.9) s.pitch = randomPitch(d);
@@ -87,7 +89,7 @@ export class Player {
     const side = s.follows ? Math.sign(rate) : -s.side; // turning left (positive) goes with the left key
     const { held, taps } = this.keys[this.at]!;
     let keys = held | (side > 0 ? LEFT : side < 0 ? RIGHT : 0);
-    for (const [bit, every] of taps) if (Math.floor(this.ticks / every) % 2 === 0) keys |= bit;
+    for (const [bit, every] of taps) if (Math.floor(this.ticks / Math.max(1, Math.round(every / P.dt))) % 2 === 0) keys |= bit;
     return quantize({ keys, yaw: wrapAngle(yaw), pitch: s.pitch });
   }
 }
@@ -144,4 +146,4 @@ export function climb<R>(keys: Key[], runs: number, seed: number, judge: (p: Pla
 /** Search for the plan that holds the highest speed for a second. seeds are plans to begin with, such as the best plans of the single blocks. */
 export const search = (t: Task, runs: number, seed: number, seeds: Plan[] = [], onBetter?: (f: Found) => void): Found => climb(keysUsed(t.P, t.stack), runs, seed, (p) => score(t, p), (r) => r.held, seeds, onBetter);
 /** A plan made for another stack: keys that nobody listens to are dropped, new ones start released. */
-export const withKeys = (p: Plan, keys: Key[]): Plan => p.map((s) => ({ ...s, press: Object.fromEntries(keys.map((k) => [k, s.press[k] ?? { how: 'off' as const, every: 1 }])) }));
+export const withKeys = (p: Plan, keys: Key[]): Plan => p.map((s) => ({ ...s, press: Object.fromEntries(keys.map((k) => [k, s.press[k] ?? { how: 'off' as const, every: BEAT }])) }));

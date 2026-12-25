@@ -1,0 +1,58 @@
+{
+ "id": "mkds-boost",
+ "trick": "Boost that fades by 4.9 % per frame",
+ "game": "Mario Kart DS",
+ "sources": [
+  "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c",
+  "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/Main/Race/race.c",
+  "https://tasvideos.org/GameResources/DS/MarioKartDS"
+ ],
+ "alsoOn": [
+  "Mario Kart DS kart (Mario Kart DS)"
+ ],
+ "units": {},
+ "tick": 0.016666666666666666,
+ "seconds": 1.584,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -28
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "forward",
+    "use"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 95
+  }
+ ]
+}

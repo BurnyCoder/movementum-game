@@ -1,0 +1,84 @@
+{
+ "id": "double-jump-cpm",
+ "trick": "Double jump (CPM)",
+ "game": "Quake III: Challenge ProMode, Defrag Vintage",
+ "sources": [
+  "https://raw.githubusercontent.com/xzero450/revolution/master/game/bg_pmove.c",
+  "https://raw.githubusercontent.com/xzero450/revolution/master/game/bg_promode.c",
+  "https://github.com/pbrochart/oaunofficial/blob/master/code/game/bg_promode.c"
+ ],
+ "alsoOn": [
+  "CPM walking (Quake III: Challenge ProMode)",
+  "Whole-number speed (Quake III) (Quake III Arena)"
+ ],
+ "units": {},
+ "tick": 0.008,
+ "seconds": 0.6,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -8
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    2000,
+    10,
+    2000
+   ]
+  },
+  {
+   "at": [
+    0,
+    0.6,
+    -23
+   ],
+   "size": [
+    20,
+    1.2,
+    40
+   ]
+  }
+ ],
+ "measured": "up speed",
+ "counts": "most",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 7
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 25
+  },
+  {
+   "keys": [
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 43
+  }
+ ]
+}

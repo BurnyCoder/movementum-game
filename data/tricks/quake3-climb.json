@@ -124,7 +124,7 @@
    { "form": "memory", "tag": "double jump", "when": "jump", "name": "jumps cpm", "add": 1, "then": ["x:cpm jump"] }
   ],
   "rivals": [{ "rule": 0, "set": { "if": ["[since:x:cpm jump] < 200 ms"] }, "why": "Maybe the second jump is stronger because you are still rising." }, { "rule": 0, "set": { "keep": 0.9 }, "why": "Maybe it is upward speed left over from the first jump." }],
-  "demo": { "on": "base-cpm", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 0.55625, -23], "size": [20, 1.1125, 40] }], "spawn": [0, 0.001, 0] }, "start": { "speed": "320 u/s" }, "seconds": 0.6, "hands": { "steps": [{ "hold": ["jump"], "for": 0.05 }, { "for": 0.2 }, { "hold": ["jump"] }] }, "read": "up speed", "take": "most", "expect": [9, 9.2], "control": { "rule": 0, "set": { "add": 0 }, "expect": [6.5, 6.7] } }
+  "demo": { "on": "base-cpm", "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000]}, { "at": [0, 0.6, -23], "size": [20, 1.2, 40] }], "spawn": [0, 0.001, 0]}, "start": { "speed": "320 u/s" }, "seconds": 0.6, "hands": { "steps": [{ "hold": ["jump"], "for": 0.05}, { "for": 0.2}, { "hold": ["jump"] }]}, "read": "up speed", "take": "most", "expect": [9, 9.2], "control": { "rule": 0, "set": { "add": 0}, "expect": [6.5, 6.7]}, "with": ["velocity-rounding-quake-3"]}
  },
  {
   "id": "overbounce-quake-3", "name": "Overbounce, sideways", "game": "Quake III Arena, CPM", "family": "Quake and Source", "badge": "source code", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c"],
@@ -256,25 +256,26 @@
   "plain": "Swim at the surface against the edge of a pool and you are thrown up over it.",
   "how": "Swim to the edge at the surface with W held.",
   "why": "You get 350 upward and 200 forward at once, and until you fall again no key and no water can change that.",
-  "note": "The original feels for a wall 30 units ahead and for free space 16 units higher; here the edge must be 28 to 44 units above your feet.",
+  "note": "The original feels for a wall 30 units ahead and for free space 16 units higher; here the edge must be 28 to 44 units above your feet. Gravity pulls twice while you climb out, as in the published code.",
   "cause": "uncapped push",
   "rules": [
    { "form": "kick", "tag": "water jump", "slot": "jump", "if": ["in:water", "[share in:water] > 25 / 56", "[share in:water] <= 50 / 56", "!action:climb out", "key:forward", "[ledge] > 28 u", "[ledge] < 44 u"], "parts": [{ "axis": "facing", "keep": 0, "add": "200 u/s" }, { "axis": "up", "keep": 0, "add": "350 u/s" }], "then": ["x:climb out q3"] },
    { "form": "action", "tag": "water jump", "when": "x:climb out q3", "name": "climb out", "priority": 2, "longest": 2, "mutes": { "swimming": 0, "buoyancy": 0, "water drag": 0, "swim": 0, "friction": 0, "walk": 0, "air": 0, "air cap": 0 } },
-   { "form": "action", "tag": "water jump", "if": ["falling", "action:climb out"], "name": "climb out", "end": true }
+   { "form": "action", "tag": "water jump", "if": ["falling", "action:climb out"], "name": "climb out", "end": true },
+   { "form": "pull", "tag": "water jump", "slot": "after move", "if": ["action:climb out"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" }
   ],
   "rivals": [{ "rule": 0, "set": { "parts": [{ "axis": "facing", "keep": 0, "add": 0 }, { "axis": "up", "keep": 0, "add": "350 u/s" }] }, "why": "Maybe it is the forward push that carries you over the edge." }, { "rule": 1, "set": { "longest": 1 }, "why": "Maybe it is the long time without any control." }],
-  "demo": { "on": "base-quake-3", "with": ["swim-quake-3"], "room": { "pieces": [{ "at": [0, -7, 0], "size": [200, 4, 200] }, { "at": [0, -2.6, -12], "size": [40, 5, 20] }, { "at": [0, -2.5, 8], "size": [40, 5, 20], "zone": true, "tags": ["water"] }], "spawn": [0, -1, 0] }, "seconds": 1.5, "hands": { "steps": [{ "hold": ["forward"] }] }, "read": "height", "take": "most", "expect": [0.86, 0.95], "control": { "rule": 0, "set": { "parts": [{ "axis": "facing", "keep": 0, "add": "200 u/s" }] }, "expect": [null, 0] } }
+  "demo": { "on": "base-quake-3", "with": ["swim-quake-3", "velocity-rounding-quake-3"], "room": { "pieces": [{ "at": [0, -6, 0], "size": [200, 4, 200]}, { "at": [0, -1.6, -12], "size": [40, 5, 20]}, { "at": [0, -1.5, 8], "size": [40, 5, 20], "zone": true, "tags": ["water"] }], "spawn": [0, 0, 0]}, "seconds": 1.5, "hands": { "steps": [{ "hold": ["forward"] }]}, "read": "height", "take": "most", "expect": [0.955, 0.97], "control": { "rule": 0, "set": { "parts": [{ "axis": "facing", "keep": 0, "add": "200 u/s" }]}, "expect": [null, 0]}}
  },
  {
   "id": "rocket-jump-quake-3", "name": "Rocket jump (Quake III)", "game": "Quake III Arena, Defrag", "family": "Defrag weapons", "badge": "source code", "variantOf": "rocket-jump-tf2", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c", "https://raw.githubusercontent.com/ioquake/ioq3/main/code/game/g_weapon.c"],
   "plain": "Your own rocket throws you up to 390 units high, more than eight times a normal jump.",
   "how": "Look straight down, press Space and fire in the same moment. Look a little behind you to fly forward.",
   "why": "Every damage point gives 5 of speed, added to what you have. The jump first, then the blast: both speeds add up.",
-  "note": "The original rocket starts with a head start of 0.05 seconds, so it blows up a little earlier and throws you 40 to 70 units higher than here.",
+  "note": "The rocket starts with a head start of 0.05 seconds, as in the original. Fired at your feet it blows up at once.",
   "cause": "uncapped push",
   "rules": [{ "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "shots rocket q3", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }],
-  "things": { "rocket": { "speed": "900 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 900 u/s", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
+  "things": { "rocket": { "speed": "900 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 900 u/s + 0.05", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
   "rivals": [{ "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }, { "rule": "rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only that the push is aimed above your middle." }],
   "demo": { "on": "base-quake-3", "seconds": 1.2, "hands": { "steps": [{ "hold": ["jump", "fire"], "pitch": "-90 deg", "for": 0.03 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [7.2, 9.7], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [1.1, 1.16] } }
  },
@@ -286,9 +287,9 @@
   "note": "Numbers from public re-creations of CPM.",
   "cause": "uncapped push",
   "rules": [{ "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "shots rocket cpm", "add": 1, "cooldown": 0.8, "then": ["throw:rocket"] }],
-  "things": { "rocket": { "speed": "1000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 1000 u/s", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "64 u - [body height] / 2", "perPoint": "6 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
+  "things": { "rocket": { "speed": "1000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 1000 u/s + 0.05", "look": "rocket", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "64 u - [body height] / 2", "perPoint": "6 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
   "rivals": [{ "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }, { "rule": "rocket.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only that the push is aimed above your middle." }],
-  "demo": { "on": "base-cpm", "seconds": 1.4, "hands": { "steps": [{ "hold": ["jump", "fire"], "pitch": "-90 deg", "for": 0.03 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [9, 11.5], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [1.1, 1.16] } }
+  "demo": { "on": "base-cpm", "seconds": 1.4, "hands": { "steps": [{ "hold": ["jump", "fire"], "pitch": "-90 deg", "for": 0.03 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [11, 12], "control": { "rule": "rocket.0", "set": { "perPoint": 0 }, "expect": [1.1, 1.16] } }
  },
  {
   "id": "grenade-jump-quake-3", "name": "Grenade jump (Quake III)", "game": "Quake III Arena, Defrag", "family": "Defrag weapons", "badge": "source code", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c", "https://raw.githubusercontent.com/ioquake/ioq3/main/code/game/g_weapon.c"],
@@ -298,9 +299,9 @@
   "note": "It keeps 65 percent of its speed at every bounce and goes off after 2.5 seconds.",
   "cause": "uncapped push",
   "rules": [{ "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "shots grenade q3", "add": 1, "cooldown": 0.8, "then": ["throw:grenade"] }],
-  "things": { "grenade": { "speed": "700 u/s", "aim": { "blend": [["view", 1], ["up", 0.2]] }, "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 700 u/s", "look": "grenade", "size": "0.2 u", "goesOff": ["fuse"], "reach": "150 u", "gravity": "800 u/s2", "bounce": 1, "friction": 0.35, "fuse": 2.5, "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 150 u, 0, 1))", "reach": "150 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 150 u, 0, 1))" }] } },
+  "things": { "grenade": { "speed": "700 u/s", "aim": { "blend": [["view", 1], ["up", 0.2]] }, "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 700 u/s + 0.05", "look": "grenade", "size": "0.2 u", "goesOff": ["fuse"], "reach": "150 u", "gravity": "800 u/s2", "bounce": 1, "friction": 0.35, "fuse": 2.5, "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 150 u, 0, 1))", "reach": "150 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 150 u, 0, 1))" }] } },
   "rivals": [{ "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the launcher shoots." }, { "rule": "grenade.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only that the push is aimed above your middle." }],
-  "demo": { "on": "base-quake-3", "seconds": 3.6, "hands": { "steps": [{ "hold": ["fire"], "pitch": "-90 deg", "for": 0.02 }, { "pitch": "-90 deg", "for": 2.44 }, { "hold": ["jump"], "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [6.2, 9], "control": { "rule": "grenade.0", "set": { "perPoint": 0 }, "expect": [1.1, 1.16] } }
+  "demo": { "on": "base-quake-3", "seconds": 3.6, "hands": { "steps": [{ "hold": ["fire"], "pitch": "-87.89 deg", "for": 0.02}, { "pitch": "-87.89 deg", "for": 2.44}, { "hold": ["jump"], "pitch": "-87.89 deg" }]}, "read": "height", "take": "most", "expect": [5.1, 5.7], "control": { "rule": "grenade.0", "set": { "perPoint": 0}, "expect": [1.2, 1.22]}, "with": ["velocity-rounding-quake-3"]}
  },
  {
   "id": "plasma-climb-quake-3", "name": "Plasma climb", "game": "Quake III Arena, Defrag", "family": "Defrag weapons", "badge": "source code", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c", "https://raw.githubusercontent.com/ioquake/ioq3/main/code/game/g_weapon.c"],
@@ -310,7 +311,7 @@
   "note": "With whole-number speed gravity takes only 750 per second, and the climb gets much longer. Keep touching the wall: the blast reaches only 20 units.",
   "cause": "uncapped push",
   "rules": [{ "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "shots plasma q3", "add": 1, "then": ["throw:plasma"], "every": 0.1 }],
-  "things": { "plasma": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 2000 u/s", "look": "ball", "size": "0.2 u", "goesOff": ["contact"], "reach": "20 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(15 * clamp(1 - ([blast distance] - 1 u) / 20 u, 0, 1))", "reach": "20 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(15 * clamp(1 - ([blast distance] - 1 u) / 20 u, 0, 1))" }] } },
+  "things": { "plasma": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 2000 u/s + 0.05", "look": "ball", "size": "0.2 u", "goesOff": ["contact"], "reach": "20 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(15 * clamp(1 - ([blast distance] - 1 u) / 20 u, 0, 1))", "reach": "20 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(15 * clamp(1 - ([blast distance] - 1 u) / 20 u, 0, 1))" }] } },
   "rivals": [{ "rule": 0, "set": { "every": 0.12 }, "why": "Maybe only the fast firing matters." }, { "rule": "plasma.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only that the push is aimed above your middle." }],
   "demo": { "on": "base-quake-3", "with": ["velocity-rounding-quake-3"], "room": { "pieces": [{ "at": [0, -5, 0], "size": [2000, 10, 2000] }, { "at": [0, 40, -1.3765], "size": [20, 80, 2] }], "spawn": [0, 0.001, 0] }, "seconds": 2.5, "hands": { "steps": [{ "hold": ["forward", "fire", "jump"], "pitch": "-70 deg", "for": 0.03 }, { "hold": ["forward", "fire"], "pitch": "-70 deg" }] }, "read": "height", "take": "most", "expect": [9, 14], "control": { "rule": "plasma.0", "set": { "perPoint": 0 }, "expect": [1.15, 1.3] } }
  },
@@ -319,10 +320,10 @@
   "plain": "Rocket blasts from a gun that fires five times a second. Every shot throws you again.",
   "how": "Jump and fire at the floor, then keep firing at a wall beside you.",
   "why": "It has the same 100 points as a rocket, but only 0.2 seconds between two shots, and nothing limits the sum.",
-  "note": "As with the rocket, the head start of the shot is left out.",
+  "note": "As with the rocket, the shot starts with a head start of 0.05 seconds.",
   "cause": "uncapped push",
   "rules": [{ "form": "memory", "tag": "weapon", "slot": "end", "if": ["key:fire"], "name": "shots bfg q3", "add": 1, "cooldown": 0.2, "then": ["throw:bfg"] }],
-  "things": { "bfg": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 2000 u/s", "look": "ball", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
+  "things": { "bfg": { "speed": "2000 u/s", "aim": "view", "from": "if([crouched], 36 / 40, 50 / 56)", "prestep": "14 u / 2000 u/s + 0.05", "look": "ball", "size": "0.2 u", "goesOff": ["contact"], "reach": "120 u", "rules": [{ "form": "blast", "tag": "blast", "damage": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))", "reach": "120 u", "measuredTo": "your surface", "reachTo": "your surface", "aimOffset": "48 u - [body height] / 2", "perPoint": "5 u/s" }, { "form": "memory", "tag": "blast", "name": "blast points q3", "set": "floor(100 * clamp(1 - ([blast distance] - 1 u) / 120 u, 0, 1))" }] } },
   "rivals": [{ "rule": 0, "set": { "cooldown": 0.4 }, "why": "Maybe it is how fast the gun shoots." }, { "rule": "bfg.0", "set": { "aimOffset": 0 }, "why": "Maybe it is only that the push is aimed above your middle." }],
   "demo": { "on": "base-quake-3", "seconds": 1.2, "hands": { "steps": [{ "hold": ["jump", "fire"], "pitch": "-90 deg", "for": 0.03 }, { "pitch": "-90 deg" }] }, "read": "height", "take": "most", "expect": [7.5, 9.7], "control": { "rule": "bfg.0", "set": { "perPoint": 0 }, "expect": [1.1, 1.16] } }
  },
@@ -333,8 +334,8 @@
   "note": "Which extra switches of this mode are on by default is not published. The double jump is its own block.",
   "controls": { "forward": "if([action:crouch], 80, 320) * 1 u/s" }, "body": { "half": "15 u", "height": "56 u" }, "rate": 125,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "180 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "180 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "180 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "180 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7143, "headStays": 0 },
@@ -356,8 +357,8 @@
   "note": "The run-up bonus and the hop cap of 380 are their own blocks. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 85, 250) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 128,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.75, "headStays": 0.5 },
@@ -403,8 +404,8 @@
   "note": "Published are 128 steps per second, run 250, air push 100 and 3500. Ground push and friction are guessed to be those of KZTimer.",
   "controls": { "forward": "if([action:crouch], 85, 250) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 128,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.75, "headStays": 0.5 },
@@ -427,8 +428,8 @@
   "note": "The code lists 320 as the top speed on the ground. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 85, 320) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
@@ -450,8 +451,8 @@
   "note": "Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 85, 260) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
@@ -474,8 +475,8 @@
   "note": "This mode was taken out in version 0.10.0. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 85, 260) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
@@ -498,8 +499,8 @@
   "note": "The top speed is 100000 along each map direction. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 85, 260) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
@@ -522,8 +523,8 @@
   "note": "The mode publishes no numbers. These are the ones of Half-Life: a guess.",
   "controls": { "forward": "if([action:crouch], 107, 320) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
@@ -545,8 +546,8 @@
   "note": "You count as standing until you rise faster than 250. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 80, 240) * 1 u/s" }, "body": { "half": "24 u", "height": "82 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 1 },
@@ -570,8 +571,8 @@
   "note": "You count as standing until you rise faster than 250. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 93.3, 280) * 1 u/s" }, "body": { "half": "24 u", "height": "82 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 1 },
@@ -595,8 +596,8 @@
   "note": "Walk 150, run 190, sprint 320. The cap is 1.5 times the run speed, or 1.1 times while sprinting or crouched. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 63, if([key:sprint], 320, 190)) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
@@ -619,8 +620,8 @@
   "note": "The grenade is not part of this block. Everything not listed by the mode (stairs, sinking gravity in two halves, the 30 limit in the air) follows the published code of the engine.",
   "controls": { "forward": "if([action:crouch], 107, 320) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "140 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
@@ -680,21 +681,25 @@
   "demo": { "on": "base-kzt", "start": { "speed": "250 u/s" }, "seconds": 1, "hands": { "steps": [{ "hold": ["forward", "left"], "view": { "of": "travel", "rotate": "-45 deg" }, "turn": 0.02 }] }, "expect": [6.85, 6.95], "control": { "rule": 0, "set": { "fill": 0 }, "expect": [6.2, 6.3] } }
  },
  {
-  "id": "prestrafe-simplekz", "name": "Prestrafe (SimpleKZ)", "game": "Climb (SimpleKZ)", "family": "Climb", "badge": "source code", "variantOf": "prestrafe-kztimer", "sources": ["https://raw.githubusercontent.com/KZGlobalTeam/gokz/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp"],
+  "id": "prestrafe-simplekz", "name": "Prestrafe (SimpleKZ)", "game": "Climb (SimpleKZ)", "family": "Climb", "badge": "source code", "variantOf": "prestrafe-kztimer", "sources": ["https://raw.githubusercontent.com/KZGlobalTeam/gokz/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp", "https://github.com/KZGlobalTeam/gokz/wiki/SimpleKZ", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp"],
   "plain": "Another climb plugin: the bonus grows with how fast you turn, up to 276.5, and slowly leaks away in the air.",
   "how": "Hold W and a side key and turn at a steady, fairly quick pace for 0.6 seconds, then jump.",
-  "why": "Every step on the ground adds up to 0.35 to your speed limit if you turn at least 0.7 degrees in it.",
-  "note": "In the air it loses 0.28 per step. Three steps without turning are forgiven, then it is gone.",
+  "why": "Every step on the ground adds up to 0.35 to your speed limit, and the faster you turn, the more bonus you may hold: all of it from 0.35 degrees per step on.",
+  "note": "In the air it loses 0.28 per step. If you turn too slowly or stop, the bonus sinks within a third of a second; turning the other way deletes it. The plugin asks for 0.7 degrees, but it compares your view with the one two steps ago, so half of that is enough. Three steps without turning are forgiven there; that is left out. The wiki of the mode names 276.54 as the highest speed on the ground, so everything above the limit is cut at once.",
   "cause": "repeated bonus",
   "rate": 128, "replaces": { "walk": 0 },
   "rules": [
-   { "form": "memory", "tag": "prestrafe", "slot": "state", "if": ["standing", "[turn rate] * [steer] < 0"], "name": "prestrafe skz", "fill": "128 * 0.35 u/s * min(1, abs([turn rate]) * [dt] / 0.703 deg)", "largest": "26.54 u/s", "then": ["x:prestrafe turn skz"] },
+   { "form": "memory", "tag": "prestrafe", "slot": "state", "if": ["standing", "keys pressed", "[turn rate] != 0"], "name": "prestrafe skz", "fill": "128 * 0.35 u/s * min(1, [mem:turn rate skz] / 0.703125 deg) * min(1, [flat speed] / (250 u/s + [mem:prestrafe skz]))", "largest": "26.54321 u/s * min(1, [mem:turn rate skz] / 0.703125 deg) * min(1, [flat speed] / (250 u/s + [mem:prestrafe skz]))" },
    { "form": "memory", "tag": "prestrafe", "slot": "state", "if": ["!standing"], "name": "prestrafe skz", "leak": "128 * 0.2824 u/s" },
-   { "form": "memory", "tag": "prestrafe", "slot": "state", "if": ["standing", "[since:x:prestrafe turn skz] > 3.5 / 128"], "name": "prestrafe skz", "set": 0 },
-   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed] + [mem:prestrafe skz]", "baseBelow": "6.5 * [wish speed]", "verticalChanges": 0 }
+   { "form": "memory", "tag": "prestrafe", "slot": "state", "if": ["standing"], "name": "prestrafe skz", "largest": "26.54321 u/s * min(1, [mem:turn rate skz] / 0.703125 deg) * min(1, [flat speed] / (250 u/s + [mem:prestrafe skz]))" },
+   { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed] + [mem:prestrafe skz]", "baseBelow": "6.5 * [wish speed]", "verticalChanges": 0 },
+   { "form": "memory", "tag": "prestrafe", "slot": "timers", "if": ["standing"], "name": "turn rate skz", "leak": "128 * 0.015625 deg", "smallest": "if([keys pressed], min(0.703125 deg, 2 * abs([turn rate]) * [dt]), 0)" },
+   { "form": "memory", "tag": "prestrafe", "slot": "timers", "if": ["standing", "[turn rate] * [mem:turn side skz] < 0"], "name": "prestrafe skz", "set": 0 },
+   { "form": "memory", "tag": "prestrafe", "slot": "timers", "if": ["standing", "[turn rate] != 0"], "name": "turn side skz", "smallest": -100, "set": "[turn rate]" },
+   { "form": "pull", "tag": "prestrafe", "slot": "accelerate", "if": ["standing"], "measure": "flat", "limit": "[wish speed] + [mem:prestrafe skz]", "baseAbove": "none", "verticalChanges": 0 }
   ],
   "rivals": [{ "rule": 3, "set": { "baseBelow": "5.5 * [wish speed]" }, "why": "Maybe it is a stronger push on the ground." }, { "rule": 1, "set": { "leak": 0 }, "why": "Maybe the bonus must never leak away in the air." }],
-  "demo": { "on": "base-kzt", "start": { "speed": "250 u/s" }, "seconds": 3, "hands": { "steps": [{ "hold": ["forward", "left"], "view": { "of": "travel", "rotate": "-45 deg" }, "for": 0.01 }, { "hold": ["forward", "left"], "turn": 0.003 }] }, "expect": [6.88, 7], "control": { "rule": 0, "set": { "fill": 0 }, "expect": [6.2, 6.32] } }
+  "demo": { "on": "base-kzt", "start": { "speed": "250 u/s" }, "seconds": 3, "hands": { "steps": [{ "hold": ["forward", "left"], "view": { "of": "travel", "rotate": "-45 deg" }, "for": 0.01 }, { "hold": ["forward", "left"], "turn": 0.0062 }] }, "expect": [6.88, 6.95], "control": { "rule": 0, "set": { "fill": 0 }, "expect": [6.2, 6.33] } }
  },
  {
   "id": "perfect-hop-kztimer", "name": "Perfect hop cap (KZTimer)", "game": "Climb (KZTimer)", "family": "Climb", "badge": "source code", "variantOf": "hop-cap", "sources": ["https://raw.githubusercontent.com/KZGlobalTeam/gokz/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp", "https://raw.githubusercontent.com/momentum-mod/docs/master/content/docs/guide/gamemodes/climb.md"],

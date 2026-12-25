@@ -1,0 +1,55 @@
+{
+ "id": "tm-air-gas",
+ "trick": "Gas in the air",
+ "game": "TrackMania Nations / United Forever",
+ "sources": [
+  "https://github.com/cheatoskar/trackmania-internals/blob/main/physics/bugs/coast-drag.md"
+ ],
+ "alsoOn": [
+  "Trackmania Stadium car (TrackMania Nations / United Forever)"
+ ],
+ "units": {},
+ "tick": 0.01,
+ "seconds": 1.5,
+ "start": {
+  "position": [
+   0,
+   4000,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   -252.5
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 150
+  }
+ ]
+}

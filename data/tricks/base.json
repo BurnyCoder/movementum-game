@@ -58,8 +58,8 @@
   "plain": "Walk 190, sprint 320, gravity 600. Gravity is paid in halves: before the jump, on the jump and after the move. A crouched jump replaces upward speed, a standing one adds to it.",
   "controls": { "forward": "if([action:crouch], 63.33, if([key:sprint], 320, 190)) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
@@ -78,8 +78,8 @@
   "plain": "Run 250, gravity 800, a high jump, and the strong air acceleration that surf and bhop servers use.",
   "controls": { "forward": "if([action:crouch], 85, 250) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
@@ -117,8 +117,8 @@
   "controls": { "forward": "if([action:crouch], 80, 240) * 1 u/s" }, "body": { "half": "24 u", "height": "82 u" }, "rate": 66.6666666667,
   "note": "A crouched body is 62 of 82 units high; blasts count it as 55, which their own rows say.",
   "rules": [
-   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u" },
-   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "2 u", "wipeUp": true },
+   { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s" },
+   { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 1 },

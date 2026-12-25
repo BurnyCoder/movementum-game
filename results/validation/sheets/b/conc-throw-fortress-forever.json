@@ -1,0 +1,86 @@
+{
+ "id": "conc-throw-fortress-forever",
+ "trick": "Conc throw",
+ "game": "Fortress Forever",
+ "sources": [
+  "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_concussion.cpp",
+  "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/grenades/ff_grenade_base.cpp",
+  "https://docs.google.com/document/d/1CiUvsjXYiiFcklAT1QjUkTE33FsoQoqGspafVV9yMxE"
+ ],
+ "alsoOn": [
+  "Fortress Forever walking (Fortress Forever)"
+ ],
+ "units": {},
+ "tick": 0.0149999999999925,
+ "seconds": 3.9,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "flat speed",
+ "counts": "end",
+ "unit": "m/s",
+ "inputs": [
+  {
+   "keys": [
+    "use"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 34
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 56
+  },
+  {
+   "keys": [
+    "forward"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 158
+  },
+  {
+   "keys": [
+    "forward",
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 1
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": 0,
+   "ticks": 11
+  }
+ ]
+}

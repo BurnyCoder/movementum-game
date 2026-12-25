@@ -1080,18 +1080,18 @@
   "badge": "source code",
   "cause": "skipped loss",
   "variantOf": "mkwii-mushroom",
-  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://tasvideos.org/GameResources/DS/MarioKartDS"],
+  "sources": ["https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/ITCM/kart_motion.c", "https://github.com/RonyxDumb/mkds-android/blob/main/decomp/src/Main/Race/race.c", "https://tasvideos.org/GameResources/DS/MarioKartDS"],
   "plain": "A boost (E) lifts the top speed to 1.3 times at once. After it, the top speed does not drop back but sinks by 4.9 % each frame.",
   "how": "Press E, or drive over a zone tagged boost pad.",
   "why": "The game multiplies the raised limit by 0.951 per frame until it is back at the ordinary one. That takes about 6 frames.",
-  "note": "The boost lasts 30 frames here; the real time depends on the item. After three frames 1.3 x 0.951^3 = 1.118 times the top speed is left.",
+  "note": "The boost lasts 90 frames, as with a mushroom; other boosts are shorter. It starts one frame after the key, because the game moves the karts first and reads the item key after that. Four frames after it 1.3 x 0.951^4 = 1.063 times the top speed is left.",
   "rate": 60,
   "rules": [
-   {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 0.5)"},
+   {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "slot": "end", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 1.5 + [dt])"},
    {"form": "memory", "tag": "boost", "slot": "state", "if": ["[mem:boost until] > [time]"], "name": "limit", "set": "28 * 1.3"},
    {"form": "pull", "tag": "boost", "slot": "accelerate", "if": ["standing", "[mem:boost until] > [time]"], "measure": "facing", "push": "facing", "limit": "28 * 1.3", "baseBelow": 60}
   ],
-  "demo": {"on": "base-mkds", "start": {"speed": 28}, "seconds": 0.567, "hands": {"steps": [{"hold": ["forward", "use"]}]}, "expect": [30.5, 32.1], "control": {"rule": 1, "set": {"set": 28}, "expect": [null, 28.1]}},
+  "demo": {"on": "base-mkds", "start": {"speed": 28}, "seconds": 1.584, "hands": {"steps": [{"hold": ["forward", "use"]}]}, "expect": [29.5, 30.1], "control": {"rule": 1, "set": {"set": 28}, "expect": [null, 28.1]}},
   "rivals": [
    {"rule": 2, "set": {"baseBelow": 200}, "why": "Maybe the strong engine during the boost is what counts."},
    {"rule": 0, "set": {"set": 0.2}, "why": "Maybe only the length of the boost matters."}
@@ -1140,7 +1140,7 @@
   "rate": 60,
   "rules": [
    {"form": "memory", "tag": "boost", "slot": "timers", "if": ["[mem:boost until] <= [time]"], "name": "grass proof", "set": 0},
-   {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "name": "grass proof", "set": 1},
+   {"form": "memory", "tag": "boost", "when": ["press:use", "enter:boost pad"], "slot": "end", "name": "grass proof", "set": 1},
    {"form": "memory", "tag": "boost", "when": "x:mini-turbo", "name": "boost until", "largest": 10000000.0, "set": "max([mem:boost until], [time] + 42 / 60)"}
   ],
   "demo": {"on": "base-mkds", "with": ["mkds-boost", "mkds-snaking"], "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000], "tags": ["grass"]}], "spawn": [0, 0.001, 0]}, "start": {"speed": 28}, "seconds": 5, "hands": {"steps": [{"hold": ["forward", "jump", "left"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right", "use"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.08333333333333333}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "right"], "for": 0.16666666666666666}, {"hold": ["forward", "jump", "left"], "for": 0.06666666666666667}, {"hold": ["forward"], "for": 0.016666666666666666}], "loop": 6}, "read": "travelled", "expect": [130, 185], "control": {"rule": 1, "set": {"set": 0}, "expect": [null, 100]}},
@@ -1325,7 +1325,7 @@
   "sources": ["https://github.com/ZealanL/RocketSim/blob/main/src/Sim/Car/Car.cpp", "https://github.com/ZealanL/RocketSim/blob/main/src/RLConst.h"],
   "plain": "A light car under weak gravity that can jump. It never goes faster than 23 m/s, and it sticks to whatever its wheels touch.",
   "how": "W and S drive, A and D steer, Space jumps (hold it for more height). Add the rows for boost and flip.",
-  "note": "1 unit of the game is 1 cm. Gravity 6.5, jump 2.92 plus 14.6 m/s2 while held for up to 0.2 s, the sticky force and the limit of 23 m/s are read in a rebuild of the game. How the engine fades toward 14.1 m/s, the grip and the brakes are simplified.",
+  "note": "1 unit of the game is 1 cm. Gravity 6.5, jump 2.92 plus 14.6 m/s2 while held for up to 0.2 s, the sticky force, the weak engine in the air and the limit of 23 m/s are read in a rebuild of the game. How the engine fades toward 14.1 m/s, the grip and the brakes are simplified.",
   "rate": 120,
   "controls": {"forward": 14.1, "faces": "steering", "turnRate": "clamp([along facing] / 5, -1, 1) * curve([flat speed], 0, 3, 14, 2, 23, 1.2)"},
   "body": {"half": 0.6, "height": 0.6, "mass": 180, "look": "car", "camera": "third person", "eye": 1.1},
@@ -1341,7 +1341,8 @@
    {"form": "pull", "tag": "jump", "slot": "force", "if": ["key:jump", "[since:jump] < 0.2"], "measure": "up", "push": "up", "baseBelow": 14.583},
    {"form": "pull", "tag": "sticky wheels", "slot": "force", "if": ["standing", "[since:jump] > 0.05"], "measure": "-normal", "push": "-normal", "baseBelow": "(0.5 + 1 - [slope]) * 6.5"},
    {"form": "pull", "tag": "speed cap", "slot": "after move", "measure": "speed", "limit": 23, "baseAbove": "none"},
-   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 6.5}
+   {"form": "pull", "tag": "gravity", "slot": ["before move", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": 6.5},
+   {"form": "pull", "tag": "air engine", "if": ["!standing", ["key:forward", "key:back"]], "measure": "facing", "push": "facing", "baseBelow": "0.6667 * [throttle]"}
   ],
   "demo": {"on": null, "seconds": 5, "hands": {"steps": [{"hold": ["forward"]}]}, "expect": [13.9, 14.15], "control": {"rule": 3, "set": {"baseBelow": 0}, "expect": [null, 0.5]}}
  },
@@ -1436,7 +1437,7 @@
   "rules": [
    {"form": "action", "tag": "flip", "when": "land", "if": ["action:flip"], "name": "flip", "end": true}
   ],
-  "demo": {"on": "base-rocket-league", "with": ["rl-flip"], "start": {"speed": 14.1}, "seconds": 2.05, "hands": {"steps": [{"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "for": 0.8}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "until": "standing"}, {"hold": ["forward"], "for": 0.02}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "for": 0.8}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "until": "standing"}, {"hold": ["forward"], "for": 0.02}, {"hold": ["forward"]}]}, "expect": [22.5, 23.05], "control": {"rule": 0, "set": {"when": "end:flip"}, "expect": [18.5, 19.7]}},
+  "demo": {"on": "base-rocket-league", "with": ["rl-flip"], "start": {"speed": 14.1}, "seconds": 2.05, "hands": {"steps": [{"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "for": 0.8}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "until": "standing"}, {"hold": ["forward"], "for": 0.02}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "for": 0.8}, {"hold": ["forward", "jump"], "for": 0.02}, {"hold": ["forward"], "until": "standing"}, {"hold": ["forward"], "for": 0.02}, {"hold": ["forward"]}]}, "expect": [22.5, 23.05], "control": {"rule": 0, "set": {"when": "end:flip"}, "expect": [18.5, 20]}},
   "rivals": [
    {"rule": 0, "set": {"end": false}, "why": "Maybe landing gives a push of its own."},
    {"rule": 0, "set": {"when": "x:flip"}, "why": "Maybe the flip never costs anything, landing or not."}
@@ -1497,13 +1498,13 @@
   "note": "The box cannot lie on its side, so your view plays the nose, and the grip that keeps wheels from sliding down the wall is written as no gravity.",
   "rate": 120,
   "rules": [
-   {"form": "action", "tag": "wall drive", "if": ["!standing", "[since:wall] < 0.05", "key:forward"], "name": "wall drive", "mutes": {"gravity": 0}},
+   {"form": "action", "tag": "wall drive", "if": ["!standing", "[since:wall] < 0.05", "key:forward"], "name": "wall drive", "mutes": {"gravity": 0, "air engine": 0}},
    {"form": "pull", "tag": "sticky wheels", "slot": "force", "if": ["action:wall drive"], "measure": "-wall", "push": "-wall", "baseBelow": "1.5 * 6.5"},
    {"form": "pull", "tag": "engine", "if": ["action:wall drive"], "measure": "speed", "push": "view", "limit": 14.1, "baseBelow": 16},
    {"form": "turn", "tag": "grip", "if": ["action:wall drive"], "toward": "view", "rate": 3, "vertical": true},
    {"form": "action", "tag": "wall drive", "if": ["action:wall drive", ["standing", "[since:wall] >= 0.05", "!key:forward"]], "name": "wall drive", "end": true}
   ],
-  "demo": {"on": "base-rocket-league", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-2, 100, 0], "size": [2, 200, 4000]}], "spawn": [-0.35, 3, 0]}, "start": {"speed": 14.1, "yaw": 8}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "until": "touching wall"}, {"hold": ["forward"], "view": {"vec": [0, 0, -1]}, "pitch": "30 deg"}]}, "read": "height", "expect": [15, 26], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null, 5]}}
+  "demo": {"on": "base-rocket-league", "room": {"pieces": [{"at": [0, -5, 0], "size": [20000, 10, 20000]}, {"at": [-2, 100, 0], "size": [2, 200, 4000]}], "spawn": [-0.35, 3, 0]}, "start": {"speed": 14.1, "yaw": 8}, "seconds": 3, "hands": {"steps": [{"hold": ["forward"], "until": "touching wall"}, {"hold": ["forward"], "view": {"vec": [0.005, 0, -1]}, "pitch": "30 deg"}]}, "read": "height", "expect": [15, 26], "control": {"rule": 1, "set": {"baseBelow": 0}, "expect": [null, 5]}}
  },
  {
   "id": "kirby-wall-dash",
@@ -1562,10 +1563,10 @@
   "plain": "Draw many lines just under each other. Slide into the stack from the side and you leave through the top at hundreds of km/h.",
   "how": "Fall or slide into a zone tagged lines. The slider for the number of lines decides how fast you leave.",
   "why": "Each line puts you back on its surface if you move into it, and in this game being moved is speed. Which way you move is looked up once per step. So after the first line has thrown you up, the next one still thinks you are falling and throws again.",
-  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game's own search for lines ends the gain at 16 of them.",
+  "note": "8 lines, 0.95 m apart (9.5 units in the game, 1 unit = 10 cm here), 40 steps per second. The stack is one zone and the lines are counted, because a body cannot be inside a line that pushes only one way. The game looks for lines only near you, six times per frame, so the throw ends after 10 or 11 lines, depending on where you come in; 11 is the limit here.",
   "rate": 40,
   "rules": [
-   {"form": "memory", "tag": "lines", "slot": "after move", "if": ["in:lines", "falling"], "cooldown": 1, "name": "lines left", "smallest": -1, "set": "8 - 1", "then": ["x:line"]},
+   {"form": "memory", "tag": "lines", "slot": "after move", "if": ["in:lines", "falling"], "cooldown": 1, "name": "lines left", "smallest": -1, "set": "min(8, 11) - 1", "then": ["x:line"]},
    {"form": "kick", "tag": "lines", "when": "x:line", "if": ["[mem:lines left] > 0"], "axis": "up", "add": "(0.95 * (floor([height] / 0.95 + 0.001) + 1) - [height]) / [dt]"},
    {"form": "memory", "tag": "lines", "when": "x:line", "name": "lines left", "smallest": -1, "add": -1},
    {"form": "place", "tag": "lines", "when": "x:line", "if": ["[mem:lines left] >= 0"], "to": "here", "offset": ["up", "0.95 * (floor([height] / 0.95 + 0.001) + 1) - [height]"], "then": ["x:line"]}

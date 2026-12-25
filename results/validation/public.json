@@ -1,0 +1,119 @@
+[
+ {
+  "with": "prismarine-physics",
+  "what": "glide: level",
+  "ticks": 400,
+  "largest speed": 30.14571173278425,
+  "largest difference": 1.4214757307157084e-13,
+  "same": true
+ },
+ {
+  "with": "prismarine-physics",
+  "what": "glide: dive and pull up",
+  "ticks": 400,
+  "largest speed": 36.035798285652625,
+  "largest difference": 0.011591837049947136,
+  "same": true
+ },
+ {
+  "with": "prismarine-physics",
+  "what": "glide: spiral",
+  "ticks": 400,
+  "largest speed": 19.987408261516002,
+  "largest difference": 0.04842340665379322,
+  "same": true
+ },
+ {
+  "with": "prismarine-physics",
+  "what": "glide: steep and jerky",
+  "ticks": 400,
+  "largest speed": 42.65784972102843,
+  "largest difference": 0.019579745089200757,
+  "same": true
+ },
+ {
+  "with": "prismarine-physics",
+  "what": "glide: rocket, climbing turn",
+  "ticks": 400,
+  "largest speed": 33.11297712836351,
+  "largest difference": 2.9873046363423824e-14,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "1 stacked lines, speed upwards",
+  "ours": 0,
+  "theirs": 0,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "2 stacked lines, speed upwards",
+  "ours": 27.75,
+  "theirs": 28.000000000000007,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "4 stacked lines, speed upwards",
+  "ours": 103.75,
+  "theirs": 104,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "8 stacked lines, speed upwards",
+  "ours": 255.74999999999997,
+  "theirs": 256,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "16 stacked lines, speed upwards",
+  "ours": 369.75,
+  "theirs": 332,
+  "same": false
+ },
+ {
+  "with": "lr-core",
+  "what": "1 red lines, speed after 1 frames",
+  "ours": 13.6,
+  "theirs": 13.600000000000003,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "1 red lines, speed after 10 frames",
+  "ours": 17.199999999999996,
+  "theirs": 17.200000000000045,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "10 red lines, speed after 1 frames",
+  "ours": 17.2,
+  "theirs": 17.19999999999999,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "10 red lines, speed after 10 frames",
+  "ours": 53.2,
+  "theirs": 53.200000000000045,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "100 red lines, speed after 1 frames",
+  "ours": 53.2,
+  "theirs": 53.19999999999993,
+  "same": true
+ },
+ {
+  "with": "lr-core",
+  "what": "100 red lines, speed after 10 frames",
+  "ours": 413.2,
+  "theirs": 413.2000000000103,
+  "same": true
+ }
+]

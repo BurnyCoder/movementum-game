@@ -1,0 +1,72 @@
+{
+ "id": "grenade-jump-quake-3",
+ "trick": "Grenade jump (Quake III)",
+ "game": "Quake III Arena, Defrag",
+ "sources": [
+  "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c",
+  "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c",
+  "https://raw.githubusercontent.com/ioquake/ioq3/main/code/game/g_weapon.c"
+ ],
+ "alsoOn": [
+  "Quake III walking (Quake III Arena)",
+  "Whole-number speed (Quake III) (Quake III Arena)"
+ ],
+ "units": {},
+ "tick": 0.008,
+ "seconds": 3.6,
+ "start": {
+  "position": [
+   0,
+   0.001,
+   0
+  ],
+  "velocity": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "pitch": 0
+ },
+ "room": [
+  {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "size": [
+    20000,
+    10,
+    20000
+   ]
+  }
+ ],
+ "measured": "height",
+ "counts": "most",
+ "unit": "m",
+ "inputs": [
+  {
+   "keys": [
+    "fire"
+   ],
+   "yaw": 0,
+   "pitch": -87.890625,
+   "ticks": 3
+  },
+  {
+   "keys": [],
+   "yaw": 0,
+   "pitch": -87.890625,
+   "ticks": 305
+  },
+  {
+   "keys": [
+    "jump"
+   ],
+   "yaw": 0,
+   "pitch": -87.890625,
+   "ticks": 142
+  }
+ ]
+}
