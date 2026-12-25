@@ -4,7 +4,8 @@
  * (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c), QuakeWorld JumpButton adds
  * (https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c).
  * The strength works on the outcome, not on its parts: a kick that leaves the speed as it is does so at every strength. Above 1 a gain grows by equal
- * steps and a loss goes on by equal shares: twice "keep half" keeps a quarter.
+ * steps and a loss goes on by equal shares: twice "keep half" keeps a quarter. Two kinds of kicks have a fixed goal instead: one that sets a speed anew in
+ * every step holds k times that speed (going past it and back would swing), and one that is only a limit stops at the limit.
  */
 import { dot, len, mad, mul, sub, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
@@ -15,8 +16,14 @@ export function kick(c: Ctx, r: Rule, k: number): void {
   let v = b.v;
   for (const p of r.parts) {
     const a = p.axis(c), old = dot(v, a);
-    const want = Math.min(p.ceiling(c), Math.max(p.floor(c), p.keep(c) * old + p.add(c)));
-    v = mad(v, a, k > 1 ? blended(old, want, k) - old : (want - old) * k);
+    const keep = p.keep(c), more = p.add(c), free = keep * old + more, want = Math.min(p.ceiling(c), Math.max(p.floor(c), free));
+    let change = (want - old) * k;
+    if (k > 1) {
+      if (keep === 1 && more === 0 && Math.abs(want) < Math.abs(old)) change = want - old;
+      else if (p.sets && keep === 0 && want === free) change = want * k - old;
+      else change = blended(old, want, k) - old;
+    }
+    v = mad(v, a, change);
   }
   let dv = sub(v, before);
   const largest = r.n.largest!(c), size = len(dv);

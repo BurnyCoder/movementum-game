@@ -274,8 +274,9 @@ describe('strength above 1, third look', () => {
     for (const [k, share] of [[0.5, 0.7], [1, 0.4], [2, 0.16]] as const) expect(left(k, { keep: 0.4 }), `keep 0.4 at ${k}`).toBeCloseTo(10 * share, 9);
     for (const k of [1, 1.5, 2, 3]) expect(left(k, { keep: 0 }), `keep 0 at ${k}`).toBeCloseTo(0, 9);
     expect(left(2, { add: 3 })).toBeCloseTo(16, 9); expect(left(2, { floor: 12 })).toBeCloseTo(14, 9);
-    expect(left(2, { keep: 0, add: 3 })).toBeCloseTo(0.9, 9); expect(left(2, { add: -3 })).toBeCloseTo(4.9, 9); // 3 of 10 are left, then 3 tenths of that; 7 tenths, and again
-    expect(left(2, { ceiling: 5 })).toBeCloseTo(2.5, 9); // a quarter: half, and half again
+    expect(left(2, { keep: 0, add: 3 })).toBeCloseTo(6, 9); // sets the speed anew in every step: twice 3
+    expect(left(2, { add: -3 })).toBeCloseTo(4.9, 9); // 7 tenths, and again
+    expect(left(2, { ceiling: 5 })).toBeCloseTo(5, 9); // only a limit
     expect(left(1, { keep: -1 })).toBeCloseTo(-10, 9); expect(left(2, { keep: -1 })).toBeCloseTo(-20, 9); // where turning round is what the rule does, it does it harder
     const back = make([{ strength: 2, rules: [{ form: 'kick', axis: 'facing', keep: 0.5 }] }], air()); push(back.w, 0, 0, 400); go(back, 1); expect(back.w.bodies[0]!.v.z).toBeCloseTo(2.5, 9);
   });
@@ -496,3 +497,31 @@ describe('contacts, fourth look', () => {
   });
 });
 const down = (): RuleData => ({ form: 'pull', slot: 'before move', if: ['!standing'], measure: 'down', push: 'down', baseBelow: 20 });
+
+describe('what thousands of random runs found', () => {
+  const at = (strength: number, r: RuleData[], v = 400, n = 1): World['bodies'][0] => { const s = make([{ strength, rules: r }], air()); push(s.w, 0, 0, -v); go(s, n); return s.w.bodies[0]!; };
+  it('a kick that sets a speed in every step holds k times that speed and does not swing', () => {
+    for (const add of [5, '[wish speed] * 0 + 5']) for (const k of [1, 1.5, 2, 3]) for (const n of [40, 41]) expect(-at(k, [{ form: 'kick', axis: 'facing', keep: 0, add }], 400, n).v.z, `${add} at ${k}, step ${n}`).toBeCloseTo(5 * k, 6);
+  });
+  it('a kick that is only a limit never cuts below it', () => {
+    for (const k of [1, 1.5, 2, 3]) expect(-at(k, [{ form: 'kick', axis: 'facing', ceiling: 6 }]).v.z, `${k}`).toBeCloseTo(6, 9);
+  });
+  it('a cost and its refund cancel at every strength, also at the edge of what can be stored', () => {
+    const left = (k: number): number => { const s = make([{ strength: k, rules: [{ form: 'memory', slot: 'timers', name: 'm', add: 4, smallest: 0, largest: 10 }, { form: 'memory', slot: 'end', name: 'm', add: -4, smallest: 0, largest: 10 }] }], air()); go(s, 5); return s.w.bodies[0]!.mem.m!; };
+    for (const k of [0.25, 0.5, 0.75, 1]) expect(left(k), `${k}`).toBeCloseTo(0, 9);
+    const refund = (k: number): number => { const s = make([{ strength: k, rules: [{ form: 'memory', slot: 'timers', name: 'm', add: -4, smallest: -4, largest: 0 }, { form: 'memory', slot: 'end', name: 'm', add: 8, smallest: -4, largest: 0 }] }], air()); go(s, 5); return s.w.bodies[0]!.mem.m!; };
+    for (const k of [0.5, 0.75, 1]) expect(refund(k), `refund at ${k}`).toBeCloseTo(0, 9);
+  });
+  it('one long step stays one step, also while saved-up time is spent', () => {
+    const way = (held: number): number => {
+      const s = make([rules({ form: 'clock', when: 'press:fire', moving: 15, lasts: 0.001 }, { form: 'clock', bank: 24, spend: 24, hold: ['key:crouch'] })], air()); push(s.w, 0, 0, -280);
+      go(s, held + 1, (i) => (i > 0 ? CROUCH : 0)); const from = s.w.bodies[0]!.p.z; go(s, 1, () => FIRE); return from - s.w.bodies[0]!.p.z;
+    };
+    const step1 = 7 / 120;
+    expect(way(0)).toBeCloseTo(15 * step1, 6); expect(way(5)).toBeCloseTo(20 * step1, 6); expect(way(24)).toBeCloseTo((15 + 23) * step1, 6); // 24 steps at once at most, the last one comes next
+  });
+  it('a push out of a wall waits while your own time stands still', () => {
+    const run = (paused: boolean): number => { const s = make([rules({ form: 'spring', result: 'speed', keep: 0, share: 1 }), rules({ form: 'clock', if: ['key:crouch'], moving: 0 })], { ...air([{ at: [0, 99.5, 0.6], size: [4, 4, 1] }]), spawn: { at: [0, 100, 0] } }); const z = s.w.bodies[0]!.p.z; go(s, 3, () => (paused ? CROUCH : 0)); return Math.abs(s.w.bodies[0]!.p.z - z); };
+    expect(run(false)).toBeGreaterThan(0.01); expect(run(true)).toBe(0);
+  });
+});

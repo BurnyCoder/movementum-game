@@ -58,6 +58,8 @@ function test(conditions: unknown, units: Units): Test {
 /** Does this rule let a number run down that the same block sets: a timer (leak), or a count that loses one each time? */
 const runsDown = (r: RuleData, all: RuleData[]): boolean => r.form === 'memory' && r.fill === undefined && (r.add === undefined ? r.leak !== undefined : r.add === -1)
   && all.some((o) => o.form === 'memory' && o.name === r.name && o.set !== undefined && o.set !== 0);
+/** Does a formula read something that may hang on your own speed? These few readings surely do not. */
+const readsMotion = (v: unknown): boolean => /\[(?!wish speed\]|keys pressed\]|key:|since:|dt\])/.test(String(v));
 /** One rule row becomes one Rule. names maps the block's own thing names to their numbers, "all" are the rules of its block. */
 export function compileRule(d: RuleData, index: number, key: string, units: Units, strength: number, names: Record<string, number>, piece = -1, all: RuleData[] = []): Rule {
   const info = FORMS[d.form], n: Rule['n'] = {}, s: Rule['s'] = {}, f: Rule['f'] = {}, dirs: Rule['d'] = {}, given = new Set<string>();
@@ -88,13 +90,13 @@ export function compileRule(d: RuleData, index: number, key: string, units: Unit
   if (d.giver === 'trail') lookBack(); // your own trail is read from the recorded past
   const fall = d.falloff as [number, number][] | undefined, reach = n.reach, offset = d.offset as [DirData, Value] | undefined;
   return {
-    index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick, countdown: runsDown(d, all),
+    index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick, countdown: runsDown(d, all), aboutTime: d.form === 'clock' && ['world', 'bank', 'spend', 'hold'].some((x) => d[x] !== undefined),
     atOnce: !tick && !waits && d.slot === undefined && !(ANSWERS as readonly string[]).includes(d.form),
     slots: new Set((d.each === 'substep' ? ['move'] : d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
     test: inside && !passing ? (c) => inside(c) && base(c) : base,
     k: ((x) => (c: Ctx) => x(c) * strength)(num((d.strength ?? 1) as Value, units)),
     n, s, f, d: dirs, given,
-    parts: parts.map((p) => ({ axis: dir((p.axis ?? 'up') as DirData, units), keep: num((p.keep ?? 1) as Value, units), add: num((p.add ?? 0) as Value, units), floor: num((p.floor ?? '-none') as Value, units), ceiling: num((p.ceiling ?? 'none') as Value, units) })),
+    parts: parts.map((p) => ({ axis: dir((p.axis ?? 'up') as DirData, units), keep: num((p.keep ?? 1) as Value, units), add: num((p.add ?? 0) as Value, units), floor: num((p.floor ?? '-none') as Value, units), ceiling: num((p.ceiling ?? 'none') as Value, units), sets: tick && !readsMotion(p.add ?? 0) })),
     mutes: Object.entries((d.mutes ?? {}) as Record<string, Value>).map(([tag, v]) => [tag, num(v, units)]),
     search: ((d.search ?? []) as DirData[]).map((x) => dir(x, units)),
     offset: offset ? { dir: dir(offset[0], units), length: num(offset[1], units) } : null,

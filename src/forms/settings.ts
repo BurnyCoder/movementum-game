@@ -38,10 +38,10 @@ export function blended(old: number, x: number, k: number): number {
 }
 
 /**
- * The time by which the spans of a rule are measured: the body's own, but for rules about time itself the world's. Otherwise a rule that makes you hold
- * your time for a while would never end, because your own time stands still meanwhile.
+ * The time by which the spans of a rule are measured: the body's own, but for rules that hold, save or spend time the world's. Otherwise a rule that makes
+ * you hold your time for a while would never end, because your own time stands still meanwhile. How far a step goes ("moving") is a matter of your own time.
  */
-export const spanTime = (c: Ctx, r: Rule): number => (r.form === 'clock' && c.b.id === 0 ? c.w.time : c.now);
+export const spanTime = (c: Ctx, r: Rule): number => (r.aboutTime && c.b.id === 0 ? c.w.time : c.now);
 
 /**
  * Is a settings rule in force right now? Ordinary ones while their conditions hold, event ones during their time span. "ago" asks how things stood

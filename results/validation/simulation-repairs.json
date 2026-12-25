@@ -1,5 +1,5 @@
 {
- "what": "Every demonstration and control run with the simulation before and after the first round of repairs of 2026-12-25 (docs/forms-changelog.md). The rows are the same except for corrected key letters in texts. \"second round\" compares the simulation after the first round with the one after the second, \"third round\" the one after the second with the one after the third.",
+ "what": "Every demonstration and control run with the simulation before and after the first round of repairs of 2026-12-25 (docs/forms-changelog.md). The rows are the same except for corrected key letters in texts. \"second round\" compares the simulation after the first round with the one after the second, \"third round\" the one after the second with the one after the third, \"fourth round\" that one with the present one.",
  "demonstrations": 715,
  "changed": {
   "cloak-trick-eve": {
@@ -105,6 +105,10 @@
  },
  "third round": {
   "faults": 18,
+  "changed": 0
+ },
+ "fourth round": {
+  "faults": 20,
   "changed": 0
  }
 }

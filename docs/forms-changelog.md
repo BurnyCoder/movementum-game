@@ -125,7 +125,7 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
   - Actions could not mute the rules of a blast.
   - A demonstration that measures a time always measured 0.
   - Settings that do nothing on ground, hit and clock rules (`uses`, `cooldown`, `then` and others) are refused now and no longer shown on their cards.
-- Found by a fourth look, by a reader who wanted to break the third round. All demonstrations keep their numbers once more:
+- Found by a fourth look, by a reader who wanted to break the third round, an agent with some hundred thousand random runs, and a run of all demonstrations at five strengths. All demonstrations keep their numbers at strength 1 once more:
   - A wall that gives back more speed than it takes could make the program hang for ever, when the steps were small enough to meet it many times in one step. The limit of the number range now holds inside a step too.
   - Brought in by the third round: above strength 1 a kick multiplied its `add`, so a kick that says "keep nothing, add your present speed" grew without end although it changes nothing at strength 1. Now the strength works on the outcome. This also keeps a `ceiling` where it is.
   - Brought in by the third round: a timer that a block sets and lets run down became shorter with more strength. Timers and counts keep their pace now.
@@ -137,6 +137,12 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
   - The limit `total` of a kick acted fully at any strength above 0.
   - `ground`, `hit` and `clock` rules that an event starts are refused without `lasts`, because they would never count.
   - After a restart the timing aid could measure a jump against a landing of the run before.
+  - The speed that a wall pays back at the end of a step could pass the limit of the number range.
+  - Brought in by the repair of kicks above: a kick that sets a speed anew in every step swung around that speed above strength 1. It now holds k times that speed.
+  - Brought in by the third round: below strength 1 the limits of a memory counted before the change, so a cost and its refund did not cancel. They count after it now.
+  - Brought in by the third round: a clock rule that only makes a step longer (`moving`) counted its time span on the clock of the world, so every step that you had saved up became a long one.
+  - Brought in by the third round: a push out of a wall moved you while your own time was paused.
+  - Above strength 1 a kick that is only a ceiling cut below that ceiling.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.

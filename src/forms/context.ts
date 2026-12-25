@@ -9,7 +9,7 @@ export interface Num { (c: Ctx): number; fixed?: true }
 export type Dir = (c: Ctx) => Vec;
 export type Test = (c: Ctx) => boolean;
 
-export interface KickPart { axis: Dir; keep: Num; add: Num; floor: Num; ceiling: Num }
+export interface KickPart { axis: Dir; keep: Num; add: Num; floor: Num; ceiling: Num; /** Sets a speed anew in every step, to a value that does not depend on how fast you are. */ sets: boolean }
 export interface Rule {
   /** Position in the body's rule list, and an opaque key for the ledger. Names of tricks never get here. */
   index: number; key: string;
@@ -19,6 +19,8 @@ export interface Rule {
   on: string[]; tick: boolean; atOnce: boolean;
   /** Lets a stored number run down that the same block sets, a timer or a count. It keeps its pace at every strength. */
   countdown: boolean;
+  /** Does it hold, save or spend time? Its time spans then run on the clock of the world. */
+  aboutTime: boolean;
   slots: Set<Slot>;
   test: Test;
   k: Num;

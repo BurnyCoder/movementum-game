@@ -10,6 +10,7 @@ import { add, dot, len, mad, mul, sub, unit, UP, vec, ZERO, type Vec } from '../
 import type { Ctx, Rule } from './context';
 import { tame } from './formula';
 import { forwardOf, middle, reading } from './readings';
+import { settings } from './settings';
 
 const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 
@@ -84,7 +85,7 @@ function pushOut(c: Ctx, r: Rule, k: number): boolean {
   if (r.s.result === 'speed') { // reach that speed outward, but do not add to speed you already have that way
     const way = unit(speed), gap = Math.max(0, len(speed) - dot(b.v, way)), keep = n.keep!(c);
     b.v = mad(b.v, way, gap * keep);
-    b.carry = mad(b.carry, way, gap * (1 - keep));
+    if (settings(c, 'clock').n.moving! > 0) b.carry = mad(b.carry, way, gap * (1 - keep)); // being pushed out is your own motion, so it waits while your time stands still
   } else b.v = add(b.v, speed);
   return true;
 }
