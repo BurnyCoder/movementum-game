@@ -15,6 +15,13 @@ def difference(x, y, rng, samples=10000):
     return {"difference": float(np.median(x) - np.median(y)), "interval": percentiles(np.median(x[pick], axis=1) - np.median(y[pick], axis=1))}
 
 
+def curve(runs, points=101):
+    """QD-score after so many runs: [runs, lower quartile, median, upper quartile] over the seeds."""
+    at = np.linspace(0, max(x["history"][-1][0] for x in runs), points)[1:]
+    found = np.percentile([np.interp(at, [h[0] for h in x["history"]], [h[1] for h in x["history"]]) for x in runs], [25, 50, 75], axis=0)
+    return np.column_stack([at, *found]).round(2).tolist()
+
+
 def analyse(folder="map", seed=1):
     drawn = read(f"{folder}/drawn.json")
     if not drawn:
@@ -26,5 +33,7 @@ def analyse(folder="map", seed=1):
     out = {"seeds": len(seeds), "pool": drawn["pool"], "badges in the pool": drawn["badges"], "methods": {m: {w: {"median": float(np.median(of(m, w))), "quartiles": [float(q) for q in np.percentile(of(m, w), [25, 75])]} for w in ("qd", "coverage", "best")} for m in (MINE, *OTHERS)}}
     for what in ("qd", "coverage", "best"):
         out[f"{what}: {MINE} minus"] = {o: difference(of(MINE, what), of(o, what), rng) for o in OTHERS}
+    out["curves"] = {m: curve([r for r in runs if r["method"] == m]) for m in drawn["methods"]}
+    out["finals"] = {m: of(m, "qd").tolist() for m in drawn["methods"]}
     out["decision"] = "supported" if all(d["interval"][0] > 0 for d in out[f"qd: {MINE} minus"].values()) else "not supported"
     return out

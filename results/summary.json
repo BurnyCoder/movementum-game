@@ -34,6 +34,128 @@
   "used by one game": 24,
   "used by two or more games": 117
  },
+ "names": {
+  "air-strafe-quake": {
+   "game": "Quake, QuakeWorld",
+   "name": "Air strafe (Quake)"
+  },
+  "boosted-uppercut": {
+   "game": "Jak and Daxter",
+   "name": "Slippery edges"
+  },
+  "circle-jump-half-life": {
+   "game": "Half-Life",
+   "name": "Circle jump (Half-Life)"
+  },
+  "climb-out-of-water-quake-3": {
+   "game": "Quake III Arena",
+   "name": "Climb out of water (Quake III)"
+  },
+  "conc-throw-fortress-forever": {
+   "game": "Fortress Forever",
+   "name": "Conc throw"
+  },
+  "double-jump-cpm": {
+   "game": "Quake III: Challenge ProMode, Defrag Vintage",
+   "name": "Double jump (CPM)"
+  },
+  "gauss-boost-half-life": {
+   "game": "Half-Life",
+   "name": "Gauss boost"
+  },
+  "grapple-quake-2-ctf": {
+   "game": "Quake II CTF",
+   "name": "Grapple"
+  },
+  "grappling-hook-tf2": {
+   "game": "Team Fortress 2",
+   "name": "Grappling hook"
+  },
+  "grenade-jump-quake-3": {
+   "game": "Quake III Arena, Defrag",
+   "name": "Grenade jump (Quake III)"
+  },
+  "hyper-celeste": {
+   "game": "Celeste",
+   "name": "Hyper dash and wavedash"
+  },
+  "ladder-half-life": {
+   "game": "Half-Life, Source games",
+   "name": "Ladder and ladder boost"
+  },
+  "left-right-zelda-2": {
+   "game": "Zelda II: The Adventure of Link",
+   "name": "Left and right together"
+  },
+  "line-rider-fling": {
+   "game": "Line Rider",
+   "name": "Stacked lines (fling)"
+  },
+  "load-elevator-hl2-2013": {
+   "game": "Half-Life 2 (2013 engine)",
+   "name": "Crouched-load elevator"
+  },
+  "mkds-boost": {
+   "game": "Mario Kart DS",
+   "name": "Boost that fades by 4.9 % per frame"
+  },
+  "prestrafe-simplekz": {
+   "game": "Climb (SimpleKZ)",
+   "name": "Prestrafe (SimpleKZ)"
+  },
+  "quickgauss-half-life": {
+   "game": "Half-Life",
+   "name": "Quickgauss"
+  },
+  "rampslide-half-life-2": {
+   "game": "Half-Life 2, Counter-Strike: Source",
+   "name": "Rampslide (Half-Life 2, Counter-Strike: Source)"
+  },
+  "red-lines-line-rider": {
+   "game": "Line Rider",
+   "name": "Stacked red lines"
+  },
+  "rl-flip-reset": {
+   "game": "Rocket League",
+   "name": "Flip reset"
+  },
+  "side-hop-half-life-2": {
+   "game": "Half-Life 2 (2007), Episodes",
+   "name": "Accelerated side hop"
+  },
+  "side-hop-ocarina": {
+   "game": "The Legend of Zelda: Ocarina of Time",
+   "name": "Side hop chain"
+  },
+  "sidestep-boost-mirrors-edge": {
+   "game": "Mirror's Edge",
+   "name": "Sidestep boost (Mirror's Edge)"
+  },
+  "slope-landing-fix-momentum": {
+   "game": "Momentum Mod",
+   "name": "Slope landing fix"
+  },
+  "superswim": {
+   "game": "The Legend of Zelda: The Wind Waker",
+   "name": "Superswim"
+  },
+  "tm-air-gas": {
+   "game": "TrackMania Nations / United Forever",
+   "name": "Gas in the air"
+  },
+  "train-boost-half-life": {
+   "game": "Half-Life",
+   "name": "Train boost"
+  },
+  "wallstrafe-half-life": {
+   "game": "Half-Life",
+   "name": "Wall strafe (Half-Life)"
+  },
+  "wolf-slope-jump": {
+   "game": "Castlevania: Symphony of the Night",
+   "name": "Wolf jump on a slope"
+  }
+ },
  "project": {
   "blocks": 725,
   "causes": 8,

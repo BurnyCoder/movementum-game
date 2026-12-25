@@ -104,19 +104,16 @@ def pairs(r):
     save(fig, "pairs")
 
 
-def maps(r, runs):
+def maps(r):
     colours = {"map-elites": BLUE, "random": ORANGE, "hill climbing": GREEN}
     names = {"map-elites": "MAP-Elites", "random": "Random search", "hill climbing": "Hill climbing"}
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.4), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.45})
     for method, colour in colours.items():
-        mine = [x for x in runs if x["method"] == method]
-        at = np.linspace(0, max(x["history"][-1][0] for x in mine), 101)[1:]
-        lines = np.array([np.interp(at, [h[0] for h in x["history"]], [h[1] for h in x["history"]]) for x in mine])
-        low, mid, high = np.percentile(lines, [25, 50, 75], axis=0)
+        at, low, mid, high = np.array(r["curves"][method]).T
         left.fill_between(at, low, high, color=colour, alpha=0.15, lw=0)
         left.plot(at, mid, color=colour, lw=2, label=names[method])
         y = list(reversed(colours)).index(method)
-        final = [x["qd"] for x in mine]
+        final = r["finals"][method]
         right.plot(final, y + np.random.default_rng(0).uniform(-0.2, 0.2, len(final)), "o", color=colour, ms=5, alpha=0.6, mew=0)
         right.plot([np.median(final)] * 2, [y - 0.32, y + 0.32], color=INK, lw=2)
     left.set_xlabel("Runs")

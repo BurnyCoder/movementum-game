@@ -20,6 +20,17 @@ test('every stored run ends in the same state, bit by bit', async ({ page }) => 
   expect(all).toBeGreaterThan(30); expect(same).toBe(all); expect(errors).toEqual([]);
 });
 
+test('the results page shows its charts, and dragging the slider changes the speeds', async ({ page }) => {
+  const errors = errorsOf(page);
+  await page.goto('/results.html');
+  const bars = page.locator('#slider svg'), before = await bars.getAttribute('aria-label');
+  await page.locator('#slider input').fill('36');
+  await expect(bars).not.toHaveAttribute('aria-label', before!);
+  await page.locator('#examples button').nth(3).click();
+  await expect(page.locator('#examples svg path')).toHaveCount(4); // a line and a band for each of the two runs
+  expect(errors).toEqual([]);
+});
+
 test('a portal turns the view, and a shared race starts with the stack the run began with', async ({ page, context }) => {
   type More = Handle & { play: (l: unknown, s: Chosen[], b: string, m: string) => void; controls: { yaw: number; free: boolean }; share: (r: unknown) => Promise<string>; edit: (id: string, part: Partial<Chosen>) => void; ghost: { value: { run: { time: number } } | null } };
   const errors = errorsOf(page);

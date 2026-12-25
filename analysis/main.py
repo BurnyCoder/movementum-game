@@ -10,7 +10,7 @@ import figures
 import generality
 import maps
 import pairs
-from data import RESULTS, ROOT, lines, read
+from data import RESULTS, ROOT, read
 from fill import PAPER, fill, number, percent, tex_table
 
 
@@ -61,7 +61,7 @@ def write_maps(r):
     ends = r["methods"]
     table("maps", ["Method", "QD-score", "Filled cells", "Best speed, m/s"], [[m, *[f"{number(v[k]['median'])} ({' to '.join(number(q) for q in v[k]['quartiles'])})" for k in ("qd", "coverage", "best")]] for m, v in ends.items()])
     table("maps-differences", ["MAP-Elites minus", "Difference in QD-score", "95% interval"], [[m, number(d["difference"]), " to ".join(number(x) for x in d["interval"])] for m, d in r["qd: map-elites minus"].items()])
-    figures.maps(r, list(lines("map/runs.jsonl").values()))
+    figures.maps(r)
 
 
 def write_validation(rows):
@@ -136,6 +136,9 @@ def main():
         out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"] for e in frame["entries"]}), "removed games": len(frame["removed"])}
     if framework := read("framework.json"):
         out["framework"] = write_framework(framework)
+    # Names of the blocks that the results mention, for the results page.
+    named = {b["block"] for k in ("cause", "pairs") if k in out for b in out[k]["blocks"]} | {r["id"] for r in out.get("validation", {}).get("rows", [])}
+    out["names"] = {b["id"]: {"name": b["name"], "game": b["game"]} for b in blocks() if b["id"] in named}
     if shown := read("illustrations.json"):
         figures.examples(shown["tricks"])
         figures.turn(shown["turns"])

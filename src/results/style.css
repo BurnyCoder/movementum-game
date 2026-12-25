@@ -1,0 +1,26 @@
+/* The results page. Same colours as the game; the three series colours are checked for colour-blind readers on this background. */
+:root { color-scheme: dark; --bg: #131722; --card: #191e2b; --line: rgba(255, 255, 255, 0.13); --ink: #f2f5fb; --ink-2: #aab4c8; --accent: #2fd6b0; --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+#page { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: 24px; line-height: 1.25; margin: 0; } h3 { font-size: 16px; margin: 0; }
+p { margin: 0; max-width: 74ch; } a { color: #7fc4ff; }
+.lead { font-size: 19px; color: #d5dceb; } .dim { color: var(--ink-2); } .fine { font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.verdict { font-size: 17px; font-weight: 650; } .verdict[data-is="supported"] { color: var(--accent); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; }
+figure { margin: 0; display: grid; gap: 6px; align-content: start; min-width: 0; } figcaption { font-weight: 650; }
+svg { width: 100%; max-width: 660px; height: auto; display: block; font: 12px system-ui, sans-serif; fill: var(--ink-2); touch-action: pan-y; }
+svg .strong { fill: var(--ink); } svg .grid { stroke: rgba(255, 255, 255, 0.1); } svg .mark { stroke: var(--ink-2); stroke-dasharray: 4 4; }
+svg a:focus-visible circle, svg [tabindex]:focus-visible { outline: 2px solid var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; } .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; } button { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 9px; padding: 5px 11px; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+details summary { cursor: pointer; color: #7fc4ff; font-size: 14px; } .scroll { overflow: auto; max-height: 420px; margin-top: 10px; }
+table { border-collapse: collapse; font-size: 14px; width: 100%; } th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { svg { font-size: 15px; } section { padding: 18px 16px; } }
+.tip { position: fixed; z-index: 5; pointer-events: none; background: #0c0f17; border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font-size: 13px; line-height: 1.4; max-width: 300px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
+.tip b { display: block; font-size: 14px; }

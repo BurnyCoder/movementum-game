@@ -3,7 +3,7 @@
     "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler",
     "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "noFallthroughCasesInSwitch": true,
     "jsx": "react-jsx", "jsxImportSource": "preact", "resolveJsonModule": true, "allowImportingTsExtensions": true,
-    "isolatedModules": true, "skipLibCheck": true, "noEmit": true, "types": ["node", "vite/client"]
+    "isolatedModules": true, "skipLibCheck": true, "noEmit": true, "types": ["node", "vite/client"], "paths": { "@results/*": ["./results/*"] }
   },
   "include": ["src", "tests", "tools", "experiments", "vite.config.ts", "playwright.config.ts"]
 }

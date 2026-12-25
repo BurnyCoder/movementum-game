@@ -55,7 +55,7 @@ function Home() {
       {puzzles.length > 0 && <section class="list"><h2>Puzzle</h2><div class="tiles">{puzzles.map((l) => <button key={l.id} class="tile" onClick={() => start(l, 'puzzle')}><strong>{l.name}{done.has(l.id) && ' ✓'}</strong><span>{String(l.about ?? '')}</span></button>)}</div></section>}
       <Presets />
       <label class="row fine"><span>Watch a replay file</span><input type="file" accept=".json,application/json" onChange={(e) => void openReplay(e.currentTarget.files?.[0])} /></label>{notice.value && <p class="problem" role="alert">{notice.value}</p>}
-      <p class="dim fine"><a href="https://github.com/BurnyCoder/movementum-game">Source, research and sources of every number</a></p>
+      <p class="dim fine"><a href="results.html">What the experiments showed</a>. <a href="https://github.com/BurnyCoder/movementum-game">Source, research and sources of every number</a>.</p>
     </div></main>
   );
 }
