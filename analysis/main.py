@@ -78,7 +78,7 @@ def write_maps(r, tag=""):
 
 def write_validation(rows):
     done = [r for r in rows if r["second"] is not None]
-    table("validation", ["Block", "Our rows", "Separate version", "Difference"], [[r["id"], number(r["ours"], 5), number(r["second"], 5), f"{100 * r['off']:.2g}%"] for r in sorted(done, key=lambda r: r["off"])])
+    table("validation", ["Block", "Our rows", "Separate version", "Difference"], [[r["id"], number(r["ours"], 5), number(r["second"], 5), f"{100 * r['off']:.2g}%" if r["second"] else "the separate version gains nothing"] for r in sorted(done, key=lambda r: r["off"])])
     figures.validation(rows)
     return {"compared": len(done), "same": sum(r["same"] for r in done), "without a second version": [r["id"] for r in rows if r["second"] is None], "different": [r["id"] for r in done if not r["same"]], "rows": rows}
 

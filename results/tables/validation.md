@@ -28,4 +28,4 @@
 | side-hop-ocarina | 18.51 | 18.187 | 1.8% |
 | tm-air-gas | 241.39 | 252.45 | 4.4% |
 | grenade-jump-quake-3 | 5.3374 | 5.5913 | 4.5% |
-| train-boost-half-life | 26.4 | 0 | 2.6e+12% |
+| train-boost-half-life | 26.4 | 0 | the separate version gains nothing |

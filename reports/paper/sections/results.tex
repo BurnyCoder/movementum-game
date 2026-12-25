@@ -31,11 +31,69 @@ In two cases the forms themselves could not say it: they have no absolute coordi
 
 So the experiment answers a narrower question than we had hoped. It shows that the framework does not turn typical entries of public glitch lists into working rules. It cannot tell how often the forms would fit if the mechanism were known, because only three of the drawn sources gave one, and none of those three fit. For the glitches of our catalogue we had often read source code or measurements. For a random entry of a players' list there usually are none.
 
-\subsection{Experiment 2: the named cause}
-\textcolor{red}{[running]}
+\subsection{Two runs of experiments 2 to 4}
+\label{sec:two-runs}
+
+After experiments 1, 2 and 4 an audit found a wrong number in one of our main examples: the speed limit in the back hop. Our plan says what follows from such an error: correct it, repeat the whole experiment, and report both results. We first had every block with the badge ``source code'' compared with its source (\cref{sec:validation}) and corrected what differed. The \emph{first run} below is the preregistered test, on the frozen version. The \emph{repetition} uses the same programs, limits and random number with the corrected rules. \Cref{tab:side-by-side} shows both. Because we knew the results of the first run by then, the repetition is not an independent confirmation.
+
+\begin{table}[h]
+\centering\small
+\caption{Experiments 2 to 4 before and after the correction of the rules.}
+\label{tab:side-by-side}
+\input{tables/side-by-side}
+\end{table}
+
+\subsection{Experiment 2: the named cause is often not the whole cause}
+\label{sec:cause-results}
+
+\textbf{Hypothesis 2 is not supported.} In the first run, the prediction held for \val{first.cause.passed.k} of \val{first.cause.passed.n} tested blocks (\val{first.cause.passed.percent}, 95\% interval \val{first.cause.passed.low.percent}--\val{first.cause.passed.high.percent}; \cref{fig:cause}). At least 80\% were needed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{first-cause}
+\caption{Experiment 2, first run. Left: share of a trick's gain that is left after one change; every dot is one block and one change. The dashed lines are the limits set in advance: with the cause fixed less than 10\% may be left, with a rival fixed at least 50\%. Right: share of blocks for which the prediction held, with 95\% Clopper--Pearson intervals.}
+\label{fig:cause}
+\end{figure}
+
+The named causes were not arbitrary. Fixing the cause removed the gain in \val{first.cause.cause removes the gain.k} of \val{first.cause.cause removes the gain.n} blocks, fixing one random other slider in \val{first.cause.random slider removes the gain.k} of \val{first.cause.random slider removes the gain.n}, and fixing all rivals together in \val{first.cause.all rivals together remove the gain.k} of \val{first.cause.all rivals together remove the gain.n}. But a hypothesis about \emph{the} cause demands more, and it failed in two ways. In \val{first.cause.failed.cause does not matter enough} blocks more than a tenth of the gain was left without the named cause. In \val{first.cause.failed.rival partly needed} blocks a rival took more than half of the gain, and in \val{first.cause.failed.rival needed} it took nearly all.
+
+\paragraph{The announced real test did worst.} Where the fix changes only \emph{how} a push works, the prediction held in \val{first.cause.the fix changes how the push works.k} of \val{first.cause.the fix changes how the push works.n} blocks. Where it takes the push away, it held in \val{first.cause.the fix takes the whole push away.k} of \val{first.cause.the fix takes the whole push away.n}.
+
+\paragraph{The bot found a way around our cause (exploratory).} In \val{first.cause.the bot brought the gain back} blocks the scripted demonstration lost its gain with the cause fixed, but the bot found other inputs that brought it back. The back hop of Half-Life~2 is the clearest case. We had named the direction of the correction as its cause: it points along the view, not along the travel. With the direction set to the travel, the demonstration was slow, as predicted. The bot was as fast as before. It held the key for walking backwards while it flew forwards. While this key is held, the game flips the sign of its correction, which then speeds the player up again. Players know this as accelerated forward hopping~\citep{ahop}. So the trick has two causes, a wrong direction and a wrong sign, and repairing one leaves the other. Without a new search after each change we would have counted this block as a success.
+
+\paragraph{What was not tested.} Of \val{first.cause.blocks.count} blocks with source code and a named cause, \val{first.cause.passed.n} could be tested (\cref{tab:dropped}). The largest group, \val{first.cause.dropped.seeds differ too much} blocks, was left out because the bot's results differed too much between seeds. If they are included, the prediction holds for \val{first.cause.with the blocks whose seeds differ too much.k} of \val{first.cause.with the blocks whose seeds differ too much.n}.
+
+\begin{table}[h]
+\centering\small
+\caption{Experiment 2, first run: why blocks were not tested.}
+\label{tab:dropped}
+\input{tables/first-cause-dropped}
+\end{table}
+
+\textcolor{red}{[repetition]}
 
 \subsection{Experiment 3: combining tricks}
 \textcolor{red}{[running]}
 
-\subsection{Experiment 4: searching for glitches}
-\textcolor{red}{[running]}
+\subsection{Experiment 4: the map search finds more ways to move fast}
+\label{sec:maps-results}
+
+\textbf{Hypothesis 4 is supported.} In the first run MAP-Elites ended with a median QD-score of \val{first.maps.methods.map-elites.qd.median}, random search with \val{first.maps.methods.random.qd.median} and hill climbing with \val{first.maps.methods.hill climbing.qd.median} (\cref{fig:maps}). The difference to random search is \val{first.maps.qd: map-elites minus.random.difference} and to hill climbing \val{first.maps.qd: map-elites minus.hill climbing.difference}; both 95\% intervals in \cref{tab:side-by-side} lie above zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{first-maps}
+\caption{Experiment 4, first run. Left: QD-score during the search, median and quartiles of \val{first.maps.seeds} seeds. Right: QD-score at the end, one dot per seed.}
+\label{fig:maps}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Experiment 4, first run: medians and quartiles over \val{first.maps.seeds} seeds.}
+\label{tab:maps}
+\input{tables/first-maps}
+\end{table}
+
+The advantage lies in variety, not in the single fastest mix: hill climbing found mixes that are about as fast (\cref{tab:maps}). For the first 2,000 runs or so the three methods cannot be told apart. A player who wants one fast combination therefore gains little from the map; a player who wants many different ones gains a lot.
+
+\textcolor{red}{[repetition]}

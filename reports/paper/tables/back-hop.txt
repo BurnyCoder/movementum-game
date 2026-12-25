@@ -7,19 +7,15 @@
    tag: hop cap,
    when: jump,
    measure: flat,
-   limit: if([action:crouch], 104.5, if([key:sprint], 352, 209)) * 1 u/s,
+   limit: if([action:crouch], 209, if([key:sprint], 352, 285)) * 1 u/s,
    baseAbove: none,
    push: facing,
    verticalChanges: 0
   },
   {
-   form: pull,
+   form: clock,
    tag: top speed,
-   slot: end,
-   measure: flat,
-   limit: 3500 u/s,
-   baseAbove: none,
-   verticalChanges: 0
+   largestSpeed: 3500 u/s
   }
  ],
  demo: {
@@ -46,8 +42,8 @@
   },
   take: most,
   expect: [
-   62,
-   87.6
+   60,
+   61.5
   ],
   control: {
    rule: 0,

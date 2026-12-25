@@ -32,7 +32,7 @@ SITES = {
     "toolkit": ("{Game Maker's Toolkit}", "Platformer Toolkit", "https://gmtk.itch.io/platformer-toolkit"), "mover": ("{Epic Games}", "Mover features and concepts in Unreal Engine", "https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine"),
     "webstrafe": ("{yassinsolim}", "WebStrafe", "https://github.com/yassinsolim/WebStrafe"), "validator": ("{Skycrafter-dev}", "ForeverValidator", "https://github.com/Skycrafter-dev/ForeverValidator"), "kinoko": ("{vabold}", "Kinoko", "https://github.com/vabold/Kinoko"),
     "rocketsim": ("{ZealanL}", "RocketSim", "https://github.com/ZealanL/RocketSim"), "solver2d": ("E. Catto", "Solver2D", "https://box2d.org/posts/2024/02/solver2d/"), "fiedler": ("G. Fiedler", "Fix Your Timestep!", "https://gafferongames.com/post/fix_your_timestep/"),
-    "mariowiki": ("{Super Mario Wiki}", "Category: Glitches", "https://www.mariowiki.com/Category:Glitches"), "zsr": ("{ZeldaSpeedRuns}", "ZeldaSpeedRuns", "https://www.zeldaspeedruns.com/"), "sourceruns": ("{SourceRuns}", "SourceRuns wiki", "https://wiki.sourceruns.org/"),
+    "mariowiki": ("{Super Mario Wiki}", "Category: Glitches", "https://www.mariowiki.com/Category:Glitches"), "zsr": ("{ZeldaSpeedRuns}", "ZeldaSpeedRuns", "https://www.zeldaspeedruns.com/"), "sourceruns": ("{SourceRuns}", "SourceRuns wiki", "https://wiki.sourceruns.org/"), "ahop": ("{SourceRuns}", "Accelerated Hop", "https://wiki.sourceruns.org/en/Source/Accelerated_Hop"),
     "drand": ("{League of Entropy}", "drand: distributed randomness beacon", "https://drand.love/"), "threejs": ("{three.js authors}", "three.js", "https://threejs.org/"),
     "xonotic": ("{Team Xonotic}", "Xonotic: settings files physicsQ.cfg, physicsQ2.cfg, physicsQ3.cfg, physicsCPMA.cfg and physicsWarsow.cfg", "https://gitlab.com/xonotic/xonotic-data.pk3dir"),
     "nosebug": ("{Trackmania Wiki}", "Nosebug", "https://www.trackmania.wiki/wiki/Nosebug"), "fiedler2004": ("G. Fiedler", "Integration Basics", "https://gafferongames.com/post/integration_basics/"),
@@ -46,7 +46,7 @@ REPAIR = {
     "demaine2018portal": [("journal = {LIPIcs, Volume 100, FUN 2018}", "booktitle = {9th International Conference on Fun with Algorithms (FUN 2018)},\n  series = {LIPIcs}"), ("Portal and Other 3D Video Games", "{Portal} and Other {3D} Video Games")],
     "ebner2013vgdl": [("@book{", "@incollection{"), ("@inbook{", "@incollection{"), ("journal = {Dagstuhl Follow-Ups}", "booktitle = {Artificial and Computational Intelligence in Games},\n  series = {Dagstuhl Follow-Ups},\n  volume = {6},\n  pages = {85--100}")],
     "summerville2017charda": [("CHARDA", "{CHARDA}")], "lehman2018creativity": [("Fŕenoy", "Frénoy"), ("Gagńe", "Gagné")], "wardrip2009logics": [("Digitial", "Digital")], "schaul2013vgdl": [("Inteligence", "Intelligence")],
-    "clopper1934": [("THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL", "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"), ("CLOPPER", "Clopper"), ("PEARSON", "Pearson")], "lederle2017strafe": [("Digitial", "Digital")], "xiao2023phyfu": [("PhyFu", "{PhyFu}")], "fasterholdt2016jump": [("Digitial", "Digital")],
+    "fermi1949": [("ENRICO", "Enrico")], "clopper1934": [("THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL", "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"), ("CLOPPER", "Clopper"), ("PEARSON", "Pearson")], "lederle2017strafe": [("Digitial", "Digital")], "xiao2023phyfu": [("PhyFu", "{PhyFu}")], "fasterholdt2016jump": [("Digitial", "Digital")],
 }
 AGENT = {"User-Agent": "movementum-research-agent/0.1"}
 
@@ -84,7 +84,7 @@ def main():
         authors = " and ".join(a.find("a:name", ns).text for a in e.findall("a:author", ns))
         title = " ".join(e.find("a:title", ns).text.split())
         out.append(f"@misc{{{key}, title={{{{{title}}}}}, author={{{authors}}}, year={{{e.find('a:published', ns).text[:4]}}}, howpublished={{arXiv:{number}}}, url={{https://arxiv.org/abs/{number}}} }}")
-    out += [f"@misc{{{key}, title={{{{{title}}}}}, author={{{author}}}, howpublished={{Web page or source code, read in December 2026}}, url={{{url}}} }}" for key, (author, title, url) in SITES.items()]
+    out += [f"@misc{{{key}, title={{{{{title}}}}}, author={{{author}}}, howpublished={{Web page or source code}}, year={{read in December 2026}}, url={{{url}}} }}" for key, (author, title, url) in SITES.items()]
     out += PAPERS
     if failed:
         raise SystemExit(f"Nothing written, these are missing: {failed}")

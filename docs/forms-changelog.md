@@ -84,4 +84,10 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
 - A block cannot be a recording of you: the ghost you ride on is found by a rule, not drawn as a body.
 - Places can be anchored to pieces that stand still, not to moving ones.
 - The speed lost at a landing on a slope is always that of a full contact in the step where it is found.
-
+- No absolute coordinates: a rule can go to a place that was set before, not to "x = 0" (found in experiment 1).
+- A rule cannot put a new solid block into the world, take a thrown thing away, change the width of a body, or ignore one named solid while the body stands on another (experiment 1).
+- Being lifted onto a ledge, or being squeezed from two sides, is not an event or a reading of its own.
+- Cars have no separate wheels, and bodies cannot tip over: nose pitch, roll and one-wheel contacts are only imitated.
+- A camera cone (things that stop when you do not look at them) and wrapped-around copies of a world cannot be written.
+- Thrown things start on the line of view or above it, not to its side, so a rocket that leaves from the right shoulder starts in the middle.
+- Rail pieces cannot run rules.
