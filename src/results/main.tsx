@@ -16,12 +16,12 @@ interface Tested { block: string; cause: string; dropped?: string; failed?: stri
 interface Pair { a: string; b: string; S_0: number; S_a: number; S_b: number; S_ab: number; 'gains multiply': number }
 interface Scale { gap: number; 'interval, whole causes': [number, number]; 'shuffle p': number; 'cause-level p': number; 'mean, different causes': number; 'mean, same cause': number; 'mean, trick with itself': number }
 interface Compared { compared: number; same: number }
-interface Task { task: number; title: string; game: string; source?: string; decoy: boolean; rows: boolean; kick: boolean; 'rows a': boolean; 'rows b': boolean }
+interface Task { task: number; title: string; game: string; source?: string; decoy: boolean; rows: boolean; kick: boolean; 'rows a': boolean; 'rows b': boolean; 'why not'?: string | null }
 interface Difference { difference: number; interval: [number, number] }
 interface Summary {
   project: Record<string, number>; names?: Record<string, { name: string; game: string }>;
   validation?: Compared & { rows: { id: string; ours: number; second: number | null; off: number; same: boolean }[] }; 'validation first'?: Compared; public?: Compared; 'public first'?: Compared; frame?: { entries: number; games: number };
-  generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; tasks: Task[] };
+  generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; 'why not'?: Record<string, number>; tasks: Task[] };
   cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share };
   pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale> };
   maps?: { decision: Decision; seeds: number; curves: Record<string, number[][]>; finals: Record<string, number[]>; 'qd: map-elites minus': Record<string, Difference> };
@@ -65,14 +65,15 @@ function Generality() {
   return <Experiment id="fit" title="1. Do the rules fit tricks they were not made for?" decision={g?.decision} why={`The rules were frozen first. Then 30 glitches were drawn at random from public lists${s.frame ? ` (${s.frame.entries.toLocaleString('en')} entries, ${s.frame.games} games)` : ''} of games we had not looked at. Two AI raters tried to write each one with the existing sliders. At least 24 of 30 had to fit. Ten decoys with a wrong cause were mixed in.`}>
     {g && <><p>{g.fits.k} of {g.fits.n} drawn glitches fit. With only the simplest rule, one that sets a speed at one moment, {g['only kicks'].k} fit. Of the {g['decoys that fit'].n} decoys, {g['decoys that fit'].k} fit.</p>
       <Shares title="Glitches that could be written with the existing sliders" needed={0.8} rows={[['All twelve rules', g.fits], ['Only the simplest rule', g['only kicks']], ['Decoys (wrong cause)', g['decoys that fit']]]} />
-      <Table label="All 40 tasks" head={['Glitch', 'Game', 'Fits', 'With the simplest rule', 'Decoy']} rows={g.tasks.map((t) => [t.title, t.game, t.rows ? (t['rows a'] && t['rows b'] ? 'yes, both raters' : 'yes, one rater') : 'no', t.kick ? 'yes' : 'no', t.decoy ? 'yes' : ''])} /></>}
+      {g['why not'] && <p>Why the others did not, as we sorted the raters' reasons afterwards: {Object.entries(g['why not']).map(([k, n]) => `${k} (${n})`).join('; ')}.</p>}
+      <Table label="All 40 tasks" head={['Glitch', 'Game', 'Fits', 'With the simplest rule', 'Decoy', 'Why it does not count as fitting']} rows={g.tasks.map((t) => [t.title, t.game, t.rows ? (t['rows a'] && t['rows b'] ? 'yes, both raters' : 'yes, one rater') : 'no', t.kick ? 'yes' : 'no', t.decoy ? 'yes' : '', t['why not'] ?? ''])} /></>}
   </Experiment>;
 }
 
 function Cause() {
   const c = s.cause, tested = c?.blocks.filter((b) => !b.dropped) ?? [];
   const dots = (is: (key: string) => boolean): Point[] => tested.flatMap((b) => Object.entries(b.left).filter(([k]) => is(k)).map(([, v]) => ({ x: 100 * v, tip: [nameOf(b.block), `${percent(v)} of the gain is left`, `Named cause: ${b.cause}`, b.failed ? `Failed: ${b.failed}` : 'Prediction held'] })));
-  return <Experiment id="cause" title="2. Is the cause we name the real one?" decision={c?.decision} why="For each trick with published source code we named one cause and at least two rival explanations before the test. Each was set to an ordinary value, and a search program tried again to gain speed. The cause should take over 90% of the gain away, no strong rival more than half.">
+  return <Experiment id="cause" title="2. Is the cause we name the real one?" decision={c?.decision} why="For each trick with published source code we named one cause and at least two rival explanations before the test. Each was set to an ordinary value, and a search program tried again to gain speed. The cause should take over 90% of the gain away, no rival explanation more than half.">
     {c && <><p>The prediction held for {c.passed.k} of {c.passed.n} tricks ({percent(c.passed.share)}; 95% interval {percent(c.passed.low)} to {percent(c.passed.high)}). At least 80% were needed.</p>
       <div class="two"><Dots title="How much of a trick is left" unit="%" low={-20} high={140} marks={[10, 50]} rows={[['Cause fixed', dots((k) => k === 'cause')], ['One rival fixed', dots((k) => k.startsWith('rival'))], ['Random slider', dots((k) => k === 'random')], ['All rivals fixed', dots((k) => k === 'all rivals')]]} note="One dot per trick and change. White line: median. Values beyond the axis sit at its ends. Dashed lines: 10% and 50%." />
         <Shares title="Predictions that held, by cause" needed={0.8} rows={[['All tested tricks', c.passed], ['Fix changes the push', c['the fix changes how the push works']], ['Fix removes the push', c['the fix takes the whole push away']], ...Object.entries(c['by cause']).map(([k, v]): [string, Share] => [capital(k), v])]} /></div>

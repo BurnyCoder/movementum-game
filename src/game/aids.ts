@@ -40,7 +40,7 @@ export interface Gauge { label: string; share: number; text: string }
 export function gauges(w: World, ends: Map<string, number>, fuses: Map<number, number>): Gauge[] {
   const b = w.bodies[0]!, out: Gauge[] = [];
   for (const [name, end] of ends) { const x = b.mem[name] ?? 0; if (x !== 0) out.push({ label: name, share: Math.min(1, Math.abs(x) / end), text: x.toFixed(2) }); }
-  for (const q of w.projectiles) if (q.owner === 0 && Number.isFinite(q.fuseAt)) { const left = q.fuseAt - w.time; if (!fuses.has(q.id)) fuses.set(q.id, left); out.push({ label: 'fuse', share: left / Math.max(1e-6, fuses.get(q.id)!), text: `${left.toFixed(1)} s` }); }
+  for (const q of w.projectiles) if (q.owner === 0 && Number.isFinite(q.fuseAt)) { const left = Math.max(0, q.fuseAt - w.time); if (!fuses.has(q.id)) fuses.set(q.id, left); out.push({ label: 'fuse', share: left / Math.max(1e-6, fuses.get(q.id)!), text: `${left.toFixed(1)} s` }); }
   return out.slice(0, 6);
 }
 

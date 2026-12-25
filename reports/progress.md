@@ -2,6 +2,24 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-25, 03:00
+
+**In plain words:** the rules are frozen and the experiments are running. The first answer is in, and it is a no: of 30 glitches drawn at random from public lists, only 6 could be written with our rules, and we had asked for 24. Often the list says what to do but not why it works.
+
+| Step | State |
+|---|---|
+| Version for the experiments frozen, random number drawn afterwards | done |
+| [Experiment 1](experiments/1-generality/experiment.md): do the rules fit random glitches? | done: **not supported**, 6 of 30 |
+| Experiment 2: is the named cause the real one? | running, about half done |
+| Experiment 3: do different causes combine better? | first step done: 283 of 543 blocks are fast enough, and a blind second labeller agreed with the cause of 188. The search of all pairs starts by itself, about 2.5 hours |
+| Experiment 4: which search finds more? | starts after experiment 2, about half an hour |
+| Paper, results page, poster, new README | drafted, waiting for the results |
+| Independent checks of claims and sources | running |
+
+**What went wrong since the last entry**
+- Both raters of experiment 1 read a program file that says that decoys exist. We had not told them to leave it closed. This and five smaller differences are listed in the [preregistration](preregistration.md).
+- Four of the 40 cards differ from their source in a way that could have changed a verdict. Even if all of them had counted as fitting, the result would be the same.
+
 ## 2026-12-25, 01:20
 
 **In plain words:** before the real experiments we compared 45 runs with rules that other people published or that a second writer wrote from the same source. That uncovered mistakes in our tricks and two in the simulation. They are fixed. The experiment programs were reviewed too, and every finding is dealt with. No experiment has been run yet.
