@@ -1,0 +1,11 @@
+{
+ "randomness": "823d0596a3d458fa11f1088b25463dcf8e129478154b8a7e314ca1ee8473f89f",
+ "round": 35120364,
+ "chain": "quicknet",
+ "source": "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/35120364",
+ "tag": "forms-frozen",
+ "commit": "41ced17",
+ "received by GitHub at": "2026-12-25T01:57:36Z",
+ "round starts at": "2026-12-25T02:07:36Z",
+ "note": "The time is that of our own clock right after GitHub had confirmed the tag; GitHub's log shows the merge before it at 01:57:31Z. The number of the round was worked out from it before the round took place."
+}
