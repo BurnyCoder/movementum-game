@@ -58,10 +58,31 @@ function test(conditions: unknown, units: Units): Test {
 /** Does this rule let a number run down that the same block sets: a timer (leak), or a count that loses one each time? */
 const runsDown = (r: RuleData, all: RuleData[]): boolean => r.form === 'memory' && r.fill === undefined && (r.add === undefined ? r.leak !== undefined : r.add === -1)
   && all.some((o) => o.form === 'memory' && o.name === r.name && o.set !== undefined && o.set !== 0);
-/** Does a formula read something that may hang on your own speed? These few readings surely do not. */
-const readsMotion = (v: unknown): boolean => /\[(?!wish speed\]|keys pressed\]|key:|since:|dt\])/.test(String(v));
-/** One rule row becomes one Rule. names maps the block's own thing names to their numbers, "all" are the rules of its block. */
-export function compileRule(d: RuleData, index: number, key: string, units: Units, strength: number, names: Record<string, number>, piece = -1, all: RuleData[] = []): Rule {
+/** Does this rule count one by one, and does the block only ask how many there are? Then there is nothing to make stronger: with 0.999 per press, a trick that needs two would never start. */
+function onlyCounts(r: RuleData, b: Pick<StackBlock, 'rules' | 'things' | 'controls'>): boolean {
+  if (r.form !== 'memory' || r.add !== 1 || ['set', 'keep', 'fill', 'leak', 'leakShare', 'grid'].some((x) => r[x] !== undefined)) return false;
+  const conditions = new Set(['if', 'hold', 'keepIf']), read = `[mem:${String(r.name)}]`, all = [b.rules, b.things, b.controls];
+  return JSON.stringify(all).includes(read) && !JSON.stringify(all, (name, v: unknown) => (conditions.has(name) ? undefined : v)).includes(read);
+}
+/** Does a formula read something that may hang on your own speed? These few readings surely do not, nor does a stored number if nothing of that kind goes into it. */
+const readsMotion = (v: unknown, all: RuleData[], known: string[] = []): boolean => [...String(v).matchAll(/\[([^\]]+)\]/g)].some(([, name]) => {
+  if (!name!.startsWith('mem:')) return !/^(wish speed|keys pressed|dt|key:.*|since:.*)$/.test(name!);
+  const stored = name!.slice(4), into = all.filter((o) => o.form === 'memory' && o.name === stored);
+  return !known.includes(stored) && (!into.length || into.some((o) => ['set', 'add', 'keep', 'fill', 'leak', 'leakShare', 'smallest', 'largest'].some((x) => o[x] !== undefined && readsMotion(o[x], all, [...known, stored]))));
+});
+/** What a clock rule says about the time of the world. All its other sliders are about your own steps. */
+const WORLDLY = ['world', 'bank', 'spend', 'hold'];
+/** A time span about both is measured by two clocks, so such a rule is compiled as two. Otherwise writing out the neutral "world: 1" would change how long a long step lasts. */
+function perClock(r: RuleData): RuleData[] {
+  const own = Object.keys(FORMS.clock.sliders).filter((x) => !WORLDLY.includes(x)), has = (l: string[]): boolean => l.some((x) => r[x] !== undefined);
+  if (r.form !== 'clock' || list(r.when ?? 'tick').includes('tick') || !has(own) || !has(WORLDLY)) return [r];
+  return [WORLDLY, own].map((l) => Object.fromEntries(Object.entries(r).filter(([x]) => !l.includes(x))) as RuleData);
+}
+/** Rules that are only on or off, whatever their strength. */
+const onOff = (r: RuleData): boolean => r.form === 'action' || r.form === 'place' || (r.form === 'memory' && r.set !== undefined);
+const jumps = (r: RuleData): boolean => list(r.then).includes('jump');
+/** One rule row becomes one Rule. names maps the block's own thing names to their numbers, b is its block. */
+export function compileRule(d: RuleData, index: number, key: string, units: Units, strength: number, names: Record<string, number>, piece = -1, b: Pick<StackBlock, 'rules' | 'things' | 'controls'> = { rules: [] }): Rule {
   const info = FORMS[d.form], n: Rule['n'] = {}, s: Rule['s'] = {}, f: Rule['f'] = {}, dirs: Rule['d'] = {}, given = new Set<string>();
   for (const [name, slider] of Object.entries(info.sliders)) {
     const v = d[name];
@@ -83,20 +104,21 @@ export function compileRule(d: RuleData, index: number, key: string, units: Unit
     if (e.startsWith('x:fire ') && e.slice(7) in names) return `x:fire#${names[e.slice(7)]}`;
     return piece >= 0 && (e === 'enter' || e === 'leave') ? `${e}:#${piece}` : e;
   };
-  const on = list(d.when ?? 'tick').map(rename), tick = on.includes('tick'), waits = ['delay', 'lasts', 'early', 'late'].some((k) => d[k] !== undefined);
+  const on = list(d.when ?? 'tick').map(rename), tick = on.includes('tick'), later = ['delay', 'lasts', 'early', 'late'].some((k) => d[k] !== undefined);
   const parts = (d.parts as Record<string, unknown>[] | undefined) ?? (d.form === 'kick' ? [{ axis: d.axis, keep: d.keep, add: d.add, floor: d.floor, ceiling: d.ceiling }] : []);
   const inside: Test | null = piece >= 0 ? (c) => c.b.inside.includes(piece) : null, base = test(d.if, units);
   const passing = on.some((e) => e.startsWith('leave:'));
   if (d.giver === 'trail') lookBack(); // your own trail is read from the recorded past
+  const waits = d.form === 'spring' && d.target === 'overlap' && d.result === 'speed';
   const fall = d.falloff as [number, number][] | undefined, reach = n.reach, offset = d.offset as [DirData, Value] | undefined;
   return {
-    index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick, countdown: runsDown(d, all), aboutTime: d.form === 'clock' && ['world', 'bank', 'spend', 'hold'].some((x) => d[x] !== undefined),
-    atOnce: !tick && !waits && d.slot === undefined && !(ANSWERS as readonly string[]).includes(d.form),
+    index, key, form: d.form, tag: String(d.tag ?? d.form), piece, on, tick, waits, steady: runsDown(d, b.rules) || onlyCounts(d, b), aboutTime: d.form === 'clock' && WORLDLY.some((x) => d[x] !== undefined),
+    atOnce: !tick && !waits && !later && d.slot === undefined && !(ANSWERS as readonly string[]).includes(d.form),
     slots: new Set((d.each === 'substep' ? ['move'] : d.slot === undefined ? (d.form === 'ground' ? ['ground', 'landing'] : [info.slot]) : list(d.slot)) as Slot[]),
     test: inside && !passing ? (c) => inside(c) && base(c) : base,
     k: ((x) => (c: Ctx) => x(c) * strength)(num((d.strength ?? 1) as Value, units)),
     n, s, f, d: dirs, given,
-    parts: parts.map((p) => ({ axis: dir((p.axis ?? 'up') as DirData, units), keep: num((p.keep ?? 1) as Value, units), add: num((p.add ?? 0) as Value, units), floor: num((p.floor ?? '-none') as Value, units), ceiling: num((p.ceiling ?? 'none') as Value, units), sets: tick && !readsMotion(p.add ?? 0) })),
+    parts: parts.map((p) => ({ axis: dir((p.axis ?? 'up') as DirData, units), keep: num((p.keep ?? 1) as Value, units), add: num((p.add ?? 0) as Value, units), floor: num((p.floor ?? '-none') as Value, units), ceiling: num((p.ceiling ?? 'none') as Value, units), sets: (tick || d.lasts !== undefined) && !readsMotion(p.add ?? 0, b.rules) })),
     mutes: Object.entries((d.mutes ?? {}) as Record<string, Value>).map(([tag, v]) => [tag, num(v, units)]),
     search: ((d.search ?? []) as DirData[]).map((x) => dir(x, units)),
     offset: offset ? { dir: dir(offset[0], units), length: num(offset[1], units) } : null,
@@ -170,8 +192,10 @@ export function compile(stack: Stack, level: LevelData, like?: Program): Program
     // other alone: both stand in for the ordinary rule, and both act. Otherwise two tricks with their own air control would cancel each other.
     const factor = (tag: string): number => stack.blocks.reduce((f, o, j) => (j === i || !o.replaces || b.replaces?.[tag] !== undefined ? f : f * (1 + ((o.replaces[tag] ?? 1) - 1) * Math.min(1, o.strength ?? 1))), k);
     // Two jumps cannot share one take-off, and the first one to act takes it. So the ordinary jump goes altogether as soon as a block brings its own.
-    const jumps = (r: RuleData): boolean => list(r.then).includes('jump'), taken = (tag: string): boolean => b.replaces?.[tag] === undefined && stack.blocks.some((o, m) => m !== i && (o.strength ?? 1) > 0 && o.replaces?.[tag] === 0 && o.rules.some(jumps));
-    b.rules.forEach((r, j) => { const tag = String(r.tag ?? r.form), f = jumps(r) && taken(tag) ? 0 : factor(tag); if (f !== 0) rules.push(compileRule(r, rules.length, `${i}.${j}`, u, f, names, -1, b.rules)); });
+    // The same goes for rules that are only on or off, if the block brings its own for the same action or stored number: turned down to a thousandth they would still act fully next to it.
+    const same = (r: RuleData, o: RuleData): boolean => (jumps(r) && jumps(o)) || (onOff(r) && onOff(o) && r.form === o.form && r.name === o.name && r.what === o.what);
+    const taken = (r: RuleData, tag: string): boolean => b.replaces?.[tag] === undefined && stack.blocks.some((o, m) => m !== i && (o.strength ?? 1) > 0 && o.replaces?.[tag] === 0 && o.rules.some((x) => same(r, x)));
+    b.rules.forEach((r, j) => { const tag = String(r.tag ?? r.form), f = taken(r, tag) ? 0 : factor(tag); if (f !== 0) for (const x of perClock(r)) rules.push(compileRule(x, rules.length, `${i}.${j}`, u, f, names, -1, b)); });
     if (b.controls?.times !== undefined && k > 0) { const t = num(b.controls.times, u); times.push((c) => blended(1, t(c), k)); }
     if (b.controls && k > 0) { controls = { ...controls, ...b.controls }; for (const name of Object.keys(b.controls)) unitsOf[name] = u; }
     if (b.body && k > 0) body = { ...body, ...b.body };
@@ -182,7 +206,7 @@ export function compile(stack: Stack, level: LevelData, like?: Program): Program
     const u = d.units ?? {}, moves = d.motion !== undefined, isLoose = d.loose !== undefined, isZone = d.zone ?? false, rad = PI / 180;
     if (isZone) zoned.push(i);
     if (isLoose) { loose++; sets.push((d.loose!.rules ?? []).map((r, j) => compileRule(r, j, `p${i}.${j}`, u, 1, {}))); }
-    (d.rules ?? []).forEach((r, j) => rules.push(compileRule(turned(r, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)));
+    (d.rules ?? []).forEach((r, j) => { for (const x of perClock(r)) rules.push(compileRule(turned(x, (d.yaw ?? 0) * rad), rules.length, `p${i}.${j}`, u, 1, {}, i)); });
     if (like) return;
     const flow = d.flow ? mul(unit(vec(...turned({ vec: d.flow.dir }, ((d.yaw ?? 0) * PI) / 180).vec)), plain(d.flow.speed, u, 0)) : undefined;
     const shapes = shapesOf(isLoose ? { ...d, at: [0, (d.size?.[1] ?? 1) / 2, 0], yaw: 0 } : d);

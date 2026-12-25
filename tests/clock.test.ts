@@ -12,14 +12,9 @@ import { Timing } from '../src/game/aids';
 import { refit } from '../src/game/session';
 import { runDemo } from '../src/hands/demo';
 import { loadAll } from '../tools/data';
-import { flat, make, push } from './helpers';
+import { air, box, go, make, push, rules } from './helpers';
 
-const air = (pieces: PieceData[] = []): LevelData => ({ ...flat([], [0, 100, 0]), pieces: [{ at: [0, -500, 0], size: [1, 1, 1] }, ...pieces] });
-const rules = (...r: RuleData[]): StackBlock => ({ rules: r });
 const FIRE = keyBit('fire'), JUMP = keyBit('jump'), CROUCH = keyBit('crouch');
-/** Runs n ticks; keys may depend on the number of the tick. */
-const go = (s: ReturnType<typeof make>, n: number, keys: (i: number) => number = () => 0): World => { for (let i = 0; i < n; i++) step(s.P, s.w, { keys: keys(i), yaw: 0, pitch: 0 }); return s.w; };
-const box = (at: [number, number, number], r: RuleData[] = []): PieceData => ({ at, size: [1, 1, 1], loose: { mass: 80, rules: r } });
 
 describe('blasts and saved-up time', () => {
   const mine = (on: 'self' | 'both'): StackBlock => ({ rules: [{ form: 'memory', when: 'press:fire', name: 'n', add: 1, then: ['throw:mine'] }], things: { mine: { speed: 0, from: 0.5, fuse: 0, goesOff: ['fuse'], rules: [{ form: 'kick', on, axis: 'up', add: 5 }] } as unknown as ThingData } });

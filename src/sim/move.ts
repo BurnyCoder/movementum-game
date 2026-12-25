@@ -3,12 +3,12 @@
  * the scheme of Quake's slide move (PM_SlideMove, https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c, read, not copied).
  * What a contact does to your speed comes from the Hit response settings, never from here.
  */
-import type { Ctx } from '../forms/context';
+import type { Ctx, Program } from '../forms/context';
 import { settings, type Settings } from '../forms/settings';
 import type { Slot } from '../forms/vocabulary';
 import { crease, overlaps, sweep, SKIN, type Solid } from './collide';
 import { begin, reached } from './time';
-import { SPEED_LIMIT } from './types';
+import { SPEED_LIMIT, type Body } from './types';
 import { add, dot, flat, flatLen, len, mad, mix, mul, sub, unit, vec, UP, ZERO, type Vec } from './vec';
 
 const own = (c: Ctx, s: Solid): boolean => c.b.id > 0 && c.P.pieces[s.piece]?.loose === c.b.id;
@@ -93,9 +93,14 @@ export function limitSpeed(c: Ctx, source: string): void {
   if (speed > SPEED_LIMIT) { c.b.v = mul(c.b.v, SPEED_LIMIT / speed); c.w.runaway ??= source; }
 }
 
+/** The solids of a loose thing are where it is and as fast as it looks to somebody who sees it at this pace. */
+export function placeSolids(P: Program, b: Body, pace: number): void {
+  for (const piece of P.moving) if (piece.loose === b.id) for (const s of piece.solids) { s.offset = b.p; s.velocity = mul(b.v, pace); }
+}
+
 /** Change speed at a contact according to the Hit response settings. */
 function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): void {
-  const b = c.b, old = b.v, rel = sub(b.v, solid.velocity), into = -dot(rel, n);
+  const b = c.b, old = b.v, rel = sub(b.v, solid.velocity), into = -dot(rel, n), other = looseThing(c, solid, n);
   if (into > 0) {
     const way = S.n.upward! > 0 ? unit(mix(n, UP, S.n.upward!)) : n;
     let v = mad(old, way, (S.n.bounce! * into) / Math.max(0.05, dot(way, n))); // divided, so that a push that leans upwards still clears the surface
@@ -105,28 +110,34 @@ function respond(c: Ctx, n: Vec, solid: Solid, steepest: number, S: Settings): v
       v = mix(v, stretched, S.n.givenBack! * (1 - S.n.oldWay!));
       owed = Math.max(owed, S.n.givenBack! * S.n.oldWay!);
     }
+    // Up to here the surface did not give way. Between two loose things both do, each by the share of the other's mass, so that their momentum stays the same.
+    if (other && b.id > 0) v = mix(old, v, other.mass / (b.mass + other.mass));
     b.v = v;
     limitSpeed(c, '#contact'); // many contacts in one step may each make you faster
     v = b.v;
     b.impact = into; b.lost = Math.max(0, len(old) - len(v));
     if (dot(b.carry, n) < 0) b.carry = mad(b.carry, n, -dot(b.carry, n));
-    if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(v) - len(old);
+    if (b.id === 0 && !aside) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(v) - len(old); // a speed that is put aside comes back unchanged
+    if (other) bump(c, other, b.id > 0 ? mul(sub(old, v), b.mass / other.mass) : mul(n, (-into * b.mass) / (b.mass + other.mass)));
   } else { // only what carries you goes into the surface: it takes you along it
     const press = dot(add(rel, b.carry), n);
     if (press < 0) b.carry = mad(b.carry, n, -press);
   }
   touch(c, n, solid, steepest);
-  bump(c, solid, n, into);
 }
 /** Share of the speed from before the move that a wall gives back when the move is over (PM_SlideMove restores "primal_velocity" there). */
 let owed = 0;
 
-/** A loose thing that is hit gets its share of the momentum, as in an inelastic collision. */
-function bump(c: Ctx, solid: Solid, n: Vec, into: number): void {
-  const id = c.P.pieces[solid.piece]?.loose ?? -1, other = id >= 0 ? c.w.bodies.find((q) => q.id === id) : undefined;
-  if (!other || into <= 0 || n.y > 0.7) return;
-  other.v = mad(other.v, n, (-into * c.b.mass) / (c.b.mass + other.mass));
+/** The loose thing that a solid belongs to, if it gives way. One that carries you from below does not. */
+function looseThing(c: Ctx, solid: Solid, n: Vec): Body | undefined {
+  const id = c.P.pieces[solid.piece]?.loose ?? -1;
+  return id >= 0 && n.y <= 0.7 ? c.w.bodies.find((q) => q.id === id) : undefined;
 }
+/**
+ * A loose thing that is hit gets its share of the momentum, as in an inelastic collision. (You yourself stop at it as at a wall: most games with crates do
+ * that.) Its solids get the new speed at once, or the next contact of the same step, or of the next saved-up step, would push it from its old speed again.
+ */
+function bump(c: Ctx, other: Body, dv: Vec): void { other.v = add(other.v, dv); placeSolids(c.P, other, c.b.id > 0 ? 1 : c.w.pace); }
 
 export function moveBody(c: Ctx, runSubstep: () => void): void {
   const b = c.b, whole = c.dt, clock = settings(c, 'clock'), steep = settings(c, 'ground').n.steepest!;
@@ -139,15 +150,18 @@ export function moveBody(c: Ctx, runSubstep: () => void): void {
   b.carry = mul(b.carry, quicker);
   const speed = len(add(b.v, b.carry)), byTravel = clock.n.travel! === Infinity ? 1 : Math.floor((still ? len(b.carry) * whole : speed * own) / clock.n.travel!) + 1;
   const steps = Math.min(1000, Math.max(Math.round(clock.n.substeps!), byTravel));
+  let carried = b.carry;
   for (let i = 0; i < steps; i++) {
     c.dt = whole / steps;
-    const carried = b.carry;
+    b.carry = carried; // what a rule adds in one substep moves you in this one only
     runSubstep();
-    if (b.carry !== carried) b.carry = mad(carried, sub(b.carry, carried), quicker);
+    const more = b.carry !== carried;
+    if (more) b.carry = mad(carried, sub(b.carry, carried), quicker);
     const old = b.v; owed = 0;
     if (still && len(b.carry) > 0) { aside = b.v; b.v = ZERO; slide(c, whole / steps, whole, steep); b.v = aside; aside = null; owed = 0; }
     slide(c, own / steps, own, steep);
     if (owed > 0) { const s = len(b.v); b.v = mix(b.v, old, owed); limitSpeed(c, '#contact'); if (b.id === 0) c.w.ledger['#contact'] = (c.w.ledger['#contact'] ?? 0) + len(b.v) - s; }
+    if (!more) carried = b.carry; // a surface may have taken a part of it
   }
   c.dt = whole;
   const real = mul(sub(b.p, start), 1 / whole), S = settings(c, 'hit', 'any');

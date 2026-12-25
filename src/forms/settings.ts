@@ -47,13 +47,13 @@ export const spanTime = (c: Ctx, r: Rule): number => (r.aboutTime && c.b.id === 
  * Is a settings rule in force right now? Ordinary ones while their conditions hold, event ones during their time span. "ago" asks how things stood
  * that long ago: the speed of the world is asked for before a step begins, so the answer is that of the step before.
  */
-const inForce = (c: Ctx, r: Rule, ago: number): boolean => (r.tick || !reached(spanTime(c, r) - ago, c.b.rules[r.index]!.windowEnd)) && r.test(c);
+export const inForce = (c: Ctx, r: Rule, ago: number): boolean => (r.tick || !reached(spanTime(c, r) - ago, c.b.rules[r.index]!.windowEnd)) && r.test(c);
 
 /** The rules that can matter for one question, and the answers so far, by which of these rules are in force. */
-export interface Question { rules: Rule[]; /** All values are plain numbers. */ fixed: boolean[]; answers: Map<number, Settings> }
+export interface Question { rules: Rule[]; /** All values are plain numbers. */ fixed: boolean[]; answers: Map<number, Settings>; /** The rules in force right now, with their strengths. */ on: [Rule, number][] }
 function question(rules: Rule[], where?: string, slot?: Slot): Question {
   const l = rules.filter((r) => !(where && r.s.where !== 'any' && r.s.where !== where) && !(slot && !r.slots.has(slot)));
-  return { rules: l, fixed: l.map((r) => [...r.given].every((name) => !(name in r.n) || r.n[name]!.fixed === true)), answers: new Map() };
+  return { rules: l, fixed: l.map((r) => [...r.given].every((name) => !(name in r.n) || r.n[name]!.fixed === true)), answers: new Map(), on: [] };
 }
 export function settings(c: Ctx, form: 'ground' | 'hit' | 'clock', where?: string, slot?: Slot, ago = 0): Readonly<Settings> {
   const set = c.P.sets[c.b.set]!, known = set.questions[form], name = where ?? slot ?? '', base = NEUTRAL[form];
@@ -61,25 +61,24 @@ export function settings(c: Ctx, form: 'ground' | 'hit' | 'clock', where?: strin
   if (!q) known.set(name, q = question(set.settings[form], where, slot));
   // Nearly always the same few rules are in force with plain numbers. Then the answer is one that was worked out before.
   let force = 0, simple = q.rules.length <= 30;
+  q.on.length = 0;
   for (let i = 0; i < q.rules.length; i++) {
     const r = q.rules[i]!, k = r.k(c) * muted(c.b, r.tag);
     if (!r.tick && ago === 0) begin(c.b.rules[r.index]!, spanTime(c, r));
     if (k === 0 || !inForce(c, r, ago)) continue;
-    force |= 1 << i;
+    force |= 1 << i; q.on.push([r, k]);
     if (k !== 1 || !q.fixed[i]) simple = false;
   }
-  if (!simple) return answer(c, q.rules, base, ago);
+  if (!simple) return answer(c, q.on, base);
   if (force === 0) return base;
   let a = q.answers.get(force);
-  if (!a) q.answers.set(force, a = answer(c, q.rules, base, ago));
+  if (!a) q.answers.set(force, a = answer(c, q.on, base));
   return a;
 }
-/** Writes the values of all rules in force over each other, in stack order. */
-function answer(c: Ctx, rules: Rule[], base: Settings, ago: number): Settings {
+/** Writes the values of the rules in force over each other, in stack order. Their conditions are not asked again: one with [random] could say something else. */
+function answer(c: Ctx, on: [Rule, number][], base: Settings): Settings {
   const out = { n: { ...base.n }, s: { ...base.s }, f: { ...base.f } };
-  for (const r of rules) {
-    const k = r.k(c) * muted(c.b, r.tag);
-    if (k === 0 || !inForce(c, r, ago)) continue;
+  for (const [r, k] of on) {
     for (const name of r.given) {
       if (name in out.n) {
         const x = r.n[name]!(c), old = out.n[name]!, most = k > 1 && WAYS.has(name) ? Math.max(1, x) : Infinity;

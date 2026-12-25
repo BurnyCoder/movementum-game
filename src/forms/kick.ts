@@ -4,33 +4,35 @@
  * (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c), QuakeWorld JumpButton adds
  * (https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c).
  * The strength works on the outcome, not on its parts: a kick that leaves the speed as it is does so at every strength. Above 1 a gain grows by equal
- * steps and a loss goes on by equal shares: twice "keep half" keeps a quarter. Two kinds of kicks have a fixed goal instead: one that sets a speed anew in
- * every step holds k times that speed (going past it and back would swing), and one that is only a limit stops at the limit.
+ * steps and a loss goes on by equal shares: twice "keep half" keeps a quarter. A kick that sets a speed anew in every step has a fixed goal instead and
+ * holds k times that speed, because going past it and back would swing. A floor or ceiling that holds a kick back, or that slows you, stays where it is;
+ * one that pushes you is a kick itself: twice "at least 5 m/s upwards" takes you twice as far from the speed you had.
  */
 import { dot, len, mad, mul, sub, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
 import { blended } from './settings';
+
+/** Does a floor or ceiling push you, and not only hold back what the kick does anyway or slow you down? */
+const pushes = (old: number, free: number, want: number): boolean =>
+  want !== free && !(want * old >= 0 && Math.abs(want) < Math.abs(old)) && ((want - old) * (free - old) <= 0 || Math.abs(want - old) > Math.abs(free - old));
 
 export function kick(c: Ctx, r: Rule, k: number): void {
   const b = c.b, before = b.v;
   let v = b.v;
   for (const p of r.parts) {
     const a = p.axis(c), old = dot(v, a);
-    const keep = p.keep(c), more = p.add(c), free = keep * old + more, want = Math.min(p.ceiling(c), Math.max(p.floor(c), free));
-    let change = (want - old) * k;
-    if (k > 1) {
-      if (keep === 1 && more === 0 && Math.abs(want) < Math.abs(old)) change = want - old;
-      else if (p.sets && keep === 0 && want === free) change = want * k - old;
-      else change = blended(old, want, k) - old;
-    }
-    v = mad(v, a, change);
+    const keep = p.keep(c), free = keep * old + p.add(c), low = p.floor(c), high = p.ceiling(c), within = (x: number): number => Math.min(high, Math.max(low, x)), want = within(free);
+    if (k <= 1) v = mad(v, a, (want - old) * k);
+    else if (p.sets && keep === 0) v = mad(v, a, within(free * k) - old);
+    else v = mad(v, a, (pushes(old, free, want) ? blended(old, want, k) : within(blended(old, free, k))) - old);
   }
   let dv = sub(v, before);
   const largest = r.n.largest!(c), size = len(dv);
   if (size > largest) dv = mul(dv, largest / size);
   give(c, r, dv);
-  const total = r.n.total!(c), now = len(b.v);
-  if (now > total) b.v = mul(b.v, k < 1 ? 1 + (total / now - 1) * k : total / now); // a weak rule also has a weak limit
+  // A weak rule also has a weak limit: if you were faster than it before, you come only a little closer. But nobody gets past it by a weak kick.
+  const total = r.n.total!(c), now = len(b.v), was = len(before), most = k < 1 && was > total ? was + (total - was) * k : total;
+  if (now > most) b.v = mul(b.v, most / now);
   const share = r.n.other!(c), other = share > 0 ? looseThing(c, b.standing ? b.floorSolid : -1) ?? looseThing(c, b.touched) : undefined;
   if (other) other.v = mad(other.v, dv, (-share * b.mass) / other.mass);
 }

@@ -1,5 +1,6 @@
 /** Small worlds and stacks shared by the tests. */
 import { compile, newWorld, type Stack, type StackBlock } from '../src/rows/compile';
+import { step } from '../src/sim/schedule';
 import type { BodyData, ControlsData, LevelData, PieceData, RuleData } from '../src/rows/schema';
 import type { Program } from '../src/forms/context';
 import type { World } from '../src/sim/types';
@@ -24,3 +25,10 @@ export function make(blocks: StackBlock[], level: LevelData = flat(), o: Partial
 /** Start with a given velocity in u/s. */
 export function push(w: World, x: number, y = 0, z = 0): World { const b = w.bodies[0]!; b.v = vec(x * U, y * U, z * U); return w; }
 export const speedU = (w: World): number => Math.hypot(w.bodies[0]!.v.x, w.bodies[0]!.v.z) / U;
+/** An empty world high above a tiny plate, for tests that need no floor. */
+export const air = (pieces: PieceData[] = [], more: Partial<LevelData> = {}): LevelData => ({ ...flat([], [0, 100, 0]), pieces: [{ at: [0, -500, 0], size: [1, 1, 1] }, ...pieces], ...more });
+export const rules = (...r: RuleData[]): StackBlock => ({ rules: r });
+/** Runs n ticks; keys may depend on the number of the tick. */
+export const go = (s: ReturnType<typeof make>, n: number, keys: (i: number) => number = () => 0): World => { for (let i = 0; i < n; i++) step(s.P, s.w, { keys: keys(i), yaw: 0, pitch: 0 }); return s.w; };
+/** A loose crate of your own mass, one metre wide. */
+export const box = (at: [number, number, number], r: RuleData[] = []): PieceData => ({ at, size: [1, 1, 1], loose: { mass: 80, rules: r } });

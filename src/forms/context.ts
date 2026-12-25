@@ -17,8 +17,10 @@ export interface Rule {
   /** Piece this rule belongs to, or -1. */
   piece: number;
   on: string[]; tick: boolean; atOnce: boolean;
-  /** Lets a stored number run down that the same block sets, a timer or a count. It keeps its pace at every strength. */
-  countdown: boolean;
+  /** A timer, or a count that is only looked at by conditions. It keeps its pace at every strength. */
+  steady: boolean;
+  /** A push out of a wall with a wished speed. It is your own motion, so it waits while your time stands still. */
+  waits: boolean;
   /** Does it hold, save or spend time? Its time spans then run on the clock of the world. */
   aboutTime: boolean;
   slots: Set<Slot>;

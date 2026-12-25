@@ -11,11 +11,11 @@ import { memory } from '../forms/memory';
 import { place } from '../forms/place';
 import { pull } from '../forms/pull';
 import { forwardOf } from '../forms/readings';
-import { settings, spanTime } from '../forms/settings';
+import { inForce, settings, spanTime } from '../forms/settings';
 import { spring } from '../forms/spring';
 import { turn } from '../forms/turn';
 import { KEYS, SLOTS } from '../forms/vocabulary';
-import { groundCheck, leaveGround, limitSpeed, moveBody, stuckCheck } from './move';
+import { groundCheck, leaveGround, limitSpeed, moveBody, placeSolids, stuckCheck } from './move';
 import { launch, moveThings } from './things';
 import { readControls } from './controls';
 import { overlaps, pointInside } from './collide';
@@ -47,16 +47,20 @@ export function step(P: Program, w: World, input: Input): void {
   const loose = w.bodies.length > 1;
   if (loose && dt > 0) {
     syncSolids(P, w, w.pace); // loose things are slowed down themselves, so to them everything else moves at its true speed
-    for (const b of w.bodies) if (b.id > 0) runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 }, dt, w.pieceTime);
+    for (const b of w.bodies) if (b.id > 0) { runBody(P, w, b, { keys: 0, yaw: b.yaw, pitch: 0 }, dt, w.pieceTime); placeSolids(P, b, 1); } // the next one meets it where it is now
   }
   if (dt > 0 || !loose) felt(w, due, 'feltByThings');
   if (loose) syncSolids(P, w); // they have moved just now
   // Saved-up time: while the clock's "hold" conditions are true, ticks are banked; afterwards several are used at once.
-  const seen = player.keys;
+  const seen = player.keys, clocks = P.sets[0]!.settings.clock, may = clocks.filter((r) => r.hold && r.k(c0) * muted(player, r.tag) !== 0 && inForce(c0, r, P.dt));
   player.keys = input.keys; // so that a key can hold the time and let it go again
-  const holding = P.sets[0]!.settings.clock.find((r) => r.hold?.(c0)), most = Math.floor(clock.n.bank! + 1e-9); // only whole steps can be saved
+  const holding = may.some((r) => r.hold!(c0)), most = Math.floor(clock.n.bank! + 1e-9); // only whole steps can be saved
   player.keys = seen;
-  if (holding && most > 0) { w.bank = Math.min(most, w.bank + 1); return; }
+  if (holding && most > 0) {
+    for (const r of clocks) if (r.aboutTime && !r.tick) begin(player.rules[r.index]!, w.time); // the time of the world goes on, and so do the spans that are measured by it
+    w.bank = Math.min(most, w.bank + 1);
+    return;
+  }
   const runs = Math.min(w.bank + 1, Math.max(1, Math.round(clock.n.spend!)));
   for (let i = 0; i < runs; i++) { w.yourTime += P.dt; runBody(P, w, player, input, P.dt, w.yourTime); if (i === 0) felt(w, due, 'feltByYou'); }
   w.bank += 1 - runs;
@@ -80,19 +84,20 @@ export function syncSolids(P: Program, w: World, seenAt = 1): void {
   for (const piece of P.moving) {
     const flow = mul((piece.look.flow as typeof ZERO | undefined) ?? ZERO, pace), m = w.movers[piece.mover];
     if (piece.loose < 0) for (const s of [...piece.solids, ...piece.zone]) { if (m) s.offset = m.offset; s.velocity = m ? add(mul(m.velocity, 1 / seenAt), flow) : flow; }
-    else { const b = w.bodies.find((q) => q.id === piece.loose); if (b) for (const s of piece.solids) { s.offset = b.p; s.velocity = mul(b.v, pace); } }
   }
+  for (const b of w.bodies) if (b.id > 0) placeSolids(P, b, pace);
 }
 
 function runBody(P: Program, w: World, b: Body, input: Input, dt: number, now: number): void {
   const c = context(P, w, b, dt, now);
   eventsLeft = MOST_EVENTS;
+  if (b.id > 0) limitSpeed(c, '#contact'); // whatever pushed it, a loose thing has the same largest speed as you
   b.p0 = b.p; b.v0 = b.v; b.carry = ZERO; b.impact = 0; b.lost = 0;
   if (P.memory > 0) { b.past.push(b.p.x, b.p.y, b.p.z, b.v.x, b.v.y, b.v.z); if (b.past.length > 6 * P.memory) b.past.splice(0, b.past.length - 6 * P.memory); }
   const rules = P.sets[b.set]!;
   for (let i = 0; i < SLOTS.length; i++) {
     const slot = SLOTS[i]!;
-    if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); if (w.tick === 1) zones(c); /* a run may start inside a zone, for example in water */ }
+    if (slot === 'input') { readControls(c, input); rebuild(c); keyEvents(c); if (reached(dt, now)) zones(c); /* the first step of all: a run may start inside a zone, for example in water */ }
     if (slot === 'timers') timers(c);
     if (slot === 'blast') blasts(c);
     if (slot === 'stuck') stuckCheck(c);
@@ -228,6 +233,7 @@ function goOn(c: Ctx, r: Rule, usable: boolean): void {
 
 /** Should this rule run in this slot now? Ordinary rules: yes, on their own clock. Event rules: while due or inside their window. */
 function attempt(c: Ctx, r: Rule): void {
+  if (r.waits && settings(c, 'clock').n.moving! <= 0) return; // it is not used up, and what is due stays due
   const st = c.b.rules[r.index]!, now = c.now, usable = ready(c, r);
   if (r.tick) { goOn(c, r, usable); return; }
   const over = reached(now, st.windowEnd);

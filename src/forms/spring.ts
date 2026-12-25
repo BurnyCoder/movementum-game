@@ -12,15 +12,21 @@ import { tame } from './formula';
 import { forwardOf, middle, reading } from './readings';
 import { settings } from './settings';
 
+/** A push-out may try again this often in one step. */
+const MOST_ROUNDS = 100;
 const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 
 /** Seconds that a force acts per use; 1 if its amounts are meant per use. */
 const acting = (c: Ctx, r: Rule): number => (r.clock === 'tick' ? 1 : c.dt);
+/** Seconds of a use if time ran at its normal pace. A wished speed is a way divided by this, so that slow motion makes a loose thing slower and not its push stronger. */
+const normal = (c: Ctx): number => c.dt * (c.P.dt / c.step);
+/** A spring that goes for a place or a speed is there at strength 1. Going further and back again would swing. */
+const atMostOnce = (k: number): number => Math.min(1, k);
 
 export function spring(c: Ctx, r: Rule, k: number): void {
   const b = c.b;
   switch (r.s.target) {
-    case 'overlap': for (let i = Math.max(1, Math.round(r.n.rounds!(c))); i > 0; i--) if (!pushOut(c, r, k)) return; return;
+    case 'overlap': for (let i = Math.min(MOST_ROUNDS, Math.max(1, Math.round(r.n.rounds!(c)))); i > 0; i--) if (!pushOut(c, r, k)) return; return;
     case 'tilt': b.tiltRate += k * acting(c, r) * (-r.n.stiffness!(c) * (b.tilt - r.n.rest!(c)) - r.n.damping!(c) * b.tiltRate); return;
     case 'height': return stretch(c, r, k, aboveGround(c) - r.n.rest!(c), DOWN);
     case 'path': { const q = nearestOnPath(c, r.n.letsGoAt!(c)); if (!q) return; b.anchor = q.at; ride(c, r, k, q); return; }
@@ -36,6 +42,7 @@ function hold(c: Ctx, r: Rule, k: number): void {
   const goal = mad(mad(b.p, UP, b.height * 0.85), forwardOf(b.yaw, b.pitch), r.n.rest!(c)), d = sub(goal, middleOf(q)), x = len(d), way = unit(d);
   if (x > r.n.letsGoAt!(c)) { b.held = -1; c.raise('x:drop'); return; }
   const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / c.dt)), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
+  if (r.s.result === 'speed') k = atMostOnce(k);
   q.v = mad(q.v, want, k);
   b.v = mad(b.v, want, (-k * r.n.other!(c) * q.mass) / b.mass);
 }
@@ -49,8 +56,9 @@ function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
   const size = Math.max(0, Math.abs(x) - n.dead!(c));
   if (size === 0) return;
   const way = r.d.direction ? r.d.direction(c) : mul(dir, x < 0 ? -1 : 1);
+  if (r.s.result !== 'force') k = atMostOnce(k);
   if (r.s.result === 'position') { b.p = mad(b.p, way, size * k); return; }
-  let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / c.dt - dot(b.v, way))
+  let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / normal(c) - dot(b.v, way))
     : tame((n.stiffness!(c) * pow(size, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, way)) * acting(c, r));
   dv = Math.min(dv, n.largest!(c)) * k;
   b.v = mad(b.v, way, dv);
@@ -65,29 +73,38 @@ const toNextLine = (at: number, grid: number): number => { const far = grid - (a
 
 /** Being squeezed out of solids; false if there was nothing to do. "sum" goes from the deepest overlap only (0) to all of them added (1). */
 function pushOut(c: Ctx, r: Rule, k: number): boolean {
-  const b = c.b, n = r.n, found = overlaps(c.P.grid, b.p, b.half, b.height, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
+  const b = c.b, n = r.n, moving = r.s.result === 'speed' ? settings(c, 'clock').n.moving! : 1;
+  if (moving <= 0) return false;
+  const found = overlaps(c.P.grid, b.p, b.half, b.height, (s) => c.P.pieces[s.piece]?.loose === b.id && b.id > 0);
   if (!found.length) return false;
   found.sort((p, q) => q.depth - p.depth || p.solid.id - q.solid.id);
   const sum = n.sum!(c), list: Overlap[] = sum > 0 ? found : found.slice(0, 1);
-  let move = ZERO, speed = ZERO;
+  let move = ZERO, speed = ZERO, way = ZERO; // "way" is all of the way out
   list.forEach((o, i) => {
     const depth = Math.max(0, o.depth - n.dead!(c)), w = i === 0 ? 1 : sum;
     let out = r.d.direction ? r.d.direction(c) : o.out, far = depth;
     if (r.s.snapTo === 'grid line ahead') { out = r.d.direction ? mainAxis(out) : vec(b.v.x < 0 ? -1 : 1, 0, 0); far = toNextLine(dot(b.p, out), n.grid!(c) || 1); } // old tile games move you to the next tile edge
     if (r.s.result === 'position') move = mad(move, out, (far + (depth > 0 && !r.s.snapTo?.startsWith('grid') ? SKIN : 0)) * w * k); // a hair further, so that you touch it from outside
-    else if (r.s.result === 'speed') speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / c.dt) * w * k);
+    else if (r.s.result === 'speed') { speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / normal(c)) * w * k); way = mad(way, out, far * w * k); }
     else speed = mad(speed, out, Math.min(n.largest!(c), tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * acting(c, r))) * w * k);
     const other = c.w.bodies.find((q) => q.id === c.P.pieces[o.solid.piece]?.loose);
-    if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / c.dt) * b.mass) / other.mass);
+    if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / normal(c)) * k * b.mass) / other.mass);
   });
   b.p = add(b.p, move);
   if (len(speed) === 0) return true;
-  if (r.s.result === 'speed') { // reach that speed outward, but do not add to speed you already have that way
-    const way = unit(speed), gap = Math.max(0, len(speed) - dot(b.v, way)), keep = n.keep!(c);
-    b.v = mad(b.v, way, gap * keep);
-    if (settings(c, 'clock').n.moving! > 0) b.carry = mad(b.carry, way, gap * (1 - keep)); // being pushed out is your own motion, so it waits while your time stands still
-  } else b.v = add(b.v, speed);
+  if (r.s.result === 'speed') outward(c, speed, len(way), moving, n.keep!(c)); else b.v = add(b.v, speed);
   return true;
+}
+/**
+ * Reach a speed outward, but do not add to what you already do that way. The share "keep" becomes your own speed, the rest only moves you in this step.
+ * All of it is your own motion. In a step in which only a part of your time passes, only that part happens; a long step does the work of several, but does
+ * not carry you past the way out.
+ */
+function outward(c: Ctx, speed: Vec, far: number, moving: number, keep: number): void {
+  const b = c.b, out = unit(speed), wanted = len(speed), part = Math.min(1, (moving * c.step) / c.P.dt), pace = Math.min(moving, Math.max(1, far / (wanted * normal(c))));
+  const gap = Math.max(0, wanted - dot(b.v, out) - dot(b.carry, out) / pace), kept = part < 1 && keep > 0 && keep < 1 ? 1 - pow(1 - keep, part) : keep;
+  b.v = mad(b.v, out, gap * kept);
+  b.carry = mad(b.carry, out, gap * (1 - kept) * pace);
 }
 
 interface OnPath { at: Vec; along: Vec }
