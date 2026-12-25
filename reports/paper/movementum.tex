@@ -10,6 +10,7 @@
 \usepackage[nameinlink]{cleveref}
 \captionsetup{font=small,labelfont=bf}
 \setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \graphicspath{{../../results/figures/}{figures/}}
 \input{numbers}
 \newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textcolor{red}{[no value: #1]}\fi}

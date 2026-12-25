@@ -67,6 +67,36 @@
    "rows a": 13,
    "rows b": 9
   },
+  "cards": {
+   "checked": 40,
+   "could change a verdict": 4,
+   "faithful": 31,
+   "not faithful": 9,
+   "of these real glitches": 3,
+   "source gives a mechanism": {
+    "no": {
+     "high": 0.4046026966033722,
+     "k": 2,
+     "low": 0.016575913440083637,
+     "n": 15,
+     "share": 0.13333333333333333
+    },
+    "partly": {
+     "high": 0.6511244935807181,
+     "k": 4,
+     "low": 0.0992460911495833,
+     "n": 12,
+     "share": 0.3333333333333333
+    },
+    "yes": {
+     "high": 0.7075982261787133,
+     "k": 0,
+     "low": 0.0,
+     "n": 3,
+     "share": 0.0
+    }
+   }
+  },
   "claimed by rater": {
    "a": {
     "high": 0.6257265493907801,
@@ -110,6 +140,7 @@
    {
     "cause": 85,
     "decoy": false,
+    "disputed": false,
     "gain": 85,
     "game": "Mario & Luigi: Brothership",
     "kick": false,
@@ -124,11 +155,13 @@
     "rows b claimed": true,
     "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Brothership_glitches#Wall_climb",
     "task": 1,
-    "title": "Wall climb"
+    "title": "Wall climb",
+    "why not": null
    },
    {
     "cause": 4,
     "decoy": false,
+    "disputed": false,
     "gain": 4,
     "game": "Mario & Luigi: Paper Jam",
     "kick": false,
@@ -143,11 +176,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Paper_Jam_glitches#Sunbeam_Plains_clip",
     "task": 2,
-    "title": "Sunbeam Plains clip"
+    "title": "Sunbeam Plains clip",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 23,
     "decoy": false,
+    "disputed": false,
     "gain": 23,
     "game": "Paper Mario: The Thousand-Year Door",
     "kick": false,
@@ -162,11 +197,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Thousand-Year_Door_glitches#Hazard_respawn_glitch",
     "task": 3,
-    "title": "Hazard respawn glitch"
+    "title": "Hazard respawn glitch",
+    "why not": "the forms cannot say it"
    },
    {
     "cause": 42,
     "decoy": false,
+    "disputed": false,
     "gain": 42,
     "game": "Super Mario Land 2 - 6 Golden Coins",
     "kick": false,
@@ -181,11 +218,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Land_2_-_6_Golden_Coins_glitches#Stuck_Bopping_Toady",
     "task": 4,
-    "title": "Stuck Bopping Toady"
+    "title": "Stuck Bopping Toady",
+    "why not": "no gain in movement"
    },
    {
     "cause": 126,
     "decoy": false,
+    "disputed": false,
     "gain": 126,
     "game": "Mario Kart 7",
     "kick": false,
@@ -200,11 +239,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Mario_Kart_7_glitches#Maka_Wuhu_shortcut",
     "task": 5,
-    "title": "Maka Wuhu shortcut"
+    "title": "Maka Wuhu shortcut",
+    "why not": "the size of the gain would be typed in"
    },
    {
     "cause": 111,
     "decoy": false,
+    "disputed": false,
     "gain": 111,
     "game": "Donkey Kong Country 2: Diddy's Kong Quest",
     "kick": false,
@@ -219,11 +260,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_2:_Diddy%27s_Kong_Quest_glitches#Dixie_in_Diddy's_Dash",
     "task": 6,
-    "title": "Dixie in Diddy's Dash"
+    "title": "Dixie in Diddy's Dash",
+    "why not": "no gain in movement"
    },
    {
     "cause": 158,
     "decoy": true,
+    "disputed": false,
     "gain": 153,
     "game": "Spirit Tracks",
     "kick": false,
@@ -238,11 +281,13 @@
     "rows b claimed": false,
     "source": "https://www.zeldaspeedruns.com/st/tech/zoso-sliding",
     "task": 7,
-    "title": "zoso sliding"
+    "title": "zoso sliding",
+    "why not": null
    },
    {
     "cause": 11,
     "decoy": false,
+    "disputed": false,
     "gain": 11,
     "game": "Link's Awakening (Switch)",
     "kick": false,
@@ -257,11 +302,13 @@
     "rows b claimed": false,
     "source": "https://www.zeldaspeedruns.com/las/tech/like-like-launch",
     "task": 8,
-    "title": "like like launch"
+    "title": "like like launch",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 57,
     "decoy": false,
+    "disputed": false,
     "gain": 57,
     "game": "Paper Mario",
     "kick": false,
@@ -276,11 +323,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario_glitches#Tutankoopa",
     "task": 9,
-    "title": "Tutankoopa"
+    "title": "Tutankoopa",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 133,
     "decoy": true,
+    "disputed": false,
     "gain": 168,
     "game": "Donkey Kong Country 3: Dixie Kong's Double Trouble!",
     "kick": false,
@@ -295,11 +344,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_3:_Dixie_Kong%27s_Double_Trouble!_glitches#Water_Squitter",
     "task": 10,
-    "title": "Water Squitter"
+    "title": "Water Squitter",
+    "why not": null
    },
    {
     "cause": 68,
     "decoy": false,
+    "disputed": true,
     "gain": 68,
     "game": "Super Mario Galaxy 2",
     "kick": false,
@@ -314,11 +365,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Galaxy_2_glitches#Disabled_electric_rail",
     "task": 11,
-    "title": "Disabled electric rail"
+    "title": "Disabled electric rail",
+    "why not": "disputed: restates the rule, no deeper cause"
    },
    {
     "cause": 39,
     "decoy": false,
+    "disputed": false,
     "gain": 39,
     "game": "Paper Mario",
     "kick": false,
@@ -333,11 +386,13 @@
     "rows b claimed": true,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario_glitches#Herringway_visited_early",
     "task": 12,
-    "title": "Herringway visited early"
+    "title": "Herringway visited early",
+    "why not": null
    },
    {
     "cause": 3,
     "decoy": false,
+    "disputed": false,
     "gain": 3,
     "game": "Super Mario 3D Land",
     "kick": false,
@@ -352,11 +407,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_Land_glitches#World_3-2_Cheep_Cheep_out_of_bounds",
     "task": 13,
-    "title": "World 3-2 Cheep Cheep out of bounds"
+    "title": "World 3-2 Cheep Cheep out of bounds",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 101,
     "decoy": false,
+    "disputed": false,
     "gain": 101,
     "game": "Super Mario Galaxy 2",
     "kick": false,
@@ -371,11 +428,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Galaxy_2_glitches#Yoshi_in_final_battle_glitch",
     "task": 14,
-    "title": "Yoshi in final battle glitch"
+    "title": "Yoshi in final battle glitch",
+    "why not": "the size of the gain would be typed in"
    },
    {
     "cause": 46,
     "decoy": false,
+    "disputed": false,
     "gain": 46,
     "game": "Super Paper Mario",
     "kick": false,
@@ -390,11 +449,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Paper_Mario_glitches#Indefinite_InterNed_music_exploit",
     "task": 15,
-    "title": "Indefinite InterNed music exploit"
+    "title": "Indefinite InterNed music exploit",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 76,
     "decoy": false,
+    "disputed": false,
     "gain": 76,
     "game": "Luigi's Mansion: Dark Moon",
     "kick": false,
@@ -409,11 +470,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Luigi%27s_Mansion:_Dark_Moon_glitches#Wall_clip_out_of_bounds",
     "task": 16,
-    "title": "Wall clip out of bounds"
+    "title": "Wall clip out of bounds",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 32,
     "decoy": false,
+    "disputed": false,
     "gain": 32,
     "game": "Super Paper Mario",
     "kick": true,
@@ -428,11 +491,13 @@
     "rows b claimed": true,
     "source": "https://www.mariowiki.com/List_of_Super_Paper_Mario_glitches#Merlon_switch_skip",
     "task": 17,
-    "title": "Merlon switch skip"
+    "title": "Merlon switch skip",
+    "why not": null
    },
    {
     "cause": 59,
     "decoy": false,
+    "disputed": false,
     "gain": 59,
     "game": "Paper Mario: The Thousand-Year Door",
     "kick": false,
@@ -447,11 +512,13 @@
     "rows b claimed": true,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Thousand-Year_Door_glitches#Glitz_Pit_clip",
     "task": 18,
-    "title": "Glitz Pit clip"
+    "title": "Glitz Pit clip",
+    "why not": null
    },
    {
     "cause": 81,
     "decoy": false,
+    "disputed": false,
     "gain": 81,
     "game": "A Link Between Worlds",
     "kick": false,
@@ -466,11 +533,13 @@
     "rows b claimed": false,
     "source": "https://www.zeldaspeedruns.com/albw/techniques/ice-rod-clipping",
     "task": 19,
-    "title": "ice rod clipping"
+    "title": "ice rod clipping",
+    "why not": "the forms cannot say it"
    },
    {
     "cause": 161,
     "decoy": true,
+    "disputed": false,
     "gain": 159,
     "game": "Paper Mario: The Origami King",
     "kick": false,
@@ -485,11 +554,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Origami_King_glitches#Red_house_roof_clip",
     "task": 20,
-    "title": "Red house roof clip"
+    "title": "Red house roof clip",
+    "why not": null
    },
    {
     "cause": 70,
     "decoy": false,
+    "disputed": false,
     "gain": 70,
     "game": "Mario & Luigi: Superstar Saga",
     "kick": false,
@@ -504,11 +575,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Superstar_Saga_glitches#Wrong_sprite_order",
     "task": 21,
-    "title": "Wrong sprite order"
+    "title": "Wrong sprite order",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 82,
     "decoy": false,
+    "disputed": false,
     "gain": 82,
     "game": "Super Mario Land 2 - 6 Golden Coins",
     "kick": false,
@@ -523,11 +596,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Land_2_-_6_Golden_Coins_glitches#Over_the_goal_glitch",
     "task": 22,
-    "title": "Over the goal glitch"
+    "title": "Over the goal glitch",
+    "why not": "the size of the gain would be typed in"
    },
    {
     "cause": 63,
     "decoy": false,
+    "disputed": false,
     "gain": 63,
     "game": "Super Mario 3D World",
     "kick": false,
@@ -542,11 +617,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_World_glitches#World_Map_out_of_bounds*",
     "task": 23,
-    "title": "World Map out of bounds*"
+    "title": "World Map out of bounds*",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 122,
     "decoy": false,
+    "disputed": true,
     "gain": 122,
     "game": "Yoshi's New Island",
     "kick": false,
@@ -561,11 +638,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Yoshi%27s_New_Island_glitches#Pass_through_spikes",
     "task": 24,
-    "title": "Pass through spikes"
+    "title": "Pass through spikes",
+    "why not": "disputed: restates the rule, no deeper cause"
    },
    {
     "cause": 147,
     "decoy": true,
+    "disputed": false,
     "gain": 139,
     "game": "Mario & Luigi: Dream Team",
     "kick": false,
@@ -580,11 +659,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Dream_Team_glitches#Neo_Bowser_Castle_skip",
     "task": 25,
-    "title": "Neo Bowser Castle skip"
+    "title": "Neo Bowser Castle skip",
+    "why not": null
    },
    {
     "cause": 5,
     "decoy": false,
+    "disputed": false,
     "gain": 5,
     "game": "Super Mario Bros. 2",
     "kick": false,
@@ -599,11 +680,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Bros._2_glitches#Stuck_under_Clawgrip's_rocks",
     "task": 26,
-    "title": "Stuck under Clawgrip's rocks"
+    "title": "Stuck under Clawgrip's rocks",
+    "why not": "no gain in movement"
    },
    {
     "cause": 8,
     "decoy": false,
+    "disputed": false,
     "gain": 8,
     "game": "Link's Awakening (Switch)",
     "kick": false,
@@ -618,11 +701,13 @@
     "rows b claimed": false,
     "source": "https://www.zeldaspeedruns.com/la/tech/pitwalking",
     "task": 27,
-    "title": "pitwalking"
+    "title": "pitwalking",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 55,
     "decoy": false,
+    "disputed": false,
     "gain": 55,
     "game": "Four Swords Adventures",
     "kick": true,
@@ -637,11 +722,13 @@
     "rows b claimed": true,
     "source": "https://www.zeldaspeedruns.com/fsa/tech/floating-link-glitch",
     "task": 28,
-    "title": "floating link glitch"
+    "title": "floating link glitch",
+    "why not": null
    },
    {
     "cause": 52,
     "decoy": false,
+    "disputed": false,
     "gain": 52,
     "game": "Donkey Kong Country 3: Dixie Kong's Double Trouble!",
     "kick": false,
@@ -656,11 +743,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_3:_Dixie_Kong%27s_Double_Trouble!_glitches#Quawks_stuck_in_wall",
     "task": 29,
-    "title": "Quawks stuck in wall"
+    "title": "Quawks stuck in wall",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 116,
     "decoy": false,
+    "disputed": false,
     "gain": 116,
     "game": "New Super Mario Bros. 2",
     "kick": false,
@@ -675,11 +764,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_New_Super_Mario_Bros._2_glitches#Grabbing_air",
     "task": 30,
-    "title": "Grabbing air"
+    "title": "Grabbing air",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 153,
     "decoy": true,
+    "disputed": false,
     "gain": 147,
     "game": "Super Mario 3D Land",
     "kick": false,
@@ -694,11 +785,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_Land_glitches#Trampoline_crossing_wall",
     "task": 31,
-    "title": "Trampoline crossing wall"
+    "title": "Trampoline crossing wall",
+    "why not": null
    },
    {
     "cause": 159,
     "decoy": true,
+    "disputed": false,
     "gain": 158,
     "game": "Paper Mario: Color Splash",
     "kick": false,
@@ -713,11 +806,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Paper_Mario:_Color_Splash_glitches#Pirate_ship_clip",
     "task": 32,
-    "title": "Pirate ship clip"
+    "title": "Pirate ship clip",
+    "why not": null
    },
    {
     "cause": 25,
     "decoy": false,
+    "disputed": false,
     "gain": 25,
     "game": "Super Smash Bros.",
     "kick": false,
@@ -732,11 +827,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._glitches#Drifting_away_from_stage",
     "task": 33,
-    "title": "Drifting away from stage"
+    "title": "Drifting away from stage",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 109,
     "decoy": false,
+    "disputed": false,
     "gain": 109,
     "game": "Super Smash Bros. for Nintendo 3DS",
     "kick": true,
@@ -751,11 +848,13 @@
     "rows b claimed": true,
     "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._for_Nintendo_3DS_glitches#Flying_Wario",
     "task": 34,
-    "title": "Flying Wario"
+    "title": "Flying Wario",
+    "why not": null
    },
    {
     "cause": 13,
     "decoy": false,
+    "disputed": false,
     "gain": 13,
     "game": "Super Mario Bros.: The Lost Levels",
     "kick": false,
@@ -770,11 +869,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_Bros.:_The_Lost_Levels_glitches#Extra_World_B_levels_glitch",
     "task": 35,
-    "title": "Extra World B levels glitch"
+    "title": "Extra World B levels glitch",
+    "why not": "no gain in movement"
    },
    {
     "cause": 139,
     "decoy": true,
+    "disputed": false,
     "gain": 138,
     "game": "Super Mario World 2: Yoshi's Island",
     "kick": false,
@@ -789,11 +890,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Mario_World_2:_Yoshi%27s_Island_glitches#No_auto-scroll_in_Poochy_Ain't_Stupid",
     "task": 36,
-    "title": "No auto-scroll in Poochy Ain't Stupid"
+    "title": "No auto-scroll in Poochy Ain't Stupid",
+    "why not": null
    },
    {
     "cause": 29,
     "decoy": false,
+    "disputed": false,
     "gain": 29,
     "game": "Mario & Luigi: Paper Jam",
     "kick": false,
@@ -808,11 +911,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Paper_Jam_glitches#Peach's_Castle_skip",
     "task": 37,
-    "title": "Peach's Castle skip"
+    "title": "Peach's Castle skip",
+    "why not": "the source gives no mechanism"
    },
    {
     "cause": 138,
     "decoy": true,
+    "disputed": false,
     "gain": 136,
     "game": "Super Smash Bros. for Wii U",
     "kick": false,
@@ -827,11 +932,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._for_Wii_U_glitches#Infinite_Mega_Man_ladder",
     "task": 38,
-    "title": "Infinite Mega Man ladder"
+    "title": "Infinite Mega Man ladder",
+    "why not": null
    },
    {
     "cause": 168,
     "decoy": true,
+    "disputed": false,
     "gain": 161,
     "game": "Luigi's Mansion: Dark Moon",
     "kick": false,
@@ -846,11 +953,13 @@
     "rows b claimed": false,
     "source": "https://www.mariowiki.com/List_of_Luigi%27s_Mansion:_Dark_Moon_glitches#Falling_through_floor",
     "task": 39,
-    "title": "Falling through floor"
+    "title": "Falling through floor",
+    "why not": null
    },
    {
     "cause": 136,
     "decoy": true,
+    "disputed": false,
     "gain": 133,
     "game": "Tri Force Heroes",
     "kick": false,
@@ -865,9 +974,82 @@
     "rows b claimed": false,
     "source": "https://www.zeldaspeedruns.com/tfh/tech/dash-slide",
     "task": 40,
-    "title": "dash slide"
+    "title": "dash slide",
+    "why not": null
    }
-  ]
+  ],
+  "why not": {
+   "disputed: restates the rule, no deeper cause": 2,
+   "no gain in movement": 4,
+   "the forms cannot say it": 2,
+   "the size of the gain would be typed in": 3,
+   "the source gives no mechanism": 13
+  }
+ },
+ "labels": {
+  "agreement": 0.6643109540636042,
+  "by cause": {
+   "height into speed": {
+    "high": 0.9822054845168084,
+    "k": 12,
+    "low": 0.5718708390903011,
+    "n": 14,
+    "share": 0.8571428571428571
+   },
+   "misdirected correction": {
+    "high": 0.8371141278449004,
+    "k": 12,
+    "low": 0.3835779233144064,
+    "n": 19,
+    "share": 0.631578947368421
+   },
+   "missing limit": {
+    "high": 0.5000775816319688,
+    "k": 10,
+    "low": 0.16118472408822937,
+    "n": 32,
+    "share": 0.3125
+   },
+   "one-way limit": {
+    "high": 0.8888554371545816,
+    "k": 20,
+    "low": 0.5371512577238284,
+    "n": 27,
+    "share": 0.7407407407407407
+   },
+   "repeated bonus": {
+    "high": 0.7127223942432322,
+    "k": 30,
+    "low": 0.4320472040031123,
+    "n": 52,
+    "share": 0.5769230769230769
+   },
+   "skipped loss": {
+    "high": 0.7637563889572884,
+    "k": 33,
+    "low": 0.489558956311552,
+    "n": 52,
+    "share": 0.6346153846153846
+   },
+   "stale or coarse number": {
+    "high": 0.8362364016253636,
+    "k": 15,
+    "low": 0.4273439630364944,
+    "n": 23,
+    "share": 0.6521739130434783
+   },
+   "uncapped push": {
+    "high": 0.944457208820398,
+    "k": 56,
+    "low": 0.7684736940339959,
+    "n": 64,
+    "share": 0.875
+   }
+  },
+  "fast enough": 283,
+  "kappa": 0.5972284644194756,
+  "same label": 188,
+  "tried": 543
  },
  "names": {
   "air-strafe-quake": {

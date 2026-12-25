@@ -17,9 +17,26 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 
 \VerbatimInput[fontsize=\footnotesize]{tables/back-hop.txt}
 
+\section{All glitches of experiment 1}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The 30 drawn glitches. ``Yes'' and ``no'' are what each rater claimed about their own rules. The entry fits if the other rater accepts them. The decoys are left out. Sources: \citet{mariowiki} and \citet{zsr}; the link of each entry is in \texttt{results/generality/tasks.json}.}
+\label{tab:generality-tasks}
+\input{tables/generality-tasks}
+\end{table}
+
 \section{Changes after the freeze}
 \label{app:deviations}
-\textcolor{red}{[to be written after the runs]}
+
+\begin{itemize}
+\item \textbf{All experiments.} The time of the Git tag is known only from our own clock, because GitHub does not publish it. The public event list shows the merge of the same version at 01:57:31 UTC on 25 December 2026. The random value was published at 02:07:36 UTC.
+\item \textbf{Experiment 1, raters.} The agents that wrote rules were new ones of the same two model families as those that had screened the entries, so that they could not recognise a mixed card.
+\item \textbf{Experiment 1, cards.} The author of the cards wrote ``what is gained'' and ``how it happens'' as separate texts and did not know which would be joined. A program joined them.
+\item \textbf{Experiment 1, blinding.} Both raters read the source code of the measuring program, whose comments say that ten decoys exist. We had planned to tell them only that some cards may make no sense. This can have made them stricter, not more generous. The zero accepted decoys are therefore weaker evidence than planned.
+\item \textbf{Experiment 1, judging.} Each rater saw all verdicts of the other one, also the reasons for ``no'', after storing their own.
+\item \textbf{Experiment 3, second labels.} The sheets for the blind labeller leave out sources, links and the demonstration of each block, in addition to the fields named in the plan.
+\end{itemize}
 
 \section{How to repeat everything}
 \label{app:repeat}

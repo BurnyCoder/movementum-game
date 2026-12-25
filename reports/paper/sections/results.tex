@@ -1,3 +1,39 @@
 \section{Results}
 \label{sec:results}
-\textcolor{red}{[to be written after the runs]}
+
+\subsection{Experiment 1: most drawn glitches do not fit}
+
+\textbf{Hypothesis 1 is not supported.} Of the 30 drawn glitches, \val{generality.fits.k} fit (\val{generality.fits.percent}, 95\% interval \val{generality.fits.low.percent}--\val{generality.fits.high.percent}). At least 24 were needed (\cref{fig:generality}). With only the form \form{Kick}, \val{generality.only kicks.k} fit. None of the ten decoys did.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{generality}
+\caption{Experiment 1. Share of drawn glitches that count as fitting, with 95\% Clopper--Pearson intervals.}
+\label{fig:generality}
+\end{figure}
+
+Rater A called \val{generality.claimed by rater.a.k} of the 30 fitting, rater B \val{generality.claimed by rater.b.k}. All of B's were among A's. They gave the same answer for \val{generality.agreement on the claims.agreement.percent} of the 40 cards ($\kappa=\val{generality.agreement on the claims.kappa}$). B rejected five of A's extra claims and marked two as disputed, which by our rules counts as not fitting. Even if every claim of A had been accepted, the hypothesis would have failed.
+
+\paragraph{Were the cards fair?} An agent that knew the source texts compared them with the cards afterwards. It called \val{generality.cards.faithful} of the \val{generality.cards.checked} cards faithful to their source. In \val{generality.cards.could change a verdict} cards a difference could have changed a verdict; \val{generality.cards.of these real glitches} of them belong to real glitches, none of which fit. Counting all three as fitting would not change the result.
+
+\paragraph{What fits.} The six are: climbing by repeated jumps while stuck in a wall; being shifted to the free side of a corner; jumping without end; being pushed out backwards by a closed door; floating while an item is held; and a move that turns old speed upwards. All glitches with their verdicts are in \cref{tab:generality-tasks}.
+
+\paragraph{Why the others do not (exploratory).} After the result was known, we sorted the raters' reasons into groups (\cref{tab:generality-why}). For 13 of 24, the source says what to do and what happens, but not what the game does wrong. Rules for them would have had to invent a mechanism, which our conditions forbid. The agent that checked the cards came to a similar count: of the 30 sources, \val{generality.cards.source gives a mechanism.yes.n} give a mechanism, \val{generality.cards.source gives a mechanism.partly.n} give part of one, and \val{generality.cards.source gives a mechanism.no.n} give none. In two cases the forms themselves could not say it: they have no absolute coordinates for a place that was never set, and no rule can put a new solid block into the world.
+
+\begin{table}[h]
+\centering\small
+\caption{Why 24 of the 30 glitches did not count as fitting. Sorted by us after the result was known.}
+\label{tab:generality-why}
+\input{tables/generality-why}
+\end{table}
+
+So the experiment answers a narrower question than we had hoped. It shows that the framework does not turn typical entries of public glitch lists into working rules. It says little about how often the forms would fit if the mechanism were known. For the glitches of our catalogue we had often read source code or measurements. For a random entry of a players' list there usually are none.
+
+\subsection{Experiment 2: the named cause}
+\textcolor{red}{[running]}
+
+\subsection{Experiment 3: combining tricks}
+\textcolor{red}{[running]}
+
+\subsection{Experiment 4: searching for glitches}
+\textcolor{red}{[running]}

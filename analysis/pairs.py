@@ -3,12 +3,13 @@ Experiment 3: do tricks with different causes combine better? Rules: reports/pre
 appendix of reports/standardized-methods-review.md: shuffling the labels of the blocks (the idea of QAP tests, Krackhardt 1988,
 https://doi.org/10.1016/0378-8733(88)90004-4), and a t test on one contrast per cause after additive block effects are removed.
 """
+import json
 from itertools import combinations
 
 import numpy as np
 from scipy import stats
 
-from data import lines, percentiles, read
+from data import ROOT, lines, percentiles, read, share
 
 SCALES = {
     "gains multiply": lambda ab, a, b, o: np.log(ab * o / (a * b)),
@@ -77,6 +78,19 @@ def scored(folder, stage, suffix=""):
         a, b = key.split("|")
         rows.append({"a": a.removesuffix(suffix), "b": b.removesuffix(suffix), "S_ab": ab, "S_a": one[a], "S_b": one[b], "S_0": one["empty"], "at the limit": key in fast} | {n: float(f(ab, one[a], one[b], one["empty"])) for n, f in SCALES.items()})
     return rows
+
+
+def labels_again(folder):
+    """How often the blind second labeller chose the same cause as the author of the block, over all blocks that were fast enough."""
+    found, second = read(f"{folder}/eligible.json"), ROOT / "research" / "second-labels.json"
+    if not found or not second.exists():
+        return None
+    again = json.loads(second.read_text(encoding="utf8"))
+    both = [(b["cause"], again[b["block"]]) for b in found["blocks"] if b["eligible"]]
+    n, same = len(both), sum(x == y for x, y in both) / len(both)
+    chance = sum(sum(x == c for x, _ in both) * sum(y == c for _, y in both) for c in {x for x, _ in both}) / n**2
+    return {"tried": found["tried"], "fast enough": n, "same label": sum(x == y for x, y in both), "agreement": same, "kappa": (same - chance) / (1 - chance),
+            "by cause": {c: share(sum(x == y for x, y in both if x == c), sum(x == c for x, _ in both)) for c in sorted({x for x, _ in both})}}
 
 
 def analyse(folder="pairs", seed=1):

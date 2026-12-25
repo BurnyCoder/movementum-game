@@ -29,7 +29,7 @@ def shares(ax, rows, limit=None, note=None):
     rows = [(label, s) for label, s in rows if s["n"]]
     for y, (label, s) in enumerate(reversed(rows)):
         ax.plot([100 * s["low"], 100 * s["high"]], [y, y], color=BLUE, lw=2, alpha=0.45, solid_capstyle="round")
-        ax.plot(100 * s["share"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5)
+        ax.plot(100 * s["share"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5, clip_on=False)
         ax.text(102, y, f"{s['k']} of {s['n']}", va="center", color=INK, fontsize=8.5)
     ax.set_yticks(range(len(rows)), [label for label, _ in reversed(rows)])
     ax.set_xlim(0, 100)

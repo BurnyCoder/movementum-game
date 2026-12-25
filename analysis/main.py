@@ -29,6 +29,11 @@ def write_generality(r):
     table("generality", ["What was tried", "Glitches that fit"], [
         ["All twelve forms", percent(r["fits"])], ["Only the form `kick`", percent(r["only kicks"])], ["Decoys: a gain with the wrong cause", percent(r["decoys that fit"])],
         *[[f"Rater {x.upper()}: claimed, then accepted by the other rater", f"{r['claimed by rater'][x]['k']}, then {r['accepted by rater'][x]['k']}"] for x in "ab"]])
+    if r["why not"]:
+        table("generality-why", ["Why a glitch did not count as fitting", "Glitches"], list(r["why not"].items()))
+    says = lambda t, x: "yes" if t[f"rows {x} claimed"] else "no"
+    table("generality-tasks", ["Glitch", "Game", "Rater A", "Rater B", "Result"], [
+        [t["title"].rstrip("*"), t["game"], says(t, "a"), says(t, "b"), "**fits**" if t["rows"] else t["why not"] or "does not fit"] for t in r["tasks"] if not t["decoy"]])
     figures.generality(r)
 
 
@@ -131,6 +136,9 @@ def main():
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)
             print(f"{key}: {out[key]['same']} of {out[key]['compared']} the same")
+    if again := pairs.labels_again("pairs"):
+        out["labels"] = again
+        table("labels", ["Cause by the author", "Same label by the blind labeller"], [[f"`{c}`", percent(s)] for c, s in again["by cause"].items()])
     out["rivals"] = write_rivals(json.loads((ROOT / "research" / "rival-review.json").read_text(encoding="utf8")))
     if frame := read("generality/frame.json"):
         out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"] for e in frame["entries"]}), "removed games": len(frame["removed"])}

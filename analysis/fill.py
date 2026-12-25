@@ -36,7 +36,9 @@ def flat(x, path=""):
     if isinstance(x, dict):
         out = {}
         if {"k", "n", "share"} <= x.keys():
-            out |= {f"{path}.text": percent(x), f"{path}.percent": f"{100 * x['share']:.0f}%" if x["n"] else "–"}
+            out |= {f"{path}.text": percent(x)} | {f"{path}{end}.percent": f"{100 * x[k]:.0f}%" if x["n"] else "–" for end, k in (("", "share"), (".low", "low"), (".high", "high"))}
+        if "agreement" in x and "kappa" in x:
+            out[f"{path}.agreement.percent"] = f"{100 * x['agreement']:.0f}%"
         for k, v in x.items():
             out |= flat(v, f"{path}.{k}" if path else str(k))
         return out
@@ -48,18 +50,19 @@ def flat(x, path=""):
 
 
 def tex(s):
-    """Escapes text for LaTeX; `code` becomes typewriter."""
+    """Escapes text for LaTeX; `code` becomes typewriter and **text** bold."""
     s = re.sub(r"([%&#_$])", r"\\\1", str(s).replace("\\", r"\textbackslash{}"))
+    s = re.sub(r"\*\*([^*]*)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"`([^`]*)`", r"\\texttt{\1}", s).replace("^", r"\^{}").replace("~", r"\~{}")
     return s.replace("−", "$-$").replace("≥", r"$\geq$").replace("×", r"$\times$").replace("–", "--")
 
 
 def tex_table(head, rows):
-    """Columns with long texts share the width of the page (X); numbers stand to the right."""
+    """Columns with long texts share the width of the page (L, defined in movementum.tex); numbers stand to the right."""
     line = lambda r: " & ".join(map(tex, r)) + r" \\"
-    column = lambda i: "X" if any(len(str(r[i])) > 34 for r in rows) else "r" if rows and all(re.fullmatch(r"[−\d.,%]+", str(r[i])) for r in rows) else "l"
+    column = lambda i: "L" if any(len(str(r[i])) > 34 for r in rows) else "r" if rows and all(re.fullmatch(r"[−\d.,%]+", str(r[i])) for r in rows) else "l"
     spec = "".join(map(column, range(len(head))))
-    begin, end = ("\\begin{tabularx}{\\linewidth}{%s}" % spec, "\\end{tabularx}") if "X" in spec else ("\\begin{tabular}{%s}" % spec, "\\end{tabular}")
+    begin, end = ("\\begin{tabularx}{\\linewidth}{%s}" % spec, "\\end{tabularx}") if "L" in spec else ("\\begin{tabular}{%s}" % spec, "\\end{tabular}")
     return "\n".join([begin, r"\toprule", line(head), r"\midrule", *map(line, rows), r"\bottomrule", end]) + "\n"
 
 

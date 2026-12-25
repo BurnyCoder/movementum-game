@@ -41,11 +41,11 @@ Each block is measured without the block, complete, with the cause fixed, with e
 \textbf{Hypothesis 3.} Two tricks with different causes speed a player up more, relative to what each does alone, than two tricks with the same cause.
 
 \paragraph{Method.} From all blocks that work for an ordinary person on one long test course and carry the same cause label from a second, blind labeller, four per cause are drawn at random. All pairs are searched. The score of a run is the highest speed held for a full second. Let $S_0$ be the median score of ordinary walking, $S_a$ and $S_b$ those of the two tricks alone, and $S_{ab}$ that of both together. Whether two gains ``interact'' depends on what counts as no interaction~\citep{loftus1978,foucquier2015,vanderweele2014}. We therefore use three scales, each of which is zero if the gains combine in its way:
-\begin{align}
-\text{gains multiply:}\quad & \log\frac{S_{ab}\,S_0}{S_a\,S_b}, &
-\text{gains add:}\quad & \log\frac{S_{ab}}{S_a+S_b-S_0}, &
-\text{squares add:}\quad & \log\frac{S_{ab}}{\sqrt{S_a^2+S_b^2-S_0^2}}.
-\end{align}
+\begin{equation}
+\underbrace{\log\frac{S_{ab}\,S_0}{S_a\,S_b}}_{\text{gains multiply}},\qquad
+\underbrace{\log\frac{S_{ab}}{S_a+S_b-S_0}}_{\text{gains add}},\qquad
+\underbrace{\log\frac{S_{ab}}{\sqrt{S_a^2+S_b^2-S_0^2}}}_{\text{squares of speeds add}}.
+\end{equation}
 Denominators are at least 1\,m/s. The gap is the mean score of pairs with different causes minus that of pairs with the same cause.
 
 \paragraph{Tests.} Pairs that share a block are not independent. On each scale we use two tests: shuffling the cause labels among the blocks, as in the quadratic assignment procedure~\citep{krackhardt1988qap}, with $p=(b+1)/(m+1)$~\citep{phipson2016}; and a $t$~test on one contrast per cause after removing additive effects of the blocks. We had found by simulation that the first test alone gives up to 22\% false alarms when particular pairs of causes interact in their own way.
