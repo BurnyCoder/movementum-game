@@ -81,6 +81,39 @@ def write_public(rows, name):
     return {"compared": len(rows), "same": sum(r["same"] for r in rows), "different": [r["what"] for r in rows if not r["same"]]}
 
 
+def blocks():
+    return [b for f in sorted((ROOT / "data" / "tricks").glob("*.json")) for b in json.loads(f.read_text(encoding="utf8"))]
+
+
+# What each cause means, in the words of the preregistration.
+CAUSES = {
+    "one-way limit": "a limit that does not look at every direction of your speed", "missing limit": "nothing holds the speed in this direction or state",
+    "skipped loss": "friction or a speed penalty is avoided", "misdirected correction": "a brake or repair pushes the wrong way or overshoots",
+    "repeated bonus": "a gain can be collected again and again", "height into speed": "a fall is turned forward",
+    "uncapped push": "a blast, push-out or moving thing pushes without a limit", "stale or coarse number": "an old, rounded or rarely checked value",
+}
+
+
+def write_framework(r):
+    """How widely the forms, sliders and causes are used. Our own ideas count as one more game."""
+    table("forms", ["Form", "In plain words", "Sliders", "Blocks", "Games"], [[f["title"], f["plain"], len(f["sliders"]), f["blocks"], f["games"]] for f in r["forms"]])
+    table("causes", ["Cause", "Meaning", "Blocks", "Games"], [[f"`{c['cause']}`", CAUSES[c["cause"]], c["blocks"], c["games"]] for c in r["causes"]])
+    table("formulas", ["Form", "Formula"], [[f["title"], f["formula"]] for f in r["forms"]])
+    hop = next(b for b in blocks() if b["id"] == "back-hop")
+    (PAPER / "tables" / "back-hop.txt").write_text(json.dumps({k: hop[k] for k in ("id", "badge", "rules", "demo")}, indent=1).replace('"', ""), encoding="utf8", newline="\n")
+    figures.forms(r["forms"])
+    sliders = [s for f in r["forms"] for s in f["sliders"]]
+    return {"since version 1": r["since"], "sliders": len(sliders), "used by two or more games": sum(s["games"] > 1 for s in sliders), "used by one game": sum(s["games"] == 1 for s in sliders), "used by no named game": sum(s["games"] == 0 for s in sliders)}
+
+
+def write_rivals(r):
+    """What the reviewers said about the other explanations of experiment 2, before anything was run. Two judged blocks have lost the badge "source code" since."""
+    proven = {b["id"] for b in blocks() if b["badge"] == "source code"}
+    r = {k: x for k, x in r.items() if k in proven}
+    words = [w for x in r.values() for w in x["rivals"]]
+    return {"judged": len(words), "added": sum(bool(x.get("add")) for x in r.values()), "blocks": len(r), **{w: words.count(w) for w in ("strong", "weak", "needed")}}
+
+
 def main():
     out = {"project": read("counts.json")} if read("counts.json") else {}
     for name, result, write in (("generality", generality.analyse(), write_generality), ("cause", cause.analyse(), write_cause), ("pairs", pairs.analyse(), write_pairs), ("maps", maps.analyse(), write_maps)):
@@ -91,10 +124,18 @@ def main():
     if compared := read("validation/compare.json"):
         out["validation"] = write_validation(compared)
         print(f"validation: {out['validation']['same']} of {out['validation']['compared']} the same")
+    if first := read("validation/compare-first.json"):
+        done = [r for r in first if r["second"] is not None]
+        out["validation first"] = {"compared": len(done), "same": sum(r["same"] for r in done)}
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)
             print(f"{key}: {out[key]['same']} of {out[key]['compared']} the same")
+    out["rivals"] = write_rivals(json.loads((ROOT / "research" / "rival-review.json").read_text(encoding="utf8")))
+    if frame := read("generality/frame.json"):
+        out["frame"] = {"entries": len(frame["entries"]), "games": len({e["game"] for e in frame["entries"]}), "removed games": len(frame["removed"])}
+    if framework := read("framework.json"):
+        out["framework"] = write_framework(framework)
     if shown := read("illustrations.json"):
         figures.examples(shown["tricks"])
         figures.turn(shown["turns"])

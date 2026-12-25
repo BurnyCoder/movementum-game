@@ -12,7 +12,7 @@ from pathlib import Path
 DOIS = {
     "lederle2017strafe": "10.26503/todigra.v2i2.35", "demaine2018portal": "10.4230/LIPIcs.FUN.2018.19", "summerville2017charda": "10.24963/ijcai.2017/390", "fasterholdt2016jump": "10.26503/dl.v2016i1.771",
     "wardrip2009logics": "10.26503/dl.v2009i1.490", "isaksen2018space": "10.1109/tciaig.2017.2750181", "cook2013miner": "10.1007/978-3-642-37192-9_29", "ebner2013vgdl": "10.4230/dfu.vol6.12191.85",
-    "lewis2010bugs": "10.1145/1822348.1822363", "ecoffet2021goexplore": "10.1038/s41586-020-03157-9", "pugh2016qd": "10.3389/frobt.2016.00040", "lehman2011novelty": "10.1162/evco_a_00025",
+    "knight1986": "10.1109/tse.1986.6312924", "lewis2010bugs": "10.1145/1822348.1822363", "ecoffet2021goexplore": "10.1038/s41586-020-03157-9", "pugh2016qd": "10.3389/frobt.2016.00040", "lehman2011novelty": "10.1162/evco_a_00025",
     "muller2007pbd": "10.1016/j.jvcir.2007.01.005", "macklin2019steps": "10.1145/3309486.3340247", "krackhardt1988qap": "10.1016/0378-8733(88)90004-4", "clopper1934": "10.1093/biomet/26.4.404",
     "cohen1960": "10.1177/001316446002000104", "morris2019ademp": "10.1002/sim.8086", "sims1994": "10.1145/192161.192167", "hairer2003": "10.1017/s0962492902000144", "zeller2002dd": "10.1109/32.988498",
     "foucquier2015": "10.1002/prp2.149", "vanderweele2014": "10.1515/em-2013-0005", "berger1982": "10.1080/00401706.1982.10487790", "cameron2008": "10.1162/rest.90.3.414", "nosek2018": "10.1073/pnas.1708274114",

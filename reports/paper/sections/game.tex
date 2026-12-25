@@ -1,0 +1,22 @@
+\section{The game}
+\label{sec:game}
+
+The simulation is also a game (\cref{fig:game}). It runs in a browser on a desktop computer, draws with three.js~\citep{threejs}, and contains no code, maps, music or art of other games. Every slider of every active trick can be changed while moving.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{game}
+\caption{The game. Left: a trick opened as a card, with its sliders, the values of other games marked on them, its cause and its sources. Right: a run in the sandbox with the live dashboard: speed over time, and which rule gave or took how much of it.}
+\label{fig:game}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{First run.} A downhill course of about five minutes that adds one trick at a time. Halfway the player drags the slider of \cref{fig:turn} and feels a speed limit turn into a glitch.
+\item \textbf{Sandbox.} An open world with \val{project.pieces} kinds of pieces and a map editor. Tricks can be stacked in any order, morphed into each other and shared by a link.
+\item \textbf{Speedrun.} \val{project.courses} timed courses with splits, medals, ghosts and replay files. A record counts only after the simulation has run its inputs again.
+\item \textbf{Puzzles.} \val{project.puzzles} levels with few slots and a choice of tricks. The player has to pick two tricks that work together, find the right order, or tune one slider. Every level ships with a solution that is re-run by the automatic tests, and a search program looked for ways around it.
+\item \textbf{Practice rooms.} One room per trick, with a demonstration to race against and the one slider that turns the trick on and off.
+\item \textbf{Glitch finder.} The search of experiment~4, for the player's own mix of rules.
+\end{itemize}
+
+Aids can hold a rhythm, look in the best direction or slow down time, because many tricks need inputs that are precise to a few milliseconds. The aids work for any mix of rules: the game copies its own state, plays a moment ahead with several inputs, and shows the best. We did not measure whether the game is fun or whether it teaches anything.

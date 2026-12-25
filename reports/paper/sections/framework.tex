@@ -1,0 +1,84 @@
+\section{The framework}
+\label{sec:framework}
+
+\subsection{Forms, rules, blocks and stacks}
+
+A \emph{form} is a general rule with \emph{sliders}. A \emph{rule} is one form with values for some of its sliders. A \emph{block} is a named list of rules, such as ``back hop, Half-Life~2''. A \emph{stack} is an ordered list of blocks that act together. Every slider has a \emph{neutral} value at which it does nothing, so a rule states only what differs from that.
+
+\Cref{tab:forms} lists the \val{project.forms} forms. Three examples show how far one form reaches:
+
+\begin{itemize}
+\item \form{Pull toward a speed} computes $\text{gap}=\text{limit}-\text{measured speed}$ and changes the velocity by $\min(\text{largest},\ \text{base}+\text{share}\cdot\text{gap}+\text{drag}\cdot\text{gap}^2)$, but by no more than the gap itself unless a slider allows it. With limit 0 it is friction. Without a limit it is an engine. Measured along the pressed keys it is \cref{eq:strafe}. What is measured, what is limited and where the change points are separate sliders.
+\item \form{Hit response} removes the part of the velocity that points into a surface, multiplied by a bounce factor. One slider then gives back a share of the lost speed along the surface. At 0 this is an ordinary slide. At 1 it is the overbounce of Quake~III, where a fall becomes horizontal speed~\citep{quake3}.
+\item \form{Spring and push-out} pulls toward a target or pushes away from it. The target can be a rope's anchor, a hover height, or the nearest way out of a solid object. A share of the overlap may become speed. This expresses swinging, suspension, and vehicles that are thrown out of closing gates.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{The twelve forms. ``Blocks'' and ``Games'' count how widely each form is used; our own ideas count as one game. The formulas are in \cref{app:formulas}.}
+\label{tab:forms}
+\input{tables/forms}
+\end{table}
+
+All forms share \val{project.shared settings} settings: the event that starts the rule (a key press, a landing, a hit, or every tick), conditions, the moment within the tick, strength, delay, duration, cooldown, number of uses, and tolerance for early and late input. Amounts may be formulas over \val{project.readings} \emph{readings}, such as the current speed, a stored value, the slope under the feet, or the speed a quarter of a second ago.
+
+\paragraph{Strength.} Each block has a strength $k$. A rule that would change a number from $a$ to $b$ sets it to $a+k(b-a)$. So 0 switches a trick off, 1 is the original, and more exaggerates it.
+
+\subsection{What the core does not know}
+
+\Cref{fig:architecture} shows the parts of the program. Names of games and tricks exist only in data files. A compiler turns the rules into functions and drops the names before the simulation sees them. An automatic check searches the source code, without comments, for the names of games and tricks. So a trick that needs something new cannot get a private exception. Either a form grows by a slider that has a neutral value and makes sense for at least two unrelated tricks, or the trick is listed as not reproduced.
+
+The list of sliders grew from \val{framework.since version 1.sliders in version 1} in its first version to \val{framework.sliders} in the frozen version while the catalogue was written, and by \val{framework.since version 1.readings added.count} readings. No slider was removed. Every addition is logged with its reason and uses.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms-changelog.md}}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+  box/.style={draw=blue!45!black,fill=blue!5,rounded corners=2pt,align=center,inner sep=5pt,minimum height=9mm},
+  names/.style={box,draw=orange!70!black,fill=orange!8},
+  users/.style={box,draw=green!45!black,fill=green!6}]
+\node[names] (tricks) {tricks as data\\ rules with slider values};
+\node[names,below=5mm of tricks] (world) {bodies, world pieces, levels};
+\node[box,right=9mm of tricks] (stack) {stack\\ order, slider changes};
+\node[box,right=9mm of stack] (compile) {compiler\\ drops all names};
+\node[box,right=9mm of compile] (tick) {one tick\\ 17 moments};
+\node[box,below=8mm of tick] (forms) {twelve forms};
+\node[box,left=9mm of forms] (move) {sweeps, contacts,\\ being stuck};
+\node[users,below=8mm of move] (search) {search bot,\\ glitch finder,\\ experiments};
+\node[users,below=8mm of forms] (game) {game: replays,\\ rewind, picture};
+\draw[->] (tricks) -- (stack); \draw[->] (stack) -- (compile); \draw[->] (compile) -- (tick);
+\draw[->] (world.east) -- ++(5mm,0) |- ($(stack.south west)!0.3!(stack.west)$);
+\draw[<->] (tick) -- (forms); \draw[<->] (tick.south west) -- (move.north east);
+\draw[->] (tick.east) -- ++(4mm,0) |- (game.east);
+\draw[->] (game) -- (search);
+\end{tikzpicture}
+\caption{Architecture. Orange: data, the only place where names of games and tricks occur. Blue: the simulation. Green: what uses it.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{One tick}
+
+The order of rules within a tick is part of many tricks. Bunny hopping, for example, works because the jump is handled before friction, so a player who jumps in the tick of landing never feels the brakes~\citep{sdk2013}. A tick therefore has 17 named moments (\cref{fig:tick}). Each form has a usual moment, and a rule can choose another.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Latex,node distance=3.2mm,
+  s/.style={draw=blue!45!black,fill=blue!5,rounded corners=2pt,minimum height=6.5mm,inner xsep=4pt}]
+\node[s] (a) {input}; \node[s,right=of a] (b) {timers}; \node[s,right=of b] (c) {blast}; \node[s,right=of c] (d) {stuck}; \node[s,right=of d] (e) {ground}; \node[s,right=of e] (f) {jump}; \node[s,right=of f] (g) {state}; \node[s,right=of g] (h) {friction};
+\node[s,below=7mm of h] (i) {accelerate}; \node[s,left=of i] (j) {force}; \node[s,left=of j] (k) {before move}; \node[s,left=of k,fill=orange!12] (l) {move $\rightleftarrows$ hit}; \node[s,left=of l] (m) {after move}; \node[s,left=of m] (n) {late force};
+\node[s,below=7mm of n] (o) {landing}; \node[s,right=of o] (p) {end};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,i/j,j/k,k/l,l/m,m/n,o/p} \draw[->] (\x) -- (\y);
+\draw[->] (h) -- (i); \draw[->] (n) -- (o);
+\end{tikzpicture}
+\caption{The moments of one tick, in order. ``Move'' and ``hit'' alternate until the step is used up.}
+\label{fig:tick}
+\end{figure}
+
+\subsection{Movement, collision and being stuck}
+
+Solid pieces are convex. The body is an upright box that is swept through the world, and up to four contacts are handled per step, after the scheme of Quake~III~\citep{quake3}. A block can instead test only the end point of a step. Fast bodies then pass through thin walls, as they do in many games.
+
+Overlap with a solid is a normal state here, not an error. The simulation knows how deep the body is, the shortest way out, and for how long it has been stuck. Rules decide what follows: a gentle push, a launch, or being held while other pushes add up. The body is always an upright box, also for vehicles. This is the main reason why some vehicle glitches are only modelled (\cref{sec:limitations}).
+
+\subsection{Same input, same run}
+
+The simulation uses a fixed step of 1/120\,s unless a block sets another rate, and only operations whose results are exactly specified by the language standard; it has its own versions of functions such as the sine. The same inputs therefore give the same run, bit for bit, in Node.js, Chromium, Firefox and WebKit, which an automatic test compares on every change. A replay stores only inputs, records are checked by running them again, and all experiments here can be repeated exactly. Every computed amount is limited, and speed ends at $10^6$\,m/s. Runs that reach this limit are marked.

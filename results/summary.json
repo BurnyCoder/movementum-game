@@ -1,4 +1,39 @@
 {
+ "frame": {
+  "entries": 1457,
+  "games": 60,
+  "removed games": 35
+ },
+ "framework": {
+  "since version 1": {
+   "events added": [],
+   "readings added": [
+    "ledge",
+    "keys to facing"
+   ],
+   "shared settings added": [],
+   "sliders added": [
+    "pull.wholeShrinks",
+    "pull.eachAxis",
+    "blast.aimedFrom",
+    "blast.walls",
+    "blast.reachTo",
+    "spring.rounds",
+    "hit.edgeDrop",
+    "hit.uphill",
+    "action.again",
+    "action.beside",
+    "clock.gridWay",
+    "place.through"
+   ],
+   "sliders gone": [],
+   "sliders in version 1": 145
+  },
+  "sliders": 157,
+  "used by no named game": 16,
+  "used by one game": 24,
+  "used by two or more games": 117
+ },
  "project": {
   "blocks": 725,
   "causes": 8,
@@ -24,7 +59,10 @@
   "typed in": 2,
   "vocabulary": 1,
   "with a cause": 543,
-  "with rivals": 532
+  "with a control": 715,
+  "with a demo": 715,
+  "with rivals": 532,
+  "with sources": 651
  },
  "public": {
   "compared": 16,
@@ -43,6 +81,14 @@
    "100 red lines on one spot, speed after one frame"
   ],
   "same": 8
+ },
+ "rivals": {
+  "added": 158,
+  "blocks": 250,
+  "judged": 499,
+  "needed": 13,
+  "strong": 129,
+  "weak": 357
  },
  "validation": {
   "compared": 29,
@@ -268,5 +314,9 @@
   "without a second version": [
    "line-rider-fling"
   ]
+ },
+ "validation first": {
+  "compared": 29,
+  "same": 12
  }
 }

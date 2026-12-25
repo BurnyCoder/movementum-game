@@ -50,13 +50,17 @@ def flat(x, path=""):
 def tex(s):
     """Escapes text for LaTeX; `code` becomes typewriter."""
     s = re.sub(r"([%&#_$])", r"\\\1", str(s).replace("\\", r"\textbackslash{}"))
-    s = re.sub(r"`([^`]*)`", r"\\texttt{\1}", s)
+    s = re.sub(r"`([^`]*)`", r"\\texttt{\1}", s).replace("^", r"\^{}").replace("~", r"\~{}")
     return s.replace("−", "$-$").replace("≥", r"$\geq$").replace("×", r"$\times$").replace("–", "--")
 
 
 def tex_table(head, rows):
+    """Columns with long texts share the width of the page (X); numbers stand to the right."""
     line = lambda r: " & ".join(map(tex, r)) + r" \\"
-    return "\n".join([r"\begin{tabular}{l" + "l" * (len(head) - 1) + "}", r"\toprule", line(head), r"\midrule", *map(line, rows), r"\bottomrule", r"\end{tabular}"]) + "\n"
+    column = lambda i: "X" if any(len(str(r[i])) > 34 for r in rows) else "r" if rows and all(re.fullmatch(r"[−\d.,%]+", str(r[i])) for r in rows) else "l"
+    spec = "".join(map(column, range(len(head))))
+    begin, end = ("\\begin{tabularx}{\\linewidth}{%s}" % spec, "\\end{tabularx}") if "X" in spec else ("\\begin{tabular}{%s}" % spec, "\\end{tabular}")
+    return "\n".join([begin, r"\toprule", line(head), r"\midrule", *map(line, rows), r"\bottomrule", end]) + "\n"
 
 
 def fill(summary):

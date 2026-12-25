@@ -1,0 +1,43 @@
+\section{Formulas of the forms}
+\label{app:formulas}
+
+\Cref{tab:formulas} gives the main formula of each form as it stands in the program. The complete list of sliders with units and neutral values is generated from the code.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms.md}} $v$ is a velocity.
+
+\begin{table}[h]
+\centering\small
+\caption{Main formulas.}
+\label{tab:formulas}
+\input{tables/formulas}
+\end{table}
+
+\section{Example: one trick as data}
+\label{app:example}
+
+This is the back hop of Half-Life~2 as it is stored, without its texts for players and without quotation marks. The first rule is the trick. The second is the top speed of the game. ``u'' is a length unit of the game, 0.025\,m here. The last lines are the control: the same rule with its push along the player's travel, which makes it a speed cap.
+
+\VerbatimInput[fontsize=\footnotesize]{tables/back-hop.txt}
+
+\section{Changes after the freeze}
+\label{app:deviations}
+\textcolor{red}{[to be written after the runs]}
+
+\section{How to repeat everything}
+\label{app:repeat}
+
+Node.js 24, Python 3.13 with \texttt{uv}, and a LaTeX installation are needed. The searches were run on a desktop computer with 8 processor cores.
+
+{\small\begin{verbatim}
+git clone https://github.com/BurnyCoder/movementum-game.git
+cd movementum-game && npm ci
+npm run check                      # style, names, all tests, build
+git checkout forms-frozen          # the version of the experiments
+npm run experiment -- cause        # experiment 2
+npm run experiment -- eligible     # experiment 3, first step
+npm run experiment -- pairs        # experiment 3, all pairs
+npm run experiment -- map          # experiment 4
+git checkout main
+npm run analysis                   # all numbers, tables and figures
+npm run paper                      # this paper
+\end{verbatim}}
+
+The runs are deterministic: the same version gives the same files. Experiment~1 depends on AI raters and cannot be repeated exactly. Its cards, rules, attempts and judgements are stored in the repository.

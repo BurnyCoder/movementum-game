@@ -1,0 +1,22 @@
+\section{Background: why a limit can fail to limit}
+\label{sec:background}
+
+A game computes motion in short steps called \emph{ticks}. In each tick it changes the velocity by some rules and then moves the body. This section shows with the best known example how an ordinary rule can produce unlimited speed.
+
+\paragraph{In plain words.} Quake compares its speed limit in the air with your speed \emph{in the direction of the pressed keys}, not with your whole speed. If you press almost sideways to your motion, the game sees little speed in that direction and adds some more. Each addition makes the whole speed a little larger.
+
+\paragraph{Precisely.} Let $\mathbf v$ be the horizontal velocity and $\hat{\mathbf a}$ the unit vector of the wished direction. An air tick of length $\tau$ sets
+\begin{equation}
+\mathbf v \leftarrow \mathbf v + \mu\,\hat{\mathbf a},\qquad
+\mu = \max\bigl(0,\ \min(\tau M A,\ L-\mathbf v\cdot\hat{\mathbf a})\bigr),
+\label{eq:strafe}
+\end{equation}
+where $L$ is the limit, $M$ the wished speed and $A$ an acceleration setting~\citep{quake,chong}. The limit applies to the projection $\mathbf v\cdot\hat{\mathbf a}$ and not to $\lVert\mathbf v\rVert$. When $L$ is smaller than $\tau MA$, the best angle between $\mathbf v$ and $\hat{\mathbf a}$ is $90^\circ$, and
+\begin{equation}
+\lVert\mathbf v'\rVert=\sqrt{\lVert\mathbf v\rVert^2+L^2}.
+\end{equation}
+The square of the speed grows by the same amount in every tick, so the speed grows like the square root of time and has no upper end~\citep{chong}.
+
+Three things in this example recur in other games. First, the rule is a sensible speed limit. Secondly, the gain comes from what the limit \emph{measures}, not from a mistake in arithmetic. Thirdly, it can be removed by changing one value: measure the whole speed, and the same keys gain nothing. We call the changed value the \emph{cause} of the trick, and the changed setting its \emph{fix}.
+
+Other causes are numerical. Explicit integration can add energy to a system at every step~\citep{hairer2003}. If a position is corrected and the velocity is then computed from the change of position, the correction becomes speed~\citep{muller2007pbd}. Penetration recovery that is too strong throws bodies out of each other~\citep{solver2d}. A result can depend on the frame rate if a rule is applied per tick and not per second~\citep{fiedler}. Programs that search in simulated worlds have exploited such errors without being told to~\citep{lehman2018creativity,baker2019hide}.

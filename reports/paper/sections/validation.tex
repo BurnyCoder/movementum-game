@@ -1,0 +1,26 @@
+\section{Comparison with other implementations}
+\label{sec:validation}
+
+Before the experiments we compared the simulation with programs that do not contain our rules.
+
+\paragraph{Separately written versions.} For \val{validation.rows.count} blocks with the badge ``source code'', AI agents that had not seen our rules wrote a small test-only version of the original rule from the published source. Both programs got the same start and the same inputs. The tolerance was set in advance: 1\% of the final speed, or of the largest height for tricks that gain height.
+
+In the first comparison, \val{validation first.same} of \val{validation first.compared} agreed. We then looked for the reason of each difference in the published sources and corrected our rules, the task description, or the separate version, whichever was wrong. After that, \val{validation.same} of \val{validation.compared} agree (\cref{fig:validation}). For one block no separate version could be written. The differences that remain are the bouncing of a grenade in Quake~III (4.5\%), a car driving straight in Trackmania (4.4\%; the source does not contain the weight of the car), a side hop in Ocarina of Time (1.8\%), a flip in Rocket League (1.4\%; our car has no separate wheels), a sidestep in Mirror's Edge (1.2\%), and a boost from a train in Half-Life. In the last case the published code gives no push at all unless something holds the player, so our block now carries the badge ``model''.
+
+\paragraph{Public packages.} Gliding with wings in Minecraft was compared with prismarine-physics\footnote{\url{https://github.com/PrismarineJS/prismarine-physics}} and stacked lines in Line Rider with lr-core\footnote{\url{https://github.com/conundrumer/lr-core}}, which are maintained by other people. At first \val{public first.same} of \val{public first.compared} runs agreed within 1\%, after corrections \val{public.same} of \val{public.compared} (\cref{tab:public}).
+
+\paragraph{How to read this.} Agreement after a correction is weaker evidence than agreement at the first try. An AI-written second version can also repeat our misreading of the same source; programs written separately by people fail together more often than chance would suggest, too~\citep{knight1986}. The comparison did find real errors, among them a fuse that burned one tick too long and rules of zones that began one tick late.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{validation}
+\caption{Difference between our rules and a separately written version of the original rule, after corrections. The dashed line is the tolerance of 1\%.}
+\label{fig:validation}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Comparison with public packages after corrections.}
+\label{tab:public}
+\input{tables/public}
+\end{table}

@@ -1,0 +1,63 @@
+\section{Design of the experiments}
+\label{sec:design}
+
+The questions, measures, tests and failure rules below were written into a preregistration\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/reports/preregistration.md}} and published before any of the four experiments was run, following the usual reasons for doing so~\citep{nosek2018}. It also lists what we already knew, including trial runs of the programs. Changes made after the freeze are in \cref{app:deviations}.
+
+\paragraph{Freeze and random draws.} The forms, rules, levels and experiment programs were frozen with a public Git tag. The experiments ran on that version. All random draws use the first value of a public randomness beacon~\citep{drand} from at least ten minutes after the tag, so nobody could steer them. A draw sorts a list by the SHA-256 value of the beacon value and the name of the entry.
+
+\paragraph{The bot.} Several experiments need to know how fast a set of rules \emph{can} be moved with. A search program plays them. It holds keys, turns the view, repeats rhythms, and improves its best run by random changes. We always let it search again from scratch after a rule was changed. A gain is therefore not declared gone only because the old inputs no longer fit.
+
+\subsection{Experiment 1: do the forms fit tricks they were not made for?}
+
+\textbf{Hypothesis 1.} At least 80\% of glitches drawn from public lists can be written as rules of the frozen forms.
+
+\paragraph{Sample.} The sampling frame joins the glitch pages of the Super Mario Wiki~\citep{mariowiki} and of ZeldaSpeedruns~\citep{zsr}. Every game mentioned anywhere in our research notes was removed, \val{frame.removed games} games in all. After that no page of a third list, the wiki of SourceRuns~\citep{sourceruns}, was left. The frame has \val{frame.entries} entries from \val{frame.games} games. We had seen their titles, not their texts. Two raters read the entries in random order and said whether the text describes a gain in speed, distance or height, or a way into a closed place. The first 30 with a yes from at least one rater are the sample, with at most two per game.
+
+\paragraph{Raters.} The two raters are AI agents of different model families, because models of one family make the same mistakes more often~\citep{kim2025correlated}. Neither wrote any form or rule. A third agent, who did not know the forms, rewrote each entry as a neutral card without names. For each card a rater wrote rules, with at most five attempts, all stored.
+
+\paragraph{An entry fits} if (1) there is no new code and no new slider; (2) every event, condition and direction in the rules is named on the card or is part of ordinary movement; (3) the size of the gain is not simply typed in; (4) the run shows the described gain; and (5) the gain is gone, with less than 10\% left, when the described cause is removed. A program measures conditions 1, 4 and 5. The \emph{other} rater judges conditions 2 and 3. An entry counts if this holds for the rules of at least one rater.
+
+\paragraph{Controls.} As a baseline, the raters may use only the form \form{Kick}. Ten further cards are decoys: they combine the gain of one entry with the explanation of another. The raters know only that some cards may make no sense.
+
+\paragraph{Failure rule.} The hypothesis fails if fewer than 24 of 30 entries fit. We report a 95\% Clopper--Pearson interval~\citep{clopper1934} and Cohen's $\kappa$ for the agreement of the raters~\citep{cohen1960}.
+
+\subsection{Experiment 2: is the named cause the real cause?}
+
+\textbf{Hypothesis 2.} For at least 80\% of the tested blocks, the named cause is needed for the gain and no rival explanation is.
+
+\paragraph{Method.} This is an ablation: an intervention that removes one part and measures what is left, related to delta debugging~\citep{zeller2002dd}. For each block with the badge ``source code'', the author had named the cause as one setting with its ordinary value, and two rival explanations in the same way, without running them. Reviewers who had not written the rules then judged each rival as strong, weak or \emph{needed} (the trick cannot happen without it) and could add a third one, again without running anything.
+
+Each block is measured without the block, complete, with the cause fixed, with each rival fixed, with all rivals fixed together, and with one random other slider set to neutral. In each condition the scripted demonstration and the bot (1,000 runs, 5 seeds) both play, and the better result counts. With $V$ for this result,
+\begin{equation}
+\text{remaining gain}=\frac{V_\text{fixed}-V_\text{without}}{V_\text{full}-V_\text{without}}.
+\end{equation}
+
+\paragraph{A block passes} if less than 10\% of the gain remains with the cause fixed, and at least 50\% remains with every rival fixed. Needed rivals do not count. Blocks without a strong or added rival are not tested. Neither are blocks whose gain is small (under 1\,m/s, under 0.5\,m, or under 10\%) or differs between seeds too much.
+
+\paragraph{Failure rule.} The hypothesis fails if more than 20\% of the tested blocks fail. We announced in advance that one group is the real test: blocks whose fix changes \emph{how} a push works, such as its direction or what it measures. Setting a push to zero shows only that the push is needed.
+
+\subsection{Experiment 3: do different causes combine better?}
+
+\textbf{Hypothesis 3.} Two tricks with different causes speed a player up more, relative to what each does alone, than two tricks with the same cause.
+
+\paragraph{Method.} From all blocks that work for an ordinary person on one long test course and carry the same cause label from a second, blind labeller, four per cause are drawn at random. All pairs are searched. The score of a run is the highest speed held for a full second. Let $S_0$ be the median score of ordinary walking, $S_a$ and $S_b$ those of the two tricks alone, and $S_{ab}$ that of both together. Whether two gains ``interact'' depends on what counts as no interaction~\citep{loftus1978,foucquier2015,vanderweele2014}. We therefore use three scales, each of which is zero if the gains combine in its way:
+\begin{align}
+\text{gains multiply:}\quad & \log\frac{S_{ab}\,S_0}{S_a\,S_b}, &
+\text{gains add:}\quad & \log\frac{S_{ab}}{S_a+S_b-S_0}, &
+\text{squares add:}\quad & \log\frac{S_{ab}}{\sqrt{S_a^2+S_b^2-S_0^2}}.
+\end{align}
+Denominators are at least 1\,m/s. The gap is the mean score of pairs with different causes minus that of pairs with the same cause.
+
+\paragraph{Tests.} Pairs that share a block are not independent. On each scale we use two tests: shuffling the cause labels among the blocks, as in the quadratic assignment procedure~\citep{krackhardt1988qap}, with $p=(b+1)/(m+1)$~\citep{phipson2016}; and a $t$~test on one contrast per cause after removing additive effects of the blocks. We had found by simulation that the first test alone gives up to 22\% false alarms when particular pairs of causes interact in their own way.
+
+\paragraph{Failure rule.} Supported if the gap is positive and all six tests give $p<0.05$, which is an intersection--union test~\citep{berger1982}. Not supported if no test does. Anything else is inconclusive.
+
+\paragraph{Controls.} Each trick is also combined with itself at double strength, because a trick with diminishing returns scores below zero with itself although nothing interacts. Blocks at strength 0 paired with real blocks show whether the search itself favours pairs. Random inputs replace the bot. On 40 random pairs we vary the tick rate, the strength and the search budget.
+
+\subsection{Experiment 4: does a map-based search find more?}
+
+\textbf{Hypothesis 4.} With the same number of runs, MAP-Elites reaches a higher QD-score than random search and than hill climbing.
+
+\paragraph{Method.} Each search gets three random blocks and may change their sliders, within the range seen in real rules, together with the player's inputs. MAP-Elites~\citep{mouret2015} keeps the best solution in each cell of a $12\times12$ map: the share of time in the air, and how much the path turns. Hill climbing improves a single best solution. Random search draws every solution anew. All solutions that any method tries are entered into the same kind of map. The QD-score is the sum over the filled cells of the logarithm of the score of a run~\citep{pugh2016qd}. Solutions that reach the safety limit, or whose score changes by more than 20\% at half or double the tick rate, are not entered. The budget is 20,000 runs per method, with 20 seeds.
+
+\paragraph{Failure rule.} The hypothesis fails unless the 95\% bootstrap intervals of both differences lie above zero.

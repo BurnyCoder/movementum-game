@@ -1,0 +1,52 @@
+% The paper. Build: npm run paper (tools/paper.mjs). Numbers come from numbers.tex and tables/, both written by "npm run analysis".
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,tabularx,longtable,fancyvrb,enumitem,xcolor,tikz,caption}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\graphicspath{{../../results/figures/}{figures/}}
+\input{numbers}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textcolor{red}{[no value: #1]}\fi}
+\newcommand{\form}[1]{\textsf{#1}}
+\newcommand{\cause}[1]{\textit{#1}}
+\newcommand{\site}{https://burnycoder.github.io/movementum-game/}
+\newcommand{\repo}{https://github.com/BurnyCoder/movementum-game}
+
+\title{\textbf{Movementum: Speed Glitches from Many Games as Parameter Values of Twelve General Movement Rules}}
+\author{Libor ``Burny'' Burian\\[2pt] Hypercurious Lab\\[2pt] \href{mailto:burian.lib@gmail.com}{\texttt{burian.lib@gmail.com}}}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/related}
+\input{sections/framework}
+\input{sections/catalogue}
+\input{sections/validation}
+\input{sections/design}
+\input{sections/results}
+\input{sections/game}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\section*{AI statement}
+\addcontentsline{toc}{section}{AI statement}
+Claude Code, an AI coding agent made by Anthropic, wrote the code base and this paper, ran the experiments, and acted as raters and reviewers where the text says so. A human provided the exact specification that it executed. Human cleanup and rewriting are in progress.
+
+\end{document}

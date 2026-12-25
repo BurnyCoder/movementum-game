@@ -137,9 +137,12 @@ def validation(rows):
     done = sorted((r for r in rows if r["second"] is not None), key=lambda r: -r["off"])
     fig, ax = plt.subplots(figsize=(6.6, 0.4 + 0.19 * len(done)))
     for y, r in enumerate(done):
-        ax.plot(max(1e-4, 100 * r["off"]), y, "o", color=BLUE if r["same"] else ORANGE, ms=6, mec="white", mew=1)
+        ax.plot(min(100, max(1e-4, 100 * r["off"])), y, "o", color=BLUE if r["same"] else ORANGE, ms=6, mec="white", mew=1)
+        if r["off"] > 1:  # the separate version gives 0, so there is no percentage
+            ax.text(60, y, f"{r['ours']:.0f} m/s against {r['second']:.0f}", ha="right", va="center", fontsize=7, color=SOFT)
     ax.axvline(1, color=INK, lw=1, ls=(0, (4, 3)))
     ax.set_xscale("log")
+    ax.set_xticks([1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100], ["0.0001 or less", "0.001", "0.01", "0.1", "1", "10", "100"], fontsize=7.5)
     ax.set_yticks(range(len(done)), [r["id"] for r in done], fontsize=7)
     ax.set_xlabel("Difference between our rows and the separate version, % (dashed: the allowed 1%)")
     save(fig, "validation")
@@ -181,3 +184,18 @@ def turn(rows):
     ax.set_ylabel("horizontal speed, u/s")
     ax.set_xlabel("direction in which speed above the limit is pushed, measured from your travel")
     save(fig, "turn")
+
+
+def forms(rows):
+    """In how many blocks and in how many games each form is used."""
+    rows = sorted(rows, key=lambda f: f["blocks"])
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.8), layout="constrained", sharey=True)
+    for ax, key, title in zip(axes, ("blocks", "games"), ("Blocks that use the form", "Games among them")):
+        ax.barh(range(len(rows)), [f[key] for f in rows], color=BLUE, height=0.62)
+        for y, f in enumerate(rows):
+            ax.text(f[key], y, f" {f[key]}", va="center", fontsize=8.5, color=INK)
+        ax.set_title(title)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlim(0, max(f[key] for f in rows) * 1.12)
+    axes[0].set_yticks(range(len(rows)), [f["title"] for f in rows])
+    save(fig, "forms")

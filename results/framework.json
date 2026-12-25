@@ -1,0 +1,983 @@
+{
+ "forms": [
+  {
+   "form": "pull",
+   "title": "Pull toward a speed",
+   "plain": "Speed limit, friction and engine in one. A limit of 0 is friction; no limit is an engine.",
+   "formula": "gap = limit - measured speed; change = min(largest, base + share x gap + drag x gap^2), at most reach x gap",
+   "blocks": 331,
+   "games": 96,
+   "sliders": [
+    {
+     "slider": "measure",
+     "blocks": 331,
+     "games": 96
+    },
+    {
+     "slider": "limit",
+     "blocks": 289,
+     "games": 84
+    },
+    {
+     "slider": "push",
+     "blocks": 145,
+     "games": 64
+    },
+    {
+     "slider": "baseBelow",
+     "blocks": 255,
+     "games": 85
+    },
+    {
+     "slider": "baseAbove",
+     "blocks": 106,
+     "games": 41
+    },
+    {
+     "slider": "shareBelow",
+     "blocks": 25,
+     "games": 13
+    },
+    {
+     "slider": "shareAbove",
+     "blocks": 117,
+     "games": 44
+    },
+    {
+     "slider": "drag",
+     "blocks": 13,
+     "games": 4
+    },
+    {
+     "slider": "lowest",
+     "blocks": 50,
+     "games": 19
+    },
+    {
+     "slider": "largest",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "reach",
+     "blocks": 4,
+     "games": 2
+    },
+    {
+     "slider": "sideways",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "relativeTo",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "relativeScale",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "verticalCounts",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "verticalChanges",
+     "blocks": 175,
+     "games": 54
+    },
+    {
+     "slider": "test",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "stopBelow",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "wholeShrinks",
+     "blocks": 5,
+     "games": 3
+    },
+    {
+     "slider": "eachAxis",
+     "blocks": 5,
+     "games": 3
+    }
+   ]
+  },
+  {
+   "form": "kick",
+   "title": "Kick",
+   "plain": "A change at one moment: keep part of the old speed, add some, hold it between a floor and a ceiling.",
+   "formula": "for each direction: new = clamp(keep x old + add, floor, ceiling)",
+   "blocks": 342,
+   "games": 99,
+   "sliders": [
+    {
+     "slider": "parts",
+     "blocks": 106,
+     "games": 46
+    },
+    {
+     "slider": "axis",
+     "blocks": 214,
+     "games": 84
+    },
+    {
+     "slider": "keep",
+     "blocks": 174,
+     "games": 68
+    },
+    {
+     "slider": "add",
+     "blocks": 218,
+     "games": 78
+    },
+    {
+     "slider": "floor",
+     "blocks": 26,
+     "games": 19
+    },
+    {
+     "slider": "ceiling",
+     "blocks": 30,
+     "games": 19
+    },
+    {
+     "slider": "largest",
+     "blocks": 2,
+     "games": 2
+    },
+    {
+     "slider": "total",
+     "blocks": 7,
+     "games": 6
+    },
+    {
+     "slider": "other",
+     "blocks": 0,
+     "games": 0
+    }
+   ]
+  },
+  {
+   "form": "turn",
+   "title": "Turn",
+   "plain": "Steer without paying speed.",
+   "formula": "goal = blend of your motion and the new direction; move toward it by at most the largest change",
+   "blocks": 37,
+   "games": 16,
+   "sliders": [
+    {
+     "slider": "what",
+     "blocks": 12,
+     "games": 9
+    },
+    {
+     "slider": "toward",
+     "blocks": 37,
+     "games": 16
+    },
+    {
+     "slider": "share",
+     "blocks": 16,
+     "games": 14
+    },
+    {
+     "slider": "rate",
+     "blocks": 22,
+     "games": 5
+    },
+    {
+     "slider": "push",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "goalLength",
+     "blocks": 11,
+     "games": 9
+    },
+    {
+     "slider": "largest",
+     "blocks": 3,
+     "games": 2
+    },
+    {
+     "slider": "lowestKept",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "highestKept",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "vertical",
+     "blocks": 7,
+     "games": 6
+    }
+   ]
+  },
+  {
+   "form": "memory",
+   "title": "Memory",
+   "plain": "A stored number: charge, timer, buff or leftover.",
+   "formula": "value = clamp(keep x value + add + (fill - leak - leakShare x value) x time, smallest, largest)",
+   "blocks": 262,
+   "games": 79,
+   "sliders": [
+    {
+     "slider": "name",
+     "blocks": 262,
+     "games": 79
+    },
+    {
+     "slider": "set",
+     "blocks": 167,
+     "games": 67
+    },
+    {
+     "slider": "keep",
+     "blocks": 9,
+     "games": 7
+    },
+    {
+     "slider": "add",
+     "blocks": 131,
+     "games": 40
+    },
+    {
+     "slider": "fill",
+     "blocks": 24,
+     "games": 16
+    },
+    {
+     "slider": "leak",
+     "blocks": 22,
+     "games": 14
+    },
+    {
+     "slider": "leakShare",
+     "blocks": 3,
+     "games": 2
+    },
+    {
+     "slider": "smallest",
+     "blocks": 22,
+     "games": 14
+    },
+    {
+     "slider": "largest",
+     "blocks": 59,
+     "games": 33
+    },
+    {
+     "slider": "beyond",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "grid",
+     "blocks": 0,
+     "games": 0
+    }
+   ]
+  },
+  {
+   "form": "blast",
+   "title": "Blast",
+   "plain": "An explosion or hit that pushes away from a point.",
+   "formula": "push = direction x min(largest, damage(distance) x push per point x size factor) x after",
+   "blocks": 69,
+   "games": 9,
+   "sliders": [
+    {
+     "slider": "damage",
+     "blocks": 69,
+     "games": 9
+    },
+    {
+     "slider": "falloff",
+     "blocks": 43,
+     "games": 3
+    },
+    {
+     "slider": "reach",
+     "blocks": 69,
+     "games": 9
+    },
+    {
+     "slider": "measuredTo",
+     "blocks": 69,
+     "games": 9
+    },
+    {
+     "slider": "aimedFrom",
+     "blocks": 8,
+     "games": 1
+    },
+    {
+     "slider": "walls",
+     "blocks": 5,
+     "games": 4
+    },
+    {
+     "slider": "reachTo",
+     "blocks": 34,
+     "games": 3
+    },
+    {
+     "slider": "aimOffset",
+     "blocks": 52,
+     "games": 8
+    },
+    {
+     "slider": "lift",
+     "blocks": 36,
+     "games": 3
+    },
+    {
+     "slider": "perPoint",
+     "blocks": 69,
+     "games": 9
+    },
+    {
+     "slider": "sizePower",
+     "blocks": 2,
+     "games": 1
+    },
+    {
+     "slider": "smallest",
+     "blocks": 2,
+     "games": 1
+    },
+    {
+     "slider": "largest",
+     "blocks": 43,
+     "games": 3
+    },
+    {
+     "slider": "largestUp",
+     "blocks": 5,
+     "games": 1
+    },
+    {
+     "slider": "after",
+     "blocks": 3,
+     "games": 2
+    },
+    {
+     "slider": "keep",
+     "blocks": 10,
+     "games": 2
+    }
+   ]
+  },
+  {
+   "form": "spring",
+   "title": "Spring and push-out",
+   "plain": "Pull or push toward a point, a height or a surface: ropes, hover, suspension, being squeezed out of a wall.",
+   "formula": "stretch = distance - rest; force = stiffness x stretch^power - damping x speed, or speed = share x stretch / time",
+   "blocks": 99,
+   "games": 52,
+   "sliders": [
+    {
+     "slider": "target",
+     "blocks": 99,
+     "games": 52
+    },
+    {
+     "slider": "rest",
+     "blocks": 12,
+     "games": 7
+    },
+    {
+     "slider": "acts",
+     "blocks": 4,
+     "games": 1
+    },
+    {
+     "slider": "direction",
+     "blocks": 6,
+     "games": 2
+    },
+    {
+     "slider": "result",
+     "blocks": 84,
+     "games": 49
+    },
+    {
+     "slider": "stiffness",
+     "blocks": 18,
+     "games": 6
+    },
+    {
+     "slider": "power",
+     "blocks": 10,
+     "games": 3
+    },
+    {
+     "slider": "damping",
+     "blocks": 6,
+     "games": 3
+    },
+    {
+     "slider": "factor",
+     "blocks": 7,
+     "games": 2
+    },
+    {
+     "slider": "share",
+     "blocks": 19,
+     "games": 12
+    },
+    {
+     "slider": "dead",
+     "blocks": 6,
+     "games": 4
+    },
+    {
+     "slider": "largest",
+     "blocks": 16,
+     "games": 9
+    },
+    {
+     "slider": "keep",
+     "blocks": 11,
+     "games": 6
+    },
+    {
+     "slider": "other",
+     "blocks": 6,
+     "games": 4
+    },
+    {
+     "slider": "sum",
+     "blocks": 63,
+     "games": 39
+    },
+    {
+     "slider": "rounds",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "snapTo",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "grid",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "letsGoAt",
+     "blocks": 5,
+     "games": 3
+    }
+   ]
+  },
+  {
+   "form": "carry",
+   "title": "Carried along",
+   "plain": "Take on something else's motion: conveyors, lifts, wind, push zones, a moving wall.",
+   "formula": "for each direction: change = share x min(cap, giver's speed - already x your speed)",
+   "blocks": 21,
+   "games": 11,
+   "sliders": [
+    {
+     "slider": "giver",
+     "blocks": 21,
+     "games": 11
+    },
+    {
+     "slider": "sideways",
+     "blocks": 19,
+     "games": 11
+    },
+    {
+     "slider": "up",
+     "blocks": 11,
+     "games": 7
+    },
+    {
+     "slider": "down",
+     "blocks": 3,
+     "games": 2
+    },
+    {
+     "slider": "capSideways",
+     "blocks": 4,
+     "games": 4
+    },
+    {
+     "slider": "capUp",
+     "blocks": 2,
+     "games": 2
+    },
+    {
+     "slider": "already",
+     "blocks": 4,
+     "games": 2
+    },
+    {
+     "slider": "as",
+     "blocks": 17,
+     "games": 9
+    },
+    {
+     "slider": "remembered",
+     "blocks": 3,
+     "games": 3
+    }
+   ]
+  },
+  {
+   "form": "ground",
+   "title": "Ground check",
+   "plain": "When you count as standing.",
+   "formula": "standing = floor within the probe, slope not too steep, not moving away faster than the lift-off speed",
+   "blocks": 85,
+   "games": 45,
+   "sliders": [
+    {
+     "slider": "probe",
+     "blocks": 65,
+     "games": 38
+    },
+    {
+     "slider": "steepest",
+     "blocks": 21,
+     "games": 16
+    },
+    {
+     "slider": "liftOff",
+     "blocks": 61,
+     "games": 36
+    },
+    {
+     "slider": "alongNormal",
+     "blocks": 16,
+     "games": 11
+    },
+    {
+     "slider": "contacts",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "snapDown",
+     "blocks": 51,
+     "games": 32
+    },
+    {
+     "slider": "snapUp",
+     "blocks": 4,
+     "games": 5
+    },
+    {
+     "slider": "wipeUp",
+     "blocks": 34,
+     "games": 20
+    },
+    {
+     "slider": "counts",
+     "blocks": 6,
+     "games": 5
+    }
+   ]
+  },
+  {
+   "form": "hit",
+   "title": "Hit response",
+   "plain": "What a wall, floor or ceiling does to your speed.",
+   "formula": "v = v - bounce x (part into the surface); then part of the lost speed is given back along the surface",
+   "blocks": 102,
+   "games": 49,
+   "sliders": [
+    {
+     "slider": "where",
+     "blocks": 33,
+     "games": 21
+    },
+    {
+     "slider": "bounce",
+     "blocks": 30,
+     "games": 20
+    },
+    {
+     "slider": "upward",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "lossAlong",
+     "blocks": 10,
+     "games": 4
+    },
+    {
+     "slider": "givenBack",
+     "blocks": 7,
+     "games": 6
+    },
+    {
+     "slider": "oldWay",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "readBack",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "blocked",
+     "blocks": 18,
+     "games": 8
+    },
+    {
+     "slider": "slideUses",
+     "blocks": 3,
+     "games": 3
+    },
+    {
+     "slider": "stepUp",
+     "blocks": 47,
+     "games": 29
+    },
+    {
+     "slider": "edgeDrop",
+     "blocks": 1,
+     "games": 0
+    },
+    {
+     "slider": "restStill",
+     "blocks": 2,
+     "games": 2
+    },
+    {
+     "slider": "whenStuck",
+     "blocks": 16,
+     "games": 7
+    },
+    {
+     "slider": "collide",
+     "blocks": 9,
+     "games": 7
+    },
+    {
+     "slider": "uphill",
+     "blocks": 2,
+     "games": 0
+    }
+   ]
+  },
+  {
+   "form": "action",
+   "title": "Action",
+   "plain": "What your body is doing: a slide, a dash, a shield, being held in a wall.",
+   "formula": "enter on an event; while active other rules are scaled, your shape changes and standing may be forced",
+   "blocks": 222,
+   "games": 75,
+   "sliders": [
+    {
+     "slider": "name",
+     "blocks": 222,
+     "games": 75
+    },
+    {
+     "slider": "end",
+     "blocks": 181,
+     "games": 63
+    },
+    {
+     "slider": "again",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "longest",
+     "blocks": 68,
+     "games": 44
+    },
+    {
+     "slider": "shortest",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "priority",
+     "blocks": 108,
+     "games": 50
+    },
+    {
+     "slider": "mutes",
+     "blocks": 158,
+     "games": 63
+    },
+    {
+     "slider": "standing",
+     "blocks": 17,
+     "games": 13
+    },
+    {
+     "slider": "height",
+     "blocks": 66,
+     "games": 30
+    },
+    {
+     "slider": "headStays",
+     "blocks": 41,
+     "games": 17
+    },
+    {
+     "slider": "beside",
+     "blocks": 5,
+     "games": 2
+    }
+   ]
+  },
+  {
+   "form": "clock",
+   "title": "Clock and number grid",
+   "plain": "How often the game thinks and how coarsely it stores numbers.",
+   "formula": "substeps = max(fixed, floor(travel / largest travel) + 1); stored = round(value / grid) x grid",
+   "blocks": 47,
+   "games": 22,
+   "sliders": [
+    {
+     "slider": "rate",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "substeps",
+     "blocks": 3,
+     "games": 1
+    },
+    {
+     "slider": "travel",
+     "blocks": 10,
+     "games": 4
+    },
+    {
+     "slider": "world",
+     "blocks": 7,
+     "games": 6
+    },
+    {
+     "slider": "moving",
+     "blocks": 15,
+     "games": 12
+    },
+    {
+     "slider": "gridSpeed",
+     "blocks": 4,
+     "games": 3
+    },
+    {
+     "slider": "gridWay",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "gridPlace",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "largestSpeed",
+     "blocks": 15,
+     "games": 4
+    },
+    {
+     "slider": "beyond",
+     "blocks": 2,
+     "games": 2
+    },
+    {
+     "slider": "bank",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "spend",
+     "blocks": 1,
+     "games": 1
+    },
+    {
+     "slider": "hold",
+     "blocks": 1,
+     "games": 1
+    }
+   ]
+  },
+  {
+   "form": "place",
+   "title": "Move to a place",
+   "plain": "Be somewhere else in one step: portals, respawns, being pushed through a floor.",
+   "formula": "position = target + offset, or the first free spot of a search; v = keep x v, turned with the exit",
+   "blocks": 62,
+   "games": 28,
+   "sliders": [
+    {
+     "slider": "what",
+     "blocks": 33,
+     "games": 15
+    },
+    {
+     "slider": "to",
+     "blocks": 62,
+     "games": 28
+    },
+    {
+     "slider": "direction",
+     "blocks": 7,
+     "games": 5
+    },
+    {
+     "slider": "offset",
+     "blocks": 22,
+     "games": 12
+    },
+    {
+     "slider": "search",
+     "blocks": 5,
+     "games": 2
+    },
+    {
+     "slider": "step",
+     "blocks": 5,
+     "games": 2
+    },
+    {
+     "slider": "furthest",
+     "blocks": 23,
+     "games": 13
+    },
+    {
+     "slider": "onFail",
+     "blocks": 5,
+     "games": 2
+    },
+    {
+     "slider": "keep",
+     "blocks": 12,
+     "games": 10
+    },
+    {
+     "slider": "turned",
+     "blocks": 3,
+     "games": 3
+    },
+    {
+     "slider": "smallest",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "largest",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "throughFor",
+     "blocks": 8,
+     "games": 5
+    },
+    {
+     "slider": "through",
+     "blocks": 0,
+     "games": 0
+    },
+    {
+     "slider": "give",
+     "blocks": 3,
+     "games": 1
+    }
+   ]
+  }
+ ],
+ "causes": [
+  {
+   "cause": "one-way limit",
+   "blocks": 42,
+   "games": 22,
+   "source code": 31
+  },
+  {
+   "cause": "missing limit",
+   "blocks": 58,
+   "games": 38,
+   "source code": 23
+  },
+  {
+   "cause": "skipped loss",
+   "blocks": 114,
+   "games": 56,
+   "source code": 60
+  },
+  {
+   "cause": "misdirected correction",
+   "blocks": 39,
+   "games": 17,
+   "source code": 14
+  },
+  {
+   "cause": "repeated bonus",
+   "blocks": 103,
+   "games": 54,
+   "source code": 50
+  },
+  {
+   "cause": "height into speed",
+   "blocks": 25,
+   "games": 15,
+   "source code": 10
+  },
+  {
+   "cause": "uncapped push",
+   "blocks": 104,
+   "games": 38,
+   "source code": 56
+  },
+  {
+   "cause": "stale or coarse number",
+   "blocks": 58,
+   "games": 42,
+   "source code": 21
+  }
+ ],
+ "since": {
+  "sliders in version 1": 145,
+  "sliders added": [
+   "pull.wholeShrinks",
+   "pull.eachAxis",
+   "blast.aimedFrom",
+   "blast.walls",
+   "blast.reachTo",
+   "spring.rounds",
+   "hit.edgeDrop",
+   "hit.uphill",
+   "action.again",
+   "action.beside",
+   "clock.gridWay",
+   "place.through"
+  ],
+  "sliders gone": [],
+  "shared settings added": [],
+  "readings added": [
+   "ledge",
+   "keys to facing"
+  ],
+  "events added": []
+ }
+}
