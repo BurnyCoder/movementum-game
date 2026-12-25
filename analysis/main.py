@@ -224,7 +224,7 @@ def main():
         out["source check"] = checked
         print(f"source check: {checked['findings']} differences in {checked['blocks']} blocks")
     if repairs := read("validation/simulation-repairs.json"):  # what repairing the simulation did to single tricks
-        out["simulation repairs"] = {"demonstrations": repairs["demonstrations"], "changed": len(repairs["changed"]), "by over one percent": sum(c["by over one percent"] for c in repairs["changed"].values()), **{r: repairs[r] for r in ("second round", "third round", "fourth round")}, "out of range": sum(not c["still in the expected range"] for c in repairs["changed"].values())}
+        out["simulation repairs"] = {"demonstrations": repairs["demonstrations"], "changed": len(repairs["changed"]), "by over one percent": sum(c["by over one percent"] for c in repairs["changed"].values()), **{r: repairs[r] for r in ("second round", "third round", "fourth round", "fifth round", "sixth round") if r in repairs}, "out of range": sum(not c["still in the expected range"] for c in repairs["changed"].values())}
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)

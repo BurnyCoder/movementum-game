@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DOIS = {
-    "lederle2017strafe": "10.26503/todigra.v2i2.35", "demaine2018portal": "10.4230/LIPIcs.FUN.2018.19", "summerville2017charda": "10.24963/ijcai.2017/390", "fasterholdt2016jump": "10.26503/dl.v2016i1.771",
+    "lederle2017strafe": "10.26503/todigra.v2i2.35", "demaine2018portal": "10.4230/LIPIcs.FUN.2018.19", "summerville2017charda": "10.24963/ijcai.2017/390", "summerville2017jumping": "10.1145/3102071.3102104", "fasterholdt2016jump": "10.26503/dl.v2016i1.771",
     "wardrip2009logics": "10.26503/dl.v2009i1.490", "isaksen2018space": "10.1109/tciaig.2017.2750181", "cook2013miner": "10.1007/978-3-642-37192-9_29", "ebner2013vgdl": "10.4230/dfu.vol6.12191.85", "schaul2013vgdl": "10.1109/CIG.2013.6633610", "bainbridge2007glitches": "10.1177/0894439306289510",
     "forward2024mario": "10.1145/3643658.3643917", "pichlmair2020feel": "10.1109/TG.2021.3072241", "lehman2018creativity": "10.1162/artl_a_00319", "gordillo2021": "10.1109/CoG52621.2021.9619048",
     "lu2022goexplore3d": "10.1109/TG.2022.3228401", "xiao2023phyfu": "10.1109/ASE56229.2023.00054", "phipson2010": "10.2202/1544-6115.1585",

@@ -93,7 +93,28 @@ The third round of repairs was attacked in the same way, again by one reader and
 
 "New" marks faults that the third round had brought in. Again no demonstration changes by more than rounding (<!-- val simulation repairs.fourth round.changed -->0<!-- /val --> of <!-- val simulation repairs.demonstrations -->715<!-- /val -->), and each repair has a test that failed before.
 
-Afterwards we ran every demonstration at five strengths from 0 to 2. Nothing hangs. But the strength slider is no promise of "more": many tricks need their exact numbers or timing, and a stronger rule can also run out of breath sooner. One trick does the opposite of what you expect: *Zigzag* makes you a little faster for the move and takes that back afterwards. The two cancel only at strength 1, so at half strength you get faster and faster (8 becomes 45 m/s). We left it, because a repair would change the trick at strength 1, and say so on its card.
+Afterwards we ran every demonstration at five strengths from 0 to 2. Nothing hangs. But the strength slider is no promise of "more": many tricks need their exact numbers or timing, and a stronger rule can also run out of breath sooner. One trick does the opposite of what you expect: *Zigzag* makes you a little faster for the move and takes that back afterwards. The two cancel only at strength 1, so at half strength you get faster and faster (8 becomes over 30 m/s). We left it, because a repair would change the trick at strength 1, and say so on its card.
+
+## A fifth look
+
+Two more reviewers attacked the fourth round of repairs, again without knowing of each other. One took time, walls and loose things, the other the strength slider. Together they reported 24 things. We repaired <!-- val simulation repairs.fifth round.faults -->22<!-- /val -->, each with a test that failed before ([bodies.test.ts](../../tests/bodies.test.ts), [strength.test.ts](../../tests/strength.test.ts)). Two we left: a kick that brakes you to a set speed brakes less with more strength (it holds k times that speed; now written in the [guide](../../docs/writing-rows.md)), and *Closing walls* gets slow to compute after it has run away.
+
+| Weight | Fault | How it showed |
+| --- | --- | --- |
+| High | A thing that you hold was thrown past your hand and back at strengths above 1, faster each time, until the program hung | *Object boost* at strength 1.5 or 2; five other tricks with held things fell apart |
+| High | New. Above strength 1 a kick that is only a floor or ceiling did less than at strength 1 if you moved the other way faster than the limit | A wall jump while falling fast |
+| Medium | New. A pause while you are inside a wall paid you the push in every paused step, and used up a push that comes only once | After ten paused steps you left the wall much faster, or never |
+| Medium | New. A neutral slider that was written out (`world: 1`) changed how long a long step lasts | 1 step became 24 |
+| Medium | Kicks went past their own ceiling above strength 1, weak kicks past their limit for the whole speed | *Drop dash* 35.1 instead of at most 32.4 m/s; *Barnacle* 14.4 instead of 11.25 m/s at strength 0.5 |
+| Medium | Kicks that set a speed for a time span, or from a stored number, swung around it above strength 1 | *Dash (Hollow Knight)* 33.9 m/s at strength 2, now 56 |
+| Medium | Actions, places and stored values that another block replaces by its own went on acting below strength 1 | A crouch jump did nothing at 0.5 |
+| Medium | Chance in the condition of a setting was drawn twice in one step, and the two could disagree | Looking ahead in a copy of the world changed the run |
+| Medium | Saved-up steps pushed a loose thing once for each step | After 24 saved steps a crate was 12 times as fast as you were when you ran into it |
+| Medium | When two loose things met, their order in the level decided who gave way | Two equal crates met head-on; one stopped, the other flew back at full speed |
+| Medium | What a push-out does to the other one ignored the strength | At strength 0.001 you stayed, and the scooter flew off |
+| Low | Eleven smaller ones: counts in fractions, clocks that hold time without being in force, causes of speed that were none, and others | See the [list](../../docs/forms-changelog.md) |
+
+"New" marks faults that the fourth round had brought in. All <!-- val simulation repairs.demonstrations -->715<!-- /val --> demonstrations keep their numbers, bit by bit.
 
 ## Texts, keys and levels
 

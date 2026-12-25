@@ -143,6 +143,19 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
   - Brought in by the third round: a clock rule that only makes a step longer (`moving`) counted its time span on the clock of the world, so every step that you had saved up became a long one.
   - Brought in by the third round: a push out of a wall moved you while your own time was paused.
   - Above strength 1 a kick that is only a ceiling cut below that ceiling.
+- Found by a fifth look, by two reviewers who worked apart from each other, one on time and walls, one on strength. All demonstrations keep their numbers at strength 1, bit by bit:
+  - A thing that you hold was thrown past your hand and back at strengths above 1, faster each time, until the program hung. A spring that has a place or a speed as its goal now reaches it at strength 1 and stays there. Loose things have the same largest speed as you, and places far outside the map no longer stop the search for solids.
+  - Brought in by the fourth round: a pause while you are inside a wall paid you the push in every paused step, and used up a push that comes only once. At a very slow clock the push came in full. A push-out with a wished speed now waits for your time, and happens in part when a part of your time passes.
+  - Brought in by the fourth round: above strength 1 a kick that is only a floor or ceiling did less than at strength 1 if you moved the other way faster than the limit.
+  - Kicks went past their own `ceiling` above strength 1. Weak kicks went past their `total`.
+  - Kicks that set a speed for a time span (`lasts`), or from a stored number that has nothing to do with your speed, swung around it above strength 1.
+  - Brought in by the fourth round: writing out a neutral `world`, `bank` or `spend` in a clock rule changed how long a long step lasts.
+  - `[random]` in the condition of a ground, hit or clock rule was drawn twice in a step, and the two could disagree.
+  - Saved-up steps pushed a loose thing once for each step, from its old speed. When two loose things met, their order in the level decided who gave way, and momentum was lost.
+  - Actions, places and stored values that another block replaces by its own went on acting at every strength below 1.
+  - A count that only conditions look at counted in fractions, so a trick that needs two key presses never started at 0.999.
+  - What a push-out does to the other one ignored the strength.
+  - Smaller ones: speeds that were put aside counted as causes of speed; a clock rule that was not in force could hold your time; what carries you in every substep added up; the push-out of a loose thing was stronger in slow motion; a delayed slow motion did not start while time was held; a run that began in water with its time held was not in the water; a number of `rounds` without a limit could stop the page.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.

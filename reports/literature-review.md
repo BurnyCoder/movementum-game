@@ -18,7 +18,7 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 ## Summary
 
 1. **The rule behind strafe jumping is known and has been derived mathematically, but outside peer review.** The best derivation we found is a community reference. We found no peer-reviewed optimal-control paper on it.
-2. **The closest scholarly precedent for "many games as parameter values" covers jumps in three 2D platformers.** We found none covering speed glitches across genres. The closest software is the shooter Xonotic, which is in the [review of software and games](state-of-the-art-review.md).
+2. **The closest scholarly precedents for "many games as parameter values" cover jumps in 2D platformers.** One describes three games in detail, the other fits one model of jumping to 48 games by experiment. We found none covering speed glitches across genres. The closest software is the shooter Xonotic, which is in the [review of software and games](state-of-the-art-review.md).
 3. **Several causes in our catalogue also appear in simulations outside games.** Evolved creatures have exploited integration error and penetration push-out, which are our Clock and Spring forms.
 4. **A published classification of 237 Mario glitches gives an independent vocabulary of causes** that we did not write, and a public list of glitches.
 5. **Three physical claims in our idea list need conditions.** Bouncing between moving walls does not always gain speed without limit. Pumping is not simply parametric resonance. Delay does not always destabilise.
@@ -55,7 +55,7 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 
 | Source | Result used here |
 |---|---|
-| [Demaine, Lockhart and Lynch, "The Computational Complexity of Portal and Other 3D Video Games"](https://arxiv.org/abs/1611.10319) ([FUN 2018](https://doi.org/10.4230/LIPIcs.FUN.2018.19)) **[read]** | Studies mechanics one at a time. Portals alone allow a pseudopolynomial algorithm. Adding long falls without a terminal velocity, which means unbounded momentum, makes the game weakly NP-hard. Cubes, buttons and doors make it PSPACE-complete. |
+| [Demaine, Lockhart and Lynch, "The Computational Complexity of Portal and Other 3D Video Games"](https://arxiv.org/abs/1611.10319) ([FUN 2018](https://doi.org/10.4230/LIPIcs.FUN.2018.19)) **[read]** | Studies mechanics one at a time. Portals alone allow a pseudopolynomial algorithm. Adding long falls without a terminal velocity, which means unbounded momentum, together with Emancipation Grills (fields that portals cannot be shot through) makes the game weakly NP-hard. Cubes, buttons and doors make it PSPACE-complete. |
 | ["The Legend of Zelda: The Complexity of Mechanics"](https://arxiv.org/abs/2203.17167) **[read]** | Classifies item and object mechanics separately into polynomial, NP-complete and PSPACE-complete. |
 | ["TrackMania is NP-complete"](https://arxiv.org/abs/1411.5765) **[read]** | Reduction from 3-SAT for an untimed, unbounded track. |
 | ["Mario Kart is Hard"](https://erikdemaine.org/papers/MarioKart_JCDCGG2015/paper.pdf) **[read]** | Time trial is NP-hard; racing against others is PSPACE-hard. |
@@ -68,7 +68,8 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 
 | Source | What it contributes |
 |---|---|
-| [Fasterholdt, Pichlmair and Holmgård, "You Say Jump, I Say How High?"](https://doi.org/10.26503/dl.v2016i1.771) **[read]** | A parameter model of jumping, covering ground movement, air control, take-off, release and assists. The authors used it to compare Super Mario Bros. 3, Super Meat Boy and Limbo. **The closest scholarly precedent we found for expressing several games as values of one shared model.** It covers intended 2D jumping, not glitches. |
+| [Fasterholdt, Pichlmair and Holmgård, "You Say Jump, I Say How High?"](https://doi.org/10.26503/dl.v2016i1.771) **[read]** | A parameter model of jumping, covering ground movement, air control, take-off, release and assists. The authors used it to compare Super Mario Bros. 3, Super Meat Boy and Limbo. **With the next entry the closest scholarly precedent we found for expressing several games as values of one shared model.** It covers intended 2D jumping, not glitches. |
+| [Summerville, Osborn, Holmgård and Zhang, "Mechanics Automatically Recognized via Interactive Observation: Jumping"](https://arxiv.org/abs/1707.03865) ([FDG 2017](https://doi.org/10.1145/3102071.3102104)) **[read]** | A changed NES emulator runs experiments on the jump of a character and fits one model of jumping to what it sees, with little help by a person. The authors did this for 52 characters in 48 games. **It covers far more games than the entry above**, but only intended jumps in 2D and one machine. |
 | [Pichlmair and Johansen, "Designing Game Feel: A Survey"](https://arxiv.org/abs/2011.09201) **[read]** | Reviews more than 200 sources and organises game feel into physicality, amplification and support. Our forms concern physicality; presentation and assists fall under the other two. |
 | [Swink, *Game Feel*](https://doi.org/10.1201/9781482267334) **[record]** | The standard book on the topic, discussed in the survey above. |
 | [Wardrip-Fruin and Mateas, "Defining Operational Logics"](https://doi.org/10.26503/dl.v2009i1.490) **[read]** | Argues that games rest on a small set of logics, such as collision, that are more general than any one mechanic. **The closest conceptual precedent for our general forms.** |
@@ -97,7 +98,7 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 **Three points for our design (Inference).**
 
 - The Mario paper offers *cause names we did not choose*. Mapping our eight causes to them would show whether our grouping is only our own habit.
-- Its source list, like ours, is a community wiki. The authors name incomplete and inaccurate lists as a threat to validity, and they inferred causes from behaviour, not from source code. They coded independently and then agreed by discussion. We found no inter-rater statistic in the paper.
+- Its source list, like ours, is a community wiki. The authors name incomplete and inaccurate lists as a threat to validity, and they inferred causes from behaviour, not from source code. Two authors coded different games, a third merged their lists, and all agreed by discussion. No glitch was coded twice, so there is no inter-rater statistic.
 - Results from our search bot should say whether a person could do the trick, because a bot can press keys at a precision no player has.
 
 ## 5. Automated discovery of exploits
@@ -128,7 +129,7 @@ Statements marked **Inference** are ours. Everything else is what the cited sour
 | [Wuji](https://doi.org/10.1109/ase.2019.00077) **[abstract]**; [Reveal-More](https://doi.org/10.1109/cig.2019.8848091) **[abstract]**; [deep RL for game testing](https://arxiv.org/abs/2103.15819) **[abstract]**; [Bayesian-optimisation search](https://arxiv.org/abs/2508.13121) **[abstract]**; [BiFuzz](https://arxiv.org/abs/2508.02144) **[abstract]**; [survey of game testing](https://arxiv.org/abs/2103.06431) **[abstract]** | Automated testing of games. Reveal-More starts from human play data and amplifies it. |
 | [PhyFu, fuzzing physics engines](https://arxiv.org/abs/2307.10818) **[read]**; [PhysiXFails](https://arxiv.org/abs/2507.22099) **[read]** | Finding and classifying physics errors. The second sorts failures into 17 categories. |
 
-**Consequences (Inference).** Our finder should save and restore states, start from human runs where we have them, and be compared with random search under the same budget, because random search can be a strong baseline. We found no paper that applies quality diversity to discovering *speed glitches in a parameterised space of movement rules*.
+**Consequences (Inference).** Our finder should save and restore states, start from human runs where we have them, and be compared with random search under the same budget, because random search can be a strong baseline. The closest is [Balla and others](https://martinballa.github.io/files/AI-Games-20_paper_5.pdf), who search the parameters of a small game about swinging through a cave with MAP-Elites and judge each version by a playing agent. We found no paper that applies quality diversity to discovering *speed glitches in a parameterised space of movement rules*.
 
 ## 6. Numerical causes of physics glitches
 

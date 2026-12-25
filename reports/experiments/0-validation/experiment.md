@@ -104,4 +104,4 @@ The third check of the plan: the same inputs must give the same run on every mac
 - For the other blocks with the badge "source code" there is only our reading of the source, checked twice by other agents ([source check](../../reviews/2026-12-25-source-check.md)).
 - Of the first try only the numbers are stored, not the separate programs as they were then. So that count cannot be repeated.
 
-Repeat it with `npm run experiment -- compare` and `npm run experiment -- public`.
+Repeat it with `npm run experiment -- compare` and `npm run experiment -- public`. The second needs the packages it compares with: run `npm install` once in the folder [experiments/public](../../../experiments/public/).

@@ -34,7 +34,7 @@ const room = async (page, id) => { await page.evaluate(async (i) => { const m = 
 /** One part of the film: [caption, how to start, seconds to skip, seconds to show] */
 const FILM = [
   ['Surf', (p) => run(p, 'course-surf'), 4, 3], ['Rocket jumping', (p) => run(p, 'course-rocket'), 2, 3], ['Cars', (p) => run(p, 'course-car'), 5, 3],
-  ['Sticky bombs', (p) => run(p, 'course-sticky'), 2, 3], ['Squeezed out of walls', (p) => run(p, 'course-stuck'), 1, 3], ['Karts', (p) => run(p, 'course-kart'), 4, 3],
+  ['Sticky bombs', (p) => run(p, 'course-sticky'), 2, 3], ['Squeezed out of walls', (p) => run(p, 'course-stuck'), 0.5, 2.9], ['Karts', (p) => run(p, 'course-kart'), 4, 3],
 ];
 if (wanted('film')) {
   const folder = mkdtempSync(join(tmpdir(), 'film-')); let n = 0;

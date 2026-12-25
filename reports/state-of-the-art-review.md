@@ -87,7 +87,7 @@ Some browser ports and mods build on engine code of unclear origin. We neither u
 | Element | Status | Closest precedent |
 |---|---|---|
 | Changing movement values live and feeling the result | **Not new** | Platformer Toolkit |
-| Describing movement of several games as parameters of one model | **Not new for 2D jumps, nor for the walking rules of one family of shooters** | [Fasterholdt and others](https://doi.org/10.26503/dl.v2016i1.771); Xonotic |
+| Describing movement of several games as parameters of one model | **Not new for 2D jumps, nor for the walking rules of one family of shooters** | [Fasterholdt and others](https://doi.org/10.26503/dl.v2016i1.771); [Summerville and others](https://doi.org/10.1145/3102071.3102104) (48 games, by experiment); Xonotic |
 | Composing movement from general pieces | **Not new** | Unreal Mover; [operational logics](https://doi.org/10.26503/dl.v2009i1.490) |
 | Several real rulesets in one game | **Not new** | Momentum Mod, Xonotic |
 | Surf and bhop in the browser | **Not new** | WebStrafe |
@@ -98,7 +98,7 @@ Some browser ports and mods build on engine code of unclear origin. We neither u
 | Stacking and morphing such glitches across bodies and genres | **Not found** | – |
 | A held-out test of whether that rule set is general, with a failure threshold fixed in advance | **Not found** | – |
 | Removing the claimed cause and two rivals, for each trick, in one common simulator | **Not found** | Delta debugging does this for software faults (methods review, section 4) |
-| Quality-diversity search over *movement rules* to find new glitches | **Not found** | Quality diversity is used on agents and levels |
+| Quality-diversity search over *movement rules* to find new glitches | **Not found for glitches; close for design** | [Balla and others](https://martinballa.github.io/files/AI-Games-20_paper_5.pdf) search the parameters of a cave-swinging game with MAP-Elites, to help its designers. Otherwise quality diversity is used on agents and levels |
 
 "Not found" means that our searches did not turn it up. It does not prove that we are first. The paper should use that wording.
 
