@@ -12,6 +12,7 @@ import { unpackTrack } from '../sim/replay';
 export interface Shared { v: 1; level: string | LevelData; body: string; stack: Chosen[]; /** The home-made blocks that are named anywhere in the link. Older links have them inside the stack. */ own?: Block[]; run?: string }
 
 const TOO_LARGE = 'This link is too large';
+export const TOO_LONG = 'This recording is too long';
 /** Said for every link that cannot even be unpacked. What the browser says about it is for programmers, so it only goes along as the cause. */
 export const damaged = (cause?: unknown): Error => new Error('This link was changed or cut off on the way, so copy the whole link again.', { cause });
 
@@ -117,15 +118,16 @@ export function checkShared(x: unknown): Shared {
 }
 /** Longest recording that is played, in ticks: half an hour at 120 per second. A short text could otherwise ask for years of simulation. */
 const LONGEST = 30 * 60 * 120;
+/** Would this version refuse the recording because of its length? Asked before it is given away. */
+export const tooLong = (r: Replay): boolean => unpackTrack(r.track).reduce((ticks, [n]) => ticks + n, 0) > LONGEST;
 /** A replay file can come from anybody as well. */
 export function readReplay(text: string): Replay {
   const fail = (): never => { throw new Error('This is not a replay file'); };
   let r: Replay;
   try { r = JSON.parse(text) as Replay; } catch { return fail(); }
   if (typeof r !== 'object' || r === null || typeof r.track !== 'string' || !Array.isArray(r.commands) || !Number.isFinite(r.hash)) return fail();
-  let ticks = 0;
-  for (const part of unpackTrack(r.track)) { if (!part.every(Number.isInteger) || part[0] < 0) return fail(); ticks += part[0]; }
-  if (ticks > LONGEST) throw new Error('This recording is too long');
+  for (const part of unpackTrack(r.track)) if (!part.every(Number.isInteger) || part[0] < 0) return fail();
+  if (tooLong(r)) throw new Error(TOO_LONG);
   const s = checkShared({ v: 1, level: r.level, body: r.body, stack: r.stack });
   const commands = r.commands.map((c): Command => {
     if (!Array.isArray(c) || !Number.isInteger(c[0])) return fail();

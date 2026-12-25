@@ -5,7 +5,7 @@ import './ui/style.css';
 import { Scene } from './render/scene';
 import { Sound } from './render/sound';
 import { Controls, keyName } from './game/input';
-import { beat, CHANGED, chosen, editBlock, finished, game, ghost, hint, mode, openCard, panel, play, readLink, reg, restart, say, setStack, settings, SHARED, shareLink, stored, turnWheel, warn, watch, wheel, type Mode } from './ui/store';
+import { beat, CHANGED, chosen, editBlock, finished, game, ghost, hint, mode, openCard, panel, play, playback, readLink, reg, restart, say, setStack, settings, SHARED, shareLink, stored, turnWheel, warn, watch, wheel, type Mode } from './ui/store';
 import { openLab, startOver } from './modes/lab';
 import { helped } from './game/helpers';
 import { flatLen, len } from './sim/vec';
@@ -34,8 +34,6 @@ canvas.addEventListener('click', () => { sound.wake(); if (mode.value !== 'home'
 window.addEventListener('resize', () => scene.resize());
 window.addEventListener('pointerdown', () => sound.wake());
 
-/** Is a recording or a demo playing, and not you? Its keys go on as they are, so turning time back or going to a saved place would spoil it. */
-const playback = (): boolean => game.rerun !== null || game.demo !== null;
 /** What the keys [ and ] choose from. */
 const TEMPO = [0.1, 0.25, 0.5, 1, 2, 4];
 /** Keys of the interface, listed in src/game/input.ts. In the menu and in the dialog at the end of a run they do nothing, except that R starts again. */
@@ -129,8 +127,8 @@ function frame(now: number): void {
   controls.sensitivity = settings.value.sensitivity;
   s.onTick = afterTick;
   // Hold Z to run time backwards, and let go to play on from there.
-  const idle = !controls.active && !playback() && !showing(), rewinding = controls.holds('KeyZ') && !idle && !playback(), build = building();
-  if (idle || s.paused) controls.forget();
+  const idle = finished.value !== null || (!controls.active && !playback() && !showing()), rewinding = controls.holds('KeyZ') && !idle && !playback(), build = building();
+  if (idle || s.paused || playback()) controls.forget();
   if (rewinding) s.back(seconds * 1.5);
   if (build) fly(seconds);
   const blend = idle || rewinding || build ? 1 : s.frame(seconds, read, controls);

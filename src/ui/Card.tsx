@@ -9,7 +9,7 @@ import { copyOf, emptyRule, isOwn } from '../rows/own';
 import { checkBlock, checkRule } from '../rows/schema';
 import { asPlain, family, marks, rangeOf, show, unitOf } from '../rows/sliders';
 import type { Block, RuleData } from '../rows/schema';
-import { addBlock, chosen, editBlock, familyOf, forgetBlock, game, keepBlock, level, mode, openCard, panel, reg, removeBlock, say as tell, setStack, wheel } from './store';
+import { addBlock, chosen, editBlock, familyOf, forgetBlock, game, keepBlock, level, mode, openCard, panel, recordingKeeps, reg, removeBlock, say as tell, setStack, wheel } from './store';
 import { labBlock, openLab, startOver } from '../modes/lab';
 import { putDown } from './building';
 import { useFocus } from './panel';
@@ -30,8 +30,8 @@ export function Card({ id }: { id: string }) {
   const changed = on && (mixed || Object.keys(pick.edits ?? {}).length > 0), near = useMemo(() => (changed || own ? nearest(reg.data.blocks.filter((b) => b.id !== id || !own), now) : null), [pick, own]);
   const problems = own || changed ? checkBlock({ ...now, sources: ['-'] }) : [];
   /** Structural changes of a home-made block: first work the slider changes in, then change the list of rules. */
-  const restructure = (f: (b: Block) => void): void => { const b = structuredClone(on ? reg.edited(pick) : base); f(b); keepBlock(b); if (on) editBlock(id, { edits: {} }); };
-  const save = (): void => { if (!pick) return; const name = `My ${base.name.charAt(0).toLowerCase()}${base.name.slice(1)}`.replace(/^My my /, 'My '), b = copyOf(reg, pick, name), kept = keepBlock(b); if (!setStack(chosen.value.map((c) => (c.id === id ? { id: b.id, strength: 1 } : c)))) return; openCard.value = b.id; if (kept) tell('Saved under "My blocks". You can rename it here.'); };
+  const restructure = (f: (b: Block) => void): void => { if (recordingKeeps()) return; const b = structuredClone(on ? reg.edited(pick) : base); f(b); keepBlock(b); if (on) editBlock(id, { edits: {} }); };
+  const save = (): void => { if (!pick || recordingKeeps()) return; const name = `My ${base.name.charAt(0).toLowerCase()}${base.name.slice(1)}`.replace(/^My my /, 'My '), b = copyOf(reg, pick, name), kept = keepBlock(b); if (!setStack(chosen.value.map((c) => (c.id === id ? { id: b.id, strength: 1 } : c)))) return; openCard.value = b.id; if (kept) tell('Saved under "My blocks". You can rename it here.'); };
   return (
     <aside class="side" aria-label={`Card: ${base.name}`} ref={useFocus()} tabIndex={-1}>
       <header>

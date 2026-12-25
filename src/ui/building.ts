@@ -1,6 +1,6 @@
 /** Mouse and keys while you build: the world stands still, you fly through it, pick pieces and drag them. */
 import { effect } from '@preact/signals';
-import { game, editLevel, level, mode, openCard, panel, picked, reg, say, settings } from './store';
+import { game, editLevel, level, mode, onlyWatching, openCard, panel, picked, reg, say, settings } from './store';
 import { toggle } from './panel';
 import { move, place, type Part } from '../modes/editor';
 import { forwardOf, keyBit } from '../forms/readings';
@@ -16,6 +16,7 @@ effect(() => { if (!building()) { picked.value = null; game.scene?.outline(null)
 /** N: build here, or play on from where you flew to. */
 export function toggleBuild(): void {
   if (mode.value === 'puzzle') { say('Puzzles cannot be rebuilt. Try it in the sandbox.'); return; }
+  if (onlyWatching()) return;
   if (!toggle('build')) game.controls?.lock();
 }
 

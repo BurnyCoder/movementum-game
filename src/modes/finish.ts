@@ -4,7 +4,7 @@ import type { Registry } from '../rows/registry';
 import { best, category, keep, medal, unranked, type Best, type Category, type Medals } from './records';
 import { Run } from './run';
 import type { LevelData } from '../rows/schema';
-import { readReplay, type Shared } from '../rows/share';
+import { readReplay, TOO_LONG, type Shared } from '../rows/share';
 import medals from '../../data/medals.json';
 
 /** Times made from the bot's own runs by tools/medals.ts. */
@@ -28,7 +28,7 @@ export const solution = async (level: string): Promise<Best | null> => (await fi
 /** The recording that came with a link. */
 function runIn(s: Shared, level: LevelData): Replay {
   try { return readReplay(JSON.stringify({ ...(JSON.parse(s.run!) as Replay), level: level.id, body: s.body, stack: s.stack })); }
-  catch (e) { throw new Error('The run in this link is damaged, so there is no ghost to race until you copy the whole link again.', { cause: e }); }
+  catch (e) { throw new Error((e as Error).message === TOO_LONG ? 'The run in this link is too long, so there is no ghost to race.' : 'The run in this link is damaged, so there is no ghost to race until you copy the whole link again.', { cause: e }); }
 }
 /** Play a run that came with a link once, to know where its ghost has to be. "same" is false when it no longer ends where it did for the one who made it. */
 export function ghostOf(reg: Registry, level: LevelData, s: Shared): Best & { same: boolean } {

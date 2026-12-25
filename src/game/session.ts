@@ -61,6 +61,8 @@ export class Session {
   private free: TuneData | null = null;
   /** Set when time or the stack was changed during a run. Such a run can be replayed but does not count for a record. */
   touched = false;
+  /** Set when the player changed the stack during a run, not when the level handed something out. The next attempt then keeps that stack. */
+  restacked = false;
   /** Set when a helper pressed or turned for the player (src/game/helpers.ts). Such a run does not count either. */
   helped = false;
   /** Set when time ran more slowly than real time during a run, after its first key. Such a run does not count either. */
@@ -81,7 +83,7 @@ export class Session {
     const s = this.level.spawn.speed;
     if (s) { const b = this.w.bodies[0]!; b.v = mul(forwardOf(b.yaw), s); b.drive = s; }
     this.begun = structuredClone(this.setup); this.free = null;
-    this.before = copyWorld(this.w); this.track = []; this.commands = []; this.ticks = 0; this.rewind = []; this.history = []; this.left = 0; this.touched = this.helped = this.slowed = false; this.saved = null; this.tooFar = 0; this.turn = STILL;
+    this.before = copyWorld(this.w); this.track = []; this.commands = []; this.ticks = 0; this.rewind = []; this.history = []; this.left = 0; this.restacked = this.touched = this.helped = this.slowed = false; this.saved = null; this.tooFar = 0; this.turn = STILL;
   }
   private build(): void {
     this.stack = this.reg.stack(this.setup.chosen, this.setup.body, this.setup.controls);
@@ -91,7 +93,7 @@ export class Session {
   restack(chosen: Chosen[], body = this.setup.body): void {
     const old = this.setup;
     if (!this.change(chosen, body)) return;
-    if (!onlyTuned(old, this.setup, this.free)) this.touched = true;
+    if (!onlyTuned(old, this.setup, this.free)) this.touched = this.restacked = true;
     const last = this.commands[this.commands.length - 1], entry: Command = [this.ticks, 'stack', structuredClone(chosen), body];
     // Dragging a slider changes the stack many times between two ticks; only the last one matters.
     if (last && last[0] === this.ticks && last[1] === 'stack') this.commands[this.commands.length - 1] = entry; else this.commands.push(entry);

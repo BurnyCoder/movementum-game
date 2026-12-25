@@ -171,6 +171,8 @@ describe('the keyboard', () => {
     await frames(30); expect(began()).toBe(false);
     catchMouse(null); down('Space'); up('Space'); await frames(3); catchMouse(view); await frames(5); expect(began()).toBe(false);
     await tap('KeyP'); down('Space'); up('Space'); await frames(3); await tap('KeyP'); await frames(5); expect(began()).toBe(false);
+    lab.openLab('back-hop'); catchMouse(view); lab.watchDemo(); await frames(30); await tap('Space'); expect(st.game.demo).not.toBeNull();
+    await frames(600, () => st.game.demo === null); await frames(5); expect([st.game.demo, began()]).toEqual([null, false]);
     down('Space'); up('Space'); await frames(5); expect(began()).toBe(true);
   });
   it('works where the browser cannot catch the mouse', () => {
@@ -247,6 +249,11 @@ describe('the end of a run', () => {
     await tap('Escape'); await frames(3); expect([st.finished.value, st.game.run!.ended, st.game.session!.ticks]).toEqual([null, null, 0]);
     await finish(); await tap('KeyR'); expect(st.finished.value).toBeNull();
   });
+  it('stays when a panel was open at the goal and you slide on into the void', async () => {
+    const edge: LevelData = { ...lane, id: 'edge', floor: -3, pieces: [{ at: [0, -0.5, 0], size: [10, 1, 15] }, { at: [0, 1, -7.5], size: [10, 4, 1], zone: true, tags: ['goal'] }] };
+    await enter(edge, on('base'), 'speedrun'); await tap('KeyG'); expect(st.panel.value).toBe('live'); down('KeyW');
+    await frames(600, () => st.finished.value !== null); expect(st.finished.value).not.toBeNull(); await frames(180); up('KeyW'); expect(st.finished.value).not.toBeNull(); expect(st.game.run!.ended).not.toBeNull();
+  });
   it('says nothing about the storage when the time was kept', async () => { await finish({ ...lane, id: 'lane-2' }); await drawn(); expect(ui.textContent).not.toMatch(/could not be stored/); });
 });
 
@@ -276,6 +283,26 @@ describe('running time backwards', () => {
     for (const change of ways) expect(await same(replay, 60, async () => { await change(); expect(st.message.value).toMatch(/keeps the tricks.*R/); })).toBe(true);
     st.addBlock('dash'); expect(st.chosen.value.some((c) => c.id === 'dash')).toBe(true); // over: now you can change them again
   });
+  const BUILD = /build only while you play yourself.*R/;
+  it('does not build into a recording, whichever way you try, and says so', async () => {
+    await enter(); down('KeyW'); await frames(150); up('KeyW'); const replay = st.game.session!.replay(), maps = (): string[] => [...kept.keys()].filter((k) => k.includes('map'));
+    const ways: (() => unknown)[] = [async () => { await tap('KeyN'); await frames(3); await tap('KeyN'); }, () => click(get('Build')), async () => { st.openCard.value = 'closing-walls'; await drawn(); await click(get(/^Put down/)); }];
+    for (const [i, build] of ways.entries()) { expect(await same(replay, 60, async () => { st.message.value = null; await build(); expect(st.message.value, String(i)).toMatch(BUILD); }), String(i)).toBe(true); expect(maps()).toEqual([]); st.openCard.value = null; }
+  });
+  it('leaves no own blocks behind that a recording refused', async () => {
+    await enter(undefined, on('base', 'dash', 'back-hop')); down('KeyW'); await frames(150); up('KeyW'); const replay = st.game.session!.replay(), own = (): string[] => st.reg.data.blocks.filter((b) => b.id.startsWith('my-')).map((b) => `${b.id} ${b.name}`), before = own();
+    const ways: (() => unknown)[] = [
+      async () => { st.panel.value = 'stack'; await drawn(); await click(get('Press into one block')); },
+      async () => { st.openCard.value = 'dash'; await drawn(); await click(get('Save as my own')); },
+      async () => { st.panel.value = 'catalogue'; await drawn(); await click(get('Empty forms')); await click(controls(side()).find((n) => n.attrs.class === 'entry')!); },
+    ];
+    for (const [i, make] of ways.entries()) { expect(await same(replay, 60, async () => { st.message.value = null; await make(); expect(st.message.value, String(i)).toMatch(/keeps the tricks.*R/); }), String(i)).toBe(true); expect(own(), String(i)).toEqual(before); st.openCard.value = null; st.panel.value = 'none'; }
+  });
+  it('leaves own blocks as they are while a recording runs that may still need them', async () => {
+    st.reg.add({ ...st.reg.block('dash'), id: 'my-dash', name: 'My dash', needs: undefined, demo: undefined }); await enter(undefined, on('base', 'my-dash')); down('KeyW'); await frames(150); up('KeyW'); const replay = st.game.session!.replay();
+    expect(await same(replay, 60, async () => { st.openCard.value = 'my-dash'; await drawn(); const name = get('Name of your block'); name.value = 'Other'; send(name, 'change'); await drawn(); expect(st.reg.block('my-dash').name).toBe('My dash'); st.chosen.value = on('base'); expect(st.forgetBlock('my-dash')).toBe(false); expect(st.reg.has('my-dash')).toBe(true); })).toBe(true);
+    st.openCard.value = null; await enter(); expect(st.forgetBlock('my-dash')).toBe(true);
+  });
   it('does not spoil a demo either', async () => {
     /** Where the demo leads, picture by picture, when these keys are pressed on the way. */
     const way = async (...codes: string[]): Promise<number[]> => {
@@ -284,7 +311,7 @@ describe('running time backwards', () => {
       expect(st.game.demo).not.toBeNull(); return seen;
     };
     const alone = await way(); expect(await way()).toEqual(alone);
-    for (const codes of [['KeyZ'], ['Digit2', 'Digit1']]) { expect(await way(...codes), codes.join()).toEqual(alone); expect(st.message.value).toMatch(/only while you play yourself/); }
+    for (const codes of [['KeyZ'], ['Digit2', 'Digit1'], ['KeyN']]) { expect(await way(...codes), codes.join()).toEqual(alone); expect(st.message.value).toMatch(/only while you play yourself/); }
   });
 });
 
@@ -297,6 +324,15 @@ describe('a recording', () => {
       for (const rate of [20, 25, 30, 48, 50, 60, 144]) if (!(await same(replay, rate))) wrong.push(`${n} at ${rate}`);
     }
     expect(wrong).toEqual([]);
+  });
+  it('or a fall on the way changes nothing about the tricks you start with again, but your own changes stay', async () => {
+    const gifts: LevelData = { ...lane, id: 'gifts', floor: -4, pieces: [{ at: [0, -0.5, -4], size: [10, 1, 20] }, { at: [0, 1, -4], size: [10, 4, 1], zone: true, gives: ['dash'] }, { at: [0, 1, -8], size: [10, 4, 1], zone: true, tags: ['checkpoint'] }] };
+    const ids = (): string[] => st.chosen.value.map((c) => c.id), begun = (): string[] => st.game.session!.begun.chosen.map((c) => c.id);
+    await enter(gifts); down('KeyW'); await frames(400); up('KeyW'); expect(ids()).toEqual(['base', 'dash']); const replay = st.game.session!.replay(); expect(replay.commands.some((c) => c[1] === 'load')).toBe(true);
+    await tap('KeyR'); expect([ids(), begun()]).toEqual([['base'], ['base']]); // after a fall
+    expect(await same(replay)).toBe(true); await frames(2); expect([ids(), begun()]).toEqual([['base'], ['base']]); // after a recording
+    st.watch(replay); await frames(200); expect(ids()).toEqual(['base', 'dash']); await tap('KeyR'); expect([ids(), begun()]).toEqual([['base'], ['base']]); // stopped on the way
+    down('KeyW'); await frames(200); up('KeyW'); st.addBlock('back-hop'); await frames(2); await tap('KeyR'); expect(ids()).toEqual(['base', 'dash', 'back-hop']);
   });
   it('that no longer ends as it did is played with a word about it', async () => {
     await enter(); down('KeyW'); await frames(30); up('KeyW'); const replay = st.game.session!.replay();
@@ -382,6 +418,17 @@ describe('a link in the address', () => {
       st.mode.value = 'home'; await open(await linkTo('playground', on('base'), { run })); expect([st.mode.value, st.ghost.value, st.message.value]).toEqual(['sandbox', null, 'The run in this link is damaged, so there is no ghost to race until you copy the whole link again.']);
     }
   });
+  it('to a run that no longer ends as it did brings its ghost and says so', async () => {
+    await finish(); const { track, commands, hash } = st.finished.value!.replay, link = await linkTo(lane, on('base'), { run: JSON.stringify({ track, commands, hash: hash + 1 }) }); st.mode.value = 'home'; st.finished.value = null; st.ghost.value = null;
+    await open(link); expect([st.message.value, st.ghost.value!.whose]).toEqual([st.CHANGED, st.SHARED]);
+  });
+  it('to a run above the limit of half an hour says that, and such a run cannot be shared or saved in the first place', async () => {
+    await finish(); const run = { ...st.finished.value!.replay, track: `${(216_001).toString(36)},0,0,0` }, { track, commands, hash } = run;
+    await expect(st.shareLink(run)).rejects.toThrow(/too long/); await expect(st.shareLink({ ...run, track: `${(216_000).toString(36)},0,0,0` })).resolves.toMatch(/#s=/);
+    st.finished.value = { ...st.finished.value!, replay: run }; await drawn(); await click(get(/^Save the replay|replay file/i)); expect(st.message.value).toMatch(/too long/);
+    st.finished.value = null; await open(await linkTo('playground', on('base'), { run: JSON.stringify({ track, commands, hash }) })); expect([st.mode.value, st.ghost.value, st.message.value]).toEqual(['sandbox', null, expect.stringMatching(/too long/)]);
+  });
+  it('that unpacks to more than five megabytes is called too large, not damaged', async () => { await open(await linkTo('playground', on('base'), { run: 'a'.repeat(5_100_000) })); expect([st.message.value, st.mode.value]).toEqual(['This link is too large', 'home']); });
   it('to a level that cannot be opened leaves everything as it is', async () => {
     await enter(); await frames(10); const s = st.game.session!, bad: LevelData = { ...lane, pieces: [...lane.pieces, { kind: 'gone', at: [0, 0, 0] }] };
     await open(await linkTo(bad, on('base'), { run: JSON.stringify(s.replay()) }));

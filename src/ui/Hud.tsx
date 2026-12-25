@@ -11,9 +11,9 @@ import { keyName, keySign } from '../game/input';
 import { begin, stageOf } from '../hands/demo';
 import { Performer } from '../hands/perform';
 import type { Block } from '../rows/schema';
-import { ownIn, stacksOf } from '../rows/share';
+import { ownIn, stacksOf, TOO_LONG, tooLong } from '../rows/share';
 import { flatLen, len, sub, type Vec } from '../sim/vec';
-import { beat, blockOf, chosen, finished, game, ghost, hint, level, mode, reg, say, settings, speedText, start, unitFactor, UNIT_HELP, watch, wheel, wheelValue } from './store';
+import { beat, blockOf, chosen, finished, game, ghost, hint, level, mode, reg, say, settings, speedText, start, unitFactor, UNIT_HELP, warn, watch, wheel, wheelValue } from './store';
 import { causeIsOrdinary, labBlock, raceDemo, startOver, toggleBlock, toggleCause, watchDemo } from '../modes/lab';
 import { LineChart } from './Chart';
 import { Searching } from './Finder';
@@ -163,6 +163,7 @@ function Splits({ splits, other, whose }: { splits: number[]; other?: number[]; 
 }
 
 function save(r: Replay): void {
+  if (tooLong(r)) { warn(`${TOO_LONG} to be played again from a file.`); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); a.download = `movementum-${typeof r.level === 'string' ? r.level : 'own-level'}-${(r.time ?? 0).toFixed(2)}.json`; a.click(); URL.revokeObjectURL(a.href);
   if (ownIn(reg, stacksOf(r)).length) say('The file only names your own blocks, so it plays only where they are. A link takes them along.', 8);
 }

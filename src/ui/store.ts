@@ -6,7 +6,7 @@ import type { Block, LevelData } from '../rows/schema';
 import type { FormId } from '../forms/vocabulary';
 import { adopt, isOwn } from '../rows/own';
 import { copyMap, isOwnMap, keepMap } from '../modes/editor';
-import { cleanBlock, damaged, ownIn, pack, stacksOf, takeIn, unpack, type Shared } from '../rows/share';
+import { cleanBlock, damaged, ownIn, pack, stacksOf, takeIn, TOO_LONG, tooLong, unpack, type Shared } from '../rows/share';
 import { allowed, read, write } from '../game/storage';
 import { Rerun, Session, type Replay } from '../game/session';
 import type { Scene } from '../render/scene';
@@ -93,8 +93,16 @@ export function start(l: LevelData | undefined, m: Mode): boolean {
   if (m === 'puzzle') { game.controls?.release(); panel.value = 'stack'; } else game.controls?.lock();
   return true;
 }
+/** Is a recording or a demo playing, and not you? Its keys go on as they are, so building, turning time back or going to a saved place would spoil it. */
+export const playback = (): boolean => game.rerun !== null || game.demo !== null;
+/** Says why nothing can be built now. False when you may build. */
+export function onlyWatching(): boolean {
+  if (playback()) say('You can build only while you play yourself, so press R to stop watching.');
+  return playback();
+}
 /** Change the map around you. The first change to a built-in level makes your own copy of it. False when the change does not work: then the map stays as it was, and the reason is on screen. */
 export function editLevel(next: LevelData): boolean {
+  if (onlyWatching()) return false;
   const own = isOwnMap(next) ? next : copyMap(next), s = game.session!;
   try { s.relevel(own); } catch (e) { s.relevel(level.value!); return refused('That does not fit into this map', e); }
   if (own !== next) mode.value = 'sandbox';
@@ -104,9 +112,9 @@ export function editLevel(next: LevelData): boolean {
 export function restart(): void {
   if (!game.session) return;
   finished.value = null; hint.value = null; game.demo = null;
-  if (game.rerun) { game.rerun = null; play(level.value!, chosen.value, body.value); return; }
   // What the level handed out is handed out again; a stack that you changed yourself stays.
-  if (chosen.value === game.session.setup.chosen && !game.session.touched) chosen.value = game.session.begun.chosen;
+  if (chosen.value === game.session.setup.chosen && !game.session.restacked) chosen.value = game.session.begun.chosen;
+  if (game.rerun) { game.rerun = null; play(level.value!, chosen.value, body.value); return; }
   wheel.value = null;
   game.session.setup = { ...game.session.setup, chosen: chosen.value, body: body.value };
   game.session.start(); game.run = new Run(game.session);
@@ -133,9 +141,14 @@ export function watch(r: Replay): boolean {
   if (same) say('Watching a recording. R stops it.'); else warn(`${CHANGED} R stops it.`);
   return true;
 }
+/** Says why the tricks and your own blocks stay as they are now: a recording may still need them. False when you may change them. */
+export function recordingKeeps(): boolean {
+  if (game.rerun) say('A recording keeps the tricks it was made with, so press R to stop watching.');
+  return game.rerun !== null;
+}
 /** Change the stack; the running world continues with the new rules. In a puzzle the attempt starts again. False when the change was refused; the reason is then on screen. */
 export function setStack(picks: Chosen[]): boolean {
-  if (game.rerun) { say('A recording keeps the tricks it was made with, so press R to stop watching.'); return false; }
+  if (recordingKeeps()) return false;
   if (mode.value === 'puzzle' && puzzleOf(level.value)) { const no = refuse(level.value!, picks, nameOf); if (no) { say(no); return false; } chosen.value = picks; restart(); return true; }
   game.session?.restack(picks, body.value);
   if (game.session?.error) { warn(game.session.error); return false; }
@@ -181,6 +194,7 @@ const keepOwn = (): boolean => { ownCount.value++; return stored(write(OWN, [...
 export function keepBlock(b: Block): boolean { reg.add(b); return keepOwn(); }
 /** Delete an own block. It first leaves the stack, also where another trick is morphed into it. False when the rest of the stack does not work without it. */
 export function forgetBlock(id: string): boolean {
+  if (recordingKeeps()) return false;
   const rest = chosen.value.filter((c) => c.id !== id).map((c) => (c.morph?.to === id ? { ...c, morph: undefined } : c));
   if (JSON.stringify(rest) !== JSON.stringify(chosen.value) && !setStack(rest)) return false;
   reg.remove(id); keepOwn(); openCard.value = null;
@@ -197,6 +211,7 @@ export async function shareLink(run?: Replay): Promise<string> {
   const l = level.value!, known = reg.level(l.id) !== undefined || l.id.startsWith('room-'), stack = run?.stack ?? chosen.value;
   const all = run ? stacksOf(run) : [stack], gone = (c: Chosen): boolean => (!c.own && !reg.has(c.id)) || (run !== undefined && Boolean(c.morph?.t) && !reg.has(c.morph!.to));
   if (all.flat().some(gone)) throw new Error('A block of this run was deleted, so nobody else could play it: run again without that block and share the new run.');
+  if (run && tooLong(run)) throw new Error(`${TOO_LONG} to be shared.`);
   const own = ownIn(reg, [...all, (l.stack as Chosen[] | undefined) ?? []]);
   const text = await pack({ v: 1, level: known ? l.id : l, body: run?.body ?? body.value, stack, own, ...(run ? { run: JSON.stringify({ track: run.track, commands: run.commands, hash: run.hash, rules: run.rules, time: run.time }) } : {}) });
   return `${location.origin}${location.pathname}#s=${text}`;
