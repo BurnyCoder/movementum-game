@@ -1,0 +1,5 @@
+{"id":"k28","name":"Air walking with an item","game":"unknown","family":"Rater","badge":"model","plain":"Holding an item, get into the air and select the carrier: you stay in the air until you let the item go.",
+"rules":[{"form":"kick","tag":"air layer","when":"press:swap","if":["!standing","key:use"],"lasts":100,"slot":["before move","late force"],"axis":"up","keep":0}],
+"demo":{"on":"base","room":{"pieces":[{"at":[0,-5,0],"size":[200,10,200]},{"at":[0,2,0],"size":[4,4,6]}],"spawn":[0,4.001,0]},"seconds":3,
+"hands":{"steps":[{"hold":["use","forward"],"for":0.3},{"hold":["use","forward","jump"],"for":0.3},{"hold":["use","forward","swap"],"for":0.1},{"hold":["use","forward"]}]},
+"read":"height","take":"end","expect":[4,null],"control":{"rule":0,"set":{"strength":0},"expect":[null,0.5]}}}

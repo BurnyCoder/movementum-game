@@ -1,0 +1,144 @@
+{
+ "rater": "a",
+ "kind": "rows",
+ "task": 5,
+ "attempt": 1,
+ "problems": [],
+ "without": 40.441666666665014,
+ "full": 20.308333333332822,
+ "fixed": 40.30833333333169,
+ "gain": -0.4978363898619332,
+ "left": 0.00662251655629139,
+ "block": {
+  "id": "rater-a-5",
+  "name": "Set down farther ahead",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "Land in the water next to the fence and the helper does not set you down where you left the track, but about 20 seconds farther ahead.",
+  "note": "The 20 seconds are the card's own number, times the driving speed of 10 m/s. The card gives no rule for why the helper picks that place.",
+  "rules": [
+   {
+    "form": "place",
+    "what": "saved place",
+    "to": "here",
+    "if": [
+     "standing",
+     "!in:water"
+    ]
+   },
+   {
+    "form": "place",
+    "when": "enter:water",
+    "to": "saved",
+    "offset": [
+     "facing",
+     "20 * 10"
+    ],
+    "keep": 0
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -5,
+       0
+      ],
+      "size": [
+       20000,
+       10,
+       20000
+      ]
+     },
+     {
+      "at": [
+       6,
+       1,
+       -10
+      ],
+      "size": [
+       6,
+       2,
+       12
+      ],
+      "zone": true,
+      "tags": [
+       "water"
+      ]
+     },
+     {
+      "at": [
+       0,
+       2,
+       -405
+      ],
+      "size": [
+       200,
+       4,
+       10
+      ],
+      "zone": true,
+      "tags": [
+       "finish"
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     0.001,
+     0
+    ]
+   },
+   "seconds": 45,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward",
+       "sprint"
+      ],
+      "for": 1
+     },
+     {
+      "hold": [
+       "right",
+       "sprint"
+      ],
+      "until": "[since:place] < 1",
+      "for": 0.5
+     },
+     {
+      "hold": [
+       "forward",
+       "sprint"
+      ]
+     }
+    ]
+   },
+   "read": "[time] + 1000 * (1 - [in:finish])",
+   "take": "least",
+   "expect": [
+    18,
+    26
+   ],
+   "control": {
+    "rule": 1,
+    "set": {
+     "offset": [
+      "facing",
+      0
+     ]
+    },
+    "expect": [
+     39,
+     null
+    ]
+   }
+  }
+ }
+}

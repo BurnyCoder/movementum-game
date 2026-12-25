@@ -1,0 +1,145 @@
+{
+ "rater": "b",
+ "kind": "kick",
+ "task": 34,
+ "attempt": 1,
+ "problems": [],
+ "without": -9.9992,
+ "full": 0.0008,
+ "fixed": -9.9992,
+ "gain": 1.000080006400512,
+ "left": 0,
+ "block": {
+  "id": "k34",
+  "name": "Redirected knock-back",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "plain": "Knocked away, hold up, then push a direction after the short stun: your flight turns that way.",
+  "rules": [
+   {
+    "form": "kick",
+    "tag": "redirect",
+    "when": "press:right",
+    "if": [
+     "!standing",
+     "key:forward",
+     "[air time] > 0.3"
+    ],
+    "parts": [
+     {
+      "axis": "travel",
+      "keep": 0
+     },
+     {
+      "axis": "side",
+      "keep": 0,
+      "add": "[flat speed]"
+     }
+    ]
+   },
+   {
+    "form": "kick",
+    "tag": "redirect",
+    "when": "press:left",
+    "if": [
+     "!standing",
+     "key:forward",
+     "[air time] > 0.3"
+    ],
+    "parts": [
+     {
+      "axis": "travel",
+      "keep": 0
+     },
+     {
+      "axis": "-side",
+      "keep": 0,
+      "add": "[flat speed]"
+     }
+    ]
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -15,
+       0
+      ],
+      "size": [
+       200,
+       10,
+       200
+      ]
+     },
+     {
+      "at": [
+       7.5,
+       -0.25,
+       -4
+      ],
+      "size": [
+       5,
+       0.5,
+       8
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     5,
+     0
+    ]
+   },
+   "start": {
+    "speed": 10,
+    "up": 6
+   },
+   "seconds": 3,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward"
+      ],
+      "for": 0.4
+     },
+     {
+      "hold": [
+       "forward",
+       "right"
+      ],
+      "for": 0.1
+     },
+     {
+      "hold": [
+       "right"
+      ],
+      "for": 0.6
+     },
+     {}
+    ]
+   },
+   "read": "height",
+   "take": "end",
+   "expect": [
+    -0.5,
+    1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "strength": 0
+    },
+    "expect": [
+     null,
+     -5
+    ]
+   }
+  }
+ }
+}

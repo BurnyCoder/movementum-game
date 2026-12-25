@@ -1,0 +1,80 @@
+{
+ "1": {
+  "rows": true,
+  "kick": false,
+  "why": "Rules 1-5 hold: the shift into the wall stands for being left stuck, the jump is the ordinary one, and without the shift nothing is gained. a does not call kick fitting.",
+  "disputed": false
+ },
+ "3": {
+  "rows": false,
+  "kick": false,
+  "why": "The room holds the trick: the destination (0,0,0), which is the gain, is an exit put on the water piece that only the glitch branch uses, because no row can name it.",
+  "disputed": false
+ },
+ "5": {
+  "rows": false,
+  "kick": false,
+  "why": "Rule 3: the offset is the card's saved time turned into a distance (20 x 10 m), so the result is typed in; the card names no mechanism that produces it.",
+  "disputed": false
+ },
+ "11": {
+  "rows": true,
+  "kick": false,
+  "why": "Rules 1-5 hold: the card names the condition (two units lost) and the effect (the rail does not stop you). The extra condition of being in the air is ordinary jumping, needed only because of the form.",
+  "disputed": true
+ },
+ "12": {
+  "rows": true,
+  "kick": false,
+  "why": "Rules 1-5 hold: overlap at the faulty corner, then mounting searches on to the other side; without the overlap nothing shifts. a does not call kick fitting.",
+  "disputed": false
+ },
+ "14": {
+  "rows": false,
+  "kick": false,
+  "why": "Rule 3: the free 1.4 s flutter time sets how far you get, for rows and kick. Rule 5: the card's cause (getting back on the mount before the portal) is not in the rows; the control just never gives the mount.",
+  "disputed": false
+ },
+ "17": {
+  "rows": true,
+  "kick": true,
+  "why": "Rules 1-5 hold for both: the card says jumping has no end, each jump is the ordinary one, and limiting it to standing removes the gain.",
+  "disputed": false
+ },
+ "18": {
+  "rows": true,
+  "kick": false,
+  "why": "Rules 1-5 hold: ordinary door, overlap with the guard, push backward as the card says; without the push you stay inside the building. a does not call kick fitting.",
+  "disputed": false
+ },
+ "19": {
+  "rows": false,
+  "kick": false,
+  "why": "The room holds the trick: the ice block the player makes with the rod, and its descent onto the swimmer, are a moving room piece; only the push direction is a row.",
+  "disputed": false
+ },
+ "22": {
+  "rows": false,
+  "kick": false,
+  "why": "Rule 3: the free 1 m/s fall speed sets how far the glide carries, for rows and kick; the card gives no number and no other rule produces it.",
+  "disputed": false
+ },
+ "24": {
+  "rows": true,
+  "kick": false,
+  "why": "Rules 1-5 hold: tongue while ducking, spikes do not stop you for a brief moment. Borderline: the row ignores every solid, not only spikes.",
+  "disputed": true
+ },
+ "28": {
+  "rows": true,
+  "kick": true,
+  "why": "Rules 1-5 hold for both: select in the air while carrying, then stay at that height until the item is dropped. The kick runs every tick, which no rule forbids; the held use key stands for the item.",
+  "disputed": false
+ },
+ "34": {
+  "rows": true,
+  "kick": true,
+  "why": "Rules 1-5 hold for both: the new speed is the old one turned, not a typed number, and without held up the gain is gone. The jump key stands for holding up.",
+  "disputed": false
+ }
+}

@@ -178,6 +178,19 @@ Every change is listed here with its date, its reason and its expected effect.
 | 2026-12-25 | Rows corrected after the validation: 24 of the judged blocks changed their rules, among them concussion grenades, the hook of Quake II, prestrafe of SimpleKZ, the side hop of Ocarina of Time and the uppercut of Jak. An agent that wrote no rows judged the rivals of these 24 again. One block lost the badge "source code" | Comparison with separate versions, public packages and the published sources | As above |
 | 2026-12-25 | Three changes of the simulation itself: fuses and engines of thrown things run on the time of the step in which the thing moves (they were one step early); zones count from the first step of a run (they were one step late), and comparisons in formulas treat numbers within one billionth as equal | Same comparisons | As above |
 
+## What was done differently after the freeze
+
+Nothing above this heading was changed after the tag `forms-frozen` (2026-12-25, 01:57 UTC). Where the work differs from the plan, it is listed here.
+
+| Experiment | Difference | Why | What it may change |
+|---|---|---|---|
+| all | The time of the tag is known only from our own clock. GitHub's public list of events shows the merge of the same commit (01:57:31 UTC), not the tag. The random number was drawn from the first round of the beacon ten minutes after the tag (02:07:36 UTC) | GitHub does not publish the time of a lightweight tag | Nothing about the draw: its round was fixed by the rule before it existed |
+| 1 | The agents that wrote the rows are new ones of the same two model families as those that screened the entries. They had not seen the source texts | The same agents would have recognised which cards were mixed | Makes the decoys stricter |
+| 1 | The card author wrote "what is gained" and "how it happens" as separate texts, without knowing which would be put together. A program joined them | The author would otherwise have known the decoys | As above |
+| 1 | Both raters read the measuring program [generality.ts](../experiments/generality.ts), whose comments say that ten decoys exist and what they are. The plan was to tell them only that some cards may not make sense | We had not forbidden it in the instructions | They were stricter than planned with cards whose two halves do not match. It cannot have raised the number of fitting entries. The count of accepted decoys (none) is weaker evidence |
+| 1 | Each rater saw all verdicts of the other one before judging, also the reasons for "no" | They got the whole verdict files | Their own verdicts were already stored and did not change |
+| 3 | The sheets for the second labels also leave out the sources, links and the demonstration of each block | To keep to "from their rules and texts" and to make them shorter | The labeller knows a little less |
+
 ## Limits
 
 - AI agents wrote the forms, the rows, the bot, the raters' instructions and this document. Raters from one company can share blind spots.

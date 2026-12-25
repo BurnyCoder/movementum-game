@@ -1,0 +1,141 @@
+{
+ "rater": "a",
+ "kind": "kick",
+ "task": 14,
+ "attempt": 1,
+ "problems": [],
+ "without": 0,
+ "full": 1,
+ "fixed": 0,
+ "gain": 999999999.9999999,
+ "left": 0,
+ "block": {
+  "id": "rater-a-kick-14",
+  "name": "Flutter kicks on the mount",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "Once you are on the mount, holding jump in the air wipes your fall in every step for a moment, so you get much farther away than on foot.",
+  "note": "The mount flutters up to 1.4 s after take-off, a free number. The portal to the boss's planet cannot be shown with kicks.",
+  "rules": [
+   {
+    "form": "kick",
+    "tag": "flutter",
+    "when": "tick",
+    "slot": "accelerate",
+    "strength": "if([since:enter:mount] < 1000, 1, 0)",
+    "if": [
+     "!standing",
+     "key:jump",
+     "[air time] < 1.4"
+    ],
+    "axis": "up",
+    "floor": 0
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -5,
+       0
+      ],
+      "size": [
+       12,
+       10,
+       20
+      ]
+     },
+     {
+      "at": [
+       0,
+       1.5,
+       -3
+      ],
+      "size": [
+       12,
+       3,
+       1
+      ],
+      "zone": true,
+      "tags": [
+       "mount"
+      ]
+     },
+     {
+      "at": [
+       0,
+       -5,
+       -38
+      ],
+      "size": [
+       30,
+       10,
+       40
+      ]
+     },
+     {
+      "at": [
+       0,
+       2,
+       -38
+      ],
+      "size": [
+       30,
+       4,
+       40
+      ],
+      "zone": true,
+      "tags": [
+       "boss"
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     0.001,
+     4
+    ]
+   },
+   "seconds": 6,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward"
+      ],
+      "until": "[drop ahead:0.5] > 2",
+      "for": 3
+     },
+     {
+      "hold": [
+       "forward",
+       "jump"
+      ],
+      "for": 2
+     },
+     {}
+    ]
+   },
+   "read": "in:boss",
+   "expect": [
+    1,
+    1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "strength": 0
+    },
+    "expect": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

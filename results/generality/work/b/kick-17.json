@@ -1,0 +1,5 @@
+{"id":"k17","name":"Endless jumps","game":"unknown","family":"Rater","badge":"model","plain":"With the companion you can keep jumping in the air without end.",
+"rules":[{"form":"kick","tag":"endless jump","when":"press:jump","slot":"jump","if":["!standing","key:use"],"keep":0,"add":6.8}],
+"demo":{"on":"base","room":{"pieces":[{"at":[0,-5,0],"size":[200,10,200]},{"at":[0,5.25,-6],"size":[12,0.5,10]},{"at":[0,5.25,6],"size":[12,0.5,10]},{"at":[-3.5,5.25,0],"size":[5,0.5,2]},{"at":[3.5,5.25,0],"size":[5,0.5,2]}],"spawn":[0,0.001,0]},"seconds":5,
+"hands":{"steps":[{"hold":["use"],"tap":["jump"],"tapEvery":15,"for":2.7},{"hold":["use","forward"],"for":0.6},{"hold":["use"]}]},
+"read":"height","take":"end","expect":[5.4,null],"control":{"rule":0,"set":{"strength":0},"expect":[null,1]}}}

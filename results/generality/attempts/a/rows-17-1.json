@@ -1,0 +1,167 @@
+{
+ "rater": "a",
+ "kind": "rows",
+ "task": 17,
+ "attempt": 1,
+ "problems": [],
+ "without": 0,
+ "full": 1,
+ "fixed": 0,
+ "gain": 999999999.9999999,
+ "left": 0,
+ "block": {
+  "id": "rater-a-17",
+  "name": "Jumping without end",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "With the companion you can jump again in the air as often as you like, and so rise to a hole in the ceiling.",
+  "note": "Each jump is the ordinary one of the base. The card does not explain why the companion allows it.",
+  "rules": [
+   {
+    "form": "kick",
+    "when": "press:jump",
+    "if": [
+     "!standing",
+     "key:use"
+    ],
+    "axis": "up",
+    "keep": 0,
+    "add": 6.8,
+    "then": [
+     "jump"
+    ]
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -5,
+       0
+      ],
+      "size": [
+       200,
+       10,
+       200
+      ]
+     },
+     {
+      "at": [
+       0,
+       8.15,
+       -4
+      ],
+      "size": [
+       14,
+       0.3,
+       6
+      ]
+     },
+     {
+      "at": [
+       0,
+       8.15,
+       4
+      ],
+      "size": [
+       14,
+       0.3,
+       6
+      ]
+     },
+     {
+      "at": [
+       -4,
+       8.15,
+       0
+      ],
+      "size": [
+       6,
+       0.3,
+       2
+      ]
+     },
+     {
+      "at": [
+       4,
+       8.15,
+       0
+      ],
+      "size": [
+       6,
+       0.3,
+       2
+      ]
+     },
+     {
+      "at": [
+       0,
+       10,
+       -4
+      ],
+      "size": [
+       14,
+       3.4,
+       6
+      ],
+      "zone": true,
+      "tags": [
+       "key room"
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     0.001,
+     0
+    ]
+   },
+   "seconds": 9,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "use"
+      ],
+      "tap": [
+       "jump"
+      ],
+      "tapEvery": 20,
+      "until": "[height] > 8.6",
+      "for": 6
+     },
+     {
+      "hold": [
+       "forward"
+      ],
+      "for": 0.6
+     },
+     {}
+    ]
+   },
+   "read": "in:key room",
+   "expect": [
+    1,
+    1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "if": [
+      "standing",
+      "key:use"
+     ]
+    },
+    "expect": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

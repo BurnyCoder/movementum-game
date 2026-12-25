@@ -1,0 +1,12 @@
+{ "id": "rater-a-12", "name": "Mounting inside a wall corner", "game": "unknown", "family": "Rater", "badge": "model", "sources": [],
+  "plain": "The corner of the warehouse lets you stand slightly inside it. Get on your companion there and both of you are shifted out of the wall on its other side.",
+  "note": "The depth of 0.2 m and the wall of 0.3 m are free numbers.",
+  "replaces": { "push out": 0 },
+  "rules": [
+    { "form": "place", "tag": "collision error", "when": "enter:corner", "to": "here", "offset": ["-wall", 0.2] },
+    { "form": "hit", "if": ["stuck"], "whenStuck": 0 },
+    { "form": "place", "tag": "get on", "when": "press:use", "if": ["stuck"], "to": "search", "search": ["-wall"], "furthest": 3 }
+  ],
+  "demo": { "on": "base", "room": { "pieces": [ { "at": [0, -5, 0], "size": [200, 10, 200] }, { "at": [-4.35, 2, -3], "size": [1.6, 4, 0.3], "tags": ["corner"] }, { "at": [0.8, 2, -3], "size": [8.7, 4, 0.3] }, { "at": [-5, 2, -6], "size": [0.3, 4, 6] }, { "at": [5, 2, -6], "size": [0.3, 4, 6] }, { "at": [0, 2, -9], "size": [10.3, 4, 0.3] }, { "at": [0, 2, -6], "size": [9.7, 4, 5.7], "zone": true, "tags": ["warehouse"] } ], "spawn": [-4.2, 0.001, 0] },
+    "seconds": 3, "hands": { "steps": [ { "hold": ["forward"], "until": "stuck", "for": 1.2 }, { "for": 0.3 }, { "hold": ["use"], "for": 0.1 }, {} ] },
+    "read": "in:warehouse", "expect": [1, 1], "control": { "rule": 0, "set": { "offset": ["-wall", 0] }, "expect": [0, 0] } } }

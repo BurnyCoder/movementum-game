@@ -1,0 +1,7 @@
+{ "id": "rater-a-kick-28", "name": "Walking in the air with kicks", "game": "unknown", "family": "Rater", "badge": "model", "sources": [],
+  "plain": "Select the member who carries an item while they are in the air. From then on their up and down speed is wiped in every step, so they stay at that height until the item is dropped.",
+  "note": "Carrying is the held use key. They do not count as standing; they only stop falling and move with the ordinary air steering.",
+  "rules": [ { "form": "kick", "tag": "air layer", "when": "tick", "slot": "before move", "if": ["!standing", "key:use", "[since:press:swap] < [air time]"], "axis": "up", "keep": 0 } ],
+  "demo": { "on": "base", "room": { "pieces": [ { "at": [0, -5, 2], "size": [20, 10, 16] }, { "at": [0, -5, -36], "size": [20, 10, 40] }, { "at": [0, 2, -36.5], "size": [20, 4, 39], "zone": true, "tags": ["across"] } ], "spawn": [0, 0.001, 0] },
+    "seconds": 5, "hands": { "steps": [ { "hold": ["use", "forward"], "for": 0.5 }, { "hold": ["use", "forward", "jump"], "for": 0.3 }, { "hold": ["use", "forward", "swap"], "for": 0.05 }, { "hold": ["use", "forward"], "until": "in:across", "for": 3 }, {} ] },
+    "read": "in:across", "expect": [1, 1], "control": { "rule": 0, "set": { "keep": 1 }, "expect": [0, 0] } } }

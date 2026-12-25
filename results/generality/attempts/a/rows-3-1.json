@@ -1,0 +1,161 @@
+{
+ "rater": "a",
+ "kind": "rows",
+ "task": 3,
+ "attempt": 1,
+ "problems": [],
+ "without": -1.9992,
+ "full": 0.0008,
+ "fixed": -1.9991999999999999,
+ "gain": 1.0004001600640255,
+ "left": 1.1102230246251565e-16,
+ "block": {
+  "id": "rater-a-3",
+  "name": "No place stored yet",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "The game stores where to put you back once you have stood for more than one frame. Jump into the water on the first frame and nothing is stored, so you come down in the middle of the room.",
+  "note": "The middle of the room, (0,0,0), is named on the card. It is written as the exit of the water, because a stored place that was never set does nothing in the forms.",
+  "rules": [
+   {
+    "form": "place",
+    "what": "saved place",
+    "to": "here",
+    "slot": "ground",
+    "if": [
+     "standing",
+     "[ground time] > 0.034"
+    ],
+    "then": [
+     "x:place stored"
+    ]
+   },
+   {
+    "form": "memory",
+    "when": "x:place stored",
+    "name": "stored",
+    "set": 1
+   },
+   {
+    "form": "place",
+    "when": "enter:water",
+    "if": [
+     "[mem:stored] > 0"
+    ],
+    "to": "saved",
+    "keep": 0
+   },
+   {
+    "form": "place",
+    "when": "enter:water",
+    "if": [
+     "[mem:stored] = 0"
+    ],
+    "to": "exit",
+    "offset": [
+     "up",
+     2
+    ],
+    "keep": 0
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -7,
+       0
+      ],
+      "size": [
+       200,
+       10,
+       200
+      ]
+     },
+     {
+      "at": [
+       0,
+       -1,
+       0
+      ],
+      "size": [
+       3,
+       2,
+       3
+      ]
+     },
+     {
+      "at": [
+       0,
+       -1.75,
+       5
+      ],
+      "size": [
+       20,
+       0.5,
+       7
+      ],
+      "zone": true,
+      "tags": [
+       "water"
+      ],
+      "exit": {
+       "at": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "spawn": [
+     0,
+     -1.999,
+     10
+    ]
+   },
+   "seconds": 4,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward",
+       "jump"
+      ],
+      "for": 0.1
+     },
+     {
+      "hold": [
+       "forward"
+      ],
+      "until": "[since:place] < 1",
+      "for": 1
+     },
+     {}
+    ]
+   },
+   "read": "height",
+   "expect": [
+    -0.1,
+    0.1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "if": [
+      "standing"
+     ]
+    },
+    "expect": [
+     null,
+     -1.9
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "rater": "a",
+ "kind": "rows",
+ "task": 34,
+ "attempt": 1,
+ "problems": [],
+ "without": 7,
+ "full": 12,
+ "fixed": 7,
+ "gain": 0.7142857142857143,
+ "left": 0,
+ "block": {
+  "id": "rater-a-34",
+  "name": "New direction after a hit",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "Hold up while a hit throws you. Once you may act again, push in any direction: your whole speed turns that way.",
+  "note": "The hit is the start speed of the demo, the 0.4 s without control are a free number. The size of the new speed is not typed in: it is the old one.",
+  "rules": [
+   {
+    "form": "memory",
+    "if": [
+     "!standing",
+     "key:jump",
+     "[air time] < 0.4"
+    ],
+    "name": "held up",
+    "set": 1
+   },
+   {
+    "form": "turn",
+    "when": [
+     "press:forward",
+     "press:back",
+     "press:left",
+     "press:right"
+    ],
+    "if": [
+     "!standing",
+     "[mem:held up] > 0",
+     "[air time] >= 0.4"
+    ],
+    "toward": "keys",
+    "share": 1,
+    "goalLength": 1
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "start": {
+    "speed": 12,
+    "up": 12
+   },
+   "seconds": 1.1,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "jump"
+      ],
+      "for": 0.45
+     },
+     {
+      "hold": [
+       "jump",
+       "right"
+      ]
+     }
+    ]
+   },
+   "read": "along side",
+   "expect": [
+    11.9,
+    12.1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "set": 0
+    },
+    "expect": [
+     null,
+     7.1
+    ]
+   }
+  }
+ }
+}
