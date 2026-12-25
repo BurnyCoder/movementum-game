@@ -10,6 +10,7 @@ p { margin: 0; max-width: 74ch; } a { color: #7fc4ff; }
 nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .verdict { font-size: 17px; font-weight: 650; } .verdict[data-is="supported"] { color: var(--accent); }
+.before { padding-left: 14px; border-left: 3px solid var(--line); color: var(--ink-2); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; }
 figure { margin: 0; display: grid; gap: 6px; align-content: start; min-width: 0; } figcaption { font-weight: 650; }
 svg { width: 100%; max-width: 660px; height: auto; display: block; font: 12px system-ui, sans-serif; fill: var(--ink-2); touch-action: pan-y; }

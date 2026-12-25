@@ -47,7 +47,7 @@ def generality(r):
     save(fig, "generality")
 
 
-def cause(r):
+def cause(r, name="cause"):
     tested = [b for b in r["blocks"] if "dropped" not in b]
     kinds = [("Predicted cause fixed", lambda c: c == "cause"), ("One rival fixed", lambda c: c.startswith("rival")), ("Random slider\nof the block", lambda c: c == "random"), ("All rivals fixed", lambda c: c == "all rivals")]
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.9), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.62})
@@ -66,14 +66,14 @@ def cause(r):
     shares(right, [("All tested blocks", r["passed"]), ("Fix changes how it works", r["the fix changes how the push works"]), ("Fix takes the push away", r["the fix takes the whole push away"])] + [(c[0].upper() + c[1:], s) for c, s in r["by cause"].items()], 80, "needed: 80%")
     right.set_xlabel("Blocks for which the predicted cause holds, %")
     right.set_title("Predictions that held", pad=16)
-    save(fig, "cause")
+    save(fig, name)
 
 
 def small(p):
     return "< 0.001" if p < 0.001 else f"= {p:.3f}"
 
 
-def pairs(r):
+def pairs(r, name="pairs"):
     causes, by = r["causes"], {b["block"]: b["cause"] for b in r["blocks"]}
     names = {"gains multiply": "Gains multiply", "gains add": "Gains add", "gains add in speed squared": "Gains add in speed squared"}
     table = np.array([[np.mean([p["gains multiply"] for p in r["pairs"] if {by[p["a"]], by[p["b"]]} == {x, y}]) for x in causes] for y in causes])
@@ -101,10 +101,10 @@ def pairs(r):
     right.grid(axis="y", visible=False)
     right.set_xlabel("Mean score of different causes minus same cause\n(thin: 95% interval over causes, thick: over blocks)")
     right.set_title("Do different causes combine better?")
-    save(fig, "pairs")
+    save(fig, name)
 
 
-def maps(r):
+def maps(r, name="maps"):
     colours = {"map-elites": BLUE, "random": ORANGE, "hill climbing": GREEN}
     names = {"map-elites": "MAP-Elites", "random": "Random search", "hill climbing": "Hill climbing"}
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.4), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.45})
@@ -127,7 +127,7 @@ def maps(r):
     right.grid(axis="y", visible=False)
     right.set_xlabel("QD-score at the end, one dot per seed")
     right.set_title("End of the search")
-    save(fig, "maps")
+    save(fig, name)
 
 
 def validation(rows):

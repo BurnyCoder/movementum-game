@@ -32,7 +32,7 @@
 2. The forms were frozen, then a public random number put the list in order.
 3. Two raters read entry by entry whether it describes a gain in movement, until 30 were found, plus 10 more for the decoys. They agreed on <!-- val generality.agreement in screening.agreement.percent -->97%<!-- /val --> of the <!-- val generality.screened -->168<!-- /val --> entries they had to read (kappa <!-- val generality.agreement in screening.kappa -->0.93<!-- /val -->).
 4. Another agent rewrote each entry as a card in its own words. Ten decoys were mixed in.
-5. Two fresh raters of different model families wrote rows for all 40 cards, ran them, and did the same again with only the form `kick`.
+5. Two fresh raters (A: Claude Opus 5.6, the same model as the author of the forms but without its history; B: Claude Sonnet 5.6) wrote rows for all 40 cards, ran them, and did the same again with only the form `kick`.
 6. A program measured the gain, and what was left of it without the cause. Each rater judged the rows of the other by the [written rules](../../../experiments/rater-guide.md).
 
 Why this way: the rules, the number needed (24) and the count of entries without an explanation as "not fitting" were all fixed in the [preregistration](../../preregistration.md) before the draw. What was done differently is listed there too.
@@ -117,4 +117,4 @@ The checker also found <!-- val generality.cards.could change a verdict -->4<!--
 - The framework does not turn a typical entry of a glitch list into a working rule. Our guess before the test was that it would more likely fail than pass, but not by this much.
 - It does not tell us how often the forms would fit if the real mechanism were known: only three of the drawn sources gave one, and none of these fit. For an answer, one would have to draw from glitches with a published cause.
 - Two gaps of the forms are real: there are no absolute coordinates for a place that was never set, and no rule can put a new solid block into the world.
-- Almost all drawn games are by one company, and both raters are AI agents. The plan invited the project owner to check ten entries. That has not happened yet, so no person has checked the ratings.
+- Almost all drawn games are by one company, and both raters are AI agents of one company. The plan invited the project owner to check ten entries. That has not happened yet, so no person has checked the ratings.

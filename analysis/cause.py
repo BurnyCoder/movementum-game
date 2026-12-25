@@ -11,6 +11,7 @@ import numpy as np
 from data import ROOT, lines, read, share
 
 NOISY = "seeds differ too much"
+ALONE = "left with the cause fixed, scripted hands only"
 SCRIPTED = "0"  # seed 0 stands for the scripted hands
 
 
@@ -48,8 +49,11 @@ def judge(about, v):
         least = min(left[c] for c in rivals)
         return "cause does not matter enough" if left["cause"] >= 0.1 else "rival needed" if least < 0.1 else "rival partly needed" if least < 0.5 else None
     every = [c for c in left if c.startswith("rival")]
+    # Exploratory: what the scripted hands alone would say, without a bot that looks for another way.
+    script = {c: sign * v[c][SCRIPTED] for c in v}
+    alone = (script["cause"] - script["without"]) / (script["full"] - script["without"]) if script["full"] > script["without"] else None
     failed = verdict([c for c in every if c not in needed])
-    row |= {"left": {c: x for c, x in left.items() if c not in needed}, "left with something the trick needs fixed": {c: left[c] for c in needed}, "passes": failed is None, "failed": failed, "passes with needed rivals": verdict(every) is None}
+    row |= {ALONE: alone, "left": {c: x for c, x in left.items() if c not in needed}, "left with something the trick needs fixed": {c: left[c] for c in needed}, "passes": failed is None, "failed": failed, "passes with needed rivals": verdict(every) is None}
     # Judged as well, because the share is also reported with these blocks, but they do not count for the hypothesis.
     return row | {"dropped": NOISY} if gain < 20 * noise else row
 
@@ -91,6 +95,9 @@ def analyse(folder="cause"):
         "all rivals together remove the gain": under("all rivals", 0.1),
         "random slider removes the gain": under("random", 0.1),
         "random slider takes half": under("random", 0.5),
+        # Exploratory, not in the plan: did the bot find a way back to the gain that the scripted hands had lost?
+        "cause removes the gain, scripted hands only": share(sum(x is not None and x < 0.1 for x in (r[ALONE] for r in tested)), len(tested)),
+        "the bot brought the gain back": sum(r[ALONE] is not None and r[ALONE] < 0.1 <= r["left"]["cause"] for r in tested),
         "single rival takes half": share(sum(x < 0.5 for r in tested for c, x in r["left"].items() if c.startswith("rival")), sum(c.startswith("rival") for r in tested for c in r["left"])),
         "with the blocks whose seeds differ too much": share(sum(r.get("passes", False) for r in rows), sum("passes" in r for r in rows)),
         "one strong rival": among(lambda r: r["strong"] == 1),

@@ -18,13 +18,17 @@ interface Scale { gap: number; 'interval, whole causes': [number, number]; 'shuf
 interface Compared { compared: number; same: number }
 interface Task { task: number; title: string; game: string; source?: string; decoy: boolean; rows: boolean; kick: boolean; 'rows a': boolean; 'rows b': boolean; 'why not'?: string | null }
 interface Difference { difference: number; interval: [number, number] }
-interface Summary {
-  project: Record<string, number>; names?: Record<string, { name: string; game: string }>;
-  validation?: Compared & { rows: { id: string; ours: number; second: number | null; off: number; same: boolean }[] }; 'validation first'?: Compared; public?: Compared; 'public first'?: Compared; frame?: { entries: number; games: number };
-  generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; 'why not'?: Record<string, number>; tasks: Task[] };
+/** Experiments 2 to 4. They ran twice: on the frozen version, and again after errors in the tricks had been corrected. */
+interface Runs {
   cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share };
   pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale> };
   maps?: { decision: Decision; seeds: number; curves: Record<string, number[][]>; finals: Record<string, number[]>; 'qd: map-elites minus': Record<string, Difference> };
+}
+interface Summary extends Runs {
+  project: Record<string, number>; names?: Record<string, { name: string; game: string }>;
+  validation?: Compared & { rows: { id: string; ours: number; second: number | null; off: number; same: boolean }[] }; 'validation first'?: Compared; public?: Compared; 'public first'?: Compared; frame?: { entries: number; games: number };
+  generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; 'why not'?: Record<string, number>; tasks: Task[] };
+  first: Runs;
 }
 interface Example { id: string; name: string; game: string; badge: string; cause: string; with: number[][]; without: number[][] }
 const s = rawSummary as unknown as Summary, examples = rawExamples as unknown as { tricks: Example[]; turns: { degrees: number; 'u/s after each hop': number[] }[] };
@@ -33,6 +37,11 @@ const repo = 'https://github.com/BurnyCoder/movementum-game', file = (path: stri
 const nameOf = (id: string): string => s.names?.[id]?.name ?? id, percent = (v: number): string => `${Math.round(100 * v)}%`, capital = (t: string): string => t[0]!.toUpperCase() + t.slice(1);
 const small = (p: number): string => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
 const VERDICT: Record<Decision, string> = { supported: 'Supported by the rule we wrote down in advance.', 'not supported': 'Not supported by the rule we wrote down in advance.', inconclusive: 'Inconclusive by the rule we wrote down in advance.' };
+
+/** The latest run of an experiment, and the first one if there are two. */
+const runs = <K extends keyof Runs>(k: K): [now: Runs[K], first: Runs[K]] => (s[k] ? [s[k], s.first[k]] : [s.first[k], undefined]);
+/** Says what the first run gave, so that nobody has to look for it. */
+const Before = ({ was, children }: { was: { decision: Decision } | undefined; children: ComponentChildren }) => (was ? <p class="before"><b>The first run: {was.decision}.</b> {children} Afterwards we compared all tricks with their sources again, corrected the errors we found and ran the whole experiment a second time. This page shows the second run.</p> : null);
 
 /** One experiment: its question, the verdict and the charts, or a note that it has not been run. */
 function Experiment({ id, title, why, decision, children }: { id: string; title: string; why: string; decision?: Decision | undefined; children?: ComponentChildren }) {
@@ -71,10 +80,11 @@ function Generality() {
 }
 
 function Cause() {
-  const c = s.cause, tested = c?.blocks.filter((b) => !b.dropped) ?? [];
+  const [c, was] = runs('cause'), tested = c?.blocks.filter((b) => !b.dropped) ?? [];
   const dots = (is: (key: string) => boolean): Point[] => tested.flatMap((b) => Object.entries(b.left).filter(([k]) => is(k)).map(([, v]) => ({ x: 100 * v, tip: [nameOf(b.block), `${percent(v)} of the gain is left`, `Named cause: ${b.cause}`, b.failed ? `Failed: ${b.failed}` : 'Prediction held'] })));
   return <Experiment id="cause" title="2. Is the cause we name the real one?" decision={c?.decision} why="For each trick with published source code we named one cause and at least two rival explanations before the test. Each was set to an ordinary value, and a search program tried again to gain speed. The cause should take over 90% of the gain away, no rival explanation more than half.">
     {c && <><p>The prediction held for {c.passed.k} of {c.passed.n} tricks ({percent(c.passed.share)}; 95% interval {percent(c.passed.low)} to {percent(c.passed.high)}). At least 80% were needed.</p>
+      <Before was={was}>The prediction held for {was?.passed.k} of {was?.passed.n} tricks.</Before>
       <div class="two"><Dots title="How much of a trick is left" unit="%" low={-20} high={140} marks={[10, 50]} rows={[['Cause fixed', dots((k) => k === 'cause')], ['One rival fixed', dots((k) => k.startsWith('rival'))], ['Random slider', dots((k) => k === 'random')], ['All rivals fixed', dots((k) => k === 'all rivals')]]} note="One dot per trick and change. White line: median. Values beyond the axis sit at its ends. Dashed lines: 10% and 50%." />
         <Shares title="Predictions that held, by cause" needed={0.8} rows={[['All tested tricks', c.passed], ['Fix changes the push', c['the fix changes how the push works']], ['Fix removes the push', c['the fix takes the whole push away']], ...Object.entries(c['by cause']).map(([k, v]): [string, Share] => [capital(k), v])]} /></div>
       <Table label={`All ${tested.length} tested tricks`} head={['Trick', 'Cause', 'Held', 'Without the trick', 'With it', 'Unit', 'Left with the cause fixed, %']} rows={tested.map((b) => [nameOf(b.block), b.cause, b.failed ? `no: ${b.failed}` : 'yes', b.without, b.full, b.unit, 100 * b.left.cause!])} /></>}
@@ -82,12 +92,13 @@ function Cause() {
 }
 
 function Pairs() {
-  const p = s.pairs;
+  const [p, was] = runs('pairs');
   if (!p) return <Experiment id="pairs" title={PAIRS} why={PAIRS_WHY} />;
   const names = p.blocks.map((b) => b.block), groups = p.blocks.map((b) => b.cause), key = (a: string, b: string): string => [a, b].sort().join('|'), by = new Map(p.pairs.map((q) => [key(q.a, q.b), q])), of = (a: number, b: number): Pair | undefined => by.get(key(names[a]!, names[b]!));
   const top = Math.max(...p.pairs.map((q) => Math.abs(q['gains multiply'])));
   return <Experiment id="pairs" title={PAIRS} why={PAIRS_WHY} decision={p.decision}>
     <Matrix title="Every pair of tricks" names={names} groups={groups} top={top} value={(a, b) => of(a, b)?.['gains multiply'] ?? null} tips={(a, b) => { const q = of(a, b)!; return [`${nameOf(q.a)} + ${nameOf(q.b)}`, `Alone: ${short(q.S_a)} and ${short(q.S_b)} m/s`, `Together: ${short(q.S_ab)} m/s`, `Neither: ${short(q.S_0)} m/s`, `Score: ${short(q['gains multiply'])}`]; }} />
+    <Before was={was}>Differences on the three scales: {was && Object.values(was.scales).map((v) => short(v.gap)).join(', ')}.</Before>
     <p>The same test was done on three scales, because “better than expected” depends on what you expect.</p>
     <Table label="The three scales" head={['A score of 0 means', 'Different causes', 'Same cause', 'Trick with itself', 'Difference', '95% interval', 'Two tests']} rows={Object.entries(p.scales).map(([k, v]) => [k, v['mean, different causes'], v['mean, same cause'], v['mean, trick with itself'], v.gap, v['interval, whole causes'].map(short).join(' to '), `${small(v['shuffle p'])}, ${small(v['cause-level p'])}`])} />
     <Table label={`All ${p.pairs.length} pairs`} head={['First', 'Second', 'First alone, m/s', 'Second alone, m/s', 'Both, m/s', 'Score']} rows={[...p.pairs].sort((a, b) => b['gains multiply'] - a['gains multiply']).map((q) => [nameOf(q.a), nameOf(q.b), q.S_a, q.S_b, q.S_ab, q['gains multiply']])} />
@@ -95,10 +106,12 @@ function Pairs() {
 }
 const PAIRS = '3. Do tricks with different causes combine better?', PAIRS_WHY = 'We put every pair of the chosen tricks together and let the search program run. If two tricks break different rules, their gains should add up better than those of two tricks that break the same rule.';
 
+const against = (m: NonNullable<Runs['maps']>): string => `${Object.entries(m['qd: map-elites minus']).map(([k, d]) => `Against ${k === 'random' ? 'random search' : 'hill climbing'}: ${d.difference > 0 ? '+' : ''}${short(d.difference)} points (95% interval ${d.interval.map(short).join(' to ')})`).join('. ')}.`;
 function Maps() {
-  const m = s.maps, kinds: [string, string, string][] = [['map-elites', 'Map search', 'var(--series-1)'], ['random', 'Random search', 'var(--series-2)'], ['hill climbing', 'Hill climbing', 'var(--series-3)']];
+  const [m, was] = runs('maps'), kinds: [string, string, string][] = [['map-elites', 'Map search', 'var(--series-1)'], ['random', 'Random search', 'var(--series-2)'], ['hill climbing', 'Hill climbing', 'var(--series-3)']];
   return <Experiment id="finder" title="4. Which search finds the most ways to move fast?" decision={m?.decision} why="The glitch finder in the game mixes rules and changes their sliders. It keeps the best mix for each kind of movement (a method called MAP-Elites). We compared it with plain random search and with improving one mix step by step.">
-    {m && <><p>{Object.entries(m['qd: map-elites minus']).map(([k, d]) => `Against ${k === 'random' ? 'random search' : 'hill climbing'}: ${d.difference > 0 ? '+' : ''}${short(d.difference)} points (95% interval ${d.interval.map(short).join(' to ')})`).join('. ')}.</p>
+    {m && <><p>{against(m)}</p>
+      <Before was={was}>{was && against(was)}</Before>
       <div class="two"><Curves title="Points so far" across="Runs" up="" series={kinds.map(([k, name, color]) => ({ name, color, points: m.curves[k]! }))} />
         <Dots title="Points at the end" unit="" low={0} high={Math.max(...Object.values(m.finals).flat())} colors={kinds.map((k) => k[2])} rows={kinds.map(([k, name]): [string, Point[]] => [name, m.finals[k]!.map((v, i) => ({ x: v, tip: [name, `Seed ${i + 1}`, `${short(v)} points`] }))])} note={`One dot per repetition, ${m.seeds} each. White line: median.`} /></div>
       <p class="fine dim">Points (QD-score): the scores of the best mix of every kind, added up. Line: median, band: middle half.</p></>}
