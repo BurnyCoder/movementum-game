@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import type { Program } from '../forms/context';
+import { wrapAngle } from '../sim/dmath';
 import type { World } from '../sim/types';
 import type { LevelData, PieceData } from '../rows/schema';
 
@@ -32,11 +33,25 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.08, 0.13), g);`);
   return m;
 }
 
+/** Take an object out of the picture and free the graphics memory of everything below it. Nobody else does: https://threejs.org/manual/#en/how-to-dispose-of-objects */
+function drop(top: THREE.Object3D): void {
+  top.removeFromParent();
+  top.traverse((o) => {
+    o.dispose(); // many copies of one shape keep their places in buffers of their own
+    if (!(o instanceof THREE.Mesh || o instanceof THREE.Line || o instanceof THREE.Sprite)) return;
+    const m = o.material as THREE.MeshBasicMaterial;
+    o.geometry.dispose(); m.map?.dispose(); m.dispose();
+  });
+}
+/** All thrown things look the same, so they share one shape and one paint, which are never freed. */
+const THING = new THREE.SphereGeometry(0.14, 10, 8), GLOW = new THREE.MeshStandardMaterial({ color: 0xff5a36, emissive: 0xff5a36, emissiveIntensity: 0.6 });
+const MOST_SPARKS = 600;
+
 export class Scene {
   scene = new THREE.Scene();
   renderer: THREE.WebGLRenderer;
   camera = new THREE.PerspectiveCamera(90, 1, 0.08, 6000);
-  private pieces: { group: THREE.Group; index: number }[] = [];
+  private pieces: { group: THREE.Group; index: number }[] = []; private level: LevelData | null = null;
   private sun = new THREE.DirectionalLight(0xfff1dd, 2.4);
   private avatars = new Map<number, THREE.Object3D>();
   private things = new Map<number, THREE.Mesh>();
@@ -57,6 +72,7 @@ export class Scene {
     const s = this.sun.shadow.camera; s.left = s.bottom = -40; s.right = s.top = 40; s.near = 1; s.far = 260;
     this.sun.shadow.normalBias = 0.08; // without it flat ground shades itself in stripes (https://threejs.org/docs/#LightShadow.normalBias)
     this.sparks = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xffd27a, size: 0.12, transparent: true }));
+    this.sparks.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MOST_SPARKS * 3), 3)); // one buffer for all of them, filled again at each picture
     this.sparks.frustumCulled = false;
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x24ffc2, transparent: true, opacity: 0.8 }));
     this.trail.frustumCulled = false;
@@ -70,10 +86,11 @@ export class Scene {
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
   }
 
+  /** Show a level. When the same one starts again its pieces stay; draw() puts everything that moves in its place. */
   load(P: Program, level: LevelData): void {
-    for (const p of this.pieces) { this.scene.remove(p.group); p.group.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); }
-    this.pieces = []; for (const m of this.things.values()) this.scene.remove(m); this.things.clear(); this.trailPoints = [];
-    for (const a of this.avatars.values()) this.scene.remove(a); this.avatars.clear();
+    this.trailPoints = [];
+    if (level === this.level) { for (const { group } of this.pieces) group.position.set(0, 0, 0); return; }
+    this.level = level; this.outline(null); for (const p of this.pieces) drop(p.group); this.pieces = [];
     P.pieces.forEach((piece, i) => {
       const d = level.pieces[i]!, group = new THREE.Group(), material = gridMaterial(colorOf(d), piece.zone.length > 0);
       for (const s of d.hidden ? [] : [...piece.solids, ...piece.zone]) {
@@ -111,7 +128,7 @@ export class Scene {
   private ray = new THREE.Raycaster();
   /** Draw a frame around one piece. */
   outline(index: number | null): void {
-    if (this.frame) { this.scene.remove(this.frame); this.frame.geometry.dispose(); this.frame = null; }
+    if (this.frame) { drop(this.frame); this.frame = null; }
     const g = this.pieces.find((p) => p.index === index)?.group;
     if (g) { this.frame = new THREE.BoxHelper(g, 0xffd45e); this.scene.add(this.frame); }
   }
@@ -128,11 +145,11 @@ export class Scene {
     const b = w.bodies[0]!, a0 = before.bodies[0]!, far = Math.hypot(b.p.x - a0.p.x, b.p.y - a0.p.y, b.p.z - a0.p.z), jump = far > 3 + Math.hypot(b.v.x, b.v.y, b.v.z) * P.dt * 4;
     const a = jump ? b : a0, x = mix(a.p.x, b.p.x), y = mix(a.p.y, b.p.y), z = mix(a.p.z, b.p.z), h = mix(a.height, b.height);
     let me = this.avatars.get(0);
-    if (!me || me.userData.look !== view.look) { if (me) this.scene.remove(me); me = avatar(view.look); me.userData.look = view.look; this.avatars.set(0, me); this.scene.add(me); }
+    if (!me || me.userData.look !== view.look) { if (me) drop(me); me = avatar(view.look); me.userData.look = view.look; this.avatars.set(0, me); this.scene.add(me); }
     me.visible = view.mode !== 'first person';
     me.position.set(x, y, z); me.scale.set(b.half / 0.4, h / 1.8, b.half / 0.4);
-    me.rotation.set(0, 0, 0); me.rotation.order = 'YXZ'; me.rotation.y = b.face;
-    if (view.look === 'plane') { me.rotation.x = b.pitch; me.rotation.z = Math.max(-1, Math.min(1, -b.yaw + b.yawBefore)) * 20; }
+    me.rotation.set(0, 0, 0); me.rotation.order = 'YXZ'; me.rotation.y = a.face + wrapAngle(b.face - a.face) * blend;
+    if (view.look === 'plane') { me.rotation.x = mix(a.pitch, b.pitch); me.rotation.z = Math.max(-1, Math.min(1, -b.yaw + b.yawBefore)) * 20; }
     else if (b.standing && view.look !== 'person') { const n = new THREE.Vector3(b.floorN.x, b.floorN.y, b.floorN.z); me.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n)); }
     me.rotateX(b.tilt);
     const eye = new THREE.Vector3(x, y + h * view.eye, z), dir = new THREE.Vector3(-Math.sin(view.yaw) * Math.cos(view.pitch), Math.sin(view.pitch), -Math.cos(view.yaw) * Math.cos(view.pitch));
@@ -149,7 +166,7 @@ export class Scene {
     for (const q of w.projectiles) {
       seen.add(q.id);
       let m = this.things.get(q.id);
-      if (!m) { m = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), new THREE.MeshStandardMaterial({ color: 0xff5a36, emissive: 0xff5a36, emissiveIntensity: 0.6 })); this.things.set(q.id, m); this.scene.add(m); }
+      if (!m) { m = new THREE.Mesh(THING, GLOW); this.things.set(q.id, m); this.scene.add(m); }
       const a = before.projectiles.find((o) => o.id === q.id)?.p ?? q.p;
       m.position.set(a.x + (q.p.x - a.x) * blend, a.y + (q.p.y - a.y) * blend, a.z + (q.p.z - a.z) * blend);
     }
@@ -157,15 +174,18 @@ export class Scene {
   }
   /** Short-lived points for blasts, hits and fast landings. */
   burst(p: { x: number; y: number; z: number }, count: number, speed: number): void {
-    for (let i = 0; i < count && this.sparkData.length < 600; i++) this.sparkData.push({ p: new THREE.Vector3(p.x, p.y, p.z), v: new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).multiplyScalar(speed), life: 0.5 + Math.random() * 0.4 });
+    for (let i = 0; i < count && this.sparkData.length < MOST_SPARKS; i++) this.sparkData.push({ p: new THREE.Vector3(p.x, p.y, p.z), v: new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).multiplyScalar(speed), life: 0.5 + Math.random() * 0.4 });
   }
   private last = performance.now();
   private drawSparks(w: World): void {
     const now = performance.now(), dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
     void w;
     this.sparkData = this.sparkData.filter((s) => (s.life -= dt) > 0);
-    for (const s of this.sparkData) { s.v.y -= 12 * dt; s.p.addScaledVector(s.v, dt); }
-    this.sparks.geometry.setAttribute('position', new THREE.Float32BufferAttribute(this.sparkData.flatMap((s) => [s.p.x, s.p.y, s.p.z]), 3));
+    this.sparks.visible = this.sparkData.length > 0;
+    if (!this.sparks.visible) return;
+    const at = this.sparks.geometry.getAttribute('position');
+    this.sparkData.forEach((s, i) => { s.v.y -= 12 * dt; s.p.addScaledVector(s.v, dt); at.setXYZ(i, s.p.x, s.p.y, s.p.z); });
+    at.needsUpdate = true; this.sparks.geometry.setDrawRange(0, this.sparkData.length);
   }
   private drawTrail(x: number, y: number, z: number, show: boolean): void {
     this.trailPoints.push(new THREE.Vector3(x, y, z)); if (this.trailPoints.length > 240) this.trailPoints.shift();
@@ -183,7 +203,7 @@ export class Scene {
   setGhost(i: number, at: { x: number; y: number; z: number } | null, look = 'person', color = 0x24ffc2): void {
     let g = this.ghosts[i];
     if (!g || g.userData.look !== look) {
-      if (g) this.scene.remove(g);
+      if (g) drop(g);
       g = avatar(look); g.userData.look = look; this.ghosts[i] = g; this.scene.add(g);
       g.traverse((o) => { if (o instanceof THREE.Mesh) o.material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }); });
     }

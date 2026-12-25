@@ -4,6 +4,7 @@
  */
 import { rotate } from '../sim/brush';
 import { vec, type Vec } from '../sim/vec';
+import { read, write } from '../game/storage';
 import type { PieceKind } from '../rows/registry';
 import type { LevelData, PieceData, Shape } from '../rows/schema';
 
@@ -63,6 +64,7 @@ export function duplicate(l: LevelData, i: number, kinds: Map<string, PieceKind>
 }
 
 const STORE = 'movementum-maps';
-export const ownMaps = (): LevelData[] => JSON.parse(localStorage.getItem(STORE) ?? '[]') as LevelData[];
-export function keepMap(l: LevelData): void { localStorage.setItem(STORE, JSON.stringify([...ownMaps().filter((x) => x.id !== l.id), l])); }
-export function forgetMap(id: string): void { localStorage.setItem(STORE, JSON.stringify(ownMaps().filter((x) => x.id !== id))); }
+export const ownMaps = (): LevelData[] => read<LevelData[]>(STORE, []).filter((l) => Array.isArray(l?.pieces));
+/** False when this browser did not store it. */
+export const keepMap = (l: LevelData): boolean => write(STORE, [...ownMaps().filter((x) => x.id !== l.id), l]);
+export const forgetMap = (id: string): boolean => write(STORE, ownMaps().filter((x) => x.id !== id));

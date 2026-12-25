@@ -8,6 +8,7 @@ import { step } from '../sim/schedule';
 import { copyWorld, hashWorld } from '../sim/snapshot';
 import type { Input, World } from '../sim/types';
 import { forwardOf } from '../forms/readings';
+import { wrapAngle } from '../sim/dmath';
 import { mul, ZERO, type Vec } from '../sim/vec';
 
 /**
@@ -16,18 +17,24 @@ import { mul, ZERO, type Vec } from '../sim/vec';
  */
 export type Command = [ticks: number, what: 'stack', chosen: Chosen[], body: string] | [ticks: number, what: 'save' | 'load'] | [ticks: number, what: 'back', seconds: number];
 export interface Replay { rules: number; level: string | LevelData; body: string; stack: Chosen[]; controls?: ControlsData; track: string; commands: Command[]; hash: number; time?: number }
-/** Goes up when a change to the simulation or the data makes old replays play differently. */
+/** Written into every replay for people who read the files. Whether a recording still plays as it did is told by its hash (Rerun.check), not by this number. */
 export const RULES = 1;
 
 export interface Setup { level: LevelData; chosen: Chosen[]; body: string; controls?: ControlsData }
 
+/** Where somebody looks, in radians. */
+export interface Look { yaw: number; pitch: number }
+const STILL: Look = { yaw: 0, pitch: 0 };
+/** Milliseconds that one picture may spend on ticks. A processor that needs more lets the world go more slowly instead of falling further behind. */
+const BUDGET = 30;
+
 /** A stored world and the version of the rules it was made with. */
 interface Kept { w: World; version: number }
 
-/** A running world under other rules: place and speed stay, the rules start with a fresh memory of uses and cooldowns. */
+/** A running world under other rules: place and speed stay, the rules start with a fresh memory of uses and cooldowns. What the old rules had done is forgotten too, because their keys ("2.1") now mean other rules. */
 export function refit(P: Program, stack: Stack, level: LevelData, w: World): World {
   const fresh = newWorld(P, stack, level), b = w.bodies[0]!, f = fresh.bodies[0]!;
-  return copyWorld({ ...w, bodies: [{ ...f, p: b.p, p0: b.p, v: b.v, v0: b.v, yaw: b.yaw, yawBefore: b.yaw, pitch: b.pitch, face: b.face, drive: b.drive, standing: b.standing, mem: b.mem, seen: b.seen, keys: b.keys }, ...w.bodies.slice(1).map((x, i) => ({ ...x, rules: fresh.bodies[i + 1]?.rules ?? x.rules }))], movers: fresh.movers, projectiles: [], ledger: {} });
+  return copyWorld({ ...w, bodies: [{ ...f, p: b.p, p0: b.p, v: b.v, v0: b.v, yaw: b.yaw, yawBefore: b.yaw, pitch: b.pitch, face: b.face, drive: b.drive, standing: b.standing, mem: b.mem, seen: b.seen, keys: b.keys }, ...w.bodies.slice(1).map((x, i) => ({ ...x, rules: fresh.bodies[i + 1]?.rules ?? x.rules }))], movers: fresh.movers, projectiles: [], blasts: [], due: 0, ledger: {}, runaway: null });
 }
 /** The pieces you came into during the last tick. */
 export const entered = (w: World, level: LevelData): PieceData[] => w.events.flatMap((e) => { const m = e.body === 0 && /^enter:#(\d+)$/.exec(e.name), p = m && level.pieces[Number(m[1])]; return p ? [p] : []; });
@@ -54,22 +61,27 @@ export class Session {
   private free: TuneData | null = null;
   /** Set when time or the stack was changed during a run. Such a run can be replayed but does not count for a record. */
   touched = false;
+  /** Set when a helper pressed or turned for the player (src/game/helpers.ts). Such a run does not count either. */
+  helped = false;
+  /** Set when time ran more slowly than real time during a run, after its first key. Such a run does not count either. */
+  slowed = false;
+  get spoiled(): boolean { return this.touched || this.helped || this.slowed; }
   paused = false; speed = 1; saved: Kept | null = null;
   onTick: (w: World) => void = () => undefined;
   error: string | null = null;
   /** Total speed ten times a second, for the graph. */
   history: number[] = [];
 
-  constructor(public reg: Registry, public setup: Setup) { this.start(); }
+  constructor(public reg: Registry, public setup: Setup) { this.level = reg.expand(setup.level); this.start(); }
 
+  /** Begin again. "level" stays the same object, which tells the picture that it need not be built anew. */
   start(): void {
-    this.level = this.reg.expand(this.setup.level);
     this.build();
     this.w = newWorld(this.P, this.stack, this.level);
     const s = this.level.spawn.speed;
     if (s) { const b = this.w.bodies[0]!; b.v = mul(forwardOf(b.yaw), s); b.drive = s; }
     this.begun = structuredClone(this.setup); this.free = null;
-    this.before = copyWorld(this.w); this.track = []; this.commands = []; this.ticks = 0; this.rewind = []; this.history = []; this.left = 0; this.touched = false; this.saved = null;
+    this.before = copyWorld(this.w); this.track = []; this.commands = []; this.ticks = 0; this.rewind = []; this.history = []; this.left = 0; this.touched = this.helped = this.slowed = false; this.saved = null; this.tooFar = 0; this.turn = STILL;
   }
   private build(): void {
     this.stack = this.reg.stack(this.setup.chosen, this.setup.body, this.setup.controls);
@@ -114,17 +126,27 @@ export class Session {
   }
   private keep(): Kept { return { w: copyWorld(this.w), version: this.version }; }
   private restore(k: Kept): void { this.w = k.version === this.version ? copyWorld(k.w) : refit(this.P, this.stack, this.level, k.w); this.before = copyWorld(this.w); }
-  /** Advance by real time. Returns how far we are between two ticks (0 to 1) for smooth drawing. */
-  frame(seconds: number, read: (dt: number) => Input): number {
+  /** Advance by real time. Returns how far we are between two ticks (0 to 1) for smooth drawing. "eyes" is the view on screen, which "read" may turn. */
+  frame(seconds: number, read: (dt: number) => Input, eyes: Look = STILL): number {
     if (this.paused) return 1;
     this.left += Math.min(0.1, seconds) * this.speed;
-    let steps = 0;
-    while (this.left >= this.P.dt && steps < 60) { this.tick(read(this.P.dt)); this.left -= this.P.dt; steps++; }
-    if (steps === 60) this.left = 0;
+    const end = performance.now() + BUDGET;
+    for (let steps = 0; this.left >= this.P.dt && (steps < 60 || performance.now() < end); steps++) {
+      this.left -= this.P.dt; // before reading, because that may start the run again
+      const { yaw, pitch } = eyes, input = read(this.P.dt);
+      this.turn = this.ticks === 0 ? STILL : { yaw: wrapAngle(eyes.yaw - yaw), pitch: eyes.pitch - pitch };
+      this.tick(input);
+    }
+    if (this.left >= this.P.dt) this.left = 0;
+    if (this.speed < 1) this.slowed ||= this.track.some(([, keys]) => keys !== 0);
     return this.left / this.P.dt;
   }
+  /** How far the last tick turned the view. A demo, a recording, a gamepad or a helper does that; the mouse turns it between the ticks. */
+  private turn = STILL;
+  /** The view to draw: the turn of the last tick is blended like the places are, and the mouse counts at once. */
+  look(eyes: Look, blend: number): Look { return { yaw: eyes.yaw - this.turn.yaw * (1 - blend), pitch: eyes.pitch - this.turn.pitch * (1 - blend) }; }
   tick(raw: Input): void {
-    const input = quantize(raw);
+    const input = quantize(raw); this.tooFar = 0;
     this.before = copyWorld(this.w);
     if (this.w.tick % 6 === 0) { this.rewind.push({ w: this.before, version: this.version }); if (this.rewind.length > 400) this.rewind.shift(); }
     record(this.track, input); this.ticks++;
@@ -132,8 +154,17 @@ export class Session {
     this.onTick(this.w);
     this.gifts();
   }
-  /** Go back by about the given time. */
+  /** Seconds that rewinding has gone further back than asked. */
+  private tooFar = 0;
+  /** Rewind by this much, once per picture while the key is held. Worlds are stored some ticks apart: what one jump goes too far is taken off the next wishes, so the pace is the same at any number of pictures per second. */
   back(seconds: number): void {
+    this.tooFar -= seconds;
+    if (this.tooFar >= 0 || !this.rewind.length) return;
+    const from = this.w.time;
+    this.stepBack(-this.tooFar); this.tooFar += from - this.w.time;
+  }
+  /** Go back to the first stored world that is at least so many seconds old. */
+  stepBack(seconds: number): void {
     this.commands.push([this.ticks, 'back', seconds]);
     const target = this.w.time - seconds;
     let k: Kept | undefined;
@@ -166,7 +197,7 @@ export class Rerun {
   private obey(): void {
     const s = this.session;
     for (let c = this.r.commands[this.next]; c && c[0] <= s.ticks; c = this.r.commands[++this.next]) {
-      if (c[1] === 'stack') s.restack(c[2], c[3]); else if (c[1] === 'back') s.back(c[2]); else if (c[1] === 'save') s.save(); else s.load();
+      if (c[1] === 'stack') s.restack(c[2], c[3]); else if (c[1] === 'back') s.stepBack(c[2]); else if (c[1] === 'save') s.save(); else s.load();
     }
   }
   /** Is the world now exactly as it was at the end of the recording? */

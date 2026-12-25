@@ -72,7 +72,7 @@ Every amount that a rule computes is limited, and speed ends at 1,000,000 m/s. R
 | [src/rows](../src/rows) | checks and compiles rows; slider changes, morph between two tricks, nearest known trick, share links |
 | [src/hands](../src/hands) | scripted hands: what a player does with keys and mouse, used by demos, aids and tests |
 | [src/finder](../src/finder) | the search bot and the glitch finder ([MAP-Elites](https://arxiv.org/abs/1504.04909)) |
-| [src/game](../src/game), [src/modes](../src/modes) | a running session with rewind and ghosts; first run, courses, puzzles, lab, editor |
+| [src/game](../src/game), [src/modes](../src/modes) | a running session with rewind and ghosts, keys, storage in the browser, training aids and helpers; first run, courses, puzzles, lab, editor |
 | [src/render](../src/render), [src/ui](../src/ui) | picture and sound ([three.js](https://threejs.org/), Web Audio); interface ([Preact](https://preactjs.com/)) |
 | [tools](../tools) | try a trick, build and solve levels, medals, search for shortcuts, write these reference pages |
 | [experiments](../experiments), [analysis](../analysis) | the experiments and their statistics |

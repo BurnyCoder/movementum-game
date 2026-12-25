@@ -1,14 +1,18 @@
 /** The card of one block: what it does, how to do it, and every slider of every rule it is made of. */
 import { useMemo, useState } from 'preact/hooks';
-import { CARD, FORMS, FORM_IDS, type FormId, type Slider } from '../forms/vocabulary';
+import { CARD, FORMS, FORM_IDS, MEASURES, MOVERS, SLOTS, type FormId, type Slider } from '../forms/vocabulary';
+import { picksOf } from '../hands/demo';
+import { isOwnMap, partsOf } from '../modes/editor';
 import { switches } from '../rows/morph';
-import { nearest } from '../rows/nearest';
+import { nearest, wordsOf } from '../rows/nearest';
 import { copyOf, emptyRule, isOwn } from '../rows/own';
 import { checkBlock, checkRule } from '../rows/schema';
 import { asPlain, family, marks, rangeOf, show, unitOf } from '../rows/sliders';
 import type { Block, RuleData } from '../rows/schema';
-import { addBlock, chosen, editBlock, familyOf, forgetBlock, keepBlock, mode, openCard, panel, reg, removeBlock, restart, say as tell, setStack, wheel } from './store';
-import { openLab } from '../modes/lab';
+import { addBlock, chosen, editBlock, familyOf, forgetBlock, game, keepBlock, level, mode, openCard, panel, reg, removeBlock, say as tell, setStack, wheel } from './store';
+import { labBlock, openLab, startOver } from '../modes/lab';
+import { putDown } from './building';
+import { useFocus } from './panel';
 
 export const Badge = ({ b }: { b: Block }) => (
   <span class={`badge ${b.idea ? 'idea' : b.badge === 'source code' ? 'source' : b.badge === 'model' ? 'model' : ''}`} title={b.idea ? 'My own idea, not taken from a game' : b.badge === 'source code' ? 'Numbers read in published source code or a decompilation' : b.badge === 'documented' ? 'Numbers from guides or measurements' : 'A model: the real cause or numbers are unknown'}>
@@ -27,9 +31,9 @@ export function Card({ id }: { id: string }) {
   const problems = own || changed ? checkBlock({ ...now, sources: ['-'] }) : [];
   /** Structural changes of a home-made block: first work the slider changes in, then change the list of rules. */
   const restructure = (f: (b: Block) => void): void => { const b = structuredClone(on ? reg.edited(pick) : base); f(b); keepBlock(b); if (on) editBlock(id, { edits: {} }); };
-  const save = (): void => { if (!pick) return; const name = `My ${base.name.charAt(0).toLowerCase()}${base.name.slice(1)}`.replace(/^My my /, 'My '), b = copyOf(reg, pick, name); keepBlock(b); setStack(chosen.value.map((c) => (c.id === id ? { id: b.id, strength: 1 } : c))); openCard.value = b.id; tell('Saved under "My blocks". You can rename it here.'); };
+  const save = (): void => { if (!pick) return; const name = `My ${base.name.charAt(0).toLowerCase()}${base.name.slice(1)}`.replace(/^My my /, 'My '), b = copyOf(reg, pick, name), kept = keepBlock(b); if (!setStack(chosen.value.map((c) => (c.id === id ? { id: b.id, strength: 1 } : c)))) return; openCard.value = b.id; if (kept) tell('Saved under "My blocks". You can rename it here.'); };
   return (
-    <aside class="side" aria-label={`Card: ${base.name}`}>
+    <aside class="side" aria-label={`Card: ${base.name}`} ref={useFocus()} tabIndex={-1}>
       <header>
         <button class="small quiet" onClick={() => (openCard.value = null)} aria-label="Back">←</button>
         {own ? <input class="grow title" type="text" aria-label="Name of your block" value={base.name} maxLength={60} onChange={(e) => { const name = e.currentTarget.value.trim(); if (name) restructure((b) => { b.name = name; }); }} /> : <h2>{base.name}</h2>}<Badge b={base} />
@@ -42,10 +46,13 @@ export function Card({ id }: { id: string }) {
         {base.how && <p><b>How:</b> {base.how}</p>}
         {base.why && <p class="dim"><b>Why it works:</b> {base.why}</p>}
         {base.note && <p class="dim fine">{base.note}</p>}
+        {base.typedIn && <p class="dim fine">The result is typed in: this block sets it directly. It shows what happens, not why.</p>}
+        <Needs list={needsOf(base)} />
+        {base.demo && <TriedOn b={base} />}
         <div class="row wrap">
           {on ? <button onClick={() => editBlock(id, { edits: {}, strength: 1, morph: undefined })}>Original values</button> : <button class="main" onClick={() => addBlock(id)}>Turn on</button>}
           {base.demo && <button onClick={() => openLab(id)}>Practice room</button>}
-          {mode.value !== 'home' && on && <button class="quiet" onClick={restart}>Restart</button>}
+          {mode.value !== 'home' && on && <button class="quiet" onClick={startOver}>Restart</button>}
           {on && <button class="quiet" onClick={save}>Save as my own</button>}
           {on && !own && <button class="quiet" onClick={() => { removeBlock(id); }}>Turn off</button>}
           {own && <button class="quiet" onClick={() => (sure ? forgetBlock(id) : setSure(true))}>{sure ? 'Really delete?' : 'Delete'}</button>}
@@ -60,13 +67,43 @@ export function Card({ id }: { id: string }) {
           <section class="rule" key={name}>
             <h3>Thrown thing: {name}</h3>
             {(['speed', 'up', 'inherits', 'gravity', 'bounce', 'fuse', 'arm', 'most'] as const).filter((k) => t[k] !== undefined).map((k) => <Value key={k} name={k} s={{ kind: 'number', neutral: 0, help: 'Launch setting', dim: k === 'speed' || k === 'up' ? 'speed' : 'any', range: [0, 100] }} v={t[k]} units={base.units} on={free} set={(v) => edit(`things.${name}.${k}`, v)} />)}
-            {t.rules?.map((r, j) => <Rule key={j} b={base} r={r} original={r} i={j} all={all} on={free} cardId={id} edit={(p, v) => edit(`things.${name}.rules.${p}`, v)} />)}
+            {t.rules?.map((r, j) => <Rule key={j} thrown b={base} r={r} original={r} i={j} all={all} on={free} cardId={id} edit={(p, v) => edit(`things.${name}.rules.${p}`, v)} />)}
           </section>
         ))}
         {(base.sources.length > 0 || base.links) && <div class="fine"><b>Sources</b>{[...base.sources, ...(base.links ?? [])].map((s) => <div key={s}><a href={s} target="_blank" rel="noreferrer">{s.replace(/^https?:\/\/(www\.)?/, '').slice(0, 58)}</a></div>)}</div>}
       </div>
     </aside>
   );
+}
+
+interface Need { id: string; name: string; piece: boolean; there: boolean }
+/** What the trick does not work without: other blocks, or a piece on the map. Its own practice room has the pieces, but some of them are built there without their name. Things that this version does not know are left out. */
+export function needsOf(b: Block): Need[] {
+  const room = mode.value === 'lab' && labBlock.value === b.id;
+  return (b.needs ?? []).flatMap((id): Need[] => {
+    const kind = reg.kinds.get(id);
+    if (kind) return [{ id, name: kind.name, piece: true, there: room || Boolean(level.value?.pieces.some((p) => p.kind === id)) }];
+    return reg.has(id) ? [{ id, name: reg.block(id).name, piece: false, there: chosen.value.some((c) => c.id === id && c.strength > 0) }] : [];
+  });
+}
+/** What is missing can be added here, but not in a puzzle. */
+function Needs({ list }: { list: Need[] }) {
+  const add = (id: string): void => {
+    const part = partsOf(reg.kinds.values()).find((p) => p.id === id);
+    if (!part) { addBlock(id); return; }
+    const own = isOwnMap(level.value!);
+    if (putDown(part)) tell(`${part.name} is now where you looked${own ? '' : ', in your own copy of this map'}`);
+  };
+  const item = ({ id, name, piece, there }: Need): preact.JSX.Element => {
+    if (there || mode.value === 'puzzle' || !game.session) return <span key={id}>{name} <span class="dim">({there ? (piece ? 'on this map' : 'on') : 'missing'})</span></span>;
+    return <button key={id} class="small" onClick={() => add(id)}>{piece ? `Put down: ${name}` : `Turn on: ${name}`}</button>;
+  };
+  return list.length === 0 ? null : <div class="row wrap fine"><b>Needs:</b>{list.map(item)}</div>;
+}
+/** The other blocks that are on in the demonstration, first of all the walking rules. */
+function TriedOn({ b }: { b: Block }) {
+  const names = picksOf(b).filter((p) => p.id !== b.id).map((p) => reg.block(p.id).name);
+  return names.length === 0 ? null : <p class="dim fine">Tried on: {names.join(', ')}</p>;
 }
 
 /** Slide this trick into another one. */
@@ -83,16 +120,19 @@ function Morph({ b, to, t, set }: { b: Block; to?: string; t: number; set: (to: 
   );
 }
 
-function Rule({ b, r, original, i, all, on, edit, own, cardId }: { cardId: string; b: Block; r: RuleData; original: RuleData; i: number; all: boolean; on: boolean; edit: (path: string, v: unknown) => void; own?: () => void }) {
+/** Has this setting of the rule card no meaning here? The checker knows, and refuses it. Any value will do for the question except "self", the usual one of "on", which is let through everywhere. */
+const pointless = (form: FormId, key: string, thrown: boolean): boolean => checkRule({ form, [key]: ['other'] }, {}, thrown).some((p) => p.startsWith(`"${key}" does nothing`));
+/** "thrown" marks a rule of a thrown thing. */
+function Rule({ b, r, original, i, all, on, edit, own, cardId, thrown = false }: { cardId: string; b: Block; r: RuleData; original: RuleData; i: number; all: boolean; on: boolean; edit: (path: string, v: unknown) => void; own?: () => void; thrown?: boolean }) {
   const info = FORMS[r.form], [open, setOpen] = useState(false), kin = family(reg, b, r);
-  const used = Object.entries(info.sliders).filter(([k]) => all || r[k] !== undefined), card = Object.entries(CARD).filter(([k]) => k !== 'tag' && (all || r[k] !== undefined));
+  const used = Object.entries(info.sliders).filter(([k]) => all || r[k] !== undefined), card = Object.entries(CARD).filter(([k]) => k !== 'tag' && (all || r[k] !== undefined) && !pointless(r.form, k, thrown));
   return (
     <section class="rule">
       <div class="row"><h3 class="grow" title={info.plain}>{info.title}</h3>{r.tag !== undefined && <span class="badge">{String(r.tag)}</span>}{own && <button class="small quiet" onClick={own} aria-label={`Remove ${info.title}`}>✕</button>}</div>
       <p class="fine dim">{info.plain}</p>
       {used.map(([k, s]) => k === 'parts' ? <Parts key={k} r={r} on={on} units={b.units} edit={(p, v) => edit(`${i}.parts.${p}`, v)} /> : (
         <Value key={k} name={k} s={s} v={r[k]} original={original[k]} units={b.units} on={on} set={(v) => edit(`${i}.${k}`, v)} at={marks(reg, r.form, r.tag, k)} pin={(x) => { wheel.value = { id: cardId, path: `${i}.${k}`, ...x }; tell(`The mouse wheel now turns "${x.label}" while you play`); }} />))}
-      {card.map(([k, s]) => <Value key={k} name={k} s={s} v={r[k]} original={original[k]} units={b.units} on={on} set={(v) => edit(`${i}.${k}`, v)} />)}
+      {card.map(([k, s]) => k === 'slot' && !Array.isArray(r[k]) ? <Choice key={k} title="Moment in the tick" help={s.help} v={String(r[k] ?? '')} list={['', ...SLOTS]} on={on} set={(v) => edit(`${i}.${k}`, v || null)} /> : <Value key={k} name={k} s={s} v={r[k]} original={original[k]} units={b.units} on={on} set={(v) => edit(`${i}.${k}`, v)} />)}
       <button class="small quiet" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Formula and relatives'}</button>
       {kin.length > 1 && <button class="small quiet" onClick={() => { familyOf.value = { form: r.form, tag: String(r.tag ?? r.form) }; openCard.value = null; panel.value = 'family'; }}>Compare {kin.length + 1} tricks</button>}
       {open && <><div class="formula">{info.formula}</div>{kin.length > 0 && <div class="chips">{kin.slice(0, 24).map((o) => <button class="small" key={o.id} onClick={() => { openCard.value = o.id; panel.value = 'stack'; }}>{o.name}</button>)}</div>}</>}
@@ -101,7 +141,7 @@ function Rule({ b, r, original, i, all, on, edit, own, cardId }: { cardId: strin
 }
 function Parts({ r, on, units, edit }: { r: RuleData; on: boolean; units?: Record<string, number>; edit: (path: string, v: unknown) => void }) {
   const list = (r.parts ?? []) as Record<string, unknown>[];
-  return <>{list.map((p, i) => <div key={i} class="list"><span class="fine">Direction: {say(p.axis)}</span>{(['keep', 'add', 'floor', 'ceiling'] as const).filter((k) => p[k] !== undefined).map((k) => <Value key={k} name={k} s={FORMS.kick.sliders[k]!} v={p[k]} units={units} on={on} set={(v) => edit(`${i}.${k}`, v)} />)}</div>)}</>;
+  return <>{list.map((p, i) => <div key={i} class="list"><DirectionValue title="Direction" help="Which way this part of the kick works" v={p.axis ?? 'up'} on={on} set={(v) => edit(`${i}.axis`, v)} />{(['keep', 'add', 'floor', 'ceiling'] as const).filter((k) => p[k] !== undefined).map((k) => <Value key={k} name={k} s={FORMS.kick.sliders[k]!} v={p[k]} units={units} on={on} set={(v) => edit(`${i}.${k}`, v)} />)}</div>)}</>;
 }
 
 /** Lists of events and conditions are typed, separated by commas. Mistakes are refused and explained. */
@@ -113,16 +153,20 @@ function TextList({ name, title, help, v, set }: { name: string; title: string; 
     const bad = name === 'name' ? [] : checkRule({ form: 'kick', [name]: value });
     if (bad.length) tell(bad[0]!); else set(value);
   };
-  return <div class="slider"><label title={help}>{title}</label><input type="text" class="wide" value={text} title={help} onChange={(e) => put(e.currentTarget.value)} /></div>;
+  return <div class="slider"><label title={help}>{title}</label><input type="text" class="wide" value={text} title={help} aria-label={title} onChange={(e) => put(e.currentTarget.value)} /></div>;
 }
 
 interface ValueProps { name: string; s: Slider; v: unknown; original?: unknown; units?: Record<string, number>; on: boolean; set: (v: unknown) => void; at?: ReturnType<typeof marks>; pin?: (x: { lo: number; hi: number; label: string; unit?: string }) => void }
+/** A list to choose from. The empty choice leaves the setting out, so that the rule does what its form does by itself. */
+function Choice({ title, help, v, list, on, set }: { title: string; help: string; v: string; list: readonly string[]; on: boolean; set: (v: string) => void }) {
+  return <div class="slider"><label title={help}>{title}</label><select disabled={!on} value={v} aria-label={title} onChange={(e) => set(e.currentTarget.value)}>{list.map((c) => <option key={c} value={c}>{c || 'as usual'}</option>)}</select></div>;
+}
 /** One slider. Plain numbers can be dragged; choices are lists; anything else is typed as a formula. */
 function Value({ name, s, v, original, units, on, set, at = [], pin }: ValueProps) {
-  const title = name.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/^./, (c) => c.toUpperCase());
-  if (s.kind === 'choice') return <div class="slider"><label title={s.help}>{title}</label><select disabled={!on} value={String(v ?? s.neutral)} onChange={(e) => set(e.currentTarget.value)}>{s.choices!.map((c) => <option key={c}>{c}</option>)}</select></div>;
-  if (s.kind === 'flag') return <div class="slider"><label title={s.help}>{title}</label><input type="checkbox" disabled={!on} checked={Boolean(v ?? s.neutral)} onChange={(e) => set(e.currentTarget.checked)} /></div>;
-  if (s.kind === 'direction') return <DirectionValue title={title} help={s.help} v={v ?? s.neutral ?? ''} on={on} set={set} />;
+  const title = wordsOf(name).replace(/^./, (c) => c.toUpperCase());
+  if (s.kind === 'choice') return <Choice title={title} help={s.help} v={String(v ?? s.neutral)} list={s.choices!} on={on} set={set} />;
+  if (s.kind === 'flag') return <label class="slider" title={s.help}>{title}<input type="checkbox" disabled={!on} checked={Boolean(v ?? s.neutral)} onChange={(e) => set(e.currentTarget.checked)} /></label>;
+  if (s.kind === 'direction') return <DirectionValue title={title} help={s.help} v={v ?? s.neutral ?? ''} more={MORE[name]} on={on} set={set} />;
   if (on && EDITABLE.has(name)) return <TextList name={name} title={title} help={s.help} v={v} set={set} />;
   if (s.kind !== 'number') return v === undefined ? null : <div class="slider"><label title={s.help}>{title}</label><span class="fine">{Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join(', ') : say(v)}</span></div>;
   const p = asPlain(v ?? s.neutral, units), first = asPlain(original ?? v ?? s.neutral, units);
@@ -149,21 +193,24 @@ function Formula({ title, help, v, original, on, set, text }: { title: string; h
   );
 }
 const COMMON = ['keys', 'travel', 'motion', 'facing', 'view', 'side', 'up', 'down', 'normal', 'wall', 'along wall', 'downhill', 'anchor', 'beside travel', 'old motion'];
-/** A direction is a named one, turned by an angle. Turning a push from 0 to 180 degrees is how a speed limit becomes an engine. */
-function DirectionValue({ title, help, v, on, set }: { title: string; help: string; v: unknown; on: boolean; set: (v: unknown) => void }) {
+/** What some of these sliders offer besides directions, with the names on the card: plain measures of speed, and moving things. None of them can be turned. */
+const MORE: Record<string, Record<string, string>> = { measure: { flat: 'flat', speed: 'speed' }, relativeTo: { '': 'the world', ...MOVERS } };
+/** A direction is a named one, turned by an angle. Turning a push from 0 to 180 degrees is how a speed limit becomes an engine. "more" comes from the list above. */
+function DirectionValue({ title, help, v, more = {}, on, set }: { title: string; help: string; v: unknown; more?: Record<string, string>; on: boolean; set: (v: unknown) => void }) {
   const o = typeof v === 'object' && v !== null ? (v as { of?: unknown; rotate?: unknown }) : null, turned = o !== null && typeof o.of === 'string' && Object.keys(o).every((k) => k === 'of' || k === 'rotate');
   if (o && !turned) return <div class="slider"><label title={help}>{title}</label><span class="formula">{JSON.stringify(v)}</span></div>;
-  const name = turned ? (o.of as string) : String(v), angle = turned ? (typeof o.rotate === 'number' ? (o.rotate * 180) / Math.PI : parseFloat(String(o.rotate ?? 0))) : 0, plain = ['flat', 'speed', 'drive', ''].includes(name);
-  const options = [...new Set([name, 'flat', 'speed', ...COMMON, ...COMMON.slice(0, 5).map((x) => `-${x}`)])];
-  const put = (n: string, a: number): void => set(a === 0 || ['flat', 'speed', 'drive', ''].includes(n) ? n : { of: n, rotate: `${a} deg` });
+  const name = turned ? (o.of as string) : String(v), angle = turned ? (typeof o.rotate === 'number' ? (o.rotate * 180) / Math.PI : parseFloat(String(o.rotate ?? 0))) : 0, still = (n: string): boolean => n === '' || n in more || (MEASURES as readonly string[]).includes(n), plain = still(name);
+  const options = [...new Set([name, ...Object.keys(more), ...COMMON, ...COMMON.slice(0, 5).map((x) => `-${x}`)])];
+  const put = (n: string, a: number): void => set(n === '' ? null : a === 0 || still(n) ? n : { of: n, rotate: `${a} deg` });
   return (
     <div class="slider"><label title={help}>{title}{!plain && <span class="dim"> turned {Math.round(angle)}°</span>}</label>
-      <select disabled={!on} value={name} aria-label={title} onChange={(e) => put(e.currentTarget.value, angle)}>{options.map((x) => <option key={x} value={x}>{x === '' ? 'as measured' : x.startsWith('-') ? `opposite of ${x.slice(1)}` : x}</option>)}</select>
+      <select disabled={!on} value={name} aria-label={title} onChange={(e) => put(e.currentTarget.value, angle)}>{options.map((x) => <option key={x} value={x}>{more[x] ?? (x === '' ? 'as measured' : x.startsWith('-') ? `opposite of ${x.slice(1)}` : x)}</option>)}</select>
       {!plain && <div class="bar"><input type="range" disabled={!on} aria-label={`${title}: turned by`} min={-180} max={180} step={5} value={angle} onInput={(e) => put(name, Number(e.currentTarget.value))} /></div>}
     </div>
   );
 }
 
-export function Drag({ label, help, x, lo, hi, text, onDrag }: { label: string; help?: string; x: number; lo: number; hi: number; text: string; onDrag: (x: number) => void }) {
-  return <div class="slider"><label title={help}>{label} {help && <span class="dim fine">{help}</span>}</label><span class="value">{text}</span><div class="bar"><input type="range" aria-label={label} min={lo} max={hi} step={(hi - lo) / 200} value={x} onInput={(e) => onDrag(Number(e.currentTarget.value))} /></div></div>;
+/** A slider with a text for its value. "of" says what it belongs to where several have the same label. A screen reader says the text and not the bare number. */
+export function Drag({ label, of, help, x, lo, hi, text, onDrag }: { label: string; of?: string; help?: string; x: number; lo: number; hi: number; text: string; onDrag: (x: number) => void }) {
+  return <div class="slider"><label title={help}>{label} {help && <span class="dim fine">{help}</span>}</label><span class="value">{text}</span><div class="bar"><input type="range" aria-label={of ? `${label} of ${of}` : label} aria-valuetext={text} min={lo} max={hi} step={(hi - lo) / 200} value={x} onInput={(e) => onDrag(Number(e.currentTarget.value))} /></div></div>;
 }

@@ -1,9 +1,9 @@
 /** Generated sound with the Web Audio API (https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API): wind that follows speed, and short tones for events. */
 export class Sound {
-  private ctx: AudioContext | null = null; private wind: GainNode | null = null; private filter: BiquadFilterNode | null = null; private out: GainNode | null = null;
+  private ctx: AudioContext | null = null; private wind: GainNode | null = null; private filter: BiquadFilterNode | null = null; private out: GainNode | null = null; private hushed = false;
   /** Browsers only allow sound after a click, and a few have none at all: the game then stays silent. */
   wake(): void {
-    if (this.ctx) return void this.ctx.resume();
+    if (this.ctx) { if (!this.hushed) void this.ctx.resume(); return; }
     if (typeof AudioContext === 'undefined') return;
     const c = (this.ctx = new AudioContext()), noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = noise.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -11,6 +11,14 @@ export class Sound {
     this.out = c.createGain(); this.wind = c.createGain(); this.wind.gain.value = 0;
     this.filter = c.createBiquadFilter(); this.filter.type = 'bandpass'; this.filter.Q.value = 0.6;
     src.connect(this.filter).connect(this.wind).connect(this.out).connect(c.destination); src.start();
+    if (this.hushed) void c.suspend();
+  }
+  /** Be silent, or go on. For the menu and a hidden tab, where no picture is drawn that could turn the wind down. The wind starts again from nothing. */
+  hush(on: boolean): void {
+    if (on === this.hushed) return;
+    this.hushed = on;
+    if (on && this.wind) this.wind.gain.value = 0;
+    void (on ? this.ctx?.suspend() : this.ctx?.resume());
   }
   set(volume: number, speed: number): void {
     if (!this.ctx || !this.wind || !this.filter || !this.out) return;

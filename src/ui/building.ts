@@ -1,19 +1,36 @@
 /** Mouse and keys while you build: the world stands still, you fly through it, pick pieces and drag them. */
-import { game, editLevel, level, mode, openCard, panel, picked, say, settings } from './store';
-import { move } from '../modes/editor';
-import { keyBit } from '../forms/readings';
+import { effect } from '@preact/signals';
+import { game, editLevel, level, mode, openCard, panel, picked, reg, say, settings } from './store';
+import { toggle } from './panel';
+import { move, place, type Part } from '../modes/editor';
+import { forwardOf, keyBit } from '../forms/readings';
 import type { Key } from '../forms/vocabulary';
-import { add, mul, vec, len, unit, type Vec } from '../sim/vec';
+import type { LevelData } from '../rows/schema';
+import { add, mad, mul, vec, len, unit, UP, type Vec } from '../sim/vec';
 import { cos, sin } from '../sim/dmath';
 
 export const building = (): boolean => panel.value === 'build' && !openCard.value;
+/** No piece stays marked when you stop building, however you left. */
+effect(() => { if (!building()) { picked.value = null; game.scene?.outline(null); } });
 
 /** N: build here, or play on from where you flew to. */
 export function toggleBuild(): void {
   if (mode.value === 'puzzle') { say('Puzzles cannot be rebuilt. Try it in the sandbox.'); return; }
-  const open = panel.value !== 'build';
-  openCard.value = null; panel.value = open ? 'build' : 'none'; picked.value = null; game.scene?.outline(null);
-  if (open) game.controls?.release(); else game.controls?.lock();
+  if (!toggle('build')) game.controls?.lock();
+}
+
+/** Change the map and pick one of its pieces. The pick comes first, because the picture marks it together with the change. False when the change does not work. */
+export function editAndPick(next: LevelData, piece: number | null): boolean {
+  const before = picked.value; picked.value = piece;
+  const worked = editLevel(next);
+  if (!worked) picked.value = before;
+  return worked;
+}
+
+/** Put a part where the middle of the picture points, or ten metres ahead if there is nothing. "pick" also opens its sliders. False when it does not work. */
+export function putDown(part: Part, pick = false): boolean {
+  const b = game.session!.w.bodies[0]!, yaw = game.controls!.yaw, hit = game.scene?.pick(0, 0), at = hit && hit.far < 120 ? hit.at : mad(mad(b.p, UP, 1), forwardOf(yaw), 10);
+  return editAndPick(place(level.value!, part, at, yaw, reg.kinds), pick ? level.value!.pieces.length : null);
 }
 
 /** Metres per second while flying, and how much faster with the sprint key. */

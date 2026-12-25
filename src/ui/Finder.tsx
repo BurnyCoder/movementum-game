@@ -1,6 +1,6 @@
 /** The glitch finder: a map of all kinds of movement that the search has found so far, with the fastest find of each kind in its cell. */
-import { computed, signal } from '@preact/signals';
-import { body, chosen, game, keepBlock, level, panel, play, reg, say, setStack, speedText, settings } from './store';
+import { computed, effect, signal } from '@preact/signals';
+import { blockOf, body, chosen, game, keepBlock, level, mode, openCard, panel, play, reg, say, setStack, speedText, settings, warn } from './store';
 import type { LevelData } from '../rows/schema';
 import type { Chosen } from '../rows/registry';
 import { SIZE, START, SECONDS, TURNING, type Elite, type Options } from '../finder/elites';
@@ -16,49 +16,63 @@ import { Drag } from './Card';
 const FIELD: LevelData = { id: 'finder-field', name: 'Open field', mode: 'sandbox', spawn: { at: [0, 0.001, 0], speed: START }, floor: -1e4, pieces: [{ at: [0, -5, 0], size: [20000, 10, 20000] }] };
 /** The search goes on while you play a find, so its state lives outside the panel. */
 const cells = signal<(Elite | null)[]>([]), runs = signal(0), picked = signal<number | null>(null), busy = signal(false);
-const begun = signal<{ chosen: Chosen[]; body: string; level: LevelData }>({ chosen: [], body: 'person', level: FIELD });
 const options = signal<Options>({ sliders: true, mix: true, ceiling: 100, steerable: true }), here = signal(false);
-let workers: Worker[] = [], per: number[] = [], shared = 0;
+const begun = signal<{ chosen: Chosen[]; body: string; level: LevelData; options: Options }>({ chosen: [], body: 'person', level: FIELD, options: options.value });
+let workers: Worker[] = [], shared = 0;
 /** Half the processor, so that the game stays smooth. */
 const MANY = Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
 const top = computed(() => Math.max(1, ...cells.value.map((c) => c?.result.held ?? 0)));
 
-function stop(): void { workers.forEach((w) => w.terminate()); workers = []; busy.value = false; }
+function rest(): void { workers.forEach((w) => w.terminate()); workers = []; }
+function stop(): void { rest(); busy.value = false; }
 function start(): void {
-  stop();
   const l = here.value && level.value ? { ...level.value, spawn: { ...level.value.spawn, speed: START } } : FIELD;
-  begun.value = { chosen: structuredClone(chosen.value), body: body.value, level: l };
-  cells.value = Array.from({ length: SIZE * SIZE }, () => null); runs.value = 0; picked.value = null; busy.value = true; per = [];
+  begun.value = { chosen: structuredClone(chosen.value), body: body.value, level: l, options: options.value };
+  cells.value = Array.from({ length: SIZE * SIZE }, () => null); runs.value = 0; picked.value = null; busy.value = true;
+  work();
+}
+/** Everything found so far, as the workers tell it to each other. */
+const found = (): ToWorker => ({ type: 'welcome', list: cells.value.flatMap((c, k): [number, Elite][] => (c ? [[k, c]] : [])) });
+/** Send new workers out. After a break they go on with what was found before it. */
+function work(): void {
+  rest();
   // Levels are left out: a search happens in one place, and they are most of the data.
-  const data = { ...reg.data, levels: [] }, seed = Math.floor(Math.random() * 1e6);
+  const data = { ...reg.data, levels: [] }, seed = Math.floor(Math.random() * 1e6), before = runs.value, per: number[] = [], { level: l, ...from } = begun.value;
   workers = Array.from({ length: MANY }, (_, i) => {
     const w = new Worker(new URL('../finder/worker.ts', import.meta.url), { type: 'module' }), send = (m: ToWorker): void => w.postMessage(m);
     w.onmessage = (e: MessageEvent<FromWorker>) => {
       const m = e.data;
-      if (m.type === 'failed') { stop(); say(m.why); return; }
-      per[i] = m.runs; runs.value = per.reduce((a, b) => a + (b ?? 0), 0);
+      if (m.type === 'failed') { stop(); warn(m.why); return; }
+      per[i] = m.runs; runs.value = per.reduce((a, b) => a + (b ?? 0), before);
       const next = [...cells.value];
       let better = false;
       for (const [k, x] of m.list) if (!next[k] || x.result.held > next[k].result.held || (x.result.held === next[k].result.held && x.loop !== undefined)) { next[k] = x; better = true; }
       if (better) cells.value = next;
-      if (workers.length > 1 && performance.now() - shared > 4000) { shared = performance.now(); const all = cells.value.flatMap((c, k): [number, Elite][] => (c ? [[k, c]] : [])); workers.forEach((o) => o.postMessage({ type: 'welcome', list: all } satisfies ToWorker)); }
+      if (workers.length > 1 && performance.now() - shared > 4000) { shared = performance.now(); const all = found(); workers.forEach((o) => o.postMessage(all)); }
     };
-    w.onerror = () => { stop(); say('The search could not start in this browser'); };
-    send({ type: 'start', data, level: l, body: body.value, chosen: begun.value.chosen, options: options.value, seed: seed + i });
+    w.onerror = () => { stop(); warn('The search could not start in this browser'); };
+    send({ type: 'start', data, level: l, ...from, seed: seed + i });
+    if (before > 0) send(found());
     return w;
   });
 }
+// Nobody sees the finds in the menu, and a tab in the background should leave the processor alone.
+effect(() => { if (mode.value === 'home') stop(); });
+document.addEventListener('visibilitychange', () => { if (!busy.value) return; if (document.hidden) rest(); else work(); });
+
+/** Go to the place of the search with the stack of a find. */
+const enter = (picks: Chosen[]): boolean => play(begun.value.level, picks, begun.value.body, 'sandbox');
 /** Let the bot show a find, then hand over. */
 function show(e: Elite): void {
-  play(begun.value.level, e.chosen, begun.value.body, 'sandbox');
+  if (!enter(e.chosen)) return;
   game.demo = new Player(e.plan); game.demoEnds = SECONDS * (e.loop ? 2 : 1); panel.value = 'finder';
   say('Watch the keys. You are next.');
 }
 /** Press all changed tricks of a find into one block of your own. */
 function keep(e: Elite): void {
-  const parts = e.chosen.filter((c) => !reg.block(c.id).exclusive), name = window.prompt('Name of your glitch', 'My find');
+  const parts = e.chosen.filter((c) => !blockOf(c).exclusive), name = window.prompt('Name of your glitch', 'My find');
   if (!name || parts.length === 0) { if (name) say('Only the walking rules were changed. Copy a link instead.'); return; }
-  try { const b = combine(reg, parts, name.slice(0, 60)); keepBlock(b); play(begun.value.level, [...e.chosen.filter((c) => !parts.includes(c)), { id: b.id, strength: 1 }], begun.value.body, 'sandbox'); say(`"${name}" is under "My blocks" and switched on`); } catch (x) { say((x as Error).message); }
+  try { const b = combine(reg, parts, name.slice(0, 60)), kept = keepBlock(b); if (enter([...e.chosen.filter((c) => !parts.includes(c)), { id: b.id, strength: 1 }]) && kept) say(`"${name}" is under "My blocks" and switched on`); } catch (x) { warn((x as Error).message); }
 }
 
 /** One hue from dark to light: the lighter, the faster. */
@@ -86,10 +100,12 @@ function Find({ e }: { e: Elite }) {
       {what.length > 0 ? <ul class="fine">{what.slice(0, 8).map((t) => <li key={t}>{t}</li>)}</ul> : <span class="fine">Your own stack, only with other hands.</span>}
       {odd.slice(0, 2).map((t) => <p class="near fine" key={t}>{t}</p>)}
       {e.loop && <p class="fine"><b>A loop:</b> around the ninth second it is {e.loop.growth.toFixed(1)} times as fast as around the fourth. It needs {e.loop.needs.slice(0, 5).map(ruleName).join(', ')}. Take one away and it no longer grows.</p>}
-      <div class="row wrap"><button class="main" onClick={() => show(e)}>Watch, then try</button><button onClick={() => { setStack(structuredClone(e.chosen)); say('Switched on here'); }}>Switch on here</button><button onClick={() => keep(e)}>Name it</button><button onClick={() => { play(begun.value.level, e.chosen, begun.value.body, 'sandbox'); panel.value = 'finder'; void copyLink(); }}>Copy a link</button></div>
+      <div class="row wrap"><button class="main" onClick={() => show(e)}>Watch, then try</button><button onClick={() => { if (setStack(structuredClone(e.chosen))) say('Switched on here'); }}>Switch on here</button><button onClick={() => keep(e)}>Name it</button><button onClick={() => { if (enter(e.chosen)) { panel.value = 'finder'; void copyLink(); } }}>Copy a link</button></div>
     </div>
   );
 }
+/** A sign that a search goes on, wherever its panel is not in sight. */
+export const Searching = () => (busy.value && (panel.value !== 'finder' || openCard.value) ? <span class="pill row">Searching for glitches<button class="small" aria-label="Stop the search" onClick={stop}>Stop</button></span> : null);
 export function FinderPanel() {
   const o = options.value, set = (p: Partial<Options>): void => { options.value = { ...o, ...p }; }, e = picked.value === null ? null : cells.value[picked.value], count = cells.value.filter(Boolean).length;
   return (
