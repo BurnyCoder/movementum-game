@@ -17,6 +17,7 @@ SCALES = {
     "gains add": lambda ab, a, b, o: np.log(ab / np.maximum(1, a + b - o)),
     "gains add in speed squared": lambda ab, a, b, o: np.log(ab / np.sqrt(np.maximum(1, a**2 + b**2 - o**2))),
 }
+STEPS = [0, 0.5, 0.8, 0.95, 1.05, 1.25, 2, np.inf]  # classes of "speed of both together, divided by the speed of the better one alone"
 LIMIT = 1e6 * 0.999  # a pair that holds this speed for a second in the median is kept at the safety limit
 
 
@@ -128,21 +129,29 @@ def analyse(folder="pairs", seed=1):
             "gap": float(gap(s, same)), "shuffle p": shuffle_test(s, i, j, labels, rng), "cause-level p": t_p, "contrast per cause": dict(zip(np.unique(labels).tolist(), contrasts)),
             "interval, whole causes": bootstrap(s, i, j, labels, rng), "interval, blocks": bootstrap(s, i, j, labels, rng, False),
             "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)), "median, trick with itself": float(np.median(self_)),
-            "median gap": float(np.median(s[~same]) - np.median(s[same])),
+            "median gap": float(np.median(s[~same]) - np.median(s[same])), "median, different causes": float(np.median(s[~same])), "median, same cause": float(np.median(s[same])),
             **without_limit(s, i, j, labels, ~limit, extra),
             "gap by form (no shared form minus shared form)": float(s[~shared].mean() - s[shared].mean()) if shared.any() and (~shared).any() else None,
         }
+    for x in out.values():  # scores are logarithms of speeds, so a gap of -0.1 means 0.9 times the speed
+        x["gap as a factor"], x["interval as factors"] = float(np.exp(x["gap"])), [float(np.exp(v)) for v in x["interval, whole causes"]]
     plain = np.array([r["S_ab"] - r["S_a"] - r["S_b"] + r["S_0"] for r in rows])
     return {
         "scales": out, "pairs": rows, "blocks": chosen["blocks"], "causes": chosen["causes"], "dropped causes": chosen["dropped"], "single": single, "strengths": strong,
         "same-cause pairs": int(same.sum()), "different-cause pairs": int((~same).sum()),
-        "at the limit": int(limit.sum()), "at the limit, same cause": int((limit & same).sum()), "at the limit in the median": sum(r["S_ab"] >= LIMIT for r in rows),
+        "at the limit": int(limit.sum()), "at the limit, same cause": int((limit & same).sum()), "at the limit in the median": sum(r["S_ab"] >= LIMIT for r in rows), "at the limit, most frequent trick": most(rows, {b["block"]: b["name"] for b in chosen["blocks"]}),
         "single blocks at the limit": sorted(fast(lines(f"{folder}/pairs-singles.jsonl"), "2|")), "changed strengths at the limit": sorted(fast(lines(f"{folder}/strengths.jsonl"))),
         "plain sum score in m/s": {"mean gap": float(gap(plain, same)), "median gap": float(np.median(plain[~same]) - np.median(plain[same]))},
         "decision": decide(out, len(chosen["causes"])), "decision without pairs at the limit": decide(out, len(chosen["causes"]), " without pairs at the limit"),
         "gap below zero on every scale": all(x["gap"] < 0 for x in out.values()),
-        "controls": controls(folder, labels, names, chosen["seeds"]), "sensitivity": sensitivity(folder, names, labels),
+        "controls": controls(folder, labels, names, chosen["seeds"]), "together": together(folder, rows, same, chosen["seeds"]), "sensitivity": sensitivity(folder, names, labels),
     }
+
+
+def most(rows, names):
+    """The trick that takes part in most of the pairs that touched the safety limit."""
+    name, n = (Counter(r[k] for r in rows if r["at the limit"] for k in "ab").most_common(1) or [("none", 0)])[0]
+    return {"name": names.get(name, name), "pairs": n}
 
 
 def decide(scales, causes, which=""):
@@ -173,6 +182,19 @@ def controls(folder, labels, names, seeds):
     means = {n: float(np.mean([r[n] for r in neutral])) for n in SCALES}
     return {"neutral blocks": {n: {"mean": means[n], "largest": float(np.max(np.abs([r[n] for r in neutral]))), "as it should be": abs(means[n]) <= 0.05} for n in SCALES},
             "random inputs": {n: float(gap(np.array([r[n] for r in blind]), same)) for n in SCALES}}
+
+
+def together(folder, rows, same, seeds):
+    """Added after the results were known, so it tests nothing: does a second trick make you faster at all? Each pair is compared with the better one of
+    its two tricks alone. Pairs in which one trick is at strength 0 show what the search alone does to this ratio."""
+    ratio = lambda rs: np.array([r["S_ab"] / max(r["S_a"], r["S_b"]) for r in rs])
+    part = lambda k, n: {"k": int(k), "n": n, "share": float(k / n)}  # no interval: pairs that have a trick in common are not independent
+    neutral, all_ = scored(folder, "neutral", size=(32, seeds)), ratio(rows)
+    groups = {"all pairs": all_, "same cause": all_[same], "different causes": all_[~same], "one trick switched off": ratio(neutral)}
+    dead = sorted((r["gains add"] for r in neutral), key=abs)
+    return {k: {"median": float(np.median(q)), "a quarter faster": part((q >= 1.25).sum(), len(q)), "a fifth slower": part((q <= 0.8).sum(), len(q)), "ratios": [round(float(x), 4) for x in q], "classes": np.histogram(q, STEPS)[0].tolist()} for k, q in groups.items()} | {
+        "score with one trick switched off": {"median": float(np.median(dead)), "typical size": float(np.median(np.abs(dead))), "mean without its most extreme pair": float(np.mean(dead[:-1]))},
+        "more than the gains multiplied": part(sum(r["gains multiply"] > 0 for r in rows), len(rows)), "more than the gains added": part(sum(r["gains add"] > 0 for r in rows), len(rows))}
 
 
 def sensitivity(folder, names, labels):

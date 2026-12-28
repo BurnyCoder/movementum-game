@@ -7,15 +7,26 @@ from scipy import stats
 from data import share
 
 
-def corrected(first, changed, blocks):
+def later(changed, blocks, parts=("rules", "controls", "rivals")):
     """
-    How did experiment 2 end for the blocks that were corrected afterwards, and for the others? Exploratory: chosen after its result was known.
-    A block counts as corrected if its rules, its control or its rivals differ from the frozen version, or only the rules of its way of walking do
+    Tells for a block whether it was corrected after the frozen version: one of these parts of it, or only the rules of its way of walking
     (results/validation/changed-rows.json). Repairs of the simulation itself are not counted; they may touch any block.
     """
-    touched, rules = {b for k in ("rules", "controls", "rivals") for b in changed[k]}, set(changed["rules"])
+    touched, rules = {b for k in parts for b in changed[k]}, set(changed["rules"])
     walks = {b["id"]: [b["demo"].get("on"), *b["demo"].get("with", [])] for b in blocks if b.get("demo")}
-    group = lambda i: "corrected later" if i in touched else "only the walking rules corrected later" if any(w in rules for w in walks.get(i, [])) else "never corrected"
+    return lambda i: "corrected later" if i in touched else "only the walking rules corrected later" if any(w in rules for w in walks.get(i, [])) else "never corrected"
+
+
+def pairs_corrected(first, changed, blocks):
+    """How many of the tricks and pairs of experiment 3 had their own rules corrected later? All of them walk with the block "base"."""
+    group = later(changed, [], ("rules",))
+    fixed = {b["block"] for b in first["pairs"]["blocks"] if group(b["block"]) == "corrected later"}
+    return {"tricks corrected later": len(fixed), "pairs without a corrected trick": sum(p["a"] not in fixed and p["b"] not in fixed for p in first["pairs"]["pairs"]), "walking corrected": "base" in changed["rules"]}
+
+
+def corrected(first, changed, blocks):
+    """How did experiment 2 end for the blocks that were corrected afterwards, and for the others? Exploratory: chosen after its result was known."""
+    group = later(changed, blocks)
     tested = [x for x in first["cause"]["blocks"] if "dropped" not in x]
     groups = {name: [x["passes"] for x in tested if group(x["block"]) == name] for name in ("corrected later", "only the walking rules corrected later", "never corrected")}
     return {name: share(sum(passes), len(passes)) for name, passes in groups.items()}

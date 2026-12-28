@@ -75,9 +75,9 @@ def small(p):
 
 def pairs(r, name="pairs"):
     causes, by = r["causes"], {b["block"]: b["cause"] for b in r["blocks"]}
-    names = {"gains multiply": "Gains multiply", "gains add": "Gains add", "gains add in speed squared": "Gains add in speed squared"}
+    names = {"gains multiply": "Gains\nmultiply", "gains add": "Gains\nadd", "gains add in speed squared": "Squares of\nspeeds add"}
     table = np.array([[np.mean([p["gains multiply"] for p in r["pairs"] if {by[p["a"]], by[p["b"]]} == {x, y}]) for x in causes] for y in causes])
-    fig, (left, right) = plt.subplots(1, 2, figsize=(11.5, 5), gridspec_kw={"width_ratios": [1.9, 1], "wspace": 0.62})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(8.8, 4.3), gridspec_kw={"width_ratios": [1.75, 1], "wspace": 0.42})
     top = np.abs(table).max()
     im = left.imshow(np.where(np.tri(len(causes), dtype=bool), table, np.nan), cmap=DIVERGING, vmin=-top, vmax=top, aspect="auto")
     for y in range(len(causes)):
@@ -87,20 +87,40 @@ def pairs(r, name="pairs"):
     left.set_yticks(range(len(causes)), causes)
     left.grid(visible=False)
     left.spines[:].set_visible(False)
-    left.set_title("Mean score of a pair, by cause (bold: same cause)")
+    left.set_title("Mean score by cause (bold: same)")
     fig.colorbar(im, ax=left, shrink=0.75, pad=0.02, label="0 = the gains multiply")
     for y, key in enumerate(reversed(names)):
         s = r["scales"][key]
         for what, lw, alpha in (("interval, whole causes", 2, 0.45), ("interval, blocks", 5, 0.25)):
             right.plot(s[what], [y, y], color=BLUE, lw=lw, alpha=alpha, solid_capstyle="round")
         right.plot(s["gap"], y, "o", color=BLUE, ms=8, mec="white", mew=1.5)
-        right.text(s["gap"], y + 0.16, f"p {small(s['shuffle p'])} and {small(s['cause-level p'])}", ha="center", fontsize=8, color=SOFT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+        right.text(s["gap"], y + 0.16, f"p {small(s['shuffle p'])}, p {small(s['cause-level p'])}", ha="center", fontsize=8, color=SOFT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     right.axvline(0, color=INK, lw=1)
     right.set_yticks(range(len(names)), list(reversed(names.values())))
     right.set_ylim(-0.5, len(names) - 0.4)
     right.grid(axis="y", visible=False)
-    right.set_xlabel("Mean score of different causes minus same cause\n(thin: 95% interval over causes, thick: over blocks)")
-    right.set_title("Do different causes combine better?")
+    right.set_xlabel("Score of different minus same causes\n(thin: 95% interval over causes,\nthick: over tricks)")
+    right.set_title("Do different causes do better?")
+    save(fig, name)
+
+
+def together(r, name="pairs-together"):
+    """How much faster or slower a pair is than its better trick alone. Shares, because the three groups differ in size."""
+    labels = ["below 0.5", "0.5 to 0.8", "0.8 to 0.95", "0.95 to 1.05\n(about the same)", "1.05 to 1.25", "1.25 to 2", "above 2"]
+    fig, ax = plt.subplots(figsize=(8, 3.2))
+    for k, (key, label, colour) in enumerate((("different causes", "Different causes", BLUE), ("same cause", "Same cause", ORANGE), ("one trick switched off", "Control: one trick switched off", "#a5a49c"))):
+        n = sum(r[key]["classes"])
+        at, high = np.arange(len(labels)) + 0.28 * (k - 1), [100 * c / n for c in r[key]["classes"]]
+        ax.bar(at, high, 0.25, color=colour, label=f"{label} ({n} pairs)")
+        for x, y in zip(at, high):
+            ax.text(x, y + 0.8, f"{y:.0f}", ha="center", fontsize=7, color=SOFT)
+    ax.set_xticks(range(len(labels)), labels)
+    ax.grid(axis="x", visible=False)
+    ax.set_xlabel("Speed of both tricks together, divided by the speed of the better one alone")
+    ax.set_ylabel("Share of the pairs, %")
+    ax.set_ylim(0, 48)
+    ax.set_title("A second trick seldom makes you much faster", pad=26)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(-0.01, 1), ncols=3, borderaxespad=0.2, fontsize=8.5)
     save(fig, name)
 
 

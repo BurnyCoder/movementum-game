@@ -40,7 +40,7 @@ write("cause/blocks.json", {"beacon": "", "seeds": 5, "blocks": blocks})
 # Experiment 3
 names = [(f"trick {i}", CAUSES[i // 4]) for i in range(32)]
 alone = {n: 14 * (1.2 + 2 * rng.random()) for n, _ in names} | {"empty": 13.7}
-write("pairs/chosen.json", {"blocks": [{"block": n, "cause": c, "forms": ["pull" if i % 3 else "kick"]} for i, (n, c) in enumerate(names)], "causes": CAUSES, "dropped": [], "seeds": 10})
+write("pairs/chosen.json", {"blocks": [{"block": n, "name": n, "game": "Invented", "cause": c, "forms": ["pull" if i % 3 else "kick"]} for i, (n, c) in enumerate(names)], "causes": CAUSES, "dropped": [], "seeds": 10})
 single = lambda extra=1: [{"key": f"2|{n}|{s}", "held": v * extra} for n, v in alone.items() for s in range(1, 11)]
 write("pairs/pairs-singles.jsonl", single())
 write("pairs/strengths.jsonl", [{"key": f"{n}*{k}|{s}", "held": v * f} for n, v in alone.items() if n != "empty" for k, f in ((0.5, 0.9), (2, 1.2)) for s in range(1, 11)])

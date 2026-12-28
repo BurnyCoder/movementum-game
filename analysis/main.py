@@ -77,12 +77,18 @@ def write_pairs(r, tag=""):
         ["95% interval of the gap, over blocks", *[" to ".join(number(x) for x in s["interval, blocks"]) for s in r["scales"].values()]],
         *[line(label, k) for label, k in [("Gap of the medians", "median gap"), ("Gap by form instead of cause", "gap by form (no shared form minus shared form)"), ("Median, trick with itself", "median, trick with itself"),
           ("Gap without pairs at the limit *", "gap without pairs at the limit"), ("p, shuffle test, without them *", "shuffle p without pairs at the limit"), ("p, cause-level test, without them *", "cause-level p without pairs at the limit")]]])
+    t, part = r["together"], lambda s: f"{s['k']} of {s['n']} ({100 * s['share']:.0f}%)"
+    table(f"{tag}pairs-together", ["Pairs", "At least a quarter faster than the better trick alone", "At least a fifth slower", "Median: speed of both divided by the better one"], [
+        [label, part(t[k]["a quarter faster"]), part(t[k]["a fifth slower"]), number(t[k]["median"])] for label, k in (("Different causes", "different causes"), ("Same cause", "same cause"), ("One trick switched off (control)", "one trick switched off"))])
     names = {b["block"]: b["cause"] for b in r["blocks"]}
+    table(f"{tag}pairs-blocks", ["Cause", "Trick", "Game", "Alone, m/s"], [[b["cause"], b["name"], b["game"], number(r["single"][b["block"]])] for c in r["causes"] for b in r["blocks"] if b["cause"] == c])
     order = sorted(r["pairs"], key=lambda p: -p["gains multiply"])
-    row = lambda p: [p["a"], p["b"], "same" if names[p["a"]] == names[p["b"]] else "different", *[number(p[k]) for k in ("S_a", "S_b", "S_ab")], number(p["gains multiply"], 2)]
-    table(f"{tag}pairs-extremes", ["First trick", "Second trick", "Causes", "First alone, m/s", "Second alone, m/s", "Both, m/s", "Score"], [row(p) for p in order[:8] + order[-8:]])
+    called = {b["block"]: b["name"] for b in r["blocks"]}
+    row = lambda p: [called[p["a"]], called[p["b"]], "same" if names[p["a"]] == names[p["b"]] else "different", *[number(p[k]) for k in ("S_a", "S_b", "S_ab")], number(p["gains multiply"], 2)]
+    table(f"{tag}pairs-extremes", ["First trick", "Second trick", "Causes", "First", "Second", "Both", "Score"], [row(p) for p in order[:8] + order[-8:]])
     table(f"{tag}pairs-sensitivity", ["Setting", "Rank correlation with the usual scores", "Gap of these 40 pairs"], [[k, "" if k == "usual" else number(v["gains multiply"]["rank correlation"], 2), number(v["gains multiply"]["gap"], 2)] for k, v in r["sensitivity"].items()])
     figures.pairs(r, f"{tag}pairs")
+    figures.together(t, f"{tag}pairs-together")
 
 
 def write_maps(r, tag=""):
@@ -237,6 +243,8 @@ def main():
     side_by_side(out["first"], out)
     if (changed := read("validation/changed-rows.json")) and "cause" in out["first"]:
         out["first"]["cause"]["afterwards"] = repeat.corrected(out["first"], changed, blocks())
+        if "pairs" in out["first"]:
+            out["first"]["pairs"]["afterwards"] = repeat.pairs_corrected(out["first"], changed, blocks())
         two = {b["id"] for b in blocks() if len(set(b.get("demo", {}).get("control", {}).get("set", {})) - {"then"}) > 1}
         out["first"]["cause"]["control changes two sliders"] = sum("dropped" not in b and b["block"] in two for b in out["first"]["cause"]["blocks"])
         print("experiment 2, blocks", {k: percent(v) for k, v in out["first"]["cause"]["afterwards"].items()})

@@ -32,11 +32,11 @@ def percent(s):
 
 
 def flat(x, path=""):
-    """summary.json as path -> text. A share also gets ".text" and ".percent"."""
+    """summary.json as path -> text. A share also gets ".percent", and ".text" if it has an interval."""
     if isinstance(x, dict):
         out = {}
         if {"k", "n", "share"} <= x.keys():
-            out |= {f"{path}.text": percent(x)} | {f"{path}{end}.percent": f"{100 * x[k]:.0f}%" if x["n"] else "–" for end, k in (("", "share"), (".low", "low"), (".high", "high"))}
+            out |= ({f"{path}.text": percent(x)} if "low" in x else {}) | {f"{path}{end}.percent": f"{100 * x[k]:.0f}%" if x["n"] else "–" for end, k in (("", "share"), (".low", "low"), (".high", "high")) if k in x}
         if "agreement" in x and "kappa" in x:
             out[f"{path}.agreement.percent"] = f"{100 * x['agreement']:.0f}%"
         for k, v in x.items():
