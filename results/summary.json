@@ -9365,6 +9365,14 @@
     "walking corrected": false
    },
    "at the limit": 10,
+   "at the limit at double strength": {
+    "seeds": {
+     "airdash-dustforce": 9,
+     "long-jump-attack": 10,
+     "nose-drag": 1
+    },
+    "tricks": 3
+   },
    "at the limit in the median": 3,
    "at the limit, most frequent trick": {
     "name": "Nose-drag spiral",
@@ -9691,6 +9699,16 @@
      "name": "Diagonal parachute flight"
     }
    ],
+   "bot against scripted hands": {
+    "as fast as the hands": {
+     "high": 1.0,
+     "k": 32,
+     "low": 0.8911188393205571,
+     "n": 32,
+     "share": 1.0
+    },
+    "lowest": 1.0081215656597549
+   },
    "causes": [
     "one-way limit",
     "missing limit",
@@ -9700,11 +9718,6 @@
     "height into speed",
     "uncapped push",
     "stale or coarse number"
-   ],
-   "changed strengths at the limit": [
-    "airdash-dustforce*2",
-    "long-jump-attack*2",
-    "nose-drag*2"
    ],
    "controls": {
     "neutral blocks": {
@@ -9735,6 +9748,44 @@
    "different-cause pairs": 448,
    "dropped causes": [],
    "gap below zero on every scale": true,
+   "hardly faster than walking": {
+    "factor": {
+     "ducktap-half-life": 1.003042008111907,
+     "tm-speedslide": 1.0867808083105794
+    },
+    "pairs": 61,
+    "tricks": 2
+   },
+   "in experiment 2": {
+    "another setting mattered too": 3,
+    "held": 3,
+    "left without the named cause": {
+     "backwards-circle-jump": 97.65941941353061,
+     "liberty-launcher-tf2": 53.81398126663951
+    },
+    "tested": 8
+   },
+   "interval if only the seeds are drawn again": {
+    "gains add": [
+     -0.21731126647276244,
+     0.04868699351620688
+    ],
+    "gains add in speed squared": [
+     -0.21734851606205302,
+     0.05094541458372771
+    ],
+    "gains multiply": [
+     -0.19848246240737366,
+     0.06445737136547892
+    ]
+   },
+   "least steady trick": {
+    "extreme pairs": 16,
+    "extreme pairs with it": 8,
+    "fastest seed": 68110.7790992752,
+    "name": "Flyby sling",
+    "slowest seed": 1988.5856007730877
+   },
    "pairs": [
     {
      "S_0": 14.246001905157668,
@@ -15727,6 +15778,7 @@
      "mean, different causes": -0.17768107273538122,
      "mean, same cause": -0.05310980159858763,
      "mean, trick with itself": 0.686876898962883,
+     "mean, trick with itself, without those at the limit": 0.024599668764648128,
      "median gap": 0.031407390349047215,
      "median, different causes": -0.18321900597029017,
      "median, same cause": -0.2146263963193374,
@@ -15766,6 +15818,7 @@
      "mean, different causes": -0.09146300809752965,
      "mean, same cause": 0.03193816878393138,
      "mean, trick with itself": 0.8559491007699105,
+     "mean, trick with itself, without those at the limit": 0.20600827178518125,
      "median gap": 0.032746953301827045,
      "median, different causes": -0.10339930418878034,
      "median, same cause": -0.13614625749060738,
@@ -15805,6 +15858,7 @@
      "mean, different causes": -0.680061981734337,
      "mean, same cause": -0.5723502756038327,
      "mean, trick with itself": -0.17799786252506927,
+     "mean, trick with itself, without those at the limit": -0.9212338265935283,
      "median gap": -0.07812397494847667,
      "median, different causes": -0.601508461214294,
      "median, same cause": -0.5233844862658174,
@@ -15833,6 +15887,25 @@
       "rank correlation": 0.7309568480300189,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "flyby-sling",
+      "gains add": {
+       "mean score of the others": -0.1967218136198158,
+       "usual mean score of the others": -0.010315500454526866
+      },
+      "gains add in speed squared": {
+       "mean score of the others": -0.12626691850496352,
+       "usual mean score of the others": 0.08006924969540999
+      },
+      "gains multiply": {
+       "mean score of the others": -0.5109366759073405,
+       "usual mean score of the others": -0.5710412442357399
+      },
+      "pairs": 4,
+      "speed": 368.90466553517047,
+      "usual speed": 24034.415358809732
+     },
+     "pairs at the limit": 0,
      "same-cause pairs": 4
     },
     "budget-4": {
@@ -15854,6 +15927,25 @@
       "rank correlation": 0.805440900562852,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "flyby-sling",
+      "gains add": {
+       "mean score of the others": -0.054095107229898194,
+       "usual mean score of the others": -0.010315500454526866
+      },
+      "gains add in speed squared": {
+       "mean score of the others": 0.023258554566302495,
+       "usual mean score of the others": 0.08006924969540999
+      },
+      "gains multiply": {
+       "mean score of the others": -0.6476978883943308,
+       "usual mean score of the others": -0.5710412442357399
+      },
+      "pairs": 4,
+      "speed": 2772.1760066873453,
+      "usual speed": 24034.415358809732
+     },
+     "pairs at the limit": 1,
      "same-cause pairs": 4
     },
     "rate-240": {
@@ -15875,6 +15967,25 @@
       "rank correlation": 0.7232645403377111,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "flyby-sling",
+      "gains add": {
+       "mean score of the others": -0.16102405388754268,
+       "usual mean score of the others": -0.010315500454526866
+      },
+      "gains add in speed squared": {
+       "mean score of the others": -0.08061397549585843,
+       "usual mean score of the others": 0.08006924969540999
+      },
+      "gains multiply": {
+       "mean score of the others": -0.7448095781101434,
+       "usual mean score of the others": -0.5710412442357399
+      },
+      "pairs": 4,
+      "speed": 4407.66774265085,
+      "usual speed": 24034.415358809732
+     },
+     "pairs at the limit": 0,
      "same-cause pairs": 4
     },
     "rate-60": {
@@ -15896,6 +16007,25 @@
       "rank correlation": 0.6424015009380865,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "flyby-sling",
+      "gains add": {
+       "mean score of the others": -0.16882797918100428,
+       "usual mean score of the others": -0.010315500454526866
+      },
+      "gains add in speed squared": {
+       "mean score of the others": -0.07401239099665588,
+       "usual mean score of the others": 0.08006924969540999
+      },
+      "gains multiply": {
+       "mean score of the others": -0.7112746862112355,
+       "usual mean score of the others": -0.5710412442357399
+      },
+      "pairs": 4,
+      "speed": 7718.41108746311,
+      "usual speed": 24034.415358809732
+     },
+     "pairs at the limit": 0,
      "same-cause pairs": 4
     },
     "strength-0.5": {
@@ -15917,6 +16047,25 @@
       "rank correlation": 0.10225140712945593,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "flyby-sling",
+      "gains add": {
+       "mean score of the others": 0.11918389297474584,
+       "usual mean score of the others": -0.010315500454526866
+      },
+      "gains add in speed squared": {
+       "mean score of the others": 0.17755288345467377,
+       "usual mean score of the others": 0.08006924969540999
+      },
+      "gains multiply": {
+       "mean score of the others": -0.14504702359731703,
+       "usual mean score of the others": -0.5710412442357399
+      },
+      "pairs": 4,
+      "speed": 1548.3841964368758,
+      "usual speed": 24034.415358809732
+     },
+     "pairs at the limit": 1,
      "same-cause pairs": 4
     },
     "strength-1.5": {
@@ -15938,6 +16087,25 @@
       "rank correlation": 0.3407129455909944,
       "usual mean score": -0.6734150176689389
      },
+     "most changed alone": {
+      "block": "long-jump-attack",
+      "gains add": {
+       "mean score of the others": -0.22035644216700817,
+       "usual mean score of the others": -0.06658577220834073
+      },
+      "gains add in speed squared": {
+       "mean score of the others": -0.1312575070857301,
+       "usual mean score of the others": 0.015191243811766907
+      },
+      "gains multiply": {
+       "mean score of the others": -1.1459461424516353,
+       "usual mean score of the others": -0.7157524839527126
+      },
+      "pairs": 5,
+      "speed": 999999.9999999999,
+      "usual speed": 21.545210878305706
+     },
+     "pairs at the limit": 7,
      "same-cause pairs": 4
     },
     "usual": {
@@ -15959,6 +16127,7 @@
       "rank correlation": 1.0,
       "usual mean score": -0.6734150176689389
      },
+     "pairs at the limit": 0,
      "same-cause pairs": 4
     }
    },
@@ -15998,6 +16167,13 @@
     "view-glide-natural-selection": 30.20716409525118
    },
    "single blocks at the limit": [],
+   "strength curve": {
+    "double": 5.220091504812767,
+    "faster at half": 1,
+    "half": 1.6355073655599273,
+    "slower at double": 4,
+    "usual": 2.4689929892251543
+   },
    "strengths": {
     "air-jump-momentum*0.5": 14.092224820794115,
     "air-jump-momentum*2": 54.072707127031876,
@@ -18285,6 +18461,7 @@
   },
   "doubtful": 123,
   "fast enough": 283,
+  "fast enough, but at the limit": 3,
   "kappa": 0.5972284644194756,
   "same label": 188,
   "tried": 543
@@ -19441,7 +19618,7 @@
   "games": 144,
   "games on the menu": 43,
   "ideas": 59,
-  "lines in all": 7180,
+  "lines in all": 7182,
   "lines in the core": 2786,
   "model": 240,
   "pieces": 91,
@@ -19487,7 +19664,11 @@
  },
  "runs": {
   "hours": 5.888333333333334,
-  "searches": 21887
+  "ideas in the trial": 58,
+  "of them drawn later": 6,
+  "random keys": 562,
+  "searches": 21887,
+  "single runs by scripted hands": 1662
  },
  "simulation repairs": {
   "by over one percent": 5,

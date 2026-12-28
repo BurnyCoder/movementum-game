@@ -24,6 +24,13 @@ def pairs_corrected(first, changed, blocks):
     return {"tricks corrected later": len(fixed), "pairs without a corrected trick": sum(p["a"] not in fixed and p["b"] not in fixed for p in first["pairs"]["pairs"]), "walking corrected": "base" in changed["rules"]}
 
 
+def judged(first):
+    """What did experiment 2 find about the named causes of the tricks that experiment 3 combined?"""
+    ours = {b["block"] for b in first["pairs"]["blocks"]}
+    seen = [b for b in first["cause"]["blocks"] if b["block"] in ours and "dropped" not in b]
+    return {"tested": len(seen), "held": sum(b["passes"] for b in seen), "another setting mattered too": sum(not b["passes"] and b["left"]["cause"] < 0.1 for b in seen), "left without the named cause": {b["block"]: 100 * b["left"]["cause"] for b in seen if b["left"]["cause"] >= 0.1}}
+
+
 def corrected(first, changed, blocks):
     """How did experiment 2 end for the blocks that were corrected afterwards, and for the others? Exploratory: chosen after its result was known."""
     group = later(changed, blocks)

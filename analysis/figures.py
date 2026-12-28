@@ -75,7 +75,7 @@ def small(p):
 
 def pairs(r, name="pairs"):
     causes, by = r["causes"], {b["block"]: b["cause"] for b in r["blocks"]}
-    names = {"gains multiply": "Gains\nmultiply", "gains add": "Gains\nadd", "gains add in speed squared": "Squares of\nspeeds add"}
+    names = {"gains multiply": "Gains\nmultiply", "gains add": "Gains\nadd", "gains add in speed squared": "Gains add in\nspeed squared"}
     table = np.array([[np.mean([p["gains multiply"] for p in r["pairs"] if {by[p["a"]], by[p["b"]]} == {x, y}]) for x in causes] for y in causes])
     fig, (left, right) = plt.subplots(1, 2, figsize=(8.8, 4.3), gridspec_kw={"width_ratios": [1.75, 1], "wspace": 0.42})
     top = np.abs(table).max()
@@ -207,7 +207,7 @@ def turn(rows):
     ax.set_xlim(0, 200)
     ax.set_ylim(0, None)
     ax.set_ylabel("horizontal speed, u/s")
-    ax.set_xlabel("direction in which speed above the limit is pushed, measured from your travel")
+    ax.set_xlabel("direction that the push works against, measured from your travel")
     save(fig, "turn")
 
 

@@ -99,7 +99,7 @@ def labels_again(folder):
     n, same = len(both), sum(x == y for x, y in both) / len(both)
     chance = sum(sum(x == c for x, _ in both) * sum(y == c for _, y in both) for c in {x for x, _ in both}) / n**2
     unsure = json.loads((ROOT / "research" / "second-labels-doubts.json").read_text(encoding="utf8"))  # the labeller's own second choices
-    return {"tried": found["tried"], "fast enough": n, "doubtful": sum(b["block"] in unsure for b in found["blocks"] if b["eligible"]), "same label": sum(x == y for x, y in both), "agreement": same, "kappa": (same - chance) / (1 - chance),
+    return {"tried": found["tried"], "fast enough": n, "fast enough, but at the limit": sum(b["runaway"] and b["held"] >= 1.1 * found["empty"] for b in found["blocks"]), "doubtful": sum(b["block"] in unsure for b in found["blocks"] if b["eligible"]), "same label": sum(x == y for x, y in both), "agreement": same, "kappa": (same - chance) / (1 - chance),
             "by cause": {c: share(sum(x == y for x, y in both if x == c), sum(x == c for x, _ in both)) for c in sorted({x for x, _ in both})}}
 
 
@@ -121,6 +121,7 @@ def analyse(folder="pairs", seed=1):
     rng, extra, out = np.random.default_rng(seed), np.random.default_rng(seed + 1), {}  # what was added later has random numbers of its own, so that the planned results do not depend on it
     limit = np.array([r["at the limit"] for r in rows])
     shared = np.array([bool(forms[a] & forms[b]) for a, b in zip(i, j)])
+    doubled = Counter(k.split("*2|")[0] for k, r in lines(f"{folder}/strengths.jsonl").items() if "*2|" in k and r.get("runaway"))  # tricks that touch the safety limit alone at double strength, with how many seeds
     for name, f in SCALES.items():
         s = np.array([r[name] for r in rows])
         t_p, contrasts = cause_test(s, i, j, labels)
@@ -129,6 +130,7 @@ def analyse(folder="pairs", seed=1):
             "gap": float(gap(s, same)), "shuffle p": shuffle_test(s, i, j, labels, rng), "cause-level p": t_p, "contrast per cause": dict(zip(np.unique(labels).tolist(), contrasts)),
             "interval, whole causes": bootstrap(s, i, j, labels, rng), "interval, blocks": bootstrap(s, i, j, labels, rng, False),
             "mean, different causes": float(s[~same].mean()), "mean, same cause": float(s[same].mean()), "mean, trick with itself": float(np.mean(self_)), "median, trick with itself": float(np.median(self_)),
+            "mean, trick with itself, without those at the limit": float(np.mean([x for n, x in zip(names, self_) if n not in doubled])),
             "median gap": float(np.median(s[~same]) - np.median(s[same])), "median, different causes": float(np.median(s[~same])), "median, same cause": float(np.median(s[same])),
             **without_limit(s, i, j, labels, ~limit, extra),
             "gap by form (no shared form minus shared form)": float(s[~shared].mean() - s[shared].mean()) if shared.any() and (~shared).any() else None,
@@ -140,12 +142,61 @@ def analyse(folder="pairs", seed=1):
         "scales": out, "pairs": rows, "blocks": chosen["blocks"], "causes": chosen["causes"], "dropped causes": chosen["dropped"], "single": single, "strengths": strong,
         "same-cause pairs": int(same.sum()), "different-cause pairs": int((~same).sum()),
         "at the limit": int(limit.sum()), "at the limit, same cause": int((limit & same).sum()), "at the limit in the median": sum(r["S_ab"] >= LIMIT for r in rows), "at the limit, most frequent trick": most(rows, {b["block"]: b["name"] for b in chosen["blocks"]}),
-        "single blocks at the limit": sorted(fast(lines(f"{folder}/pairs-singles.jsonl"), "2|")), "changed strengths at the limit": sorted(fast(lines(f"{folder}/strengths.jsonl"))),
+        "single blocks at the limit": sorted(fast(lines(f"{folder}/pairs-singles.jsonl"), "2|")), "at the limit at double strength": {"tricks": len(doubled), "seeds": dict(doubled)},
+        "strength curve": curve(names, single, strong), "hardly faster than walking": hardly_faster(rows, names, single), "least steady trick": least_steady(folder, rows, {b["block"]: b["name"] for b in chosen["blocks"]}),
+        "bot against scripted hands": bot_and_hands(folder), "interval if only the seeds are drawn again": seeds_only(folder, names, i, j, same, np.random.default_rng(seed + 2)),
         "plain sum score in m/s": {"mean gap": float(gap(plain, same)), "median gap": float(np.median(plain[~same]) - np.median(plain[same]))},
         "decision": decide(out, len(chosen["causes"])), "decision without pairs at the limit": decide(out, len(chosen["causes"]), " without pairs at the limit"),
         "gap below zero on every scale": all(x["gap"] < 0 for x in out.values()),
         "controls": controls(folder, labels, names, chosen["seeds"]), "together": together(folder, rows, same, chosen["seeds"]), "sensitivity": sensitivity(folder, names, labels),
     }
+
+
+def curve(names, single, strong):
+    """The planned curve over the strength of each trick: speed at strength 0.5, 1 and 2, as a multiple of the speed without any trick (strength 0). Differences below 1% are not counted."""
+    at = {"half": [strong[f"{n}*0.5"] for n in names], "usual": [single[n] for n in names], "double": [strong[f"{n}*2"] for n in names]}
+    return {k: float(np.median(v) / single["empty"]) for k, v in at.items()} | {"faster at half": sum(h > 1.01 * u for h, u in zip(at["half"], at["usual"])), "slower at double": sum(1.01 * d < u for d, u in zip(at["double"], at["usual"]))}
+
+
+def hardly_faster(rows, names, single):
+    """Tricks that passed the first check (1.1 times walking, 3 seeds) but are below it in the main run with more seeds."""
+    slow = {n: single[n] / single["empty"] for n in names if single[n] < 1.1 * single["empty"]}
+    return {"tricks": len(slow), "factor": slow, "pairs": sum(r["a"] in slow or r["b"] in slow for r in rows)}
+
+
+def least_steady(folder, rows, names, ends=8):
+    """The trick whose speed alone differs most between seeds, and in how many of the listed extreme pairs it takes part (main.py lists 8 at each end)."""
+    by = {}
+    for key, r in lines(f"{folder}/pairs-singles.jsonl").items():
+        by.setdefault(key.split("|")[1], []).append(r["held"])
+    n = max(names, key=lambda n: max(by[n]) / min(by[n]))
+    order = sorted(rows, key=lambda r: -r["gains multiply"])
+    return {"name": names[n], "slowest seed": min(by[n]), "fastest seed": max(by[n]), "extreme pairs with it": sum(n in (r["a"], r["b"]) for r in order[:ends] + order[-ends:]), "extreme pairs": 2 * ends}
+
+
+def bot_and_hands(folder):
+    """The bot had to reach 80% of the speed of each trick's own scripted hands on the course."""
+    bot = {b["block"]: b["held"] for b in read(f"{folder}/eligible.json")["blocks"]}
+    ratio = [bot[k.split("|")[1]] / r["held"] for k, r in lines(f"{folder}/hands.jsonl").items()]
+    return {"lowest": min(ratio), "as fast as the hands": share(sum(x >= 1 for x in ratio), len(ratio))}
+
+
+def seeds_only(folder, names, i, j, same, rng, samples=2000):
+    """How far does the gap move if the tricks stay the same and only the seeds are drawn again? Tells how much of the uncertainty more seeds could remove."""
+    def held(file, keys):
+        runs = lines(f"{folder}/{file}.jsonl")
+        by = {}
+        for k, r in runs.items():
+            by.setdefault(k.rsplit("|", 1)[0], []).append(r["held"])
+        return np.array([by[k] for k in keys])
+    singles, both = held("pairs-singles", [f"2|{n}" for n in ["empty", *names]]), held("pairs", [f"{names[a]}|{names[b]}" for a, b in zip(i, j)])
+    again = lambda x: np.median(np.take_along_axis(x, rng.integers(0, x.shape[1], x.shape), 1), 1)
+    out = {n: [] for n in SCALES}
+    for _ in range(samples):
+        one, ab = again(singles), again(both)
+        for n, f in SCALES.items():
+            out[n].append(gap(f(ab, one[i + 1], one[j + 1], one[0]), same))
+    return {n: percentiles(v) for n, v in out.items()}
 
 
 def most(rows, names):
@@ -210,6 +261,16 @@ def sensitivity(folder, names, labels):
         both = [p for p in usual if p in t]
         if len(both) > 2:
             same = np.array([cause[a] == cause[b] for a, b in both])
-            out[label] = {"same-cause pairs": int(same.sum())} | {n: {"rank correlation": float(stats.spearmanr([usual[p][n] for p in both], [t[p][n] for p in both]).statistic), "mean score": float(np.mean([t[p][n] for p in both])), "usual mean score": float(np.mean([usual[p][n] for p in both])),
+            out[label] = {"same-cause pairs": int(same.sum()), "pairs at the limit": sum(t[p]["at the limit"] for p in both), **({"most changed alone": moved(usual, t, both)} if label != "usual" else {})} | {n: {"rank correlation": float(stats.spearmanr([usual[p][n] for p in both], [t[p][n] for p in both]).statistic), "mean score": float(np.mean([t[p][n] for p in both])), "usual mean score": float(np.mean([usual[p][n] for p in both])),
                               "gap": float(gap(np.array([t[p][n] for p in both]), same)) if same.any() and not same.all() else None} for n in SCALES}
     return out
+
+
+def moved(usual, now, both):
+    """The trick whose speed alone changed most between two settings, and the mean scores of the pairs without it. A mean score can rise only because one
+    single trick was measured slower, so this belongs next to it."""
+    alone = lambda t: {n: t[p][s] for p in both for n, s in zip(p, ("S_a", "S_b"))}
+    was, is_ = alone(usual), alone(now)
+    n = max(was, key=lambda n: abs(np.log(is_[n] / was[n])))
+    others = [p for p in both if n not in p]
+    return {"block": n, "usual speed": was[n], "speed": is_[n], "pairs": len(both) - len(others)} | {x: {"usual mean score of the others": float(np.mean([usual[p][x] for p in others])), "mean score of the others": float(np.mean([now[p][x] for p in others]))} for x in SCALES}

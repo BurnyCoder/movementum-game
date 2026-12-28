@@ -15,7 +15,7 @@ import generality
 import maps
 import pairs
 import repeat
-from data import RESULTS, ROOT, read, share
+from data import RESULTS, ROOT, lines, read, share
 from fill import PAPER, fill, number, percent, tex_table
 
 TABLES = PAPER / "tables" if RESULTS == ROOT / "results" else RESULTS / "tables"  # tables of invented data never land in the paper
@@ -76,7 +76,7 @@ def write_pairs(r, tag=""):
         ["Gap with random key presses instead of the bot", *[number(blind[k]) for k in r["scales"]]],
         ["95% interval of the gap, over blocks", *[" to ".join(number(x) for x in s["interval, blocks"]) for s in r["scales"].values()]],
         *[line(label, k) for label, k in [("Gap of the medians", "median gap"), ("Gap by form instead of cause", "gap by form (no shared form minus shared form)"), ("Median, trick with itself", "median, trick with itself"),
-          ("Gap without pairs at the limit *", "gap without pairs at the limit"), ("p, shuffle test, without them *", "shuffle p without pairs at the limit"), ("p, cause-level test, without them *", "cause-level p without pairs at the limit")]]])
+          ("Median, same cause †", "median, same cause"), ("Gap without pairs at the limit", "gap without pairs at the limit"), ("p, shuffle test, without them *", "shuffle p without pairs at the limit"), ("p, cause-level test, without them *", "cause-level p without pairs at the limit")]]])
     t, part = r["together"], lambda s: f"{s['k']} of {s['n']} ({100 * s['share']:.0f}%)"
     table(f"{tag}pairs-together", ["Pairs", "At least a quarter faster than the better trick alone", "At least a fifth slower", "Median: speed of both divided by the better one"], [
         [label, part(t[k]["a quarter faster"]), part(t[k]["a fifth slower"]), number(t[k]["median"])] for label, k in (("Different causes", "different causes"), ("Same cause", "same cause"), ("One trick switched off (control)", "one trick switched off"))])
@@ -154,6 +154,7 @@ def write_source_check():
 def write_public(rows, name):
     """Comparison with public packages: paths of a glide (largest difference over the whole flight), or one speed."""
     def cells(r):
+        r = r | {"what": r["what"].replace("1 stacked lines", "1 stacked line").replace("1 red lines", "1 red line").replace("after 1 frames", "after 1 frame")}
         if "ticks" in r:
             return [r["what"], r["with"], f"up to {number(r['largest speed'], 4)}", f"at most {number(r['largest difference'], 2)} apart", "yes" if r["same"] else "no"]
         return [r["what"], r["with"], number(r["ours"], 4), number(r["theirs"], 4), "yes" if r["same"] else "no"]
@@ -178,7 +179,7 @@ def write_framework(r):
     """How widely the forms, sliders and causes are used. Our own ideas count as one more game."""
     table("forms", ["Form", "In plain words", "Sliders", "Blocks", "Games"], [[f["title"], f["plain"], len(f["sliders"]), f["blocks"], f["games"]] for f in r["forms"]])
     table("causes", ["Cause", "Meaning", "Blocks", "Games"], [[f"`{c['cause']}`", CAUSES[c["cause"]], c["blocks"], c["games"]] for c in r["causes"]])
-    table("formulas", ["Form", "Formula"], [[f["title"], f["formula"]] for f in r["forms"]])
+    table("formulas", ["Form", "Formula"], [[f["title"], f["formula"].replace(" x ", " × ").replace("^2", "²").replace("stretch^power", "stretch to the power of `power`")] for f in r["forms"]])
     hop = next(b for b in blocks() if b["id"] == "back-hop")
     (TABLES / "back-hop.txt").write_text(json.dumps({k: hop[k] for k in ("id", "badge", "rules", "demo")}, indent=1).replace('"', ""), encoding="utf8", newline="\n")
     figures.forms(r["forms"])
@@ -191,7 +192,7 @@ RUNS = {"cause": ("cause", cause.analyse, write_cause), "pairs": ("pairs", pairs
 
 # Which steps of the log belong to which row of the table of runs, how the row differs from the others, and how many tries one search has (experiments/*.ts).
 STEPS = [
-    ("2 cause", "cause/", "Each trick unchanged, with its named cause made ordinary, with each rival, with all rivals, with a random slider", 1000),
+    ("2 cause", "cause/", "Each trick switched off, unchanged, with its named cause made ordinary, with each rival, with all rivals, with a random slider", 1000),
     ("3 which tricks qualify", "pairs/round-1", "Each trick alone on the test course; then, for the chosen ones, more seeds", 1500),
     ("3 pairs, main run", "pairs/(pairs|hands)", "The chosen tricks alone, by the bot and by scripted hands, and every pair of them", 1500),
     ("3 strengths", "pairs/strengths", "Each chosen trick at strength 0.5 and 2; the second stands for a pair with itself", 1500),
@@ -211,7 +212,11 @@ def write_runs(steps):
     row = lambda name, about, tries, s: [name, about, f"{sum(x['to do'] for x in s):,}", f"{tries:,}" if isinstance(tries, int) else tries, f"{sum(x['minutes'] for x in s):.0f} min"]
     assert sum(len(of(pattern)) for _, pattern, _, _ in STEPS) == len(steps), "a step of the log belongs to no row, or to two"
     table("runs", ["Run", "What is different in it", "Searches", "Tries per search", "Time"], [row(name, about, tries, of(pattern)) for name, pattern, about, tries in STEPS])
-    return {"searches": sum(s["to do"] for s in steps), "hours": sum(s["minutes"] for s in steps) / 60}
+    blind = sum(len(lines(f"first/pairs/random-inputs{part}.jsonl")) for part in ("", "-round-1", "-singles"))
+    hands = sum(k.endswith("|0") for k in lines("first/cause/runs.jsonl")) + len(lines("first/pairs/hands.jsonl"))  # seed 0: one run with the scripted hands
+    trial, drawn = read("pilot/pairs/eligible.json"), {b["block"] for b in read("first/pairs/chosen.json")["blocks"]}
+    return {"searches": sum(s["to do"] for s in steps), "hours": sum(s["minutes"] for s in steps) / 60, "single runs by scripted hands": hands, "random keys": blind,
+            "ideas in the trial": trial["tried"], "of them drawn later": sum(b["block"] in drawn for b in trial["blocks"])}
 
 
 def side_by_side(first, again):
@@ -245,6 +250,7 @@ def main():
         out["first"]["cause"]["afterwards"] = repeat.corrected(out["first"], changed, blocks())
         if "pairs" in out["first"]:
             out["first"]["pairs"]["afterwards"] = repeat.pairs_corrected(out["first"], changed, blocks())
+            out["first"]["pairs"]["in experiment 2"] = repeat.judged(out["first"])
         two = {b["id"] for b in blocks() if len(set(b.get("demo", {}).get("control", {}).get("set", {})) - {"then"}) > 1}
         out["first"]["cause"]["control changes two sliders"] = sum("dropped" not in b and b["block"] in two for b in out["first"]["cause"]["blocks"])
         print("experiment 2, blocks", {k: percent(v) for k, v in out["first"]["cause"]["afterwards"].items()})
