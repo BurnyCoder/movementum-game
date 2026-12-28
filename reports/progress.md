@@ -2,7 +2,7 @@
 
 Newest entry first. Times are in UTC.
 
-## 2026-12-28, 19:00
+## 2026-12-28, 19:30
 
 **In plain words:** all four experiments are done and written up. Still missing are the repetition of experiments 2 to 4, which the project owner has postponed, and some smaller things that the [plan](plan.md) lists as not built. The last open result is in, and it is another no: tricks that gain speed for *different* reasons did not combine better than tricks that gain it for the same reason. The numbers scatter so much that only a large difference could have been found.
 
@@ -14,13 +14,14 @@ Newest entry first. Times are in UTC.
 | [Experiment 4](experiments/4-search/experiment.md) | **<!-- val first.maps.decision -->supported<!-- /val -->** |
 | [Faults in the simulation](reviews/2026-12-25-audit-of-the-game.md) | seven rounds of repairs done, published as `forms-corrected-2`; we stopped looking there, so some may be left |
 | [All runs](runs.md) | listed with their times and what they need |
-| Paper, README, posters, results page | complete; every statement was checked once more by [fresh reviewers](reviews/2026-12-28-final-audit.md), and what they found is corrected |
+| Paper, README, posters, results page | complete and online; all texts were checked once more by [fresh reviewers](reviews/2026-12-28-final-audit.md), and what they found is corrected |
 | Repetition of experiments 2 to 4 | **postponed**; about 6 hours of computing when it is taken up again ([how](../docs/repeat-experiments.md)) |
 
 **What went wrong since the last entry**
 - The computer restarted while the two reviewers of the sixth round were at work. Their scripts and measurements were in files, so only the end of both reviews was lost.
 - The sixth round of repairs brought in two serious faults: some tricks doubled your speed in every step at double strength, and tricks that players save ran at the wrong pace. The seventh round found and repaired them.
 - The chart of all pairs on the results page was in the wrong order. We saw it only with the real data.
+- A test with a fresh copy of the project showed that the trial run and some scripts, which our texts link to, had never been published. They are now, and a fresh copy computes every number, table and figure again without a difference.
 - The last audit found a wrong conclusion in our report on experiment 3, a promised statement that we had forgotten, and a broken chart on the results page. No verdict and no planned number changed.
 
 ## 2026-12-25, 10:50

@@ -14,7 +14,7 @@ const place = (page: Page): Promise<number[]> => page.evaluate(() => {
 
 test('every stored run ends in the same state, bit by bit', async ({ page }) => {
   const errors = errorsOf(page);
-  await page.goto('/check.html');
+  await page.goto('check.html');
   await page.waitForSelector('body[data-done]', { timeout: 110_000 });
   const done = (await page.locator('body').getAttribute('data-done'))!, [same, all] = done.split('/').map(Number);
   expect(all).toBeGreaterThan(30); expect(same).toBe(all); expect(errors).toEqual([]);
@@ -22,7 +22,7 @@ test('every stored run ends in the same state, bit by bit', async ({ page }) => 
 
 test('the results page shows its charts, and dragging the slider changes the speeds', async ({ page }) => {
   const errors = errorsOf(page);
-  await page.goto('/results.html');
+  await page.goto('results.html');
   const bars = page.locator('#slider svg'), before = await bars.getAttribute('aria-label');
   await page.locator('#slider input').fill('36');
   await expect(bars).not.toHaveAttribute('aria-label', before!);
@@ -34,7 +34,7 @@ test('the results page shows its charts, and dragging the slider changes the spe
 test('a portal turns the view, and a shared race starts with the stack the run began with', async ({ page, context }) => {
   type More = Handle & { play: (l: unknown, s: Chosen[], b: string, m: string) => void; controls: { yaw: number; free: boolean }; share: (r: unknown) => Promise<string>; edit: (id: string, part: Partial<Chosen>) => void; ghost: { value: { run: { time: number } } | null } };
   const errors = errorsOf(page);
-  await page.goto('/');
+  await page.goto('./');
   const [yaw, link, time] = await page.evaluate(async () => {
     const m = (window as unknown as { movementum: More }).movementum, wait = (ms: number): Promise<unknown> => new Promise((r) => { setTimeout(r, ms); });
     const ground = { at: [0, -0.5, 0], size: [200, 1, 200] };
@@ -58,7 +58,7 @@ test('a portal turns the view, and a shared race starts with the stack the run b
 
 test('a link carries the level, the stack and every changed slider', async ({ page, context }) => {
   const errors = errorsOf(page);
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: /back hop/i }).first().click();
   await page.waitForFunction(() => (window as unknown as { movementum: Handle }).movementum.game.session !== null);
   const link = await page.evaluate(async () => {
@@ -81,6 +81,6 @@ test('a link carries the level, the stack and every changed slider', async ({ pa
 
 test('without 3D graphics the page says so', async ({ page }) => {
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = (): null => null; });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByText('cannot show 3D graphics')).toBeVisible();
 });
