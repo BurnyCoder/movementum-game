@@ -6,8 +6,19 @@ This is the plan the project follows, approved on 2026-12-24. Progress is in [pr
 |---|---|
 | The repository is called `movementum-game` | It was renamed after the first push |
 | Cars, karts and planes are the same upright box as a person, with a facing and a stored tilt, instead of box bodies with spin | One body type lets every trick run on every body; wheel contacts become events of the whole body |
-| Every block carries a control that is run while building | Keeps rows honest; the experiment tests the rival explanations, which nobody has run yet |
+| Every trick carries a control that is run while building | Keeps rows honest; the experiment tests the rival explanations, which nobody has run yet |
 | Experiments changed as listed in [preregistration.md](preregistration.md) | Advice of the methods review |
+| The repetition of experiments 2 to 4 with the corrected tricks is postponed. Paper, README and website report the first run and say that it tested a version with errors | Decision of the project owner on 2026-12-25, before the result of experiment 3 was looked at |
+| Not every researched trick is in the game: <!-- val project.catalogue entries not built -->12<!-- /val --> of the <!-- val project.catalogue entries -->361<!-- /val --> catalogue entries and <!-- val project.web finds not built -->50<!-- /val --> of the <!-- val project.web finds -->240<!-- /val --> later web finds were not built | For some no source gives the cause or the numbers, others need something that the forms cannot say. [coverage.json](../research/coverage.json) has the reason for each |
+| Crysis, Doom Eternal, Fallen Times, Dark Messiah and Bloodthief have no walking rules of their own. Their tricks run on the walking rules of Movementum itself ("Comfortable walking"), and the card says so | Our research holds no walking numbers for them; of Crysis we read only the movement in the air. Invented numbers would look like facts |
+| Portal's Ahop ruleset is no block of its own | `back-hop-portal` on Portal's walking rules has its hop rule and its limit in the air |
+| Training aids are code and not rows. Strafe sync, an energy speedometer and a ring for the blast radius were not built | The aids for view and landing copy the running game and look ahead with all rules that are on. A single rule cannot do that |
+| Windows for early and late presses start at the values of the game, not wide | The sliders `early` and `late` can widen them, and time can be slowed |
+| No tank as a body | The two tank tricks run on the car. A tank that turns by its two tracks was not built |
+| Trick Surf is a timed course without recorded sequences of ramps | Such a list is a game mode of its own and not a movement rule |
+| The speed parcel has a practice room, but no puzzle | It only carries speed past an obstacle. A level that needs this is still open |
+| Sliders that one game or none uses are counted (<!-- val framework.used by one game -->22<!-- /val --> and <!-- val framework.used by no named game -->14<!-- /val -->), but not forbidden | The numbers are reported here, in [framework.json](../results/framework.json) and in the paper, so that readers can judge how general the forms are |
+| Tests check that the map of the research holds every researched mechanic and every drafted row, but not every link, catalogue entry and web find | There is no separate list of their names to compare with |
 
 ---
 

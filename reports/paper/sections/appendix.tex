@@ -1,0 +1,101 @@
+\section{Formulas of the forms}
+\label{app:formulas}
+
+\Cref{tab:formulas} gives the main formula of each form as it stands in the program. The complete list of sliders with units and neutral values is generated from the code.\footnote{\url{https://github.com/BurnyCoder/movementum-game/blob/main/docs/forms.md}} $v$ is a velocity.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Main formulas.}
+\label{tab:formulas}
+\input{tables/formulas}
+\end{table}
+
+\section{Example: one trick as data}
+\label{app:example}
+
+This is the back hop of Half-Life~2 as it is stored, without its texts for players and without quotation marks. The first rule is the trick. The second is the top speed of the game, which holds for each of the three components of the velocity by itself. ``u'' is a length unit of the game, 0.025\,m here. The last lines are the control: the same rule with its push along the player's travel, which makes it a speed cap.
+
+\VerbatimInput[fontsize=\footnotesize]{tables/back-hop.txt}
+
+\section{Comparison with public packages, and all glitches of experiment 1}
+
+\Cref{tab:public} lists every run that we compared with a package by other people. \Cref{tab:generality-tasks} lists the 30 drawn glitches of experiment~1 with both claims and the result.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Comparison with public packages after corrections.}
+\label{tab:public}
+\input{tables/public}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The 30 drawn glitches. ``Yes'' and ``no'' are what each rater claimed about their own rules. The entry fits if the other rater accepts them. The decoys are left out. Sources: \citet{mariowiki} and \citet{zsr}; the link of each entry is in \texttt{results/generality/tasks.json}.}
+\label{tab:generality-tasks}
+\input{tables/generality-tasks}
+\end{table}
+
+\section{Changes after the freeze}
+\label{app:deviations}
+
+\begin{itemize}
+\item \textbf{All experiments.} The time of the Git tag is known only from our own clock. The public event list shows the merge of the same version at 01:57:31 UTC on 25 December 2026. The random value was published at 02:07:36 UTC.
+\item \textbf{Experiment 1, raters.} The agents that wrote rules were new ones of the same two model families as those that had screened the entries, so that they could not recognise a mixed card.
+\item \textbf{Experiment 1, cards.} The author of the cards wrote ``what is gained'' and ``how it happens'' as separate texts and did not know which would be joined. A program joined them.
+\item \textbf{Experiment 1, blinding.} Both raters read the source code of the measuring program, whose comments say that ten decoys exist. We had planned to tell them only that some cards may make no sense. This can have made them stricter, not more generous. The zero accepted decoys are therefore weaker evidence than planned.
+\item \textbf{Experiment 1, frame.} Our program gave two parts of one website the wrong names: the pages of Link's Awakening were listed as those of its remake. The DX version was therefore counted as a separate game, and the frame has one game fewer than stated. No entry was wrongly kept or removed. The table above uses the right name.
+\item \textbf{Experiment 1, measuring the gain.} The plan asked for a gain within 20\% of the source ``if the source gives a number''. The program did not test this. None of the cards that fit gives a number. For entries about a closed place it measured the distance covered, not whether the player got there.
+\item \textbf{Experiment 1, judging.} Each rater saw all verdicts of the other one, also the reasons for ``no'', after storing their own.
+\item \textbf{Experiment 2, controls.} The plan says that every control removes the effect in its own demonstration. In fact each demonstration only had to end in a range set by the author of the block, and some ranges leave more than a tenth of the gain. For \val{first.cause.control changes two sliders} of the \val{first.cause.passed.n} tested blocks the control sets two parameters of one rule instead of one, because they belong together.
+\item \textbf{Experiment 3, analysis.} Before anybody had opened the result, a reviewer tested the program on invented data. We then fixed what ``counted at the limit'' means, and added the six tests without pairs that touch the safety limit. The planned decision is unchanged.
+\item \textbf{Experiment 3, second labels.} The sheets for the blind labeller leave out sources, links and the demonstration of each block, in addition to the fields named in the plan.
+\end{itemize}
+
+\section{Tricks and extreme pairs of experiment 3}
+\label{app:pairs}
+
+\Cref{tab:pairs-blocks} lists the tricks that were combined, \cref{tab:pairs-extremes} the pairs that did best and worst.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The 32 tricks that were drawn, four per cause, with the speed that the bot reached with each of them alone. The game ``New'' marks ideas of ours. Without any trick the bot reached \val{first.pairs.single.empty}~m/s.}
+\label{tab:pairs-blocks}
+\input{tables/first-pairs-blocks}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The eight pairs with the highest and the eight with the lowest score, if gains are expected to multiply. ``First'' and ``second'' are the speeds of each trick alone, ``both'' is that of the pair, all in m/s. Single scores are noisy.}
+\label{tab:pairs-extremes}
+\setlength{\tabcolsep}{4pt}
+\input{tables/first-pairs-extremes}
+\end{table}
+
+\section{How to repeat everything}
+\label{app:repeat}
+
+Node.js 24, Python 3.13 with \texttt{uv}, and a LaTeX installation are needed. The searches were run on a desktop computer with 8 processor cores.
+
+{\small\begin{verbatim}
+git clone https://github.com/BurnyCoder/movementum-game.git
+cd movementum-game && npm ci
+npm run check                      # style, names, tests in Node.js, build
+npm run test:browser               # the same runs in three browsers
+npm run analysis                   # all numbers, tables and figures
+npm run paper                      # this paper
+\end{verbatim}}
+
+The experiments run in a second folder, so that the results in the first one stay as they are:
+
+{\small\begin{verbatim}
+git worktree add ../frozen forms-frozen    # the version of the experiments
+cp results/beacon.json ../frozen/results/  # the public random value
+cp research/second-labels.json ../frozen/research/
+cd ../frozen && npm ci
+npm run experiment -- cause                # experiment 2
+npm run experiment -- eligible             # experiment 3, first step
+npm run experiment -- pairs                # experiment 3, all pairs
+npm run experiment -- map                  # experiment 4
+\end{verbatim}}
+
+The runs are deterministic: the same version gives the same result lines. Experiment~1 depends on AI raters and cannot be repeated exactly. Its cards, rules, attempts and judgements are stored in the repository.

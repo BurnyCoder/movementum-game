@@ -1,0 +1,971 @@
+{
+ "family": "modern-first-person",
+ "summary": "All 34 blocks with the badge \"source code\" in data/tricks/modern-first-person.json were compared with their published source; none is missing. Result: 9 match (lurch, slope landing fix, landing limit, Karlson slide, both Doom straferuns, Doom wall slide, Doom diagonal limit, Natural Selection jet), 1 is a disclosed simplification (Mirror's Edge wall climb), 24 have at least one mismatch. Most basic numbers are right; most mismatches are missing conditions or a wrong rule. No project file was changed; no result files were opened.\n\nMismatches that change what a demonstration shows by more than 1 percent:\n1. view-glide-natural-selection: turning does cost speed in the code; about 14.5 m/s, not 21.1 (goalLength must be 0).\n2. circle-jump-flying-crysis: the game bends the slope angle with a cubic formula, so the 20 degree slope of the demonstration gives almost no lift; about 35 degrees would be needed.\n3. slide-hop-momentum: a slide started on the ground is pushed to 400 on every step, and each jump out of it adds 24; about 10.6 m/s, not 8.15.\n4. wall-jump-chain-tremulous: the push along the wall needs W, and the wall is found only with A or D toward it; holding Space alone does not work.\n5. coil-mirrors-edge: needs at least 1 m/s; the demonstration jumps on the spot, where the game does nothing.\n6. base-karlson and air-turn-karlson: a push is given in full or not at all, and in the air the fall speed counts in the limit (about 20.9 on average, and 63.3 instead of 61.6).\n7. base-parkour-momentum: a standing jump starts at 291, not 295.5 (3 percent lower). The air jump demonstration inherits about 1.5 percent.\n\nLimits of this check:\n- The Mirror's Edge blocks rest on a published analysis of the decompiled game, not on the code itself.\n- PEAK numbers are script defaults that the game's prefab files may override, and the public code is from late November 2026.\n- Mass and step rate for Karlson are not in the script (disclosed in the notes).\n- The PrBoom bug report, speeddemosarchive, the YouTube video and the allthings.how guide were not opened; none was needed for a number.\n- The links point to branches, so line numbers can move. Momentum was read at commit a299840.\n- The field \"quote\" holds names and values from the code, not copied lines.\n\nBeside my part: base-css in data/tricks/base.json (badge \"documented\") sets the standing jump the same way as base-parkour-momentum. In the Momentum code, 301.99 is added after half a step of gravity and another half step is taken off at the end of the jump, so the first move is at about 294, not 298. Whoever checks that file should look at it.",
+ "blocks": [
+  {
+   "id": "base-parkour-momentum",
+   "verdict": "mismatch",
+   "checked": "momentum-mod/game develop (a299840): mom_system_gamemode.cpp L48-58 and L329-337, mom_system_gamemode.h L183-218, mom_gamerules.cpp L74-116, mom_gamemovement.cpp L150-272 (WalkMove), L1331-1660 (CheckJumpButton), L1700-1866 (CategorizePosition), gamemovement.cpp L4274-4284, server/momentum/mom_player.cpp L786-807. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp . Correct: 162.5 / 242.5, gravity 600, jump number 300, friction 4, accelerate 15, air accelerate 8, air limit 30, lift-off 140, step 18, 66.67 steps per second, body 16 / 72."
+  },
+  {
+   "id": "slide-hop-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L889-962 (DoDuck), L1005-1013, L1490-1541 and L1629 (jump out of a slide), L2364-2375, L3012-3023, L3111-3120, L3187-3247 (CheckPowerSlide), L3266-3310 (PowerSlideFriction); gamemovement.h L225. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L889-L962 . Correct: threshold 167.5, push to 400, slide friction 0.4 without a stop speed, no walking push, no waiting time."
+  },
+  {
+   "id": "wallrun-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L3440-3790 (StartWallRun, WallRunMove, EndWallRun), L911-922 (crouch push 30), L4254; movevars_shared.cpp L120-230. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3496-L3790 . Correct: 2 s, +60 along the motion, up speed 0, limit 300, 4.25 x 300, friction 4, wall slope below 0.5, 16 off the wall at the end and 46 with crouch. Climb of 25 disclosed as missing."
+  },
+  {
+   "id": "wall-kick-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L1335-1350, L1429-1448, L1490-1586, L1644-1648; server mom_player.cpp L786-807; baseplayer_shared.cpp L138-146; mom_system_gamemode.cpp L53. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1490-L1586 . Correct: +300 up, share 0.15 with cap 45, +60 along the flat motion, +205 off the wall, 16 more at the end of the wallrun, air jump ready again."
+  },
+  {
+   "id": "lurch-momentum",
+   "verdict": "matches",
+   "checked": "mom_gamemovement.cpp L1329-1336 and L2297-2355 (PerformLurchChecks): 0.5 s timer, strength min(time left / 0.3 s, 1), 242.5 x 0.7 = 169.75, direction 1.5 x wish minus current direction, result cut back to the old speed. My calculation gives 141.2 u/s = 3.53 m/s sideways, inside the expected range. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L2297-L2355 . The remark in the note about Titanfall and Apex cannot be checked in this file."
+  },
+  {
+   "id": "air-jump-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L1331-1384, L1429-1437, L1498-1564, L1627-1652, L1975-1990, L3012-3040, L3767-3787; movevars_shared.cpp L144-150 and L270-280. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1490-L1564 . Correct: up speed set to 300, share 0.5 or 0.1, push 125, one use."
+  },
+  {
+   "id": "scramble-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L4060-4170 (CheckWaterJump part for parkour), L4254; mom_gamerules.cpp L74-88; movevars_shared.cpp L210-216 (28). https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L4128-L4166 . Correct: 200 up on every step, 2 s, view within 15 degrees of straight into the wall."
+  },
+  {
+   "id": "slope-landing-fix-momentum",
+   "verdict": "matches",
+   "checked": "mom_gamemovement.cpp L1700-1866 (CategorizePosition with the slope fix): the next velocity, including half a step of gravity, is clipped at the slope and copied only if the flat speed grows. The formula of the block gives the same value; my calculation is about 2.77 m/s. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1700-L1866"
+  },
+  {
+   "id": "base-mirrors-edge",
+   "verdict": "mismatch",
+   "checked": "dragon-fish/parkour-game, docs/mirrors-edge-deep-research: 15 sections 15.2 (lines 33-122), 15.7, 15.8, 15.9 (lines 312-350), 15.13; 02 sections 2.1-2.4; 05 lines 57-130. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md . This is a published analysis of the decompiled game, not the code itself. Correct: 720, jump 630, +100 flat, gravity 1600, all curve points, air push 2 x 153.6 and 2 above 720, crouch 0.2, steering 30, ground limit 720."
+  },
+  {
+   "id": "landing-limit-mirrors-edge",
+   "verdict": "matches",
+   "checked": "Same analysis, 15 section 15.6 (lines 213-231) and the correction in 03: flat speed is cut to the speed at take-off minus 65, not after a dodge, a wall jump or walking off an edge. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md . Heavy weapons and landing after a kick in the air are not built."
+  },
+  {
+   "id": "coil-mirrors-edge",
+   "verdict": "mismatch",
+   "checked": "05 section 5.2 (lines 57-130) and 15 section 15.11 (line 390). https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/05-%E5%8A%A8%E4%BD%9C%E5%BA%93%E6%80%BB%E8%A7%88.md . Correct: 240 per second up to 60, legs stay up until landing, no speed."
+  },
+  {
+   "id": "wall-climb-mirrors-edge",
+   "verdict": "disclosed simplification",
+   "checked": "15 section 15.10 (lines 351-383) and 04. 33 degrees, only while rising, 60 x clamp((speed-400)/250) + 130 x clamp(up/320), start speed sqrt(3200 h), friction 12, gravity 1600, end at falling: all equal. The start distance of 1.2 m is disclosed. Not disclosed but without effect in the demonstration: ledges of 180 or more, and a pause of 0.5 s that is not in the source. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"
+  },
+  {
+   "id": "wallrun-mirrors-edge",
+   "verdict": "mismatch",
+   "checked": "15 section 15.5 (lines 175-200) and 15.10 (lines 351-383); 04 section 4.1 (line 93). Correct: 33 degrees, 820 rising and 500 sinking times (1+n), friction 0.05, end at -500, height 170, whole speed kept along the wall, at least 300. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"
+  },
+  {
+   "id": "wall-boost-mirrors-edge",
+   "verdict": "mismatch",
+   "checked": "15 section 15.5 (WallRunJump formula) and 15.13. The formula of rules[11] is exactly the published one: 120+400p off the wall, 0.1+0.9(1-p) along it, up 2 sqrt(800 h)/(1+n) with h=100+60p, p not limited. Differences only in the text and in the copied wallrun rules. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md"
+  },
+  {
+   "id": "sidestep-boost-mirrors-edge",
+   "verdict": "mismatch",
+   "checked": "15 section 15.11 (DodgeJump, lines 384-406) and 04 section 4.5. Correct: 600 sideways plus 0.3 of the old speed, up 300, ends at -190, 21.6 km/h, landing step disclosed. https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md"
+  },
+  {
+   "id": "base-karlson",
+   "verdict": "mismatch",
+   "checked": "PlayerMovement.cs, all 270 lines. https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs . Correct with mass 1 and 50 steps per second (disclosed): 4500 x 0.02 = 90 on the ground, 22.5 forward and 45 sideways in the air, counter movement 90 x 0.175 = 15.75, limit 20, jump 16.5 up plus 5.5 along the ground normal, waiting time 0.25 s, 35 degrees, gravity 9.81 + 0.2, body half as high in a crouch."
+  },
+  {
+   "id": "slide-karlson",
+   "verdict": "matches",
+   "checked": "PlayerMovement.cs L78-98, L117-121, L187-194: 400 x 0.02 = 8 along the view if speed is above 0.5 and on the ground, brake 90 x 0.2 = 18, push down 3000 x 0.02 = 60, limit and counter movement skipped, all asleep while Space is held. Slope threshold asin(18/70) = 14.9 degrees, as the note says. Mass and step rate are disclosed assumptions. https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L85-L194"
+  },
+  {
+   "id": "air-turn-karlson",
+   "verdict": "mismatch",
+   "checked": "PlayerMovement.cs L104-106, L123-143, L217-229. Pushes 22.5 and 45 are right. https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L217-L229"
+  },
+  {
+   "id": "wall-climb-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs L102-119 (constants), L2785-2820 (grab in NormalUpdate), L3027-3045, L3056-3280 (ClimbBegin, ClimbUpdate), L1813-1830. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3056-L3280 . Correct: 110 strength, 45.45 per second climbing, 10 holding, 0 going down, 45 up, 80 down, 900, jump 105 for 27.5, refill on the ground; 2.42 s and 11 s."
+  },
+  {
+   "id": "climb-jump-refund-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs L688-698 (refund), L1736-1765, L1813-1830 (ClimbJump). Correct: window 0.2 s, 90 + 40 = 130 off the wall, 27.5 given back, up speed not touched, only if no key away from the wall was held at the jump. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1813-L1830 . The copied climbing rules differ in small points."
+  },
+  {
+   "id": "base-doom",
+   "verdict": "mismatch",
+   "checked": "g_game.c L171-176 and L413-423, p_user.c L58-70 and L140-165, p_mobj.c L111-245 and L313-326, p_local.h L54, p_map.c L478. https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_mobj.c . Correct: 50 x 2048/65536 = 1.5625, 40 gives 1.25, friction 0.90625 per step (3.28125 per second), 30 per axis, step 24, gravity 1, no pushing and no friction in the air; 1.5625/0.09375 = 16.67 per step = 14.583 m/s."
+  },
+  {
+   "id": "straferun-doom",
+   "verdict": "matches",
+   "checked": "g_game.c L175-176, L311-325, L413-423; p_user.c P_Thrust and P_MovePlayer: two independent pushes, length sqrt(50^2+40^2)/50 = 1.2806, 18.675 m/s. https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c#L413-L423"
+  },
+  {
+   "id": "straferun-50-doom",
+   "verdict": "matches",
+   "checked": "g_game.c L280-325 and L413-420: strafe key with turn plus strafe adds 40 + 40, cut to 50; the mouse then moves sideways (L402-405). Factor 1.4142, 20.62 m/s. https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/g_game.c#L413-L423"
+  },
+  {
+   "id": "wall-slide-doom",
+   "verdict": "matches",
+   "checked": "p_mobj.c L147-172 (halving above 15 only for positive numbers) and p_map.c L687-783 (P_SlideMove uses the whole momentum each time and takes back 0x800 = 1/32). Steady state 0.96875 per step, 2 x 0.96875 x 16.33 = 31.64 per step = 27.68 m/s, equal to the demonstration. Threshold 15 per step = 13.1 m/s. With SR50 10.4 percent more. The added 20 m/s2 into the wall is only a device to keep contact. https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_map.c#L695-L783 . The bug report link was not opened."
+  },
+  {
+   "id": "diagonal-limit-doom",
+   "verdict": "matches",
+   "checked": "p_mobj.c L137-145 and p_local.h L54: 30 per step for each axis on its own, 26.25 m/s, 37.12 m/s at 45 degrees. https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_mobj.c#L137-L145"
+  },
+  {
+   "id": "circle-jump-flying-crysis",
+   "verdict": "mismatch",
+   "checked": "c1-mod-sdk PlayerMovement.cpp L944-1375; crymp-client PlayerMovement.cpp L1290-1372 (switch mp_circleJump), Actor.cpp L661-663 (air control 0.9, air resistance 0.5), Player.cpp L2661 (inertia 10) and L3262 (ground normal); later engine: aws/lumberyard livingentity.cpp L1918-1945 and L3296 (each axis on its own, never past the wish). https://github.com/ccomrade/c1-mod-sdk/blob/master/Code/Mod/PlayerMovement.cpp#L1262-L1336 . Correct: 9 = 10 x 0.9, drag 0.5, factors 0.5 / 1-cos, 1.5 m/s, share 0.7, repair by removing the upward part."
+  },
+  {
+   "id": "stamina-css",
+   "verdict": "mismatch",
+   "checked": "mom_gamemovement.cpp L27-30, L165-183, L1450-1460, L3101-3109; kzguide.gitlab.io/techniques/stamina. Correct: cost 25, recovery 19 per second (1.316 s), factor 1 - tired/100 on the up speed, on the ground that factor to the power 70 x step time. https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1450-L1460"
+  },
+  {
+   "id": "dodge-ut99",
+   "verdict": "mismatch",
+   "checked": "PlayerPawn.uc L4108-4143 (Landed, Dodge) and L4246-4310; Botpack/TournamentPlayer.uc L1637 (GroundSpeed 400). Correct: 1.5 x 400 = 600, the crosswise speed is kept, up 160, only from the ground, double tap; sqrt(600^2+400^2) = 721. https://github.com/Slipyx/UT99/blob/master/Engine/PlayerPawn.uc#L4121-L4143"
+  },
+  {
+   "id": "turn-dash-warsow",
+   "verdict": "mismatch",
+   "checked": "warfork gs_pmove.c L107, L1092-1180, L1810-1812; gs_public.h L63-73; source/game/g_main.cpp L348 and g_spawn.cpp L564; jaPRO bg_pmove.c L4094-4116 and L4248-4312. Correct: the flat speed becomes the larger of dash speed and old speed along the keys, only on the ground, up speed replaced. https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/gameshared/gs_pmove.c#L1092-L1180"
+  },
+  {
+   "id": "wall-jump-chain-tremulous",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c L618-711 (PM_CheckWallJump), L786-791, L1185; tremulous.h L96 (1000); bg_misc.c L1026-1053 (jump strength 380). Correct: 380 added, parts 1 : 1.5 : 1.5 (162 / 243 / 243), 0.2 s, limit 1000 on the whole speed. https://github.com/GrangerHub/tremulous/blob/master/src/game/bg_pmove.c#L618-L711"
+  },
+  {
+   "id": "saved-time-burst-source",
+   "verdict": "mismatch",
+   "checked": "player.cpp L103, L3095-3107, L3225-3425 (PhysicsSimulate) and player.h L806. Correct: one step more per server step, at most 24 saved, all played in one server step. https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp#L3240-L3425"
+  },
+  {
+   "id": "jet-side-push-natural-selection",
+   "verdict": "matches",
+   "checked": "pm_shared.cpp L6202-6245 (sideways part without the step time, upward part with it), L1271-1285; AvHMarineEquipmentConstants.h L86-87 (1250 up, 12 sideways). The missing upward part and the unknown air limit (a server balance number, L5179) are disclosed. Small: the source also pushes on the ground and uses the tilted view. https://github.com/unknownworlds/NS/blob/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp#L6240-L6246"
+  },
+  {
+   "id": "view-glide-natural-selection",
+   "verdict": "mismatch",
+   "checked": "pm_shared.cpp L4448-4579 (PM_FlapMove), L4707-4760, L5141-5170, L5790-5808. Share flat speed / 1000, at most 0.5, per step, toward the full view direction, only in the air: right. https://github.com/unknownworlds/NS/blob/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp#L4551-L4575"
+  },
+  {
+   "id": "limp-glide-peak",
+   "verdict": "mismatch",
+   "checked": "spectrum-PEAK-mod, decompiled files Glider.cs L10-107, CharacterMovement.cs L41, L300-340, L377-403, Bodypart.cs L306-340 and L360-364, Character.cs L1237-1247 (code of 30 November 2026). Correct: push 10 along the body's facing, drag factor 0.85 per step (15 percent), drag disappears without control over the body, push switched off while limp in this version (disclosed). Script default numbers; the game's prefab could change them. The PeakODM repository holds only a mod. https://github.com/rydrakeandlonk-rgb/spectrum-PEAK-mod/blob/main/Uploads/Assembly-CSharp%20DLL%20Compiled/Glider.cs#L52-L107"
+  }
+ ],
+ "findings": [
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules[6].lowest (also wallrun-momentum and scramble-momentum rules[3].lowest)",
+   "ours": "100 u/s",
+   "source": "The common mode settings set the stop speed to 75. Parkour does not change it; only the rocket, sticky and conc modes use 100. So friction below 100 is weaker than built.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L48-L58",
+   "quote": "sv_stopspeed = 75",
+   "kind": "wrong number",
+   "fix": "\"lowest\": \"75 u/s\" in all three blocks",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules[0].probe",
+   "ours": "2 u",
+   "source": "The common mode settings set the ground search distance to 1; 2 is used only in the rocket, sticky and defrag-like modes.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L48-L58",
+   "quote": "sv_considered_on_ground = 1",
+   "kind": "wrong number",
+   "fix": "\"probe\": \"1 u\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules[3].height (also slide-hop-momentum rules[0].height and rules[1].height)",
+   "ours": "0.6 (43.2 u)",
+   "source": "Parkour has its own body sizes: 72 standing and 47 crouched, 47/72 = 0.6528.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamerules.cpp#L76-L88",
+   "quote": "g_ViewVectorsParkour duck hull max z = 47",
+   "kind": "wrong number",
+   "fix": "\"height\": 0.6528",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 3
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules[5].parts / add",
+   "ours": "up speed is set to 300 for every jump, first move at 295.5 after half a step of gravity",
+   "source": "Only while ducking or in an air jump is the up speed set to 300. Standing, 300 is added to the -4.5 that half a step of gravity (600 x 0.015 / 2) has already given, and the jump function takes away another 4.5 at its end. First move at 291, height 72.8 u against 75.0 u (3 percent lower).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1429-L1448",
+   "quote": "m_vecVelocity[2] += jump factor (else branch); FinishGravity() at L1588",
+   "kind": "wrong logic",
+   "fix": "\"add\": \"if([crouched], 300, 295.5) * 1 u/s\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules[5], missing part; plain",
+   "ours": "a jump changes only the up speed",
+   "source": "Every parkour jump also adds the forward key's speed times p along the flat view: p = 0.5 walking upright, 0.1 while sprinting or crouched. The result is held to max speed x (1+p), 243.75 walking and 266.75 sprinting, and a normal jump above that is braked to it. With the back key the sign is reversed.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1490-L1541",
+   "quote": "flSpeedBoostPerc = 0.5 or 0.1",
+   "kind": "missing condition",
+   "fix": "Add to rules[5].parts: {\"axis\":\"facing\",\"add\":\"P * [wish speed] * ([key:forward] - [key:back])\"} with P = if([crouched] + [key:sprint] > 0, 0.1, 0.5), limited so that flat speed after the jump is at most [wish speed] * (1 + P); not limited in a slide, a wall kick or an air jump. Add to plain that a jump also pushes forward.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "rules, missing ground speed limit after rules[7]",
+   "ours": "on the ground only the speed along the keys is limited, so turning with a side key can raise the total speed",
+   "source": "In parkour, after the walking push, the flat speed is cut to the larger of the wished speed and the speed before the push. Turning on the ground can never add speed.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L258-L272",
+   "quote": "cappedSpeed = Max(wishspeed, oldspeed)",
+   "kind": "wrong logic",
+   "fix": "Before rules[7]: {\"form\":\"memory\",\"tag\":\"walk\",\"slot\":\"accelerate\",\"name\":\"ground start\",\"set\":\"[flat speed]\"}; after it: {\"form\":\"pull\",\"tag\":\"walk\",\"if\":[\"standing\"],\"measure\":\"flat\",\"limit\":\"max([mem:ground start], [wish speed])\",\"baseAbove\":\"none\",\"verticalChanges\":0}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "base-parkour-momentum",
+   "where": "controls.forward (crouch value)",
+   "ours": "55",
+   "source": "Crouched keys are multiplied by 0.33333333: 162.5/3 = 54.17, and with sprint still held 242.5/3 = 80.83.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/gamemovement.cpp#L4274-L4284",
+   "quote": "frac = 0.33333333",
+   "kind": "wrong number",
+   "fix": "\"forward\": \"if([key:sprint], 242.5, 162.5) * if([action:crouch], 0.33333, 1) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 7
+  },
+  {
+   "block": "slide-hop-momentum",
+   "where": "rules[2].when",
+   "ours": "the push to 400 happens once at the start of a slide, then the slide loses 0.4 per second",
+   "source": "For a slide that starts on the ground, the duck function repeats the push to 400 on every step while C is held, the speed is above 167.5 and the body is not fully crouched. The waiting time is 2 ms, gone at the next step. The duck timer is set to 200 ms while a full crouch needs more than 400 ms, so the crouch never completes and the speed stays at 397.6 to 400. Only a slide entered by landing already crouched gets one push and then decays. After 0.44 s ours is at 336, the source at 400.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L898-L912",
+   "quote": "!bFullyCrouched with m_slideBoostCooldown = 2",
+   "kind": "wrong logic",
+   "fix": "Mark how the slide began. Slides started on the ground (rules[1]): push on every step, {\"form\":\"pull\",\"tag\":\"slide\",\"if\":[\"action:slide\",\"standing\",\"[mem:slide from ground] = 1\"],\"measure\":\"flat\",\"limit\":\"400 u/s\",\"baseBelow\":\"none\",\"verticalChanges\":0}. Slides started by landing crouched (rules[0]): keep the single push at start:slide.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "slide-hop-momentum",
+   "where": "rules, missing jump part; note 'Above 400 the slide gives nothing'; why",
+   "ours": "jumping out of a slide changes only the up speed",
+   "source": "A jump out of a power slide adds 0.1 x forward key speed along the flat view (24.25 with sprint) and the cut to a maximum is skipped while sliding, also above 400. Demonstration: about 424 u/s = 10.6 m/s instead of 8.15 m/s (together with the repeated push).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1500-L1541",
+   "quote": "!m_bIsPowerSliding in the over-maximum test",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"kick\",\"tag\":\"slide\",\"when\":\"jump\",\"if\":[\"action:slide\"],\"axis\":\"facing\",\"add\":\"0.1 * [wish speed] * ([key:forward] - [key:back])\"}; new expect about [10.4, 10.7]; note: 'Above 400 the slide itself gives nothing, but every jump out of it adds 24.'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "slide-hop-momentum",
+   "where": "rules[4].if and note",
+   "ours": "a slide ends below 100 u/s; the note says the end speed is not in the sources",
+   "source": "The cited file shows it: there is no end speed. A slide ends only by a jump (L1629), by leaving the ground, or by letting go of crouch (L1011-1013).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1005-L1013",
+   "quote": "EndPowerSlide() in DoUnduck",
+   "kind": "wrong logic",
+   "fix": "rules[4].if: [\"action:slide\", \"!key:crouch\"]; delete the sentence about the end speed from the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 10
+  },
+  {
+   "block": "slide-hop-momentum",
+   "where": "rules[2].measure for landings",
+   "ours": "flat",
+   "source": "At a landing the push is calculated before the up speed is wiped and along the whole velocity, so remaining fall speed counts toward the 400. The flat speed reached is then a little below 400.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3194-L3212",
+   "quote": "velocityDirection = m_vecVelocity (three parts)",
+   "kind": "wrong logic",
+   "fix": "For slides started by landing: \"measure\": \"speed\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 11
+  },
+  {
+   "block": "wallrun-momentum",
+   "where": "rules[4].if and measure (same rule in scramble-momentum); how 'hold W'",
+   "ours": "only with W, along the wall in the direction of motion, limit 300",
+   "source": "The push runs on every step of the wallrun without any key. Its direction is the view forward laid on the wall and not stretched to length 1. Looking 45 degrees away from the wall weakens the push to 0.71 of its strength, and friction 4 then holds you near 1275 x 0.71 / 4 = 225 instead of 300.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3593-L3595",
+   "quote": "direction = forward - angle * wall normal",
+   "kind": "wrong logic",
+   "fix": "Remove \"key:forward\" from rules[4].if; multiply push and measured share by the cosine between view and wall, toward the view's side of the wall; how: 'Jump at a wall without crouching and look along it.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "wallrun-momentum",
+   "where": "rules, missing end of the wallrun; rules[0].if '[since:end:wallrun] > 0.1'",
+   "ours": "a wallrun ends only by time, jump, crouch or losing the wall; a new one needs 0.1 s",
+   "source": "With W held and the view within 45 degrees of straight away from the wall (or S held while looking into it) the wallrun ends if the space is open. A general pause of 0.1 s does not exist; there is only 0.75 s after touching a wall that the feet cannot reach.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L3650-L3674",
+   "quote": "sv_wallrun_stick_angle",
+   "kind": "missing condition",
+   "fix": "Add an end rule: {\"form\":\"action\",\"tag\":\"wallrun\",\"if\":[\"action:wallrun\",\"key:forward\",\"[view to wall] > 135 deg\"],\"name\":\"wallrun\",\"end\":true}; remove the 0.1 s condition or say in the note that it was added",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "wall-kick-momentum",
+   "where": "rules[0].parts[1].axis",
+   "ours": "view",
+   "source": "The forward direction has its up part removed and is stretched to length 1 before the share is added. Looking up or down does not tilt or shorten the push.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1493-L1506",
+   "quote": "vecForward.z = 0",
+   "kind": "wrong logic",
+   "fix": "\"axis\": {\"of\":\"view\",\"flat\":true}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "wall-kick-momentum",
+   "where": "rules[0].parts[1].add",
+   "ours": "0.15 x [wish speed]: 36.4 with sprint, 24.4 without",
+   "source": "During a wallrun the speed limit of the player is at least 300, cut by the server limit of 260, so the forward key counts 260 with or without sprint: 0.15 x 260 = 39.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1501-L1531",
+   "quote": "sv_maxspeed = 260 (mode settings L53)",
+   "kind": "wrong number",
+   "fix": "\"add\": \"39 u/s * ([key:forward] - [key:back])\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 15
+  },
+  {
+   "block": "wall-kick-momentum",
+   "where": "rules[0].if",
+   "ours": "touching any wall in the air",
+   "source": "The kick needs an active wallrun; touching a wall while crouched or a wall that cannot be run on gives no kick.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1342-L1345",
+   "quote": "m_nWallRunState >= WALLRUN_RUNNING",
+   "kind": "missing condition",
+   "fix": "rules[0].if: [\"!standing\", \"action:wallrun\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "air-jump-momentum",
+   "where": "order of rules[0].parts[1] and rules[1]",
+   "ours": "the speed limit is remembered after the forward push, so that push raises the total",
+   "source": "The old speed is taken after the up speed was set to 300 but before the forward push. Forward push and the 125 together may not raise the total. Sprinting with W: source about (253, 291) flat and up, ours about (271, 296).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1538-L1563",
+   "quote": "oldspeed = m_vecVelocity.Length() before the addition",
+   "kind": "wrong logic",
+   "fix": "Split rules[0]: first the up part and the event, then the memory rules[1], then the facing part as its own kick on x:air jump, then rules[2]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "air-jump-momentum",
+   "where": "rules[2].axis",
+   "ours": "blend keys 1, up 1 (45 degrees upward)",
+   "source": "The direction is (key speed forward and sideways, present up speed 300), stretched to length 1. With 242.5 it is 51 degrees upward, with 162.5 it is 62 degrees, without keys straight up.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1547-L1558",
+   "quote": "wishdir.z = m_vecVelocity.z",
+   "kind": "wrong number",
+   "fix": "\"axis\": {\"blend\": [[\"keys\", \"[wish speed] / 1 u/s\"], [\"up\", 300]]}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "air-jump-momentum",
+   "where": "rules[0].if '[since:takeoff] > 0.2' and refill 'wall'",
+   "ours": "no air jump in the first 0.2 s after any take-off; any wall touch gives it back",
+   "source": "After a normal jump the late-jump time is set to 0 and the air jump is ready as soon as Space was let go. The 0.2 s apply only after walking off an edge or after a wallrun, and then Space gives a normal jump without using up the air jump. It comes back at a landing or at the end of a wallrun, not at every wall touch.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1650-L1652",
+   "quote": "m_flCoyoteTime = 0",
+   "kind": "wrong logic",
+   "fix": "Use \"[since:jump] > 0\" for take-offs by jump and give a normal jump in the first 0.2 s after walking off or after end:wallrun; \"refill\": [\"land\", \"end:wallrun\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 19
+  },
+  {
+   "block": "scramble-momentum",
+   "where": "rules[8].if '[ledge] < 92 u' and note",
+   "ours": "92 u, eyes 64 above the feet",
+   "source": "The parkour body has its eyes at 60, plus 28 = 88. 64 belongs to other modes.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamerules.cpp#L76-L88",
+   "quote": "g_ViewVectorsParkour eye position z = 60",
+   "kind": "wrong number",
+   "fix": "\"[ledge] < 88 u\"; note: 'the eyes are 60 above your feet'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "scramble-momentum",
+   "where": "rules[8].if '[ledge] > 0'",
+   "ours": "any edge above the feet",
+   "source": "The edge must be more than one step height (18) above the feet; lower edges are not climbed.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L4156-L4162",
+   "quote": "height_diff measured from origin plus step size",
+   "kind": "wrong number",
+   "fix": "\"[ledge] > 18 u\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "base-mirrors-edge",
+   "where": "rules[8].shareAbove",
+   "ours": "10 x (angle between keys and motion) / 180 degrees, only on the ground",
+   "source": "The loss is speed x 10 x |view turned in this frame| / 32768 (half a turn). The analysis says expressly that it follows the turning of the frame and not a total angle, and that it also acts in the air. Turning at 180 degrees per second at 60 frames is 3 degrees per frame: 0.17 per second. Ours gives 5 per second for keys at a right angle to the motion.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L74-L95",
+   "quote": "SpeedTurnDecelerationFactor x |DeltaRotation| / 32768",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"keys pressed\"], \"shareAbove\": \"10 * abs([turn rate]) * [dt] / 180 deg\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "base-mirrors-edge",
+   "where": "rules[6] and note 'How you slow down without keys is a guess'",
+   "ours": "6 per second, lowest 1",
+   "source": "Section 15.9 gives the braking: speed x 2 x friction 8 x 0.5 = 8 per second in slices of 30 ms, and a full stop below 10 units per second.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L320-L327",
+   "quote": "BrakingFrictionStrength 0.5",
+   "kind": "wrong number",
+   "fix": "\"shareAbove\": 8, \"lowest\": 0, \"stopBelow\": \"10 w/s\"; delete the sentence about the guess",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "base-mirrors-edge",
+   "where": "plain",
+   "ours": "'then need four more seconds to reach full speed at 720'",
+   "source": "The published curve and measurements: about 699 after 5 s, 712.5 after 7 s, 719 after 13 s, 720 only after about 30 s.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/02-%E9%80%9F%E5%BA%A6%E7%B3%BB%E7%BB%9F.md",
+   "quote": "5 s: 699, 13 s: 719",
+   "kind": "wrong number",
+   "fix": "'You start quickly up to 360, reach 700 after about five seconds, and creep up to 720 very slowly.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 24
+  },
+  {
+   "block": "base-mirrors-edge",
+   "where": "rules[9], direction",
+   "ours": "all keys reach 720",
+   "source": "The sprint curve is used only with clear forward input while moving that way. Sideways and backwards use the walking function with a target near 400.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L97-L122",
+   "quote": "GetWalkAcceleration",
+   "kind": "missing condition",
+   "fix": "Give back and side their own speed: \"back\": \"400 w/s\", \"side\": \"400 w/s\" (with only side keys), or say in the note that only running forward is built",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "base-mirrors-edge",
+   "where": "rules[3].height (also coil-mirrors-edge rules[0].height)",
+   "ours": "0.55",
+   "source": "The code names a body of half height 90 standing and 61 crouched or coiled: 0.678. The analysis itself records a contradiction with other numbers.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L384-L400",
+   "quote": "Coil: capsule 61",
+   "kind": "wrong number",
+   "fix": "\"height\": 0.68",
+   "effect": "small or only in other situations",
+   "confidence": "unsure",
+   "nr": 26
+  },
+  {
+   "block": "coil-mirrors-edge",
+   "where": "rules[0].if, how and demo.start",
+   "ours": "works in any jump; the demonstration jumps on the spot",
+   "source": "The move needs a flat speed of at least 100 units per second (1 m/s). A test in the game is reported: after a jump on the spot the crouch key does nothing. The demonstration would therefore reach about 1.24 m and not 1.84 m.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/05-%E5%8A%A8%E4%BD%9C%E5%BA%93%E6%80%BB%E8%A7%88.md",
+   "quote": "CoilMinTriggerSpeed = 100",
+   "kind": "missing condition",
+   "fix": "rules[0].if: [\"!standing\", \"[flat speed] >= 100 w/s\"]; demo: add \"start\": {\"speed\": \"300 w/s\"} and hold forward; how: 'Run, jump, then press C.'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "coil-mirrors-edge",
+   "where": "rules[0], missing headStays",
+   "ours": "the body shrinks at one fixed end",
+   "source": "In a coil the capsule shrinks about its centre: the feet come up and room appears above the head as well. A normal crouch shrinks from the top.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/05-%E5%8A%A8%E4%BD%9C%E5%BA%93%E6%80%BB%E8%A7%88.md",
+   "quote": "Coil anchor: centre",
+   "kind": "wrong logic",
+   "fix": "\"headStays\": 0.5",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 28
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "where": "rules[3].if (same in wall-boost-mirrors-edge)",
+   "ours": "every start sets a new up speed",
+   "source": "The up speed is set only if you are still rising and the state before was not a jump out of a wallrun. Otherwise the present up speed stays.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L177-L182",
+   "quote": "WallRun.StartMove",
+   "kind": "missing condition",
+   "fix": "rules[3].if: [\"rising\", \"[mem:wallruns in a row] = 0\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 29
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "where": "rules[2].limit (same in wall-boost-mirrors-edge)",
+   "ours": "at least 300 always",
+   "source": "The minimum of 300 is used only while rising.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L177-L182",
+   "quote": "WallRunningBeginSpeed",
+   "kind": "missing condition",
+   "fix": "\"limit\": \"if([up speed before] > 0, max([flat speed before], 300 w/s), [flat speed before])\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 30
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "where": "rules[9] and rules[10] (same in wall-boost-mirrors-edge)",
+   "ours": "every end of a wallrun until landing raises the count",
+   "source": "The count rises only if the state directly before the wallrun was a jump out of a wallrun; any other start sets it to 0. Falling off a wall and touching the next one starts again at 0.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L177-L182",
+   "quote": "ConsequtiveWallruns += 1",
+   "kind": "wrong logic",
+   "fix": "Raise the count only for a jump out of the wallrun; when a wallrun ends in another way set it to 0",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 31
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "where": "rules[1].if '[since:end:wallrun] > 0.1' (same in wall-boost-mirrors-edge)",
+   "ours": "0.1 s",
+   "source": "The time before the same move may start again is 0.15 s.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md?plain=1#L93",
+   "quote": "RedoMoveTime 0.15 s",
+   "kind": "wrong number",
+   "fix": "\"[since:end:wallrun] > 0.15\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 32
+  },
+  {
+   "block": "wall-boost-mirrors-edge",
+   "where": "plain 'up to 1.27 times per jump'",
+   "ours": "1.27",
+   "source": "The factor is 0.1 + 0.9(1-p). With the view stopped about 20 degrees into the wall, as the note says, p = -0.342 and the factor is 1.31. 1.27 would belong to 17.5 degrees.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/15-%E5%8E%9F%E7%89%88%E9%80%BB%E8%BE%91%E5%8F%8D%E7%BC%96%E8%AF%91.md?plain=1#L191-L200",
+   "quote": "0.1 + 0.9 (1 - p)",
+   "kind": "wrong number",
+   "fix": "'up to about 1.3 times per jump'",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 33
+  },
+  {
+   "block": "sidestep-boost-mirrors-edge",
+   "where": "rules[0].if '!key:forward', '!key:back'; how 'without W'",
+   "ours": "only without W and S",
+   "source": "Every jump from the ground with the sideways input fully pressed is a dodge. A test with W, A and Space together also gave the left dodge.",
+   "url": "https://github.com/dragon-fish/parkour-game/blob/master/docs/mirrors-edge-deep-research/04-%E5%A2%99%E9%9D%A2%E5%8A%A8%E4%BD%9C.md",
+   "quote": "DodgeJump: sideways input at full",
+   "kind": "wrong logic",
+   "fix": "rules[0].if: [\"standing\", [\"key:left\", \"key:right\"]]; how: 'Hold D or A (W does not matter), press Space, ...'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "base-karlson",
+   "where": "rules[5] to rules[12], limit 20 (order with rules[15])",
+   "ours": "each push fills up exactly to 20 and stops",
+   "source": "A key is switched off only if the speed along it is already above 20, otherwise the whole push of the step is given: 1.8 on the ground, 0.45 or 0.9 in the air. The speed used for this test is read before the total limit cuts to 20. Holding W the speed therefore alternates between 20 and 21.8, on average about 20.9 (4 percent more); in the air up to 20.45 forward and 20.9 sideways.",
+   "url": "https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L104-L143",
+   "quote": "y > 0 and yMag > maxSpeed sets y = 0",
+   "kind": "wrong logic",
+   "fix": "Remove \"limit\" from the eight pushes and add a condition with the value read before rules[15], for example \"[mem:along facing before] <= 20\" for W, with a memory rule for along facing and along side in slot \"ground\"; expect about [19.8, 21.9]",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 35
+  },
+  {
+   "block": "base-karlson",
+   "where": "rules[16].parts[0].keep",
+   "ours": "if([up speed] > 0, 0.5, 1)",
+   "source": "Below 0.5 (falling included) the old up speed is set to 0; from 0.5 on it is halved. Ours keeps a falling speed in full.",
+   "url": "https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L154-L159",
+   "quote": "velocity.y < 0.5 sets y to 0",
+   "kind": "wrong logic",
+   "fix": "\"keep\": \"if([up speed] < 0.5, 0, 0.5)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 36
+  },
+  {
+   "block": "base-karlson",
+   "where": "rules[5] to rules[8] .if",
+   "ours": "walking pushes stay on while C is held on the ground",
+   "source": "With C held on the ground and the jump ready, the function returns before the pushes. Only the slide block switches them off here; without it a crouched player walks at full strength and has no friction.",
+   "url": "https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L117-L121",
+   "quote": "crouching && grounded && readyToJump",
+   "kind": "missing condition",
+   "fix": "Add \"!crouched\" to rules[5].if to rules[8].if",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 37
+  },
+  {
+   "block": "base-karlson",
+   "where": "rules[5]-[14] and rules[16], ground state",
+   "ours": "ground rules stop at the moment of take-off",
+   "source": "The script keeps the ground state for 3 steps (0.06 s) after the last contact: ground pushes of 90 instead of 22.5 or 45 go on and a jump is still possible when walking off an edge.",
+   "url": "https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L258-L268",
+   "quote": "StopGrounded after deltaTime * 3",
+   "kind": "missing condition",
+   "fix": "rules[16]: add \"late\": 0.06; use \"[since:standing] < 0.06\" in place of \"standing\" in the walking pushes, or name it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 38
+  },
+  {
+   "block": "air-turn-karlson",
+   "where": "rules[0] to rules[3], limit and measure; plain 'only the speed along that key is looked at'",
+   "ours": "flat speed along the key, filled up exactly to 20",
+   "source": "The speed along the key is calculated as the length of the whole velocity, fall speed included, times the cosine of the flat angle. The faster you fall, the earlier the push stops. And the push is given in full while that value is at most 20. My step by step calculation for the best turning gives 63.3 m/s after 2 s, the block 61.6 (2.7 percent less; the two differences partly cancel).",
+   "url": "https://github.com/DaniDevy/FPS_Movement_Rigidbody/blob/master/PlayerMovement.cs#L217-L229",
+   "quote": "magnitude of rb.velocity, all three parts",
+   "kind": "wrong logic",
+   "fix": "Remove \"limit\" and add to the four rules the condition \"[along side] * [speed] <= 20 * [flat speed]\" (with sign and axis of the key); plain: 'only the speed along that key is looked at, with your fall speed mixed in'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 39
+  },
+  {
+   "block": "wall-climb-celeste",
+   "where": "rules[0].if '[mem:stamina used] < 110' (same in climb-jump-refund-celeste)",
+   "ours": "you can grab a wall until the strength is 0",
+   "source": "A new grab needs at least 20 of the 110 strength left. Only a climb that is already running may go down to 0.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3027-L3045",
+   "quote": "ClimbTiredThreshold = 20",
+   "kind": "wrong number",
+   "fix": "rules[0].if: \"[mem:stamina used] <= 90\" (rules[1] stays at 110)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 40
+  },
+  {
+   "block": "wall-climb-celeste",
+   "where": "rules[4].limit and rules[5].fill (same in climb-jump-refund-celeste)",
+   "ours": "climbing and paying start at once",
+   "source": "For the first 0.1 s after a grab you can neither climb nor lose strength. The climb ends 2.52 s after the grab, at the same height.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3182-L3265",
+   "quote": "ClimbNoMoveTime = 0.1",
+   "kind": "missing condition",
+   "fix": "rules[4].limit: \"if([since:start:climbing] < 0.1, 0, if([key:forward], 45, if([key:back], -80, 0))) * 1 w/s\"; rules[5].fill: \"if([since:start:climbing] < 0.1, 0, if([key:forward], 45.45, if([key:back], 0, 10)))\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 41
+  },
+  {
+   "block": "wall-climb-celeste",
+   "where": "rules[0], start of the grab (same in climb-jump-refund-celeste)",
+   "ours": "grabs also while rising and keeps the up speed",
+   "source": "A grab needs a still or falling body, and keeps only a fifth of the vertical speed.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2800-L2806",
+   "quote": "Speed.Y >= 0; ClimbGrabYMult = 0.2 (L3060)",
+   "kind": "missing condition",
+   "fix": "rules[0].if: add \"!rising\"; add {\"form\":\"kick\",\"tag\":\"climb\",\"when\":\"start:climbing\",\"axis\":\"up\",\"keep\":0.2}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 42
+  },
+  {
+   "block": "wall-climb-celeste",
+   "where": "rules[7]",
+   "ours": "Space is always the paid climb jump",
+   "source": "With the key away from the wall held at the press, the game makes a wall jump instead: 130 away from the wall, 105 up, no cost.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3111-L3119",
+   "quote": "moveX == -Facing calls WallJump",
+   "kind": "missing condition",
+   "fix": "rules[7].if and rules[8]: add \"!key:back\"; add a kick for \"key:back\" with up 105 w/s and wall 130 w/s without cost, or name it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 43
+  },
+  {
+   "block": "climb-jump-refund-celeste",
+   "where": "rules[0], rules[4], rules[5]",
+   "ours": "copied climbing rules: grab below 110 used, no pause, grab while rising",
+   "source": "Same three points as in wall-climb-celeste: 20 strength needed for a grab, 0.1 s without cost and movement, grab only when not rising. In the demonstration 0.5 instead of 1.67 strength would be used before the jump; the refund itself is right.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3056-L3065",
+   "quote": "climbNoMoveTimer = 0.1",
+   "kind": "missing condition",
+   "fix": "Take over the corrected rules of wall-climb-celeste",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 44
+  },
+  {
+   "block": "base-doom",
+   "where": "rules[9].baseBelow",
+   "ours": "1 per step in every step",
+   "source": "In the first step of a fall, when the vertical speed is exactly 0, it becomes 2; after that 1 is added per step. Every fall is one step ahead.",
+   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_mobj.c#L320-L326",
+   "quote": "momz == 0 gives -GRAVITY*2",
+   "kind": "wrong logic",
+   "fix": "\"baseBelow\": \"if([up speed] = 0, 2, 1) * 1 w/t/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 45
+  },
+  {
+   "block": "base-doom",
+   "where": "rules[7], missing full stop (same in both straferun blocks)",
+   "ours": "without keys the speed shrinks forever",
+   "source": "Without keys and with both axis speeds below 1/16 unit per step the speed is set to 0.",
+   "url": "https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/p_mobj.c#L221-L235",
+   "quote": "STOPSPEED 0x1000",
+   "kind": "missing condition",
+   "fix": "rules[7]: \"stopBelow\": \"if([keys held] = 0, 0.0625, 0) * 1 w/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 46
+  },
+  {
+   "block": "circle-jump-flying-crysis",
+   "where": "controls.keepUp and demo.room.pieces[0].pitch",
+   "ours": "the wish is laid on the real slope with share 0.7; the demonstration uses a slope of 20 degrees",
+   "source": "The slope is changed before it is used: lean used = 90 degrees x ((lean - 10)/40)^3, limited to 0..1. A slope of 20 degrees counts as 1.4 degrees. With a wish of 10 m/s the upward wish is then 0.17 m/s instead of 2.25, a push of 9 x 0.17 = 1.5 m/s2 against gravity 9.81: the player falls. Lift enough to stay up needs about 29 degrees at 10 m/s and 34 degrees at 5 m/s. The effect of ours at 20 degrees belongs to a slope of about 34 degrees in the game.",
+   "url": "https://github.com/ccomrade/c1-mod-sdk/blob/master/Code/Mod/PlayerMovement.cpp#L1296-L1333",
+   "quote": "slopeAngleFraction to the power 3, times 90 degrees",
+   "kind": "wrong logic",
+   "fix": "Use the lean 90 deg * clamp(([slope angle] - 10 deg) / 40 deg, 0, 1)^3 for the kept ground direction in the air (share 0.7) and set the pitch of the demonstration to -35; add to the note that slopes below about 28 degrees give almost no lift",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 47
+  },
+  {
+   "block": "circle-jump-flying-crysis",
+   "where": "rules[0].limit and baseBelow, branch cos < 0",
+   "ours": "wish speed x max(0.1, -0.3 cos) along the keys",
+   "source": "When the keys point against the motion the wish is (key velocity minus flat velocity) x max(0.3 |cos|, 0.1). It points mostly against the motion and grows with your speed. Flying 20 m/s against a key speed of 10 straight back: 30 x 0.3 = 9 against 3 in ours.",
+   "url": "https://github.com/ccomrade/c1-mod-sdk/blob/master/Code/Mod/PlayerMovement.cpp#L1274-L1281",
+   "quote": "(moveFlat - currVelFlat) in the braking branch",
+   "kind": "wrong logic",
+   "fix": "Separate rule for cos < 0: \"measure\": {\"blend\": [[\"keys\", \"[wish speed]\"], [\"travel\", \"-[flat speed]\"]]}, limit = length of that difference x max(0.1, -0.3 cos), then the same cut to max(1.5, [flat speed])",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 48
+  },
+  {
+   "block": "stamina-css",
+   "where": "game",
+   "ours": "Counter-Strike: Source, Momentum Mod",
+   "source": "In the cited file both the lower jump and the slowing on the ground run only in the KZ mode; surf, bhop and the other modes of Momentum have no stamina. The second link describes the older Counter-Strike 1.6 engine.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1450-L1460",
+   "quote": "GameModeIs(GAMEMODE_KZ)",
+   "kind": "missing condition",
+   "fix": "\"game\": \"Counter-Strike (KZ), Momentum Mod (KZ mode)\" and a note: 'In Momentum Mod only the KZ mode uses it.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 49
+  },
+  {
+   "block": "dodge-ut99",
+   "where": "rules, missing landing rule; note",
+   "ours": "the speed of a dodge is kept after landing; the note names only the double tap and the ground",
+   "source": "Landing after a dodge multiplies the whole speed by 0.1, and the next dodge has to wait about 0.35 s. The 721 last only for the flight.",
+   "url": "https://github.com/Slipyx/UT99/blob/master/Engine/PlayerPawn.uc#L4108-L4119",
+   "quote": "Velocity *= 0.1",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"kick\",\"tag\":\"dodge\",\"when\":\"land\",\"if\":[\"[since:x:dodge] < [since:land before]\"],\"axis\":\"travel\",\"keep\":0.1} (any mark that the last take-off was a dodge) or at least to the note: 'There, landing after a dodge leaves you a tenth of the speed.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 50
+  },
+  {
+   "block": "turn-dash-warsow",
+   "where": "note 'The least speed of the dash (450) is a guess'",
+   "ours": "450 is called a guess",
+   "source": "The value is in the code: the default dash speed is 450.",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/gameshared/gs_public.h#L63-L73",
+   "quote": "DEFAULT_DASHSPEED 450",
+   "kind": "source does not support it",
+   "fix": "Note: 'The least speed of the dash (450) is the default in the code.' Add the link to gs_public.h",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 51
+  },
+  {
+   "block": "turn-dash-warsow",
+   "where": "rules[2].add and note 'the hop (174) is from the code'",
+   "ours": "174 u/s",
+   "source": "The code multiplies 174 by 850/800, because gravity there is 850: 184.9 u/s. 174 is right only for the same flight time at gravity 800. An up speed already present is added.",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/gameshared/gs_pmove.c#L107",
+   "quote": "174 * GRAVITY_COMPENSATE",
+   "kind": "wrong number",
+   "fix": "\"add\": \"184.875 u/s\", or keep 174 and write: 'In the game the hop is 185 at gravity 850; 174 is the same hop at gravity 800.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 52
+  },
+  {
+   "block": "turn-dash-warsow",
+   "where": "rules[0], missing waiting time and rule without keys",
+   "ours": "dash again at once; needs a direction key",
+   "source": "A new dash is possible only after 1000 ms (server default). Without a key the dash goes forward along the view.",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/game/g_main.cpp#L348",
+   "quote": "g_pmove_dashjump_timedelay 1000",
+   "kind": "missing condition",
+   "fix": "rules[0]: \"cooldown\": 1 (0.8 in jaPRO); add a second turn toward \"facing\" for \"!keys pressed\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 53
+  },
+  {
+   "block": "turn-dash-warsow",
+   "where": "sources[1] (jaPRO)",
+   "ours": "cited for 'points all your speed where your keys point'",
+   "source": "The dash in jaPRO ignores the keys and goes along the flat view, with a hop of 280 and a least speed of 1.48 x running speed.",
+   "url": "https://github.com/videoP/jaPRO/blob/master/codemp/game/bg_pmove.c#L4094-L4116",
+   "quote": "DASH_JUMP_SPEED = 280",
+   "kind": "source does not support it",
+   "fix": "Remove this link or add: 'In jaPRO the dash goes along the view, not along the keys.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 54
+  },
+  {
+   "block": "wall-jump-chain-tremulous",
+   "where": "rules[0].axis 'along wall' 162, rules[0].if, how 'hold Space', demo.hands",
+   "ours": "every jump pushes 162 along the wall in the direction of motion; only Space is needed",
+   "source": "The part along the wall is the view forward laid on the wall and is added only with W held (reversed with S). The wall is searched 0.25 units in the direction of A or D, or forward without a side key. With Space only and the view along the walls no wall is found and there is no jump at all; if one happened it would push only away and up (269 each). To race along a gap you need W, Space, and A or D toward the wall that is next. With these keys 162 / 243 / 243 is right.",
+   "url": "https://github.com/GrangerHub/tremulous/blob/master/src/game/bg_pmove.c#L630-L700",
+   "quote": "forwardmove > 0 adds the forward part",
+   "kind": "missing condition",
+   "fix": "Weight of \"along wall\": \"162 * ([key:forward] - [key:back])\"; rules[0].if: add that the held side key points to the wall; demo.hands: hold forward and jump, with left and right in turn toward the next wall; how: 'Jump into a narrow gap, hold W and Space, and press A or D toward the next wall.'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 55
+  },
+  {
+   "block": "saved-time-burst-source",
+   "where": "game",
+   "ours": "Half-Life 2, Source engine servers",
+   "source": "The account of saved steps and the limit of 24 exist only when the server allows more than one player. In single player Half-Life 2 nothing is counted and nothing is limited.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.h#L806",
+   "quote": "gpGlobals->maxClients != 1",
+   "kind": "wrong game version named",
+   "fix": "\"game\": \"Source engine multiplayer servers (Half-Life 2: Deathmatch)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 56
+  },
+  {
+   "block": "saved-time-burst-source",
+   "where": "rules[0], behaviour with a full store",
+   "ours": "while Q is held you stand still however long it lasts",
+   "source": "When more than 24 steps are saved, the server plays your last command again in every further step. So you move on after 24 steps of holding back.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp#L3398-L3425",
+   "quote": "cmd = m_LastCmd when over the limit",
+   "kind": "missing condition",
+   "fix": "Note: 'After 24 saved steps the server moves you on with your last keys.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 57
+  },
+  {
+   "block": "view-glide-natural-selection",
+   "where": "rules[0].goalLength; why 'Turning costs no speed'",
+   "ours": "goalLength 1: the speed is stretched back to its old length after each turn",
+   "source": "New velocity = (1 - share) x velocity + share x speed x view direction, without stretching it back. Every turn costs speed: a slow turn by 90 degrees leaves half of it. The demonstration (5 forward, 20 down, 0.35 s) gives about 14.5 m/s, not 21.1.",
+   "url": "https://github.com/unknownworlds/NS/blob/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp#L4551-L4575",
+   "quote": "velocity - glideVelocity, no normalising afterwards",
+   "kind": "wrong logic",
+   "fix": "\"goalLength\": 0; \"expect\": about [13.5, 15.5]; why: 'Your speed is blended with the same speed along your view. Gentle turns cost little, and the faster you are the quicker you turn.'",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 58
+  },
+  {
+   "block": "view-glide-natural-selection",
+   "where": "rules and note, missing flap and speed limit",
+   "ours": "no limit, holding Space only glides",
+   "source": "Each fresh press first gives a flap (up 300 without W; with W 0.85 x key speed along the view and up to 200 up) and no glide for 0.1 s. In the air the whole speed is cut to a server number that changes by a tenth with the pitch of the view.",
+   "url": "https://github.com/unknownworlds/NS/blob/master/dev/3.2-movements/source/pm_shared/pm_shared.cpp#L5148-L5170",
+   "quote": "kLerkBaseFlightSpeedMax",
+   "kind": "missing condition",
+   "fix": "Note: add 'The flap at each press and the speed limit of the game, whose value is set by the server, are not built.'",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 59
+  },
+  {
+   "block": "limp-glide-peak",
+   "where": "rules[0].mutes.gravity",
+   "ours": "gravity stays at a tenth while limp",
+   "source": "Going limp also removes the slowing of the fall: the drag on falling (factor 0.8) is blended to 1, the game's own gravity is switched off, and the normal gravity of the physics engine is switched on. A limp glider falls freely while it speeds up.",
+   "url": "https://github.com/rydrakeandlonk-rgb/spectrum-PEAK-mod/blob/main/Uploads/Assembly-CSharp%20DLL%20Compiled/CharacterMovement.cs#L317-L336",
+   "quote": "ToggleUseGravity(control < 0.9)",
+   "kind": "missing condition",
+   "fix": "Mute gravity to 0.1 only without C: \"gravity\": \"if([key:crouch], 1, 0.1)\" (or two actions); plain: add 'and you fall freely'",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 60
+  },
+  {
+   "block": "limp-glide-peak",
+   "where": "rules[2].baseBelow",
+   "ours": "10 at once",
+   "source": "The push is 10 x time since you left the ground, limited to 1 s. It grows to full strength during the first second. Started at take-off, 3 s give 25 and not 30. The glider also uses up stamina and stops when it is gone.",
+   "url": "https://github.com/rydrakeandlonk-rgb/spectrum-PEAK-mod/blob/main/Uploads/Assembly-CSharp%20DLL%20Compiled/Glider.cs#L75-L86",
+   "quote": "soarForwardForce * sinceGrounded",
+   "kind": "missing condition",
+   "fix": "\"baseBelow\": \"10 * min(1, [since:takeoff] / 1 s)\"; note: 'Gliding costs stamina in the game; that is left out.'",
+   "effect": "unknown",
+   "confidence": "certain",
+   "nr": 61
+  }
+ ]
+}

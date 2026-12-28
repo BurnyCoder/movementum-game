@@ -2,6 +2,83 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-28, 19:00
+
+**In plain words:** all four experiments are done and written up. Still missing are the repetition of experiments 2 to 4, which the project owner has postponed, and some smaller things that the [plan](plan.md) lists as not built. The last open result is in, and it is another no: tricks that gain speed for *different* reasons did not combine better than tricks that gain it for the same reason. The numbers scatter so much that only a large difference could have been found.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md) | **<!-- val generality.decision -->not supported<!-- /val -->**, <!-- val generality.fits.k -->6<!-- /val --> of 30 |
+| [Experiment 2](experiments/2-cause/experiment.md) | **<!-- val first.cause.decision -->not supported<!-- /val -->**, <!-- val first.cause.passed.k -->33<!-- /val --> of <!-- val first.cause.passed.n -->87<!-- /val --> (<!-- val first.cause.passed.percent -->38%<!-- /val -->) |
+| [Experiment 3](experiments/3-pairs/experiment.md) | **<!-- val first.pairs.decision -->not supported<!-- /val -->**; different causes were <!-- val first.pairs.scales.gains multiply.gap as a factor -->0.898<!-- /val --> times as fast as same causes, and <!-- val first.pairs.scales.gains multiply.interval as factors -->0.45 to 1.92<!-- /val --> times fits the data |
+| [Experiment 4](experiments/4-search/experiment.md) | **<!-- val first.maps.decision -->supported<!-- /val -->** |
+| [Faults in the simulation](reviews/2026-12-25-audit-of-the-game.md) | seven rounds of repairs done, published as `forms-corrected-2`; we stopped looking there, so some may be left |
+| [All runs](runs.md) | listed with their times and what they need |
+| Paper, README, posters, results page | complete; every statement was checked once more by [fresh reviewers](reviews/2026-12-28-final-audit.md), and what they found is corrected |
+| Repetition of experiments 2 to 4 | **postponed**; about 6 hours of computing when it is taken up again ([how](../docs/repeat-experiments.md)) |
+
+**What went wrong since the last entry**
+- The computer restarted while the two reviewers of the sixth round were at work. Their scripts and measurements were in files, so only the end of both reviews was lost.
+- The sixth round of repairs brought in two serious faults: some tricks doubled your speed in every step at double strength, and tricks that players save ran at the wrong pace. The seventh round found and repaired them.
+- The chart of all pairs on the results page was in the wrong order. We saw it only with the real data.
+- The last audit found a wrong conclusion in our report on experiment 3, a promised statement that we had forgotten, and a broken chart on the results page. No verdict and no planned number changed.
+
+## 2026-12-25, 10:50
+
+**In plain words:** all four experiments have run once. Two ideas failed, one passed, and nobody has looked at the fourth result yet. The project owner has **postponed the repetition** of experiments 2 to 4 with the corrected tricks. We finish the game, the paper and the README with the results of the first run, and say everywhere that they belong to a version with errors.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md) | **not supported**, 6 of 30 |
+| [Experiment 2](experiments/2-cause/experiment.md) | **not supported**, 33 of 87 (38%) |
+| [Experiment 3](experiments/3-pairs/experiment.md) | has run; is evaluated once the repaired version is published, so that its result cannot influence the repairs |
+| [Experiment 4](experiments/4-search/experiment.md) | **supported** |
+| All 367 source-code tricks corrected after the comparison with their sources | done |
+| [Faults in the simulation and the interface](reviews/2026-12-25-audit-of-the-game.md) | three rounds of repairs done; the fourth is under way |
+| Repetition of experiments 2 to 4 | **postponed** by the project owner; about 6 hours of computing when it is taken up again ([how](../docs/repeat-experiments.md)) |
+| Paper, README, posters, results page | texts changed to one run; experiment 3 is missing |
+
+**What went wrong since the last entry**
+- Every round of repairs of the simulation brought in new faults, which only the next reviewers found. One old fault could make the game hang for ever: a wall that gives back more speed than it takes.
+
+## 2026-12-25, 05:45
+
+**In plain words:** two of our four ideas have failed the test, one has passed, and the last one is still running. An audit also found a wrong number in one of our main examples. So we compared every trick that claims to follow published code with that code, and are correcting what differs. Then experiments 2 to 4 run again, as our plan demands.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md): do the rules fit random glitches? | **not supported**, 6 of 30, 24 were needed |
+| Experiment 2: is the named cause the real one? | first run done: **not supported**, 33 of 87 (38%), 80% were needed |
+| Experiment 3: do different causes combine better? | first run going, about 1.5 hours left |
+| Experiment 4: which search finds more? | first run done: **supported** |
+| Audits of all [claims](reviews/2026-12-25-audit-of-claims.md) and [sources](reviews/2026-12-25-audit-of-sources.md) | done, findings corrected |
+| All 367 tricks with the badge "source code" compared with their source | done: [378 differences](../results/validation/source-check/) in 224 tricks, most of them small |
+| Correcting these tricks | 3 of 9 families done |
+| Repetition of experiments 2 to 4 with the corrected tricks | next; about 4 to 5 hours of computing |
+| Paper, README, posters, results page | text for the finished experiments written, the rest waits for the repetition |
+
+**What went wrong since the last entry**
+- The speed limit of the back hop was 209 units per second instead of 285. The number came from our notes, and no check had compared it with the source.
+- Experiment 3 started more than an hour late, because the script that should have started it was waiting for a file that never came.
+
+## 2026-12-25, 03:00
+
+**In plain words:** the rules are frozen and the experiments are running. The first answer is in, and it is a no: of 30 glitches drawn at random from public lists, only 6 could be written with our rules, and we had asked for 24. Often the list says what to do but not why it works.
+
+| Step | State |
+|---|---|
+| Version for the experiments frozen, random number drawn afterwards | done |
+| [Experiment 1](experiments/1-generality/experiment.md): do the rules fit random glitches? | done: **not supported**, 6 of 30 |
+| Experiment 2: is the named cause the real one? | running, about half done |
+| Experiment 3: do different causes combine better? | first step done: 283 of 543 blocks are fast enough, and a blind second labeller agreed with the cause of 188. The search of all pairs starts by itself, about 2.5 hours |
+| Experiment 4: which search finds more? | starts after experiment 2, about half an hour |
+| Paper, results page, poster, new README | drafted, waiting for the results |
+| Independent checks of claims and sources | running |
+
+**What went wrong since the last entry**
+- Both raters of experiment 1 read a program file that says that decoys exist. We had not told them to leave it closed. This and five smaller differences are listed in the [preregistration](preregistration.md).
+- Four of the 40 cards differ from their source in a way that could have changed a verdict. Even if all of them had counted as fitting, the result would be the same.
+
 ## 2026-12-25, 01:20
 
 **In plain words:** before the real experiments we compared 45 runs with rules that other people published or that a second writer wrote from the same source. That uncovered mistakes in our tricks and two in the simulation. They are fixed. The experiment programs were reviewed too, and every finding is dealt with. No experiment has been run yet.

@@ -3,6 +3,8 @@ import type { Registry, Chosen } from '../rows/registry';
 import { checkBlock, type Block, type RuleData } from '../rows/schema';
 import { FORMS, type Slider } from '../forms/vocabulary';
 import { asPlain, marks, unitOf, show } from '../rows/sliders';
+import { wordsOf } from '../rows/nearest';
+import { exp } from '../sim/dmath';
 import { change, keysUsed, randomPlan, type Plan } from './bot';
 import type { Program } from '../forms/context';
 import type { Stack } from '../rows/compile';
@@ -38,11 +40,11 @@ function other(d: Dice, reg: Registry, b: Block, t: Spot): unknown {
   const p = asPlain(v ?? s.neutral, b.units);
   if (!p) { // a formula keeps its shape and is taken so many times, like its slider on the card
     if (typeof v !== 'string' || /none$/.test(v)) return undefined;
-    const [k, whole] = times(v), next = show(k * Math.exp((d() - 0.5) * 2));
+    const [k, whole] = times(v), next = show(k * exp((d() - 0.5) * 2));
     return next === '1' ? whole : `${next} * (${whole})`;
   }
   const known = marks(reg, t.rule.form, t.rule.tag, t.name), dice = d(), [lo, hi] = s.range ?? [0, 10];
-  const x = dice < 0.45 && known.length > 1 ? pick(d, known).x / p.size : dice < 0.8 && p.x !== 0 ? p.x * Math.exp((d() - 0.5) * 2.4) : dice < 0.88 && p.x !== 0 ? -p.x : (lo + (hi - lo) * d()) / p.size;
+  const x = dice < 0.45 && known.length > 1 ? pick(d, known).x / p.size : dice < 0.8 && p.x !== 0 ? p.x * exp((d() - 0.5) * 2.4) : dice < 0.88 && p.x !== 0 ? -p.x : (lo + (hi - lo) * d()) / p.size;
   const short = Number(x.toPrecision(3));
   return p.unit ? `${short} ${p.unit}` : short;
 }
@@ -76,7 +78,6 @@ export function breed(d: Dice, reg: Registry, r: Recipe, free: Freedom, pool: Bl
   return checkBlock({ ...reg.edited(c), sources: ['-'] }).length ? null : { chosen, plan };
 }
 
-const words = (path: string): string => path.split('.').filter((x) => !/^\d+$/.test(x) && x !== 'parts').join(' ').replace(/([A-Z])/g, ' $1').toLowerCase();
 const told = (v: unknown): string => (typeof v === 'object' && v !== null && 'of' in v ? `${String((v as { of: unknown }).of)} turned ${String((v as unknown as { rotate: unknown }).rotate).replace(' deg', '°')}` : String(v));
 /** What was changed, in words. */
 export function describe(reg: Registry, chosen: Chosen[], before: Chosen[]): string[] {
@@ -87,9 +88,9 @@ export function describe(reg: Registry, chosen: Chosen[], before: Chosen[]): str
     if (c.morph?.t) out.push(`${b.name} ${Math.round(c.morph.t * 100)}% toward ${reg.block(c.morph.to).name}`);
     for (const [path, v] of Object.entries(c.edits ?? {})) {
       if (JSON.stringify(old?.edits?.[path]) === JSON.stringify(v)) continue;
-      const i = Number(path.split('.')[0]), was = path.split('.').slice(1).reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], b.rules[i]), s = FORMS[b.rules[i]!.form].sliders[words(path)], p = asPlain(was, b.units);
-      if (typeof was === 'string' && typeof v === 'string' && times(v)[1] === times(was)[1] && !asPlain(was, b.units)) { out.push(`${b.name}, ${words(path)}: × ${show(times(v)[0] / times(was)[0])}`); continue; }
-      out.push(`${b.name}, ${words(path)}: ${was === undefined ? 'unset' : told(was)}${p && !p.unit && s ? ` ${unitOf(s, p)}` : ''} → ${told(v)}`);
+      const i = Number(path.split('.')[0]), was = path.split('.').slice(1).reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], b.rules[i]), s = FORMS[b.rules[i]!.form].sliders[wordsOf(path)], p = asPlain(was, b.units);
+      if (typeof was === 'string' && typeof v === 'string' && times(v)[1] === times(was)[1] && !asPlain(was, b.units)) { out.push(`${b.name}, ${wordsOf(path)}: × ${show(times(v)[0] / times(was)[0])}`); continue; }
+      out.push(`${b.name}, ${wordsOf(path)}: ${was === undefined ? 'unset' : told(was)}${p && !p.unit && s ? ` ${unitOf(s, p)}` : ''} → ${told(v)}`);
     }
   }
   for (const c of before) if (!chosen.some((x) => x.id === c.id)) out.push(`without ${reg.block(c.id).name}`);

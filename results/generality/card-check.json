@@ -1,0 +1,402 @@
+{
+ "3": {
+  "faithful": false,
+  "missing": "The stored item is a Mushroom, the item that makes a small character grow; the card only says 'an item'.",
+  "added": "",
+  "changed": "'First Cheep Cheep' (first of one fish enemy) became 'first enemy found there'.",
+  "could change a verdict": true,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "The likely key of the trick (size change while squeezed between enemy and ceiling) cannot be guessed from the card. The source does not state it either, but the item name gives it away. All steps and their order are right."
+ },
+ "4": {
+  "faithful": true,
+  "missing": "Cracks in the ground as a landmark (irrelevant).",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "5": {
+  "faithful": true,
+  "missing": "",
+  "added": "'Not solid' as an explanation of 'can be walked through'; 'pile' of rocks.",
+  "changed": "'Go on the platform' became 'goes to the platform'.",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": false,
+  "note": "Result is being stuck; the card says so."
+ },
+ "8": {
+  "faithful": true,
+  "missing": "",
+  "added": "'Above' the gap (follows from the downward direction).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Both numbers (two frames, 1/8) are there. The exact horizontal spot is missing in the source text too; the card says so."
+ },
+ "11": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Source names the upward movement of the spitting as the carrier, but not why the collision is needed."
+ },
+ "13": {
+  "faithful": true,
+  "missing": "",
+  "added": "The remark that letters follow after 9 in the level numbers is not in the source.",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": false,
+  "note": "Only a side aspect has a reason (changed spring graphics block one level). Gain is access to levels; the card says so."
+ },
+ "23": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "yes",
+  "is a movement gain": true,
+  "note": "Respawn place is only stored after more than one frame on the ground; without it the character ends at (0,0,0)."
+ },
+ "25": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Displacement in depth; the source names no benefit."
+ },
+ "29": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Only the side effect (raised speed) is tied to a stored fast-forward state; nothing about why the post lets the group in."
+ },
+ "32": {
+  "faithful": true,
+  "missing": "Which companion is used, and so its ability; the source only gives its name.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Both source and card leave the infinite jump itself unexplained, so it cannot be rebuilt from either."
+ },
+ "39": {
+  "faithful": false,
+  "missing": "Side effect: the inside of the house is dark on entering, briefly visible on leaving, dark again on re-entering without leaving the map.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Trick itself complete. Source names a collision flaw at the corner, not how it works."
+ },
+ "42": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "Source says 'they can jump' (player or enemy unclear); card decides for the enemy, which fits the title.",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": false,
+  "note": "Only an enemy gets stuck; the card says so."
+ },
+ "46": {
+  "faithful": false,
+  "missing": "Music goes on in other areas and together with other tracks. The reason why slipping out with the item after talking is not enough (item use has its own jingle) is not linked.",
+  "added": "",
+  "changed": "The `gain` text presents leaving the building as the gain; in the source the gain is that the music never stops, and leaving is only the means. The music appears only at the end of `how`.",
+  "could change a verdict": true,
+  "source gives a mechanism": "yes",
+  "is a movement gain": false,
+  "note": "A rater would judge a movement effect which the source only uses as a step; the source does not say how the first clip out of the building is done, and neither does the card."
+ },
+ "52": {
+  "faithful": true,
+  "missing": "",
+  "added": "'Seems to be shown from the side' (author's guess, marked as such).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "55": {
+  "faithful": false,
+  "missing": "In the formation variant, characters without an item can still fight with the sword.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "All methods, buttons and conditions are there. Source speaks of a different layer and a small height difference, without saying how it arises."
+ },
+ "57": {
+  "faithful": false,
+  "missing": "The boss's reward card does not appear because a story update is skipped. If the boss is beaten while riding: afterwards a faulty state (riding pose, no pause or menus) until the room is left.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Way out of bounds complete. Source explains side aspects (undrawn area keeps its collision, floor solid only from above), not why boarding on that frame shifts the position."
+ },
+ "59": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Source ties the push to the guard still standing in front of the door."
+ },
+ "63": {
+  "faithful": false,
+  "missing": "Quitting the game while falling: progress is not saved, and after restart the music of that world plays briefly.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Trick itself complete, as far as the source describes it."
+ },
+ "68": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Passing a hazard unhurt."
+ },
+ "70": {
+  "faithful": false,
+  "missing": "",
+  "added": "The label 'main movement gain' for getting on top of the arches.",
+  "changed": "The source title puts all examples under wrong drawing order; the `gain` text presents the arches as a real change of place. `how` does mention the drawing order.",
+  "could change a verdict": true,
+  "source gives a mechanism": "partly",
+  "is a movement gain": false,
+  "note": "Borderline. The source does say the player 'will be on top', so a real height gain cannot be ruled out; from the title it is more likely only a drawing error."
+ },
+ "76": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "81": {
+  "faithful": true,
+  "missing": "The test that shows the hitbox (swim into a floating block); one use combines the trick with another one.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "yes",
+  "is a movement gain": true,
+  "note": "Floating block has a hitbox; overlap pushes the character out."
+ },
+ "82": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Reasons for side aspects: death also counted (marked as likely), ground collision disabled below the goal."
+ },
+ "85": {
+  "faithful": true,
+  "missing": "",
+  "added": "'Each jump takes them higher' (follows from climbing by jumping).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Source explains the safety check, not why the ability change puts the characters into the wall."
+ },
+ "101": {
+  "faithful": false,
+  "missing": "After the victory the mount is fused with one of the star companions; the camera glitches slightly close to the boss; meteorites appear out of nothing.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Steps complete. Only reason given: gravity changes far from the planet."
+ },
+ "109": {
+  "faithful": true,
+  "missing": "The source has lost the symbol of the control on which 'up' is held; the card does not say so.",
+  "added": "A short explanation of hit stun (correct).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Version numbers are right."
+ },
+ "111": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": false,
+  "note": "No movement gain; the card says so. The two code words are kept and could identify the game."
+ },
+ "116": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Weak gain: early grab of the pole, rarely getting over it."
+ },
+ "122": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "126": {
+  "faithful": true,
+  "missing": "The item is a Mushroom, which is a speed boost; the card only says 'an item'.",
+  "added": "What the helper does (picks up karts that left the track).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "The item matters for one of three ways only, and the easiest way needs none. Source shows that the rescue puts the kart too far ahead, not why."
+ },
+ "133": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "yes",
+  "is a movement gain": true,
+  "note": "Momentum of the cancelled dash is kept after leaving the ground."
+ },
+ "136": {
+  "faithful": false,
+  "missing": "The object is a spring ('Coil') that throws characters upward; the card only says 'an object that others can jump on'. That the jumps go on without end ('infinite', 'ladder' in the title).",
+  "added": "",
+  "changed": "",
+  "could change a verdict": true,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "Without the spring the upward movement cannot be rebuilt. In tasks.json this entry occurs only in decoy tasks (38 as gain, 40 as cause), so the effect there should be small."
+ },
+ "138": {
+  "faithful": true,
+  "missing": "",
+  "added": "That the high floor itself lies outside the screen (source: the character is off the screen before the jump).",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Borderline movement gain: the main effect is that the screen does not scroll by itself. Source names what starts the scrolling, not why it stays off."
+ },
+ "139": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": "The input symbols are lost in the source; the card says so."
+ },
+ "147": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": false,
+  "note": "Goes through the ground and back at once, so no net gain; the card does not point this out."
+ },
+ "153": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "158": {
+  "faithful": true,
+  "missing": "In the variant the inside is dark as well.",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": true,
+  "note": "Only reason given: elsewhere the invisible walls are placed so that it does not work."
+ },
+ "159": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "'At the right angle' can mean a 90 degree corner or a suitable angle; the card decides for the second.",
+  "could change a verdict": false,
+  "source gives a mechanism": "no",
+  "is a movement gain": true,
+  "note": ""
+ },
+ "161": {
+  "faithful": true,
+  "missing": "",
+  "added": "",
+  "changed": "",
+  "could change a verdict": false,
+  "source gives a mechanism": "partly",
+  "is a movement gain": false,
+  "note": "Source: the character appears partly inside the floor. It drops back into the same room, so no net gain; the card says so."
+ },
+ "168": {
+  "faithful": true,
+  "missing": "With two characters the game may also change the save memory or jump to another screen (card: crash and save damage in general).",
+  "added": "That the barrel normally blocks the way (follows from the source).",
+  "changed": "'Web platforms and projectiles' became 'webs'.",
+  "could change a verdict": false,
+  "source gives a mechanism": "yes",
+  "is a movement gain": true,
+  "note": "Overfilled sprite table keeps the barrel from loading."
+ }
+}

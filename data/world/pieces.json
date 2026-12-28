@@ -94,7 +94,7 @@
  { "id": "multi-hop", "name": "Hop block", "plain": "Stand on it for half a second and you are sent back. Hop on in time.", "tags": ["danger"], "rules": [{ "form": "memory", "tag": "hop block", "if": ["standing", "[ground time] > 0.5"], "cooldown": 1, "name": "falls", "add": 1, "then": ["x:void"] }] },
  { "id": "one-hop", "name": "One-hop block", "plain": "Carries you once. The second touch, or half a second of standing, sends you back.", "tags": ["danger"], "rules": [
    { "form": "memory", "tag": "hop block", "if": ["standing", "[ground time] > 0.5"], "cooldown": 1, "name": "falls", "add": 1, "then": ["x:void"] },
-   { "form": "memory", "tag": "hop block", "when": "enter", "uses": 1, "refill": ["x:void", "reset"], "name": "fresh hop block", "set": "[time]" },
+   { "form": "memory", "tag": "hop block", "when": "enter", "uses": 1, "refill": ["x:void"], "name": "fresh hop block", "set": "[time]" },
    { "form": "memory", "tag": "hop block", "when": "enter", "if": ["[mem:fresh hop block] < [time]"], "name": "falls", "add": 1, "then": ["x:void"] } ] },
   { "id": "engine-off", "name": "Engine off", "plain": "Switches the engine off for cars that have the Engine off trick, until a checkpoint or a reset zone.", "zone": true, "color": "#c06a3a", "tags": ["engine off"] },
   { "id": "full-gas", "name": "Full gas", "plain": "Locks the gas pedal for cars that have the Full gas trick, until a checkpoint or a reset zone.", "zone": true, "color": "#d23c3c", "tags": ["full gas"] },

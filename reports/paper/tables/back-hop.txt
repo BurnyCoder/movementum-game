@@ -1,0 +1,59 @@
+{
+ id: back-hop,
+ badge: source code,
+ rules: [
+  {
+   form: pull,
+   tag: hop cap,
+   when: jump,
+   measure: flat,
+   limit: if([action:crouch], 209, if([key:sprint], 352, 285)) * 1 u/s,
+   baseAbove: none,
+   push: facing,
+   verticalChanges: 0
+  },
+  {
+   form: clock,
+   tag: top speed,
+   largestSpeed: 3500 u/s
+  }
+ ],
+ demo: {
+  on: base-half-life-2,
+  with: [
+   auto-hop
+  ],
+  start: {
+   speed: 352 u/s
+  },
+  seconds: 2.5,
+  hands: {
+   steps: [
+    {
+     hold: [
+      jump
+     ],
+     view: {
+      of: travel,
+      rotate: 180 deg
+     }
+    }
+   ]
+  },
+  take: most,
+  expect: [
+   60,
+   61.5
+  ],
+  control: {
+   rule: 0,
+   set: {
+    push: travel
+   },
+   expect: [
+    null,
+    8.9
+   ]
+  }
+ }
+}

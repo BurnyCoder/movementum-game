@@ -1,0 +1,160 @@
+{
+ "rater": "a",
+ "kind": "rows",
+ "task": 11,
+ "attempt": 1,
+ "problems": [],
+ "without": 0,
+ "full": 1,
+ "fixed": 0,
+ "gain": 999999999.9999999,
+ "left": 0,
+ "block": {
+  "id": "rater-a-11",
+  "name": "Through the electric rail",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "sources": [],
+  "plain": "Lose two units of health first. The electric rail then no longer stops you when you touch it.",
+  "note": "The card names the condition (two units lost) and the effect, not the cause. The rule works in the air only, because on the ground the form would let you through the floor instead of the rail.",
+  "rules": [
+   {
+    "form": "memory",
+    "when": "enter:hazard",
+    "name": "lost health",
+    "add": 1
+   },
+   {
+    "form": "place",
+    "when": "wall",
+    "if": [
+     "in:rail",
+     "!standing",
+     "[mem:lost health] >= 2"
+    ],
+    "to": "here",
+    "through": "what you touch",
+    "throughFor": 0.5
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -5,
+       0
+      ],
+      "size": [
+       200,
+       10,
+       200
+      ]
+     },
+     {
+      "at": [
+       0,
+       1.5,
+       -3
+      ],
+      "size": [
+       40,
+       3,
+       1
+      ],
+      "zone": true,
+      "tags": [
+       "hazard"
+      ]
+     },
+     {
+      "at": [
+       0,
+       1.5,
+       -6
+      ],
+      "size": [
+       40,
+       3,
+       1
+      ],
+      "zone": true,
+      "tags": [
+       "hazard"
+      ]
+     },
+     {
+      "at": [
+       0,
+       1.5,
+       -12
+      ],
+      "size": [
+       100,
+       3,
+       0.2
+      ],
+      "tags": [
+       "rail"
+      ]
+     },
+     {
+      "at": [
+       0,
+       1.5,
+       -40
+      ],
+      "size": [
+       100,
+       3,
+       54
+      ],
+      "zone": true,
+      "tags": [
+       "behind"
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     0.001,
+     0
+    ]
+   },
+   "seconds": 5,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward"
+      ],
+      "tap": [
+       "jump"
+      ],
+      "tapEvery": 12,
+      "for": 4
+     },
+     {}
+    ]
+   },
+   "read": "in:behind",
+   "expect": [
+    1,
+    1
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "add": 0
+    },
+    "expect": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

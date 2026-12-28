@@ -1,0 +1,4 @@
+{
+  "boosted-uppercut": "The check against the source changed the keys: Space after a punch starts the wind-up now. The separate version still reads the punch key.",
+  "wolf-slope-jump": "The check against the source changed the slope (45 degrees, facing another way) and the walking rules. The separate version still expects 20 degrees."
+}

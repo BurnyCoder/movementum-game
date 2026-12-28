@@ -23,7 +23,7 @@ describe('glitch finder', () => {
     const g = new Finder(reg, field, 'person', start, options, 3);
     for (let i = 0; i < 150; i++) g.step();
     expect(results(g)).toBe(results(f));
-  });
+  }, 90_000); // two searches: 17 s alone, longer while other programs run
   it('knows what named pieces do', () => {
     const wind: LevelData = { ...field, id: 'windy', pieces: [...field.pieces, { kind: 'thrust-zone', at: [0, 50, 0], size: [20000, 100, 20000] }] };
     const fastest = (map: LevelData): number => Math.max(...new Finder(reg, map, 'person', start, { ...options, ceiling: 1e4 }, 1).filled.map((c) => c.result.held));

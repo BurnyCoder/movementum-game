@@ -1,0 +1,22 @@
+\section{The game}
+\label{sec:game}
+
+The simulation is also a game (\cref{fig:game}). It runs in a browser on a desktop computer, draws with three.js~\citep{threejs}, and contains no code, maps, music or art of other games. Every slider of every active trick can be changed while moving.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{game}
+\caption{The game. Left: a trick opened as a card while its demonstration runs. Every slider can be dragged at any moment. Right: a run on a timed course with the live dashboard: speed over time, and which rule gave or took how much of it.}
+\label{fig:game}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{First run.} A downhill course that adds one trick at a time. Halfway the player drags the slider of \cref{fig:turn} and feels a speed limit turn into a glitch.
+\item \textbf{Sandbox.} An open world with \val{project.pieces} kinds of pieces and a map editor. Tricks can be stacked in any order, morphed into each other and shared by a link.
+\item \textbf{Speedrun.} \val{project.courses} timed courses with splits, medals, ghosts and replay files. A record counts only after the simulation has run its inputs again.
+\item \textbf{Puzzles.} \val{project.puzzles} levels with few slots and a choice of tricks. The player has to pick two tricks that work together, find the right order, or tune one slider. Every level ships with a solution that is re-run by the automatic tests, and a search program looked for ways around it. It found some, which we closed; another one turned up later, so more may exist.
+\item \textbf{Practice rooms.} One room per trick, with a demonstration to race against and the setting that turns the trick on and off.
+\item \textbf{Glitch finder.} The search of experiment~4, for the player's own mix of rules.
+\end{itemize}
+
+Many tricks need inputs that are precise to a few milliseconds. Time can therefore be slowed down, and training aids show which way to look for the most speed, where you will land, how full a charge is, and how early or late you jumped. They never press a key. The first two work for any mix of rules, because the game copies its own state and plays a moment ahead. We did not measure whether the game is fun or whether it teaches anything.

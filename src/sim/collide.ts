@@ -36,7 +36,8 @@ export class SolidGrid {
   add(s: Solid, moves: boolean): void {
     if (moves) { this.moving.push(s); return; }
     const [i0, i1, j0, j1] = [s.min.x, s.max.x, s.min.z, s.max.z].map((v) => Math.floor(v / this.size)) as [number, number, number, number];
-    if ((i1 - i0 + 1) * (j1 - j0 + 1) > 4096) { this.large.push(s); return; }
+    // Very large ones are asked about every time. So are those so far away that counting on by one changes nothing.
+    if (!((i1 - i0 + 1) * (j1 - j0 + 1) <= 4096 && [i0, i1, j0, j1].every((x) => Math.abs(x) < 0x7fffffff))) { this.large.push(s); return; }
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
       const k = this.key(i, j), c = this.cells.get(k);
       if (c) c.push(s); else this.cells.set(k, [s]);
@@ -49,7 +50,8 @@ export class SolidGrid {
     for (const s of this.large) if (meets(s)) visit(s);
     for (const s of this.moving) if (meets(s)) visit(s);
     const i0 = Math.floor(min.x / this.size), i1 = Math.floor(max.x / this.size), j0 = Math.floor(min.z / this.size), j1 = Math.floor(max.z / this.size);
-    if (i1 - i0 > 64 || j1 - j0 > 64) { // a very fast body: walk over the filled cells instead of an enormous empty range
+    // A very fast body, or one whose place is no longer a number or so far away that counting on by one changes nothing: walk over the filled cells instead of an enormous range.
+    if (!(i1 - i0 <= 64 && j1 - j0 <= 64 && Math.max(Math.abs(i0), Math.abs(j0)) < 0x7fffffff)) {
       const done = new Set<Solid>();
       for (const c of this.cells.values()) for (const s of c) if (!done.has(s) && meets(s)) { done.add(s); visit(s); }
       return;

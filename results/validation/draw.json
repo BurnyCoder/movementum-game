@@ -1,0 +1,7 @@
+{
+  "how": "The 30 blocks were drawn at this commit: all blocks with published source code, a named cause, a control that changes a slider, a speed or length as reading and a source on GitHub, sorted by SHA-256 of 'validation:' and their id; the first 30. Counted from the data files of that commit.",
+  "commit": "d13388e",
+  "source code blocks": 367,
+  "candidates": 252,
+  "drawn": 30
+}

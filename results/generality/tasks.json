@@ -1,0 +1,362 @@
+[
+ {
+  "task": 1,
+  "gain": 85,
+  "cause": 85,
+  "decoy": false,
+  "title": "Wall climb",
+  "game": "Mario & Luigi: Brothership",
+  "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Brothership_glitches#Wall_climb"
+ },
+ {
+  "task": 2,
+  "gain": 4,
+  "cause": 4,
+  "decoy": false,
+  "title": "Sunbeam Plains clip",
+  "game": "Mario & Luigi: Paper Jam",
+  "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Paper_Jam_glitches#Sunbeam_Plains_clip"
+ },
+ {
+  "task": 3,
+  "gain": 23,
+  "cause": 23,
+  "decoy": false,
+  "title": "Hazard respawn glitch",
+  "game": "Paper Mario: The Thousand-Year Door",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Thousand-Year_Door_glitches#Hazard_respawn_glitch"
+ },
+ {
+  "task": 4,
+  "gain": 42,
+  "cause": 42,
+  "decoy": false,
+  "title": "Stuck Bopping Toady",
+  "game": "Super Mario Land 2 - 6 Golden Coins",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Land_2_-_6_Golden_Coins_glitches#Stuck_Bopping_Toady"
+ },
+ {
+  "task": 5,
+  "gain": 126,
+  "cause": 126,
+  "decoy": false,
+  "title": "Maka Wuhu shortcut",
+  "game": "Mario Kart 7",
+  "source": "https://www.mariowiki.com/List_of_Mario_Kart_7_glitches#Maka_Wuhu_shortcut"
+ },
+ {
+  "task": 6,
+  "gain": 111,
+  "cause": 111,
+  "decoy": false,
+  "title": "Dixie in Diddy's Dash",
+  "game": "Donkey Kong Country 2: Diddy's Kong Quest",
+  "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_2:_Diddy%27s_Kong_Quest_glitches#Dixie_in_Diddy's_Dash"
+ },
+ {
+  "task": 7,
+  "gain": 153,
+  "cause": 158,
+  "decoy": true,
+  "title": "zoso sliding",
+  "game": "Spirit Tracks",
+  "source": "https://www.zeldaspeedruns.com/st/tech/zoso-sliding"
+ },
+ {
+  "task": 8,
+  "gain": 11,
+  "cause": 11,
+  "decoy": false,
+  "title": "like like launch",
+  "game": "Link's Awakening (Switch)",
+  "source": "https://www.zeldaspeedruns.com/las/tech/like-like-launch"
+ },
+ {
+  "task": 9,
+  "gain": 57,
+  "cause": 57,
+  "decoy": false,
+  "title": "Tutankoopa",
+  "game": "Paper Mario",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario_glitches#Tutankoopa"
+ },
+ {
+  "task": 10,
+  "gain": 168,
+  "cause": 133,
+  "decoy": true,
+  "title": "Water Squitter",
+  "game": "Donkey Kong Country 3: Dixie Kong's Double Trouble!",
+  "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_3:_Dixie_Kong%27s_Double_Trouble!_glitches#Water_Squitter"
+ },
+ {
+  "task": 11,
+  "gain": 68,
+  "cause": 68,
+  "decoy": false,
+  "title": "Disabled electric rail",
+  "game": "Super Mario Galaxy 2",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Galaxy_2_glitches#Disabled_electric_rail"
+ },
+ {
+  "task": 12,
+  "gain": 39,
+  "cause": 39,
+  "decoy": false,
+  "title": "Herringway visited early",
+  "game": "Paper Mario",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario_glitches#Herringway_visited_early"
+ },
+ {
+  "task": 13,
+  "gain": 3,
+  "cause": 3,
+  "decoy": false,
+  "title": "World 3-2 Cheep Cheep out of bounds",
+  "game": "Super Mario 3D Land",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_Land_glitches#World_3-2_Cheep_Cheep_out_of_bounds"
+ },
+ {
+  "task": 14,
+  "gain": 101,
+  "cause": 101,
+  "decoy": false,
+  "title": "Yoshi in final battle glitch",
+  "game": "Super Mario Galaxy 2",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Galaxy_2_glitches#Yoshi_in_final_battle_glitch"
+ },
+ {
+  "task": 15,
+  "gain": 46,
+  "cause": 46,
+  "decoy": false,
+  "title": "Indefinite InterNed music exploit",
+  "game": "Super Paper Mario",
+  "source": "https://www.mariowiki.com/List_of_Super_Paper_Mario_glitches#Indefinite_InterNed_music_exploit"
+ },
+ {
+  "task": 16,
+  "gain": 76,
+  "cause": 76,
+  "decoy": false,
+  "title": "Wall clip out of bounds",
+  "game": "Luigi's Mansion: Dark Moon",
+  "source": "https://www.mariowiki.com/List_of_Luigi%27s_Mansion:_Dark_Moon_glitches#Wall_clip_out_of_bounds"
+ },
+ {
+  "task": 17,
+  "gain": 32,
+  "cause": 32,
+  "decoy": false,
+  "title": "Merlon switch skip",
+  "game": "Super Paper Mario",
+  "source": "https://www.mariowiki.com/List_of_Super_Paper_Mario_glitches#Merlon_switch_skip"
+ },
+ {
+  "task": 18,
+  "gain": 59,
+  "cause": 59,
+  "decoy": false,
+  "title": "Glitz Pit clip",
+  "game": "Paper Mario: The Thousand-Year Door",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Thousand-Year_Door_glitches#Glitz_Pit_clip"
+ },
+ {
+  "task": 19,
+  "gain": 81,
+  "cause": 81,
+  "decoy": false,
+  "title": "ice rod clipping",
+  "game": "A Link Between Worlds",
+  "source": "https://www.zeldaspeedruns.com/albw/techniques/ice-rod-clipping"
+ },
+ {
+  "task": 20,
+  "gain": 159,
+  "cause": 161,
+  "decoy": true,
+  "title": "Red house roof clip",
+  "game": "Paper Mario: The Origami King",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario:_The_Origami_King_glitches#Red_house_roof_clip"
+ },
+ {
+  "task": 21,
+  "gain": 70,
+  "cause": 70,
+  "decoy": false,
+  "title": "Wrong sprite order",
+  "game": "Mario & Luigi: Superstar Saga",
+  "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Superstar_Saga_glitches#Wrong_sprite_order"
+ },
+ {
+  "task": 22,
+  "gain": 82,
+  "cause": 82,
+  "decoy": false,
+  "title": "Over the goal glitch",
+  "game": "Super Mario Land 2 - 6 Golden Coins",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Land_2_-_6_Golden_Coins_glitches#Over_the_goal_glitch"
+ },
+ {
+  "task": 23,
+  "gain": 63,
+  "cause": 63,
+  "decoy": false,
+  "title": "World Map out of bounds*",
+  "game": "Super Mario 3D World",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_World_glitches#World_Map_out_of_bounds*"
+ },
+ {
+  "task": 24,
+  "gain": 122,
+  "cause": 122,
+  "decoy": false,
+  "title": "Pass through spikes",
+  "game": "Yoshi's New Island",
+  "source": "https://www.mariowiki.com/List_of_Yoshi%27s_New_Island_glitches#Pass_through_spikes"
+ },
+ {
+  "task": 25,
+  "gain": 139,
+  "cause": 147,
+  "decoy": true,
+  "title": "Neo Bowser Castle skip",
+  "game": "Mario & Luigi: Dream Team",
+  "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Dream_Team_glitches#Neo_Bowser_Castle_skip"
+ },
+ {
+  "task": 26,
+  "gain": 5,
+  "cause": 5,
+  "decoy": false,
+  "title": "Stuck under Clawgrip's rocks",
+  "game": "Super Mario Bros. 2",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Bros._2_glitches#Stuck_under_Clawgrip's_rocks"
+ },
+ {
+  "task": 27,
+  "gain": 8,
+  "cause": 8,
+  "decoy": false,
+  "title": "pitwalking",
+  "game": "Link's Awakening (Switch)",
+  "source": "https://www.zeldaspeedruns.com/la/tech/pitwalking"
+ },
+ {
+  "task": 28,
+  "gain": 55,
+  "cause": 55,
+  "decoy": false,
+  "title": "floating link glitch",
+  "game": "Four Swords Adventures",
+  "source": "https://www.zeldaspeedruns.com/fsa/tech/floating-link-glitch"
+ },
+ {
+  "task": 29,
+  "gain": 52,
+  "cause": 52,
+  "decoy": false,
+  "title": "Quawks stuck in wall",
+  "game": "Donkey Kong Country 3: Dixie Kong's Double Trouble!",
+  "source": "https://www.mariowiki.com/List_of_Donkey_Kong_Country_3:_Dixie_Kong%27s_Double_Trouble!_glitches#Quawks_stuck_in_wall"
+ },
+ {
+  "task": 30,
+  "gain": 116,
+  "cause": 116,
+  "decoy": false,
+  "title": "Grabbing air",
+  "game": "New Super Mario Bros. 2",
+  "source": "https://www.mariowiki.com/List_of_New_Super_Mario_Bros._2_glitches#Grabbing_air"
+ },
+ {
+  "task": 31,
+  "gain": 147,
+  "cause": 153,
+  "decoy": true,
+  "title": "Trampoline crossing wall",
+  "game": "Super Mario 3D Land",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_3D_Land_glitches#Trampoline_crossing_wall"
+ },
+ {
+  "task": 32,
+  "gain": 158,
+  "cause": 159,
+  "decoy": true,
+  "title": "Pirate ship clip",
+  "game": "Paper Mario: Color Splash",
+  "source": "https://www.mariowiki.com/List_of_Paper_Mario:_Color_Splash_glitches#Pirate_ship_clip"
+ },
+ {
+  "task": 33,
+  "gain": 25,
+  "cause": 25,
+  "decoy": false,
+  "title": "Drifting away from stage",
+  "game": "Super Smash Bros.",
+  "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._glitches#Drifting_away_from_stage"
+ },
+ {
+  "task": 34,
+  "gain": 109,
+  "cause": 109,
+  "decoy": false,
+  "title": "Flying Wario",
+  "game": "Super Smash Bros. for Nintendo 3DS",
+  "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._for_Nintendo_3DS_glitches#Flying_Wario"
+ },
+ {
+  "task": 35,
+  "gain": 13,
+  "cause": 13,
+  "decoy": false,
+  "title": "Extra World B levels glitch",
+  "game": "Super Mario Bros.: The Lost Levels",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_Bros.:_The_Lost_Levels_glitches#Extra_World_B_levels_glitch"
+ },
+ {
+  "task": 36,
+  "gain": 138,
+  "cause": 139,
+  "decoy": true,
+  "title": "No auto-scroll in Poochy Ain't Stupid",
+  "game": "Super Mario World 2: Yoshi's Island",
+  "source": "https://www.mariowiki.com/List_of_Super_Mario_World_2:_Yoshi%27s_Island_glitches#No_auto-scroll_in_Poochy_Ain't_Stupid"
+ },
+ {
+  "task": 37,
+  "gain": 29,
+  "cause": 29,
+  "decoy": false,
+  "title": "Peach's Castle skip",
+  "game": "Mario & Luigi: Paper Jam",
+  "source": "https://www.mariowiki.com/List_of_Mario_%26_Luigi:_Paper_Jam_glitches#Peach's_Castle_skip"
+ },
+ {
+  "task": 38,
+  "gain": 136,
+  "cause": 138,
+  "decoy": true,
+  "title": "Infinite Mega Man ladder",
+  "game": "Super Smash Bros. for Wii U",
+  "source": "https://www.mariowiki.com/List_of_Super_Smash_Bros._for_Wii_U_glitches#Infinite_Mega_Man_ladder"
+ },
+ {
+  "task": 39,
+  "gain": 161,
+  "cause": 168,
+  "decoy": true,
+  "title": "Falling through floor",
+  "game": "Luigi's Mansion: Dark Moon",
+  "source": "https://www.mariowiki.com/List_of_Luigi%27s_Mansion:_Dark_Moon_glitches#Falling_through_floor"
+ },
+ {
+  "task": 40,
+  "gain": 133,
+  "cause": 136,
+  "decoy": true,
+  "title": "dash slide",
+  "game": "Tri Force Heroes",
+  "source": "https://www.zeldaspeedruns.com/tfh/tech/dash-slide"
+ }
+]

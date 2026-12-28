@@ -1,0 +1,3807 @@
+{
+ "empty": 13.794850460823875,
+ "tried": 543,
+ "blocks": [
+  {
+   "block": "elytra-minecraft",
+   "cause": "height into speed",
+   "held": 13.908837292057903,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wingsuit",
+   "cause": "height into speed",
+   "held": 74.03193208484291,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gravity-drive-space-engineers",
+   "cause": "uncapped push",
+   "held": 69.01306773463476,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "space-flying-fzero-gx",
+   "cause": "one-way limit",
+   "held": 13.950750971272095,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "pump-foil",
+   "cause": "height into speed",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "flap-gliding-ksp",
+   "cause": "repeated bonus",
+   "held": 41.319950177495066,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "glider-pumping-botw",
+   "cause": "skipped loss",
+   "held": 22.927869207236693,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "super-launch-botw",
+   "cause": "stale or coarse number",
+   "held": 158.76898950492333,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-climb",
+   "cause": "missing limit",
+   "held": 36.56083210820616,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mantle",
+   "cause": "missing limit",
+   "held": 14.6005243292984,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "double-jump",
+   "cause": "repeated bonus",
+   "held": 13.823776855208287,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "jetpack",
+   "cause": "missing limit",
+   "held": 17.204650534085282,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "platform-boost",
+   "cause": "uncapped push",
+   "held": 18.34438878477723,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rail-grind",
+   "cause": "height into speed",
+   "held": 22.76671736942382,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-jump",
+   "cause": "repeated bonus",
+   "held": 14.853683696340578,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rope-reel",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "grapple-quake-2-ctf",
+   "cause": "uncapped push",
+   "held": 16.264492006137836,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grenade-jump-half-life",
+   "cause": "uncapped push",
+   "held": 23.19119524437135,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grenade-run-half-life",
+   "cause": "uncapped push",
+   "held": 23.19119524437135,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grenade-held-half-life",
+   "cause": "uncapped push",
+   "held": 24.526085482920767,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "contact-grenade-half-life",
+   "cause": "uncapped push",
+   "held": 32.81090532502589,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "satchel-jump-half-life",
+   "cause": "uncapped push",
+   "held": 70.86129637555413,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "satchel-stack-half-life",
+   "cause": "repeated bonus",
+   "held": 70.86129637555413,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "tripmine-jump-half-life",
+   "cause": "uncapped push",
+   "held": 36.64541479002473,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rpg-jump-half-life",
+   "cause": "uncapped push",
+   "held": 41.75552311466665,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gauss-boost-half-life",
+   "cause": "uncapped push",
+   "held": 327.2444805094287,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gauss-jump-half-life",
+   "cause": "uncapped push",
+   "held": 1681.0724605122637,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "quickgauss-half-life",
+   "cause": "stale or coarse number",
+   "held": 327.2444805094287,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "snark-climb-half-life",
+   "cause": "repeated bonus",
+   "held": 14.90139242772979,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bullsquid-throw-half-life",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "alien-grunt-punch-half-life",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "train-boost-half-life",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "object-boost-half-life",
+   "cause": "repeated bonus",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "push-zone-toggle-half-life",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "push-zone-toggle-half-life-2",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "updraft-half-life",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "barnacle-grapple-opposing-force",
+   "cause": "uncapped push",
+   "held": 64.3648903714921,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "displacer-opposing-force",
+   "cause": "stale or coarse number",
+   "held": 13.691411020404544,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "grenade-boost-half-life-2",
+   "cause": "uncapped push",
+   "held": 27.979518502085078,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "unduck-boost-half-life-2",
+   "cause": "stale or coarse number",
+   "held": 27.979518502085078,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "double-blast-half-life-2",
+   "cause": "repeated bonus",
+   "held": 39.83861750304422,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-jump-fortress-forever",
+   "cause": "uncapped push",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-throw-fortress-forever",
+   "cause": "uncapped push",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-held-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-held-ground-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-late-throw-fortress-forever",
+   "cause": "uncapped push",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "double-conc-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "triple-conc-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-juggle-fortress-forever",
+   "cause": "uncapped push",
+   "held": 28.767907909884503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-throw-momentum",
+   "cause": "uncapped push",
+   "held": 29.110082635423694,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "conc-jump-quakeworld-tf",
+   "cause": "uncapped push",
+   "held": 34.86793077032945,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "trimp-fortress-forever",
+   "cause": "height into speed",
+   "held": 13.905190059762925,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "down-trimp-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 15.344581470907054,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pipe-jump-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 30.423442589366683,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pipe-jump-quakeworld-tf",
+   "cause": "repeated bonus",
+   "held": 75.65885964095017,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "detpack-jump-fortress-forever",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "detpack-jump-quakeworld-tf",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rocket-jump-tf2",
+   "cause": "uncapped push",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mega-jump-gta3",
+   "cause": "stale or coarse number",
+   "held": 479.9753309000358,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "horse-tilt-skyrim",
+   "cause": "skipped loss",
+   "held": 6005.751813077009,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ghost-tilt-skyrim",
+   "cause": "stale or coarse number",
+   "held": 6005.751813077009,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stacked-buffs-oblivion",
+   "cause": "repeated bonus",
+   "held": 40.439951094254134,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stacked-buffs-morrowind",
+   "cause": "repeated bonus",
+   "held": 102.2240759036584,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "potion-loop-morrowind",
+   "cause": "repeated bonus",
+   "held": 3353.4231084511657,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "icarian-flight-morrowind",
+   "cause": "missing limit",
+   "held": 94.70988101581827,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bonus-left-behind-morrowind",
+   "cause": "repeated bonus",
+   "held": 103.06050511801703,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "speed-cripple-new-vegas",
+   "cause": "repeated bonus",
+   "held": 36.210370242783625,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stale-speed-skyrim",
+   "cause": "stale or coarse number",
+   "held": 36.077418285718764,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kept-sprint-skyrim",
+   "cause": "stale or coarse number",
+   "held": 13.760372459902321,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "belt-speed-load-hl2",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "reload-dash-new-vegas",
+   "cause": "stale or coarse number",
+   "held": 55.01185733349456,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "infinite-dash-new-vegas",
+   "cause": "stale or coarse number",
+   "held": 13.899960801683475,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slowfall-tap-morrowind",
+   "cause": "skipped loss",
+   "held": 13.820939945447973,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "frame-rate-jump-quake-3",
+   "cause": "stale or coarse number",
+   "held": 13.967927051324084,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "frame-rate-speed-fallout-4",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "frame-rate-swim-san-andreas",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "landing-lock-quake-2",
+   "cause": "stale or coarse number",
+   "held": 13.909390938464018,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ditman-resident-evil-4",
+   "cause": "stale or coarse number",
+   "held": 74.04503884648726,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "lost-weight-lethal-company",
+   "cause": "skipped loss",
+   "held": 22.9822463213905,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "zip-elden-ring",
+   "cause": "stale or coarse number",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "run-up-skip-dark-souls",
+   "cause": "skipped loss",
+   "held": 13.805052354087755,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "binoboost-dark-souls-2",
+   "cause": "skipped loss",
+   "held": 18.32966321451978,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "list-warp-second-life",
+   "cause": "repeated bonus",
+   "held": 80.78795977399363,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "cloak-trick-eve",
+   "cause": "skipped loss",
+   "held": 1241.008491657023,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "absorb-speed-oblivion-remastered",
+   "cause": "repeated bonus",
+   "held": 6103.530274396748,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "near-200-caves-of-qud",
+   "cause": "missing limit",
+   "held": 185.6696508361093,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "two-controllers-pokemon-scarlet",
+   "cause": "missing limit",
+   "held": 29.166356497193647,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stored-tilt-roblox",
+   "cause": "uncapped push",
+   "held": 14.113843299151814,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wrong-balance-roblox",
+   "cause": "stale or coarse number",
+   "held": 26.50235156608115,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "passenger-push-roblox",
+   "cause": "uncapped push",
+   "held": 13.082219660725427,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "paintbrush-steps-oblivion",
+   "cause": "repeated bonus",
+   "held": 14.066966743931195,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "step-jump-oblivion",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "whirlwind-jump-skyrim",
+   "cause": "skipped loss",
+   "held": 43.74560544871824,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "whirlwind-wait-skyrim",
+   "cause": "repeated bonus",
+   "held": 31.635236134055017,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kerb-running",
+   "cause": "skipped loss",
+   "held": 26.384888510848814,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kerb-running-wild",
+   "cause": "skipped loss",
+   "held": 36.9227773967624,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ghost-ride",
+   "cause": "repeated bonus",
+   "held": 14.08333290885749,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ghost-ride-wild",
+   "cause": "repeated bonus",
+   "held": 14.32813479758523,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "closing-walls",
+   "cause": "uncapped push",
+   "held": 14.290454219629021,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "closing-walls-wild",
+   "cause": "uncapped push",
+   "held": 15.304388240913191,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "look-away",
+   "cause": "one-way limit",
+   "held": 34.161802886876124,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "look-away-wild",
+   "cause": "one-way limit",
+   "held": 42.81860466019248,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gravity-seam",
+   "cause": "stale or coarse number",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gravity-seam-wild",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "fold",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "fold-wild",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "leapfrog",
+   "cause": "uncapped push",
+   "held": 20.444393036552093,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "leapfrog-wild",
+   "cause": "uncapped push",
+   "held": 2405.8559051789184,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "border-pump",
+   "cause": "misdirected correction",
+   "held": 13.648460530641506,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "border-pump-wild",
+   "cause": "misdirected correction",
+   "held": 13.802331990503697,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "polarity-flip",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "polarity-flip-wild",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "light-and-heavy",
+   "cause": "height into speed",
+   "held": 14.542718459536959,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "light-and-heavy-wild",
+   "cause": "height into speed",
+   "held": 14.004015267111946,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wind-layer-loops",
+   "cause": "uncapped push",
+   "held": 13.648460530641506,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wind-layer-loops-wild",
+   "cause": "uncapped push",
+   "held": 13.802331990503697,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "half-pipe-pump",
+   "cause": "uncapped push",
+   "held": 13.897846767128316,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "half-pipe-pump-wild",
+   "cause": "skipped loss",
+   "held": 13.897846767128316,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tailwind-turn",
+   "cause": "stale or coarse number",
+   "held": 70.19432024682332,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "blind-spot-circle",
+   "cause": "stale or coarse number",
+   "held": 58.25874706804364,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "overwind",
+   "cause": "uncapped push",
+   "held": 432.56233368214635,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "full-buffer",
+   "cause": "repeated bonus",
+   "held": 1136.2106734424235,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "glue-whip",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tail-chase",
+   "cause": "repeated bonus",
+   "held": 19.754730430880088,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "average-limiter",
+   "cause": "misdirected correction",
+   "held": 58.996536715557276,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "body-swap-pump",
+   "cause": "skipped loss",
+   "held": 999999.9999999999,
+   "runaway": true,
+   "eligible": false
+  },
+  {
+   "block": "reel-pump",
+   "cause": "skipped loss",
+   "held": 1549.9565021843,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pebble-springboard",
+   "cause": "skipped loss",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "flyby-sling",
+   "cause": "uncapped push",
+   "held": 2098.4105909031605,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wave-tiles",
+   "cause": "uncapped push",
+   "held": 15.048220945982122,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "folded-rope",
+   "cause": "misdirected correction",
+   "held": 24.44766253622038,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sail",
+   "cause": "one-way limit",
+   "held": 14.260006235152025,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ballast-glide",
+   "cause": "height into speed",
+   "held": 16.706905179888683,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "telescopic-legs",
+   "cause": "uncapped push",
+   "held": 20.98754496398202,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "odometer",
+   "cause": "uncapped push",
+   "held": 14.284613558266742,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "same-hill-twice",
+   "cause": "height into speed",
+   "held": 19.944227870902527,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "moving-limit",
+   "cause": "missing limit",
+   "held": 14.07104370880322,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "overflow-hop",
+   "cause": "misdirected correction",
+   "held": 14.355243874061076,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ghost-surf",
+   "cause": "height into speed",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crab-hop",
+   "cause": "misdirected correction",
+   "held": 221.55530818584612,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "beacon-spiral",
+   "cause": "one-way limit",
+   "held": 27.57148955368358,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bank-shot",
+   "cause": "height into speed",
+   "held": 15.285407344203978,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pressure-launch",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "coil-landing",
+   "cause": "skipped loss",
+   "held": 47.058657842225415,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "late-bill",
+   "cause": "stale or coarse number",
+   "held": 74.42685948360756,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "radius-pump",
+   "cause": "skipped loss",
+   "held": 29.723166087627103,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "aimed-ejection",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slide-hop-titanfall-2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "double-jump-titanfall-2",
+   "cause": "repeated bonus",
+   "held": 14.25736292612667,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wallrun-titanfall-2",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-kick-titanfall-2",
+   "cause": "missing limit",
+   "held": 17.12791470019799,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "crouch-kick-titanfall-2",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slide-hop-apex",
+   "cause": "skipped loss",
+   "held": 13.781240210212351,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "superglide-apex",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mantle-boost-apex",
+   "cause": "missing limit",
+   "held": 14.59684595344187,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slide-hop-momentum",
+   "cause": "skipped loss",
+   "held": 13.951130699123697,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wallrun-momentum",
+   "cause": "missing limit",
+   "held": 14.120492537921349,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-kick-momentum",
+   "cause": "missing limit",
+   "held": 15.094114173763845,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "air-jump-momentum",
+   "cause": "repeated bonus",
+   "held": 31.407972316387774,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "scramble-momentum",
+   "cause": "skipped loss",
+   "held": 14.120492537921349,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "coil-mirrors-edge",
+   "cause": "skipped loss",
+   "held": 13.783577007420131,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-climb-mirrors-edge",
+   "cause": "skipped loss",
+   "held": 14.399687258952145,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "cause": "skipped loss",
+   "held": 14.1389562626437,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-boost-mirrors-edge",
+   "cause": "missing limit",
+   "held": 106121.09078292538,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sidestep-boost-mirrors-edge",
+   "cause": "missing limit",
+   "held": 13.634220015473987,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "kick-glitch-mirrors-edge",
+   "cause": "stale or coarse number",
+   "held": 16.438099560754726,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grapple-titanfall-2",
+   "cause": "missing limit",
+   "held": 129.12031237866663,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rope-swing",
+   "cause": "height into speed",
+   "held": 20.82193085990019,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slide-karlson",
+   "cause": "skipped loss",
+   "held": 213.89621381393815,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-turn-karlson",
+   "cause": "one-way limit",
+   "held": 50.50268150127838,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "skiing-tribes",
+   "cause": "skipped loss",
+   "held": 15.647652731562706,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "jets-tribes",
+   "cause": "missing limit",
+   "held": 23.217818318578438,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slide-hop-deadlock",
+   "cause": "skipped loss",
+   "held": 13.936236839965384,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "strafe-dash-deadlock",
+   "cause": "one-way limit",
+   "held": 33.12709273374406,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-climb-celeste",
+   "cause": "missing limit",
+   "held": 13.960510701016913,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "climb-jump-refund-celeste",
+   "cause": "skipped loss",
+   "held": 16.331947211364167,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "straferun-doom",
+   "cause": "missing limit",
+   "held": 18.16283143353418,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "straferun-50-doom",
+   "cause": "missing limit",
+   "held": 20.05963585554843,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-slide-doom",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "diagonal-limit-doom",
+   "cause": "one-way limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "circle-jump-flying-crysis",
+   "cause": "stale or coarse number",
+   "held": 14.29675595429668,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rail-boost-doom-eternal",
+   "cause": "repeated bonus",
+   "held": 596.9171029362093,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slope-boost-doom-eternal",
+   "cause": "misdirected correction",
+   "held": 25,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "recoil-boost-ballista",
+   "cause": "uncapped push",
+   "held": 29.816003785967194,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-hop-fallen-times",
+   "cause": "repeated bonus",
+   "held": 14.222881763573753,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slam-slide-bloodthief",
+   "cause": "height into speed",
+   "held": 148.1654816240937,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slope-landing-fix-momentum",
+   "cause": "height into speed",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "dodge-ut99",
+   "cause": "one-way limit",
+   "held": 27.77527948994802,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "turn-dash-warsow",
+   "cause": "skipped loss",
+   "held": 13.73234779535436,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-jump-chain-tremulous",
+   "cause": "repeated bonus",
+   "held": 24.78832063426071,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "saved-time-burst-source",
+   "cause": "repeated bonus",
+   "held": 15.264919841839266,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "jet-side-push-natural-selection",
+   "cause": "stale or coarse number",
+   "held": 75.90587767259517,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "view-glide-natural-selection",
+   "cause": "height into speed",
+   "held": 33.957663968716524,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sneaking-strafe-minecraft",
+   "cause": "missing limit",
+   "held": 13.890890003407412,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "riptide-minecraft",
+   "cause": "uncapped push",
+   "held": 471.4269267023576,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "low-ceiling-hops-minecraft",
+   "cause": "repeated bonus",
+   "held": 28.2037458592113,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ice-boat-minecraft",
+   "cause": "skipped loss",
+   "held": 44.70929752567666,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-dash-hop-cyberpunk",
+   "cause": "missing limit",
+   "held": 72.30758711376919,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "oil-slide-ultrakill",
+   "cause": "missing limit",
+   "held": 14.09457617328874,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slam-storage-ultrakill",
+   "cause": "stale or coarse number",
+   "held": 53.94113349287891,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "scan-dash-metroid-prime",
+   "cause": "skipped loss",
+   "held": 111.31124169400377,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "empty-hands-cs2",
+   "cause": "missing limit",
+   "held": 14.431399734507059,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "melee-jetpack-no-mans-sky",
+   "cause": "skipped loss",
+   "held": 1926.6474068385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "limp-glide-peak",
+   "cause": "skipped loss",
+   "held": 65.5073804133923,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "corner-boost-deadlock",
+   "cause": "misdirected correction",
+   "held": 33.633633968295584,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-quake",
+   "cause": "uncapped push",
+   "held": 29.010863718299166,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grenade-jump-quake",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rocket-jump-deathmatch-classic",
+   "cause": "uncapped push",
+   "held": 33.38413361577988,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "cause": "uncapped push",
+   "held": 24.874693380279673,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "cause": "uncapped push",
+   "held": 43.93693711543486,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "double-jump-fortress-forever",
+   "cause": "repeated bonus",
+   "held": 13.866435898934377,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "frag-held-fortress-forever",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crossbow-jump-half-life",
+   "cause": "uncapped push",
+   "held": 22.809458173313608,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "cow-mangler-charged-tf2",
+   "cause": "uncapped push",
+   "held": 38.67432740539516,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "shell-ride-mario-64",
+   "cause": "one-way limit",
+   "held": 19.549581112140096,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "side-hop-ocarina",
+   "cause": "missing limit",
+   "held": 14.169398733641312,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-jump-smb1",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wall-jump-super-metroid",
+   "cause": "skipped loss",
+   "held": 13.723698833067882,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "roll-jump-donkey-kong",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "doorframe-launch",
+   "cause": "repeated bonus",
+   "held": 1170.0427342623186,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-jump-warsow",
+   "cause": "skipped loss",
+   "held": 13.298662566956908,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tank-recoil",
+   "cause": "uncapped push",
+   "held": 23.844601890511115,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "coptering-warframe",
+   "cause": "uncapped push",
+   "held": 99.78411003418543,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "zipline-drop-deadlock",
+   "cause": "skipped loss",
+   "held": 14.110652258367537,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hook-glide-palworld",
+   "cause": "skipped loss",
+   "held": 56.570696035751695,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pump-track",
+   "cause": "uncapped push",
+   "held": 38.867813142103024,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "skewed-fall",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "nose-drag",
+   "cause": "misdirected correction",
+   "held": 19.726086243318996,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "spill-cap",
+   "cause": "misdirected correction",
+   "held": 37.48965463816766,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "plunge-pump",
+   "cause": "one-way limit",
+   "held": 13.931219680238987,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "backfall-drive",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "dash",
+   "cause": "missing limit",
+   "held": 16.970604603385365,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "super-celeste",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hyper-celeste",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ultra-celeste",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wallbounce-celeste",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "corner-boost-celeste",
+   "cause": "skipped loss",
+   "held": 17.01659839141581,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "lift-boost-celeste",
+   "cause": "uncapped push",
+   "held": 19.01619928660342,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "throw-recoil-celeste",
+   "cause": "missing limit",
+   "held": 69.89635989638687,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "hop-push-celeste",
+   "cause": "missing limit",
+   "held": 36.43010763168418,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "neutral-jump-celeste",
+   "cause": "skipped loss",
+   "held": 20.57798377949858,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "demodash-celeste",
+   "cause": "stale or coarse number",
+   "held": 13.499560741422785,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "roll-sonic-2",
+   "cause": "height into speed",
+   "held": 16.22753966957765,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slope-jump-sonic",
+   "cause": "misdirected correction",
+   "held": 18.3367297169759,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-limit-sonic",
+   "cause": "missing limit",
+   "held": 16.200214333287217,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-ejection-sonic-2",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "speed-booster-super-metroid",
+   "cause": "missing limit",
+   "held": 80.57627419560352,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "short-charge",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mockball",
+   "cause": "skipped loss",
+   "held": 24.823288898013086,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "arm-pumping",
+   "cause": "uncapped push",
+   "held": 13.908357086118434,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "moonfall",
+   "cause": "missing limit",
+   "held": 14.016735748946237,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "backwards-takeoff-smb1",
+   "cause": "stale or coarse number",
+   "held": 16.907448209873294,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-ejection-smb1",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "cape-pull-up-smw",
+   "cause": "stale or coarse number",
+   "held": 13.499562367651887,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wavedash-melee",
+   "cause": "skipped loss",
+   "held": 19.552320217044624,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "super-wavedash",
+   "cause": "missing limit",
+   "held": 75.0768120167467,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "left-right-zelda-2",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "zip-mega-man-2",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hoik",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "red-lines-line-rider",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hammer-fly-teeworlds",
+   "cause": "repeated bonus",
+   "held": 380.0315907921393,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "downhill-jump-npp",
+   "cause": "missing limit",
+   "held": 15.004655196454472,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "launch-pad-jump-npp",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "backflip-soldat",
+   "cause": "repeated bonus",
+   "held": 56.591980068909976,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "lying-flight-soldat",
+   "cause": "missing limit",
+   "held": 43.24540874795559,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wolf-run-left",
+   "cause": "one-way limit",
+   "held": 65.71215645933455,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wolf-slope-jump",
+   "cause": "repeated bonus",
+   "held": 15.39311521609909,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "dive-kick-slide",
+   "cause": "skipped loss",
+   "held": 22.836133116548613,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "super-speed-link-to-the-past",
+   "cause": "stale or coarse number",
+   "held": 56.53406370996613,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "roll-chain-donkey-kong",
+   "cause": "repeated bonus",
+   "held": 18.0809913860884,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "airdash-dustforce",
+   "cause": "height into speed",
+   "held": 18.69451090370593,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ceiling-boost-dustforce",
+   "cause": "misdirected correction",
+   "held": 32.75531763444426,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "backwards-long-jump",
+   "cause": "one-way limit",
+   "held": 40.889928828156386,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "backwards-long-jump-slope",
+   "cause": "one-way limit",
+   "held": 40.889928828156386,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "backwards-long-jump-lift",
+   "cause": "one-way limit",
+   "held": 40.889928828156386,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "hyper-speed-walking",
+   "cause": "one-way limit",
+   "held": 13.791077965924273,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "pedro-spot",
+   "cause": "skipped loss",
+   "held": 40.889928828156386,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "quarter-step-tunnel",
+   "cause": "stale or coarse number",
+   "held": 14.298209283259197,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "dive-mario-64",
+   "cause": "repeated bonus",
+   "held": 21.639803440865144,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "dive-slide-boost-sunshine",
+   "cause": "repeated bonus",
+   "held": 25.07358387102001,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "broad-jump-sunshine",
+   "cause": "repeated bonus",
+   "held": 14.59684595344187,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hoverslide-sunshine",
+   "cause": "missing limit",
+   "held": 44.394997216533866,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "dive-odyssey",
+   "cause": "repeated bonus",
+   "held": 25.696549957755426,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "roll-odyssey",
+   "cause": "skipped loss",
+   "held": 35.82213202443598,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "platform-jump-galaxy",
+   "cause": "uncapped push",
+   "held": 17.841273997153852,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slide-flip-mario-64",
+   "cause": "misdirected correction",
+   "held": 13.909409762592642,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "superswim",
+   "cause": "one-way limit",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "item-sliding",
+   "cause": "missing limit",
+   "held": 119796.65039955068,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "superslide",
+   "cause": "skipped loss",
+   "held": 42.7665617268808,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ess-slide",
+   "cause": "skipped loss",
+   "held": 13.78904564027029,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hess",
+   "cause": "skipped loss",
+   "held": 42.24211159029085,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "megaflip",
+   "cause": "missing limit",
+   "held": 22.25252333634934,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bomb-hover",
+   "cause": "stale or coarse number",
+   "held": 14.086809128173881,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bullet-time-bounce",
+   "cause": "misdirected correction",
+   "held": 175.21060363174422,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "windbomb",
+   "cause": "misdirected correction",
+   "held": 326.60411932121,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stasis-launch",
+   "cause": "missing limit",
+   "held": 189.59300760910472,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "long-jump-attack",
+   "cause": "stale or coarse number",
+   "held": 21.613858556735988,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "iron-boots-backhop",
+   "cause": "missing limit",
+   "held": 16.54852334969237,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "zigzag",
+   "cause": "misdirected correction",
+   "held": 17.238153099610628,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "zipzag",
+   "cause": "one-way limit",
+   "held": 19.723142572207845,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slide-spin",
+   "cause": "skipped loss",
+   "held": 77.5296536480695,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "cruise-boost",
+   "cause": "repeated bonus",
+   "held": 999999.9999999999,
+   "runaway": true,
+   "eligible": false
+  },
+  {
+   "block": "spindash-recharge",
+   "cause": "skipped loss",
+   "held": 76.17727523226235,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kick-swap",
+   "cause": "repeated bonus",
+   "held": 16.932058358409577,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "light-dash-cancel",
+   "cause": "skipped loss",
+   "held": 45.01974875284934,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "dive-boost",
+   "cause": "repeated bonus",
+   "held": 17.035048623643885,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "speed-zoomer",
+   "cause": "misdirected correction",
+   "held": 999999.9999999999,
+   "runaway": true,
+   "eligible": false
+  },
+  {
+   "block": "hover-climb",
+   "cause": "repeated bonus",
+   "held": 40.6578093827845,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "boosted-uppercut",
+   "cause": "skipped loss",
+   "held": 13.664393800810423,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "zoom-walk",
+   "cause": "stale or coarse number",
+   "held": 13.788924322093008,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "vehicle-fling",
+   "cause": "uncapped push",
+   "held": 41.35305941544837,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "shove-into-speed",
+   "cause": "stale or coarse number",
+   "held": 835.4476825894703,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "moonkick",
+   "cause": "skipped loss",
+   "held": 13.771552613669227,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "lag-travel",
+   "cause": "stale or coarse number",
+   "held": 71.99847560577393,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "infinite-speed-ball",
+   "cause": "stale or coarse number",
+   "held": 80.63651874239875,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "floaty-jump",
+   "cause": "stale or coarse number",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "aerial-stab",
+   "cause": "repeated bonus",
+   "held": 17.243568779407845,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "leftover-time-buff",
+   "cause": "stale or coarse number",
+   "held": 14.046686399436531,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hyper-hover",
+   "cause": "stale or coarse number",
+   "held": 127.75271795325705,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "crouch-jump-half-life",
+   "cause": "missing limit",
+   "held": 13.724789162817594,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crouch-jump-half-life-2",
+   "cause": "missing limit",
+   "held": 14.184754600200392,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "jump-quakeworld",
+   "cause": "repeated bonus",
+   "held": 14.212145320858552,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ladder-half-life",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "climb-out-of-water",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "long-jump-module",
+   "cause": "uncapped push",
+   "held": 14.000059548484487,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "air-strafe-quake",
+   "cause": "one-way limit",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-strafe-half-life",
+   "cause": "one-way limit",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-strafe-half-life-2",
+   "cause": "one-way limit",
+   "held": 15.657937233635767,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-strafe-css",
+   "cause": "one-way limit",
+   "held": 19.150800975709892,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-strafe-portal",
+   "cause": "one-way limit",
+   "held": 20.998642208826798,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bhop-quake",
+   "cause": "skipped loss",
+   "held": 14.305705018157914,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bhop-quakeworld",
+   "cause": "skipped loss",
+   "held": 14.690019535621389,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bhop-half-life",
+   "cause": "skipped loss",
+   "held": 15.146715019711046,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bhop-half-life-2",
+   "cause": "skipped loss",
+   "held": 13.940957594225747,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bhop-css",
+   "cause": "skipped loss",
+   "held": 18.249881312345963,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bhop-portal",
+   "cause": "skipped loss",
+   "held": 14.293766094375323,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bhop-half-life-source",
+   "cause": "skipped loss",
+   "held": 14.361941976319299,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "surf-css",
+   "cause": "height into speed",
+   "held": 19.150800975709892,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "surf-half-life",
+   "cause": "height into speed",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "surf-half-life-2",
+   "cause": "height into speed",
+   "held": 15.657937233635767,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "jump-boost-half-life-2-2004",
+   "cause": "repeated bonus",
+   "held": 16.66912933305219,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "back-hop-half-life-2",
+   "cause": "misdirected correction",
+   "held": 43.14937541708438,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "forward-hop-half-life-2",
+   "cause": "misdirected correction",
+   "held": 43.14937541708438,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "side-hop-half-life-2",
+   "cause": "misdirected correction",
+   "held": 43.14937541708438,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "back-hop-portal",
+   "cause": "misdirected correction",
+   "held": 45.141803652840906,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "backwards-circle-jump",
+   "cause": "misdirected correction",
+   "held": 43.14937541708438,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "circle-jump-quake",
+   "cause": "one-way limit",
+   "held": 12.246779870576015,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "circle-jump-half-life",
+   "cause": "one-way limit",
+   "held": 12.246779870576015,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "circle-jump-half-life-2",
+   "cause": "one-way limit",
+   "held": 12.883390028492279,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wallstrafe-half-life",
+   "cause": "one-way limit",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wallstrafe-half-life-2",
+   "cause": "one-way limit",
+   "held": 15.657937233635767,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "jumpbug-half-life",
+   "cause": "skipped loss",
+   "held": 13.724789162817594,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "jumpbug-css",
+   "cause": "skipped loss",
+   "held": 13.868418711132117,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "edgebug-half-life",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "edgebug-half-life-2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ducktap-half-life",
+   "cause": "skipped loss",
+   "held": 15.509740437695166,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "slope-landing-half-life-2",
+   "cause": "height into speed",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rampslide-half-life",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rampslide-half-life-2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "telehop",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "portal-fling",
+   "cause": "height into speed",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "velocity-storage-quake-2",
+   "cause": "stale or coarse number",
+   "held": 13.771555113774774,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slope-bounce-cod4",
+   "cause": "skipped loss",
+   "held": 18.885701438156723,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "strafe-jump-quake-3",
+   "cause": "one-way limit",
+   "held": 19.8167397947877,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bhop-quake-3",
+   "cause": "skipped loss",
+   "held": 21.907591365253808,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "circle-jump-quake-3",
+   "cause": "one-way limit",
+   "held": 12.784824811540137,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "circle-jump-cpm",
+   "cause": "one-way limit",
+   "held": 13.31060778746335,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ad-strafe-cpm",
+   "cause": "one-way limit",
+   "held": 17.488258282094684,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "double-jump-cpm",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "overbounce-quake-3",
+   "cause": "height into speed",
+   "held": 14.37496082244236,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "cause": "skipped loss",
+   "held": 13.700347231646504,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "skimming-quake-3",
+   "cause": "skipped loss",
+   "held": 14.141346097084938,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "velocity-rounding-quake-3",
+   "cause": "stale or coarse number",
+   "held": 13.967927051324084,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "slick-quake-3",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "groundboost-quake-3",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "hard-landing-slide-quake-3",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "climb-out-of-water-quake-3",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rocket-jump-quake-3",
+   "cause": "uncapped push",
+   "held": 21.446470258364535,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-cpm",
+   "cause": "uncapped push",
+   "held": 28.123135106412093,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grenade-jump-quake-3",
+   "cause": "uncapped push",
+   "held": 17.9133433961639,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "plasma-climb-quake-3",
+   "cause": "uncapped push",
+   "held": 13.989141910603168,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "bfg-boost-quake-3",
+   "cause": "uncapped push",
+   "held": 35.24909779204146,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "long-jump-climb",
+   "cause": "one-way limit",
+   "held": 18.45554097239857,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "prestrafe-climb",
+   "cause": "one-way limit",
+   "held": 11.091990289244027,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "prestrafe-kztimer",
+   "cause": "repeated bonus",
+   "held": 11.862327189506011,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "prestrafe-simplekz",
+   "cause": "repeated bonus",
+   "held": 10.663905860079371,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "perfect-hop-simplekz",
+   "cause": "skipped loss",
+   "held": 13.54959128232019,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "multi-bhop-climb",
+   "cause": "skipped loss",
+   "held": 13.906619785278208,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "weird-jump-climb",
+   "cause": "skipped loss",
+   "held": 13.906619785278208,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "drop-bhop-climb",
+   "cause": "skipped loss",
+   "held": 13.906619785278208,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "double-duck-climb",
+   "cause": "skipped loss",
+   "held": 15.509740437695166,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "count-jump-climb",
+   "cause": "skipped loss",
+   "held": 14.143226466962647,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "jumpbug-kztimer",
+   "cause": "skipped loss",
+   "held": 13.935907428054692,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crouch-jump-kztimer",
+   "cause": "missing limit",
+   "held": 13.935907428054692,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "stuck-launch-hl2-2013",
+   "cause": "skipped loss",
+   "held": 27.6259275713314,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "stuck-launch-hops",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "brute-launch-hl1",
+   "cause": "skipped loss",
+   "held": 30.250410150985317,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gate-launch-gta5",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gate-launch-gta5-wild",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "collider-pop-nfs-heat",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "swing-set-gta4",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "push-out-unity",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "stuck-jump",
+   "cause": "uncapped push",
+   "held": 18.34438878477723,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "crushed-object-launch",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tree-launch-gta6",
+   "cause": "uncapped push",
+   "held": 41.47768689495795,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "scooter-launch-gta6",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crushed-tank-wot",
+   "cause": "repeated bonus",
+   "held": 29.083247339249773,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "partner-cube-portal2",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "long-tick-launch-ets2",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "embedded-jump-openmw",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "pause-spin-el-matador",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "pause-launch-dark-messiah",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ragdoll-cannon-peak",
+   "cause": "repeated bonus",
+   "held": 375.8902364724332,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kraken-drive-ksp",
+   "cause": "uncapped push",
+   "held": 2382.90140839904,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pause-boost-hl2",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "prop-boost-hl2",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "prop-flying-hl2-2004",
+   "cause": "missing limit",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "prop-flying-hl2-2007",
+   "cause": "missing limit",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "held-object-ride-alyx",
+   "cause": "missing limit",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "box-jump-grey-box",
+   "cause": "missing limit",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gravity-gun-jump-hl2",
+   "cause": "misdirected correction",
+   "held": 13.876621703095124,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "energy-orb-jump-hl2",
+   "cause": "uncapped push",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "water-current-hl",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "frozen-time-hits-botw",
+   "cause": "repeated bonus",
+   "held": 106.40679116196732,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bullet-time-bounce-botw",
+   "cause": "stale or coarse number",
+   "held": 32.14426412338289,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "void-clip-hl2-2009",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-elevator-hl2-2013",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-elevator-hl2-2004",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-clip-standing-hl2",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-clip-tick-perfect-hl2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "void-clip-hl2-2004",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-clip-blast-hl2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crouch-out-of-bounds-hl",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "terrain-clip-hl2",
+   "cause": "misdirected correction",
+   "held": 13.888677509193986,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-wall-clip-oblivion",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "load-wall-clip-new-vegas",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tunnelling-morrowind",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tunnelling-mario-64",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "noclip-hl2",
+   "cause": "skipped loss",
+   "held": 100.79420323766941,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-standing-tf2",
+   "cause": "uncapped push",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rocket-jump-crouched-tf2",
+   "cause": "uncapped push",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "c-tap-tf2",
+   "cause": "uncapped push",
+   "held": 27.096182420131296,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "puddle-jump-tf2",
+   "cause": "skipped loss",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pogo-tf2",
+   "cause": "skipped loss",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wall-climb-rocket-tf2",
+   "cause": "repeated bonus",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sync-double-tf2",
+   "cause": "repeated bonus",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "speedshot-tf2",
+   "cause": "skipped loss",
+   "held": 35.837158363116735,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bounce-tf2",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "edge-shot-tf2",
+   "cause": "skipped loss",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sync-triple-tf2",
+   "cause": "repeated bonus",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "liberty-launcher-tf2",
+   "cause": "uncapped push",
+   "held": 32.56375888181122,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "blast-air-strafe-tf2",
+   "cause": "one-way limit",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mantreads-air-strafe-tf2",
+   "cause": "one-way limit",
+   "held": 16.834042541385678,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sharking-tf2",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "jurf-tf2",
+   "cause": "height into speed",
+   "held": 40.203192165629645,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-jump-tf2",
+   "cause": "uncapped push",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "multi-sticky-tf2",
+   "cause": "repeated bonus",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-charge-tf2",
+   "cause": "uncapped push",
+   "held": 44.314273340489,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-air-pogo-tf2",
+   "cause": "repeated bonus",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-wall-climb-tf2",
+   "cause": "repeated bonus",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-prejump-tf2",
+   "cause": "skipped loss",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-limit-tf2",
+   "cause": "uncapped push",
+   "held": 34.51254398050487,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "scottish-resistance-tf2",
+   "cause": "uncapped push",
+   "held": 32.54755132981769,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "quickiebomb-tf2",
+   "cause": "uncapped push",
+   "held": 57.27925604270353,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sticky-jumper-tf2",
+   "cause": "repeated bonus",
+   "held": 30.512677220689877,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "cause": "repeated bonus",
+   "held": 28.219616522603204,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "air-dash-tf2",
+   "cause": "repeated bonus",
+   "held": 14.246471449509697,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "atomizer-tf2",
+   "cause": "repeated bonus",
+   "held": 13.916227758090052,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "soda-popper-tf2",
+   "cause": "repeated bonus",
+   "held": 13.85279940543505,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "winger-tf2",
+   "cause": "uncapped push",
+   "held": 13.913105428703945,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "force-a-nature-tf2",
+   "cause": "skipped loss",
+   "held": 16.602633996113727,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "detonator-jump-tf2",
+   "cause": "uncapped push",
+   "held": 19.74467896765837,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "scorch-shot-tf2",
+   "cause": "uncapped push",
+   "held": 15.169162267881203,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "caber-jump-tf2",
+   "cause": "uncapped push",
+   "held": 15.464453341228463,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "thermal-thruster-tf2",
+   "cause": "uncapped push",
+   "held": 21.585430156377637,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "airblast-tf2",
+   "cause": "skipped loss",
+   "held": 76.50311519429013,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "reflected-rocket-tf2",
+   "cause": "skipped loss",
+   "held": 50.555505928826946,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sentry-jump-tf2",
+   "cause": "skipped loss",
+   "held": 34.77249587864322,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "shield-trimp-tf2",
+   "cause": "missing limit",
+   "held": 65.65026698979537,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "charge-air-strafe-tf2",
+   "cause": "one-way limit",
+   "held": 65.65026698979537,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "grappling-hook-tf2",
+   "cause": "uncapped push",
+   "held": 66.67088524389027,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "parachute-diagonal-tf2",
+   "cause": "one-way limit",
+   "held": 73.87990254460296,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "quick-fix-tf2",
+   "cause": "uncapped push",
+   "held": 13.899960801683475,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-donut-pull",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-bug-slide",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-uberbug",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-nosebug",
+   "cause": "one-way limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-nose-slide",
+   "cause": "stale or coarse number",
+   "held": 14.12175989297566,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-island-slide",
+   "cause": "stale or coarse number",
+   "held": 13.955763097029237,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-speedslide",
+   "cause": "missing limit",
+   "held": 15.250680983242143,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "tm20-speedslide",
+   "cause": "missing limit",
+   "held": 15.34282537996134,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "tm-wiggle",
+   "cause": "missing limit",
+   "held": 15.250680983242143,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "tm20-ice-wiggle",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm20-bobsleigh",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm20-icy-tyres",
+   "cause": "stale or coarse number",
+   "held": 13.637998352484393,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-wall-bang",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-seam",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-turbo",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-turbo-red",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-turbo-roulette",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tm-air-gas",
+   "cause": "skipped loss",
+   "held": 36.53066456950886,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "tm-wall-climb",
+   "cause": "one-way limit",
+   "held": 30.20770267751462,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bugrigs-reverse",
+   "cause": "one-way limit",
+   "held": 13.600773919443617,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "big-rigs",
+   "cause": "missing limit",
+   "held": 45.31885901149109,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "reverse-boost",
+   "cause": "missing limit",
+   "held": 50.57231606111947,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "limiter-behind-nose",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gx-snaking",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gx-coasting",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gx-reset",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "fzx-slide-charge",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mkwii-mini-turbo",
+   "cause": "repeated bonus",
+   "held": 19.021524212937955,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mkwii-mushroom",
+   "cause": "uncapped push",
+   "held": 48.2268556837392,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mkwii-supergrind",
+   "cause": "one-way limit",
+   "held": 13.91357792963373,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mkds-boost",
+   "cause": "skipped loss",
+   "held": 19.971713263395042,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "mkds-snaking",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mkds-grass-proof",
+   "cause": "skipped loss",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mkdd-snaking",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mk64-mini-turbo",
+   "cause": "skipped loss",
+   "held": 14.59684595344187,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mk64-triple-tap",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "mk8-tiers",
+   "cause": "repeated bonus",
+   "held": 49.83015253842629,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ctr-reserve",
+   "cause": "repeated bonus",
+   "held": 24.177457684997282,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "dkr-downhill",
+   "cause": "misdirected correction",
+   "held": 40.64415915990113,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rl-boost",
+   "cause": "missing limit",
+   "held": 40.17071233694916,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rl-flip",
+   "cause": "uncapped push",
+   "held": 29.099221414819834,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "rl-speedflip",
+   "cause": "uncapped push",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rl-wavedash",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rl-flip-reset",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "kirby-wall-dash",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "kirby-slick",
+   "cause": "skipped loss",
+   "held": 74.04503884648726,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "line-rider-fling",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rct-perpetual",
+   "cause": "misdirected correction",
+   "held": 46.26646411386556,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "df-impulse-ramp",
+   "cause": "misdirected correction",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "starbug",
+   "cause": "height into speed",
+   "held": 13.878811605453619,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "arma-wall",
+   "cause": "uncapped push",
+   "held": 34.35394722457969,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "arma-trail",
+   "cause": "repeated bonus",
+   "held": 13.862288859323758,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "creeping-cap",
+   "cause": "missing limit",
+   "held": 19.61475968302954,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ice-boat",
+   "cause": "skipped loss",
+   "held": 47.975177700298076,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gx-crash-cancel",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gx-plate-edge",
+   "cause": "repeated bonus",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gt3-wheelie",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gta-kerb-boost",
+   "cause": "missing limit",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "rr-one-wheel-hop",
+   "cause": "skipped loss",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "double-volt",
+   "cause": "stale or coarse number",
+   "held": 13.794850460823875,
+   "runaway": false,
+   "eligible": false
+  }
+ ]
+}

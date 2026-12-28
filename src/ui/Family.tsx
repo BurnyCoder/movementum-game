@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import { FORMS } from '../forms/vocabulary';
 import { asPlain, show } from '../rows/sliders';
 import { kindOf } from '../rows/pairs';
+import { wordsOf } from '../rows/nearest';
 import type { Block, RuleData } from '../rows/schema';
 import { familyOf, openCard, panel, reg } from './store';
 import { Side } from './Panels';
@@ -18,11 +19,11 @@ export function FamilyPanel() {
   const names = [...new Set(all.flatMap(({ r }) => Object.keys(r)))].filter((k) => k in FORMS[f.form].sliders && k !== 'parts' && k !== 'name' && count(k) > 1).sort((a, b) => spread(b) - spread(a) || count(b) - count(a)), now = slider && names.includes(slider) ? slider : names[0];
   const rows: Row[] = now ? all.filter(({ r }) => r[now] !== undefined).map(({ b, r }) => { const p = asPlain(r[now], b.units); return { b, r, x: p ? p.x * p.size : null, text: p ? `${show(p.x)}${p.unit ? ` ${p.unit}` : ''}` : typeof r[now] === 'string' ? (r[now] as string) : JSON.stringify(r[now]) }; }) : [];
   rows.sort((a, b) => (a.x ?? Infinity) - (b.x ?? Infinity) || a.text.localeCompare(b.text));
-  const most = Math.max(1e-9, ...rows.map((r) => Math.abs(r.x ?? 0))), title = (k: string): string => k.replace(/([A-Z])/g, ' $1').toLowerCase();
+  const most = Math.max(1e-9, ...rows.map((r) => Math.abs(r.x ?? 0)));
   return (
     <Side title={`${FORMS[f.form].title}: ${f.tag}`}>
       <p class="fine dim">{FORMS[f.form].plain} The same rule in {new Set(all.map(({ b }) => b.game)).size} games. Bars start at zero and share one scale.</p>
-      <div class="chips">{names.map((k) => <button key={k} class={`small ${k === now ? 'on' : ''}`} onClick={() => setSlider(k)}>{title(k)}</button>)}</div>
+      <div class="chips">{names.map((k) => <button key={k} class={`small ${k === now ? 'on' : ''}`} onClick={() => setSlider(k)}>{wordsOf(k)}</button>)}</div>
       {now && <p class="fine">{FORMS[f.form].sliders[now]!.help}</p>}
       <div class="family">{rows.map((r, i) => (
         <button key={`${r.b.id}${i}`} class="quiet" onClick={() => (openCard.value = r.b.id)} title={r.b.plain}>

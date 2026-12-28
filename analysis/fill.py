@@ -1,7 +1,7 @@
 """
 Puts numbers and tables from the results into texts, so that nobody copies them by hand. Called by main.py.
 
-Markdown (README.md, reports/**/*.md): the text between the marks is replaced.
+Markdown and web pages (README.md, reports/**/*.md, docs/*.md, reports/images/*.html): the text between the marks is replaced.
     <!-- val cause.passed.text -->54 of 83<!-- /val -->        one value, by its path in results/summary.json
     <!-- table cause -->...<!-- /table -->                     a table from results/tables/
 LaTeX (reports/paper): numbers.tex defines \\val{cause.passed.text}; each table is also written as tables/<name>.tex.
@@ -32,11 +32,13 @@ def percent(s):
 
 
 def flat(x, path=""):
-    """summary.json as path -> text. A share also gets ".text" and ".percent"."""
+    """summary.json as path -> text. A share also gets ".percent", and ".text" if it has an interval."""
     if isinstance(x, dict):
         out = {}
         if {"k", "n", "share"} <= x.keys():
-            out |= {f"{path}.text": percent(x), f"{path}.percent": f"{100 * x['share']:.0f}%" if x["n"] else "–"}
+            out |= ({f"{path}.text": percent(x)} if "low" in x else {}) | {f"{path}{end}.percent": f"{100 * x[k]:.0f}%" if x["n"] else "–" for end, k in (("", "share"), (".low", "low"), (".high", "high")) if k in x}
+        if "agreement" in x and "kappa" in x:
+            out[f"{path}.agreement.percent"] = f"{100 * x['agreement']:.0f}%"
         for k, v in x.items():
             out |= flat(v, f"{path}.{k}" if path else str(k))
         return out
@@ -48,15 +50,20 @@ def flat(x, path=""):
 
 
 def tex(s):
-    """Escapes text for LaTeX; `code` becomes typewriter."""
+    """Escapes text for LaTeX; `code` becomes typewriter and **text** bold."""
     s = re.sub(r"([%&#_$])", r"\\\1", str(s).replace("\\", r"\textbackslash{}"))
-    s = re.sub(r"`([^`]*)`", r"\\texttt{\1}", s)
+    s = re.sub(r"\*\*([^*]*)\*\*", r"\\textbf{\1}", s)
+    s = re.sub(r"`([^`]*)`", r"\\texttt{\1}", s).replace("^", r"\^{}").replace("~", r"\~{}")
     return s.replace("−", "$-$").replace("≥", r"$\geq$").replace("×", r"$\times$").replace("–", "--")
 
 
 def tex_table(head, rows):
+    """Columns with long texts share the width of the page (L, defined in movementum.tex); numbers stand to the right."""
     line = lambda r: " & ".join(map(tex, r)) + r" \\"
-    return "\n".join([r"\begin{tabular}{l" + "l" * (len(head) - 1) + "}", r"\toprule", line(head), r"\midrule", *map(line, rows), r"\bottomrule", r"\end{tabular}"]) + "\n"
+    column = lambda i: "L" if any(len(str(r[i])) > 34 for r in rows) else "r" if rows and all(re.fullmatch(r"[−\d.,%]+", str(r[i])) for r in rows) else "l"
+    spec = "".join(map(column, range(len(head))))
+    begin, end = ("\\begin{tabularx}{\\linewidth}{%s}" % spec, "\\end{tabularx}") if "L" in spec else ("\\begin{tabular}{%s}" % spec, "\\end{tabular}")
+    return "\n".join([begin, r"\toprule", line(head), r"\midrule", *map(line, rows), r"\bottomrule", end]) + "\n"
 
 
 def fill(summary):
@@ -66,7 +73,7 @@ def fill(summary):
     lines = [f"\\expandafter\\def\\csname val@{k}\\endcsname{{{tex(v)}}}" for k, v in sorted(values.items()) if "\\" not in k and "#" not in k and "%" not in k]
     (PAPER / "numbers.tex").write_text("% Written by npm run analysis.\n" + "\n".join(lines) + "\n", encoding="utf8", newline="\n")
     missing = []
-    for file in [ROOT / "README.md", *sorted((ROOT / "reports").rglob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]:
+    for file in [ROOT / "README.md", *sorted((ROOT / "reports").rglob("*.md")), *sorted((ROOT / "docs").glob("*.md")), *sorted((ROOT / "reports" / "images").glob("*.html"))]:
         old = file.read_text(encoding="utf8")
 
         def value(m):

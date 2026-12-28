@@ -1,0 +1,931 @@
+{
+ "family": "quake3-climb",
+ "summary": "All 39 source-code blocks of quake3-climb.json were compared with the published code; none is missing. Result: 8 match, 1 is a disclosed simplification (prestrafe-climb), 30 have at least one mismatch (55 entries). Almost all headline numbers are right; most mismatches are missing conditions that do not touch the demos.\n\nFour blocks have a wrong demonstration:\n- rocket-jump-cpm: both cited re-creations treat your own rocket exactly as Quake III does (5 per point, 48 above the feet). The demo should reach 9.05 m, not 11.55 m, and the text \"a fifth harder\" is wrong.\n- perfect-hop-simplekz: two or three steps after landing only count if the jump key was also down within the 3 commands before. The demo's hands do not do that; the plugin would leave 5.77 m/s, not 6.25.\n- stamina-climb: the base it runs on (base-climb-16, not a source-code block) jumps with 301.99, while both cited texts say 0.66 s in the air, which is 268.3. Heights and \"20 percent\" change (about 23 percent).\n- multi-bhop-climb: the jump wipes the half step of gravity. The hop gets 1 percent too long and the reading at 3 s changes from 11.96 to 9.56, because one more takeoff falls inside the demo.\n\nLarger errors outside the demos:\n- haste-quake-3: holding W+Space in the air accelerates without end.\n- swim-quake-3: Space alone or C alone does nothing.\n- base-ahop-momentum: no forward bonus, no sign change with S, no top speed.\n- Rocket and sticky bases of Momentum: no speed cap on the ground, jumping while crouched is allowed, crouch speed also in the air, no quartered air push while rising slowly.\n- Standing jumps are too high: 2 percent for KZTimer, 4 percent for rocket and sticky, 6 percent for ahop.\n- The two older Momentum bases use a wrong crouch speed and a ground probe of 2 instead of 1.\n\nChecks: the main fixes (values, conditions and replaced rules) were run on copies: they are well formed, and the demos stay in range except the CPM rocket and the multi hop. A few added rules and all text changes were not run. One limit in the fixes: the backward part of the Momentum ground cap (0.9) is only approximated by the throttle test. No project file was changed.\n\nNot checkable: the movement code of CS:GO and CS 1.6 is not published, so entries that rest on the public SDK or on guides are marked \"likely\". The stopping speed of CS:GO and the immediate cut at 276.54 in SimpleKZ (wiki only) could not be confirmed. The Momentum page func_slick was not read.",
+ "blocks": [
+  {
+   "id": "base-cpm",
+   "verdict": "mismatch",
+   "checked": "revolution/game/bg_promode.c 202-213 and 303-330, bg_pmove.c 271-292, 340-383, 591-671, 705-822 (https://github.com/xzero450/revolution/blob/master/game/bg_pmove.c); oaunofficial bg_promode.c 221-231, bg_pmove.c 298-319, 367-421. Numbers 8/15/70/30/2.5/270/100/800, box 30x30x56 and 40 crouched all match; three conditions do not."
+  },
+  {
+   "id": "strafe-jump-quake-3",
+   "verdict": "matches",
+   "checked": "bg_pmove.c 34-47, 240-277, 601-658 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Own calculation: 553.5 u/s after 1 s = 13.84 m/s, inside the expected range."
+  },
+  {
+   "id": "held-jump-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 290-311, 359-393, 601-658, 752-757 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). 226 and 261 are right in the air; crouched and on the ground the formula differs."
+  },
+  {
+   "id": "bhop-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 359-393 (jump before friction, key must be down), 172-230, 601-658 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). 270 and push 1 match."
+  },
+  {
+   "id": "circle-jump-quake-3",
+   "verdict": "matches",
+   "checked": "bg_pmove.c 172-230, 240-277, 692-809 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Own fixed point of friction 6 and push 10 at 125 steps: 409.7 u/s."
+  },
+  {
+   "id": "circle-jump-cpm",
+   "verdict": "matches",
+   "checked": "revolution/game/bg_promode.c 202-213 (friction 8, accelerate 15), bg_pmove.c 705-822 (https://github.com/xzero450/revolution/blob/master/game/bg_promode.c). Own fixed point 431.8 u/s."
+  },
+  {
+   "id": "ad-strafe-cpm",
+   "verdict": "mismatch",
+   "checked": "revolution/game/bg_pmove.c 591-671, bg_promode.c 202-213; oaunofficial bg_pmove.c 627-704 (https://github.com/xzero450/revolution/blob/master/game/bg_pmove.c). Rules match (30, 70, 2.5, 1, order). Only the sentence about 600 in the note is contradicted."
+  },
+  {
+   "id": "air-control-cpm",
+   "verdict": "matches",
+   "checked": "revolution/game/bg_promode.c 303-330 and oaunofficial bg_promode.c 321-348 (https://github.com/xzero450/revolution/blob/master/game/bg_promode.c): 32 * 150 * dot^2 * dt, only W or S alone, only with positive dot, up speed kept, after accelerating."
+  },
+  {
+   "id": "double-jump-cpm",
+   "verdict": "matches",
+   "checked": "revolution/game/bg_pmove.c 340-383, bg_promode.c 202-213; oaunofficial bg_pmove.c 367-421 (https://github.com/xzero450/revolution/blob/master/game/bg_pmove.c): 100 extra, 400 ms, clock restarted at every jump."
+  },
+  {
+   "id": "overbounce-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 1107-1197, 790-798; bg_slidemove.c 45-222 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Probe 0.25, overclip 1.001 and the stretching match; the condition for lifting off lacks one half. Demo unaffected."
+  },
+  {
+   "id": "overbounce-up-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 1107-1197, 780-803; bg_slidemove.c 45-222 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Right on flat floors, wrong on slopes."
+  },
+  {
+   "id": "skimming-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_slidemove.c 219-222; bg_pmove.c 1184-1187, 1762-1772; g_combat.c 897-932 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c). Landing part (200, 250 ms) matches; the length after a blast does not follow the block's own note."
+  },
+  {
+   "id": "velocity-rounding-quake-3",
+   "verdict": "matches",
+   "checked": "bg_pmove.c 2015 (SnapVector at the very end of a step) (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Own heights 45.6 and 48.5 u. Here the rounding comes just before the second half of gravity: at most 0.2 u/s of difference."
+  },
+  {
+   "id": "haste-quake-3",
+   "verdict": "mismatch",
+   "checked": "g_active.c 851-852 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_active.c) and bg_pmove.c 290-311, 601-658. 1.3 is right; the block's controls remove the sharing between keys and add an up part."
+  },
+  {
+   "id": "slick-quake-3",
+   "verdict": "matches",
+   "checked": "bg_pmove.c 172-230 (friction skipped on slick), 772-785 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). The Momentum page func_slick was not read."
+  },
+  {
+   "id": "groundboost-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 172-230, 772-785; g_combat.c 897-932 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c); panorama ground-boost.ts. Clock 2 ms per point, 50 to 200 ms, push 1 match; two conditions are missing."
+  },
+  {
+   "id": "hard-landing-slide-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 772-785, 1150-1187, 1762-1772 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). 200, 250 ms and the kept knockback flag match; gravity on slopes is missing. Demo unaffected."
+  },
+  {
+   "id": "swim-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 34-47, 172-230, 471-535, 1205-1240 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). Numbers 160, 60, 4, 2 and 3, 25/56 and 50/56 match. Space alone or C alone does nothing here, contrary to the code and the block's own text (run: both sink at 60)."
+  },
+  {
+   "id": "climb-out-of-water-quake-3",
+   "verdict": "mismatch",
+   "checked": "bg_pmove.c 400-463; bg_slidemove.c 219-222 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). 350, 200, 2 s and the double gravity match; own height 38.3 u. Three conditions differ. Reach of 28 to 44 units is disclosed in the note."
+  },
+  {
+   "id": "rocket-jump-quake-3",
+   "verdict": "mismatch",
+   "checked": "g_missile.c 644-674; g_combat.c 897-932, 1078-1195; bg_pmove.c 1661-1673 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c). 900, 100, 120, 5 per point, 48 above the feet, 0.8 s, 0.05 s match; own height 362 u = 9.05 m as in the demo. Only cover behind walls is missing."
+  },
+  {
+   "id": "rocket-jump-cpm",
+   "verdict": "mismatch",
+   "checked": "revolution/game/g_combat.c 1049-1050, 1381-1385, 1459-1463; g_missile.c 752-754; g_main.c 748-752; bg_promode.c 38-39, 75, 235; oaunofficial g_combat.c 1244-1250, 1799-1805, g_missile.c 770 (https://github.com/xzero450/revolution/blob/master/game/g_combat.c)."
+  },
+  {
+   "id": "grenade-jump-quake-3",
+   "verdict": "mismatch",
+   "checked": "g_missile.c 33-56, 562-594; g_combat.c 1078-1195; g_weapon.c 379 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c). 700, 0.2 up, 100, 150, 2.5 s and 0.65 match. Cover behind walls is missing. The original also stops a grenade slower than 40 u/s on a floor (line 47); here it rolls on until about 1 u/s."
+  },
+  {
+   "id": "plasma-climb-quake-3",
+   "verdict": "mismatch",
+   "checked": "g_missile.c 521-552; g_combat.c 1078-1195; bg_pmove.c 1661-1673 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c). 2000, 15, 20, 0.1 s match; only cover behind walls is missing."
+  },
+  {
+   "id": "bfg-boost-quake-3",
+   "verdict": "mismatch",
+   "checked": "g_missile.c 604-634; g_combat.c 1078-1195; bg_pmove.c 1661-1673 (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_missile.c). 2000, 100, 120, 0.2 s match; only cover behind walls is missing."
+  },
+  {
+   "id": "base-kzt",
+   "verdict": "mismatch",
+   "checked": "gokz-mode-kztimer.sp 29-60, 85, 182-202 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp); Source SDK 2013 gamemovement.cpp 2425-2503; Momentum docs climb.md 196. 128, 250/85, 6.5, 5, 100, 30, 800, 301.99, 2000 match. The standing jump is 1.2 u too high. The mode lists no stopping speed; 75 is the default of the published SDK, the value of CS:GO itself could not be checked."
+  },
+  {
+   "id": "base-old-kz",
+   "verdict": "mismatch",
+   "checked": "mom_system_gamemode.cpp 45-65, 131-141; mom_gamemovement.cpp 27-37, 683-703, 1277-1616, 1669-1750; mom_gamerules.cpp 34-46; mom_shareddefs.h 8 (version 0.8.7) (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp). 320, 6.5, 5.2, 100, 75, 140, 100 steps, 62/45 match. The jump there starts 8 u/s slower but 1.5 u higher (1444, 1596-1615): same peak of 57 u."
+  },
+  {
+   "id": "base-trick-surf",
+   "verdict": "mismatch",
+   "checked": "mom_system_gamemode.cpp 45-65, 273-280; mom_gamemovement.cpp 683-703, 1689; mom_system_gamemode.h 148-160 (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp); changelog 0.10.0 line 276 (mode no longer listed). 1000, 10, 4, 260, 75, 3500, 100 steps match; own value 397 u/s = 9.93 m/s after 1 s."
+  },
+  {
+   "id": "base-rocket-jump-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_system_gamemode.cpp 159-176; mom_system_gamemode.h 110-127; mom_gamemovement.cpp 37, 273-316, 683-691, 1213-1227, 1323-1369, 1431-1448, 1693-1748; gamemovement.cpp 1718-1759, 4274-4284; mom_gamerules.cpp 48-60 (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp). 240, 10, 10, 4, 100, 289, 1.2 cap on total speed, 250, 48x48x82/62, 66.7 steps match; five conditions do not."
+  },
+  {
+   "id": "base-sticky-jump-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_system_gamemode.cpp 202-219; mom_system_gamemode.h 129-146; mom_gamemovement.cpp as for the rocket block (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp). 280, 336, 289 and the rest match; the same five conditions do not."
+  },
+  {
+   "id": "base-ahop-momentum",
+   "verdict": "mismatch",
+   "checked": "mom_system_gamemode.cpp 45-65, 287-303; mom_system_gamemode.h 162-182; mom_gamemovement.cpp 1431-1488, 1693-1748; gamemovement.cpp 1718-1759, 4274-4284; mom_player.cpp 761-868; mom_gamerules.cpp 62-74 (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp); docs ahop.md. 150/190/320, 600, 160, 10, 4, 100, 1.5 and 1.1 match."
+  },
+  {
+   "id": "prestrafe-climb",
+   "verdict": "disclosed simplification",
+   "checked": "pm_shared.c 990-1030, 1034-1190, 1202-1277, 3140-3170 (https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c); climb.md 33 (max run 250, about 275). Own fixed point with push 5 and friction 4 at 100 steps: 278.8 u/s. The note says that 5 and 4 are not published for the mode."
+  },
+  {
+   "id": "prestrafe-kztimer",
+   "verdict": "mismatch",
+   "checked": "gokz-mode-kztimer.sp 31, 171-202, 417-498 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp). 0.0018 and 0.002 per step, 1.104, 248.9, 0.2 s and no effect in the air match; about 55 steps to the top. One extra condition here. Minor and not listed: while you turn without a side key or slower than 248.9 the original suspends the bonus at once (491-495)."
+  },
+  {
+   "id": "prestrafe-simplekz",
+   "verdict": "mismatch",
+   "checked": "gokz-mode-simplekz.sp 29-65, 160-195, 431-551 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp). 0.35, 26.54321, 0.703125, 0.015625, 0.2824, the comparison over two steps and the scaling with speed match; the three grace steps are disclosed. Immediate cut above the limit rests on the wiki, not on this code."
+  },
+  {
+   "id": "perfect-hop-kztimer",
+   "verdict": "mismatch",
+   "checked": "gokz-mode-kztimer.sp 32, 243-252, 626-637 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp); MovementAPI hooks.sp 283-294. 380 on flat speed matches; the condition is missing."
+  },
+  {
+   "id": "perfect-hop-simplekz",
+   "verdict": "mismatch",
+   "checked": "gokz-mode-simplekz.sp 235-246, 558-582, 648-672 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp). Formula 0.2 v + 200 above 250 (300 gives 260), at most 3 steps after landing match; direction and run-up bonus are disclosed. The second key condition is missing and the demo relies on that."
+  },
+  {
+   "id": "stamina-climb",
+   "verdict": "mismatch",
+   "checked": "https://kzguide.gitlab.io/techniques/stamina/ (1315.789 ms, 19 per s, factor on jump and on every ground step, 0.66 s in the air); climb.md 60-73; mom_gamemovement.cpp 27-30, 165-184, 1450-1460, 3101-3107 (https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp). 25, 19 and both factors match; the jump of the base used by the demo does not fit the sources."
+  },
+  {
+   "id": "multi-bhop-climb",
+   "verdict": "mismatch",
+   "checked": "jump_tracking.sp 310-393; jumpstats.inc 86 (https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-jumpstats/jump_tracking.sp). 5 steps, long jump then hop then multi hop, same height match. The jump rule wipes the half step of gravity as in base-kzt."
+  },
+  {
+   "id": "double-duck-climb",
+   "verdict": "matches",
+   "checked": "pm_shared.c 77, 1920-1962, 1964-2057 (https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c); climb.md 133-143. 18 units, 0.4 s, on the ground, before the crouch is finished; another 18 in the air."
+  },
+  {
+   "id": "edge-friction-climb",
+   "verdict": "mismatch",
+   "checked": "pm_shared.c 1202-1277 (https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c); QuakeWorld pmove.c 324-382; climb.md 155-175. Doubling, 16 ahead and 34 down match; half the feet on the floor is a disclosed simplification and equals the original when walking straight at the edge. Only one phrase in the text is wrong."
+  }
+ ],
+ "findings": [
+  {
+   "block": "rocket-jump-cpm",
+   "where": "things.rocket.rules[0].perPoint, plain, why",
+   "ours": "6 u/s per damage point; \"pushes a fifth harder: about 400 units high\"",
+   "source": "In both cited re-creations your own rocket gets no extra factor: revolution sets the scale to 1 when target and attacker are the same, oaunofficial has no factor. So 1000 * points / 200 = 5 per point as in Quake III. With 5 and 48 u the demo gives 9.046 m (362 u) instead of 11.546 m (462 u).",
+   "url": "https://github.com/xzero450/revolution/blob/master/game/g_combat.c#L1049-L1050",
+   "quote": "(targ == attacker) && (mod == MOD_ROCKET_SPLASH",
+   "kind": "wrong number",
+   "fix": "\"perPoint\": \"5 u/s\"; demo expect [7.2, 9.7]; plain: \"The same push on yourself as in Quake III: about 360 units high.\"; why: \"Every damage point gives 5 of speed. Only other players are pushed harder.\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "rocket-jump-cpm",
+   "where": "things.rocket.rules[0].aimOffset",
+   "ours": "64 u - [body height] / 2",
+   "source": "The raised centre of 40 (24 + 40 = 64 above the feet) is used only for other players. For yourself both re-creations add 24, so 48 above the feet.",
+   "url": "https://github.com/pbrochart/oaunofficial/blob/master/code/game/g_combat.c#L1799-L1805",
+   "quote": "if (ent == attacker) { // rjumps are same as in normal Q3A",
+   "kind": "wrong logic",
+   "fix": "\"aimOffset\": \"48 u - [body height] / 2\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "rocket-jump-cpm",
+   "where": "things.rocket.speed, prestep, plain",
+   "ours": "1000 u/s (\"A faster rocket\")",
+   "source": "1000 is listed as a setting (bg_promode.c 235), but the line that would use it is commented out; the rocket starts with the general setting of 900 (g_main.c 750). oaunofficial g_missile.c 770 also uses 900. At your feet it explodes at once either way.",
+   "url": "https://github.com/xzero450/revolution/blob/master/game/g_missile.c#L752-L754",
+   "quote": "gameSettings.missiles[GS_ROCKET][GS_SPEED] = 900",
+   "kind": "source does not support it",
+   "fix": "\"speed\": \"900 u/s\", \"prestep\": \"14 u / 900 u/s + 0.05\"; or keep 1000 and say in the note that both re-creations list 1000 but do not apply it",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 3
+  },
+  {
+   "block": "perfect-hop-simplekz",
+   "where": "rules[1].if and demo.hands; plain",
+   "ours": "[since:land] < 3.5 / 128, whatever the key did before; demo first presses Space two steps after landing and keeps 250",
+   "source": "One step after landing counts always. Two or three steps after landing count only if the jump key was also down in one of the 3 commands before (the last press is stored after the command). The demo's hands have no earlier press, so the plugin would not restore the speed: 5.77 m/s (230.9 u/s) instead of 6.25. Tested with the fix below.",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp#L558-L563",
+   "quote": "cmdsSinceLanding <= 3 && gI_Cmdnum[player.ID] - gI_LastJumpButtonCmdnum[player.ID] <= 3",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"min([since:land] * 128, max([since:land] * 128, [since:release:jump] * 128 + 1) - 2) < 1.5\"]; demo hands: {\"for\": 0.1523}, {\"hold\": [\"jump\"], \"for\": 0.0078}, {\"until\": \"[ground time] > 1.5 / 128\"}, {\"hold\": [\"jump\"]} (gives 6.25); plain: \"Tap Space just before you land and again up to two steps too late ...\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "multi-bhop-climb",
+   "where": "rules[0].keep",
+   "ours": "0 (upward speed is set to 301.99)",
+   "source": "In the published engine code a standing jump adds to the speed that already lost half a step of gravity (-3.125 at 128 steps); only a crouched jump sets it. First step 295.74 instead of 298.87, height 55.8 instead of 57.0 u. The cited climb guide gives the same: 64.84 (= 55.84 + 9) standing, 66 (= 57 + 9) crouched before the jump. A hop is about 1 percent shorter, so the fourth takeoff falls before the end of the 3 s demo and it reads 9.56 instead of 11.96. Landing speed changes only by about 0.2 percent.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L2451-L2464",
+   "quote": "mv->m_vecVelocity[2] += flGroundFactor * flMul;",
+   "kind": "wrong logic",
+   "fix": "\"keep\": \"if([crouched], 0, 1)\" (as in base-half-life-2); demo: \"take\": \"most\" or another end time, then a new expected range",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 5
+  },
+  {
+   "block": "stamina-climb",
+   "where": "demo.on (base-climb-16 rules[7].add) and plain \"20 percent lower\"",
+   "ours": "jump 301.99 u/s: 0.745 s in the air, first jump 57 u, second 1.139 m",
+   "source": "Both cited texts say 0.66 s in the air for a jump on level ground. That is the 45 unit jump of the published Half-Life code: sqrt(2*800*45) = 268.3 u/s, 0.67 s. Then 25 - 0.67*19 = 12.3 is left, factor 0.877, second jump about 34.8 u (0.87 m) instead of 45 u: about 23 percent lower.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c#L2601",
+   "quote": "pmove->velocity[2] = sqrt(2 * 800 * 45.0);",
+   "kind": "wrong number",
+   "fix": "base-climb-16 rules[7].add: \"268.33 u/s\"; here plain \"about 23 percent lower\"; new expected ranges for the demos on that base",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 6
+  },
+  {
+   "block": "base-kzt",
+   "where": "rules[7].keep",
+   "ours": "0: standing jump 57.0 u high",
+   "source": "A standing jump adds 301.99 to -3.125 (half a step of gravity already taken): 55.8 u. Only a crouched jump sets the speed (57.0 u). Climb guide line 196: 64.84 against 66 units including 9 from the crouch, which fits 55.84 and 57. The jump code of CS:GO itself is not published.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L2451-L2464",
+   "quote": "mv->m_vecVelocity[2] += flGroundFactor * flMul;",
+   "kind": "wrong logic",
+   "fix": "\"keep\": \"if([crouched], 0, 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 7
+  },
+  {
+   "block": "base-rocket-jump-momentum",
+   "where": "rules[7].keep",
+   "ours": "0: jump height 52.2 u",
+   "source": "Standing: 289 is added to -6 (half a step of 800 at 0.015 s), then another 6 is taken: 277. Height 50.1 u, so ours is 4 percent too high (run: 1.306 against 1.252 m).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1431-L1448",
+   "quote": "mv->m_vecVelocity[2] += flGroundFactor * ...GetJumpFactor();",
+   "kind": "wrong logic",
+   "fix": "\"keep\": 1",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "base-rocket-jump-momentum",
+   "where": "rules[7].if and rules[14].if",
+   "ours": "[\"standing\"]: you can jump while crouched",
+   "source": "In this mode a crouched player cannot jump at all; the function returns before the hop cap and the jump.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1323-L1327",
+   "quote": "// Cannot jump while ducked in TF2",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"!action:crouch\"] in both rules",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "base-rocket-jump-momentum",
+   "where": "controls.forward",
+   "ours": "80 whenever crouched, also in the air",
+   "source": "The crouch speed applies only with ground under you. In the air you keep 240 while crouched, so the push per step is min(30, 10*240*0.015 = 36) = 30 u/s and not 10*80*0.015 = 12 u/s. Rocket jumps are flown crouched, so this matters for steering.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/gamemovement.cpp#L4274-L4284",
+   "quote": "( player->GetFlags() & FL_DUCKING ) && ( player->GetGroundEntity() != NULL )",
+   "kind": "missing condition",
+   "fix": "\"forward\": \"if([action:crouch] * [standing], 80, 240) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 10
+  },
+  {
+   "block": "base-rocket-jump-momentum",
+   "where": "missing rule after rules[11]",
+   "ours": "above 240 on the ground only friction slows you (600 u/s is still 389 after 0.1 s)",
+   "source": "After pushing, every ground step cuts the speed to the top speed: 600 becomes 240 in one step. The part going backwards is cut to 0.9 * 240 = 216.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L273-L316",
+   "quote": "// Cap ground movement speed in tf2 modes",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"pull\",\"tag\":\"ground cap\",\"slot\":\"accelerate\",\"if\":[\"standing\"],\"measure\":\"flat\",\"limit\":\"if([throttle] < 0, 0.9, 1) * 240 u/s\",\"baseAbove\":\"none\",\"verticalChanges\":0} after the walk rule",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "base-rocket-jump-momentum",
+   "where": "rules[12].baseBelow",
+   "ours": "10 * [wish speed] at any time in the air",
+   "source": "While you rise with no floor in reach, but not faster than 250, the surface friction is 0.25 and the air push is multiplied by it: 9 u/s per step instead of 30.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1739-L1748",
+   "quote": "player->m_surfaceFriction = 0.25f;",
+   "kind": "missing condition",
+   "fix": "\"baseBelow\": \"10 * [wish speed] * if([up speed] > 0, if([up speed] <= 250 u/s, 0.25, 1), 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "base-sticky-jump-momentum",
+   "where": "rules[7].keep",
+   "ours": "0: jump height 52.2 u",
+   "source": "As in the rocket mode: 289 is added to -6, then another 6 is taken: 277, height 50.1 u.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1431-L1448",
+   "quote": "mv->m_vecVelocity[2] += flGroundFactor * ...GetJumpFactor();",
+   "kind": "wrong logic",
+   "fix": "\"keep\": 1",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "base-sticky-jump-momentum",
+   "where": "rules[7].if and rules[14].if",
+   "ours": "[\"standing\"]: you can jump while crouched",
+   "source": "Both modes based on Team Fortress 2 forbid jumping while crouched.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1323-L1327",
+   "quote": "IsTF2BasedMode() && player->GetFlags() & FL_DUCKING",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"!action:crouch\"] in both rules",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "base-sticky-jump-momentum",
+   "where": "controls.forward",
+   "ours": "93.3 whenever crouched, also in the air",
+   "source": "The crouch speed applies only with ground under you; in the air you keep 280 while crouched (30 u/s per step instead of 14).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/gamemovement.cpp#L4274-L4284",
+   "quote": "( player->GetFlags() & FL_DUCKING ) && ( player->GetGroundEntity() != NULL )",
+   "kind": "missing condition",
+   "fix": "\"forward\": \"if([action:crouch] * [standing], 93.3, 280) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "base-sticky-jump-momentum",
+   "where": "missing rule after rules[11]",
+   "ours": "above 280 on the ground only friction slows you",
+   "source": "Every ground step cuts the speed to 280, and the part going backwards to 252.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L273-L316",
+   "quote": "// Cap ground movement speed in tf2 modes",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"pull\",\"tag\":\"ground cap\",\"slot\":\"accelerate\",\"if\":[\"standing\"],\"measure\":\"flat\",\"limit\":\"if([throttle] < 0, 0.9, 1) * 280 u/s\",\"baseAbove\":\"none\",\"verticalChanges\":0} after the walk rule",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "base-sticky-jump-momentum",
+   "where": "rules[12].baseBelow",
+   "ours": "10 * [wish speed] at any time in the air",
+   "source": "While you rise, but not faster than 250, the air push is multiplied by 0.25: 10.5 u/s per step instead of 30.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1739-L1748",
+   "quote": "player->m_surfaceFriction = 0.25f;",
+   "kind": "missing condition",
+   "fix": "\"baseBelow\": \"10 * [wish speed] * if([up speed] > 0, if([up speed] <= 250 u/s, 0.25, 1), 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "base-ahop-momentum",
+   "where": "rules[13]",
+   "ours": "only a cut above the limit, always along the view; sprint is tested before crouch",
+   "source": "The jump first adds 0.5 (or 0.1) of the forward input along the view, limited by the cap: W from 190 gives 285, ours stays at 190. With S held the sign turns round, so flying forward at 500 with S gives 715 (the accelerated forward hop of the cited guide); ours gives 285. Crouched on the ground turns sprint off, so the limit is 209 and not 352.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1462-L1488",
+   "quote": "if (mv->m_flForwardMove < 0.0f) flSpeedAddition *= -1.0f;",
+   "kind": "wrong logic",
+   "fix": "replace rules[13] by {\"form\":\"kick\",\"tag\":\"hop cap\",\"when\":\"jump\",\"axis\":\"facing\",\"add\":\"if([throttle] < 0, -1, 1) * min(abs([throttle]) * if([crouched], 6.33, if([key:sprint], 32, 95)) * 1 u/s, if([crouched], 209, if([key:sprint], 352, 285)) * 1 u/s - [flat speed])\"} (same rule as in back-hop-half-life-2); control: {\"axis\":\"travel\"}. The demo stays 17.875.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "base-ahop-momentum",
+   "where": "rules[7].keep",
+   "ours": "0: jump height 21.4 u",
+   "source": "Standing: 160 is added to -4.5 (half a step of 600 at 0.015 s), then another 4.5 is taken: 151, height 20.2 u. Ours is 6 percent too high. Crouched it is set, as here.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1431-L1448",
+   "quote": "mv->m_vecVelocity[2] += flGroundFactor * ...GetJumpFactor();",
+   "kind": "wrong logic",
+   "fix": "\"keep\": \"if([crouched], 0, 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 19
+  },
+  {
+   "block": "base-ahop-momentum",
+   "where": "controls.forward",
+   "ours": "63 whenever crouched, also in the air",
+   "source": "The crouch factor 1/3 applies only with ground under you. In the air you keep 190 or 320 while crouched.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/gamemovement.cpp#L4274-L4284",
+   "quote": "( player->GetFlags() & FL_DUCKING ) && ( player->GetGroundEntity() != NULL )",
+   "kind": "missing condition",
+   "fix": "\"forward\": \"if([action:crouch] * [standing], 63.33, if([key:sprint], 320, 190)) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "base-ahop-momentum",
+   "where": "rules[12].baseBelow",
+   "ours": "10 * [wish speed] at any time in the air",
+   "source": "While you rise, but not faster than 140, the air push is multiplied by 0.25: 7.1 instead of 28.5 u/s per step at 190.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L1739-L1748",
+   "quote": "player->m_surfaceFriction = 0.25f;",
+   "kind": "missing condition",
+   "fix": "\"baseBelow\": \"10 * [wish speed] * if([up speed] > 0, if([up speed] <= 140 u/s, 0.25, 1), 1)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "base-ahop-momentum",
+   "where": "missing rule",
+   "ours": "no top speed",
+   "source": "The mode takes over the general setting of 3500 along each map direction. Hopping backwards reaches it after a few hops.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L45-L59",
+   "quote": "sv_maxvelocity.SetValue(3500);",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"clock\",\"tag\":\"top speed\",\"largestSpeed\":\"3500 u/s\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "base-old-kz",
+   "where": "controls.forward",
+   "ours": "85 when crouched",
+   "source": "The input is first cut to the top speed 320, then multiplied by 0.34, on the ground and in the air: 108.8. (85 = 0.34 * 250 belongs to the CS:GO modes.)",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L693-L702",
+   "quote": "mv->m_flForwardMove *= DUCK_SPEED_MULTIPLIER;",
+   "kind": "wrong number",
+   "fix": "\"forward\": \"if([action:crouch], 108.8, 320) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "base-old-kz",
+   "where": "rules[0].probe and rules[1].probe",
+   "ours": "2 u",
+   "source": "The mode uses the general setting of 1 unit; only the rocket, sticky and ahop modes set 2.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L55",
+   "quote": "sv_considered_on_ground.SetValue(1);",
+   "kind": "wrong number",
+   "fix": "\"probe\": \"1 u\" in both rules",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 24
+  },
+  {
+   "block": "base-old-kz",
+   "where": "missing rule",
+   "ours": "no top speed",
+   "source": "3500 along each map direction is set for this mode by name.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L131-L141",
+   "quote": "sv_maxvelocity.SetValue(3500);",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"clock\",\"tag\":\"top speed\",\"largestSpeed\":\"3500 u/s\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "base-trick-surf",
+   "where": "controls.forward",
+   "ours": "85 when crouched",
+   "source": "0.34 * 260 = 88.4, on the ground and in the air.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_gamemovement.cpp#L693-L702",
+   "quote": "mv->m_flForwardMove *= DUCK_SPEED_MULTIPLIER;",
+   "kind": "wrong number",
+   "fix": "\"forward\": \"if([action:crouch], 88.4, 260) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "base-trick-surf",
+   "where": "rules[0].probe and rules[1].probe",
+   "ours": "2 u",
+   "source": "The mode uses the general setting of 1 unit.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_system_gamemode.cpp#L55",
+   "quote": "sv_considered_on_ground.SetValue(1);",
+   "kind": "wrong number",
+   "fix": "\"probe\": \"1 u\" in both rules",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "prestrafe-kztimer",
+   "where": "rules[0].if",
+   "ours": "needs [throttle] != 0 (W or S held)",
+   "source": "The plugin asks only for A or D, turning and a speed above 248.9. With A alone the bonus also grows (run without the condition: 6.90 instead of 6.25 m/s).",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp#L436-L447",
+   "quote": "(player.Buttons & IN_MOVELEFT || player.Buttons & IN_MOVERIGHT) && player.Speed > 248.9",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"standing\", \"[turn rate] * [steer] < 0\", \"[flat speed] > 248.9 u/s\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 28
+  },
+  {
+   "block": "prestrafe-simplekz",
+   "where": "missing rule (friction)",
+   "ours": "friction 5 from base-kzt",
+   "source": "This mode sets friction 5.2; 5.0 belongs to KZTimer. In the demo the limit of 276.5 hides the difference.",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp#L46",
+   "quote": "5.2, // sv_friction",
+   "kind": "wrong number",
+   "fix": "\"replaces\": {\"walk\": 0, \"friction\": 0} and add {\"form\":\"pull\",\"tag\":\"friction\",\"slot\":\"friction\",\"if\":[\"standing\"],\"measure\":\"flat\",\"limit\":0,\"shareAbove\":\"5.2 * [surface friction]\",\"lowest\":\"75 u/s\",\"verticalChanges\":0}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 29
+  },
+  {
+   "block": "prestrafe-simplekz",
+   "where": "rules[3].baseBelow",
+   "ours": "6.5 * [wish speed] (without the bonus)",
+   "source": "The bonus raises the top speed itself, and the ground push is made from that speed: 6.5 * 276.5 = 1797 instead of 1625 at full bonus. The KZTimer block here already does it this way.",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp#L187-L195",
+   "quote": "DHookSetReturn(hReturn, SPEED_NORMAL * gF_PSVelMod[client]);",
+   "kind": "wrong logic",
+   "fix": "\"baseBelow\": \"6.5 * ([wish speed] + [mem:prestrafe skz])\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 30
+  },
+  {
+   "block": "prestrafe-simplekz",
+   "where": "rules[5]",
+   "ours": "changing the turning side deletes the bonus but keeps the remembered turn rate",
+   "source": "The reset deletes both the bonus and the remembered turn rate, so a slow turn to the other side starts with a small bonus limit.",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-simplekz.sp#L431-L436",
+   "quote": "gF_PSTurnRate[player.ID] = 0.0;",
+   "kind": "missing condition",
+   "fix": "insert before rules[4]: {\"form\":\"memory\",\"tag\":\"prestrafe\",\"slot\":\"timers\",\"if\":[\"standing\",\"[turn rate] * [mem:turn side skz] < 0\"],\"name\":\"turn rate skz\",\"set\":0}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 31
+  },
+  {
+   "block": "perfect-hop-kztimer",
+   "where": "rules[0].if; why",
+   "ours": "the cap works at every jump from the ground",
+   "source": "The cap is applied only to a perfect hop, that is a jump in the first step after landing (no walking step before it). A jump three steps late at 450 leaves with 399 here if the condition is added, but with 380 as written.",
+   "url": "https://github.com/KZGlobalTeam/gokz/blob/master/addons/sourcemod/scripting/gokz-mode-kztimer.sp#L626-L637",
+   "quote": "if (player.HitPerf)",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"[since:land] < 1.5 / 128\"]; why: \"The plugin checks your flat speed at every perfect hop and sets it to 380 if it is higher.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 32
+  },
+  {
+   "block": "edge-friction-climb",
+   "where": "why",
+   "ours": "\"The game looks one body width ahead along your way.\"",
+   "source": "It looks 16 units ahead. The body is 32 units wide, so that is half a body width. The note has the right number.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c#L1234-L1242",
+   "quote": "pmove->origin[0] + vel[0]/speed*16",
+   "kind": "wrong number",
+   "fix": "why: \"The game looks half a body width ahead along your way. If there is no floor, friction is doubled.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 33
+  },
+  {
+   "block": "haste-quake-3",
+   "where": "controls",
+   "ours": "forward 1.3 * if(crouch, 80, 320) and up 1.3 * 320",
+   "source": "Haste only multiplies the speed by 1.3; Space and C still share the push (W+Space: 416 / sqrt 2 = 294), and in the air the wish direction is flat. The up part here tilts the direction, so holding W+Space while falling pushes without end: 882 u/s after 3 s instead of 294.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L290-L311",
+   "quote": "total = sqrt( cmd->forwardmove * cmd->forwardmove",
+   "kind": "wrong logic",
+   "fix": "\"controls\": {\"forward\": \"1.3 * min(if([action:crouch], 80, 320), 320 * sqrt(div([keys held], [keys held] + abs([key:jump] - [key:crouch]), 1))) * 1 u/s\"} without \"up\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "swim-quake-3",
+   "where": "rules[3].measure, limit, baseBelow",
+   "ours": "if([keys pressed], ...): Space alone or C alone does not count, you sink at 60",
+   "source": "Up and down keys count when the game asks whether any key is held: Space alone rises at 160, C alone sinks at 160. The block's own text says so too. Fixed version tested: +160 and -160.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L497-L520",
+   "quote": "wishvel[2] += scale * pm->cmd.upmove;",
+   "kind": "wrong logic",
+   "fix": "replace \"if([keys pressed],\" by \"if([keys held] + abs([key:jump] - [key:crouch]) > 0,\" in all four places of rules[3]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 35
+  },
+  {
+   "block": "climb-out-of-water-quake-3",
+   "where": "rules[0].if; how",
+   "ours": "needs key:forward",
+   "source": "The check asks for no key at all: only waist-deep water, the shared clock at zero, a wall 30 units ahead of the view and free space 16 higher.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L400-L440",
+   "quote": "if ( pm->waterlevel != 2 ) {",
+   "kind": "wrong logic",
+   "fix": "remove \"key:forward\" from rules[0].if; how: \"Swim to the edge at the surface and look at it.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 36
+  },
+  {
+   "block": "climb-out-of-water-quake-3",
+   "where": "rules[0].parts",
+   "ours": "speed to the side stays",
+   "source": "The whole velocity is replaced by 200 along the view, so sideways speed is lost.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L432-L434",
+   "quote": "VectorScale (pml.forward, 200, pm->ps->velocity);",
+   "kind": "missing condition",
+   "fix": "\"parts\": [{\"axis\":\"side\",\"keep\":0,\"add\":0},{\"axis\":\"facing\",\"keep\":0,\"add\":\"200 u/s\"},{\"axis\":\"up\",\"keep\":0,\"add\":\"350 u/s\"}]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 37
+  },
+  {
+   "block": "climb-out-of-water-quake-3",
+   "where": "missing rule",
+   "ours": "touching the pool wall takes the 200 forward away (0.65 s: 15 u/s left)",
+   "source": "The jump out of water starts the shared clock at 2000 ms, and while it runs the speed from before a hit is put back, so the wall cannot take the 200 (0.65 s with the rule below: 215 u/s). Height in the demo stays 0.962.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c#L219-L222",
+   "quote": "VectorCopy( primal_velocity, pm->ps->velocity );",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"kick\",\"tag\":\"water jump\",\"slot\":\"after move\",\"if\":[\"touching wall\",\"action:climb out\"],\"axis\":\"-wall\",\"keep\":0,\"add\":\"[impact speed]\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 38
+  },
+  {
+   "block": "skimming-quake-3",
+   "where": "rules[0].set",
+   "ours": "every blast gives 200 ms",
+   "source": "2 ms per damage point, at least 50 and at most 200, as the block's note says. A plasma bolt (15 points) gives 50 ms and not 200.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L919-L932",
+   "quote": "t = knockback * 2;",
+   "kind": "wrong logic",
+   "fix": "replace the last \"200 ms\" in set by \"if([mem:blast points q3] > 0, clamp(2 ms * [mem:blast points q3], 50 ms, 200 ms), 200 ms)\" (same expression as in groundboost-quake-3)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 39
+  },
+  {
+   "block": "groundboost-quake-3",
+   "where": "missing rule",
+   "ours": "no gravity while standing without grip",
+   "source": "While the knockback clock runs, gravity is also taken off on the ground (the same line as for slick floors), so a slope pulls you down.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L783-L785",
+   "quote": "pm->ps->pm_flags & PMF_TIME_KNOCKBACK",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"pull\",\"tag\":\"knockback\",\"slot\":\"before move\",\"if\":[\"standing\",\"action:knockback\"],\"measure\":\"down\",\"push\":\"down\",\"baseBelow\":\"800 u/s2\"} (demo 12.035, still in range)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 40
+  },
+  {
+   "block": "groundboost-quake-3",
+   "where": "rules[0].if",
+   "ours": "a blast always starts the clock",
+   "source": "The clock starts only if it is not running for any reason. After a hard landing it runs for 250 ms with the landing flag, so a blast in that time gives no slide.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L919-L932",
+   "quote": "if ( !targ->client->ps.pm_time ) {",
+   "kind": "missing condition",
+   "fix": "rules[0] \"if\": [\"[mem:hard landing q3] <= 0\"]; add {\"form\":\"memory\",\"tag\":\"knockback\",\"when\":\"land\",\"if\":[\"[impact speed] > 200 u/s\"],\"name\":\"hard landing q3\",\"set\":0.25} and {\"form\":\"memory\",\"tag\":\"knockback\",\"slot\":\"end\",\"name\":\"hard landing q3\",\"leak\":1}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 41
+  },
+  {
+   "block": "hard-landing-slide-quake-3",
+   "where": "missing rule",
+   "ours": "no gravity while standing without grip",
+   "source": "The knockback flag is still set, so gravity is taken off on the ground too and slopes pull you down.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L783-L785",
+   "quote": "pm->ps->pm_flags & PMF_TIME_KNOCKBACK",
+   "kind": "missing condition",
+   "fix": "add {\"form\":\"pull\",\"tag\":\"knockback\",\"slot\":\"before move\",\"if\":[\"standing\",\"action:landing slide\"],\"measure\":\"down\",\"push\":\"down\",\"baseBelow\":\"800 u/s2\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 42
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "where": "rules[1].if",
+   "ours": "also works on slopes, where it throws you off along the slope's normal",
+   "source": "The fall is laid along the floor and stretched back to its old length. On a slope that gives speed down the slope, not upward. Only on a flat floor is the tiny upward part the only one left.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L787-L803",
+   "quote": "VectorScale(pm->ps->velocity, vel, pm->ps->velocity);",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"falling\", \"[flat speed] < 1 u/s\", \"[slope] > 0.9999\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 43
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "where": "rules[0].liftOff",
+   "ours": "10 u/s along the normal, always",
+   "source": "You leave the floor only if you also move upward. Running flat over the top of a downhill slope at 320 gives more than 10 along its normal but no upward speed, so you stay on the ground.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L1132-L1133",
+   "quote": "if ( pm->ps->velocity[2] > 0 && DotProduct(",
+   "kind": "missing condition",
+   "fix": "\"liftOff\": \"if([up speed] > 0, 10, 100000) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 44
+  },
+  {
+   "block": "overbounce-quake-3",
+   "where": "rules[0].liftOff",
+   "ours": "10 u/s along the normal, always",
+   "source": "The code asks for upward speed as well as 10 along the normal (see the entry for the upward bounce).",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L1132-L1133",
+   "quote": "if ( pm->ps->velocity[2] > 0 && DotProduct(",
+   "kind": "missing condition",
+   "fix": "\"liftOff\": \"if([up speed] > 0, 10, 100000) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 45
+  },
+  {
+   "block": "base-cpm",
+   "where": "rules[0].liftOff",
+   "ours": "10 u/s along the normal, always",
+   "source": "CPM keeps the ground check of Quake III: upward speed and more than 10 along the normal. The same slider is also in the other Quake III rows.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L1132-L1133",
+   "quote": "if ( pm->ps->velocity[2] > 0 && DotProduct(",
+   "kind": "missing condition",
+   "fix": "\"liftOff\": \"if([up speed] > 0, 10, 100000) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 46
+  },
+  {
+   "block": "base-cpm",
+   "where": "controls.forward",
+   "ours": "if([action:crouch], 80, 320): Space and C do not count",
+   "source": "Both re-creations keep the sharing of Quake III, with Space and C as a third direction: W+Space in the air has a limit of 320 / sqrt 2 = 226 (run: 320 here), W+A+Space 261.",
+   "url": "https://github.com/xzero450/revolution/blob/master/game/bg_pmove.c#L271-L292",
+   "quote": "static float PM_CmdScale( usercmd_t *cmd ) {",
+   "kind": "wrong logic",
+   "fix": "\"forward\": \"min(if([action:crouch], 80, 320), 320 * sqrt(div([keys held], [keys held] + abs([key:jump] - [key:crouch]), 1))) * 1 u/s\" (same as base-quake-3)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 47
+  },
+  {
+   "block": "base-cpm",
+   "where": "rules[6].if",
+   "ours": "[\"standing\"] with early 10: a press in the air still jumps after Space was let go",
+   "source": "At the landing step the key must be down; a press that was released before does nothing.",
+   "url": "https://github.com/xzero450/revolution/blob/master/game/bg_pmove.c#L340-L383",
+   "quote": "if ( pm->cmd.upmove < 10 ) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"key:jump\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 48
+  },
+  {
+   "block": "bhop-quake-3",
+   "where": "rules[0].if",
+   "ours": "[\"standing\"] with early 10: a press in the air still jumps after Space was let go",
+   "source": "At the landing step the key must be down. The block's own text says \"keep it down\".",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L364-L367",
+   "quote": "if ( pm->cmd.upmove < 10 ) {",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"standing\", \"key:jump\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 49
+  },
+  {
+   "block": "held-jump-quake-3",
+   "where": "controls.forward",
+   "ours": "if(crouch, 80, 320) * shared-key factor, on the ground and in the air",
+   "source": "On the ground a Space that is still held is cleared and slows nothing. The crouch limit of 80 is a cap and is not multiplied (C + W on the ground: min(226, 80) = 80, ours 56.6), and it does not exist in the air (C + W: 226, ours 56.6).",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L369-L374",
+   "quote": "// clear upmove so cmdscale doesn't lower running speed",
+   "kind": "wrong logic",
+   "fix": "\"forward\": \"min(if([standing] * [action:crouch], 80, 320), 320 * sqrt(div([keys held], [keys held] + if([standing], [key:crouch], abs([key:jump] - [key:crouch])), 1))) * 1 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 50
+  },
+  {
+   "block": "ad-strafe-cpm",
+   "where": "note",
+   "ours": "\"Below about 600 the way with W and a side key gains more.\"",
+   "source": "With the numbers of this block W and a side key gain more at every speed. Best gain per step (W+side / side alone): 320: 2.54 / 1.13, 600: 1.36 / 0.60, 1200: 0.68 / 0.30, 4000: 0.20 / 0.09 u/s. There is no crossing point; A or D alone only turns more sharply.",
+   "url": "https://github.com/xzero450/revolution/blob/master/game/bg_promode.c#L202-L213",
+   "quote": "cpm_pm_strafeaccelerate = 70",
+   "kind": "source does not support it",
+   "fix": "note: \"W and a side key always gain more speed; A or D alone turns you more sharply. Any other key held against your flight brakes 2.5 times as hard. Numbers from public re-creations of CPM.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 51
+  },
+  {
+   "block": "rocket-jump-quake-3",
+   "where": "things.rocket.rules[0].walls",
+   "ours": "not set: the blast goes through walls",
+   "source": "A blast hurts and pushes you only if a line from it to your middle or to one of four points beside it is free.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L1078-L1125",
+   "quote": "if( CanDamage (ent, origin) ) {",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\" (demo unchanged: 9.046)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 52
+  },
+  {
+   "block": "rocket-jump-cpm",
+   "where": "things.rocket.rules[0].walls",
+   "ours": "not set: the blast goes through walls",
+   "source": "Same check for cover as in Quake III.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L1078-L1125",
+   "quote": "if( CanDamage (ent, origin) ) {",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 53
+  },
+  {
+   "block": "grenade-jump-quake-3",
+   "where": "things.grenade.rules[0].walls",
+   "ours": "not set: the blast goes through walls",
+   "source": "Same check for cover as for the rocket.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L1078-L1125",
+   "quote": "if( CanDamage (ent, origin) ) {",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\" (demo unchanged: 5.337)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 54
+  },
+  {
+   "block": "plasma-climb-quake-3",
+   "where": "things.plasma.rules[0].walls",
+   "ours": "not set: the blast goes through walls",
+   "source": "Same check for cover as for the rocket.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L1078-L1125",
+   "quote": "if( CanDamage (ent, origin) ) {",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\" (demo unchanged: 10.681)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 55
+  },
+  {
+   "block": "bfg-boost-quake-3",
+   "where": "things.bfg.rules[0].walls",
+   "ours": "not set: the blast goes through walls",
+   "source": "Same check for cover as for the rocket.",
+   "url": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/g_combat.c#L1078-L1125",
+   "quote": "if( CanDamage (ent, origin) ) {",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\" (demo unchanged: 9.046)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 56
+  }
+ ]
+}

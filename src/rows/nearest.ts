@@ -7,7 +7,8 @@ import type { Block, Units } from './schema';
 export interface Near { block: Block; distance: number; text: string }
 /** About one whole rule of difference. Beyond that, "near" would say nothing. */
 const FAR = 4;
-const words = (key: string): string => key.replace(/([A-Z])/g, ' $1').toLowerCase();
+/** The name of a slider in words, from its place in the row: "2.parts.1.stopBelow" is "stop below". */
+export const wordsOf = (path: string): string => path.split('.').filter((x, i, all) => i === all.length - 1 || !/^(\d+|parts|things|rules)$/.test(x)).join(' ').replace(/([A-Z])/g, ' $1').toLowerCase();
 function told(form: keyof typeof FORMS, key: string, v: unknown, units: Units | undefined): string {
   const p = asPlain(v, units), s = FORMS[form].sliders[key];
   if (p) return `${show(p.x)} ${s ? unitOf(s, p) : p.unit}`.trim();
@@ -27,7 +28,7 @@ export function nearest(blocks: Block[], now: Block): Near | null {
   if (!best) return null;
   if (least < 1e-6) return { block: best, distance: 0, text: `${best.name} (${best.game})` };
   const list = pairRules(now, best).flatMap((p) => p.a === null ? [{ size: 2, text: `without its ${FORMS[best!.rules[p.b!]!.form].title.toLowerCase()}` }] : p.b === null ? [{ size: 2, text: `plus a ${FORMS[now.rules[p.a]!.form].title.toLowerCase()}` }]
-    : differences(now.rules[p.a]!, best!.rules[p.b]!, now.units, best!.units).map((d) => ({ size: d.size, text: `${words(d.key)} ${told(now.rules[p.a!]!.form, d.key, d.a, now.units)} instead of ${told(best!.rules[p.b!]!.form, d.key, d.b, best!.units)}` })));
+    : differences(now.rules[p.a]!, best!.rules[p.b]!, now.units, best!.units).map((d) => ({ size: d.size, text: `${wordsOf(d.key)} ${told(now.rules[p.a!]!.form, d.key, d.a, now.units)} instead of ${told(best!.rules[p.b!]!.form, d.key, d.b, best!.units)}` })));
   list.sort((x, y) => y.size - x.size);
   if (list.length === 0) list.push({ size: 1, text: 'other controls, body or thrown things' });
   if (least > FAR) return { block: best, distance: least, text: `Unlike any known trick. Closest: ${best.name} (${best.game})` };

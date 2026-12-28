@@ -22,12 +22,13 @@
  {
   "id": "base-quake", "name": "Quake walking", "game": "Quake", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/id-Software/Quake/blob/master/WinQuake/sv_user.c", "https://github.com/id-Software/Quake/blob/master/QW/client/pmove.c"],
   "plain": "Ground friction 4, a run speed of 320, and an air limit of 30 that only looks at speed in the direction you press.",
+  "note": "The jump comes before friction, as in QuakeWorld; the first Quake does it the other way round (see \"Bunny hop (Quake)\"). Close to a deep edge the original brakes twice as hard; that is its own block, \"Edge friction and high jump\".",
   "controls": { "forward": "320 u/s" }, "body": { "half": "16 u", "height": "56 u" }, "rate": 72,
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "1 u", "snapDown": "1 u", "liftOff": "180 u/s" },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "add": "270 u/s", "then": ["jump"] },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "key:jump"], "early": 10, "add": "270 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 4, "lowest": "100 u/s", "wholeShrinks": true },
    { "form": "kick", "tag": "ground stop", "slot": "accelerate", "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
@@ -38,12 +39,13 @@
  {
   "id": "base-half-life", "name": "Half-Life walking", "game": "Half-Life", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c", "https://github.com/Matherunner/hldoc"],
   "plain": "Quake's rules with a crouch, a jump that replaces your upward speed, and gravity paid in two halves around the move.",
+  "note": "Crouching takes 0.4 seconds on the ground and no time in the air. Close to a deep edge the original brakes twice as hard; that is its own block, \"Edge friction and high jump\".",
   "controls": { "forward": "if([action:crouch], 0.333, 1) * 320 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 100,
   "rules": [
    { "form": "ground", "tag": "ground", "probe": "2 u", "liftOff": "180 u/s", "snapDown": "2 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.5, "headStays": 0.5 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "if": ["!standing"], "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "268.3 u/s", "then": ["jump"] },
@@ -56,33 +58,35 @@
  {
   "id": "base-half-life-2", "name": "Half-Life 2 walking", "game": "Half-Life 2", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/hl2/hl_gamemovement.cpp"],
   "plain": "Walk 190, sprint 320, gravity 600. Gravity is paid in halves: before the jump, on the jump and after the move. A crouched jump replaces upward speed, a standing one adds to it.",
-  "controls": { "forward": "if([action:crouch], 63.33, if([key:sprint], 320, 190)) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
+  "note": "Crouching takes 0.4 seconds on the ground and no time in the air. While you rise slowly the keys push only a quarter as hard. In single player every jump also adds half your run speed (a tenth when sprinting or crouched), up to a cap; that is its own block, \"Accelerated back hop, all stances\". Standing up again takes 0.2 seconds in the original, here no time.",
+  "controls": { "forward": "if([action:crouch] * [standing], 63.33, if([key:sprint], 320, 190)) * 1 u/s" }, "body": { "half": "16 u", "height": "72 u" }, "rate": 66.6666666667,
   "rules": [
    { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s" },
    { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.5, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.5, "headStays": 1 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
-   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "160 u/s", "then": ["jump"] },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if(max([crouched], [key:crouch]), 0, 1)", "add": "160 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "600 u/s2" },
    { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
   ]
  },
  {
   "id": "base-css", "name": "Counter-Strike: Source walking", "game": "Counter-Strike: Source", "family": "Basics", "badge": "documented", "exclusive": "base", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp", "https://docs.momentum-mod.org/"],
   "plain": "Run 250, gravity 800, a high jump, and the strong air acceleration that surf and bhop servers use.",
-  "controls": { "forward": "if([action:crouch], 85, 250) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
+  "note": "Counter-Strike's own code is not published. The crouch time of 0.4 seconds on the ground and the order of the steps come from the engine code it shares with Half-Life 2.",
+  "controls": { "forward": "if([action:crouch] * [standing], 85, 250) * 1 u/s" }, "body": { "half": "16 u", "height": "62 u" }, "rate": 100,
   "rules": [
    { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "if([standing], 250, 140) * 1 u/s" },
    { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "140 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 400 ms"]], "name": "crouch", "height": 0.7258, "headStays": 0.5 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
    { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": 0, "add": "301.99 u/s", "then": ["jump"] },
@@ -90,21 +94,22 @@
    { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "75 u/s", "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "5 * [wish speed] * [surface friction]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "150 * [wish speed]", "verticalChanges": 0 }
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "150 * if(([up speed] > 0) * ([up speed] <= 140 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
   ]
  },
  {
   "id": "base-quake-3", "name": "Quake III walking", "game": "Quake III Arena", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c", "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_slidemove.c"],
   "plain": "Friction 6 on the ground, weak air acceleration with a limit of 320, and a floor that gives lost speed back.",
-  "controls": { "forward": "min(if([action:crouch], 80, 320), 320 * sqrt(div([keys held], [keys held] + abs([key:jump] - [key:crouch]), 1))) * 1 u/s" }, "body": { "half": "15 u", "height": "56 u" }, "rate": 125,
+  "note": "The original rounds your speed to whole units after every step, which makes jumps higher at some frame rates; that is its own block, \"Whole-number speed (Quake III)\". There you can also climb a step of 18 units while falling, here only while standing.",
+  "controls": { "forward": "min(if([action:crouch] * [standing], 80, 320), 320 * sqrt(div([keys held], [keys held] + abs([key:jump] * (1 - [standing]) - [key:crouch]), 1))) * 1 u/s" }, "body": { "half": "15 u", "height": "56 u" }, "rate": 125,
   "rules": [
-   { "form": "ground", "tag": "ground", "probe": "0.25 u", "liftOff": "10 u/s", "alongNormal": 1 },
+   { "form": "ground", "tag": "ground", "probe": "0.25 u", "liftOff": "if([up speed] > 0, 10, 100000) * 1 u/s", "alongNormal": 1 },
    { "form": "hit", "tag": "wall", "bounce": 1.001, "stepUp": "18 u", "restStill": true },
    { "form": "hit", "tag": "floor rebound", "where": "floor", "if": ["standing"], "givenBack": 1 },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
    { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7143, "headStays": 0 },
    { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
-   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "early": 10, "keep": 0, "add": "270 u/s", "then": ["jump"] },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "key:jump"], "early": 10, "keep": 0, "add": "270 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": 6, "lowest": "100 u/s", "wholeShrinks": true },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 },
    { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "1 * [wish speed]", "verticalChanges": 0 },
@@ -114,23 +119,24 @@
  {
   "id": "base-tf2", "name": "Team Fortress 2 walking", "game": "Team Fortress 2", "family": "Basics", "badge": "source code", "exclusive": "base", "sources": ["https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp"],
   "plain": "Soldier speed 240, jump 289, gravity 800. You leave the ground when pushed up faster than 250.",
-  "controls": { "forward": "if([action:crouch], 80, 240) * 1 u/s" }, "body": { "half": "24 u", "height": "82 u" }, "rate": 66.6666666667,
-  "note": "A crouched body is 62 of 82 units high; blasts count it as 55, which their own rows say.",
+  "controls": { "forward": "if([action:crouch] * [standing], 80, 240) * 1 u/s" }, "body": { "half": "24 u", "height": "82 u" }, "rate": 66.6666666667,
+  "note": "A crouched body is 62 of 82 units high; blasts count it as 55, which their own rows say. Crouching and standing up take 0.2 seconds on the ground, and you cannot jump while crouched there. Jumping also cuts your speed to 1.2 times the run speed; that is its own block, \"Bunny hop limit\". The run speed of 240 stands in a game script that is not part of the published code.",
   "rules": [
    { "form": "ground", "tag": "ground", "slot": "ground", "probe": "2 u", "liftOff": "250 u/s" },
    { "form": "ground", "tag": "ground", "slot": "landing", "probe": "2 u", "liftOff": "250 u/s", "snapDown": "18 u", "wipeUp": true },
    { "form": "hit", "tag": "wall", "stepUp": "18 u" },
    { "form": "spring", "tag": "push out", "slot": "stuck", "if": ["stuck"], "target": "overlap", "result": "position", "sum": 1 },
-   { "form": "action", "tag": "crouch", "if": ["key:crouch"], "name": "crouch", "height": 0.7561, "headStays": 1 },
-   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch"], "name": "crouch", "end": true },
+   { "form": "action", "tag": "crouch", "if": ["key:crouch", ["!standing", "[since:press:crouch] >= 200 ms"]], "name": "crouch", "height": 0.7561, "headStays": 1 },
+   { "form": "action", "tag": "crouch", "if": ["!key:crouch", "action:crouch", ["!standing", "[since:release:crouch] >= 200 ms"]], "name": "crouch", "end": true },
    { "form": "pull", "tag": "gravity", "slot": ["ground", "after move"], "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
-   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing"], "keep": "if([crouched], 0, 1)", "add": "289 u/s", "then": ["jump"] },
+   { "form": "kick", "tag": "jump", "when": "press:jump", "slot": "jump", "if": ["standing", "!crouched"], "keep": "if([key:crouch], 0, 1)", "add": "289 u/s", "then": ["jump"] },
    { "form": "pull", "tag": "gravity", "when": "jump", "strength": 0.5, "measure": "down", "push": "down", "baseBelow": "800 u/s2" },
    { "form": "kick", "tag": "ground stop", "slot": ["state", "end"], "if": ["standing"], "keep": 0 },
-   { "form": "pull", "tag": "ground cap", "slot": "state", "if": ["standing"], "measure": "flat", "limit": "240 u/s", "baseAbove": "none", "verticalChanges": 0 },
    { "form": "pull", "tag": "friction", "slot": "friction", "if": ["standing"], "measure": "flat", "limit": 0, "shareAbove": "4 * [surface friction]", "lowest": "100 u/s", "verticalChanges": 0 },
    { "form": "pull", "tag": "walk", "if": ["standing"], "measure": "keys", "limit": "[wish speed]", "baseBelow": "10 * [wish speed] * [surface friction]", "verticalChanges": 0 },
-   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * [wish speed]", "verticalChanges": 0 }
+   { "form": "pull", "tag": "ground cap", "slot": "accelerate", "if": ["standing"], "measure": "flat", "limit": "240 u/s", "baseAbove": "none", "verticalChanges": 0 },
+   { "form": "pull", "tag": "ground cap", "slot": "accelerate", "if": ["standing"], "measure": "-facing", "limit": "0.9 * 240 u/s", "baseAbove": "none", "verticalChanges": 0 },
+   { "form": "pull", "tag": "air", "if": ["!standing"], "measure": "keys", "limit": "min([wish speed], 30 u/s)", "baseBelow": "10 * if(([up speed] > 0) * ([up speed] <= 250 u/s), 0.25, 1) * [wish speed]", "verticalChanges": 0 }
   ]
  }
 ]

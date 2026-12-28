@@ -1,0 +1,29 @@
+{
+ "about": "Exploratory, made after the result was known, by the author of the forms from the raters' own reasons (verdict-*.json, judge-*.json): why each of the 24 real glitches did not count as fitting.",
+ "reasons": {
+  "2": "the source gives no mechanism",
+  "3": "the forms cannot say it",
+  "4": "no gain in movement",
+  "5": "the size of the gain would be typed in",
+  "6": "no gain in movement",
+  "8": "the source gives no mechanism",
+  "9": "the source gives no mechanism",
+  "11": "disputed: restates the rule, no deeper cause",
+  "13": "the source gives no mechanism",
+  "14": "the size of the gain would be typed in",
+  "15": "the source gives no mechanism",
+  "16": "the source gives no mechanism",
+  "19": "the forms cannot say it",
+  "21": "the source gives no mechanism",
+  "22": "the size of the gain would be typed in",
+  "23": "the source gives no mechanism",
+  "24": "disputed: restates the rule, no deeper cause",
+  "26": "no gain in movement",
+  "27": "the source gives no mechanism",
+  "29": "the source gives no mechanism",
+  "30": "the source gives no mechanism",
+  "33": "the source gives no mechanism",
+  "35": "no gain in movement",
+  "37": "the source gives no mechanism"
+ }
+}

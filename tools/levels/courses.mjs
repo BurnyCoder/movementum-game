@@ -1,5 +1,5 @@
 /** Timed courses. Each names the stack it was built for ("stack"), the plain rules for the glitchless list, and a route for the solver. */
-import { fallLimit, on, Path } from './parts.mjs';
+import { fallLimit, on, Path, sign } from './parts.mjs';
 
 const C = { a: { color: '#5e8bd6' }, b: { color: '#7d8aa3' }, c: { color: '#d6a25e' }, d: { color: '#6db58a' }, e: { color: '#8f7bd6' } };
 const course = (id, name, about, stack, glitchless, p, more = {}) => ({ id: `course-${id}`, name, mode: 'speedrun', about, stack: on(...stack), glitchless: on(...glitchless), floor: fallLimit(p.pieces), route: p.route, pieces: p.pieces, spawn: { at: [p.start[0], p.start[1] + 0.01, p.start[2]], yaw: p.start[3] }, ...more });
@@ -95,13 +95,15 @@ const kart = (() => {
 const plane = (() => {
   const p = new Path(0, 120, 0), gates = [[90, 0, -30], [120, -35, -40], [130, 40, 25], [140, 30, 30], [150, -40, -45], [140, -30, 20], [130, 45, -20], [160, 0, 10]];
   gates.forEach(([f, t, u], i) => { p.turn(t).go(f, 0, u); const last = i === gates.length - 1, key = i % 3 === 2 && !last ? 'checkpoint' : last ? 'goal' : null; if (key) p.zone(key, 0, 22, 22, 4, {}, 0, -11); for (const [x, y, w, h] of [[-12, -12, 1.5, 24], [12, -12, 1.5, 24], [0, 11, 25, 1.5], [0, -12.5, 25, 1.5]]) p.box(0, x, y, w, h, 1.5, { color: last ? '#35d07f' : '#ffd166', tags: ['wall'] }); if (!last) p.via(0, 11); });
-  p.pieces.push({ at: [0, -1, 0], size: [3000, 2, 3000], color: '#4f7a5b' }); p.sign('Look to steer. Dive for speed, climb to turn it back into height', 30, 4);
+  p.pieces.push({ at: [0, -1, 0], size: [3000, 2, 3000], color: '#4f7a5b' });
+  // The sign hangs right after the start. It is the last piece all the same: pieces are known by their number, and the stored runs count on it.
+  p.pieces.push(sign('W gives thrust, the mouse steers. Dive for speed, climb to turn it back into height', 0, 126, -30));
   return course('plane', 'Air race', 'Through the gates: dive for speed, climb for height.', ['base-plane'], ['base-plane'], p, { spawn: { at: [0, 120, 0], yaw: 0, speed: 40 } });
 })();
 
 /** Side view: everything happens in one plane, to the right. */
 const dash2d = (() => {
-  const p = new Path(0, 0, 0, -90, 3).sign('D runs, Space jumps, Shift dashes toward the keys you hold', 8, 5);
+  const p = new Path(0, 0, 0, -90, 3).sign('D runs, Space jumps, E dashes toward the keys you hold', 8, 5);
   p.floor(0, 16, 6, C.b, { silent: true });
   for (let i = 0; i < 5; i++) p.floor(4 + i, 5, 6, C.a, { up: i % 2 ? 1.2 : 0 });
   p.go(0.5).box(0, 0, -6, 6, 11, 1, C.c).box(5, 0, 0, 6, 12, 1, C.c).go(0.5, 0, 5).floor(5.2, 8, 6, C.b, { up: 4 }).check(6, 6, 2, 4);

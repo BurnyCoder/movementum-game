@@ -178,6 +178,94 @@ Every change is listed here with its date, its reason and its expected effect.
 | 2026-12-25 | Rows corrected after the validation: 24 of the judged blocks changed their rules, among them concussion grenades, the hook of Quake II, prestrafe of SimpleKZ, the side hop of Ocarina of Time and the uppercut of Jak. An agent that wrote no rows judged the rivals of these 24 again. One block lost the badge "source code" | Comparison with separate versions, public packages and the published sources | As above |
 | 2026-12-25 | Three changes of the simulation itself: fuses and engines of thrown things run on the time of the step in which the thing moves (they were one step early); zones count from the first step of a run (they were one step late), and comparisons in formulas treat numbers within one billionth as equal | Same comparisons | As above |
 
+## What was done differently after the freeze
+
+Nothing above this heading was changed after the tag `forms-frozen` (2026-12-25, 01:57 UTC). Where the work differs from the plan, it is listed here.
+
+| Experiment | Difference | Why | What it may change |
+|---|---|---|---|
+| all | The time of the tag is known only from our own clock. GitHub's public list of events shows the merge of the same commit (01:57:31 UTC), not the tag. The random number was drawn from the first round of the beacon ten minutes after the tag (02:07:36 UTC) | GitHub's public list of events does not show the tag | Nothing about the draw: its round was fixed by the rule before it existed |
+| 1 | The agents that wrote the rows are new ones of the same two model families as those that screened the entries. They had not seen the source texts | The same agents would have recognised which cards were mixed | Makes the decoys stricter |
+| 1 | The card author wrote "what is gained" and "how it happens" as separate texts, without knowing which would be put together. A program joined them | The author would otherwise have known the decoys | As above |
+| 1 | Both raters read the measuring program [generality.ts](../experiments/generality.ts), whose comments say that ten decoys exist and what they are. The plan was to tell them only that some cards may not make sense | We had not forbidden it in the instructions | They were stricter than planned with cards whose two halves do not match. It cannot have raised the number of fitting entries. The count of accepted decoys (none) is weaker evidence |
+| 1 | Each rater saw all verdicts of the other one before judging, also the reasons for "no" | They got the whole verdict files | Their own verdicts were already stored and did not change |
+| 1 | "Different model families" means Claude Opus 5.6 (rater A, the same model that wrote the forms, in a session without that history) and Claude Sonnet 5.6 (rater B) | The plan did not name them | Both come from one company, so they can share blind spots. Rater A may share more of them with the author |
+| 1 | The program that lists the glitches ([frame.ts](../experiments/frame.ts)) gave the pages of *Link's Awakening* the name of its remake and counted its DX version as a game of its own | A wrong entry in a table of web addresses, found by the audit of the sources after the results | The frame has one game fewer than stated (59 instead of 60). Our notes name none of the three, so no entry was wrongly kept or removed, and the two drawn entries keep to the limit of two per game |
+| 1 | The program did not test "within 20%, if the source gives a number", and in closed places it measured the distance, not "getting there" | Forgotten when the program was written; found by the audit of the claims after the results | Nothing for the six glitches that fit: their cards give no number |
+| 2 | The plan says that every control removes the effect in its own demonstration. In fact each demonstration had to end in a range that the author of the block had set, and some ranges leave more than the tenth of the gain that the experiment allows | Two different measures for the same word; found when the result was computed again by a reviewer | Nothing in the verdict. It shows that <!-- val first.cause.cause is not enough even for the scripted hands -->22<!-- /val --> of the <!-- val first.cause.failed.cause does not matter enough -->32<!-- /val --> blocks that fail because of their cause could have been seen to fail before the run |
+| 2 | For <!-- val first.cause.control changes two sliders -->3<!-- /val --> of the <!-- val first.cause.passed.n -->87<!-- /val --> tested blocks the control sets two sliders of one rule, not one | The two belong together, such as the share of the speed that is kept and the amount that is added | Nothing in the verdict |
+| 3 | The sheets for the second labels also leave out the sources, links and the demonstration of each block | To keep to "from their rules and texts" and to make them shorter | The labeller knows a little less |
+| 3 | Additions to the analysis, listed in the next section | A reviewer tested the program on invented data and found gaps | The planned decision is unchanged |
+
+### Additions to the analysis of experiment 3
+
+Written on 2026-12-25, after the run of experiment 3 had ended and **before anybody had opened its results**. A reviewer wrote a second program for the rules above and compared it with ours on ten sets of invented data. All planned numbers and all ten verdicts agreed. The reviewer also found places where the text allows two readings or where the program did not report something. We settle them here:
+
+- **"Counted at the limit".** *S* is the highest speed held for a full second. A run that touches the safety limit for a shorter time keeps its *S*. A pair counts as touching the limit if any of its ten seeds did. We report this number, separately for pairs with the same cause, and also the number of pairs whose median is at the limit.
+- **All six tests are also done without the pairs that touch the limit.** The plan names only the gap without them. One same-cause pair at the limit can overturn the verdict. If the two answers differ, we say so. The preregistered verdict is the one *with* these pairs.
+- Single blocks and blocks at other strengths that touch the limit are counted and named.
+- The gap of the 40 pairs of the sensitivity check is also given for the usual setting, with the number of same-cause pairs among them.
+- The program now also checks that no run is missing among the controls and the sensitivity runs.
+- If the gap is below zero on all three scales, the report says so next to the verdict.
+
+After these changes the program gives the same planned numbers as the frozen one on invented data, digit by digit.
+
+### The repetition of experiments 2 to 4
+
+Written on 2026-12-25 after the results of experiments 1, 2 and 4 were known and before experiment 3 had ended. The parts "Faults in the simulation" and "Postponed" were added later that day. No result of the repetition has been looked at. **The repetition is postponed**, see the end of this section.
+
+**Why.** An audit found a wrong number in one of our main examples: the speed limit of the back hop is 285 units per second when you run, not 209. The plan says for this case: the bug is fixed and listed, the whole experiment is repeated, and both results are reported. To avoid correcting only the errors that we happen to see, nine agents compared all <!-- val source check.blocks -->367<!-- /val --> blocks with the badge "source code" with their sources. They reported <!-- val source check.findings -->378<!-- /val --> differences, most of them small ([all of them](../results/validation/source-check/)). Nine other agents checked every report against the source and corrected the rows. All these agents were told not to open any result of an experiment.
+
+**What stays the same.** The programs of the experiments, all limits and rules of judgement, the random number from the beacon, the budgets, and the causes, controls and rivals that the authors of the blocks had named. No cause was changed. What a control or rival sets was touched only where its rule had changed; the cases are listed below.
+
+**Controls and rivals that had to follow a corrected rule.** A control or rival replaces a whole slider. Where that slider is a formula and the formula was corrected, the replacement still carried the old one and would have changed two things at once. A script compared all of them with the frozen version. Every case was then settled in the same way: the replacement is the corrected formula with the one difference that it had before.
+
+| Blocks | What changed |
+|---|---|
+| Controls: `push-out-source`, `void-clip-hl2-2009`, `load-elevator-hl2-2013` | The same setting of the same rule, which now has another number, because a rule was split in two |
+| Controls: `short-charge`, `backwards-takeoff-smb1`, `tm-bug-slide` | The corrected formula or list, with the same one difference as before |
+| Rivals of <!-- val source check.blocks whose rivals set something else -->17<!-- /val --> blocks | As above, except `aimed-ejection` (see the corrections below). The list is in [changed-rows.json](../results/validation/changed-rows.json) |
+
+Not changed, although somebody pointed it out:
+
+- `slide-hop-momentum`: the corrected code pushes a slide back to full speed in every step. Removing the named cause (the missing friction) now changes nothing in the demo. The prediction stays as it is and will probably fail. Its control no longer changes its own demonstration at all.
+- `scramble-momentum`, `pogo-tf2`, `liberty-launcher-tf2`, `wall-boost-mirrors-edge`: the reviewers found that the control does not fit the named cause well, or removes more than one thing. `jurf-tf2`: its control acts at only one of the two moments at which the game looks for ground. All five were like this in the first run. A better control now, after the first results, would be a second try.
+
+**The second review of the rivals.** Four agents judged the rivals of the <!-- val source check.second rival review.looked at again -->134<!-- /val --> source-code blocks whose rules changed and that name a cause and rivals. They had the instructions of the first review, wrote no rows, ran nothing and were told not to open any result. They changed <!-- val source check.second rival review.verdicts changed -->19<!-- /val --> verdicts and <!-- val source check.second rival review.third rivals changed -->21<!-- /val --> third rivals ([list](../results/validation/second-rival-review.json)). Some of the new verdicts do not come from a corrected rule: the reviewers thought that the first review had been wrong. We use the new verdicts as they are. After them `mkds-grass-proof` and `overbounce-up-quake-3` have no strong rival left and cannot be judged; `hard-landing-slide-quake-3` has one now.
+
+**Faults in the simulation.** Fresh reviewers then looked at the whole game and found faults in the simulation itself ([review](reviews/2026-12-25-audit-of-the-game.md), [list](../docs/forms-changelog.md)). The most serious: with saved-up time one explosion pushed you once per saved step. The first step of the repetition, which only asks which tricks are fast enough, was already running, at about 40%. We stopped it, looked at none of its results, will not use them, and repaired the faults. How much the repairs matter for single tricks: of the <!-- val simulation repairs.demonstrations -->715<!-- /val --> demonstrations <!-- val simulation repairs.changed -->12<!-- /val --> gave another number, <!-- val simulation repairs.by over one percent -->5<!-- /val --> of them by more than 1%. Two of these needed a correction of their own, because they had relied on a fault:
+
+- `kick-glitch-mirrors-edge`: the moment in which you count as walking is one step, but lasted two by a rounding error. The demonstration now presses the jump key in that step and not one later. The rule is unchanged.
+- `windbomb`: its fuse was not slowed by slow motion, although the game does slow it. In the game you set the bomb off with a button and need no fuse. The row now does this for you, 0.15 seconds after the throw as before.
+
+A third reviewer then checked the repaired simulation and found 12 more faults, four of them serious ([list](../docs/forms-changelog.md)). No demonstration changes its number. But the experiments also run tricks at strengths other than 1 and in random stacks, and there some of the faults could matter: at a strength above 1, slow motion made time run backwards. These faults were repaired as well, before the first run of experiment 3 had ended.
+
+Two more reviewers then checked these repairs and found <!-- val simulation repairs.third round.faults -->18<!-- /val --> further faults, some of them brought in by the repairs ([list](../docs/forms-changelog.md)). Again no demonstration changes its number at strength 1. Two matter for the experiments at other strengths: stored numbers that a rule sets lost their meaning, and blocks with a jump of their own could hardly jump just below strength 1. The first run of experiment 3 had ended by then. We had not evaluated it and had looked at none of its results, and we evaluate it only after the repaired version has been published. So neither its result nor that of the repetition could influence these repairs.
+
+Two others checked the third round in the same way and found <!-- val simulation repairs.fourth round.faults -->20<!-- /val --> more ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. One matters for a repetition: a wall that gives back more speed than it takes could make the program hang at strengths of 1.5 and 2.
+
+A fifth round, again by two reviewers, found <!-- val simulation repairs.fifth round.faults -->22<!-- /val --> faults that we repaired ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Two matter for a repetition: at strengths of 1.5 and 2 a held thing could make the program hang, and kicks with a limit of their own went past it.
+
+Two more rounds followed. The sixth repaired <!-- val simulation repairs.sixth round.faults -->13<!-- /val --> faults and the seventh <!-- val simulation repairs.seventh round.faults -->15<!-- /val -->, many of them brought in by the round before ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Most concern worlds that run faster than normal, stored numbers at other strengths, and copies of tricks that players save. With that we stopped looking, so faults of this kind may be left. The result of experiment 3 had still not been looked at when the last repair was made.
+
+**When the result of experiment 3 was opened.** On 2026-12-28 the repaired version was published as `forms-corrected-2` (18:34 UTC by our clock). Only then was the first run of experiment 3 evaluated, with the program described above. That nobody looked earlier rests on our word: the finished files had been on our computer since 2026-12-25, 09:16 UTC. What GitHub's public record shows is the order of publication: the repaired version was pushed at 18:34:18 UTC, the raw files and the result of experiment 3 at 18:51:06 UTC. Afterwards we added a few descriptions to that program: each pair compared with the better one of its two tricks, medians, gaps written as factors, and what a last audit asked for, such as the means without tricks that explode at double strength. They are marked as exploratory where we report them and do not enter the verdict. All planned numbers stayed the same.
+
+**Corrections to single rows after the same review.** None of them follows from a result of an experiment.
+
+- `snark-climb-half-life`: you could climb without throwing a snark. Each jump in the air now needs a snark thrown at most 0.3 seconds before.
+- `aimed-ejection`: a second speed limit of its own had no effect and is gone. Its first rival changed that limit, so the rival now halves the push of the wall instead. Experiment 2 does not use this block, because it is an idea of ours without source code.
+- `pause-boost-hl2` is now marked as a trick that types in its own result, as the plan had said. It therefore leaves the tricks that experiment 4 may draw from.
+- `mantle-glide-deadlock`: the badge is now "model" instead of "documented". Experiment 4 counts the badges of the tricks it may draw, nothing else depends on it.
+- `caber-jump-tf2`: a refill by an event that nothing raises is gone. Nothing else changes.
+
+**What else changes.** The rows, the faults in the simulation listed above, and two calculations that now use our own exact functions instead of the browser's: the start of demonstrations with a facing direction, and the size of random slider changes. Blocks that become fast enough for experiment 3 only now get their blind second label in the same way as the others.
+
+**How it is reported.** Both runs side by side, with the verdict of each. The first run is the answer to the preregistered question about the frozen version. The repetition is the answer for the tricks as they are in the game now. If the verdicts differ, the result depends on details of the rows, and we say that instead of choosing one. We know the results of the first run, so the repetition cannot count as an independent confirmation.
+
+**Postponed.** On 2026-12-25 the project owner postponed the repetition. Until then only its first step had been started, once, and stopped at about 40%; its partial results were never looked at. The first run of experiment 3 had ended, but nobody had looked at its result either. So this decision does not follow from a result of experiment 3 or of the repetition. The results of experiments 1, 2 and 4 were known.
+
+The rule above says that the whole experiment is repeated after such a fault. That is not done yet, and we say so wherever we report experiments 2 to 4: their results are those of the frozen version, with the wrong numbers and the faults of the simulation that were found later. What the corrected tricks would give is unknown.
+
 ## Limits
 
 - AI agents wrote the forms, the rows, the bot, the raters' instructions and this document. Raters from one company can share blind spots.

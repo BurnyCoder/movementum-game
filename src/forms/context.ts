@@ -9,7 +9,7 @@ export interface Num { (c: Ctx): number; fixed?: true }
 export type Dir = (c: Ctx) => Vec;
 export type Test = (c: Ctx) => boolean;
 
-export interface KickPart { axis: Dir; keep: Num; add: Num; floor: Num; ceiling: Num }
+export interface KickPart { axis: Dir; keep: Num; add: Num; floor: Num; ceiling: Num; /** Sets a speed anew in every step, to a value that does not depend on how fast you are. */ sets: boolean }
 export interface Rule {
   /** Position in the body's rule list, and an opaque key for the ledger. Names of tricks never get here. */
   index: number; key: string;
@@ -17,6 +17,12 @@ export interface Rule {
   /** Piece this rule belongs to, or -1. */
   piece: number;
   on: string[]; tick: boolean; atOnce: boolean;
+  /** Stands in for an ordinary rule that stores the same number, and tells it to give way as soon as it has stored one itself. */
+  relieves: boolean;
+  /** A push out of a wall with a wished speed. It is your own motion, so it waits while your time stands still. */
+  waits: boolean;
+  /** Does it hold, save or spend time? Its time spans then run on the clock of the world. */
+  aboutTime: boolean;
   slots: Set<Slot>;
   test: Test;
   k: Num;
@@ -80,7 +86,11 @@ export interface Program {
   wind: Vec;
 }
 export interface Ctx {
-  P: Program; w: World; b: Body; dt: number;
+  P: Program; w: World; b: Body;
+  /** Seconds that one use of a rule stands for right now, and how long the whole step of this body is. */
+  dt: number; step: number;
+  /** This body's own clock. Loose things live on the one that slow motion slows; yours is behind by the time you have saved up. */
+  now: number;
   /** Raises an event on the current body. Set by the schedule. */
   raise: (name: string) => void;
 }

@@ -1,0 +1,320 @@
+{
+ "family": "more-tricks",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "rocket-jump-quakeworld-tf",
+   "verdict": "confirmed",
+   "reason": "COMBAT.QC multiplies damage by 0.9 when a player is the attacker and by 0.75 for hitting yourself, both before the push of damage times 8.",
+   "action": "row corrected",
+   "change": "perPoint 0.75 * 8 u/s -> 0.9 * 0.75 * 8 u/s; why now says 5.4 u/s per point; expect [6.85, 7.65] -> [5.95, 6.75]",
+   "demoBefore": 7.24,
+   "demoAfter": 6.356
+  },
+  {
+   "nr": 2,
+   "block": "rocket-jump-quakeworld-tf",
+   "verdict": "confirmed",
+   "reason": "WEAPONS.QC launches the soldier's rocket at 900 u/s and forces a reload after four rockets.",
+   "action": "row corrected and note added",
+   "change": "speed 1000 -> 900 u/s, prestep to match; note: after four rockets a reload of 5 s, left out. Demo values are for all four corrections of this block together",
+   "demoBefore": 7.24,
+   "demoAfter": 6.356
+  },
+  {
+   "nr": 3,
+   "block": "rocket-jump-quakeworld-tf",
+   "verdict": "confirmed",
+   "reason": "With the 0.9 of the code the jump reaches 6.36 m against 6.55 m in Quake, so it is not higher.",
+   "action": "note or text corrected",
+   "change": "plain: 'the jump is higher' -> 'the jump is about as high'",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 4,
+   "block": "rocket-jump-quakeworld-tf",
+   "verdict": "confirmed",
+   "reason": "COMBAT.QC halves the damage for blast-proof armour before the push, while ordinary armour is subtracted only after it.",
+   "action": "note or text corrected",
+   "change": "why: 'Armour does not weaken the push' -> 'Ordinary armour does not weaken the push, blast-proof armour halves it'",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 5,
+   "block": "rocket-jump-fortress-forever",
+   "verdict": "confirmed",
+   "reason": "basegrenade_shared.cpp moves the blast 32 u along the normal of the surface before the radius damage, but keeps the hit point as the reported position from which the push is aimed.",
+   "action": "row corrected",
+   "change": "no lift -> lift 32 u, aimedFrom 'where it hit'; expect [7.5, 8.7] -> [8.6, 9.8]",
+   "demoBefore": 8.217,
+   "demoAfter": 9.299
+  },
+  {
+   "nr": 6,
+   "block": "rocket-jump-fortress-forever",
+   "verdict": "confirmed",
+   "reason": "The rocket code passes the constant RPG_DAMAGERADIUS of 100; the value from the weapon script is commented out in that call.",
+   "action": "row corrected",
+   "change": "reach 102 u -> 100 u in both places. Demo values are for all four corrections of this block together",
+   "demoBefore": 8.217,
+   "demoAfter": 9.299
+  },
+  {
+   "nr": 7,
+   "block": "rocket-jump-fortress-forever",
+   "verdict": "confirmed",
+   "reason": "The push aims at the body target: view height above the middle (28 u standing, 12 u ducked) times a random 0.5 to 1.1.",
+   "action": "row corrected and note added",
+   "change": "no aimOffset -> 22.4 u standing, 9.6 u ducked (the mean); note says the game varies it from 14 to 31 u. Demo values are for all four corrections together",
+   "demoBefore": 8.217,
+   "demoAfter": 9.299
+  },
+  {
+   "nr": 8,
+   "block": "rocket-jump-fortress-forever",
+   "verdict": "confirmed",
+   "reason": "ff_weapon_rpg.cpp starts the rocket 23 u above the middle of the body (5 u ducked) and 8 u to the right.",
+   "action": "row corrected and note added",
+   "change": "from 0.889 -> if([crouched], 23 / 36, 59 / 72); note says where it starts and that the 8 u to the right are missing here; two source links added. Demo values are for all four corrections together",
+   "demoBefore": 8.217,
+   "demoAfter": 9.299
+  },
+  {
+   "nr": 9,
+   "block": "tm-engine-off",
+   "verdict": "confirmed",
+   "reason": "drag.rs applies coast_drag, the part that grows with speed, only when the pedal mode is not Cut; with a dead engine only coast_friction is left.",
+   "action": "row corrected",
+   "change": "shareAbove 0.3 removed, base 'friction' muted; why rewritten; drag.rs added as source; expect [14, 15.5] -> [37.2, 38.7]",
+   "demoBefore": 15.055,
+   "demoAfter": 37.96
+  },
+  {
+   "nr": 10,
+   "block": "tm-engine-off",
+   "verdict": "confirmed",
+   "reason": "In drag.rs the coasting loss runs in Cut mode whatever pedal is held, not only with the gas key.",
+   "action": "row corrected",
+   "change": "rule 2: condition key:forward removed, so the loss of 1 m/s per second always acts. Demo values are for the whole block",
+   "demoBefore": 15.055,
+   "demoAfter": 37.96
+  },
+  {
+   "nr": 11,
+   "block": "tm-engine-off",
+   "verdict": "confirmed",
+   "reason": "In Cut mode the pedals give no thrust in either direction, so S brakes a car rolling forwards but cannot drive it backwards.",
+   "action": "row corrected and note added",
+   "change": "brake muted unless the car rolls forwards; note: the gas key also brakes a car rolling backwards in the game, left out. Test: rolling back at 5 m/s with S held for 1 s gave -11.5 before and -4.0 now",
+   "demoBefore": 15.055,
+   "demoAfter": 37.96
+  },
+  {
+   "nr": 12,
+   "block": "wall-jump-warsow",
+   "verdict": "confirmed",
+   "reason": "pm_wjupspeed is 330 times 850/800, which is 350.625 u/s for the game's gravity of 850.",
+   "action": "row corrected and note added",
+   "change": "floor 330 -> 350.625 u/s; note says 350.6 for a gravity of 850",
+   "demoBefore": 20,
+   "demoAfter": 20
+  },
+  {
+   "nr": 13,
+   "block": "wall-jump-warsow",
+   "verdict": "confirmed",
+   "reason": "g_main.cpp sets the wait between wall jumps to 1300 ms by default, and gs_pmove.c clears it on a jump, on a dash and while you stand on the ground.",
+   "action": "row corrected and note added",
+   "change": "cooldown 1 -> 1.3 with reset on jump and land; the 'guess' sentence is replaced by the read values; g_main.cpp added as source",
+   "demoBefore": 20,
+   "demoAfter": 20
+  },
+  {
+   "nr": 14,
+   "block": "wall-jump-warsow",
+   "verdict": "confirmed",
+   "reason": "gs_pmove.c needs a new key press after each wall jump and refuses one within 18 u of walkable floor unless jump is held or you are faster than the dash speed of 450 and rising.",
+   "action": "row corrected and note added",
+   "change": "two conditions added to rule 0 (press newer than the last wall jump; height, Space or fast and rising); note explains both",
+   "demoBefore": 20,
+   "demoAfter": 20
+  },
+  {
+   "nr": 15,
+   "block": "mkwii-wheelie",
+   "verdict": "confirmed",
+   "reason": "KartMove.cc sets the wait of 20 frames in startWheelie and counts it down during the wheelie, so nothing is left to wait after a full one.",
+   "action": "row corrected",
+   "change": "[since:end:bike wheelie] > 20 / 60 -> [since:start:bike wheelie] >= 20 / 60; note says 'from one start to the next'",
+   "demoBefore": 32.131,
+   "demoAfter": 32.131
+  },
+  {
+   "nr": 16,
+   "block": "mkwii-wheelie",
+   "verdict": "confirmed",
+   "reason": "calcWheelieInput never checks the speed at the start; calcWheelie cancels a wheelie of at least 15 frames below 30 percent of the base speed.",
+   "action": "row corrected",
+   "change": "speed condition at the start removed; a last rule ends the wheelie after 15 frames below 30%; note adapted",
+   "demoBefore": 32.131,
+   "demoAfter": 32.131
+  },
+  {
+   "nr": 17,
+   "block": "flight-quake-3",
+   "verdict": "confirmed",
+   "reason": "PM_Friction still adds ground friction 6 when you walk on the floor and puts the flight friction of 3 on top.",
+   "action": "row corrected and note added",
+   "change": "'friction': 0 removed from the mutes; note: along the floor you reach only about 285. Test along the floor: 320 u/s before, 289 now (code: 284; the two brakes act one after the other here)",
+   "demoBefore": 16.59,
+   "demoAfter": 16.59
+  },
+  {
+   "nr": 18,
+   "block": "flight-quake-3",
+   "verdict": "confirmed",
+   "reason": "PM_FlyMove adds straight up or down to the view direction without making them perpendicular, so the wished speed changes with the view angle when Space or C is held with W or S.",
+   "action": "row corrected",
+   "change": "limit and baseBelow multiplied by sqrt(1 + 2 * throttle * up * sin(pitch) / number of keys); why gives the example of 418 u/s, which the test reaches exactly",
+   "demoBefore": 16.59,
+   "demoAfter": 16.59
+  },
+  {
+   "nr": 19,
+   "block": "triple-jump-mario-64",
+   "verdict": "confirmed",
+   "reason": "The landing action lasts 4 frames; with the stick held Mario walks from the fifth on, and then set_jump_from_landing gives an ordinary jump.",
+   "action": "row corrected",
+   "change": "[since:land] < 5.5 t -> 4.5 t; why: 'within five ticks' -> 'within four ticks'; source file added. Test: a press 4 ticks after landing counts, 5 ticks does not",
+   "demoBefore": 6.301,
+   "demoAfter": 6.301
+  },
+  {
+   "nr": 20,
+   "block": "shell-ride-mario-64",
+   "verdict": "confirmed",
+   "reason": "mario_floor_is_slope has one threshold per kind of floor: 0.9962 very slippery, 0.9848 slippery, 0.9659 ordinary.",
+   "action": "row corrected",
+   "change": "[slope] < 0.9659 -> [slope] <= if([on:ice], 0.9962, if([on:slippery], 0.9848, 0.9659)); mario.c added as source",
+   "demoBefore": 28.449,
+   "demoAfter": 28.449
+  },
+  {
+   "nr": 21,
+   "block": "shell-ride-mario-64",
+   "verdict": "confirmed",
+   "reason": "apply_slope_accel adds the full slope acceleration to the forward speed; the direction of the nose decides only plus or minus.",
+   "action": "row corrected",
+   "change": "push along downhill -> push along the nose with the sign of [drive] * [along downhill]. Test at 45 degrees to the slope after 1 s: -1.75 before, -6.60 now, the same as straight up",
+   "demoBefore": 28.449,
+   "demoAfter": 28.449
+  },
+  {
+   "nr": 22,
+   "block": "crossbow-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "The bolt is pulled 12 u back from the wall and RadiusDamage lifts the blast 1 u more, while the push is still aimed from the bolt itself.",
+   "action": "row corrected",
+   "change": "lift 12 -> 13 u, aimOffset 10 -> 11 u",
+   "demoBefore": 5.449,
+   "demoAfter": 5.467
+  },
+  {
+   "nr": 23,
+   "block": "crossbow-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "player.cpp casts the damage to a whole number before the push is worked out from it.",
+   "action": "row corrected and note added",
+   "change": "damage 40 with falloff -> floor(max(0, 40 - 40 * [blast distance] / 128 u)); why says 'rounded down to whole points'; note adds that armour would weaken the push. Demo values are for all three corrections together",
+   "demoBefore": 5.449,
+   "demoAfter": 5.467
+  },
+  {
+   "nr": 24,
+   "block": "crossbow-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "crossbow.cpp starts the bolt 2 u below the eyes along the view's own up direction, which is sideways when you look straight down.",
+   "action": "row corrected",
+   "change": "from 0.861 / 0.778 -> (64 or 30 - 2 * cos(pitch)) / height, and the same in the fuse. Demo values are for all three corrections together",
+   "demoBefore": 5.449,
+   "demoAfter": 5.467
+  },
+  {
+   "nr": 25,
+   "block": "use-brake-half-life",
+   "verdict": "confirmed",
+   "reason": "pm_shared.c multiplies the velocity by 0.3 in the use check, before the jump is processed.",
+   "action": "row corrected",
+   "change": "slot jump -> ground",
+   "demoBefore": 0,
+   "demoAfter": 0
+  },
+  {
+   "nr": 26,
+   "block": "grenade-jump-quake",
+   "verdict": "confirmed",
+   "reason": "sv_phys.c stops a bouncing object on a floor once it bounces up slower than 60 u/s; the sliders of thrown things cannot say this.",
+   "action": "note or text corrected",
+   "change": "note added: the game stops the grenade below 60 u/s, here it slides on",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 27,
+   "block": "rocket-jump-quake",
+   "verdict": "confirmed",
+   "reason": "client.qc gives the jump 270 u/s, which is 1.14 m, and the demo reaches 6.55 m, 5.7 times as much.",
+   "action": "note or text corrected",
+   "change": "plain: 'four times as high as a jump' -> 'almost six times as high as a jump'",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 28,
+   "block": "rocket-jump-quake",
+   "verdict": "confirmed",
+   "reason": "CanDamage in combat.qc tries up to five lines, one to the origin and four shifted by 15 u.",
+   "action": "note or text corrected",
+   "change": "note: 'with one line' -> 'with up to five lines'",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 29,
+   "block": "crouch-jump-odyssey",
+   "verdict": "confirmed",
+   "reason": "PlayerStateSquat allows the long jump only while braking, and braking ends at mSquatBrakeEndSpeed = 3.5.",
+   "action": "row corrected and note added",
+   "change": "[flat speed] < 1 w/t -> <= 3.5 w/t; the 'guess' sentence is replaced by the read value; PlayerStateSquat.cpp added as source",
+   "demoBefore": 5.121,
+   "demoAfter": 5.121
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "cow-mangler-charged-tf2",
+   "change": "Not named by a finding of this family, but it copied the TF2 muzzle rule that the tf2 and quake-source findings correct. FireEnergyBall uses the offset 23.5 / -8 / -3 (8 ducked) along the view: from 0.79 / 0.855 -> the formula with cos(pitch) used in the other TF2 rows, and walls 'block it' added as there. The note called the reach, the speed and the self-damage rule assumed or taken from a calculator; all three are in published code (tf_projectile_energy_ball.cpp, tf_weapon_particle_cannon.cpp, tf_gamerules.cpp), so the note now says that only the 90 points come from the calculator, and that the game shoots 8 u further left. Two sources added. Badge left at 'documented'. Demo 3.937 before and after, control 0."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [],
+ "elsewhere": [
+  "data/tricks/boosts-concs.json: pipe-jump-quakeworld-tf and detpack-jump-quakeworld-tf use 6 u/s per point. COMBAT.QC also multiplies damage by 0.9 when a player is the attacker, so 5.4 u/s is likely right. I did not check who counts as the attacker for pipes and detpacks. The pipe row also says that armour does not weaken the push; blast-proof armour halves it.",
+  "data/tricks/boosts-concs.json: the Half-Life blast rows (grenades, satchels, tripmine, rocket launcher) do not round the damage down to whole points, although player.cpp does so before the push. The effect is under 10 u/s.",
+  "data/tricks/platform-3d.json: long-jump-odyssey has no lower speed limit. In the code the long jump needs more than 3.5 units per tick and forward motion while braking, so with a slow crouch it and crouch-jump-odyssey both fire.",
+  "data/tricks/platform-3d.json: base-mario-64 still has the single slope threshold 0.9659 and the push along downhill that I corrected in shell-ride-mario-64 (platform-3d finding 13). The form used there now is measure 'drive' without push and sign([drive] * [along downhill]) in baseBelow.",
+  "data/tricks/modern-first-person.json: turn-dash-warsow still has the hop 174 without the factor 850/800 (184.875) and still calls the dash speed of 450 a guess, although it is DEFAULT_DASHSPEED in the code.",
+  "docs/catalogue.md is generated from the rows and still shows the old sentences and source lists of the changed blocks (seen for rocket-jump-quakeworld-tf: 'So the jump is higher'). It needs to be generated again."
+ ],
+ "stillWrong": [
+  "rocket-jump-fortress-forever: the game picks the aim height of the push at random (14 to 31 u above the middle) and starts the rocket 8 u to the right; the row uses the mean and starts in the middle. Said in the note.",
+  "rocket-jump-quakeworld-tf: the reload after four rockets is left out. Said in the note.",
+  "grenade-jump-quake: the grenade slides on instead of stopping when it bounces up slower than 60 u/s. Said in the note.",
+  "tm-engine-off: the gas key does not brake a car that rolls backwards. Said in the note.",
+  "cow-mangler-charged-tf2: the 90 points of damage are in no published code that I read, only in a community calculator. Said in the note.",
+  "flight-quake-3: along the floor the row reaches 289 u/s, the code 284, because ground and flight friction act one after the other instead of being added. The note says about 285."
+ ],
+ "summary": "I checked all 29 findings against the fetched code. All 29 are confirmed, and all are corrected in data/tricks/more-tricks.json: 24 in the rows, 5 only in texts or notes. One more block, cow-mangler-charged-tf2, had a copied wrong rule and is corrected too, so 14 blocks changed.\n\nThree demos moved and have new ranges: rocket-jump-quakeworld-tf 7.240 to 6.356, rocket-jump-fortress-forever 8.217 to 9.299, tm-engine-off 15.055 to 37.960. crossbow-jump-half-life moved from 5.449 to 5.467 and stays in its old range. All other demos kept their value.\n\nAt the end all 44 demos and controls of the file passed with the corrected base.json, and the form check passed for the changed blocks. The base.json corrections moved none of my demos. No cause, control, rival, badge or hand was changed.\n\ndata/tricks/platform-3d.json had no corrections yet at my last run. The three Mario 64 demos (triple jump, slide kick, shell ride) stand on its base-mario-64, so they should be run once more after that file is finished.\n\nI also compared old and new rows in situations the demos do not cover: the landing window, diagonal shell slopes, a second wheelie, low wheelie speed, flight along the floor and with Space, repeated wall jumps, and rolling backwards with a dead engine. The new rows behave as the code says there."
+}

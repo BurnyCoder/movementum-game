@@ -1,0 +1,497 @@
+{
+ "family": "boosts-stuck",
+ "summary": "All 51 blocks with the badge \"source code\" in the four files were compared with the published code (boosts-concs 27, stuck-clipping 11, exploits 9, air-basics 4). None is missing. By verdict: 31 match, 4 are disclosed simplifications, 16 have a mismatch (18 findings). Nothing had to be left as \"could not check\".\n\nThree findings change a demonstrated value by more than 1 percent:\n1. rpg-jump-half-life: the rocket starts 16 u forward, 8 u right and 8 u down of the eyes, so it lands about 17.5 u away instead of 30 u. My hand estimate is about 15 percent more height; it was not simulated.\n2. grapple-quake-2-ctf: gravity takes 80 u/s off the upward speed after each pull, so the demo should show about 15.7 m/s, not 16.25.\n3. belt-speed-load-hl2: the published code saves and restores the ground too, so a load should not hand over the belt's speed. The source does not support this block. Confidence is \"likely\", because I read the code and did not test the game.\n\nThe other 15 findings are small or only matter in other situations: missing speed caps (hand grenade 1000 u/s, down trimp 850 u/s, Space Engineers ships 100 m/s), a Fortress Forever ground rule used in the Momentum block, the satchel's sliding friction (0.05, not 0.2), the held grenade for holds under 2.9 s, the rocket's gravity after ignition, 0.39 s instead of 0.4 s, the order, heights and rate of Source's unstuck table, the reach behind a wall in Super Mario 64, 17 instead of 18 units upward, and one sentence in the Icarian note.\n\nNot counted as mismatches, but worth knowing:\n- In Half-Life, armour cuts the damage to 20 percent and rounds it down before the push (dlls/player.cpp l.442-509). The explosive blocks do not say that they assume no armour.\n- In noclip-hl2 the two factors of 5 are now confirmed in the code, so \"from memory\" can go. The sprint key halves the factor there.\n- In ditman-resident-evil-4 the 1.4 stands only in a comment of the repair mod; the game's own code is not published.\n- In the conc blocks the reach of 280 u is taken to the body's middle. The game asks the engine for players in a sphere, and how that measures is engine code that is not public.\n\nI ran no demonstrations, so effects on shown values are calculated by hand.",
+ "blocks": [
+  {
+   "id": "grenade-jump-half-life",
+   "verdict": "mismatch",
+   "checked": "dlls/handgrenade.cpp l.113-190 (angle, 6.5 per degree, cap 1000, 16 u start, 3 s fuse), dlls/ggrenade.cpp l.386-417 (gravity 0.5, friction 0.8, 0.1 s think), dlls/combat.cpp (RadiusDamage, radius 2.5 x damage), dlls/player.cpp l.445-509, monster TakeDamage knockback (damage x 72/height x 5, cap 1000), skill values; older version read at commit de70fada. https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L136-L159 - only the speed cap is missing."
+  },
+  {
+   "id": "grenade-run-half-life",
+   "verdict": "mismatch",
+   "checked": "Same files as grenade-jump-half-life: https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L136-L159 and dlls/ggrenade.cpp l.386-417, dlls/combat.cpp. Inherited speed (vecThrow = forward x speed + player velocity) matches; the speed cap is missing."
+  },
+  {
+   "id": "grenade-held-half-life",
+   "verdict": "mismatch",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L131-L159 (time = start - now + 3, floor 0, throw speed), dlls/ggrenade.cpp l.316-335 and 386-417 (0.1 s think, velocity zero for time < 0.1). Correct for holds longer than 2.9 s, wrong for shorter ones."
+  },
+  {
+   "id": "contact-grenade-half-life",
+   "verdict": "matches",
+   "checked": "dlls/mp5.cpp l.198-248 (launch 800 u/s, start point, cooldown), dlls/ggrenade.cpp l.359-384 (ShootContact, gravity 0.5), dlls/combat.cpp. https://github.com/ValveSoftware/halflife/blob/master/dlls/mp5.cpp"
+  },
+  {
+   "id": "satchel-jump-half-life",
+   "verdict": "mismatch",
+   "checked": "dlls/satchel.cpp l.70-168 (gravity 0.5, SatchelSlide x0.95, gravity 1 after the first touch) and the throw code (274 u/s + player velocity), multiplay_gamerules/skill values for 150 and 120 damage; older button order in commit de70fada. https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp#L94-L121 - only the slide friction differs; the gravity change is disclosed."
+  },
+  {
+   "id": "satchel-stack-half-life",
+   "verdict": "mismatch",
+   "checked": "Same as satchel-jump-half-life: https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp#L94-L121; limit of 1000 u/s per blast read in the player knockback code. Only the slide friction differs."
+  },
+  {
+   "id": "tripmine-jump-half-life",
+   "verdict": "disclosed simplification",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/tripmine.cpp (placing, arming time, beam trigger, damage), dlls/combat.cpp. Numbers match, simplifications are stated in the note."
+  },
+  {
+   "id": "rpg-jump-half-life",
+   "verdict": "mismatch",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/rpg.cpp#L510-L528 (start offset, inherited speed) and l.122-300 (250 u/s, -30 deg, gravity 0.5, 0.4 s, MOVETYPE_FLY, 0.2/0.8+400 steering every 0.1 s, cap 2000), dlls/combat.cpp. 250, 30 deg, 0.4 s, 4000 u/s2 on average and 2000 match."
+  },
+  {
+   "id": "gauss-boost-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp (StartFire, Fire: velocity minus forward x damage x 5, charge times, single-player and multiplayer branches, vertical part kept out in multiplayer)."
+  },
+  {
+   "id": "gauss-jump-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp (Fire, reflection and wall blast damage), dlls/combat.cpp, dlls/player.cpp."
+  },
+  {
+   "id": "quickgauss-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/gauss.cpp (SecondaryAttack and StartFire charge handling)."
+  },
+  {
+   "id": "bullsquid-throw-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/bullsquid.cpp (HandleAnimEvent, bite, tail whip and throw velocities)."
+  },
+  {
+   "id": "alien-grunt-punch-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/agrunt.cpp (HandleAnimEvent, left and right punch velocities)."
+  },
+  {
+   "id": "object-boost-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/func_break.cpp (CPushable::Move, Use, MaxSpeed); older version at commit de70fada. What is left out is disclosed."
+  },
+  {
+   "id": "push-zone-toggle-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp (CTriggerPush), pm_shared/pm_shared.c and dlls/client.cpp (base velocity handling)."
+  },
+  {
+   "id": "push-zone-toggle-half-life-2",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player_command.cpp#L93-L123 (1 + 0.5 x frame time) and src/game/server/triggers.cpp l.2252-2343."
+  },
+  {
+   "id": "updraft-half-life",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/dlls/triggers.cpp (CTriggerPush Touch) and pm_shared/pm_shared.c (base velocity added each frame, gravity)."
+  },
+  {
+   "id": "conc-jump-fortress-forever",
+   "verdict": "matches",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_grenade_concussion.cpp#L256-L400 (8.4-0.015d, 12.6-0.0225d, 16 u, 2.74, 4.10, x0.95, 550), ff_grenade_base.cpp l.72-90 (0.8, 0.3, 0.7), game/server/ff/ff_player.cpp l.73, 215, 5508-5589 (18.5 deg, 660 u/s), hull centre at the origin (ff_gamerules.cpp l.90)."
+  },
+  {
+   "id": "conc-throw-fortress-forever",
+   "verdict": "matches",
+   "checked": "Same files and lines as conc-jump-fortress-forever, plus the 3.81 s and 0.5 s timers in ff_player.cpp. https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/server/ff/ff_player.cpp#L5508-L5589"
+  },
+  {
+   "id": "conc-held-fortress-forever",
+   "verdict": "matches",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_grenade_concussion.cpp#L339-L365 (2.74 flat, 4.10 up)."
+  },
+  {
+   "id": "conc-held-ground-fortress-forever",
+   "verdict": "matches",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_grenade_concussion.cpp#L350-L356 (2.74 x 0.95 = 2.603; 90 x 4.10 = 369 u/s; below 550 u/s)."
+  },
+  {
+   "id": "conc-late-throw-fortress-forever",
+   "verdict": "matches",
+   "checked": "ff_grenade_concussion.cpp l.339-400 and ff_player.cpp l.5508-5589 (timers and throw). https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/server/ff/ff_player.cpp#L5508-L5589"
+  },
+  {
+   "id": "double-conc-fortress-forever",
+   "verdict": "matches",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_grenade_concussion.cpp#L256-L400 (the second blast replaces the velocity as well)."
+  },
+  {
+   "id": "conc-throw-momentum",
+   "verdict": "mismatch",
+   "checked": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_concgrenade.cpp#L229-L283, mom_concgrenade.h l.10 and 47-50 (3.81, 0.8, 0.3, 0.6, 280), weapon/weapon_mom_concgrenade.cpp l.17-19 (0.8 s, 660, 18.5), mom_system_gamemode.h l.230 (0.01 s) and .cpp l.248-256 (max velocity 2000). Everything matches except the on-ground branch."
+  },
+  {
+   "id": "hop-cap-fortress-forever",
+   "verdict": "matches",
+   "checked": "ff_shareddefs.h l.204-208 (1.5, 2.0, 2.125, 0.65, 0.4) and https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp#L284-L305 and l.401-416; 400 u/s gives 600/800/850."
+  },
+  {
+   "id": "trimp-fortress-forever",
+   "verdict": "disclosed simplification",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp#L311-L369 and l.460-472 (550 u/s, -0.15, 1.4, max 5000). Values match; the 60 u ground trace is stated as left out."
+  },
+  {
+   "id": "down-trimp-fortress-forever",
+   "verdict": "mismatch",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp#L371-L416 (0.15, 50 u/s, x1.2 flat, /1.2 up match; the hard cap after it is missing)."
+  },
+  {
+   "id": "stuck-launch-hl2-2013",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L3458-L3546, l.71-75 and 656-681 (13 ticks = 0.195 s), l.3295 (0.05), l.4644-4675; game/server/player.cpp l.1591-1641 (x5, 1000, 250 up); gamerules.cpp l.323-495; movevars_shared.cpp l.93/99 (3500). Damage and fuse are disclosed choices."
+  },
+  {
+   "id": "stuck-launch-hl2-2004",
+   "verdict": "mismatch",
+   "checked": "Episode One SDK, https://github.com/alliedmodders/hl2sdk/blob/episode1/game_shared/gamemovement.cpp#L56-L57, l.195-212 and l.2829-2836 (state is forgotten at once). Logic matches, the interval is 26 whole ticks = 0.39 s."
+  },
+  {
+   "id": "brute-launch-hl1",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c#L1634-L1756 and l.2985-2998; dlls/gauss.cpp for the push."
+  },
+  {
+   "id": "push-out-bullet",
+   "verdict": "matches",
+   "checked": "https://github.com/bulletphysics/bullet3/blob/master/src/BulletDynamics/ConstraintSolver/btContactSolverInfo.h (erp2 0.2, split impulse on, threshold -0.04, 1/60 s) and btSequentialImpulseConstraintSolver.cpp l.949-975; 0.04 x 0.2 x 60 = 0.48 m/s."
+  },
+  {
+   "id": "push-out-box2d",
+   "verdict": "disclosed simplification",
+   "checked": "https://github.com/erincatto/box2d/blob/main/src/types.c (contactSpeed 3 m/s, l.24), contact_solver.c l.343-357, solver.c l.1182 and 1211 (bias, then relax without bias)."
+  },
+  {
+   "id": "push-out-source",
+   "verdict": "mismatch",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L3295-L3400 (table) and l.3520-3546 (one entry per 0.05 s); Half-Life pm_shared/pm_shared.c l.1657-1690 and 3163-3300. The 0.125 u and 2 u steps match; order, 2-5 u up steps and rate do not."
+  },
+  {
+   "id": "push-out-sm64",
+   "verdict": "mismatch",
+   "checked": "https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c#L42-L141 (offset test and push) and src/game/mario_step.c l.267-268 (30/24, 60/50) and 401-402 (150/50, 30/50)."
+  },
+  {
+   "id": "embedded-jump-openmw",
+   "verdict": "disclosed simplification",
+   "checked": "https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwphysics/movementsolver.cpp#L379-L585 (stuck handling, ignoring traces that start inside, 10 frames)."
+  },
+  {
+   "id": "load-elevator-hl2-2013",
+   "verdict": "mismatch",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp#L4567-L4603 and l.5367-5373 (called for a ducked player after loading). 18 u down per load and staying there match; the upward search tests only +0 to +17."
+  },
+  {
+   "id": "load-elevator-hl2-2004",
+   "verdict": "matches",
+   "checked": "Episode One SDK https://github.com/alliedmodders/hl2sdk/blob/episode1/dlls/player.cpp#L3937-L3955 (searches up only and stays there); Half-Life dlls/player.cpp l.1756 and 3184 (call commented out)."
+  },
+  {
+   "id": "noclip-hl2",
+   "verdict": "matches",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L2255-L2338 and movevars_shared.cpp l.45-46 (both factors are 5, so the note's 'from memory' is now confirmed; equilibrium 1504 u/s = 37.6 m/s). The sprint key halves the factor (l.2265-2268); the block does not mention it."
+  },
+  {
+   "id": "stacked-buffs-morrowind",
+   "verdict": "matches",
+   "checked": "OpenMW commit da1d0d19: mwclass/npc.cpp l.860 ff. and 1364-1388, mwmechanics/alchemy.cpp, spellcasting.cpp l.316-321, activespells.cpp l.484 ff., defaultgmsts.cpp l.1632-1788. https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwmechanics/alchemy.cpp"
+  },
+  {
+   "id": "potion-loop-morrowind",
+   "verdict": "matches",
+   "checked": "Same commit, mwmechanics/alchemy.cpp (getAlchemyFactor, updateEffects) and defaultgmsts.cpp; loop factor 1.0667 recalculated. https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwmechanics/alchemy.cpp"
+  },
+  {
+   "id": "icarian-flight-morrowind",
+   "verdict": "mismatch",
+   "checked": "https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwclass/npc.cpp#L903-L940, defaultgmsts.cpp l.1738-1744, mwmechanics/character.cpp l.2255-2266 (0.707). Rules are right (7491.2 u/s), one sentence of the note is not."
+  },
+  {
+   "id": "load-brake-morrowind",
+   "verdict": "matches",
+   "checked": "Same commit, https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwmechanics/creaturestats.cpp#L535-L588 (vertical velocity is not saved)."
+  },
+  {
+   "id": "belt-speed-load-hl2",
+   "verdict": "mismatch",
+   "checked": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player_command.cpp#L93-L123, src/game/server/baseentity.cpp l.2103-2142 and 3694-3706, the CBasePlayer Restore body in player.cpp, src/game/shared/gamemovement.cpp l.3685-3706 and 3908-3920. The factor 1 + dt/2 matches; the claim that a load drops the belt does not."
+  },
+  {
+   "id": "slowfall-tap-morrowind",
+   "verdict": "matches",
+   "checked": "Same OpenMW commit, mwphysics/physicssystem.cpp l.672-674 (0.005), movementsolver.cpp l.434-443, mtphysics.cpp l.278-283. https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwphysics/physicssystem.cpp#L672-L674"
+  },
+  {
+   "id": "frame-rate-jump-quake-3",
+   "verdict": "matches",
+   "checked": "https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c#L2014-L2015 (velocity snapped to whole numbers) and code/win32/win_shared.c l.68-86; jump heights 54.594 / 48.53 / 36.48 / 45.56 u recalculated."
+  },
+  {
+   "id": "landing-lock-quake-2",
+   "verdict": "matches",
+   "checked": "https://github.com/id-Software/Quake-2/blob/master/qcommon/pmove.c#L714-L726, l.778-783 and 1303-1317 (18 and 25 steps of 8 ms, no jump while the timer runs)."
+  },
+  {
+   "id": "ditman-resident-evil-4",
+   "verdict": "matches",
+   "checked": "https://github.com/nipkownix/re4_tweaks/blob/master/dllmain/Gameplay.cpp#L57-L70 and the hook at l.466. The 1.4 and the skipped reset stand in the comment of that repair, which itself only writes 1.0; the game's own code is not published. The 0.4 s is disclosed as a choice."
+  },
+  {
+   "id": "elytra-minecraft",
+   "verdict": "matches",
+   "checked": "https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js#L582-L616 (0.08, 0.75, 0.1, 0.04, 3.2, 0.1, 0.99/0.98); level glide recalculated as 30.2 m/s. The gist https://gist.github.com/samsartor/a7ec457aca23a7f3f120 is a 15w41b snapshot with 3.5 instead of 3.2; the block uses the released value."
+  },
+  {
+   "id": "elytra-rocket-minecraft",
+   "verdict": "matches",
+   "checked": "https://github.com/PrismarineJS/prismarine-physics/blob/master/index.js#L891-L900 (velocity x 0.5 + look x 0.85); level speed recalculated as 33.45 m/s."
+  },
+  {
+   "id": "gravity-drive-space-engineers",
+   "verdict": "mismatch",
+   "checked": "https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/SpaceEngineers.Game/Entities/Blocks/MyGravityGeneratorBase.cs#L155-L194 (force on the block's grid only), MyGravityProviderSystem.cs l.113-115 (fade), Sources/SpaceEngineers/Content/Data/CubeBlocks.sbc l.15942 (9.81) and 23397 (50000), Sources/Sandbox.Game/Game/Entities/Cube/MyGridPhysics.cs l.67-80 and 267-278, Content/Data/Environment.sbc l.9-10. All numbers match; the ship speed limit is missing."
+  },
+  {
+   "id": "grapple-quake-2-ctf",
+   "verdict": "mismatch",
+   "checked": "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.c#L1315-L1390, g_ctf.h l.103-104 (650 and 650), g_phys.c l.322-325, g_local.h l.76 (0.1), p_client.c l.1536 and 1601-1604 (called after every player move). The pull is measured from the eyes in the source, from the body's middle here."
+  }
+ ],
+ "findings": [
+  {
+   "block": "rpg-jump-half-life",
+   "where": "things.slow rocket.from (and prestep)",
+   "ours": "The rocket starts at the eyes (64 u above the floor) with no offset",
+   "source": "The start point is the gun position + 16 u forward + 8 u right + 8 u down (in view axes). Looking straight down that is 48 u above the floor, 8 u back and 8 u right. With 250 u/s at 30 degrees above the view (125 u/s flat, 216.5 u/s down) and gravity 400 the rocket lands after 0.189 s about 15.6 u ahead and 8 u right = 17.5 u away; ours falls 64 u in 0.242 s and lands 30.2 u ahead. A nearer hit gives a steeper push: my estimate is about 22.9 m instead of about 19.9 m height (+15 percent).",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/rpg.cpp#L522",
+   "quote": "gpGlobals->v_forward * 16 + gpGlobals->v_right * 8 + gpGlobals->v_up * -8",
+   "kind": "missing condition",
+   "fix": "Start the rocket 16 u forward, 8 u right and 8 u down in view axes. With the sliders available: note that prestep multiplies the initial velocity, so \"prestep\": \"16 u / 250 u/s\" gives 16 u along the launch direction (30 degrees off the view), not exactly along the view. If the 8 u right and down cannot be expressed, say so in the note. Then measure the expected height again.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "rpg-jump-half-life",
+   "where": "things.slow rocket.gravity and engine",
+   "ours": "Gravity 400 u/s2 for the whole flight; the engine pushes along the current flight direction",
+   "source": "After 0.4 s IgniteThink sets MOVETYPE_FLY, so gravity stops. FollowThink then sets every 0.1 s velocity = velocity x 0.2 + target x (speed x 0.8 + 400), where target is the rocket's facing or the laser spot. Not mentioned in the note (which only discloses the even acceleration).",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/rpg.cpp#L200",
+   "quote": "pev->movetype = MOVETYPE_FLY;",
+   "kind": "missing condition",
+   "fix": "Set gravity to 0 once the engine runs (after 0.4 s), or add to the note: \"In the game the rocket no longer falls once its engine runs; left out here.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "grapple-quake-2-ctf",
+   "where": "rules[2].parts",
+   "ours": "Speed is set to exactly 650 u/s toward the anchor in every step",
+   "source": "CTFGrapplePull copies 650 x direction into the velocity and then calls SV_AddGravity, which subtracts gravity x sv_gravity x FRAMETIME = 1 x 800 x 0.1 = 80 u/s from the vertical speed, each time. For the demonstrated 20 degrees upward: flat 610.8, up 222.3 - 80 = 142.3, together 627 u/s = 15.68 m/s instead of 16.25 (-3.5 percent, below the expected 16 to 16.4). Straight up it is 570 u/s.",
+   "url": "https://github.com/id-Software/Quake-2/blob/master/ctf/g_ctf.c#L1385-L1388",
+   "quote": "SV_AddGravity(self->owner);",
+   "kind": "missing condition",
+   "fix": "rules[2].parts: [{\"axis\":\"motion\",\"keep\":0},{\"axis\":\"anchor\",\"add\":\"650 u/s\"},{\"axis\":\"up\",\"add\":\"-80 u/s\"}]; demo.expect about [15.4, 15.9]; why: \"your speed is set to 650 toward it, minus 80 downward for gravity, in every step\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 3
+  },
+  {
+   "block": "belt-speed-load-hl2",
+   "where": "rules[0], why and note",
+   "ours": "After a load nobody claims the belt's speed, so it is handed over to you; several loads add up. Badge: source code.",
+   "source": "The save holds the base velocity (baseentity.cpp l.2107) but also the ground entity (l.2103) and the flags (l.2142), and Restore puts the player back on the ground entity's list (l.3699-3703). So in the first move after a load CheckMovingGround finds the player on the ground of a conveyor, sets the base velocity again and sets FL_BASEVELOCITY; the hand-over branch (l.115-120) is skipped. By this code a player who stays on the belt gets about 0 u/s, not 11.5 to 17 m/s. The comment about lifts is in gamemovement.cpp l.3912-3917 and is about seemingly high upward speed, not about a gain.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player_command.cpp#L99-L120",
+   "quote": "// Restablish ground entity",
+   "kind": "source does not support it",
+   "fix": "Change the badge from \"source code\" to the one for own models or guesses and rewrite why and note: the published code saves the ground too, so the hand-over after a load only happens if the ground is lost during the load; not shown by the code. Otherwise apply the rule only when the ground is lost (not standing after the load).",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 4
+  },
+  {
+   "block": "conc-throw-momentum",
+   "where": "rules[1].parts and things.momentum conc.rules[1].parts",
+   "ours": "On the ground below 550 u/s: flat x2.603 and +369 u/s up (the Fortress Forever branch)",
+   "source": "Momentum has one branch for a held conc or a distance below 16 u: flat x2.74, up x4.10. There is no ground case and no added upward speed. Standing still with a held conc gives 0 u/s instead of 369 u/s.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_concgrenade.cpp#L251-L264",
+   "quote": "vecVelocity.x * flLateralPower, vecVelocity.y * flLateralPower, vecVelocity.z * flVerticalPower",
+   "kind": "wrong logic",
+   "fix": "rules[1].parts: [{\"axis\":\"travel\",\"keep\":2.74},{\"axis\":\"up\",\"keep\":4.1}]; things.momentum conc.rules[1].parts: [{\"axis\":\"travel\",\"keep\":\"if([blast distance] < 16 u, 2.74, 1)\"},{\"axis\":\"up\",\"keep\":\"if([blast distance] < 16 u, 4.1, if([blast distance] > 280 u, 1, 1.5))\"}]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "down-trimp-fortress-forever",
+   "where": "rules[1].parts[1]",
+   "ours": "Flat speed x1.2 without any ceiling",
+   "source": "After the x1.2 the hard cap still applies, because only an upward trimp sets bTrimped: above 2.125 x 400 = 850 u/s the flat speed is cut to 850 u/s. So a start above 850 / 1.2 = 708 u/s gains less than 1.2.",
+   "url": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/ff_gamemovement.cpp#L401-L416",
+   "quote": "if (sv_speedcaps.GetBool() && speed > cap_hard)",
+   "kind": "missing condition",
+   "fix": "rules[1].parts[1]: {\"axis\":\"travel\",\"keep\":1.2,\"ceiling\":\"850 u/s\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "grenade-jump-half-life",
+   "where": "things.cooked grenade.speed",
+   "ours": "max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s, without an upper limit",
+   "source": "The throw speed is capped at 1000 u/s. Ours passes 1000 when looking up more than about 60.6 degrees and reaches about 1164 u/s at 89 degrees.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L143-L146",
+   "quote": "if ( flVel > 1000 )",
+   "kind": "missing condition",
+   "fix": "\"speed\": \"min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 7
+  },
+  {
+   "block": "grenade-run-half-life",
+   "where": "things.running grenade.speed",
+   "ours": "Same formula without an upper limit",
+   "source": "The throw speed is capped at 1000 u/s before the player's velocity is added.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L143-L152",
+   "quote": "if ( flVel > 1000 )",
+   "kind": "missing condition",
+   "fix": "\"speed\": \"min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "grenade-held-half-life",
+   "where": "things.held grenade.speed and prestep",
+   "ours": "Speed 1 u/s for every hold time, inherits the full player speed when held 2.9 s or less, prestep 16 u / 1 u/s (16 s, multiplied by the whole start speed)",
+   "source": "Only when less than 0.1 s is left does the grenade stay in place. Released earlier it is thrown with the normal speed (650 u/s at level view) plus the player's velocity. For such holds ours drops it almost without a throw, and the prestep of 16 s also multiplies the inherited speed.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/handgrenade.cpp#L143-L159",
+   "quote": "Vector vecThrow = gpGlobals->v_forward * flVel + m_pPlayer->pev->velocity;",
+   "kind": "missing condition",
+   "fix": "\"speed\": \"if([since:press:fire] > 2.9, 1 u/s, min(1000 u/s, max(0, 100 + ([view pitch] - abs([view pitch]) / 9) / 1 deg) * 6.5 u/s))\" and \"prestep\": \"if([since:press:fire] > 2.9, 16 u / 1 u/s, 0)\"; or state in the note that the block only holds for 2.9 s or longer",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "satchel-jump-half-life",
+   "where": "things.satchel.friction",
+   "ours": "0.2 of the speed lost per touch",
+   "source": "SatchelSlide multiplies the velocity by 0.95 per touch near the floor, so 0.05 is lost. The 0.8 used for the hand grenade does not apply to the satchel's sliding.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp#L109-L113",
+   "quote": "pev->velocity = pev->velocity * 0.95;",
+   "kind": "wrong number",
+   "fix": "\"friction\": 0.05",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 10
+  },
+  {
+   "block": "satchel-stack-half-life",
+   "where": "things.stacked satchel.friction",
+   "ours": "0.2 of the speed lost per touch",
+   "source": "SatchelSlide multiplies the velocity by 0.95 per touch near the floor, so 0.05 is lost.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/satchel.cpp#L109-L113",
+   "quote": "pev->velocity = pev->velocity * 0.95;",
+   "kind": "wrong number",
+   "fix": "\"friction\": 0.05",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 11
+  },
+  {
+   "block": "stuck-launch-hl2-2004",
+   "where": "rules[1].every",
+   "ours": "0.4",
+   "source": "The interval is cast to whole ticks: (int)(0.4 / 0.015) = 26 ticks = 0.39 s.",
+   "url": "https://github.com/alliedmodders/hl2sdk/blob/episode1/game_shared/gamemovement.cpp#L56-L57",
+   "quote": "( (int)( CHECK_STUCK_INTERVAL / TICK_INTERVAL ) )",
+   "kind": "wrong number",
+   "fix": "\"every\": 0.39 (the note may keep: 0.4 s, in practice 26 ticks = 0.39 s)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "push-out-source",
+   "where": "rules[1] and rules[2] (search order and heights)",
+   "ours": "First 2 u sideways, then up in steps of 1, 2, 3, 4, 5, 6 u",
+   "source": "The table's upward moves are only 0, 1 and 6 u (zi), and they come before the 2 u sideways moves. A player who needs 2 to 5 u lands at 6 u, not at the first free height.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L3367-L3401",
+   "quote": "zi[2] = 6.0f;",
+   "kind": "wrong logic",
+   "fix": "Replace rules[2] by two rules placed before the sideways rule: {search:[\"up\"], step:\"1 u\", furthest:\"1 u\"} and {search:[\"up\"], step:\"6 u\", furthest:\"6 u\"}; then the 2 u sideways rule. Move the demo control to the new index of the sideways rule.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "push-out-source",
+   "where": "rules[0..2].every",
+   "ours": "All places are tried every 0.05 s",
+   "source": "The Source server tries one table entry per 0.05 s (GetRandomStuckOffsets gives one offset, then the function returns). The 2 u sideways entries stand after the first 20, so they are reached only after about 1 s. Trying all 54 in one step exists in Half-Life for single player and clients (pm_shared.c l.1660-1683). Not disclosed.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp#L3528-L3546",
+   "quote": "GetRandomStuckOffsets( player, offset );",
+   "kind": "wrong unit or rate",
+   "fix": "Add to the note: \"The Source game tries one place every 0.05 s, so a push of 2 units takes about a second; here all places are tried at once, as Half-Life does in single player.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "push-out-sm64",
+   "where": "rules[0].if",
+   "ours": "Pushes only while the body overlaps the wall by less than 50 units ([depth] < 50 w)",
+   "source": "The code compares the distance of the centre from the wall plane with the reach: it pushes from 50 units in front to 50 units behind the plane. Our body is 40 units from centre to side, so an overlap of 50 is a centre only 10 units behind the wall; the game still pushes out up to 50 units behind, which is an overlap of 90. The game also leaves the centre 50 units from the wall, ours 40.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/engine/surface_collision.c#L47-L51",
+   "quote": "if (offset < -radius || offset > radius) {",
+   "kind": "wrong number",
+   "fix": "rules[0].if: [\"stuck\", \"[depth] < 90 w\"]; note: \"The reach is 50 units to both sides of the wall, measured from the middle of the body\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "load-elevator-hl2-2013",
+   "where": "rules[0].furthest, why and note",
+   "ours": "Searches 1 to 18 u up, then 18 u down; \"less deep than 18 units\" is freed upward",
+   "source": "The loop runs 18 times and tests before each step, so only +0 to +17 u are tested. The place at +18 is never tested, and the player is put back. A player 17 to 18 units deep therefore goes down, not up. The way down is 18 u, as in the block.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/player.cpp#L4574-L4602",
+   "quote": "for ( i = 0; i < 18; i++ )",
+   "kind": "wrong number",
+   "fix": "Split rules[0]: first search up with \"furthest\": \"17 u\", then down with \"furthest\": \"18 u\" and \"onFail\": \"stay there\"; in why and note: up to 17 units above, up to 18 below",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "icarian-flight-morrowind",
+   "where": "note",
+   "ours": "7,491 units per second at a skill of 1,000, half of it upwards and half forwards",
+   "source": "Both directions get 0.707 of it: 0.707 x 7491.2 = 5296 u/s up and 5296 u/s forward. The rules and the demo use 0.707 correctly; the 1.3 km also follow from 0.707.",
+   "url": "https://github.com/OpenMW/openmw/blob/da1d0d19baa3ce2e7167d2c7c90c67e245f64238/apps/openmw/mwmechanics/character.cpp#L2265",
+   "quote": "osg::Vec3f(lat.x(), lat.y(), 1.0f) * jumpHeight * 0.707f",
+   "kind": "wrong number",
+   "fix": "note: \"... 7,491 units per second (107 m/s) at a skill of 1,000, 71 percent of it upwards and 71 percent forwards; in its own gravity that is 1.3 km.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "gravity-drive-space-engineers",
+   "where": "rules[0].limit",
+   "ours": "No speed limit, not mentioned in the note",
+   "source": "The physics body of every ship gets a maximum linear speed taken from the environment settings, 100 m/s for large and small ships. At 15.7 m/s2 the shown ship reaches it after 6.4 s; the demo ends at 3 s (47 m/s).",
+   "url": "https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/Sandbox.Game/Game/Entities/Cube/MyGridPhysics.cs#L73-L81",
+   "quote": "RigidBody.MaxLinearVelocity = LargeShipMaxLinearVelocity();",
+   "kind": "missing condition",
+   "fix": "Add \"limit\": 100 to rules[0] (100 m/s), or add to the note: \"The game stops every ship at 100 m/s; left out here.\" Value: Sources/SpaceEngineers/Content/Data/Environment.sbc lines 9-10.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 18
+  }
+ ]
+}

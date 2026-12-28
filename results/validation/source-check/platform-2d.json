@@ -1,0 +1,663 @@
+{
+ "family": "platform-2d",
+ "summary": "All 40 blocks with the badge \"source code\" in platform-2d.json were compared with the published code; none is missing. The other 16 blocks of the file have another badge and were not part of this check.\n\nResult: 11 match, 1 is an openly named simplification (neutral-jump-celeste), 1 could not be checked (jump-buffer: the five frames are not in the published file), and 27 have at least one mismatch. Most mismatches are missing conditions that the demonstrations do not reach. The main numbers (top speeds, jump speeds, gravity, dash and launch speeds) are right almost everywhere.\n\nFive blocks have an error that changes the demonstrated value by more than 1%:\n- lying-flight-soldat: the game takes 1% of the speed per tick, so flat flight settles at 5 pixels per tick and not 11. After one second it is 10.9 m/s, not 14.4. This is the most serious one.\n- arm-pumping: letting go of the key also moves you one pixel, so a tap gives two; the note about 30 pose changes per second is wrong.\n- wolf-slope-jump: only 45 degree slopes give the strong jump; the demo uses 20 degrees.\n- red-lines-line-rider: 0.1 is the push for one touching point in one test, not for the whole rider in a frame, and it depends on the drawing order.\n- backflip-soldat: the same 1% loss per tick is missing, and the flip also takes about two thirds of the sideways speed.\n\nClear errors that only show in other situations: shinespark straight up (14 pixels per frame almost at once) and its wait of 30 frames; the hook in Teeworlds has no time limit on a ceiling; the drop dash needs 20 frames, not 22; the Speed Booster jump adds 3, not 3.5; Super Metroid's acceleration is 0.75 in the air and as a ball.\n\nPoints the notes call unchecked and that are now confirmed: SMB1 fall limit value 4 and no slowing in the air without a key; Sonic 2 jump cut at 4 and the order of leak and tap in the spindash; Super Metroid stopping the rise on release; hook length 380. The Super Metroid ground values called guessed are in the code.\n\nLimits of this check: I ran none of the project's demonstrations and tested none of the proposed fixes, so each fix must be run before use. The Soldat and Line Rider figures come from my own small calculations with the published numbers, not from the games. The Soldat animation files were not read. Where a quote is empty I give the place but no line. Line numbers for the SMB1 listing count lines of the downloaded text. The Celeste platform memory of 10 ticks is also outside the published file. I saw file names in build/ once while listing folders, but opened nothing in results/, reports/ or other build folders. No project file was changed.\n\nSide remark, not checked further: some how texts name other keys than src/game/input.ts, for example Shift for the dash (there KeyE) and E for the use key (there KeyF).",
+ "blocks": [
+  {
+   "id": "base-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.30-60 (constants), 2610-2625 (ceiling), 2875-2960 (run, duck friction, gravity, held jump). All numbers equal; two conditions differ. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"
+  },
+  {
+   "id": "dash",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.74-88 (240, 160, 0.75, 0.15 s, 0.2 s), 3450-3475 (start), 3545-3590 (direction, dash slide), 3620-3636 (end). Start numbers equal; the end speed is a fixed 160, not a share. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3545-L3636"
+  },
+  {
+   "id": "super-celeste",
+   "verdict": "matches",
+   "checked": "Player.cs l.1692-1730 SuperJump: 260 sideways, 105 up, plus lift speed. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1692-L1730"
+  },
+  {
+   "id": "hyper-celeste",
+   "verdict": "matches",
+   "checked": "Player.cs l.1692-1730: ducking multiplies by 1.25 sideways (325) and 0.5 up (52.5). https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1692-L1730"
+  },
+  {
+   "id": "ultra-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.44, 2540-2552 (landing part, equal, one use because the aim is flattened), 3576-3585 (second place that gives x1.2, on the ground). https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2540-L2552"
+  },
+  {
+   "id": "wallbounce-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.56, 84, 1785-1810 (170 and 160), 2975-2998 (condition), 3370, 3460. Numbers equal, the time window differs. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2975-L2998"
+  },
+  {
+   "id": "corner-boost-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.54-56, 795-815 (giving the speed back), 2425-2436 (storing it), 1733 (3 pixels), climb jump. 0.06 s, 105 and 40 are equal; reach and one cancel condition differ. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L795-L815"
+  },
+  {
+   "id": "lift-boost-celeste",
+   "verdict": "matches",
+   "checked": "Player.cs l.1672 and 2091-2110: caps 250 sideways and 130 up, added to the jump. The 10-tick memory of the platform speed is in another file and was not read. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2091-L2110"
+  },
+  {
+   "id": "throw-recoil-celeste",
+   "verdict": "matches",
+   "checked": "Player.cs constants and Throw: recoil 80 against the facing, minimum hold time 0.35 s. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs"
+  },
+  {
+   "id": "hop-push-celeste",
+   "verdict": "matches",
+   "checked": "Player.cs l.1655-1690 Jump: +40 in the direction of the key, no limit in that place. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1655-L1690"
+  },
+  {
+   "id": "neutral-jump-celeste",
+   "verdict": "disclosed simplification",
+   "checked": "Player.cs l.1737-1780 WallJump: 130 and 105, forced direction for 0.16 s only if a direction is held. Numbers equal, the rest is named in the note. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1737-L1780"
+  },
+  {
+   "id": "demodash-celeste",
+   "verdict": "mismatch",
+   "checked": "Player.cs l.3374, 3450-3475 (stop, ducking read at the start), 3545-3560 (direction read later, old speed given back). 0.05 s and the order are equal. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3450-L3560"
+  },
+  {
+   "id": "base-sonic-2",
+   "verdict": "mismatch",
+   "checked": "s2.asm l.36683-36946 (ground), 37290-37320 (air), 37477-37510 (jump), 37548 on (jump cut 4.0, confirmed), 37841-37910 (slope), 43143-43240 (floor snap). https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L36683-L36946"
+  },
+  {
+   "id": "roll-sonic-2",
+   "verdict": "mismatch",
+   "checked": "s2.asm l.37141-37200 (rolling friction, stop), 37241-37288 (braking), 37429-37440 (start condition), 37874-37905 (slope push 0.3125 / 0.078125, equal). https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37141-L37200"
+  },
+  {
+   "id": "slope-jump-sonic",
+   "verdict": "matches",
+   "checked": "s2.asm l.37477-37510: 6.5 along the surface normal, added to the speed. https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37477-L37510"
+  },
+  {
+   "id": "air-limit-sonic",
+   "verdict": "matches",
+   "checked": "s2.asm l.37290-37320: top speed is set at once while a direction key is held in the air. https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37290-L37320"
+  },
+  {
+   "id": "spindash-sonic-2",
+   "verdict": "mismatch",
+   "checked": "s2.asm l.37687-37838. +2, cap 8, leak 1/32, release 8 + 0.5 per full unit all equal. The two points the note calls unchecked are confirmed: the leak comes before the tap, and there is no leak on the release frame. https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37720-L37822"
+  },
+  {
+   "id": "drop-dash-sonic-mania",
+   "verdict": "mismatch",
+   "checked": "Player.c l.4455-4528 (release: 8 + v/4, cap 12, equal), 6115-6215 (charge counter). https://github.com/RSDKModding/Sonic-Mania-Decompilation/blob/master/SonicMania/Objects/Global/Player.c#L6115-L6215"
+  },
+  {
+   "id": "base-super-metroid",
+   "verdict": "mismatch",
+   "checked": "Bank 90: $9F55 speed table, $9B1F / $9B44, $8FF0, $901E, $9097; bank 91: $A3D4, $A573, $A689, $EC50. Ground numbers, jump 4.875, gravity 0.109375 and fall 5 are equal; stopping the rise on release is confirmed. https://patrickjohnston.org/bank/90#f9F55"
+  },
+  {
+   "id": "speed-booster-super-metroid",
+   "verdict": "mismatch",
+   "checked": "Bank 90: extra run speed 0.0625 per frame up to 7 (equal, 9.75 total), $98BC-$9937 jump. https://patrickjohnston.org/bank/90"
+  },
+  {
+   "id": "shinespark",
+   "verdict": "mismatch",
+   "checked": "Bank 90: $852C, $CFFA, $D0AB-$D1FF, $D132; bank 91: $AD6C, $DE53, $F7BB, $FACA. Start 8, +0.109375, cap 15, 180-frame store and 85-frame charge equal for sideways flight. https://patrickjohnston.org/bank/90#fCFFA"
+  },
+  {
+   "id": "short-charge",
+   "verdict": "mismatch",
+   "checked": "Bank 91: $B20A, $B5F3, $B5FE, $B609 (25, 25, 20, 15 frames, so checks on frames 25, 50, 70, 85: equal); bank 90: $852C. https://patrickjohnston.org/bank/90#f852C"
+  },
+  {
+   "id": "mockball",
+   "verdict": "mismatch",
+   "checked": "Bank 90: $9F55 row 4 (morph ball on ground: 0.C000, 3.4000); bank 91: $A521, $A566, $A573. Cap 3.25 plus extra and the wipe on crouching are equal. https://patrickjohnston.org/bank/90#f9F55"
+  },
+  {
+   "id": "arm-pumping",
+   "verdict": "mismatch",
+   "checked": "Bank 91: $A1F8 transition table, $EADE (1 pixel per pose change); wiki page Arm Pumping. https://patrickjohnston.org/bank/91#fEADE"
+  },
+  {
+   "id": "moonfall",
+   "verdict": "matches",
+   "checked": "Bank 90: $90E2, the fall limit is tested only by equality with 5. https://patrickjohnston.org/bank/90#f90E2"
+  },
+  {
+   "id": "base-smb1",
+   "verdict": "mismatch",
+   "checked": "smb.asm listing l.5903-6060 (states, tables), 6147-6190 (X_Physics), 6227-6270 (ImposeFriction), 7586-7600 (fall). Speeds, thresholds, jumps and gravities equal. The two points the note calls unchecked are confirmed: the fall limit value is 4, and there is no slowing in the air without a key. https://gist.github.com/1wErt3r/4048722"
+  },
+  {
+   "id": "backwards-takeoff-smb1",
+   "verdict": "mismatch",
+   "checked": "smb.asm listing l.5903-5950, 6147-6190. Doubling is equal (0.0742 per frame). https://gist.github.com/1wErt3r/4048722"
+  },
+  {
+   "id": "wall-ejection-smb1",
+   "verdict": "mismatch",
+   "checked": "smb.asm listing l.12318 on (ImpedePlayerMove) and the side checks before it. 1 pixel per frame, speed set to 0 and left side tested first are equal. https://gist.github.com/1wErt3r/4048722"
+  },
+  {
+   "id": "p-meter-smb3",
+   "verdict": "mismatch",
+   "checked": "prg008.asm l.981-1062 (meter), 1141-1175 (acceleration), 2320-2500 (ground control). 3.5 top speed, 8 and 24 frames per step equal. https://github.com/captainsouthbird/smb3/blob/master/PRG/prg008.asm#L981-L1062"
+  },
+  {
+   "id": "left-right-zelda-2",
+   "verdict": "matches",
+   "checked": "prg0.asm l.3062-3140, prg7.asm l.2820: both keys read past the table, +1.5 pixels, limit tested only by equality, 8-bit wrap; largest 7 pixels per frame. https://github.com/FiendsOfTheElements/z2disassembly/blob/main/src/prg0.asm#L3062-L3140"
+  },
+  {
+   "id": "zip-mega-man-2",
+   "verdict": "matches",
+   "checked": "bank0E_game_engine.asm l.921-955, 1324-1455: 16 pixels per frame inside a wall while standing and facing left, walking is 1.375. https://github.com/plasticsmoke/megaman2-disassembly-ca65/blob/main/src/bank0E_game_engine.asm#L1333-L1455"
+  },
+  {
+   "id": "red-lines-line-rider",
+   "verdict": "mismatch",
+   "checked": "AccLine.js (whole file), SolidLine.js (whole file), LineEngine.js l.180-228, constants.js, states/index.js, rider-data/index.json, ordered-object-array/index.js, ClassicGrid.js. 0.1 per line and push is equal, and exactly coincident lines push once as the note says. https://github.com/conundrumer/lr-core/blob/master/src/line-rider-engine/lines/AccLine.js"
+  },
+  {
+   "id": "hook-teeworlds",
+   "verdict": "mismatch",
+   "checked": "gamecore.cpp l.420-460, 540-570; tuning.h l.19-24, 58, 66; Teeworlds 0.6 gamecore.cpp l.295-297. Pull 3, limit 15, length 380 (confirmed), 50 ticks and the speed test equal. https://github.com/ddnet/ddnet/blob/master/src/game/gamecore.cpp#L420-L460"
+  },
+  {
+   "id": "hammer-fly-teeworlds",
+   "verdict": "matches",
+   "checked": "character.cpp l.525-578, 669-686: 10 along the direction plus 1 up gives 11 up for a friend straight below, 320 ms between hits, gravity 0.5. https://github.com/ddnet/ddnet/blob/master/src/game/server/entities/character.cpp#L525-L578"
+  },
+  {
+   "id": "backflip-soldat",
+   "verdict": "mismatch",
+   "checked": "Control.pas l.348-360, 1625-1656, 1817-1912; Constants.pas l.42-50; Anims.pas l.87-105, 188-192, 275-278, 381-383; Parts.pas l.118-136; Sprites.pas l.2445-2460. 7 frames x 0.30 / 0.25 and 6 frames x 0.45 are equal. https://github.com/opensoldat/opensoldat/blob/develop/shared/mechanics/Control.pas#L1625-L1656"
+  },
+  {
+   "id": "lying-flight-soldat",
+   "verdict": "mismatch",
+   "checked": "Control.pas l.348-378, 862-882, 2189; Constants.pas l.50; Parts.pas l.118-136; Anims.pas l.381-383; Sprites.pas l.1454-1464. Thrust 0.1 / 2 = 0.05 along the facing and the hard limit 11 are equal, the damping is missing. https://github.com/opensoldat/opensoldat/blob/develop/shared/mechanics/Control.pas#L362-L377"
+  },
+  {
+   "id": "wolf-run-left",
+   "verdict": "mismatch",
+   "checked": "wolfForm.c l.199-220 (start at 2), 532-565 (3/128 per frame, limit 3, missing minus). Demonstrated numbers equal; one condition is not named. https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c#L532-L565"
+  },
+  {
+   "id": "wolf-slope-jump",
+   "verdict": "mismatch",
+   "checked": "wolfForm.c l.240-292 (jump), 1643-1672 (slope angles); include/game.h l.440-465 (flag names). Speed plus 3.5 uphill and 0.5 downhill are equal; which slopes count differs. https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c#L240-L292"
+  },
+  {
+   "id": "coyote-time",
+   "verdict": "matches",
+   "checked": "Player.cs l.48, 717, 2261-2264: 0.1 s. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L48"
+  },
+  {
+   "id": "jump-buffer",
+   "verdict": "could not check",
+   "checked": "Player.cs only uses and clears the remembered press (l.1662, 1697); its length of five frames is set in a file that is not in this source. The jump speed of 105 and the behaviour fit. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L1655-L1690"
+  }
+ ],
+ "findings": [
+  {
+   "block": "lying-flight-soldat",
+   "where": "rules (missing rule), why, plain",
+   "ours": "0.05 pixels per tick are added up to 11 pixels per tick, with nothing against them. Text: the jets only know the limit for everything, 11 pixels per tick.",
+   "source": "After every move the speed of a player is multiplied by 0.99. With +0.05 per tick the speed settles at 0.05 / 0.01 = 5 pixels per tick (24 m/s in our scale), never 11. After 1 second: 10.9 m/s in the source against 14.4 in ours. Jets upward settle at (0.10 - 0.06) x 0.99 / 0.01 = 3.96.",
+   "url": "https://github.com/opensoldat/opensoldat/blob/develop/shared/mechanics/Control.pas#L362-L377 ; damping: shared/Parts.pas l.118-136 and shared/Anims.pas l.381-383",
+   "quote": "SpriteParts.EDamping := 0.99;",
+   "kind": "missing condition",
+   "fix": "Add the rule {\"form\":\"pull\",\"tag\":\"air damping\",\"slot\":\"after move\",\"if\":[\"!standing\"],\"measure\":\"speed\",\"limit\":0,\"shareAbove\":\"0.01 / t\"}. Change why to: running has a low limit; lying jets push you on until the air holds them, at 5 pixels per tick. Expected demo speed becomes about 10.7 to 10.9.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "arm-pumping",
+   "where": "rules[0].when, rules[0].cooldown, note",
+   "ours": "One pixel for each press of an aim key, at most every 1.5 ticks; the note says the game changes pose at most 30 times per second.",
+   "source": "The push happens on every pose change, and letting go of the aim key is a pose change too (transition table $A1F8, first entry for no aim key). One tap gives 2 pixels. The pose is looked up every frame, so 30 taps per second give 60 pixel pushes. With 2.75 pixels per frame: 165 + 60 = 225 pixels per second against 195 in ours.",
+   "url": "https://patrickjohnston.org/bank/91#fEADE",
+   "quote": "Move Samus right by 1.0",
+   "kind": "wrong logic",
+   "fix": "\"when\": [\"press:use\",\"release:use\",\"press:alt\",\"release:alt\"], \"cooldown\": 0; note: Letting go of the key changes the pose as well, so each tap moves you two pixels. More than 30 taps per second are not possible.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 2
+  },
+  {
+   "block": "wolf-slope-jump",
+   "where": "rules[1].if and demo.room pitch 20",
+   "ours": "Any slope with abs(climb) > 0.1 gives the strong jump; the demo uses a 20 degree ramp.",
+   "source": "The flags must be exactly 'slope' with or without 'rising'. The flags for the two gentler slopes (0x1000 and 0x2000) must be off. The same file gives the angles: 0x600 is 45 degrees, 0x6D2 is 26.5, 0x760 is 14. So only 45 degree slopes count; on gentler ones the jump stays at 3.5. It also needs the running state of the wolf, not walking.",
+   "url": "https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c#L240-L292 ; angles l.1643-1672",
+   "quote": "VRAM_FLAG_UNK2000 | TOUCHING_SLIGHT_SLOPE)) ==",
+   "kind": "missing condition",
+   "fix": "\"if\": [\"abs([mem:last climb]) > 0.6\"], demo pitch 45, and in the note: Only slopes of 45 degrees count, the gentler ones give the usual jump.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 3
+  },
+  {
+   "block": "red-lines-line-rider",
+   "where": "rules[0].add, plain, note",
+   "ours": "You gain 100 x 0.1 pixels per frame, in every frame; a hundred lines speed you up a hundred times as fast.",
+   "source": "The 0.1 is given to one touching point, not to the rider. The rider has ten such points and the lines are tested up to six times per frame. With one line and the four lowest points touching in all six passes, the mean speed rises by 24 x 0.1 / 10 = 0.24 per frame. In my own hand restatement of the published equations (not the original program) one flat line gave about 0.17 to 0.19 per frame, and 100 lines about 2.8 per frame over ten frames, about 16 times as much, with the rider thrown off the sled. It also needs the right drawing order: lines are tested newest first, so the newest must be the lowest. The other way round, 100 lines push like one.",
+   "url": "https://github.com/conundrumer/lr-core/blob/master/src/line-rider-engine/lines/AccLine.js ; passes and order: src/line-engine/LineEngine.js l.180-228, src/ordered-object-array/index.js",
+   "quote": "prevPos.add(this.c.acc)",
+   "kind": "missing condition",
+   "fix": "Keep the rule, but say it in the note: This is one single point that is tested once per frame. The real rider has ten points and is tested six times per frame, so its gain differs. The lines must be drawn from the top down, the lowest last; otherwise a hundred push like one. In plain, replace 'a hundred times as fast' by 'far more'.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 4
+  },
+  {
+   "block": "backflip-soldat",
+   "where": "rules (missing rule for damping)",
+   "ours": "All pushes add up in full; only the gravity of the base acts.",
+   "source": "Speed is multiplied by 0.99 after every tick, with gravity 0.06. With the pushes of the block and a flip about 10 ticks after the jump, the best rise is 3.1 to 3.3 pixels per tick, that is 15.0 to 15.8 m/s in our scale, against 16.6 to 17.8 expected in the demo. The gravity of the general base differs as well.",
+   "url": "https://github.com/opensoldat/opensoldat/blob/develop/shared/Parts.pas#L118-L136",
+   "quote": "Vec2Scale(Velocity[I], Velocity[I], EDamping);",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"pull\",\"tag\":\"air damping\",\"slot\":\"after move\",\"if\":[\"!standing\"],\"measure\":\"speed\",\"limit\":0,\"shareAbove\":\"0.01 / t\"}, or say in the note: The air also takes 1 % of the speed per tick; left out.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "likely",
+   "nr": 5
+  },
+  {
+   "block": "backflip-soldat",
+   "where": "rules[1] (missing part), plain, why",
+   "ours": "The flip only adds height; the sideways speed stays, and pushes of the jump that are not used up go on.",
+   "source": "In each of the 6 push frames the sideways speed is multiplied by 0.8, and only 0.03 is added. After the flip about a third is left (2.0 becomes 0.67 pixels per tick). The up key must be held during the flip. A flip before the tenth frame replaces the jump picture, so the rest of the jump push is lost and does not overlap. The key needed is the one opposite to where you look.",
+   "url": "https://github.com/opensoldat/opensoldat/blob/develop/shared/mechanics/Control.pas#L1637-L1655",
+   "quote": "Velocity[SpriteC.Num].X * 0.8;",
+   "kind": "missing condition",
+   "fix": "rules[1]: add \"then\": [\"x:backflip\"]; new rule {\"form\":\"kick\",\"tag\":\"backflip\",\"when\":\"tick\",\"slot\":\"friction\",\"if\":[\"[since:x:backflip] < 6 t\"],\"axis\":\"travel\",\"keep\":0.8}. Text: the flip takes most of your sideways speed; flip right after the push of the jump has ended.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "shinespark",
+   "where": "rules[4] and rules[5], flight straight up",
+   "ours": "Straight up the flight starts at 8 and gains 0.109375 per tick up to 15, like sideways.",
+   "source": "Straight up the game sets an acceleration of 7 and adds 0.109375 to it in each frame, then adds that to the speed; the movement is capped at 14. So it is 7.1 pixels in the first frame and 14 from the second on. Over 70 frames about 973 pixels against about 829 in ours.",
+   "url": "https://patrickjohnston.org/bank/90#fCFFA",
+   "quote": "",
+   "kind": "wrong logic",
+   "fix": "rules[4].add: \"if([keys pressed] > 0, 8, 7.109) * 1 w/t\"; rules[5].limit: \"if([keys pressed] > 0, 15, 14) * 1 w/t\"; rules[5].baseBelow: \"if([keys pressed] > 0, 0.109375, 7) * 1 w/t/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 7
+  },
+  {
+   "block": "shinespark",
+   "where": "rules[3].lasts and rules[4].delay",
+   "ours": "The launch always waits 30 ticks.",
+   "source": "30 frames is only the longest wait. While waiting, a direction key starts the flight at once (transition table for pose C7h), from about the second frame on. Without a key it goes up after 30 frames.",
+   "url": "https://patrickjohnston.org/bank/91#fAD6C",
+   "quote": "0000, 0180, 00C9",
+   "kind": "missing condition",
+   "fix": "rules[3].lasts: \"if([keys pressed] > 0, 1 t, 29 t)\"; rules[4].delay: \"if([keys pressed] > 0, 2 t, 30 t)\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 8
+  },
+  {
+   "block": "shinespark",
+   "where": "rules[0].set",
+   "ours": "The charge falls to 0 when the run key is up for one tick, or in the air.",
+   "source": "The counter only stops growing when the run key is up at the end of an animation cycle. It is cleared when Samus stops, turns or hits a wall.",
+   "url": "https://patrickjohnston.org/bank/90#f852C",
+   "quote": "",
+   "kind": "wrong logic",
+   "fix": "\"set\": \"if([standing] * [keys pressed] * [key:sprint] > 0, [mem:boost run] + [dt], if([keys pressed] * ([along keys] > -0.1) > 0, [mem:boost run], 0))\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 9
+  },
+  {
+   "block": "short-charge",
+   "where": "rules[0].set, last value",
+   "ours": "A missed tap sets the charge back to 0.",
+   "source": "If the run key is up when a cycle ends, the counter stays where it is and a normal cycle of 25 frames follows before the next test. You lose time, not the charge.",
+   "url": "https://patrickjohnston.org/bank/90#f852C",
+   "quote": "",
+   "kind": "wrong logic",
+   "fix": "Replace the last 0 by \"if([standing] * [keys pressed] > 0, if([mem:boost run] > 83 t, 70 t, if([mem:boost run] > 68 t, 50 t, if([mem:boost run] > 48 t, 25 t, 0))), 0)\". This repeats the stage; the repeated stage lasts 25 frames in the game.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 10
+  },
+  {
+   "block": "base-super-metroid",
+   "where": "rules[7].baseBelow, note",
+   "ours": "0.1875 pixels per tick per tick on the ground and in the air; the note says it is guessed.",
+   "source": "The table has 0.1875 only for running. Jumping, spin jumping and falling have 0.C000h = 0.75. So the note can go: the ground values 0.1875 and 0.5 are in the code. Stopping the rise on release is confirmed too. Small extra points: the limit of a jump without a spin is 1.25, and without a key in the air the first part of the speed is 0 at once.",
+   "url": "https://patrickjohnston.org/bank/90#f9F55",
+   "quote": "0000,C000,0001,6000,0000,8000, ; 3: Spin jumping",
+   "kind": "wrong number",
+   "fix": "\"baseBelow\": \"if([standing], 0.1875, 0.75) * 1 w/t/t\"; drop the sentence 'How fast ... not checked again in the code' from the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "mockball",
+   "where": "rules[2].baseBelow",
+   "ours": "0.1875 w/t/t",
+   "source": "Row 4 of the speed table, morph ball on ground: acceleration 0.C000h = 0.75, limit 3.4000h = 3.25.",
+   "url": "https://patrickjohnston.org/bank/90#f9F55",
+   "quote": "0000,C000,0003,4000,0000,8000, ; 4: Morph ball - on ground",
+   "kind": "wrong number",
+   "fix": "\"0.75 w/t/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "speed-booster-super-metroid",
+   "where": "rules[3].add",
+   "ours": "Half of the whole number plus the fraction: at an extra speed of 7 the jump gains 3.5 (8.375 in all).",
+   "source": "The code halves the whole number with a shift, so it rounds down: 7 becomes 3. The jump gains 3.0 (7.875 in all). Height goes with the square: ours is about 13 % too high.",
+   "url": "https://patrickjohnston.org/bank/90#f9919",
+   "quote": "",
+   "kind": "wrong number",
+   "fix": "\"(floor(floor([mem:extra run] / 1 w/t) / 2) + [mem:extra run] / 1 w/t - floor([mem:extra run] / 1 w/t)) * 1 w/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 13
+  },
+  {
+   "block": "dash",
+   "where": "rules[3].parts[0]",
+   "ours": "At the end the sideways speed is multiplied by 160 / 240.",
+   "source": "The end sets the speed to 160 times the dash direction, whatever the speed is. A dash down and sideways that has touched the ground has the direction straight sideways, so it ends at 160. Ours gives 113, or 136 after the landing bonus.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3620-L3636",
+   "quote": "Speed = DashDir * EndDashSpeed;",
+   "kind": "wrong logic",
+   "fix": "{\"axis\":\"travel\",\"keep\":0,\"add\":\"if([mem:dash aim] > 0, 0.7071, 1) * if([flat speed] > 1 w/s, 160, 0) * 1 w/s\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "ultra-celeste",
+   "where": "rules[1].when",
+   "ours": "The factor 1.2 is given only on landing.",
+   "source": "A dash down and sideways that starts on the ground gets the same factor at once: 169.7 becomes 203.6, and the aim turns level.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3576-L3586",
+   "quote": "Speed.X *= DodgeSlideSpeedMult;",
+   "kind": "missing condition",
+   "fix": "Add {\"form\":\"kick\",\"tag\":\"ultra\",\"when\":\"start:celeste dash\",\"slot\":\"late force\",\"if\":[\"standing\",\"[mem:ultra waits] > 0\"],\"axis\":\"travel\",\"keep\":1.2,\"then\":[\"x:ultra\"]}, or name it in the note.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "wallbounce-celeste",
+   "where": "rules[0].if, how",
+   "ours": "Only while the dash itself lasts (0.166 s).",
+   "source": "The strong wall jump works while the dash attack timer runs, 0.3 seconds from the start of the dash, so also shortly after the dash has ended.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L84 ; condition l.2984-2996",
+   "quote": "private const float DashAttackTime = .3f;",
+   "kind": "missing condition",
+   "fix": "Replace \"action:celeste dash\" by \"[since:start:celeste dash] < 0.3\"; how: press Space before the dash ends or up to 0.13 seconds after it.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "corner-boost-celeste",
+   "where": "rules[0].if and rules[2].if",
+   "ours": "A climb jump works for any wall with a ledge in front of you; the stored speed stays if you move away from the wall.",
+   "source": "The wall must be within 3 pixels, and the memory is cleared as soon as you move away from the wall.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L56 ; l.798-812",
+   "quote": "private const int WallJumpCheckDist = 3;",
+   "kind": "missing condition",
+   "fix": "Name both in the note: The wall may be about seven pixels away here, three in the game. Moving away from the wall clears the stored speed in the game.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 17
+  },
+  {
+   "block": "demodash-celeste",
+   "where": "rules[1]",
+   "ours": "The stop sets the speed to 0 and it is gone.",
+   "source": "The game keeps the speed from before the dash and gives it back when the direction is read, if it was the same way and faster than the dash. The dash block says so itself.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3555-L3560",
+   "quote": "newSpeed.X = beforeDashSpeed.X;",
+   "kind": "missing condition",
+   "fix": "Before the stop: {\"form\":\"memory\",\"tag\":\"demodash\",\"when\":\"start:dash wind-up\",\"slot\":\"input\",\"name\":\"speed before dash\",\"set\":\"[along keys]\"}; after the start of the dash: {\"form\":\"kick\",\"tag\":\"demodash\",\"when\":\"start:celeste dash\",\"slot\":\"late force\",\"if\":[\"keys pressed\"],\"axis\":\"keys\",\"floor\":\"[mem:speed before dash]\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "base-celeste",
+   "where": "rules[7].when",
+   "ours": "Touching a ceiling always ends the held jump.",
+   "source": "In the first 0.05 seconds of a jump a ceiling does not end it.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2612-L2616",
+   "quote": "if (varJumpTimer < VarJumpTime - CeilingVarJumpGrace)",
+   "kind": "missing condition",
+   "fix": "rules[7].when: \"release:jump\"; new rule {\"form\":\"memory\",\"tag\":\"jump hold\",\"when\":\"ceiling\",\"if\":[\"[since:jump] > 0.05\"],\"name\":\"jump hold\",\"set\":0}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 19
+  },
+  {
+   "block": "base-celeste",
+   "where": "rules[8] and rules[9]",
+   "ours": "Ducked in the air: friction 500 and no steering.",
+   "source": "The duck friction only counts on the ground. In the air a ducked player is steered as usual with 650.",
+   "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L2878-L2895",
+   "quote": "if (Ducking && onGround)",
+   "kind": "missing condition",
+   "fix": "rules[8].baseAbove: \"if([action:crouch] * [standing], 500, if([standing], 1000, 650)) * 1 w/s2\", rules[8].if: [[\"!keys pressed\",\"[action:crouch] * [standing] > 0\"]]; rules[9].if: [\"keys pressed\",[\"!action:crouch\",\"!standing\"]]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "base-sonic-2",
+   "where": "rules[0].snapDown",
+   "ours": "14 w at every speed",
+   "source": "The distance is the whole number of the sideways speed plus 4, at most 14. At the running limit of 6 it is 10 pixels, standing still 4.",
+   "url": "https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L43227-L43240",
+   "quote": "addq.b #4,d0",
+   "kind": "wrong number",
+   "fix": "\"min(floor([flat speed] / 1 w/t) + 4, 14) * 1 w\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "roll-sonic-2",
+   "where": "rules[4].if",
+   "ours": "The roll ends below 0.5 pixels per frame.",
+   "source": "The roll ends only when the speed is exactly 0. 0.5 is only the smallest speed to start one.",
+   "url": "https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37184-L37187",
+   "quote": "tst.w inertia(a0)",
+   "kind": "wrong number",
+   "fix": "rules[4].if: [\"action:sonic roll\",\"standing\",[\"[flat speed] < 0.01 w/t\",\"[since:land] < 0.5 t\"]]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "roll-sonic-2",
+   "where": "rules[0].if and a missing rule",
+   "ours": "You can curl up with a side key held, and holding the opposite key does nothing.",
+   "source": "A roll cannot start while left or right is held. While rolling, the opposite key brakes with 0.125 per frame per frame on top of the friction.",
+   "url": "https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37429-L37440 ; braking l.37147, 37241-37288",
+   "quote": "bne.s Obj01_NoRoll ; if yes, branch",
+   "kind": "missing condition",
+   "fix": "rules[0].if: add \"!keys pressed\"; how: let go of the side key, then hold S. New rule {\"form\":\"pull\",\"tag\":\"roll\",\"slot\":\"friction\",\"if\":[\"action:sonic roll\",\"standing\",\"keys pressed\",\"[along keys] < 0\"],\"measure\":\"speed\",\"limit\":0,\"baseAbove\":\"0.125 w/t/t\"}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "spindash-sonic-2",
+   "where": "rules[5]",
+   "ours": "The roll after the launch ends after 1.5 seconds; the friction is halved only without keys; the slope push of walking still acts.",
+   "source": "The launch sets the normal rolling state. It has no time limit, always loses 0.0234 per frame, and uses the slope push of rolling instead of the one for walking.",
+   "url": "https://github.com/sonicretro/s2disasm/blob/master/s2.asm#L37768 ; rolling l.37141-37200, 37874-37905",
+   "quote": "bset #status.player.rolling,status(a0)",
+   "kind": "source does not support it",
+   "fix": "Remove \"longest\"; \"mutes\": {\"walk\":0,\"friction\":0,\"slope pull\":0}; add rules 1, 2 and 4 of roll-sonic-2 (or \"needs\": [\"roll-sonic-2\"]). The note can drop 'Not checked again in the code': both points are right.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 24
+  },
+  {
+   "block": "drop-dash-sonic-mania",
+   "where": "rules[1].if, note",
+   "ours": "22 ticks of holding; 'Anyone faster than 12 loses speed'",
+   "source": "The press already sets the counter to 2, and it counts up to 22 from the next frame on, so 20 frames are enough. You already lose speed from 8 / 0.75 = 10.67 on.",
+   "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/blob/master/SonicMania/Objects/Global/Player.c#L6153-L6213",
+   "quote": "if (++self->jumpAbilityState >= 22) {",
+   "kind": "wrong number",
+   "fix": "\"[since:start:drop dash] >= 20 t\"; note: Anyone faster than 10.7 loses speed.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "base-smb1",
+   "where": "rules[4].baseAbove",
+   "ours": "0.0557 without a key",
+   "source": "Without a key the run key does not count. After walking it is $98 = 0.0371, and after real running speed (1.75 or more) $d0 = 0.0508. 0.0557 is never used here.",
+   "url": "https://gist.github.com/1wErt3r/4048722 (listing l.6033, 6147-6190)",
+   "quote": "",
+   "kind": "wrong number",
+   "fix": "\"if([flat speed] > 1.5 w/t, 0.0508, 0.0371) * 1 w/t/t\" (close; exactly, the game remembers that you ran)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "base-smb1",
+   "where": "rules[3].baseAbove",
+   "ours": "Without the run key the speed falls by 0.0557 per tick to 1.5.",
+   "source": "After the 10 frames named in the note, the speed is set to the new limit of 1.5 in one step.",
+   "url": "https://gist.github.com/1wErt3r/4048722 (listing l.6227-6268)",
+   "quote": "lda MaximumRightSpeed ;otherwise set preset value as horizontal speed",
+   "kind": "wrong logic",
+   "fix": "\"baseAbove\": \"if([standing] * (1 - [key:sprint]) > 0, 100 w/t/t, 0)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "base-smb1",
+   "where": "rules[3].baseBelow in the air",
+   "ours": "The run key decides between 0.0557 and 0.0371 in the air as well.",
+   "source": "In the air only the speed counts: from 1.5625 on 0.0557, below it 0.0371 (0.0508 if you had been running).",
+   "url": "https://gist.github.com/1wErt3r/4048722 (listing l.6147-6180)",
+   "quote": "",
+   "kind": "wrong logic",
+   "fix": "\"if([standing], if([key:sprint], 0.0557, 0.0371), if([flat speed] >= 1.5625 w/t, 0.0557, 0.0371)) * 1 w/t/t\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 28
+  },
+  {
+   "block": "backwards-takeoff-smb1",
+   "where": "rules[0].if, rules[0].baseBelow, how",
+   "ours": "The bonus asks whether the key points against your facing; the run key decides the strength; 'Tap left and Space together'.",
+   "source": "The code compares facing with the direction of motion, not with the key, so braking in the air is doubled too. The strength in the air depends on the speed, not on the run key. Facing changes only on the ground, before the jump, so left must be held at least one frame before Space.",
+   "url": "https://gist.github.com/1wErt3r/4048722 (listing l.5903-5912, 6183-6188)",
+   "quote": "cmp Player_MovingDir ;check facing direction against moving direction",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"keys pressed\",\"[slip] > 1.6\"]; \"baseBelow\": \"if([flat speed] >= 1.5625 w/t, 0.0557, 0.0371) * 1 w/t/t\"; how: Tap left, press Space right after it, then hold right in the air.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 29
+  },
+  {
+   "block": "wall-ejection-smb1",
+   "where": "rules[0].if",
+   "ours": "No push if you are faster than 0.0625 in the direction of your keys, also to the left. From a standstill the speed is set to 0 again in every tick, so holding right never gets you walking.",
+   "source": "Only motion to the right switches the push off; walking left you are still carried right. The fraction of the speed is not cleared, so holding right gets you out after about 2 frames.",
+   "url": "https://gist.github.com/1wErt3r/4048722 (listing l.12318 on)",
+   "quote": "",
+   "kind": "wrong logic",
+   "fix": "\"if\": [\"stuck\",\"[along keys] * [steer] < 0.03 w/t\"]",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 30
+  },
+  {
+   "block": "p-meter-smb3",
+   "where": "rules[1].set",
+   "ours": "The second speed starts at a meter of 6.9, after 55 frames, and grows by 0.0557.",
+   "source": "The first step comes in the first frame at full speed, so the seventh comes after 1 + 6 x 8 = 49 frames. The growth is $E0 / 256 / 16 = 0.0547 pixels per frame per frame.",
+   "url": "https://github.com/captainsouthbird/smb3/blob/master/PRG/prg008.asm#L1019-L1050 ; acceleration l.1141-1175",
+   "quote": ".byte $20, $E0, $00, $00",
+   "kind": "wrong number",
+   "fix": "\"if([mem:p-meter] * [key:sprint] * [keys pressed] > 6.1, min(1 w/t, [mem:p-speed] + 0.0547 w/t/t * [dt]), 0)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 31
+  },
+  {
+   "block": "p-meter-smb3",
+   "where": "plain",
+   "ours": "In the air nothing takes it away.",
+   "source": "True for the speed. The meter itself still empties in the air if it is not full, and a jump with a full meter starts a countdown of about 256 frames, after which the meter is cleared.",
+   "url": "https://github.com/captainsouthbird/smb3/blob/master/PRG/prg008.asm#L981-L1002",
+   "quote": "STY Player_Power ; Otherwise, clear Player_Power",
+   "kind": "source does not support it",
+   "fix": "plain: In the air you keep that speed. Note: The meter itself runs on in the air; a full one lasts about four seconds after take-off.",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 32
+  },
+  {
+   "block": "hook-teeworlds",
+   "where": "rules[1].if and plain",
+   "ours": "The hook pulls for at most 1.25 seconds; 'for a little over a second'",
+   "source": "The time limit (1.2 seconds) only counts when another player is hooked. A hook in a wall or ceiling holds as long as you hold the button. This is the same in Teeworlds 0.6.",
+   "url": "https://github.com/ddnet/ddnet/blob/master/src/game/gamecore.cpp#L451-L459",
+   "quote": "if(m_HookedPlayer != -1 && (m_HookTick > SERVER_TICK_SPEED + SERVER_TICK_SPEED / 5",
+   "kind": "wrong logic",
+   "fix": "Remove \"[since:x:hooked] < 1.25\" from rules[1].if; plain: ... let it pull you, very hard, as long as you hold on.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 33
+  },
+  {
+   "block": "hook-teeworlds",
+   "where": "rules[1].if and note",
+   "ours": "Pulls at every distance; 'a little weaker sideways and downwards'",
+   "source": "It pulls only when the hook is more than 46 pixels away. Sideways it is 0.95 with the side key held and 0.75 without; downwards only 0.3, which is not a little. The length of 380 is confirmed.",
+   "url": "https://github.com/ddnet/ddnet/blob/master/src/game/gamecore.cpp#L428-L442",
+   "quote": "HookVel.y *= 0.3f;",
+   "kind": "missing condition",
+   "fix": "rules[1].if: add \"[distance] > 46 w\"; note: Sideways the game pulls with 95 % (75 % without the side key), downwards with 30 %; left out.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "wolf-run-left",
+   "where": "plain, note",
+   "ours": "To the left the wolf has full speed at once; 'A wolf is not fast: 2 to 3 pixels per frame.'",
+   "source": "The limit of 3, and with it the wrong test, only counts without the relic Power of Wolf. With it the wolf gains 3/128 per frame on both sides, up to 9.",
+   "url": "https://github.com/Xeeynamo/sotn-decomp/blob/master/src/dra/wolfForm.c#L542-L565",
+   "quote": "if (!IsRelicActive(RELIC_POWER_OF_WOLF) &&",
+   "kind": "missing condition",
+   "fix": "Add to the note: Only without the relic Power of Wolf. With it both sides speed up slowly, to 9 pixels per frame.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 35
+  }
+ ]
+}

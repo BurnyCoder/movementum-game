@@ -254,7 +254,7 @@ Rows with no gap used 2,000 simulated experiments, the others 1,000. The Monte C
 
 - **Taxonomy building** alternates between examples and concepts until fixed ending conditions hold, for example that no new category was needed in the last round ([Nickerson and others](https://doi.org/10.1057/ejis.2012.26) **[abstract; ending conditions seen in a snippet]**). In software engineering most taxonomies are validated only by illustration ([Usman and others](https://doi.org/10.1016/j.infsof.2017.01.006) **[abstract]**). A held-out test is stronger than usual practice.
 - **Agreement between raters.** Report raw agreement and a chance-corrected value such as Cohen's kappa. Kappa becomes misleadingly low when almost all items fall into one category ([Hallgren](https://doi.org/10.20982/tqmp.08.1.p023) **[read]**; [Feinstein and Cicchetti](https://doi.org/10.1016/0895-4356(90)90158-l) **[abstract]**). Krippendorff's alpha handles more raters and missing data ([Hayes and Krippendorff](https://doi.org/10.1080/19312450709336664) **[abstract]**).
-- **Interval for a proportion.** Use the Wilson or Clopper–Pearson interval, not the simple normal one ([Brown, Cai and DasGupta](https://doi.org/10.1214/ss/1009213286) **[abstract]**).
+- **Interval for a proportion.** Do not use the simple normal one. For small samples [Brown, Cai and DasGupta](https://doi.org/10.1214/ss/1009213286) **[abstract]** recommend the interval of Wilson or that of Jeffreys. We use the one of [Clopper and Pearson](https://doi.org/10.1093/biomet/26.4.404) all the same: it is wider, but it is the one that covers the true share at least 95% of the time, whatever that share is.
 
 ### What "24 of 30" can show
 

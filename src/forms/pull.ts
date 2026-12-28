@@ -55,10 +55,10 @@ function change(c: Ctx, r: Rule, k: number, limit: number, m: number, scale: num
   }
   if (r.s.test === 'only exactly here' && m !== limit) // the limit is only noticed when it is hit exactly
     return (m < limit || n.baseAbove!(c) === 0 ? n.baseBelow!(c) : n.baseAbove!(c)) * use * k;
-  const gap = limit - m, size = Math.abs(gap), above = gap < 0;
+  const gap = limit - m, size = Math.abs(gap), above = gap < 0, noEngine = n.baseBelow!.fixed === true && n.baseBelow!(c) === 0;
   if (size === 0) return 0;
   const base = (above ? n.baseAbove!(c) : n.baseBelow!(c)) * scale, share = above ? n.shareAbove!(c) : n.shareBelow!(c);
-  const rate = base + share * Math.max(size, n.lowest!(c)) + (above || !r.given.has('baseBelow') ? n.drag!(c) * size * size : 0);
+  const rate = base + share * Math.max(size, n.lowest!(c)) + (above || noEngine ? n.drag!(c) * size * size : 0);
   const reach = n.reach!(c) * size, most = Math.min(n.largest!(c), rate >= AMOUNT_LIMIT ? reach : rate * use) * k;
   return Math.min(most, r.d.push ? reach * Math.max(1, k) : reach) * (above ? -1 : 1);
 }

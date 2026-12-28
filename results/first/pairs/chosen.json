@@ -1,0 +1,769 @@
+{
+ "beacon": "823d0596a3d458fa11f1088b25463dcf8e129478154b8a7e314ca1ee8473f89f",
+ "seeds": 10,
+ "causes": [
+  "one-way limit",
+  "missing limit",
+  "skipped loss",
+  "misdirected correction",
+  "repeated bonus",
+  "height into speed",
+  "uncapped push",
+  "stale or coarse number"
+ ],
+ "dropped": [],
+ "blocks": [
+  {
+   "block": "glider-pumping-botw",
+   "name": "Glider pumping",
+   "game": "The Legend of Zelda: Breath of the Wild",
+   "cause": "skipped loss",
+   "forms": [
+    "action",
+    "pull",
+    "kick"
+   ]
+  },
+  {
+   "block": "flyby-sling",
+   "name": "Flyby sling",
+   "game": "New",
+   "cause": "uncapped push",
+   "forms": [
+    "memory",
+    "place",
+    "spring"
+   ]
+  },
+  {
+   "block": "liberty-launcher-tf2",
+   "name": "Liberty Launcher jump",
+   "game": "Team Fortress 2",
+   "cause": "uncapped push",
+   "forms": [
+    "memory"
+   ]
+  },
+  {
+   "block": "airdash-dustforce",
+   "name": "Air dash from a fall",
+   "game": "Dustforce",
+   "cause": "height into speed",
+   "forms": [
+    "kick"
+   ]
+  },
+  {
+   "block": "tailwind-turn",
+   "name": "Tailwind turn",
+   "game": "New",
+   "cause": "stale or coarse number",
+   "forms": [
+    "pull",
+    "turn"
+   ]
+  },
+  {
+   "block": "caber-jump-tf2",
+   "name": "Caber jump",
+   "game": "Team Fortress 2",
+   "cause": "uncapped push",
+   "forms": [
+    "kick"
+   ]
+  },
+  {
+   "block": "bhop-quake-3",
+   "name": "Bunny hop (Quake III)",
+   "game": "Quake III Arena",
+   "cause": "skipped loss",
+   "forms": [
+    "kick",
+    "pull"
+   ]
+  },
+  {
+   "block": "conc-late-throw-fortress-forever",
+   "name": "Late conc throw",
+   "game": "Fortress Forever",
+   "cause": "uncapped push",
+   "forms": [
+    "memory",
+    "kick"
+   ]
+  },
+  {
+   "block": "hover-climb",
+   "name": "Hoverboard climb",
+   "game": "Jak II",
+   "cause": "repeated bonus",
+   "forms": [
+    "kick",
+    "action",
+    "pull"
+   ]
+  },
+  {
+   "block": "coil-landing",
+   "name": "Coil landing",
+   "game": "New",
+   "cause": "skipped loss",
+   "forms": [
+    "memory",
+    "pull",
+    "kick"
+   ]
+  },
+  {
+   "block": "backwards-circle-jump",
+   "name": "Backwards circle jump",
+   "game": "Half-Life 2 (2007)",
+   "cause": "misdirected correction",
+   "forms": [
+    "kick",
+    "clock"
+   ]
+  },
+  {
+   "block": "full-buffer",
+   "name": "Full buffer",
+   "game": "New",
+   "cause": "repeated bonus",
+   "forms": [
+    "memory",
+    "kick"
+   ]
+  },
+  {
+   "block": "air-jump-momentum",
+   "name": "Air jump (Momentum parkour)",
+   "game": "Momentum Mod",
+   "cause": "repeated bonus",
+   "forms": [
+    "kick",
+    "memory"
+   ]
+  },
+  {
+   "block": "ducktap-half-life",
+   "name": "Ducktap",
+   "game": "Half-Life",
+   "cause": "skipped loss",
+   "forms": [
+    "place"
+   ]
+  },
+  {
+   "block": "list-warp-second-life",
+   "name": "Warp by list",
+   "game": "Second Life",
+   "cause": "repeated bonus",
+   "forms": [
+    "place"
+   ]
+  },
+  {
+   "block": "crab-hop",
+   "name": "Crab hop",
+   "game": "New",
+   "cause": "misdirected correction",
+   "forms": [
+    "pull"
+   ]
+  },
+  {
+   "block": "hoverslide-sunshine",
+   "name": "Hoverslide",
+   "game": "Super Mario Sunshine",
+   "cause": "missing limit",
+   "forms": [
+    "kick",
+    "action",
+    "pull"
+   ]
+  },
+  {
+   "block": "roll-sonic-2",
+   "name": "Rolling downhill",
+   "game": "Sonic the Hedgehog 2",
+   "cause": "height into speed",
+   "forms": [
+    "action",
+    "pull"
+   ]
+  },
+  {
+   "block": "charge-air-strafe-tf2",
+   "name": "Shield-charge air strafe (Tide Turner)",
+   "game": "Team Fortress 2",
+   "cause": "one-way limit",
+   "forms": [
+    "action",
+    "pull"
+   ]
+  },
+  {
+   "block": "slam-storage-ultrakill",
+   "name": "Slam storage",
+   "game": "ULTRAKILL",
+   "cause": "stale or coarse number",
+   "forms": [
+    "kick",
+    "memory"
+   ]
+  },
+  {
+   "block": "nose-drag",
+   "name": "Nose-drag spiral",
+   "game": "New",
+   "cause": "misdirected correction",
+   "forms": [
+    "pull"
+   ]
+  },
+  {
+   "block": "view-glide-natural-selection",
+   "name": "Glide along the view (Lerk)",
+   "game": "Natural Selection",
+   "cause": "height into speed",
+   "forms": [
+    "turn"
+   ]
+  },
+  {
+   "block": "tm-speedslide",
+   "name": "Speed slide",
+   "game": "TrackMania Nations / United Forever",
+   "cause": "missing limit",
+   "forms": [
+    "memory",
+    "pull"
+   ]
+  },
+  {
+   "block": "strafe-dash-deadlock",
+   "name": "Strafe dash",
+   "game": "Deadlock",
+   "cause": "one-way limit",
+   "forms": [
+    "kick"
+   ]
+  },
+  {
+   "block": "mega-jump-gta3",
+   "name": "Mega jump",
+   "game": "Grand Theft Auto III",
+   "cause": "stale or coarse number",
+   "forms": [
+    "memory",
+    "kick"
+   ]
+  },
+  {
+   "block": "long-jump-attack",
+   "name": "Long jump attack",
+   "game": "The Legend of Zelda: Twilight Princess",
+   "cause": "stale or coarse number",
+   "forms": [
+    "memory",
+    "place",
+    "kick",
+    "action",
+    "pull"
+   ]
+  },
+  {
+   "block": "rail-grind",
+   "name": "Rail grind",
+   "game": "General",
+   "cause": "height into speed",
+   "forms": [
+    "spring",
+    "kick"
+   ]
+  },
+  {
+   "block": "ceiling-boost-dustforce",
+   "name": "Ceiling boost",
+   "game": "Dustforce",
+   "cause": "misdirected correction",
+   "forms": [
+    "kick"
+   ]
+  },
+  {
+   "block": "iron-boots-backhop",
+   "name": "Iron Boots backhop",
+   "game": "The Legend of Zelda: Twilight Princess",
+   "cause": "missing limit",
+   "forms": [
+    "pull",
+    "kick",
+    "action"
+   ]
+  },
+  {
+   "block": "dodge-ut99",
+   "name": "Dodge that keeps side speed",
+   "game": "Unreal Tournament (1999)",
+   "cause": "one-way limit",
+   "forms": [
+    "kick"
+   ]
+  },
+  {
+   "block": "icarian-flight-morrowind",
+   "name": "Icarian Flight",
+   "game": "Morrowind",
+   "cause": "missing limit",
+   "forms": [
+    "memory",
+    "kick"
+   ]
+  },
+  {
+   "block": "parachute-diagonal-tf2",
+   "name": "Diagonal parachute flight",
+   "game": "Team Fortress 2",
+   "cause": "one-way limit",
+   "forms": [
+    "action",
+    "pull"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "block": "super-launch-botw",
+   "why": "second label \"repeated bonus\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "wall-climb",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "jetpack",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "satchel-stack-half-life",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "unduck-boost-half-life-2",
+   "why": "second label \"uncapped push\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "double-blast-half-life-2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "conc-held-fortress-forever",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "conc-held-ground-fortress-forever",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "double-conc-fortress-forever",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "triple-conc-fortress-forever",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "down-trimp-fortress-forever",
+   "why": "second label \"height into speed\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "pipe-jump-fortress-forever",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "pipe-jump-quakeworld-tf",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "ghost-tilt-skyrim",
+   "why": "second label \"skipped loss\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "speed-cripple-new-vegas",
+   "why": "second label \"skipped loss\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "near-200-caves-of-qud",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "two-controllers-pokemon-scarlet",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "leapfrog",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "leapfrog-wild",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "overwind",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "tail-chase",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "folded-rope",
+   "why": "second label \"uncapped push\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "telescopic-legs",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "bank-shot",
+   "why": "second label \"skipped loss\" instead of \"height into speed\""
+  },
+  {
+   "block": "radius-pump",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "wall-kick-titanfall-2",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "wall-boost-mirrors-edge",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "kick-glitch-mirrors-edge",
+   "why": "second label \"repeated bonus\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "grapple-titanfall-2",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "slide-karlson",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "jets-tribes",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "straferun-doom",
+   "why": "second label \"one-way limit\" instead of \"missing limit\""
+  },
+  {
+   "block": "straferun-50-doom",
+   "why": "second label \"one-way limit\" instead of \"missing limit\""
+  },
+  {
+   "block": "slope-boost-doom-eternal",
+   "why": "second label \"skipped loss\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "saved-time-burst-source",
+   "why": "second label \"stale or coarse number\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "air-dash-hop-cyberpunk",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "shell-ride-mario-64",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "coptering-warframe",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "pump-track",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "dash",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "throw-recoil-celeste",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "hop-push-celeste",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "neutral-jump-celeste",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "slope-jump-sonic",
+   "why": "second label \"height into speed\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "speed-booster-super-metroid",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "backwards-takeoff-smb1",
+   "why": "second label \"misdirected correction\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "super-wavedash",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "lying-flight-soldat",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "wolf-run-left",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "wolf-slope-jump",
+   "why": "second label \"misdirected correction\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "backwards-long-jump",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "backwards-long-jump-slope",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "backwards-long-jump-lift",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "pedro-spot",
+   "why": "second label \"missing limit\" instead of \"skipped loss\""
+  },
+  {
+   "block": "roll-odyssey",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "item-sliding",
+   "why": "second label \"misdirected correction\" instead of \"missing limit\""
+  },
+  {
+   "block": "megaflip",
+   "why": "second label \"skipped loss\" instead of \"missing limit\""
+  },
+  {
+   "block": "bullet-time-bounce",
+   "why": "second label \"uncapped push\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "windbomb",
+   "why": "second label \"uncapped push\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "stasis-launch",
+   "why": "second label \"repeated bonus\" instead of \"missing limit\""
+  },
+  {
+   "block": "zipzag",
+   "why": "second label \"missing limit\" instead of \"one-way limit\""
+  },
+  {
+   "block": "spindash-recharge",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "shove-into-speed",
+   "why": "second label \"uncapped push\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "infinite-speed-ball",
+   "why": "second label \"skipped loss\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "bhop-css",
+   "why": "second label \"one-way limit\" instead of \"skipped loss\""
+  },
+  {
+   "block": "slope-bounce-cod4",
+   "why": "second label \"height into speed\" instead of \"skipped loss\""
+  },
+  {
+   "block": "crushed-tank-wot",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "bullet-time-bounce-botw",
+   "why": "second label \"uncapped push\" instead of \"stale or coarse number\""
+  },
+  {
+   "block": "noclip-hl2",
+   "why": "second label \"missing limit\" instead of \"skipped loss\""
+  },
+  {
+   "block": "puddle-jump-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "pogo-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "wall-climb-rocket-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "sync-double-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "speedshot-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "edge-shot-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "sync-triple-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "jurf-tf2",
+   "why": "second label \"uncapped push\" instead of \"height into speed\""
+  },
+  {
+   "block": "multi-sticky-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "sticky-air-pogo-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "sticky-wall-climb-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "sticky-prejump-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "sticky-jumper-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "why": "second label \"uncapped push\" instead of \"repeated bonus\""
+  },
+  {
+   "block": "force-a-nature-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "airblast-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "reflected-rocket-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "sentry-jump-tf2",
+   "why": "second label \"uncapped push\" instead of \"skipped loss\""
+  },
+  {
+   "block": "shield-trimp-tf2",
+   "why": "second label \"one-way limit\" instead of \"missing limit\""
+  },
+  {
+   "block": "tm-wall-climb",
+   "why": "second label \"uncapped push\" instead of \"one-way limit\""
+  },
+  {
+   "block": "mkwii-mushroom",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "mkds-boost",
+   "why": "second label \"repeated bonus\" instead of \"skipped loss\""
+  },
+  {
+   "block": "dkr-downhill",
+   "why": "second label \"height into speed\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "rl-boost",
+   "why": "second label \"uncapped push\" instead of \"missing limit\""
+  },
+  {
+   "block": "rl-flip",
+   "why": "second label \"repeated bonus\" instead of \"uncapped push\""
+  },
+  {
+   "block": "rct-perpetual",
+   "why": "second label \"height into speed\" instead of \"misdirected correction\""
+  },
+  {
+   "block": "strafe-jump-quake-3",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "wallstrafe-half-life",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "forward-hop-half-life-2",
+   "why": "sets a slider that backwards-circle-jump also sets"
+  },
+  {
+   "block": "reverse-boost",
+   "why": "one of it and coil-landing switches a rule of the other off"
+  },
+  {
+   "block": "mantreads-air-strafe-tf2",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "back-hop-half-life-2",
+   "why": "sets a slider that backwards-circle-jump also sets"
+  },
+  {
+   "block": "long-jump-climb",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "blast-air-strafe-tf2",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "tm20-speedslide",
+   "why": "variant of the same trick as tm-speedslide"
+  },
+  {
+   "block": "look-away",
+   "why": "one of it and coil-landing switches a rule of the other off"
+  },
+  {
+   "block": "wallstrafe-half-life-2",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  },
+  {
+   "block": "look-away-wild",
+   "why": "one of it and coil-landing switches a rule of the other off"
+  },
+  {
+   "block": "ad-strafe-cpm",
+   "why": "one of it and bhop-quake-3 switches a rule of the other off"
+  }
+ ]
+}

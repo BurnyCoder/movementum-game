@@ -1,0 +1,162 @@
+{
+ "1": {
+  "gain": "Two person-like characters get up a wall by jumping and so reach the space outside the bounds, or leave out various parts of the game.",
+  "how": "The two person-like characters go close to one of certain corners, and the player switches to one of three special abilities (a spin, a ball form, or one with fire and ice). This can leave the characters stuck in the wall, and from there each jump takes them higher. The game has a safety check: if it notices the characters standing on an invisible wall, it puts them back inside the bounds. To avoid this, after the start of the upward jump the player has to select an ability that is greyed out, or select the current ability again."
+ },
+ "2": {
+  "gain": "A group of person-like characters, walking in an open area with a river and a ledge, gets through a wall that should be solid and stands outside the area that is meant to be playable.",
+  "how": "A group of person-like characters comes to a ledge in the upper right of an open area and flies over it with its shared gliding move. Then they walk to the wall on the right until it stops them. The player pushes against this wall a few times and then moves up and back. The group then goes through the wall. The text does not explain the cause."
+ },
+ "3": {
+  "gain": "A person-like character in a 3D room is thrown out of the water and comes down in the centre of the room, at the coordinates (0,0,0), instead of at the usual respawn place. This allows parts of the game to be done out of order and is of some small use in speedruns. The character still takes damage.",
+  "how": "In rooms with hazards such as water, the game keeps storing the place where the player's character, a person-like figure in a 3D room, is put back after touching the hazard. A new place is stored only if the character has touched the ground for more than one frame at a spot that counts for this. If the character reaches the hazard before any place was stored in this room, for example by jumping into it on the very frame of entering, the game has no place from this room. The character then flies up out of the water; no enemy bites it, but it still takes damage, and it falls to the coordinates (0,0,0), the middle of the room."
+ },
+ "4": {
+  "gain": "The text names no movement gain for the player's character. It is an enemy that ends up stuck in a root after a jump.",
+  "how": "The player draws a jumping enemy into the space between some roots. When the enemy jumps there, it can get stuck in one of the roots. The text gives no further steps and no cause."
+ },
+ "5": {
+  "gain": "A kart in a 3D race is put back on the track much farther ahead, on top of a mountain close to the third section, although it has only just started the second section. This saves about 20 seconds.",
+  "how": "This happens in a 3D kart race just after the second section begins, at the entrance of a cave. The driver either turns around and hops into the water right where a fence ends, or uses an item to run into the rocks on the wall. The helper who picks up karts that have left the track then takes the kart and, if it was done correctly, sets it down at a different part of the track. It is easier in time trials, where the player begins with three of these items. A much easier way needs no item: landing in the water next to the fence without touching the rocks. A patch dated May 15, 2012 stopped it in online races, but offline it still works."
+ },
+ "6": {
+  "gain": "The text names no gain in movement. What the player gets is that a second character can take part in a mode that is meant for another character only.",
+  "how": "In the handheld version of the game, the player enters one of two code words (ROCKARD or WELLARD), and the second character can then enter the mode. If the two characters change places, the picture in the upper right corner stays that of the first character and only moves slightly up or down; after a restart of the level with the second character in the lead, the picture is the right one. The effect is gone when the level is left or finished."
+ },
+ "7": {
+  "gain": "A person-like character slides quickly over the ground. According to the text, no other way of moving on the ground is as fast for this character.",
+  "how": "On a ship at a dock, the person-like character jumps on the cannon on the right-hand side of the ship and moves up and to the right, which leads around the invisible wall. If the character goes inside the ship from there, the screen shows only a dark emptiness, and on coming out it is moved to an area that is normally closed by then. In a variant, the character talks to the person at the ship's wheel and goes back to the docks, and the camera shows where the water ends; the inside can be entered from there too, but coming out only sets the camera right again. Leaving the level ends the effect. Similar places elsewhere do not allow it, because their invisible walls are placed differently."
+ },
+ "8": {
+  "gain": "A person-like character is carried upward and lands on top of objects that are otherwise too high to reach. Speedruns use it to leave out two parts of the game, one of them a key.",
+  "how": "An enemy swallows the player's character, a person-like figure, and spits it out again, which moves it upward. While being spat out, the character has to bump into something in a particular way, for example into a chicken; the text does not describe this way further. It is easiest next to a wall, because the chicken then readily gets caught between the character and the wall while the enemy is swallowing the character. The upward movement of the spitting then brings the character on top of things."
+ },
+ "9": {
+  "gain": "A person-like character riding a companion gets past the front wall of a 3D corridor to the outside, and from there lands directly in the passage to a small room that has a save point and lies just before a boss. The task of putting three stones into statues to lower a staircase is left out.",
+  "how": "A person-like character needs a companion that it can ride and that normally joins only in chapter 6, so the game must be played out of order and chapter 2 started again afterwards. In a 3D corridor with statues, the character walks into the companion at the lower left corner and pushes it close to the back wall, then to the right past the statues, up to the pillar beside the rising stairs on the far right. If the companion is caught on a statue, the character turns left, which makes the companion step a little to the right behind it, and the pushing goes on. The character then runs down and jumps on the first step of the stairs that lead down, whereupon the companion briefly goes back to the left part of the corridor. If the character gets on the companion on one specific frame while it is off the screen, the position of both shifts beyond the front wall. They must move forward as soon as they fall, to land in the zone that loads the next room. The staircase area after this is not drawn, but its collision is there, and the floor that covers the stairs is solid only from above, so the player does not get trapped."
+ },
+ "10": {
+  "gain": "An animal that shoots webs and that the player rides, in a side-view level, is brought down into the water part of the level, where a barrel would normally prevent this. There it floats on the surface of the water; if the rider gets off, it sinks to the bottom.",
+  "how": "The person-like character starts a dash and the dash is cancelled; the character then still slides on with some momentum, which is not lost when it leaves the ground. To cancel at the same moment each time, the player stands at a suitable spot, starts the dash, and from the beginning of the wind-up holds the circle pad the opposite way until the cancel has happened. The L or R button that starts the dash must not be pressed together with a movement, or the character turns around during the wind-up. The same can be done off a ledge while carrying an animal that lets the character fly. In that case the circle pad must go back to the middle or forward right after leaving the edge, otherwise the flight becomes slower."
+ },
+ "11": {
+  "gain": "The player's character, a person-like figure, can go through an electric rail without being hurt.",
+  "how": "On one particular planet, the player's character, a person-like figure, first loses two units of health. If it touches an electric rail after that, the rail does no harm and does not stop it. The text does not explain the cause."
+ },
+ "12": {
+  "gain": "A person-like character gets into a locked warehouse without the key, which would otherwise have to be fetched from a frozen pond. Inside, the character can use a spring and get into a house through its chimney, which leaves out the first half of one part of the story.",
+  "how": "The left corner of a warehouse has a collision error. The player's character, a person-like figure, stands so that it is slightly inside this corner and then gets on a companion that it can ride. The two are then shifted into the warehouse. The camera stays outside, so the player cannot see the inside, but the spring in there still works and leads to the chimney of a house. Talking to the owner of the house moves the story forward as usual."
+ },
+ "13": {
+  "gain": "The player's character, a small person-like figure in a 3D level, slips through the solid parts of the level and ends up outside the area that is meant to be playable.",
+  "how": "A person-like character in a 3D level goes through the first pipe. The character has to be in its small form, and an item has to be waiting in the player's inventory. At one particular spot the character is squeezed between the ceiling and the first enemy found there. The player does a downward slam onto this enemy, lets the stored item out and picks it up, and jumps right after that. The character is then outside the level. The text does not explain the cause."
+ },
+ "14": {
+  "gain": "A person-like character brings its mount, which can do fluttering jumps, into the final boss battle on a small planet in 3D. With these jumps the two can move far away from the planet and toward the boss; if they go too far, gravity changes and they fall out of bounds.",
+  "how": "On a planet in 3D there is a big pole that is meant to take the person-like character to a door. Instead, the character stands beside the pole on its mount and uses the mount's fluttering jump to get to the top of the planet. There it does downward slams on meteors and opens the door, but gets back on the mount before the portal opens. The scene before the boss battle plays, and after landing on the boss's planet the character cannot move. To beat the boss, the character has to jump off the mount, slam down on the meteor and come down on the mount again in the air. Fluttering too far from this planet changes the gravity, which leads to a fall out of bounds."
+ },
+ "15": {
+  "gain": "A person-like character leaves a building without using its exit: it gets outside the walls and can then fall and be put back outside the building.",
+  "how": "Normally the game does a check when the player's character, a person-like figure, leaves a certain building, and this check stops the music from inside. In the first way, the character slips out of the building's bounds, walks along the seam of the back wall and talks to a certain person from there; it can then fall and be put back outside, so the check never happens. In the second way, an additional trick in 3D is used, in which a companion pushes this person into the wall. After slipping out of the building, the character can then talk to this person from outside; if the person had not been pushed, someone else would answer. Simply talking to the person first and then slipping through the wall with a certain item is not enough. The result, the music going on outside, ends with any event that has its own jingle, such as picking up an item."
+ },
+ "16": {
+  "gain": "A person-like character goes through the back wall of a 3D room and is put back into the game after a few seconds.",
+  "how": "In one mission the player, controlling a person-like character in 3D rooms, plays normally until a companion has been rescued, and brings this companion to a toilet room. The character squeezes in between the stall and the back wall and picks the companion up by suction. Facing the wall and pushing against it, the character shoots the companion out, which goes through the wall and is then put back. While the companion is coming back and falling, the character has to keep pushing against the wall and suck it in once more. If this works, the character itself goes through the wall and is put back after a few seconds."
+ },
+ "17": {
+  "gain": "The player's character, a person-like figure, gets up through a hole in the ceiling of a room and there takes the key for a locked door earlier than intended, without using the switch meant for this.",
+  "how": "In a room of a castle an enemy is disguised as another character, and the game expects the player to hit a blue switch block. Instead, the player's character, a person-like figure, uses a companion for another trick that allows jumping without end; the text only names that trick and does not explain it. With these jumps the character rises to a hole in the ceiling and goes in, where the key can be obtained."
+ },
+ "18": {
+  "gain": "A person-like character is pushed backward out of a building's playable space and stands outside the bounds.",
+  "how": "The player's character, a person-like figure, accepts a request for help at a job board. The office of the person who made the request is guarded; instead of talking to the guard at the door, the character gets in through an air duct from another room. When the character then goes out through the door, the guard is still standing right in front of it. The character is therefore pushed back and out of bounds."
+ },
+ "19": {
+  "gain": "A swimming person-like character is pushed into walls and out of the playable area. This is the main gain; it is used to enter one dungeon without a big bomb and another without a certain glove, to leave out a boss, a boss key and other parts, and to do another skip faster. Depending on how the character gets out, it may also walk under water.",
+  "how": "A person-like character stands near water that has a wall fairly close to a corner. With an ice-making rod the player places a block of ice in the water, very near to the corner, where it floats. The use of the rod is cancelled by quickly equipping an item, and the character at once walks off the edge and swims below the block, so that the block comes down on it; pressing B rapidly can help to get there in time, and sometimes the character must face a certain way. The character is then caught between the block and the wall or corner. The reason given is that ice blocks have a hitbox of their own while they float: it overlaps with the hitbox of the character, and the character is pushed out of bounds. The text compares this with a similar trick that uses a different rod."
+ },
+ "20": {
+  "gain": "A person-like character gets up on a house roof in the middle of a town, and from there can walk along the tops of hedges and get to other roofs nearby.",
+  "how": "This happens only sometimes, in a mode with boss battles. After a portal has sucked the person-like character out of such a battle, the character appears partly inside the floor and therefore falls through it. Its shadow then looks as if it were above the ceiling, and after that the character drops into the room again. The text names no input for it."
+ },
+ "21": {
+  "gain": "The main movement gain: two person-like characters who are together get on top of arches at a closed gate. In another place, a shrunken character only looks as if it stood on top of a wall, for as long as a button is held.",
+  "how": "The two person-like characters go together to a place where the gates are closed. Under the arches the player does one of the jumps that both characters do as a pair, a high one or a spinning one, and they are then on top of the arches. The text lists this under characters being drawn in the wrong order: for example, after the two leave a building, the one behind is for a moment drawn over the one ahead. In a small maze, a shrunken character that is partly hidden by a wall and uses a fire technique seems to stand on the wall, and is behind it again when the button is let go."
+ },
+ "22": {
+  "gain": "A person-like character with rabbit ears, in a side-view level, gets over the goal at the end and onto a ledge at the right edge of the screen that cannot normally be reached. This is the main gain; with a slow glide the character instead comes below the goal, where the ground is not solid, and falls out of bounds.",
+  "how": "In a side-view level, the person-like character picks up an enemy's shell, rings the bell at the end, and lets go of the shell just before going through the door to a bonus game. The character dies from the shell but still gets into the bonus game, where the player has to win a carrot, which is fairly easy by pressing a button again and again. The level can then be played once more although it was finished; the text supposes that the game also counts the death and so keeps the level marked as not completed. Back in the level, now in the form with rabbit ears, the character jumps over the bell, and the ears carry it beyond the goal. If the jump and glide are slow, the character gets below the goal, where the collision of the ground is switched off."
+ },
+ "23": {
+  "gain": "A person-like character on a 3D world map gets on top of the pipe that is the entrance to a world, and can fall from there, outside the bounds, to the worlds farther down.",
+  "how": "On a 3D world map, the player's character, a person-like figure, first jumps on a pole close to the entrance pipe of a world. From the pole it gets on top of the pipe, and from there it can drop toward the worlds below. The text says that this has to be done correctly, but gives no further details and no cause. In a later release of the game it seems to be corrected."
+ },
+ "24": {
+  "gain": "The player's character, an animal-like creature with a long tongue, can go through spikes for a short time.",
+  "how": "In a certain level, the player's character, an animal-like creature, ducks below spikes. If the player makes it put out its tongue in this position, the spikes do not stop it for a brief moment. The text does not explain the cause."
+ },
+ "25": {
+  "gain": "Two person-like characters get through a barrier in the entrance hall of a castle and reach an area with a pipe just to the south. There they can open a lasting way into the later part of the castle, so a part of the castle is left out.",
+  "how": "Near the end of a 3D level there are bouncy platforms. The person-like character has to jump on the ones farthest to the left; it then goes through the ground and returns at once. The text gives no further conditions and no cause."
+ },
+ "26": {
+  "gain": "The player's character, a person-like figure, ends up inside a pile of rocks and is stuck there. The text names no gain in speed, height or distance.",
+  "how": "The player's character, a person-like figure, must have its normal size. First a boss that stands on a platform with rocks has to be beaten. The character then goes to the platform directly below, which is not solid and can be walked through. From there the character runs, slides in under the rocks and stands up, and is then caught inside them. The text does not explain the cause."
+ },
+ "27": {
+  "gain": "A person-like character, moved in a top-down view, gets across a gap that is one pit wide without falling in, only in the downward direction of the screen. This leaves out a small part of the route, and only one place is known where it is of use.",
+  "how": "A person-like character in a top-down view is placed at a certain spot above a gap that is one pit wide; only the left-right position counts (the exact spot was shown in a picture that the text does not contain). The player then holds down. If the press falls on one of two suitable frames, the character walks over the whole gap. Even with perfect play this succeeds only one time in eight. It is done without opening the menu to time the input; with the menu it counts as a different technique. The text does not explain the cause."
+ },
+ "28": {
+  "gain": "One, several or all of the person-like characters of a group are put on a different layer and can walk in the air while an item is being carried. This is the main gain; it is limited, because most of the time things on the ground, such as objects, water and chasms, still affect them. One variant gives only a small difference in height.",
+  "how": "The player controls a group of person-like characters. One of them holds an item (such as a pot, a bush or a rock) over its head and gets into the air, usually by being knocked back; while it is still in the air the player selects it with the X button, and it can then walk in the air until the item is dropped. The knock-back can come from a bomb that directly hits another member of the group, or from anything else that hurts and pushes, such as a fire rod. It can also come from a charge with dash boots: a character other than the green one takes the item, the player switches to the green one, charges at a wall, calls the others with L during the charge, and after the bounce selects the carrier. Perhaps the easiest way is that a character other than the green one takes the item, the player jumps with a feather item, and switches to the carrier in the air. The recoil of a jumping sword attack gives a weak form that lasts only while the character keeps moving. For a whole formation, at least the green one must carry an item while a character without an item either starts a jumping sword attack and at once calls the group together with the C-stick, or jumps with the feather while the C-stick is held in a direction, so that the group joins up on landing. Dropping the items ends the effect at once."
+ },
+ "29": {
+  "gain": "A flying creature, into which the player's characters have changed, is lifted up into the wall of a level that seems to be shown from the side, and can still move there.",
+  "how": "The player must start the level with both characters, because a barrel at the start is needed. The characters change into a flying creature. The creature is placed below the opening at the level entrance, facing right and holding the barrel, and puts the barrel down. It then flies up over the barrel and takes hold of it again. This lifts the creature into the wall. The text does not explain the cause."
+ },
+ "30": {
+  "gain": "A person-like character takes hold of the goal pole while still in the air and then sinks down along it slowly. On rare occasions the character may even get over the pole.",
+  "how": "Near the end of a level, the person-like character rides on a moving platform formed by enemies, which goes to the top of the goal pole. If the character stands on the right part of this platform, the effect happens sometimes, not always. The text does not explain the cause."
+ },
+ "31": {
+  "gain": "A person-like character in a 3D level goes through the ground and comes back again in an instant.",
+  "how": "The person-like character slashes at a downward wall, and the player then quickly takes out an item, which makes the character slide. Any item works. A wind-making item, a whip and a sand rod give the highest speed; a boomerang and a bow are slower. The text does not explain the cause."
+ },
+ "32": {
+  "gain": "A person-like character gets past an invisible wall on a ship and reaches parts of it that lie outside the screen. This is the main gain; after going into the ship and out again, the character is moved to an area that normally cannot be entered any more once a certain star has been collected.",
+  "how": "In a town, the person-like character stands at a place where a crate is next to a wall. With a jump between the two at a suitable angle, the character can get up on a house roof. The text does not explain the cause."
+ },
+ "33": {
+  "gain": "A person-like character moves off the stage in depth: either farther away from the viewer or nearer to the camera. The state ends when the character falls or is attacked.",
+  "how": "Only two of the person-like characters can do this, on any stage that has a wall. The character stands at the wall, holds the shield and rolls against the wall as many times as possible. Rolling to the left shifts the character away from the camera, rolling to the right shifts it toward the camera. A fall or a hit by an attack puts everything back to normal. The text does not explain the cause."
+ },
+ "34": {
+  "gain": "One particular person-like character, when it has been knocked away by a hit, can choose a new direction for its flight.",
+  "how": "This works only in version 1.0.3 of the game and after hits by certain moves; version 1.0.4 removed it. While the person-like character (only one particular character is named) is being knocked away, the player holds up. As soon as the short time in which a hit character cannot act is over, the player pushes in the wanted direction, and the momentum turns that way. The text does not explain the cause."
+ },
+ "35": {
+  "gain": "The gain is access to other levels, not a different movement of the player's character, a person-like figure. The main one: all levels of a later extra world can be played as levels 5 to 8 of an earlier extra world, before that later world is reached in the regular way. In the original version this goes up to level 8, in another console version up to a level numbered M (letters follow after 9), and there two warp places in levels 9 and C can be reached, which normally lead to the first level of world 1 and the second level of world 9.",
+  "how": "In the fourth level of an extra world the player's character, a person-like figure, does another trick connected with a warp place (the text does not explain that trick) and then touches the flagpole at the end. The game then goes on with the levels of a later world, but counts them as levels 5 to 8 of the present one. In one console version level 7 cannot be passed this way because the spring graphics were changed; if the player goes back to the level from the game menu, the water part of level 2 is loaded and listed as level 7. Going on normally after level D (letters follow after 9) crashes the game, but level E can still be chosen in the game menu, and play goes on from there up to level M."
+ },
+ "36": {
+  "gain": "An animal-like character in a side-view level gets to a high floor outside the screen, and after dropping down from there can go through the remaining part of the level while the screen no longer moves on by itself.",
+  "how": "In the entrance hall of a castle, the two person-like characters go to the right-hand group of candles and stand just right of the middle candle. The player then presses certain inputs in turn, over and over (the text has lost the symbols that show which), until the characters slip through the barrier. They walk to the area with a pipe just to the south and hit a button with the hammer, which opens the way for good. The text does not explain the cause."
+ },
+ "37": {
+  "gain": "A group of person-like characters gets out of a castle at the start of the game by a way that is not intended: into a post, down to the water below and around to the front exit. This leaves out a meeting with another character and some guards. This is the main gain; as a second effect the group can walk about, at a raised speed, during a story scene when it comes back to the castle.",
+  "how": "At the start of the game a group of person-like characters goes to the post at the centre right of a castle. The player walks at an angle and carefully back and forth until the group slips into the post. Moving down from there, the group finally lands on the water below. The map on the lower screen helps to find the way around to the front exit. If the group goes back into the castle, a story scene starts, but the group can still move; the text links the raised speed there to a stored fast-forward state, which ends when another character interrupts."
+ },
+ "38": {
+  "gain": "Two person-like characters can jump up as far as the top of the screen, and do so without being knocked out of the match.",
+  "how": "At the start of a side-view level, enemies appear again and again. The player's animal-like character must not go too far to the right, because this starts the automatic scrolling and spoils the attempt. It jumps on the enemies until it is off the screen, then does a fluttering jump to the right and lands on a high floor. When it drops down from there, the screen does not scroll by itself. If, after the drop, the character moves too far left, the automatic scrolling starts after all and stays until the level is finished or left or a life is lost."
+ },
+ "39": {
+  "gain": "A person-like character falls quickly through the floor of a room and then drops back into the same room in the normal way, without extra damage. The text names no lasting gain.",
+  "how": "In a side-view level the player gets on an animal that shoots webs and from then on collects no items. At a place marked by a letter and another enemy, it bounces on a flying enemy until it is squeezed between this enemy and the ceiling, which creates a very large number of hit effects. The player then shoots as many webs as possible; this overfills the table in which the game keeps its sprites, and sprites begin to vanish. When no more webs can be shot and the hit effects are gone, the player goes back to the left, still trying to shoot webs, to where a launching barrel should be. If it worked, the barrel is not loaded and the way down to the water is free. The player should have only one character: with two, the game runs arbitrary code when the second one touches the water and will probably crash, and even getting off the animal before the water only delays the crash until the first one tries to get on again under water. Under water, when jumping out of it, or at the press of certain buttons, the animal turns into a copy of the first character in the animal's colours, and it cannot shoot webs because the table is still full. The player may be trapped and, if the level was never finished before, have to restart the console, the save file may be damaged, and a handheld version is not affected because it handles sprites differently."
+ },
+ "40": {
+  "gain": "A person-like character slides forward and keeps this momentum after leaving the ground, which is enough to get over short gaps or to glide off cliffs. This is the main gain; if the character also carries an animal that lets it fly, the speed of the slide is added to the flight.",
+  "how": "Both opponents have to play the same person-like character, which can put out an object that others can jump on. Each of the two jumps on the object that belongs to the other one. If they do this correctly, the jumps carry both of them up. The text does not explain the cause."
+ }
+}

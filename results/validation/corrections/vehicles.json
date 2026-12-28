@@ -1,0 +1,626 @@
+{
+ "family": "vehicles",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "base-trackmania",
+   "verdict": "confirmed",
+   "reason": "In the vehicle code every wheel that touches adds its own side force of min(20 x side speed, curve), and a sliding tyre keeps 35 % (x0.2 more while braking) plus a rest of 1.8 %.",
+   "action": "row corrected and note added",
+   "change": "grip of one axle -> grip of four wheels (80 x side speed up to 4 x the curve), 0.35 / 0.07 when sliding, 1.8 % rest",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 2,
+   "block": "base-trackmania",
+   "verdict": "refuted",
+   "reason": "0.3 is the wall limit in the car's published value file (0.2 on metal); the finding compared with the defaults in the code, which that file replaces.",
+   "action": "source link corrected",
+   "change": "no value changed; link to stadiumcar-values.json added",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 3,
+   "block": "base-trackmania",
+   "verdict": "refuted",
+   "reason": "Gravity 30 / 25 and the 0.03 air loss stand in the car's published value file that the cited rebuild loads.",
+   "action": "source link corrected",
+   "change": "note now says 'in code and in the car's published values'; link added",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 4,
+   "block": "tm-donut",
+   "verdict": "confirmed",
+   "reason": "The donut code ends the state when the steering changes sides, not only when a key is let go.",
+   "action": "row corrected and note added",
+   "change": "end condition: + steering changes sides; note names the tilt, water and touch conditions left out",
+   "demoBefore": 5.222,
+   "demoAfter": 5.252
+  },
+  {
+   "nr": 5,
+   "block": "tm-donut",
+   "verdict": "confirmed",
+   "reason": "Tyres, engine and brake are fully off while the donut lasts, and the 0.5 s return clock starts at its end.",
+   "action": "row corrected",
+   "change": "grip x0.01 for 0.5 s from the start -> 0 during the donut, then a 0.5 s return curve from its end",
+   "demoBefore": 5.222,
+   "demoAfter": 5.252
+  },
+  {
+   "nr": 6,
+   "block": "tm-donut-pull",
+   "verdict": "confirmed",
+   "reason": "It uses the same donut state code as tm-donut, so both corrections apply.",
+   "action": "row corrected and note added",
+   "change": "same donut rules; 'about 616' -> 'about 614' km/h; range [170.8,171.5] -> [170.3,171]",
+   "demoBefore": 171.19,
+   "demoAfter": 170.655
+  },
+  {
+   "nr": 7,
+   "block": "tm-bug-slide",
+   "verdict": "partly",
+   "reason": "Engine, brake and tyres are off during the donut and come back along a curve from its end, but the claimed full grip after 0.08 s does not hold while the brake is pressed.",
+   "action": "row corrected and note added",
+   "change": "mutes for 0.5 s from the start -> off during the donut plus a return curve; why and note rewritten",
+   "demoBefore": 80.801,
+   "demoAfter": 45.483
+  },
+  {
+   "nr": 8,
+   "block": "tm-bug-slide",
+   "verdict": "confirmed",
+   "reason": "This row runs through the same end condition (steering changes sides) in the donut code.",
+   "action": "row corrected",
+   "change": "end condition: + steering changes sides",
+   "demoBefore": 80.801,
+   "demoAfter": 45.483
+  },
+  {
+   "nr": 9,
+   "block": "tm-uberbug",
+   "verdict": "confirmed",
+   "reason": "It shares the donut state code, so the end condition and the return clock apply here too.",
+   "action": "row corrected",
+   "change": "same donut rules; range [140,311] -> [131,291]",
+   "demoBefore": 148.543,
+   "demoAfter": 139.334
+  },
+  {
+   "nr": 10,
+   "block": "tm-nosebug",
+   "verdict": "confirmed",
+   "reason": "It shares the donut state code; the demo already sits at the 1000 km/h limit (277.778 m/s), so its value stays.",
+   "action": "row corrected and note added",
+   "change": "same donut rules; note says engine and brake push only as far as you look forward",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 11,
+   "block": "tm-wall-bang",
+   "verdict": "refuted",
+   "reason": "Same as nr 2: 0.3 is the car's published wall limit (0.2 on metal), not the default in the code.",
+   "action": "source link corrected",
+   "change": "link to the value file added; why: + '(0.2 on metal)'",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 12,
+   "block": "tm-wall-climb",
+   "verdict": "confirmed",
+   "reason": "In the write-up and code the engine pushes along the nose, and most of the lift comes from the spring and the grip of the touching wheel.",
+   "action": "note or text corrected",
+   "change": "plain and note now say that the engine's force stands in for spring and grip; numbers unchanged",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 13,
+   "block": "tm-drift",
+   "verdict": "confirmed",
+   "reason": "The tyre force is per wheel and four wheels add up, so steering alone stays below the limit and only hard braking makes all tyres slide.",
+   "action": "row corrected and note added",
+   "change": "20 x side speed up to 80..55 -> 80 x up to 320..220, sliding 35 % or 7 % while braking",
+   "demoBefore": 0.212,
+   "demoAfter": 0.181
+  },
+  {
+   "nr": 14,
+   "block": "base-bugrigs",
+   "verdict": "confirmed",
+   "reason": "The code lifts the truck by up to 1024 units, moves it and traces down only by the lift plus the fall, and refuses when less than half fits: steps up to about 512, no snap off a ledge.",
+   "action": "row corrected and note added",
+   "change": "snapDown 1024 u -> 0, snapUp 1024 u -> 512 u",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 15,
+   "block": "base-bugrigs",
+   "verdict": "confirmed",
+   "reason": "g_bugrigs_air_steering is 1, so engine, brakes, steering and friction also run in the air.",
+   "action": "row corrected",
+   "change": "condition 'standing' removed from engine, brake, grip and friction; plain says it drives in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 16,
+   "block": "base-bugrigs",
+   "verdict": "confirmed",
+   "reason": "Pressing back subtracts 950 plus friction and, in the engine term, also 800 / (1 + (v/400)^2).",
+   "action": "row corrected and note added",
+   "change": "brake 950 u -> 950 u + 800 u / (1 + (v/400)^2)",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 17,
+   "block": "base-fzero-gx",
+   "verdict": "confirmed",
+   "reason": "The engine compares the hidden energy with the speed along the machine's body, not along the turned thrust direction.",
+   "action": "row corrected",
+   "change": "speed along the thrust -> speed along the body at the start of the frame",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 18,
+   "block": "base-fzero-gx",
+   "verdict": "confirmed",
+   "reason": "The energy loss in car.c has a further term of 0.02 x acceleration x side speed.",
+   "action": "row corrected",
+   "change": "side loss term added",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 19,
+   "block": "base-fzero-gx",
+   "verdict": "partly",
+   "reason": "0.2 is an absolute limit and not a fifth of 0.47, but four corners give 48 % (not 40 %) of the side speed, and the low limit holds while the tyres slide, not while the slide key is held.",
+   "action": "row corrected and note added",
+   "change": "0.47 and 0.094 per frame -> 48 % of the side speed, limit 0.47, and 0.2 until the slide is over",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 20,
+   "block": "base-fzero-gx",
+   "verdict": "confirmed",
+   "reason": "The brake lowers the hidden engine energy by at most 0.12 per frame; it does not push the machine itself.",
+   "action": "row corrected and note added",
+   "change": "60 m/s2 on the machine -> up to 0.12 per frame off the engine energy",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 21,
+   "block": "gx-snaking",
+   "verdict": "confirmed",
+   "reason": "The balance setting for full acceleration also changes acceleration to 0.735, top speed to 0.0921 and tyre grip to x0.875.",
+   "action": "row corrected and note added",
+   "change": "three set-up values added; straight driving now gives the published 952 km/h; range [330,700] -> [330,640]",
+   "demoBefore": 412.05,
+   "demoAfter": 378.377
+  },
+  {
+   "nr": 22,
+   "block": "base-mkwii",
+   "verdict": "confirmed",
+   "reason": "KartMove limits the speed after a wall to 0.4 x limit x (1 - share of the speed that goes into the wall).",
+   "action": "row corrected",
+   "change": "84 on any wall hit -> 40 % when scraping, down to 0 head-on",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 23,
+   "block": "mkwii-mini-turbo",
+   "verdict": "confirmed",
+   "reason": "The charge is 2 per frame always and 3 more only when the stick points into the drift by more than 0.4.",
+   "action": "row corrected and note added",
+   "change": "5 for a hard stick to either side, 0 without -> 2, +3 into the drift",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 24,
+   "block": "mkwii-zipper",
+   "verdict": "confirmed",
+   "reason": "The raised limit is max(old limit - 3, target), so it sinks by 3 units per frame.",
+   "action": "row corrected and note added",
+   "change": "limit x1.3 at once -> sinks to it by 3 units per frame",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 25,
+   "block": "base-mkds",
+   "verdict": "confirmed",
+   "reason": "ReduceKartSpeedByTurnRatio (0x1ec / 0x1000 = 12 %) shortens only the distance moved, on the ground, above about half speed and without the drift key; the stored speed stays.",
+   "action": "row corrected and note added",
+   "change": "steering lowers the limit to 0.88 -> steering lowers the ground covered by 12 %, eased in",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 26,
+   "block": "base-mkds",
+   "verdict": "confirmed",
+   "reason": "The grass factor closes 30 % of its gap per frame and the limit sinks by at most 4.9 % per frame.",
+   "action": "row corrected",
+   "change": "half limit at once -> within about a quarter of a second",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 27,
+   "block": "mkds-boost",
+   "verdict": "confirmed",
+   "reason": "The surface boost constant is 60 frames, refilled while you are on the pad; 90 frames belong to the mushroom.",
+   "action": "row corrected and note added",
+   "change": "pad 90 frames -> 60 frames",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 28,
+   "block": "mkds-snaking",
+   "verdict": "partly",
+   "reason": "Presses do count only after the landing of the hop, but the hop takes 14 frames and not 24, because the vertical speed on the ground is already negative.",
+   "action": "row corrected and note added",
+   "change": "presses count at once -> only after 14 frames; range [312,355] -> [301,342.5]",
+   "demoBefore": 334.908,
+   "demoAfter": 322.919
+  },
+  {
+   "nr": 29,
+   "block": "mkds-grass-proof",
+   "verdict": "confirmed",
+   "reason": "The mushroom has a second clock of 90 frames that clears the switch, so only a boost pad or a start boost keeps grass-proof alive.",
+   "action": "row corrected and note added",
+   "change": "works with a mushroom -> only with a boost pad, a mushroom ends it after 90 frames; range [130,185] -> [137.5,195.5]",
+   "demoBefore": 170.556,
+   "demoAfter": 180.307
+  },
+  {
+   "nr": 30,
+   "block": "mk64-triple-tap",
+   "verdict": "confirmed",
+   "reason": "A recount with the game's table and plain 'if' steps at 100cc gives 173 against 303; 191 against 312 come out only with 'else if' steps.",
+   "action": "note or text corrected",
+   "change": "191 instead of 312 -> 173 instead of 303",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 31,
+   "block": "base-rocket-league",
+   "verdict": "confirmed",
+   "reason": "Car.cpp keeps the jump push on for at least 0.025 s even after a tap and multiplies it by 0.62 during that time.",
+   "action": "row corrected and note added",
+   "change": "14.583 while held -> x0.62 in the first 0.025 s (always given), then full while held up to 0.2 s",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 32,
+   "block": "base-rocket-league",
+   "verdict": "confirmed",
+   "reason": "The coasting brake sits in the branch without any throttle, so it does not act while S is held.",
+   "action": "row corrected",
+   "change": "coasting brake also with S -> only without W and S",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 33,
+   "block": "base-rocket-league",
+   "verdict": "confirmed",
+   "reason": "The steering angle curve with a wheel base of 0.85 m gives 1.94 rad/s at 5 m/s, 2.0 at 14 and 1.7 at 23.",
+   "action": "row corrected and note added",
+   "change": "2.64 / 2.0 / 1.2 -> 1.94 / 2.0 / 1.7 rad/s at 5 / 14 / 23 m/s",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 34,
+   "block": "rl-boost",
+   "verdict": "confirmed",
+   "reason": "While boosting the code sets the throttle to 1, and a boost lasts at least 0.1 s.",
+   "action": "row corrected and note added",
+   "change": "boost without W: rocket only, braked -> rocket plus engine, no brake; shortest boost 0.1 s",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 35,
+   "block": "rl-flip",
+   "verdict": "confirmed",
+   "reason": "The 1.25 s are counted only after the push of the jump is over, so the window depends on how long you hold.",
+   "action": "row corrected",
+   "change": "always 1.45 s -> 1.25 s after the push ends (1.275 to 1.45 s); how: 1.4 s -> 1.25 s after the push",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 36,
+   "block": "rl-speedflip",
+   "verdict": "confirmed",
+   "reason": "The code takes the forward speed before the push, and below 1 m/s any backward direction counts as a flip backwards.",
+   "action": "row corrected and note added",
+   "change": "speed after the push -> speed at the start of the tick; case below 1 m/s added",
+   "demoBefore": 4.981,
+   "demoAfter": 4.987
+  },
+  {
+   "nr": 37,
+   "block": "rl-stall",
+   "verdict": "confirmed",
+   "reason": "The x0.65 comes before gravity in the tick, which gives a steady fall of 0.155 m/s; my small model falls 0.397 m and the row 0.389 m.",
+   "action": "row corrected",
+   "change": "braking after the move -> before gravity (also in rl-flip); note 0.1 -> 0.15 m/s",
+   "demoBefore": 0.384,
+   "demoAfter": 0.389
+  },
+  {
+   "nr": 38,
+   "block": "rl-stall",
+   "verdict": "confirmed",
+   "reason": "A flip without direction sets the same 'has flipped' mark and needs the same open time window.",
+   "action": "row corrected and note added",
+   "change": "own store, no time limit -> uses up the flip, same 1.25 s after a jump",
+   "demoBefore": 0.384,
+   "demoAfter": 0.389
+  },
+  {
+   "nr": 39,
+   "block": "rl-wall-drive",
+   "verdict": "confirmed",
+   "reason": "The engine force is read from one curve of speed, whatever surface the wheels touch, and it fades from 16 to 1.6 m/s2 at 14 m/s.",
+   "action": "row corrected",
+   "change": "16 m/s2 up to 14.1 -> 16 fading to 1.6 m/s2",
+   "demoBefore": 23.304,
+   "demoAfter": 23.299
+  },
+  {
+   "nr": 40,
+   "block": "line-rider-fling",
+   "verdict": "confirmed",
+   "reason": "My own copy of the grid loops (3 x 3 cells of 14, six rounds) over 2000 start heights gives 9 lines in 45 %, 10 in 51 to 52 % and 11 in 3 to 4 %.",
+   "action": "note or text corrected",
+   "change": "10 or 11 lines -> 9 to 11 lines",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 41,
+   "block": "rct-perpetual",
+   "verdict": "confirmed",
+   "reason": "In the track tables 5.62 to 5.86 belongs to the three-tile quarter turns; the five-tile ones give 4.86 to 4.92.",
+   "action": "note or text corrected",
+   "change": "large gentle curves -> tight (three-tile) curves of 25 degrees; large curves 4.9",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 42,
+   "block": "rct-perpetual",
+   "verdict": "confirmed",
+   "reason": "A straight 25 degree slope gives 4.77 per height, the same as a straight 60 degree slope (4.75), so only the tight curve gains.",
+   "action": "row corrected and note added",
+   "change": "1.363 on every 25 degree slope -> 1.363 only on pieces tagged tight curve, 1.13 on straight ones; range [24,28.5] -> [25.3,29.8]",
+   "demoBefore": 24.602,
+   "demoAfter": 25.896
+  },
+  {
+   "nr": 43,
+   "block": "double-volt",
+   "verdict": "confirmed",
+   "reason": "In Engine.cpp the 3 are lost only if the spin is above 0 after a right lean is taken back, or below 0 after a left one.",
+   "action": "row corrected and note added",
+   "change": "3 lost after any lean -> only if you spin against that lean",
+   "demoBefore": -27,
+   "demoAfter": -27
+  },
+  {
+   "nr": 44,
+   "block": "double-volt",
+   "verdict": "confirmed",
+   "reason": "rotationDelay 0.4 x 2.289 s = 0.916 s locks both leans, the way back comes after a quarter of it (0.229 s), and the keys are read as held, not as pressed.",
+   "action": "row corrected and note added",
+   "change": "no lock, way back after 0.1 s -> lock 0.916 s, way back 0.229 s, held keys repeat; demo 0.75 s -> 2.4 s with slower presses",
+   "demoBefore": -27,
+   "demoAfter": -27
+  },
+  {
+   "nr": 45,
+   "block": "swr-nose-down",
+   "verdict": "confirmed",
+   "reason": "The stick value is capped at 0.8 before it is multiplied by 0.4, so the most is 1.32.",
+   "action": "row corrected and note added",
+   "change": "x1.4 -> x1.32; plain 40 % -> up to 32 %; range [76,80.5] -> [75.4,79.9]",
+   "demoBefore": 78.25,
+   "demoAfter": 77.599
+  },
+  {
+   "nr": 46,
+   "block": "swr-nose-down",
+   "verdict": "confirmed",
+   "reason": "Nose up on the ground lowers the gas to 0.68 in the same way, and gas below 0.99 also limits the thrust to gas / (1 - gas).",
+   "action": "row corrected",
+   "change": "nose up without effect -> down to x0.68 near the ground, with that thrust limit",
+   "demoBefore": 78.25,
+   "demoAfter": 77.599
+  },
+  {
+   "nr": 47,
+   "block": "swr-nose-down",
+   "verdict": "confirmed",
+   "reason": "A boost needs one second of gas with the stick more than 0.7 forward, runs until the gas is let go or the brake is pressed, and adds a speed b / (b + 0.33) of its own.",
+   "action": "row corrected and note added",
+   "change": "Shift boosts at any time -> charge for 1 s first; own boost speed added (75 m/s, chosen); how rewritten",
+   "demoBefore": 78.25,
+   "demoAfter": 77.599
+  },
+  {
+   "nr": 48,
+   "block": "swr-nose-down",
+   "verdict": "confirmed",
+   "reason": "The speed is set from the thrust in the same tick, and without gas the thrust shrinks by a share per tick that depends on the pod.",
+   "action": "row corrected and note added",
+   "change": "lag of 1/8 s -> none; leak 3 per second -> 42 % per second (chosen, a typical pod); control range [65,70] -> [66.3,71.3]",
+   "demoBefore": 78.25,
+   "demoAfter": 77.599
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "tm-nose-slide",
+   "change": "Shares the donut rules. Demo stays 277.778 after a small change of the hands."
+  },
+  {
+   "block": "tm-island-slide",
+   "change": "Shares the donut rules. Demo 154.147 -> 153.735, range [154,180] -> [153.5,179.5]."
+  },
+  {
+   "block": "tm-speedslide",
+   "change": "Four-wheel grip and the 35 % of a sliding tyre; how, why and note rewritten, value link added. Demo 138.093 -> 159.566 [155.6,160.6], control 124.880 -> 145.676 [null,148.5]. Most of the rise comes from the higher start speed."
+  },
+  {
+   "block": "tm20-speedslide",
+   "change": "Same as tm-speedslide."
+  },
+  {
+   "block": "tm-wiggle",
+   "change": "Same grip rule. Demo 107.021 -> 106.110, control 92.975 -> 92.111, ranges kept."
+  },
+  {
+   "block": "tm20-ice-wiggle",
+   "change": "Not edited; its base and tyre row changed. Demo 62.548 -> 59.311, control 54.371 -> 50.467, ranges kept."
+  },
+  {
+   "block": "tm20-bobsleigh",
+   "change": "Grip now counts four wheels, so the slide stops sooner. Demo 59.910 -> 25.228 [21.5,28.5], control 52.484 -> 19.159 [null,20.5]."
+  },
+  {
+   "block": "tm-ice-slide",
+   "change": "The 1.8 % rest of tyre force is now in the row: a slide on ice fades over a second or two. Texts corrected. Demo 56.160 -> 36.746 [34.7,38.7], now read at 0.5 s."
+  },
+  {
+   "block": "tm20-icy-tyres",
+   "change": "Four-wheel grip. Demo 28.604 -> 10.003 [8.5,21] at 2.4 s, control 0.030 -> 1.333 [null,3.5]."
+  },
+  {
+   "block": "tm-wall-bang",
+   "change": "Besides nr 11: the demo moved because the base has stronger grip, 76.579 -> 73.418, range [74,82] -> [70.9,78.9]."
+  },
+  {
+   "block": "tm-wall-rub",
+   "change": "The 48 and 70 m/s2 stand in the published values: link added, plain made exact. Demo 55.757 -> 53.603 [51,63], control 81.500 -> 79.078."
+  },
+  {
+   "block": "tm20-wall-penalty",
+   "change": "Base grip changed. Demo 28.847 -> 25.532 [24.2,26.9], control 31.858 -> 29.400 [27.9,31.6]."
+  },
+  {
+   "block": "tm-turbo",
+   "change": "Link to the published values added; no number changed."
+  },
+  {
+   "block": "tm-turbo-red",
+   "change": "Link to the published values added; no number changed."
+  },
+  {
+   "block": "bugrigs-reverse",
+   "change": "Same air rule as base-bugrigs: 'standing' removed; letting go of S or pressing W stops you at once. Demo unchanged (223.597)."
+  },
+  {
+   "block": "mk8-tiers",
+   "change": "Same charge rule as mkwii-mini-turbo: 2 per frame, +3 when steering into the drift. Demo unchanged (33.600)."
+  },
+  {
+   "block": "mkdd-snaking",
+   "change": "Not edited; only its base changed. Demo 330.576 -> 330.186, range kept."
+  },
+  {
+   "block": "rl-wavedash",
+   "change": "Not edited; base jump and flip braking changed. Demo 22.824 -> 22.835, range kept."
+  },
+  {
+   "block": "rl-flip-reset",
+   "change": "Not edited; base changed. Demo 13.524 -> 13.575, range kept."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [
+  {
+   "block": "tm-nose-slide",
+   "what": "View pitch -85 -> -87 degrees; with -85 the corrected rules reach only 262.6 m/s."
+  },
+  {
+   "block": "tm-speedslide",
+   "what": "Start 420 -> 500 km/h with a new start angle, steering threshold 5.9 -> 5.5; the base's house steering cannot hold the slide at 420 with four-wheel grip. The note says so."
+  },
+  {
+   "block": "tm20-speedslide",
+   "what": "Same as tm-speedslide."
+  },
+  {
+   "block": "tm-ice-slide",
+   "what": "Read after 0.5 s instead of 1 s, because the slide now fades."
+  },
+  {
+   "block": "tm20-icy-tyres",
+   "what": "Length 2.2 -> 2.4 s."
+  },
+  {
+   "block": "gx-snaking",
+   "what": "Steer for 0.1 s before Shift is held; holding Shift from the start gives full grip in the game's code, so the tyres never slide."
+  },
+  {
+   "block": "mkds-snaking",
+   "what": "First hold 0.083 -> 0.25 s, because presses count only after the hop."
+  },
+  {
+   "block": "mkds-grass-proof",
+   "what": "First holds 0.25 s; the demo starts over a boost pad instead of pressing E; the guessed mini-turbo length went from 42 to 52 frames."
+  },
+  {
+   "block": "rct-perpetual",
+   "what": "Hands unchanged; the three downhill pieces of the room got the tag 'tight curve'."
+  },
+  {
+   "block": "double-volt",
+   "what": "Pause between presses 0.2 -> 0.9 s, length 0.75 -> 2.4 s, because the game takes a lean only every 0.92 s. Still three double presses."
+  }
+ ],
+ "elsewhere": [
+  "data/solutions/course-car.json and data/levels/course-car.json use base-trackmania, tm-drift, tm-speedslide and tm-turbo: the recorded run and times were made with the old rules and need a new recording (generator: tools/levels/courses.mjs). I did not replay it.",
+  "data/solutions/course-kart.json and data/levels/course-kart.json use base-mkds and mkds-snaking: same problem. I did not replay it.",
+  "docs/catalogue.md is generated and still has the old texts, for example lines 808 (gentle curve) and 823 (40 % faster). Run npm run docs.",
+  "research/reports/search-vehicles.md lines 33 and 35 say 5.62 to 5.86 for large gentle curves; it is the tight three-tile curves.",
+  "research/reports/search-vehicles.md line 100 says Mario needs 191 steps instead of 312; it is 173 instead of 303.",
+  "tools/illustrate.ts shows gx-snaking, so its picture may need to be drawn again.",
+  "data/tricks/air-basics.json (space-flying-fzero-gx) and data/tricks/more-tricks.json (mkwii-wheelie, mkwii-start-boost, mkwii-standstill-turbo, tm-engine-off, tm-full-gas, tm-no-brakes, tm-no-steering) stand on vehicle bases I changed. I ran both files read-only and all their demos are still in range; nothing to change there."
+ ],
+ "stillWrong": [
+  "mkds-grass-proof works only if a mini-turbo lasts longer than a whole drift (about 48 frames). The real length was not found; 52 frames is a guess and the note says so.",
+  "mkds-snaking and mkwii-mini-turbo: the boost length of 30 frames is still a guess (named in the notes).",
+  "tm-speedslide and tm20-speedslide: the steering of the base car is a house value and holds the slide only from about 500 km/h; the game can do it from 400.",
+  "tm-bug-slide: the game twists the car during a donut, the row does not, so the next donut comes later than in the game (in the note).",
+  "rl-stall: touching a wall or the ball in the air gives the flip back in the game, but the row allows only one stall until you land. This is not in the note.",
+  "rl-boost: after a very short tap the coasting brake acts for the rest of the 0.1 s. This is not in the note.",
+  "swr-nose-down: the 4, 130 m/s, 75 m/s and the 42 % per second are chosen for one kind of pod; overheating and the turning cost of a low nose are left out (in the note).",
+  "rct-perpetual: the demo shows the tight curve as a straight slope with a tag, because the rooms have no curved pieces (in the note)."
+ ],
+ "summary": "All 48 findings were checked against the code: 42 confirmed, 3 partly (7, 19, 28), 3 refuted (2, 3, 11). For the refuted ones I changed no number, only added the link to the car's published values. In total 44 blocks in data/tricks/vehicles.json changed; three more only have new demo values. After the last edit all 79 demos and their controls are in range, and the form check for the changed blocks passed (92 tests). No badge, cause, control setting or rival was changed; only expected ranges.\n\nTwo demos lost a lot of speed: tm-bug-slide (80.8 to 45.5 m/s) and tm20-bobsleigh (59.9 to 25.2). gx-snaking fell from 412 to 378 m/s, and its straight speed now matches the published 952 km/h. tm-ice-slide and tm20-icy-tyres also read lower, but their demos now run for a different time. The speedslide demos read higher mainly because they start faster (500 instead of 420 km/h). rct-perpetual keeps its gain only on slopes tagged as tight curves, and mkds-grass-proof now needs a boost pad instead of a mushroom.\n\nThe recorded car and kart course runs were made with the old rules and need a new recording.\n\nOne slip about staying blind: a wide text search over research/ also printed a few lines from the raw rival review files in research/raw/rivals (ratings for line-rider-fling and rct-perpetual). I did not open those files and changed no rival or control because of it. I saw no experiment results."
+}

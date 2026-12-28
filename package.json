@@ -21,6 +21,8 @@
     "solve": "tsx tools/solve.ts",
     "levels": "node tools/build-levels.mjs",
     "docs": "tsx tools/docs.ts",
+    "paper": "node tools/paper.mjs",
+    "posters": "node tools/posters.mjs",
     "analysis": "tsx tools/counts.ts && uv run -q --system-certs --python 3.13 --with-requirements analysis/requirements.txt python analysis/main.py",
     "experiment": "esbuild experiments/main.ts --bundle --platform=node --format=esm --external:esbuild --outfile=build/experiments.mjs --log-level=warning && node build/experiments.mjs",
     "check": "npm run lint && npm run check:names && npm run test && npm run build"
@@ -37,7 +39,6 @@
     "@types/three": "^0.188.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "fast-check": "^5.0.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

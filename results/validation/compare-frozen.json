@@ -1,0 +1,210 @@
+[
+ {
+  "id": "circle-jump-half-life",
+  "ours": 12.430160194280697,
+  "second": 12.430160182470177,
+  "off": 9.501503108701103e-10,
+  "same": true
+ },
+ {
+  "id": "double-jump-cpm",
+  "ours": 9.095,
+  "second": 9.1,
+  "off": 0.0005494505494504402,
+  "same": true
+ },
+ {
+  "id": "gauss-boost-half-life",
+  "ours": 25,
+  "second": 25,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "grapple-quake-2-ctf",
+  "ours": 16.18480966833891,
+  "second": 16.19395729402431,
+  "off": 0.0005648789557309986,
+  "same": true
+ },
+ {
+  "id": "grenade-jump-quake-3",
+  "ours": 5.337373378593719,
+  "second": 5.5913283576237385,
+  "off": 0.045419435738155704,
+  "same": false
+ },
+ {
+  "id": "ladder-half-life",
+  "ours": 9.659194264256207,
+  "second": 9.659194264057703,
+  "off": 2.055081600625248e-11,
+  "same": true
+ },
+ {
+  "id": "line-rider-fling",
+  "ours": 255.74999999999997,
+  "second": null
+ },
+ {
+  "id": "load-elevator-hl2-2013",
+  "ours": -2.543749999999966,
+  "second": -2.5437499999999664,
+  "off": 1.7458052475678368e-16,
+  "same": true
+ },
+ {
+  "id": "mkds-boost",
+  "ours": 29.77305854435639,
+  "second": 29.765127804342967,
+  "off": 0.00026644401010324556,
+  "same": true
+ },
+ {
+  "id": "prestrafe-simplekz",
+  "ours": 6.913580250000001,
+  "second": 6.913580250000001,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "quickgauss-half-life",
+  "ours": 25,
+  "second": 25,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "rampslide-half-life-2",
+  "ours": 15.311946471009339,
+  "second": 15.311679267772398,
+  "off": 0.000017450942660709562,
+  "same": true
+ },
+ {
+  "id": "side-hop-half-life-2",
+  "ours": 13.286557685643437,
+  "second": 13.286557708885173,
+  "off": 1.749266902413628e-9,
+  "same": true
+ },
+ {
+  "id": "superswim",
+  "ours": -89.85000000016387,
+  "second": -90.15000000008897,
+  "off": 0.0033277870207964024,
+  "same": true
+ },
+ {
+  "id": "tm-air-gas",
+  "ours": 241.38773446420205,
+  "second": 252.4526606849119,
+  "off": 0.043829707283299615,
+  "same": false
+ },
+ {
+  "id": "air-strafe-quake",
+  "ours": 10.222523937239849,
+  "second": 10.222523937218645,
+  "off": 2.0742794756115874e-12,
+  "same": true
+ },
+ {
+  "id": "boosted-uppercut",
+  "ours": 8.6905299554526,
+  "second": 8.6905299554526,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "climb-out-of-water-quake-3",
+  "ours": 0.9621999999999999,
+  "second": 0.9601200000000003,
+  "off": 0.002166395867182891,
+  "same": true
+ },
+ {
+  "id": "conc-throw-fortress-forever",
+  "ours": 23.275238660273793,
+  "second": 23.217988700973983,
+  "off": 0.0024657587716634694,
+  "same": true
+ },
+ {
+  "id": "grappling-hook-tf2",
+  "ours": 18.750000000000004,
+  "second": 18.644611448886902,
+  "off": 0.005652493826541673,
+  "same": true
+ },
+ {
+  "id": "hyper-celeste",
+  "ours": 27.733333333333334,
+  "second": 27.733333333333356,
+  "off": 7.686159401251077e-16,
+  "same": true
+ },
+ {
+  "id": "left-right-zelda-2",
+  "ours": 23.625,
+  "second": 23.625,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "red-lines-line-rider",
+  "ours": 413.2,
+  "second": 413.2,
+  "off": 0,
+  "same": true
+ },
+ {
+  "id": "rl-flip-reset",
+  "ours": 13.523625407590705,
+  "second": 13.721972019565767,
+  "off": 0.014454672527552519,
+  "same": false
+ },
+ {
+  "id": "side-hop-ocarina",
+  "ours": 18.509558506285106,
+  "second": 18.1868832507684,
+  "off": 0.017742196453758706,
+  "same": false
+ },
+ {
+  "id": "sidestep-boost-mirrors-edge",
+  "ours": 6.154416115294373,
+  "second": 6.227783752765713,
+  "off": 0.011780697658096872,
+  "same": false
+ },
+ {
+  "id": "slope-landing-fix-momentum",
+  "ours": 2.763986721652116,
+  "second": 2.7639867216521194,
+  "off": 1.2853584465401972e-15,
+  "same": true
+ },
+ {
+  "id": "train-boost-half-life",
+  "ours": 26.4,
+  "second": 0,
+  "off": 26399999999.999996,
+  "same": false
+ },
+ {
+  "id": "wallstrafe-half-life",
+  "ours": 9.58484103601606,
+  "second": 9.584841036039606,
+  "off": 2.4565467301666604e-12,
+  "same": true
+ },
+ {
+  "id": "wolf-slope-jump",
+  "ours": 14.708333333333332,
+  "second": 14.708333333333332,
+  "off": 0,
+  "same": true
+ }
+]

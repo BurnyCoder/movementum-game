@@ -1,0 +1,665 @@
+{
+ "family": "quake3-climb",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "rocket-jump-cpm",
+   "verdict": "confirmed",
+   "reason": "One re-creation sets the push scale to 1 when target and attacker are the same, the other has no factor at all, so your own rocket gives 5 per damage point.",
+   "action": "row corrected and note added",
+   "change": "perPoint 6 -> 5; plain, why and note rewritten (about 400 -> about 360 units high); expect [11, 12] -> [8.55, 9.55]. The demo values are for findings 1, 2, 3 and 53 together",
+   "demoBefore": 11.546,
+   "demoAfter": 9.046
+  },
+  {
+   "nr": 2,
+   "block": "rocket-jump-cpm",
+   "verdict": "confirmed",
+   "reason": "The raised centre of 40 is used only for other players; for yourself both re-creations add 24.",
+   "action": "row corrected",
+   "change": "aimOffset 64 -> 48 u (minus half the body height); demo together with 1, 3, 53",
+   "demoBefore": 11.546,
+   "demoAfter": 9.046
+  },
+  {
+   "nr": 3,
+   "block": "rocket-jump-cpm",
+   "verdict": "confirmed",
+   "reason": "The setting of 1000 is listed, but the line that would use it is commented out, and the rocket starts with 900.",
+   "action": "row corrected and note added",
+   "change": "rocket speed 1000 -> 900 u/s (also in the prestep); the two g_combat.c re-creation links added to sources; demo together with 1, 2, 53",
+   "demoBefore": 11.546,
+   "demoAfter": 9.046
+  },
+  {
+   "nr": 4,
+   "block": "perfect-hop-simplekz",
+   "verdict": "confirmed",
+   "reason": "One step after landing always counts; two or three steps count only if the jump key was also down shortly before.",
+   "action": "row corrected and note added",
+   "change": "condition [since:land] < 3.5/128 -> also asks for the earlier press; hands now tap Space before landing; plain, how and note adjusted. The old hands with the new row give 5.77, control 5.771",
+   "demoBefore": 6.25,
+   "demoAfter": 6.25
+  },
+  {
+   "nr": 5,
+   "block": "multi-bhop-climb",
+   "verdict": "confirmed",
+   "reason": "In the published engine code a standing jump adds to the speed that already lost half a step of gravity; the jump code of CS:GO itself is not published, but the 64.84 against 66 units in the climb guide fit.",
+   "action": "row corrected",
+   "change": "keep stays 0, add 301.99 -> 301.99 + up speed when standing (written in add so that the planned rival \"keep: 1\" still differs from the row); demo ends at 2.96 s instead of 3 s",
+   "demoBefore": 11.963,
+   "demoAfter": 11.916
+  },
+  {
+   "nr": 6,
+   "block": "stamina-climb",
+   "verdict": "confirmed",
+   "reason": "Half-Life's published code jumps with sqrt(2*800*45) = 268.3, which fits the 0.66 s that both cited texts name.",
+   "action": "row corrected and note added",
+   "change": "base-climb-16 jump 301.99 -> 268.33; 20 -> 23 percent lower; demo read at 0.97 s instead of 1.1 s; expect [1.1, 1.16] -> [0.84, 0.9]; control range [1.36, 1.45] -> [1.07, 1.16] (now 1.114)",
+   "demoBefore": 1.139,
+   "demoAfter": 0.871
+  },
+  {
+   "nr": 7,
+   "block": "base-kzt",
+   "verdict": "confirmed",
+   "reason": "Engine code: standing adds to the half step of gravity, crouched sets the speed; the climb guide's 64.84 against 66 units fits (the CS:GO jump code itself is not published).",
+   "action": "row corrected and note added",
+   "change": "keep 0 -> 1 when standing, 0 when crouched or C was already held; standing jump 57.0 -> 55.9 u, crouched stays 57.0 u",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 8,
+   "block": "base-rocket-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "The jump adds 289 to the speed that already lost half a step of gravity.",
+   "action": "row corrected",
+   "change": "keep 0 -> 1 when standing; jump height 52.2 -> 50.1 u",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 9,
+   "block": "base-rocket-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "The jump function returns for a crouched player before the hop cap and the jump.",
+   "action": "row corrected and note added",
+   "change": "jump and hop cap also need \"!crouched\"",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 10,
+   "block": "base-rocket-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "The crouch speed is applied only with ground under you.",
+   "action": "row corrected",
+   "change": "forward 80 whenever crouched -> 80 only on the ground, 240 in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 11,
+   "block": "base-rocket-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "After the push every ground step cuts the speed to 240 and the backwards part to 216.",
+   "action": "row corrected and note added",
+   "change": "two ground cap rules added at the end; running at 600 becomes 240 (was 530)",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 12,
+   "block": "base-rocket-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "While you rise at up to 250 the surface friction is 0.25 and multiplies the air push.",
+   "action": "row corrected and note added",
+   "change": "air push a quarter as hard while rising at 0 to 250",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 13,
+   "block": "base-sticky-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "Same jump code as in the rocket mode.",
+   "action": "row corrected",
+   "change": "keep 0 -> 1 when standing",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 14,
+   "block": "base-sticky-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "Both modes based on Team Fortress 2 forbid jumping while crouched.",
+   "action": "row corrected and note added",
+   "change": "jump and hop cap also need \"!crouched\"",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 15,
+   "block": "base-sticky-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "The crouch speed is applied only with ground under you.",
+   "action": "row corrected",
+   "change": "forward 93.33 whenever crouched -> only on the ground, 280 in the air",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 16,
+   "block": "base-sticky-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "Every ground step cuts the speed to 280 and the backwards part to 252.",
+   "action": "row corrected and note added",
+   "change": "two ground cap rules added at the end",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 17,
+   "block": "base-sticky-jump-momentum",
+   "verdict": "confirmed",
+   "reason": "While you rise at up to 250 the air push is multiplied by 0.25.",
+   "action": "row corrected and note added",
+   "change": "air push a quarter as hard while rising at 0 to 250",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 18,
+   "block": "base-ahop-momentum",
+   "verdict": "confirmed",
+   "reason": "The jump first adds a share of the forward input along the view, limited by the cap; S turns the sign round, and crouch is tested before sprint.",
+   "action": "row corrected and note added",
+   "change": "only a cut above the limit -> also the W bonus below it, sign from W or S, crouch before sprint; W from 190 now gives 285 (was 190). The rule stays a pull so that the control \"push: travel\" keeps its meaning",
+   "demoBefore": 17.875,
+   "demoAfter": 17.875
+  },
+  {
+   "nr": 19,
+   "block": "base-ahop-momentum",
+   "verdict": "confirmed",
+   "reason": "Standing adds 160 to the speed that already lost half a step of gravity, crouched sets it.",
+   "action": "row corrected",
+   "change": "keep 0 -> 1 when standing",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 20,
+   "block": "base-ahop-momentum",
+   "verdict": "confirmed",
+   "reason": "The crouch factor of a third is applied only with ground under you.",
+   "action": "row corrected",
+   "change": "forward 63 whenever crouched -> only on the ground",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 21,
+   "block": "base-ahop-momentum",
+   "verdict": "confirmed",
+   "reason": "While you rise at up to 140 the air push is multiplied by 0.25.",
+   "action": "row corrected and note added",
+   "change": "air push a quarter as hard while rising at 0 to 140",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 22,
+   "block": "base-ahop-momentum",
+   "verdict": "confirmed",
+   "reason": "The mode takes over the general top speed of 3500 along each map direction.",
+   "action": "row corrected",
+   "change": "no top speed -> 3500 u/s per map direction, added at the end",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 23,
+   "block": "base-old-kz",
+   "verdict": "confirmed",
+   "reason": "The input is cut to 320 and then multiplied by 0.34, on the ground and in the air.",
+   "action": "row corrected and note added",
+   "change": "crouched 85 -> 108.8",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 24,
+   "block": "base-old-kz",
+   "verdict": "confirmed",
+   "reason": "The mode uses the general setting of 1 unit; only the rocket, sticky and ahop modes set 2.",
+   "action": "row corrected",
+   "change": "probe 2 u -> 1 u in both ground rules",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 25,
+   "block": "base-old-kz",
+   "verdict": "confirmed",
+   "reason": "The mode sets 3500 along each map direction by name.",
+   "action": "row corrected",
+   "change": "no top speed -> 3500 u/s",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 26,
+   "block": "base-trick-surf",
+   "verdict": "confirmed",
+   "reason": "0.34 times 260 is 88.4, on the ground and in the air.",
+   "action": "row corrected and note added",
+   "change": "crouched 85 -> 88.4",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 27,
+   "block": "base-trick-surf",
+   "verdict": "confirmed",
+   "reason": "The mode uses the general setting of 1 unit.",
+   "action": "row corrected",
+   "change": "probe 2 u -> 1 u in both ground rules",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 28,
+   "block": "prestrafe-kztimer",
+   "verdict": "confirmed",
+   "reason": "The plugin asks only for A or D, turning and a speed above 248.9, not for W or S.",
+   "action": "row corrected and note added",
+   "change": "condition [throttle] != 0 removed; with A alone 6.25 -> 6.90. The demo itself stays 6.901",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 29,
+   "block": "prestrafe-simplekz",
+   "verdict": "confirmed",
+   "reason": "This mode sets friction 5.2; 5.0 belongs to KZTimer.",
+   "action": "row corrected",
+   "change": "friction 5 -> 5.2 (own rule replaces the one of the base); demo stays 6.914",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 30,
+   "block": "prestrafe-simplekz",
+   "verdict": "confirmed",
+   "reason": "The bonus raises the top speed itself, and the ground push is made from that speed.",
+   "action": "row corrected",
+   "change": "baseBelow 6.5 * wish speed -> 6.5 * (wish speed + bonus); demo stays 6.914",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 31,
+   "block": "prestrafe-simplekz",
+   "verdict": "confirmed",
+   "reason": "The reset deletes both the bonus and the remembered turn rate.",
+   "action": "row corrected",
+   "change": "changing the turning side now also deletes the turn rate (rule inserted behind the rules that control and rivals use); demo stays 6.914",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 32,
+   "block": "perfect-hop-kztimer",
+   "verdict": "confirmed",
+   "reason": "The cap is applied only to a jump in the first step after landing.",
+   "action": "row corrected and note added",
+   "change": "condition [since:land] < 1.5/128 added; plain, why and note adjusted; three steps late at 450 now leaves with 399 (was 380). The demo stays 9.500",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 33,
+   "block": "edge-friction-climb",
+   "verdict": "confirmed",
+   "reason": "The code looks 16 units ahead and the body is 32 wide.",
+   "action": "note or text corrected",
+   "change": "why: one body width -> half a body width",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 34,
+   "block": "haste-quake-3",
+   "verdict": "confirmed",
+   "reason": "Haste only multiplies the speed by 1.3; Space and C still share the push, and the wish direction in the air is flat.",
+   "action": "row corrected",
+   "change": "forward uses 1.3 times the corrected Quake III formula, the up part is gone; W and Space in the air 488 -> 416. The demo stays 10.400",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 35,
+   "block": "swim-quake-3",
+   "verdict": "confirmed",
+   "reason": "The up and down keys count when the game asks whether any key is held.",
+   "action": "row corrected",
+   "change": "[keys pressed] -> sum of all key directions; Space alone now rises at 160 (sank at 60). The demo stays 2.000",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 36,
+   "block": "climb-out-of-water-quake-3",
+   "verdict": "confirmed",
+   "reason": "The check asks for no key at all.",
+   "action": "row corrected",
+   "change": "key:forward removed, how adjusted; near the edge without a key 0 -> 0.962. The demo stays 0.962",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 37,
+   "block": "climb-out-of-water-quake-3",
+   "verdict": "confirmed",
+   "reason": "The whole velocity is replaced by 200 along the view, then up is set to 350.",
+   "action": "row corrected",
+   "change": "sideways speed is now set to 0, and the 200 shrink when you look up or down",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 38,
+   "block": "climb-out-of-water-quake-3",
+   "verdict": "confirmed",
+   "reason": "The shared clock runs for 2000 ms and the speed from before a hit is put back while it runs.",
+   "action": "row corrected and note added",
+   "change": "rule added that gives back the 200 when the pool wall takes it; the note names the wall. The demo stays 0.962",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 39,
+   "block": "skimming-quake-3",
+   "verdict": "confirmed",
+   "reason": "The code gives 2 ms per damage point, at least 50 and at most 200.",
+   "action": "row corrected",
+   "change": "always 200 ms -> 50 to 200 ms by damage points; the demo stays 15.000",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 40,
+   "block": "groundboost-quake-3",
+   "verdict": "confirmed",
+   "reason": "While the knockback clock runs, gravity is also taken off on the ground.",
+   "action": "row corrected and note added",
+   "change": "gravity rule added; expect [11.7, 12.05] -> [11.75, 12.1]; demo values together with 41",
+   "demoBefore": 12,
+   "demoAfter": 12.035
+  },
+  {
+   "nr": 41,
+   "block": "groundboost-quake-3",
+   "verdict": "confirmed",
+   "reason": "The clock starts only if it is not running, and a hard landing runs it for 250 ms.",
+   "action": "row corrected and note added",
+   "change": "a blast within 250 ms after a hard landing starts no slide; demo values together with 40",
+   "demoBefore": 12,
+   "demoAfter": 12.035
+  },
+  {
+   "nr": 42,
+   "block": "hard-landing-slide-quake-3",
+   "verdict": "confirmed",
+   "reason": "The knockback flag is still set, so gravity is taken off on the ground too.",
+   "action": "row corrected",
+   "change": "gravity rule added; the range [18.6, 19.5] still fits and stays",
+   "demoBefore": 19.203,
+   "demoAfter": 19.22
+  },
+  {
+   "nr": 43,
+   "block": "overbounce-up-quake-3",
+   "verdict": "confirmed",
+   "reason": "The fall is laid along the floor and stretched back to its old length, so a slope gives speed down the slope and not upward.",
+   "action": "row corrected and note added",
+   "change": "works only on a flat floor; best upward speed on a 10 degree slope 17.4 -> 0. The demo stays 18.560",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 44,
+   "block": "overbounce-up-quake-3",
+   "verdict": "confirmed",
+   "reason": "The code asks for upward speed as well as more than 10 along the normal.",
+   "action": "row corrected",
+   "change": "liftOff 10 u/s -> 10 u/s only while you move up",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 45,
+   "block": "overbounce-quake-3",
+   "verdict": "confirmed",
+   "reason": "Same line of code as in finding 44.",
+   "action": "row corrected",
+   "change": "liftOff 10 u/s -> 10 u/s only while you move up; the demo stays 19.057",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 46,
+   "block": "base-cpm",
+   "verdict": "confirmed",
+   "reason": "The CPM re-creations keep the ground check of Quake III.",
+   "action": "row corrected",
+   "change": "liftOff 10 u/s -> 10 u/s only while you move up; the demo stays 8.000",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 47,
+   "block": "base-cpm",
+   "verdict": "confirmed",
+   "reason": "Both re-creations keep the sharing of the push with Space and C as a third direction.",
+   "action": "row corrected and note added",
+   "change": "forward 320 -> shared with Space (in the air) and C; W with Space on the ground stays 320",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 48,
+   "block": "base-cpm",
+   "verdict": "confirmed",
+   "reason": "At the landing step the key must be down; a press released before does nothing.",
+   "action": "row corrected",
+   "change": "jump also needs \"key:jump\"",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 49,
+   "block": "bhop-quake-3",
+   "verdict": "confirmed",
+   "reason": "At the landing step the key must be down.",
+   "action": "row corrected",
+   "change": "jump also needs \"key:jump\"; the range [22.9, 23.7] stays; control 10.654 -> 12.883, still in its range",
+   "demoBefore": 23.309,
+   "demoAfter": 23.349
+  },
+  {
+   "nr": 50,
+   "block": "held-jump-quake-3",
+   "verdict": "confirmed",
+   "reason": "On the ground a held Space is cleared, and the crouch limit of 80 is a cap that is not multiplied.",
+   "action": "row corrected and note added",
+   "change": "forward = the smaller of the crouch cap and the shared speed; Space counts only in the air. The demo stays 11.268",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 51,
+   "block": "ad-strafe-cpm",
+   "verdict": "confirmed",
+   "reason": "With the numbers of this block W and a side key gain more at every speed, so there is no crossover at 600.",
+   "action": "note or text corrected",
+   "change": "note: below about 600 ... gains more -> W and a side key always gain more; A or D alone turns more sharply",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 52,
+   "block": "rocket-jump-quake-3",
+   "verdict": "confirmed",
+   "reason": "A blast works only if a line from it to your middle or to one of four points beside it is free.",
+   "action": "row corrected",
+   "change": "\"walls\": \"block it\" added; the demo stays 9.046",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 53,
+   "block": "rocket-jump-cpm",
+   "verdict": "confirmed",
+   "reason": "Same check for cover as in Quake III.",
+   "action": "row corrected",
+   "change": "\"walls\": \"block it\" added; the demo change of this block comes from findings 1 to 3",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 54,
+   "block": "grenade-jump-quake-3",
+   "verdict": "confirmed",
+   "reason": "Same check for cover as for the rocket.",
+   "action": "row corrected",
+   "change": "\"walls\": \"block it\" added; the demo stays 5.337",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 55,
+   "block": "plasma-climb-quake-3",
+   "verdict": "confirmed",
+   "reason": "Same check for cover as for the rocket.",
+   "action": "row corrected",
+   "change": "\"walls\": \"block it\" added; the demo stays 10.681",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 56,
+   "block": "bfg-boost-quake-3",
+   "verdict": "confirmed",
+   "reason": "Same check for cover as for the rocket.",
+   "action": "row corrected",
+   "change": "\"walls\": \"block it\" added; the demo stays 9.046",
+   "demoBefore": null,
+   "demoAfter": null
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "base-climb-16",
+   "change": "Holds the correction of finding 6 (jump 301.99 -> 268.33, note). Also: crouching takes 0.4 s on the ground, as in pm_shared.c. Demo stays 6.250."
+  },
+  {
+   "block": "weird-jump-climb",
+   "change": "Same rule as finding 5: a standing jump adds to the half step of gravity. Demo stays 8.162."
+  },
+  {
+   "block": "drop-bhop-climb",
+   "change": "Same rule as finding 6: jump 301.99 -> 268.33; note 49 / 45 / 57 -> 38 / 35 / 45 units; hands re-timed. Demo 7.255 -> 7.255, control 1.142 -> 1.677 (range up to 5)."
+  },
+  {
+   "block": "count-jump-climb",
+   "change": "Same rule as finding 6: jump 301.99 -> 268.33. Demo stays 7.423."
+  },
+  {
+   "block": "long-jump-climb",
+   "change": "The lower standing jump of base-kzt shortens the jump: note 0.755 -> 0.747 seconds and 208 -> 206 units, 1.6 now named with 0.67 seconds. Demo stays 0.002, control -0.822 -> -0.888, ranges unchanged."
+  },
+  {
+   "block": "crouch-jump-kztimer",
+   "change": "Follows from finding 7: the ledge of 66 is now only cleared with C one step before the jump, 64.84 with C after it. how and note changed, hands re-timed. For this to work the crouch rule got a wait of 0.1 s on the ground. That number is my guess, no source gives it, and the note says so. Without it the demo gave 0.002 and the trick failed. Demo 1.627 -> 1.627."
+  },
+  {
+   "block": "base-surf-momentum",
+   "change": "Same rules as findings 21, 26, 27: crouched 85 -> 88.4, probe 2 -> 1 u, quarter air push while rising at 0 to 140; also crouch times on the ground, lift-off 250 while standing, note. Demo stays 87.500."
+  },
+  {
+   "block": "base-bhop-momentum",
+   "change": "Same corrections as base-surf-momentum. Demo stays 150.000."
+  },
+  {
+   "block": "base-conc-momentum",
+   "change": "Same rules as findings 7, 21, 23, 24: crouched 107 -> 108.8, probe 1 u, standing jump adds, quarter air push, crouch 0.4 s, lift-off, note, two links to the mode's code added. Demo stays 50.000."
+  },
+  {
+   "block": "base-bhop-hl1-momentum",
+   "change": "Crouching takes 0.4 s on the ground, as in pm_shared.c. Demo stays 1.126."
+  },
+  {
+   "block": "base-old-kz, base-trick-surf, base-ahop-momentum",
+   "change": "Beyond their findings: crouch and stand-up times on the ground, lift-off 250 at the start of the step; old-kz and trick-surf also the quarter air push. Demos unchanged."
+  },
+  {
+   "block": "base-rocket-jump-momentum, base-sticky-jump-momentum",
+   "change": "Beyond their findings: crouching and standing up take 0.2 s on the ground. Demos stay 7.200 and 8.400."
+  },
+  {
+   "block": "perfect-hop-kztimer, hop-cap-climb",
+   "change": "No early press, for the same reason."
+  }
+ ],
+ "predictionsTouched": [],
+ "handsChanged": [
+  {
+   "block": "perfect-hop-simplekz",
+   "what": "A short tap of Space just before landing added (0.1523 s wait, 0.0078 s tap); then as before."
+  },
+  {
+   "block": "stamina-climb",
+   "what": "Read at 0.97 s instead of 1.1 s, because the second jump now peaks at about 0.96 s."
+  },
+  {
+   "block": "multi-bhop-climb",
+   "what": "Ends at 2.96 s instead of 3 s, because the fourth landing now comes at about 2.98 s."
+  },
+  {
+   "block": "drop-bhop-climb",
+   "what": "One strafe to the right of 0.25 s -> right 0.05 s, left 0.1 s, right 0.1 s, so that the lower jump still falls off the ledge and does not land on it again."
+  },
+  {
+   "block": "crouch-jump-kztimer",
+   "what": "Forward and jump, C after 0.1 s -> forward and C for one step, then jump as well."
+  }
+ ],
+ "elsewhere": [
+  "data/solutions/course-defrag.json: the stored run no longer finishes. tests/levels.test.ts \"course-defrag\" FAILS because of my corrections. With my old rows the run still finishes in 13.28 s; the new base-cpm alone and the new rocket-jump-cpm alone each stop it. It must be solved again (npm run solve), and medals made from it checked. I did not touch it.",
+  "data/solutions/course-trick-surf.json: the stored run no longer finishes. tests/levels.test.ts \"course-trick-surf\" FAILS because of the new base-trick-surf (13.05 s with the old row). Same remedy.",
+  "puzzle-hop-and-blast (uses rocket-jump-quake-3) still passes. I ran only these three level tests, not the others.",
+  "docs/catalogue.md is generated by tools/docs.ts and still has the old texts, for example line 263 (\"20 percent lower\") and line 306 (\"pushes a fifth harder: about 400 units high\"). It must be generated again.",
+  "data/tricks/base.json, base-quake-3: the ground rule still has \"liftOff\": \"10 u/s\" without the condition that you move up (same rule as findings 44 to 46).",
+  "data/tricks/essentials.json, hop-cap and back-hop: the hop cap has no W bonus below the limit (finding 18), and the control or crouch order there should be compared with the same code.",
+  "data/tricks/tf2.json, hop-cap-tf2: the cap does not ask for \"!crouched\" (finding 9 found this in the Momentum copy of the TF2 rules; I did not check it against TF2 itself).",
+  "data/world/pieces.json line 117 gives the block haste-quake-3, whose W and Space together are now weaker in the air."
+ ],
+ "stillWrong": [
+  "crouch-jump-kztimer: the 0.1 s that crouching takes on the ground is a guess. CS:GO's crouch times are not published. base-kzt itself still crouches at once on the ground.",
+  "Findings 5 and 7: the jump code of CS:GO is not published. The correction rests on the published engine code and on 64.84 against 66 units in the climb guide.",
+  "base-climb-momentum keeps the old jump (57 u standing): the guide names the 64.84 against 66 difference only for KZTimer.",
+  "Momentum modes based on CS (old-kz, surf, trick surf, bhop): the row reaches the same peak of 57 u but does not model that the jump starts 1.5 u higher with the half step of gravity lost.",
+  "perfect-hop-simplekz stands on base-kzt with friction 5 instead of 5.2; the demo ends before this matters much.",
+  "prestrafe-kztimer: running backwards both turning sides count in the plugin; only the note says so. The slow loss of the bonus after about 0.6 s and the 4 percent loss are also only in the note.",
+  "base-climb-16: crouch speed 85, Half-Life's code gives 0.333 * 250 = 83.25.",
+  "base-ahop-momentum: the walk speed of 150 stands only in the note.",
+  "stamina-climb: the factor also acts on half a step of gravity (about 0.3 percent of the height).",
+  "No prediction was edited, but the distance between row and prediction changed in some blocks. drop-bhop-climb and count-jump-climb: the rival \"add: 250\" is now closer to the row (268.33 instead of 301.99). prestrafe-simplekz: the rival \"5.5 * wish speed\" now also drops the bonus from the push. climb-out-of-water-quake-3: both rivals with \"parts\" now also differ from the row in the sideways speed. bhop-quake-3: control 10.654 -> 12.883, limit 14.2."
+ ],
+ "summary": "All 56 findings were checked against the cited code and all 56 are confirmed; 5, 6 and 7 rest partly on related published code and the climb guides. Changed: 40 of the 62 blocks in data/tricks/quake3-climb.json, 54 findings in the rules and 2 only in the text. No badge, cause, control setting or rival was changed.\n\nDemo results changed in 6 blocks: rocket-jump-cpm 11.546 -> 9.046, stamina-climb 1.139 -> 0.871, multi-bhop-climb 11.963 -> 11.916, groundboost 12.000 -> 12.035, hard-landing-slide 19.203 -> 19.220, bhop-quake-3 23.309 -> 23.349. New demo ranges in 3 blocks (rocket-jump-cpm, stamina-climb, groundboost) and one new control range (stamina-climb), as wide as before. Hands re-timed in 5 blocks. Old values were measured with my old rows on the corrected base.json, so no demo changed only because of the base.\n\nChecks at the end: all 62 demos and controls of the file are in range, and the form check passes for the 40 changed blocks (80 tests).\n\nNeeds action: two level tests now fail because of these corrections, course-defrag and course-trick-surf. Their stored runs were made with the old rows and must be solved again; docs/catalogue.md must be generated again.\n\nWeakest point: crouch-jump-kztimer only works with a guessed crouch time of 0.1 s on the ground. The note says that it is a guess."
+}

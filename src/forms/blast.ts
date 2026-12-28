@@ -8,6 +8,7 @@ import { pow } from '../sim/dmath';
 import type { Ctx, Rule } from './context';
 import { tame } from './formula';
 import { give } from './kick';
+import { blended } from './settings';
 
 /** Distance to the nearest point of the body's box. */
 function toSurface(b: Ctx['b'], from: Vec): number {
@@ -32,7 +33,6 @@ export function blast(c: Ctx, r: Rule, k: number): void {
   const push = Math.min(n.largest!(c), Math.max(n.smallest!(c), strength * n.perPoint!(c) * size)) * n.after!(c);
   let dv = mul(unit(sub(add(centre, vec(0, n.aimOffset!(c), 0)), r.s.aimedFrom === 'where it hit' ? b.blastHit : from)), tame(push) * k);
   if (dv.y > n.largestUp!(c)) dv = vec(dv.x, n.largestUp!(c), dv.z);
-  const keep = 1 + (n.keep!(c) - 1) * k;
-  b.v = mul(b.v, keep);
+  b.v = mul(b.v, blended(1, n.keep!(c), k));
   give(c, r, dv);
 }

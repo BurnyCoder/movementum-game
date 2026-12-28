@@ -14,18 +14,32 @@ export function freshId(reg: Registry, word: string): string {
   for (let n = 2; reg.has(id); n++) id = `${base}-${n}`;
   return id;
 }
+/** Add a home-made block that comes from outside. It keeps its id only if no other block has it. Returns the id it has now. */
+export function adopt(reg: Registry, b: Block): string {
+  const id = isOwn(b.id) && !reg.has(b.id) ? b.id : freshId(reg, b.name);
+  reg.add({ ...b, id });
+  return id;
+}
 const shell = (id: string, name: string, plain: string): Block => ({ id, name, game: 'home-made', family: 'My blocks', badge: 'model', plain, sources: [], rules: [] });
 export const fromForm = (reg: Registry, form: FormId): Block => ({ ...shell(freshId(reg, FORMS[form].title), `My ${FORMS[form].title.toLowerCase()}`, FORMS[form].plain), rules: [emptyRule(form)] });
 
-/** A copy of a block as it is set right now, with its strength worked into the rules. */
+/** Work a strength into everything that depends on it: rules, also those of thrown things, what is replaced, and the factor on the keys (as src/rows/compile.ts does it). */
+function fadeAll(b: Block, k: number): void {
+  b.rules = b.rules.map((r) => fade(r, k));
+  for (const t of Object.values(b.things ?? {})) if (t.rules) t.rules = t.rules.map((r) => fade(r, k));
+  if (b.replaces) b.replaces = Object.fromEntries(Object.entries(b.replaces).map(([tag, f]) => [tag, 1 + (f - 1) * Math.min(1, k)]));
+  if (b.controls?.times !== undefined) { const t = `(${String(b.controls.times)})`; b.controls.times = k < 1 ? `1 + ${k} * (${t} - 1)` : `if(${t} < 1, ${t}^${k}, 1 + ${k} * (${t} - 1))`; }
+}
+/** A copy of a block as it is set right now, with its strength worked in. */
 export function copyOf(reg: Registry, c: Chosen, name: string): Block {
-  const b = reg.resolve(c), out: Block = { ...structuredClone(b), ...shell(freshId(reg, name), name, b.plain), rules: b.rules.map((r) => (c.strength === 1 ? r : fade(r, c.strength))), sources: b.sources };
+  const b = reg.resolve(c), out: Block = { ...structuredClone(b), ...shell(freshId(reg, name), name, b.plain), rules: structuredClone(b.rules), sources: b.sources };
+  if (c.strength !== 1) fadeAll(out, c.strength);
   for (const k of ['demo', 'cause', 'rivals', 'idea', 'typedIn', 'how', 'why', 'note', 'links', 'exclusive'] as const) delete out[k];
   return out;
 }
 /** Several chosen blocks as one. Units get new names per block, because "u" can mean something else in every game. */
 export function combine(reg: Registry, list: Chosen[], name: string): Block {
-  const out = shell(freshId(reg, name), name, `Made of: ${list.map((c) => reg.block(c.id).name).join(', ')}.`), controls: ControlsData = {};
+  const out = shell(freshId(reg, name), name, `Made of: ${list.map((c) => reg.block(c.id).name).join(', ')}.`), controls: ControlsData = {}, needs = new Set<string>();
   list.forEach((c, i) => {
     const b = renameUnits(copyOf(reg, c, name), 'q'.repeat(i + 1));
     for (const t of Object.keys(b.things ?? {})) if (out.things?.[t]) throw new Error(`Two of these blocks throw a thing called "${t}"`);
@@ -33,7 +47,10 @@ export function combine(reg: Registry, list: Chosen[], name: string): Block {
     out.units = { ...out.units, ...b.units }; out.things = { ...out.things, ...b.things }; out.replaces = { ...out.replaces, ...b.replaces };
     if (b.body) out.body = { ...out.body, ...b.body };
     if (b.rate) out.rate = b.rate;
+    b.needs?.forEach((id) => needs.add(id));
   });
+  for (const c of list) needs.delete(c.id);
+  if (needs.size) out.needs = [...needs];
   if (Object.keys(controls).length) out.controls = controls;
   out.sources = [...new Set(out.sources)];
   return out;

@@ -1,0 +1,153 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Experiment 1: most drawn glitches do not fit}
+
+\textbf{Hypothesis 1 is not supported.} Of the 30 drawn glitches, \val{generality.fits.k} fit (\val{generality.fits.percent}, 95\% interval \val{generality.fits.low.percent}--\val{generality.fits.high.percent}). At least 24 were needed (\cref{fig:generality}). With only the form \form{Kick}, \val{generality.only kicks.k} of them fit as well, so half of the fits need nothing but a kick, and this sample is no good evidence for the other eleven forms. None of the ten decoys fit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{generality}
+\caption{Experiment 1. Share of drawn glitches that count as fitting, with 95\% Clopper--Pearson intervals.}
+\label{fig:generality}
+\end{figure}
+
+Rater A called \val{generality.claimed by rater.a.k} of the 30 fitting, rater B \val{generality.claimed by rater.b.k}. All of B's were among A's. They gave the same answer for \val{generality.agreement without decoys.agreement.percent} of the 30 glitches ($\kappa=\val{generality.agreement without decoys.kappa}$; with the ten decoys, which both rejected, $\kappa=\val{generality.agreement on the claims.kappa}$). B rejected five of A's extra claims and marked two as disputed, which by our rules counts as not fitting. Even if every claim of A had been accepted, the hypothesis would have failed.
+
+\paragraph{Were the cards fair?} An agent that knew the source texts compared them with the cards afterwards. It called \val{generality.cards.faithful} of the \val{generality.cards.checked} cards faithful to their source. In \val{generality.cards.could change a verdict} cards a difference could have changed a verdict; \val{generality.cards.of these real glitches} of them belong to real glitches, none of which fit. Counting all three as fitting would not change the result.
+
+\paragraph{What fits.} The six are: climbing by repeated jumps while stuck in a wall; being shifted to the free side of a corner; jumping without end; being pushed out of bounds by a guard who stands in the doorway; floating while an item is held; and turning the speed of a hit into a chosen direction. All glitches with their verdicts are in \cref{tab:generality-tasks}.
+
+\paragraph{Why the others do not (exploratory).} After the result was known, we sorted the raters' reasons into groups (\cref{tab:generality-why}). For 13 of 24, the source says what to do and what happens, but not what the game does wrong. Rules for them would have had to invent a mechanism, which our conditions forbid. The agent that checked the cards judged this separately and agreed for only \val{generality.cards.same view on no mechanism.k} of the 13. Of all 30 sources, it found a mechanism in \val{generality.cards.source gives a mechanism.yes.n}, part of one in \val{generality.cards.source gives a mechanism.partly.n}, and none in \val{generality.cards.source gives a mechanism.no.n}. Of these, \val{generality.cards.source gives a mechanism.yes.k}, \val{generality.cards.source gives a mechanism.partly.k} and \val{generality.cards.source gives a mechanism.no.k} fit. These numbers are too small for a conclusion, but they give no sign that a known mechanism makes a glitch fit.
+
+In two cases the forms themselves could not say it: they have no absolute coordinates for a place that was never set, and no rule can put a new solid block into the world. The raters also noted that no rule can ignore one named solid while the body stands, and that no slider changes the width of a body. Some drawn entries could hardly have fit, because they describe no gain in movement: 4 by our sorting, \val{generality.cards.no movement gain} by that of the checker. Without them the share would still be far below 80\%.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Why 24 of the 30 glitches did not count as fitting. Sorted by us after the result was known.}
+\label{tab:generality-why}
+\input{tables/generality-why}
+\end{table}
+
+So the experiment answers a narrower question than we had hoped. It shows that the framework does not turn typical entries of public glitch lists into working rules. It cannot tell how often the forms would fit if the mechanism were known, because only three of the drawn sources gave one, and none of those three fit; two of them are the two that the forms could not express (\cref{tab:generality-why}). For the glitches of our catalogue we had often read source code or measurements. For a random entry of a players' list there usually are none.
+
+\subsection{Experiments 2 to 4 tested a version with errors that we found later}
+\label{sec:version}
+
+Experiments 2 to 4 ran on the version that was frozen before any result. After experiments 1, 2 and 4 an audit found a wrong number in one of our main examples: the speed limit in the back hop. We then had every block with the badge ``source code'' compared with its source, corrected what differed, and repaired faults in the simulation (\cref{sec:validation}). Our plan says what follows from such errors: repeat the whole experiment and report both results. \textbf{This repetition is postponed}, by a decision of the project owner that was made before anybody had looked at the result of experiment~3; the results of experiments 1, 2 and~4 were known by then. So everything below, summed up in \cref{tab:side-by-side}, is the preregistered test of the frozen version, errors included.
+
+How much this matters is not known. Of the \val{first.cause.passed.n} blocks tested in experiment~2, \val{first.cause.afterwards.corrected later.n} had their own rules, control or rivals corrected later, and \val{first.cause.afterwards.only the walking rules corrected later.n} more only the walking rules under them. The prediction held for \val{first.cause.afterwards.corrected later.k}, \val{first.cause.afterwards.only the walking rules corrected later.k} and, among the \val{first.cause.afterwards.never corrected.n} blocks that were never corrected, \val{first.cause.afterwards.never corrected.k} of them. This count was made after the result was known and is too small to say how the corrected version would do.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiments 2 to 4 on the frozen version. The repetition with the corrected version is postponed.}
+\label{tab:side-by-side}
+\input{tables/side-by-side}
+\end{table}
+
+\subsection{Experiment 2: the named cause is often not the whole cause}
+\label{sec:cause-results}
+
+\textbf{Hypothesis 2 is not supported.} The prediction held for \val{first.cause.passed.k} of \val{first.cause.passed.n} tested blocks (\val{first.cause.passed.percent}, 95\% interval \val{first.cause.passed.low.percent}--\val{first.cause.passed.high.percent}; \cref{fig:cause}). At least 80\% were needed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{first-cause}
+\caption{Experiment 2. Left: share of a trick's gain that is left after one change; every dot is one block and one change. The dashed lines are the limits set in advance: with the cause fixed less than 10\% may be left, with a rival fixed at least 50\%. Right: share of blocks for which the prediction held, with 95\% Clopper--Pearson intervals.}
+\label{fig:cause}
+\end{figure}
+
+The named causes were not arbitrary. Fixing the cause removed the gain in \val{first.cause.cause removes the gain.k} of \val{first.cause.cause removes the gain.n} blocks, fixing one random other slider in \val{first.cause.random slider removes the gain.k} of \val{first.cause.random slider removes the gain.n}, and fixing all rivals together in \val{first.cause.all rivals together remove the gain.k} of \val{first.cause.all rivals together remove the gain.n}. But a hypothesis about \emph{the} cause demands more, and it failed in two ways. In \val{first.cause.failed.cause does not matter enough} blocks more than a tenth of the gain was left without the named cause. In \val{first.cause.cause is not enough even for the scripted hands} of them this shows already with the scripted hands. Usually the gain, which is measured against playing without the block, comes partly from its basic push, and the named parameter is an extra on top. This corrects our plan, which said that every control removes the effect in its own demonstration; the controls only had to reach a range set by the author of the block. In the other failures the gain did go away with the named cause, but fixing a rival took much of it as well: more than half in \val{first.cause.failed.rival partly needed} blocks, and nearly all in another \val{first.cause.failed.rival needed}.
+
+\paragraph{The rivals were no harder a test than random sliders.} We had promised to say so if it was the case. Single rivals took at least half of the gain in \val{first.cause.single rival takes half.k} of \val{first.cause.single rival takes half.n} cases (\val{first.cause.single rival takes half.percent}), random sliders in \val{first.cause.random slider takes half.k} of \val{first.cause.random slider takes half.n} (\val{first.cause.random slider takes half.percent}). A split made afterwards shows that the authors' own rivals were the weak ones (\val{first.cause.own rival takes half.k} of \val{first.cause.own rival takes half.n}), those added by the reviewers were not (\val{first.cause.added rival takes half.k} of \val{first.cause.added rival takes half.n}). So a block that passed has survived a weaker test than we wanted. The verdict does not change, because weak rivals can only help a block to pass.
+
+\paragraph{The announced real test did worst.} Where the fix changes only \emph{how} a push works, the prediction held in \val{first.cause.the fix changes how the push works.k} of \val{first.cause.the fix changes how the push works.n} blocks. Where it takes the push away, it held in \val{first.cause.the fix takes the whole push away.k} of \val{first.cause.the fix takes the whole push away.n}. The intervals overlap, and no test of the difference was planned.
+
+\paragraph{The bot found a way around some causes (exploratory).} In \val{first.cause.the bot brought the gain back} blocks the scripted demonstration lost at least nine tenths of its gain with the cause fixed, but the bot found other inputs that kept more. In \val{first.cause.the bot brought nearly all of it back} of them it kept nearly all. The back hop of Half-Life~2 is the clearest case. We had named the direction of the correction as its cause: it points along the view, not along the travel. With the direction set to the travel, the demonstration was slow, as predicted. The best of the bot's five searches was as fast as before. In all five it held the key for walking backwards while it gained speed. While this key is held, the game flips the sign of its correction, which then speeds the player up again; players use the same flip for accelerated forward hopping~\citep{ahop}. We read this as two errors in one rule, a wrong direction and a wrong sign, of which our fix repairs one. A reviewer's small test agrees: with only the sign repaired the bot stays fast, with both repaired it is slower than without the trick (\href{\repo/blob/main/reports/reviews/2026-12-25-recomputation.md}{review}). Without a new search after the change we would have believed that the direction alone is the cause.
+
+\paragraph{What was not tested.} Of \val{first.cause.blocks.count} blocks with source code and a named cause, \val{first.cause.passed.n} could be tested (\cref{tab:dropped}). The largest group, \val{first.cause.dropped.seeds differ too much} blocks, was left out because the bot's results differed too much between seeds. If they are included, the prediction holds for \val{first.cause.with the blocks whose seeds differ too much.k} of \val{first.cause.with the blocks whose seeds differ too much.n}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 2: why blocks were not tested.}
+\label{tab:dropped}
+\input{tables/first-cause-dropped}
+\end{table}
+
+\subsection{Experiment 3: combining tricks}
+\label{sec:pairs-results}
+
+\textbf{Hypothesis 3 is \val{first.pairs.decision}.} Pairs with different causes did not score higher than pairs with the same cause (\cref{fig:pairs}, \cref{tab:pairs}). The gap is slightly below zero on all three scales, which our plan asks us to report as a result against the hypothesis, and none of the six tests gives $p<0.05$. If gains are expected to multiply, pairs with different causes were \val{first.pairs.scales.gains multiply.gap as a factor} times as fast as pairs with the same cause, measured against the tricks alone. The 95\% interval runs from \val{first.pairs.scales.gains multiply.interval as factors} times. So this is no evidence that the cause makes no difference. Only \val{first.pairs.same-cause pairs} of the \val{first.pairs.together.all pairs.a quarter faster.n} pairs share a cause, a few extreme ones among them move the mean a lot, and only a large difference could have been found.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{first-pairs}
+\caption{Experiment 3. Left: mean score of the pairs for every combination of two causes, if gains are expected to multiply; 0 means as fast as expected, $-0.1$ about 10\% slower. Right: gap between different and same causes on the three scales with 95\% bootstrap intervals and the two $p$ values (shuffle test, cause-level test).}
+\label{fig:pairs}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 3: mean scores and tests. A score is the logarithm of the speed of both tricks together, divided by the speed expected on that scale.}
+\label{tab:pairs}
+\input{tables/first-pairs}
+\end{table}
+
+\val{first.pairs.at the limit} pairs touched the safety limit of $10^6$~m/s with at least one of ten seeds, \val{first.pairs.at the limit, same cause} of them with the same cause; no trick does so alone at its normal strength, because such tricks could not be drawn. \val{first.pairs.at the limit, most frequent trick.pairs} of them contain the same trick, \emph{\val{first.pairs.at the limit, most frequent trick.name}}, an idea of ours. They stay in, counted at the limit. Without them the verdict is the same (\cref{tab:pairs-checks}). Of the secondary measures named in advance, the gap between the medians and the gap between pairs with and without a shared form are close to zero as well. The gap in plain m/s depends on the pairs at the limit: its mean is \val{first.pairs.plain sum score in m/s.mean gap}~m/s, the gap of the medians \val{first.pairs.plain sum score in m/s.median gap}~m/s. Each trick at double strength, taken as a pair with itself, has a higher mean score than pairs with the same cause on all three scales, but a higher median on only two of them. The means rest on explosions: at double strength \emph{Air dash from a fall} touched the safety limit with \val{first.pairs.at the limit at double strength.seeds.airdash-dustforce} of its ten seeds, \emph{Long jump attack} with \val{first.pairs.at the limit at double strength.seeds.long-jump-attack} and \emph{Nose-drag spiral} with \val{first.pairs.at the limit at double strength.seeds.nose-drag}. Without these three the means are \val{first.pairs.scales.gains multiply.mean, trick with itself, without those at the limit}, \val{first.pairs.scales.gains add.mean, trick with itself, without those at the limit} and \val{first.pairs.scales.gains add in speed squared.mean, trick with itself, without those at the limit}, so the mean, too, is higher on only two scales. The planned curve over the strength: the median speed of the 32 tricks was \val{first.pairs.strength curve.half} times that without a trick at strength 0.5, \val{first.pairs.strength curve.usual} times at 1 and \val{first.pairs.strength curve.double} times at 2; \val{first.pairs.strength curve.slower at double} tricks were slower at 2 than at 1.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 3: checks. Rows with an asterisk were added after the run had ended and before anybody looked at its result, the row with a dagger after that.}
+\label{tab:pairs-checks}
+\input{tables/first-pairs-checks}
+\end{table}
+
+\paragraph{The control passed for a poor reason.} In 32 pairs one trick was set to strength 0, so the other should be as fast as alone. The mean score lies within the range of $\pm0.05$ that we had set. But one extreme pair (score \val{first.pairs.controls.neutral blocks.gains add.largest}) pulls it up. Without it the mean is \val{first.pairs.together.score with one trick switched off.mean without its most extreme pair}, and the median is \val{first.pairs.together.score with one trick switched off.median}. The search therefore puts pairs at a small disadvantage, probably because half of the ten searches for each pair start from the best run of the other trick, which does nothing here. Pairs with the same and with different causes are searched alike, so we see no reason why this should favour one of the two groups, but we did not test it. The median and the mean without the extreme pair were worked out after we knew the result, like the factors above.
+
+\paragraph{Scores of single pairs are unstable.} Forty pairs were run again under other settings. The rank correlation with the usual scores is \val{first.pairs.sensitivity.budget-4.gains multiply.rank correlation} with four times the search budget and \val{first.pairs.sensitivity.rate-240.gains multiply.rank correlation} at twice the tick rate, but \val{first.pairs.sensitivity.strength-0.5.gains multiply.rank correlation} at half the strength and \val{first.pairs.sensitivity.strength-1.5.gains multiply.rank correlation} at one and a half times the strength (\cref{tab:pairs-sensitivity}). How well two tricks combine is thus no fixed property of the two, but depends on how strong each is.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 3: forty pairs under other settings, if gains are expected to multiply. Only \val{first.pairs.sensitivity.usual.same-cause pairs} of these pairs share a cause, so the gaps say little.}
+\label{tab:pairs-sensitivity}
+\input{tables/first-pairs-sensitivity}
+\end{table}
+
+\paragraph{A second trick seldom helps much (exploratory).} After we knew the result, we compared each pair with the better one of its two tricks alone (\cref{fig:together}). The typical pair is about as fast (\val{first.pairs.together.all pairs.median} times). \val{first.pairs.together.all pairs.a quarter faster.k} of \val{first.pairs.together.all pairs.a quarter faster.n} pairs are at least a quarter faster, and \val{first.pairs.together.all pairs.a fifth slower.k} at least a fifth slower. If one trick is switched off, the ratio is \val{first.pairs.together.one trick switched off.median}, so a part of this comes from the search. \Cref{tab:pairs-extremes} in the appendix lists the pairs with the highest and lowest scores. They are rough: \val{first.pairs.least steady trick.extreme pairs with it} of these \val{first.pairs.least steady trick.extreme pairs} pairs contain \emph{\val{first.pairs.least steady trick.name}}, whose speed alone lies between \val{first.pairs.least steady trick.slowest seed} and \val{first.pairs.least steady trick.fastest seed}~m/s, depending on the seed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{first-pairs-together}
+\caption{Experiment 3, exploratory: speed of both tricks together, divided by the speed of the better one alone. Bars show the share of the pairs in each group.}
+\label{fig:together}
+\end{figure}
+
+Of the 32 tricks, \val{first.pairs.afterwards.tricks corrected later} had their rules corrected later, and many of the faults found in the simulation matter only at strengths other than~1. The rows for double, half and one and a half times the strength are therefore less certain than the rest.
+
+\subsection{Experiment 4: the map search finds more ways to move fast}
+\label{sec:maps-results}
+
+\textbf{Hypothesis 4 is supported.} MAP-Elites ended with a median QD-score of \val{first.maps.methods.map-elites.qd.median}, random search with \val{first.maps.methods.random.qd.median} and hill climbing with \val{first.maps.methods.hill climbing.qd.median} (\cref{fig:maps}). The difference to random search is \val{first.maps.qd: map-elites minus.random.difference} and to hill climbing \val{first.maps.qd: map-elites minus.hill climbing.difference}; both 95\% intervals lie above zero, and MAP-Elites is ahead of random search in \val{first.maps.qd: map-elites minus.random.seeds ahead} and of hill climbing in \val{first.maps.qd: map-elites minus.hill climbing.seeds ahead} of \val{first.maps.seeds} seeds (\cref{tab:maps-differences}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{first-maps}
+\caption{Experiment 4. Left: QD-score during the search, median and quartiles of \val{first.maps.seeds} seeds. Right: QD-score at the end, one dot per seed.}
+\label{fig:maps}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 4: medians and quartiles over \val{first.maps.seeds} seeds.}
+\label{tab:maps}
+\input{tables/first-maps}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment 4: MAP-Elites against the other two. Differences of the medians with bootstrap intervals over seeds. Only the QD-score decides the hypothesis.}
+\label{tab:maps-differences}
+\input{tables/first-maps-differences}
+\end{table}
+
+Beating hill climbing on this score is nearly built in, because it does not try to fill a map; random search is the comparison that says something. Against random search, MAP-Elites also fills more cells and finds a faster best run. Against hill climbing it fills more cells, but its best run is not faster. So a map pays if many kinds of fast runs are wanted, and brings nothing here if only the fastest one is. The curves in \cref{fig:maps} start alike because the first 2,000 runs are random in all three methods. After that MAP-Elites soon pulls ahead of random search: it leads in \val{first.maps.ahead of random search after.3000} of \val{first.maps.seeds} seeds at 3,000 runs. The experiment kept the three tricks of a seed fixed and changed only parameters and inputs. The finder in the game also changes which tricks are combined; that part was not tested.

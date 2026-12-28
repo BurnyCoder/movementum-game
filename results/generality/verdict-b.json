@@ -1,0 +1,202 @@
+{
+ "1": {
+  "fits": true,
+  "why": "Ability switch by the wall leaves the body stuck in it (0.3 m shift); jumping while stuck climbs onto a 2 m wall. With a 4 m wall the climb stopped at about 2.2 m, so only the low wall is shown; the safety check is not modelled.",
+  "missing": ""
+ },
+ "2": {
+  "fits": false,
+  "why": "Pushing and stepping back lets the group through, but the card gives no cause.",
+  "missing": ""
+ },
+ "3": {
+  "fits": false,
+  "why": "The cause is described (no respawn place stored yet, so you come down at coordinates 0,0,0), but no row can name an absolute place; an offset would type in the result.",
+  "missing": "A target given as absolute coordinates, or a saved place that starts at the origin."
+ },
+ "4": {
+  "fits": false,
+  "why": "The card names no gain in movement for the player.",
+  "missing": ""
+ },
+ "5": {
+  "fits": false,
+  "why": "The card does not say why the rescue helper sets the kart down farther ahead; rows could only type in the destination.",
+  "missing": ""
+ },
+ "6": {
+  "fits": false,
+  "why": "No gain in movement: a second character entering a mode.",
+  "missing": ""
+ },
+ "7": {
+  "fits": false,
+  "why": "The how (getting around an invisible wall on a ship) does not explain a fast slide.",
+  "missing": ""
+ },
+ "8": {
+  "fits": false,
+  "why": "The particular way of bumping while being spat out is not described, and no size for the lift is named; a kick would type in the height.",
+  "missing": ""
+ },
+ "9": {
+  "fits": false,
+  "why": "A frame-exact mount makes both positions shift past the wall, but nothing says why or how far.",
+  "missing": ""
+ },
+ "10": {
+  "fits": false,
+  "why": "Sliding after a cancelled dash does not explain how the mount gets past the barrel into the water.",
+  "missing": ""
+ },
+ "11": {
+  "fits": false,
+  "why": "No cause for why the rail stops hurting after losing health.",
+  "missing": ""
+ },
+ "12": {
+  "fits": true,
+  "why": "A corner error lets you stand slightly inside the wall; mounting while stuck searches onward to the first free spot, inside the warehouse.",
+  "missing": ""
+ },
+ "13": {
+  "fits": false,
+  "why": "Squeeze, slam and item pick-up are listed, but the card gives no cause for ending up outside.",
+  "missing": ""
+ },
+ "14": {
+  "fits": false,
+  "why": "The cause is game progress (still being on the mount after the portal); the movement is the mount's flutter jump, whose strength is not named, so rows would only type in that ability.",
+  "missing": "A scripted scene that should have dismounted you; the flutter's size is not given."
+ },
+ "15": {
+  "fits": false,
+  "why": "The card does not say how the character slips out of the building.",
+  "missing": ""
+ },
+ "16": {
+  "fits": false,
+  "why": "Shooting the companion through the wall and sucking it back is described, but not why the character then goes through.",
+  "missing": ""
+ },
+ "17": {
+  "fits": true,
+  "why": "The card says the companion allows jumping without end: a jump in the air with the ordinary jump speed, no limit, reaches the upper floor. How that companion trick itself arises is not modelled.",
+  "missing": ""
+ },
+ "18": {
+  "fits": true,
+  "why": "Going through the door puts you inside the guard; a push-out backward, ignoring walls, ends behind the wall, out of bounds.",
+  "missing": ""
+ },
+ "19": {
+  "fits": false,
+  "why": "The cause is clear (a floating ice block's hitbox pushes you into the wall), but rows cannot create the block, and with a block built into the room the push-out would be the base's own, not a row.",
+  "missing": "A thrown or placed thing that becomes a solid block."
+ },
+ "20": {
+  "fits": false,
+  "why": "Falling through the floor and dropping back into the room does not explain getting onto a roof in a town.",
+  "missing": ""
+ },
+ "21": {
+  "fits": false,
+  "why": "A pair jump under an arch ends on top of it, but no cause is given (only that characters are drawn in the wrong order).",
+  "missing": ""
+ },
+ "22": {
+  "fits": false,
+  "why": "The cause is game state (replaying a finished level in the rabbit form); the movement is the form's own glide, whose size is not named.",
+  "missing": "Level progress and power-up state."
+ },
+ "23": {
+  "fits": false,
+  "why": "Jumping from a pole onto the pipe is ordinary movement and the card gives no cause or further detail.",
+  "missing": ""
+ },
+ "24": {
+  "fits": false,
+  "why": "No cause for passing the spikes with the tongue out.",
+  "missing": ""
+ },
+ "25": {
+  "fits": false,
+  "why": "Bouncing through the ground and back does not explain getting through a barrier in a castle hall.",
+  "missing": ""
+ },
+ "26": {
+  "fits": false,
+  "why": "The card names no gain in movement.",
+  "missing": ""
+ },
+ "27": {
+  "fits": false,
+  "why": "One of two frames walks over the gap; no cause is given.",
+  "missing": ""
+ },
+ "28": {
+  "fits": true,
+  "why": "Selecting the carrier in the air puts them on a layer where they stand in mid-air until the item is dropped: an action with standing forced and gravity muted does this.",
+  "missing": ""
+ },
+ "29": {
+  "fits": false,
+  "why": "Putting down and regrabbing the barrel lifts you into the wall, with no cause given.",
+  "missing": ""
+ },
+ "30": {
+  "fits": false,
+  "why": "Riding the enemy platform sometimes gives the slow sink, with no cause.",
+  "missing": ""
+ },
+ "31": {
+  "fits": false,
+  "why": "The how is about slide speed after a slash and an item; it does not explain passing through the ground.",
+  "missing": ""
+ },
+ "32": {
+  "fits": false,
+  "why": "Jumping from a crate onto a house roof does not explain getting past an invisible wall on a ship.",
+  "missing": ""
+ },
+ "33": {
+  "fits": false,
+  "why": "Each roll against the wall shifts you in depth, but neither cause nor distance is given; rows would type in the shift.",
+  "missing": ""
+ },
+ "34": {
+  "fits": true,
+  "why": "After the stun, holding up and pushing a direction turns the knock-back momentum that way, keeping its speed; it lands on a platform otherwise missed.",
+  "missing": ""
+ },
+ "35": {
+  "fits": false,
+  "why": "Access to other levels through level numbering, not movement; the warp trick is unexplained.",
+  "missing": "Level numbering and game progress."
+ },
+ "36": {
+  "fits": false,
+  "why": "Castle candle inputs and a barrier do not explain reaching a floor off screen and stopping the scroll.",
+  "missing": ""
+ },
+ "37": {
+  "fits": false,
+  "why": "Walking back and forth at an angle slips into the post with no cause; the raised speed is only a side effect.",
+  "missing": ""
+ },
+ "38": {
+  "fits": false,
+  "why": "The how is about an animal character in a scrolling level, not two characters jumping to the screen top.",
+  "missing": ""
+ },
+ "39": {
+  "fits": false,
+  "why": "The sprite-table overflow and barrel do not explain falling through a room's floor and back.",
+  "missing": ""
+ },
+ "40": {
+  "fits": false,
+  "why": "Two players jumping on each other's objects does not explain a forward slide that keeps momentum.",
+  "missing": ""
+ }
+}

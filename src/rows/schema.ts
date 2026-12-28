@@ -1,5 +1,5 @@
 /** The data format of rows, blocks, bodies, controls, things and levels, and the checker that every file must pass. */
-import { CARD, EVENTS, EVENT_PREFIXES, FORMS, FORM_IDS, KEYS, SLOTS, type FormId, type Slider } from '../forms/vocabulary';
+import { ANSWERS, CARD, EVENTS, EVENT_PREFIXES, FORMS, FORM_IDS, idle, KEYS, MOVERS, SLOTS, type FormId, type Slider } from '../forms/vocabulary';
 import { parse, UNITS, type Reader } from '../forms/formula';
 import { direction, fact, history, isEvent, reading, type DirData } from '../forms/readings';
 import type { Ctx } from '../forms/context';
@@ -22,8 +22,10 @@ export type Cause = (typeof CAUSES)[number];
 /** Everything needed to run a trick. The first group is shown to people only; the simulation receives the second group. */
 export interface Block {
   id: string; name: string; game: string; family: string; badge: Badge; plain: string; how?: string; why?: string; sources: string[]; note?: string; links?: string[];
-  /** Other blocks this one expects, such as a body or a world piece, for the lab room and the "inactive" hint. */
-  needs?: string[]; idea?: boolean; typedIn?: boolean; exclusive?: string; /** The block that this one is a game variant of. */ variantOf?: string;
+  /** Other blocks or world pieces this one cannot work without. The card shows them and can add what is missing. */
+  needs?: string[]; idea?: boolean; /** The row writes the result itself instead of letting it come out of rules. */ typedIn?: boolean; exclusive?: string; /** The block that this one is a game variant of. */ variantOf?: string;
+  /** Goes through walls, teleports, or gains something from saving and loading. Loading that only undoes a loss does not count. Runs with such a block have a list of their own (src/modes/records.ts). */
+  clip?: boolean;
   units?: Units; rules: RuleData[]; controls?: ControlsData; body?: BodyData; things?: Record<string, ThingData>; rate?: number;
   /** Factor on rules of other blocks, by tag: { "air cap": 0 } switches them off. Fades with this block's strength. */
   replaces?: Record<string, number>;
@@ -56,8 +58,11 @@ export interface LevelData { id: string; name: string; mode?: string; spawn: { a
 const CARD_VALUES = new Set(['strength', 'delay', 'lasts', 'spread', 'early', 'late', 'cooldown', 'every', 'repeat']);
 const reader: Reader<Ctx> = { reading, history };
 
-/** Checks one rule and returns a list of problems, empty when it is fine. */
-export function checkRule(r: RuleData, units: Units = {}): string[] {
+/** The rules of a thrown thing act once, on everybody in reach, in the moment it goes off. So nothing that says when or how often has a meaning there. */
+const NOT_THROWN = ['when', 'slot', 'each', 'delay', 'lasts', 'early', 'late', 'cooldown', 'uses', 'refill', 'reset', 'every', 'repeat', 'keepIf', 'then'];
+
+/** Checks one rule and returns a list of problems, empty when it is fine. "thrown" marks a rule of a thrown thing. */
+export function checkRule(r: RuleData, units: Units = {}, thrown = false): string[] {
   const bad: string[] = [];
   if (!FORM_IDS.includes(r.form)) return [`unknown form "${String(r.form)}"`];
   const info = FORMS[r.form], attempt = (what: string, f: () => unknown): void => { try { f(); } catch (e) { bad.push(`${what}: ${(e as Error).message}`); } };
@@ -65,7 +70,7 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
   const slider = (key: string, s: Slider, v: unknown): void => {
     if (s.kind === 'number') value(key, v);
     else if (s.kind === 'choice') { if (!s.choices!.includes(v as string)) bad.push(`${key} cannot be "${String(v)}"`); }
-    else if (s.kind === 'direction') { if (!['flat', 'speed', 'drive'].includes(v as string)) attempt(key, () => direction(v as DirData, (x) => (typeof x === 'number' ? () => x : parse(x, reader, units)))); }
+    else if (s.kind === 'direction') { if (!['flat', 'speed', 'drive'].includes(v as string) && !(key === 'relativeTo' && (v as string) in MOVERS)) attempt(key, () => direction(v as DirData, (x) => (typeof x === 'number' ? () => x : parse(x, reader, units)))); }
     else if (s.kind === 'flag') { if (typeof v !== 'boolean') bad.push(`${key} must be true or false`); }
   };
   for (const [key, v] of Object.entries(r)) {
@@ -73,6 +78,8 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
     const s = info.sliders[key] ?? CARD[key];
     if (!s) { bad.push(`"${key}" is not a slider of ${r.form}`); continue; }
     if (CARD_VALUES.has(key)) value(key, v); else slider(key, s, v);
+    if (thrown ? NOT_THROWN.includes(key) : key === 'on' && v !== 'self') bad.push(`"${key}" does nothing ${thrown ? 'in' : 'outside'} the rules of a thrown thing`);
+    if (idle(r.form, key)) bad.push(`"${key}" does nothing in a rule of the form "${info.title}"`);
   }
   for (const e of [r.when ?? [], r.then ?? [], r.refill ?? [], r.reset ?? []].flat() as string[])
     {
@@ -87,6 +94,7 @@ export function checkRule(r: RuleData, units: Units = {}): string[] {
     else if (['keep', 'add', 'floor', 'ceiling'].includes(k)) value(`part ${k}`, v); else bad.push(`unknown part value "${k}"`);
   }
   if (r.uses !== undefined && typeof r.uses !== 'number' && r.uses !== 'none') bad.push('uses must be a plain number or "none"');
+  if ((ANSWERS as readonly string[]).includes(r.form) && ![r.when ?? 'tick'].flat().includes('tick') && r.lasts === undefined) bad.push(`a rule of the form "${info.title}" that an event starts needs "lasts", or it would never count`);
   if ((r.form === 'memory' || r.form === 'action') && typeof r.name !== 'string') bad.push(`${r.form} needs a name`);
   return bad;
 }
@@ -99,17 +107,18 @@ export function ruleAt(b: Block, at: number | string): RuleData | undefined {
 }
 export function checkBlock(b: Block): string[] {
   const bad = b.rules.flatMap((r, i) => checkRule(r, b.units).map((p) => `rule ${i + 1} (${r.form}): ${p}`));
-  for (const [name, t] of Object.entries(b.things ?? {})) for (const r of t.rules ?? []) bad.push(...checkRule(r, b.units).map((p) => `thing ${name} (${r.form}): ${p}`));
+  for (const [name, t] of Object.entries(b.things ?? {})) for (const r of t.rules ?? []) bad.push(...checkRule(r, b.units, true).map((p) => `thing ${name} (${r.form}): ${p}`));
   for (const k of ['id', 'name', 'game', 'family', 'badge', 'plain'] as const) if (!b[k]) bad.push(`"${k}" is missing`);
   if (!['source code', 'documented', 'model'].includes(b.badge)) bad.push(`badge "${b.badge}" is unknown`);
   if (b.badge !== 'model' && !b.idea && !b.sources?.length) bad.push('needs a source');
+  if (b.typedIn && b.badge !== 'model') bad.push('a typed-in result needs the badge "model"');
   const steps = b.demo?.hands?.steps ?? [];
   for (const k of steps.flatMap((s) => [...(s.hold ?? []), ...(s.tap ?? []), ...(s.when ?? []).flatMap((w) => w.hold), ...(s.seek?.keys ?? []).flat()])) if (!KEYS.includes(k)) bad.push(`demo presses an unknown key "${k}"`);
   if (b.demo && (b.demo.room as { spawn?: unknown[] } | undefined)?.spawn?.some((x) => typeof x !== 'number')) bad.push('demo: spawn takes plain numbers');
   for (const k of b.controls?.allowed ?? []) if (!KEYS.includes(k as 'jump')) bad.push(`unknown key "${k}"`);
   if (b.cause && !CAUSES.includes(b.cause)) bad.push(`cause "${b.cause}" is unknown`);
   for (const r of b.rivals ?? []) if (!ruleAt(b, r.rule) || !r.why) bad.push('a rival needs an existing rule and a reason');
-  else if (typeof r.rule === 'number' || r.rule.includes('.')) bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units).map((p) => `rival: ${p}`));
+  else if (typeof r.rule === 'number' || r.rule.includes('.')) bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units, typeof r.rule === 'string').map((p) => `rival: ${p}`));
   if (b.demo?.control?.set && !ruleAt(b, b.demo.control.rule ?? 0)) bad.push('the control names a rule that does not exist');
   if (b.exclusive && !['base', 'body', 'style'].includes(b.exclusive)) bad.push('only base, body and style may be exclusive; everything else stacks');
   for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);

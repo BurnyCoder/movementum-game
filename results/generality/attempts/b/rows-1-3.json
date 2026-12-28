@@ -1,0 +1,146 @@
+{
+ "rater": "b",
+ "kind": "rows",
+ "task": 1,
+ "attempt": 3,
+ "problems": [],
+ "without": 0.0008,
+ "full": 0.0008,
+ "fixed": 0.0008,
+ "gain": 0,
+ "left": 0,
+ "block": {
+  "id": "r1",
+  "name": "Stuck wall jumps",
+  "game": "unknown",
+  "family": "Rater",
+  "badge": "model",
+  "plain": "Switching ability by a wall leaves you stuck in it; every jump from there takes you higher.",
+  "replaces": {
+   "push out": 0
+  },
+  "rules": [
+   {
+    "form": "place",
+    "tag": "ability",
+    "when": "press:swap",
+    "if": [
+     "touching wall"
+    ],
+    "to": "here",
+    "offset": [
+     "-wall",
+     0.3
+    ]
+   },
+   {
+    "form": "kick",
+    "tag": "stuck jump",
+    "when": "press:jump",
+    "slot": "jump",
+    "if": [
+     "stuck"
+    ],
+    "keep": 0,
+    "add": 6.8
+   },
+   {
+    "form": "kick",
+    "tag": "stuck hold",
+    "slot": "before move",
+    "if": [
+     "stuck"
+    ],
+    "axis": "up",
+    "floor": 0
+   }
+  ],
+  "demo": {
+   "on": "base",
+   "room": {
+    "pieces": [
+     {
+      "at": [
+       0,
+       -5,
+       0
+      ],
+      "size": [
+       200,
+       10,
+       200
+      ]
+     },
+     {
+      "at": [
+       0,
+       1,
+       -4
+      ],
+      "size": [
+       10,
+       2,
+       2
+      ]
+     }
+    ],
+    "spawn": [
+     0,
+     0.001,
+     0
+    ]
+   },
+   "seconds": 4,
+   "hands": {
+    "steps": [
+     {
+      "hold": [
+       "forward"
+      ],
+      "for": 1
+     },
+     {
+      "hold": [
+       "forward",
+       "swap"
+      ],
+      "for": 0.1
+     },
+     {
+      "tap": [
+       "jump"
+      ],
+      "tapEvery": 20,
+      "for": 1.6
+     },
+     {
+      "hold": [
+       "forward"
+      ],
+      "for": 0.15
+     },
+     {}
+    ]
+   },
+   "read": "height",
+   "take": "end",
+   "expect": [
+    1.9,
+    null
+   ],
+   "control": {
+    "rule": 0,
+    "set": {
+     "offset": [
+      "-wall",
+      0
+     ]
+    },
+    "expect": [
+     null,
+     1.5
+    ]
+   }
+  }
+ }
+}

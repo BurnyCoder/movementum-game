@@ -1,0 +1,8696 @@
+{
+ "beacon": "823d0596a3d458fa11f1088b25463dcf8e129478154b8a7e314ca1ee8473f89f",
+ "seeds": 5,
+ "blocks": [
+  {
+   "block": "elytra-minecraft",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is only that the air hardly brakes you.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the speed comes from turning toward where you look.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the lift of the wings, which takes away most of gravity while you look level.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "5.relativeScale": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "gravity-drive-space-engineers",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the machines simply add up instead of multiplying.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe a top speed is what players reach.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grapple-quake-2-ctf",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the hook reaches.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe your old speed is part of it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the sudden pull: full speed in one step instead of speeding up bit by bit.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grenade-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the exact moment of the throw.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it matters how fast the blast gets weaker with distance.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the ducking, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grenade-run-half-life",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can throw.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body gets twice the push.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grenade-held-half-life",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast you can throw.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a crouched body is thrown twice as hard.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "contact-grenade-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast you can shoot.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the ducking, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "satchel-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body gets twice the push.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "satchel-stack-half-life",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only the 150 damage of a satchel.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a crouched body is thrown twice as hard.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tripmine-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the short wait before the blast.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rpg-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast you can shoot.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body gets twice the push.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "gauss-boost-half-life",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe you must push off from the ground.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is the shortest charge time.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the jump at the same moment: in the air no friction eats the push.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "gauss-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe you must push off from the ground.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is only that the gun charges so much faster in multiplayer.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "quickgauss-half-life",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe loading skips the shortest charge time.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the jump starts the charge anew.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the gun simply lets a charge count for too long, up to 4 seconds.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bullsquid-throw-half-life",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it must catch you on the ground.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how often it can throw.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the push up: it takes you off the ground, where friction cannot brake you.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "alien-grunt-punch-half-life",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it must catch you on the ground.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how often it can punch.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.axis": "up"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "object-boost-half-life",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the rest of your own speed does it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the box must follow you closely.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is because the game uses your speed from the start of the step, before friction.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.result": "force"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "push-zone-toggle-half-life",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the time you spend inside the zone.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the small extra of half a tick does it.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.giver": "ground"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "push-zone-toggle-half-life-2",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the time you spend inside the zone.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the small extra of half a tick does it.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.as": "moves you"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "updraft-half-life",
+   "cause": "misdirected correction",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it would lift you from the ground as well.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only a small part of the push counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the zone never looks at how fast you already rise.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.as": "moves you"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-jump-fortress-forever",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is measured from your feet.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because this blast gets stronger with distance instead of weaker.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.1.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-throw-fortress-forever",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe your running speed is kept on top.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that this blast pushes harder the further away it is.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.0.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-held-fortress-forever",
+   "cause": "repeated bonus",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe you must push off from the ground.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is the ordinary push of a conc.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is mostly the upward part, which is multiplied by 4.1.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-held-ground-fortress-forever",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the ordinary push of a conc.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the throw.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the multiplying by 4.1 that does it, and not the 90 you get for free.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-late-throw-fortress-forever",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe a little later would be better.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that this blast pushes harder the further away it is.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.0.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "double-conc-fortress-forever",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe both pushes are simply added.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the odd first conc, which pushes harder the further away you are.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "conc-throw-momentum",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how far the blast reaches.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe your running speed is kept on top.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because this blast gets stronger with distance instead of weaker.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "trimp-fortress-forever",
+   "cause": "height into speed",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the slope itself throws you up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs the slope of the last landing.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the extra factor of 1.4 that the game puts on top of the slope.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "down-trimp-fortress-forever",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the lower jump alone makes you faster.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs the slope of the last landing.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is the lower jump: speed upward is traded for speed forward.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because the push is stronger in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "stacked-buffs-morrowind",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it only works because a potion lasts so long.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you only get up to speed more quickly.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe each single potion is just far too strong.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "potion-loop-morrowind",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed potion alone is far too strong.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you only get up to speed more quickly.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only that the speed value has no upper end, although it should stop at 100.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "2.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "icarian-flight-morrowind",
+   "cause": "missing limit",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the fourth power in the formula.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the scroll has to last for the whole flight.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the bonus for an empty bag and a rested body, which multiplies the whole jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "belt-speed-load-hl2",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the extra half step that the game adds.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works on things that go up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the belt is simply very fast.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "slowfall-tap-morrowind",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is that you land more softly.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the fall was not deep enough to hurt.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "frame-rate-jump-quake-3",
+   "cause": "stale or coarse number",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the walls are only checked more often.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe your place is rounded as well.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because the speed is rounded to the nearest number and the rest is not simply cut off.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "landing-lock-quake-2",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the floor lets go of you too early.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you only have to land a little more softly.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.priority": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "ditman-resident-evil-4",
+   "cause": "stale or coarse number",
+   "read": "real speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe raising the gun just takes long enough.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the speed only comes with the very first moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because a bonus meant only for raising the gun counts for everything you do.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "slide-hop-momentum",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it works only because a slide loses so little speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe being low makes you fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that every slide starts by pushing you to 400.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wallrun-momentum",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the 60 at the start is the whole gain.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the missing gravity gives the speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "4.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-kick-momentum",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe a more forgiving moment gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it comes from kicking twice in a row.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is just the extra 60 along your way.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "air-jump-momentum",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the extra push gives the height.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it comes from jumping quickly.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "scramble-momentum",
+   "cause": "skipped loss",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed at the start carries you up.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe running along the wall lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that gravity is switched off on the wall.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "coil-mirrors-edge",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the smaller body lifts the feet.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the coil makes you fall more slowly.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-climb-mirrors-edge",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the brake on the wall lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe steering in the air presses you up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is not your run but the upward speed of your jump that the wall pays out again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wallrun-mirrors-edge",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe only the small friction on the wall keeps the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the upward swing keeps the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a wall brakes you so much less than a floor.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "6.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-boost-mirrors-edge",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the exact moment of the jump matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the speed kept at the first touch is the whole gain.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "sidestep-boost-mirrors-edge",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the speed kept from before the dodge matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the missing jump matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the little hop, because in the air nothing brakes you.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "slide-karlson",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is just that the slide brakes so little.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe being pressed to the floor gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the push of 8 at the start is the whole gain.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "air-turn-karlson",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the strong push alone gives the speed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the forward key gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the limit of 20 for each key is simply too high for the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-climb-celeste",
+   "cause": "missing limit",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe pressing into the wall lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe steering in the air matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that gravity is switched off while you hold on.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "4.baseAbove": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "climb-jump-refund-celeste",
+   "cause": "skipped loss",
+   "read": "mem:stamina used",
+   "unit": null,
+   "sign": -1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the push away from the wall gives the strength back.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the height of the jump matters.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "8.add": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "straferun-doom",
+   "cause": "missing limit",
+   "read": "real speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe diagonal running has less friction.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only the strong forward push counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that running sideways is so strong in this game.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "4.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "straferun-50-doom",
+   "cause": "missing limit",
+   "read": "real speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe diagonal running has less friction.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only the strong forward push counts.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the key trick, which makes the sideways push as strong as the forward one.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "4.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-slide-doom",
+   "cause": "repeated bonus",
+   "read": "real speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the wall takes less speed from you than the floor.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe pressing hard into the wall pushes you along.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.where": "any"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "diagonal-limit-doom",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it matters at which moment of a step the limit is checked.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the limit is just very high.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.baseAbove": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "circle-jump-flying-crysis",
+   "cause": "stale or coarse number",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the steering in the air is just very strong.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the low air drag keeps you up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because each direction of the world is handled on its own, so up has a limit of its own.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "slope-landing-fix-momentum",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the speed you had before decides.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only hard falls count.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the bump into the slope already gives you the speed and the repair only keeps it.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "dodge-ut99",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the sideways speed you had before is kept.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the hop off the ground makes you fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the hop, which lifts you clear of the friction of the floor.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "turn-dash-warsow",
+   "cause": "skipped loss",
+   "read": "along facing",
+   "unit": "m/s",
+   "sign": -1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the least speed of the dash decides.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the hop saves the speed from friction.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the little hop: in the air there is no friction.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-jump-chain-tremulous",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the high limit makes the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only a very strong push can do it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that every wall jump also points along the wall.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "saved-time-burst-source",
+   "cause": "repeated bonus",
+   "read": "travelled",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs a very large store.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe everything must come in a single step.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the server simply lets you save up far too many steps.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "jet-side-push-natural-selection",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the missing top speed is enough to explain it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the push per step is just very strong.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the jets have no top speed of their own.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "view-glide-natural-selection",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe only a very quick turn works.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it matters that fast flyers turn quicker.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is that turning costs you no speed at all.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.toward": "keys"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "limp-glide-peak",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the glider pushes harder than it should.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the slow fall gives the speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-quake",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it lifts you because the push is aimed a little below your middle.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the blast comes on top of the speed of the jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grenade-jump-quake",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast you can shoot.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that this blast hardly gets weaker with distance.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-deathmatch-classic",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the stronger jump.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the blast comes on top of the speed of the jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the smallest push of 450.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is that the distance is measured to the edge of your body, so you always get almost the full blast.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "double-jump-fortress-forever",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe a very quick second press is what counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is upward speed left over from the first jump.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "frag-held-fortress-forever",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it only works because you are in the air.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the push straight up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the push goes exactly along your flight and not simply up.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "crossbow-jump-half-life",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the crossbow shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only how the push is aimed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the ducking, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "shell-ride-mario-64",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe standing on such a steep floor is what does it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the shell just does not slow down.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the slippery floor, which makes the slope pull harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "side-hop-ocarina",
+   "cause": "missing limit",
+   "read": "travelled",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the height of the hop.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is that you cannot brake in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.share": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-jump-warsow",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the least speed of the wall jump is what makes you fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you can push off again and again.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the extra speed comes from pushing yourself off the wall.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "dash",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is so fast because gravity is off.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the speed comes from how long the dash lasts.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.parts.0.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "super-celeste",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the little extra speed of the jump, 260 instead of 240.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the height of the jump.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the jump lifts you off the ground, where you would slow down faster than in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "2.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "hyper-celeste",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the flat jump alone makes it fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the exact moment the dash ends decides.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is that the jump skips the braking at the end of the dash.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "ultra-celeste",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it only works when you are already very fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is paid several times per landing.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the real fault is that the landing bonus has no top speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wallbounce-celeste",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the generous time after touching the wall gives the height.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe ending the dash early gives the height.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is that holding the jump key keeps you rising at full speed for a fifth of a second.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "corner-boost-celeste",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the push of the jump is all there is to it.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the wall pays more than once.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "lift-boost-celeste",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it only works through the memory of ten ticks.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the upward part matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the fault is that the speed of the block is added on top, instead of only filling up what you lack.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.sideways": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "throw-recoil-celeste",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe you can simply throw very often.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the moment inside the tick matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the push is just very strong for such a small throw.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "hop-push-celeste",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push only has to be very big.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the number of jumps per second.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "neutral-jump-celeste",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the late press that still counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the early press that still counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is that every wall jump wipes out your fall.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.longest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "demodash-celeste",
+   "cause": "stale or coarse number",
+   "read": "in:far side",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the pause just has to be long enough.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the full stop at the start matters.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.priority": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "roll-sonic-2",
+   "cause": "height into speed",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the ball simply has less friction.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the higher limit of the ball matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.baseAbove": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "slope-jump-sonic",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe any strong jump throws you forward.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the late press that still counts.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "air-limit-sonic",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push of the keys matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the exact height of the limit matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.baseAbove": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "speed-booster-super-metroid",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it only has to build up quickly.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the higher jumps matter.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the extra speed is set directly and the legs need not build it up.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.floor": "-none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "short-charge",
+   "cause": "stale or coarse number",
+   "read": "mem:spark ready",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe only the last tap counts.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the run key does not matter at all.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "mockball",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the ball is just faster by nature.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe being small makes it fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the running limit sleeps while you are a ball.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "arm-pumping",
+   "cause": "uncapped push",
+   "read": "in:goal",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it has nothing to do with running.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the limit of 30 per second is what matters.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "moonfall",
+   "cause": "missing limit",
+   "read": "fall speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe gravity itself is stronger.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the missing jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "backwards-takeoff-smb1",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe any small extra push is enough.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the limit in the air matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.measure": "flat"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "wall-ejection-smb1",
+   "cause": "misdirected correction",
+   "read": "in:goal",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is speed you still have.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe one push is enough.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "left-right-zelda-2",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the size of the number matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only a push this strong can do it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the overflow, where right turns into left past the largest number.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.gridSpeed": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "zip-mega-man-2",
+   "cause": "uncapped push",
+   "read": "in:goal",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is speed you still have.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe standing still has nothing to do with it.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "red-lines-line-rider",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "untested": "fewer than two rivals"
+  },
+  {
+   "block": "hammer-fly-teeworlds",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the exact strength of a hit matters.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the hammer is just very quick.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "backflip-soldat",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it matters that the push comes slowly.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the late press that still counts.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.parts.1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "lying-flight-soldat",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the lift carries you far.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the exact strength of the push matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the jets simply push harder than ordinary steering in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "wolf-run-left",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the starting speed matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe being small matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the head start of 2 that every wolf gets at once.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "2.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "wolf-slope-jump",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the slope must be steep.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you can simply jump very often.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the fixed 3.5 that is put on top of every such jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "backwards-long-jump",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the weaker gravity of the long jump.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the flat take-off that lands so soon.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "backwards-long-jump-slope",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the weaker gravity of the long jump.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the flat take-off that lands so soon.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.ceiling": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "backwards-long-jump-lift",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the weaker gravity of the long jump.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the flat take-off that lands so soon.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "hyper-speed-walking",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe standing on such a steep floor is what does it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the slope only pulls too hard; then a stronger pull should break a limit that works.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the slippery floor, which makes the slope pull harder than your legs.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "pedro-spot",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the low jump is what matters.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the weaker gravity of the long jump.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the old gap in the limit of the long jump, which only stops forward speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "quarter-step-tunnel",
+   "cause": "stale or coarse number",
+   "read": "travelled",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only about these four steps, not about looking at end points.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe speed kept at the wall pushes you through.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is that a wall takes no speed from a body that moves backwards.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "dive-mario-64",
+   "cause": "repeated bonus",
+   "read": "drive",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the rollout is just a better jump.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the belly slide is what keeps the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that friction and the running limit sleep while you lie on your belly.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "dive-slide-boost-sunshine",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the dive itself makes you that fast.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the missing friction on your belly.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "broad-jump-sunshine",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the flat jump is what makes it fast.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe a longer run-up adds more speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the turbo run before the jump that carries the speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "platform-jump-galaxy",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the limit of 32 is what you see; then without it the gain should vanish.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the platform only lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the fault is that the speed of the platform is added on top, instead of only filling up what you lack.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.as": "moves you"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "slide-flip-mario-64",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only because the limit comes a tick late.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the order inside the tick matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only because the speed limit comes one step too late.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "superswim",
+   "cause": "one-way limit",
+   "read": "drive",
+   "unit": "m/s",
+   "sign": -1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe swimming is just pushed too hard.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the long time in the water that matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "4.toward": "keys"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "superslide",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the blast is simply very strong; then a stronger one should beat the brake too.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe some speed from the roll survives.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the roll, which keeps the blast from staggering you.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "6.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "ess-slide",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe turning feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it lasts because nothing can interrupt it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because this state has no time limit.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.what": "velocity"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "hess",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe turning feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is about how long the protection lasts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the roll, because it keeps you from being staggered and braked.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "8.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "megaflip",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the high flip is what carries you.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is about how long the roll protects you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the roll, which keeps the blast from ending your flip.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "8.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "bomb-hover",
+   "cause": "stale or coarse number",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the backward speed of the flip carries you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that you cannot steer while you hang.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is simply a second jump in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "long-jump-attack",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the light gravity of the attack makes you fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the high jump.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the target is so far away.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "8.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "zigzag",
+   "cause": "misdirected correction",
+   "read": "along view",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe some of the longer step stays and adds up from tick to tick.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it depends on which direction is made longer.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.keep": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "zipzag",
+   "cause": "one-way limit",
+   "read": "drive",
+   "unit": "m/s",
+   "sign": -1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push in the air is just too strong.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the upper limit is what matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "speed-zoomer",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the missing gravity.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe there is just too little air resistance; then even less should make it faster still.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "hover-climb",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the light gravity of a trick carries you.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only about clicking fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that each trick builds on the rise you already have.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "boosted-uppercut",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is about how long the attack lasts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the attack itself has no friction.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.priority": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "crouch-jump-half-life",
+   "cause": "missing limit",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe any crouch in the air makes the jump higher, however small you get.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the instant crouch in the air that lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because in the air you are crouched at once and not after 0.4 seconds.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "crouch-jump-half-life-2",
+   "cause": "missing limit",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe any crouch in the air makes the jump higher, however small you get.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the instant crouch in the air that lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that crouching in the air takes no time.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "jump-quakeworld",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the extra height comes from the forgiven early press.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you must be running for the extra height.",
+     "verdict": "needed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "ladder-half-life",
+   "cause": "missing limit",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the pressing against the wall itself that lifts you.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the missing friction on ladders.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that speed into the wall is turned into climbing.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "climb-out-of-water",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the steady push into the wall that carries you up.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe an ordinary jump would get you out as well.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that gravity sleeps while you climb out.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.longest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "long-jump-module",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the timing of the jump that gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it multiplies the speed you already had, so you must be moving.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.parts.2.keep": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "air-strafe-quake",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "air-strafe-half-life",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "air-strafe-half-life-2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bhop-quake",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the height of the jump gives the speed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bhop-quakeworld",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the height of the jump gives the speed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bhop-half-life",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the height of the jump gives the speed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bhop-half-life-2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the height of the jump gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.keep": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "surf-half-life",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed comes from the strong push of the keys in the air.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the loophole of air strafing that gives the speed.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.verticalChanges": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "surf-half-life-2",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed comes from the strong push of the keys in the air.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the loophole of air strafing that gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the game simply misses the ramp, because it looks for a floor only 2 units below you.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "jump-boost-half-life-2-2004",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it matters that the bonus follows your view.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the bonus is simply too big.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "no strong rival"
+  },
+  {
+   "block": "back-hop-half-life-2",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the forward bonus for pressing W is what feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the high top speed of the engine that makes room for it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the limit is so low while you are crouched.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "forward-hop-half-life-2",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the forward bonus for pressing W is what feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the high top speed of the engine that makes room for it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the low limit for crouching: the further you are above it, the bigger the correction.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "side-hop-half-life-2",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the forward bonus for pressing W is what feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the high top speed of the engine that makes room for it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that crouching makes the cap so low and the correction so large.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "backwards-circle-jump",
+   "cause": "misdirected correction",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the forward bonus for pressing W is what feeds the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the high top speed of the engine that makes room for it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that letting go of Shift makes a lower limit count.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "circle-jump-quake",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed limit on the ground is just set too high.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the legs on the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "circle-jump-half-life",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed limit on the ground is just set too high.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys on the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "circle-jump-half-life-2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the speed limit on the ground is just set too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the push on the ground is too strong for the friction.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wallstrafe-half-life",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "wallstrafe-half-life-2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "jumpbug-half-life",
+   "cause": "skipped loss",
+   "read": "mem:hard landings",
+   "unit": null,
+   "sign": -1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the landing was just not hard enough to count.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe a smaller body simply lands softer.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.headStays": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "edgebug-half-life",
+   "cause": "skipped loss",
+   "read": "mem:hard landings",
+   "unit": null,
+   "sign": -1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the landing was just not hard enough to count.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the floor check is too short to notice the floor.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "edgebug-half-life-2",
+   "cause": "skipped loss",
+   "read": "mem:hard landings",
+   "unit": null,
+   "sign": -1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the landing was just not hard enough to count.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe the floor check is too short to notice the floor.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "ducktap-half-life",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the height of the lift that gives the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the tap must be short to give speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the lift comes before the floor can brake you in that step.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "slope-landing-half-life-2",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the missing friction at the touch.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the floor throws you back a little.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.where": "any"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rampslide-half-life",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the exact limit of 180 is what makes it work.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the feet simply lose contact with the ramp.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "rampslide-half-life-2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the exact limit of 140 is what makes it work.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the feet simply lose contact with the ramp.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "telehop",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the exit gives you a new direction and new speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is a missing speed limit at the exit.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that nobody limits the speed at the exit to running speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "velocity-storage-quake-2",
+   "cause": "stale or coarse number",
+   "read": "drive",
+   "unit": "m/s",
+   "sign": -1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the rounding to eighths.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe finer steps would hide it and coarser ones make it worse.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.largestSpeed": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "random"
+   ]
+  },
+  {
+   "block": "strafe-jump-quake-3",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only the strength of the push in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the limit in the air is just set too high.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bhop-quake-3",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the height of the jumps.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the push in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "circle-jump-quake-3",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit on the ground is just set too high.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys on the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "circle-jump-cpm",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit on the ground is just set too high.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the stronger push of CPM on the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "ad-strafe-cpm",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only the very strong push.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the small limit is still too high.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "double-jump-cpm",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the second jump is stronger because you are still rising.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is upward speed left over from the first jump.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "overbounce-quake-3",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the floor simply throws you back a little too hard.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is about how far below you the game looks for a floor.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.where": "any"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "cause": "skipped loss",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the game lets go of the floor too easily.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is about how far below you the game looks for a floor.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.alongNormal": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "skimming-quake-3",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it only helps because the clock runs so long.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the wall itself gives the speed back.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.leak": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "velocity-rounding-quake-3",
+   "cause": "stale or coarse number",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the game cuts the rest off, which slows every fall.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe any rounding makes jumps higher.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the finer steps of 125 pictures per second.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "slick-quake-3",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is gravity that keeps you fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the weak push of the keys.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.verticalChanges": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "groundboost-quake-3",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the weak push of the keys on the ground.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the clock must run its full time.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.limit": null
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "hard-landing-slide-quake-3",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the weak push of the keys on the ground.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe any landing would do.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "climb-out-of-water-quake-3",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the forward push that carries you over the edge.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the long time without any control.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-quake-3",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the push is aimed above your middle.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is that the distance is measured to the edge of your body, so you always get almost the full blast.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-cpm",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the push is aimed above your middle.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the distance is measured to your skin, so a blast at your feet counts in full.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "grenade-jump-quake-3",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the push is aimed above your middle.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is because the blast comes on top of the speed of the jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "plasma-climb-quake-3",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe only the fast firing matters.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only that the push is aimed above your middle.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bfg-boost-quake-3",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the gun shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the push is aimed above your middle.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the distance is measured to your skin, so a blast at your feet counts in full.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "prestrafe-climb",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the limit on the ground is just set too high.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the special friction at low speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the ground simply brakes too little.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "prestrafe-kztimer",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is a stronger push on the ground.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the bonus must never run out.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the old trick that the limit looks only along your keys while you turn.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "prestrafe-simplekz",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is a stronger push on the ground.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the bonus must never leak away in the air.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "perfect-hop-simplekz",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it only depends on how late you may be.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe your fall speed is counted too.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.axis": "up"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "multi-bhop-climb",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the height of the jump.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the jump keeps some of the speed you fall with.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "double-duck-climb",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the tap must be short.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is your speed that lifts you.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "no strong rival"
+  },
+  {
+   "block": "stuck-launch-hl2-2013",
+   "cause": "skipped loss",
+   "read": "real speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe what counts is how late the game notices that you are stuck.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it only works because gravity is off while you are stuck.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.standing": "as measured"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "brute-launch-hl1",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the charge time is what matters, not being stuck.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the speed limit on release makes the launch.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that every kick is added to the one before.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "5.axis": "up"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "embedded-jump-openmw",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the wiped speed matters.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the push-out lifts you.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.sum": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "load-elevator-hl2-2013",
+   "cause": "misdirected correction",
+   "read": "height",
+   "unit": "m",
+   "untested": "fewer than two rivals"
+  },
+  {
+   "block": "load-elevator-hl2-2004",
+   "cause": "misdirected correction",
+   "read": "height",
+   "unit": "m",
+   "untested": "fewer than two rivals"
+  },
+  {
+   "block": "noclip-hl2",
+   "cause": "skipped loss",
+   "read": "speed",
+   "unit": "m/s",
+   "untested": "fewer than two rivals"
+  },
+  {
+   "block": "rocket-jump-standing-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because the push is stronger in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is because the blast comes on top of the speed of the jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rocket-jump-crouched-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because the push is stronger in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "c-tap-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the 6 u/s of extra jump speed that a jump out of a crouch gives.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.height": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "puddle-jump-tf2",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the ground: standing players are pushed less.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because the blast comes on top of the speed of the jump.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "pogo-tf2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the difference between the push on the ground and in the air.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this pause between shots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "wall-climb-rocket-tf2",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it only works because every push is tilted a little upward.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the first jump is what counts, because the ground weakens it.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sync-double-tf2",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push is only this strong because you are in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the upward tilt that every blast gets.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a small body is thrown almost half as hard again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "speedshot-tf2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the blast is stronger because you are still in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it needs a second rocket right after the first.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because you are crouched and thrown hard enough to leave the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "bounce-tf2",
+   "cause": "stale or coarse number",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the floor counts as ground because steep contacts are allowed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is about how leaving the ground is measured.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that counting as standing wipes your fall, so the jump has its full strength.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "edge-shot-tf2",
+   "cause": "skipped loss",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe a second rocket does the work.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the stronger push for players in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "sync-triple-tf2",
+   "cause": "repeated bonus",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push is only this strong because you are in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the upward tilt that every blast gets.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "liberty-launcher-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only works because the push is stronger in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "blast-air-strafe-tf2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it depends on how strong the push in the air is.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the walking speed of the class that counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the limit in the air is simply too high.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "mantreads-air-strafe-tf2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the boots make the push itself stronger.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the blast has nothing to do with it and the boots always work.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the keys in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.verticalChanges": 1
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sharking-tf2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the water brakes too weakly.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this swimming strength; in slime it is 80.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the water does not brake you until it reaches your waist.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "jurf-tf2",
+   "cause": "height into speed",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the launcher shoots.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the stronger push for players in the air.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only the push of the rocket and not the ramp.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-jump-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "multi-sticky-tf2",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the upward tilt that every blast gets.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-charge-tf2",
+   "cause": "uncapped push",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe a charged sticky simply pushes harder.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how soon the next one can follow.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a small body is thrown almost half as hard again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "3.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-air-pogo-tf2",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-wall-climb-tf2",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it needs exactly this strength.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-prejump-tf2",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs exactly this bonus for a small body.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a small body is thrown almost half as hard again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-limit-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a sticky pushes harder than a rocket when you stand on the ground.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "scottish-resistance-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "quickiebomb-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a small body is thrown almost half as hard again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "sticky-jumper-tf2",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "cause": "repeated bonus",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it needs one exact moment.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how fast you can lay stickies.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe each sticky simply does more damage than in Team Fortress 2.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "air-dash-tf2",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it depends on how quickly you press.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only counts because you are falling already.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.parts.0.keep": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "atomizer-tf2",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it depends on how quickly you press.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only counts because you are falling already.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.parts.2.keep": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "soda-popper-tf2",
+   "cause": "repeated bonus",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it depends on how quickly you press.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it only counts because you are falling already.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.parts.2.keep": 1
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "winger-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it depends on how quickly you press.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this strength.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the stronger second jump in the air.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "force-a-nature-tf2",
+   "cause": "skipped loss",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it matters when in the tick the shot is fired.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it can be fired several times.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the extra push of 50 straight up.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "detonator-jump-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe a second flare helps.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this bonus for a small body.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that a ducked body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "scorch-shot-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe a second flare helps.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this bonus for a small body.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouch: a small body is thrown almost half as hard again.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "caber-jump-tf2",
+   "cause": "uncapped push",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it matters when in the tick the blast comes.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it can be used again and again.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the crouching, because a small body is thrown harder.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals"
+   ]
+  },
+  {
+   "block": "thermal-thruster-tf2",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the small hop at the start.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the slow fall while the pack warms up.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the upward throw, which keeps you off the floor and its brakes.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.baseAbove": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "airblast-tf2",
+   "cause": "skipped loss",
+   "read": "along view",
+   "unit": "m/s",
+   "sign": -1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the half second without footing.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it hits you twice.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.standing": "as measured"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "reflected-rocket-tf2",
+   "cause": "skipped loss",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is how fast the rockets come.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it needs exactly this bonus for a small body.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the crouching and not the reflected rocket.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.add": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "shield-trimp-tf2",
+   "cause": "missing limit",
+   "read": "height",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the strong push on the ground before the ramp.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how long the charge lasts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the walking limit on the ground sleeps during a charge.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.baseAbove": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "charge-air-strafe-tf2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is only the strong push.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is how long the charge lasts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the strong push of the charge.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "1.limit": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "grappling-hook-tf2",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it is the missing gravity.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is how far the hook reaches.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is only that the hook frees you from the ground, where friction and a speed limit wait.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "parachute-diagonal-tf2",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it is the slow fall.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the better steering under the parachute.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the brake is only slow, and you are measured before it has finished.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "6.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-donut-pull",
+   "cause": "stale or coarse number",
+   "read": "mem:speed after the first donut pull",
+   "unit": null,
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push along the circle does it, not the pull to the middle.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe it is the stretched distance to the middle.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.stiffness": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  },
+  {
+   "block": "tm-bug-slide",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the pull to the side keeps the speed up, not the missing grip.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is the muted engine and brake.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "6.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-uberbug",
+   "cause": "uncapped push",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the wall itself bounces the car away.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the stretched distance to the middle.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is only that the tyres have no grip in the slide.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "10.set": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-nosebug",
+   "cause": "one-way limit",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the brake along the circle matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the muted engine and brake make the speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the pull toward the middle grows without measure.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "7.to": "here"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-wall-bang",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the wall gives a push of its own.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the car climbs a little and saves speed that way.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is because this wall does not throw the car back, as walls in other racing games do.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.where": "any"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-turbo",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it pushes along the way and not along the nose.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe there is a hidden top speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is mostly the quarter of a second after the pad, when the push still goes on.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-turbo-red",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe it pushes along the way.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe there is a hidden top speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe most of it is the extra tenth of a second after the pad.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-turbo-roulette",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe it pushes along the way.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe there is a hidden top speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the quarter of a second for which the pad keeps pushing after you have left it.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "tm-air-gas",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the fixed part of the brake is what hurts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe falling speed plays a role.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.shareAbove": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "tm-wall-climb",
+   "cause": "one-way limit",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe gravity is weaker while you touch the wall.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the speed of the engine is read along the nose.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the wall does not rub off your speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.where": "any"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "bugrigs-reverse",
+   "cause": "one-way limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the missing floor friction does it, not the engine that never fades.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only pushing along the way matters.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the floor friction of 50 that is missing in reverse.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "gx-snaking",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe any slide angle gives the full relief.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is the slide key and not the angle.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only the setting \"full acceleration\", which makes this relief five times stronger than usual.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3"
+   ]
+  },
+  {
+   "block": "gx-coasting",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the engine always loses less at high speed, gas or not.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe letting go helps by itself, for example because the machine is lighter to turn.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "untested": "no strong rival"
+  },
+  {
+   "block": "gx-reset",
+   "cause": "stale or coarse number",
+   "read": "flat speed",
+   "unit": "m/s",
+   "untested": "fewer than two rivals"
+  },
+  {
+   "block": "mkwii-mini-turbo",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the strong engine makes the speed, not the higher limit.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe steering hard matters for the speed and not only for the waiting time.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is the strong push of the boost and not the higher limit.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "4.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "mkwii-mushroom",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the stronger engine is the reason.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe only the long time matters.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.largest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "mkds-boost",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the strong engine during the boost is what counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe only the length of the boost matters.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe it is the strong push of the boost, much stronger than the ordinary engine, and not the raised top speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.largest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "mkds-snaking",
+   "cause": "repeated bonus",
+   "read": "travelled",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the stronger engine makes the speed and not the raised limit.",
+     "verdict": "needed"
+    },
+    {
+     "why": "Maybe the rhythm of 10 frames is part of the gain.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that each boost lasts so long.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "6.baseBelow": 0
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "mkds-grass-proof",
+   "cause": "skipped loss",
+   "read": "travelled",
+   "unit": "m",
+   "sign": 1,
+   "strong": 1,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe being fast is enough to ignore the grass.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe any mini-turbo does, however short.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.largest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "mk64-mini-turbo",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the quick rise at the start is what counts.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the 31 ticks make the difference.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.largest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "mk64-triple-tap",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the top speed is raised too.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe any fast tapping works, not only the right rhythm.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "3.measure": "flat"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "dkr-downhill",
+   "cause": "misdirected correction",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe slopes are just steep in this game, up and down alike.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the bend at the bottom gives the speed.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe it is that the kart sticks to the ground over the tops and never flies.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.push": null
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "rl-boost",
+   "cause": "missing limit",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 1,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the push itself is so strong that a limit would not matter.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the speed depends on how much is in the store.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe it is only that the rocket pushes harder than the engine at high speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": {
+    "0.largest": "none"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "rival 3",
+    "random"
+   ]
+  },
+  {
+   "block": "rl-flip",
+   "cause": "uncapped push",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the braked falling gives the time that makes flips fast.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the time window matters.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "2.add": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "rl-speedflip",
+   "cause": "uncapped push",
+   "read": "along side",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": true,
+   "rivals": [
+    {
+     "why": "Maybe the bonus does not depend on your speed.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the bonus goes along your way and not to the side.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": true,
+   "random": null,
+   "untested": "no strong rival"
+  },
+  {
+   "block": "rl-wavedash",
+   "cause": "skipped loss",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe landing gives a push of its own.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe the flip never costs anything, landing or not.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": null,
+   "untested": "no strong rival"
+  },
+  {
+   "block": "rl-flip-reset",
+   "cause": "repeated bonus",
+   "read": "flat speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe every take-off gives an endless flip, jump or not.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe touching things is not part of it.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.largest": "none"
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "line-rider-fling",
+   "cause": "stale or coarse number",
+   "read": "up speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe one line alone throws that hard.",
+     "verdict": "weak"
+    },
+    {
+     "why": "Maybe you pass the stack many times.",
+     "verdict": "weak"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.smallest": 0
+   },
+   "untested": "no strong rival"
+  },
+  {
+   "block": "rct-perpetual",
+   "cause": "misdirected correction",
+   "read": "speed",
+   "unit": "m/s",
+   "sign": 1,
+   "strong": 2,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe gravity is just strong, up and down alike.",
+     "verdict": "strong"
+    },
+    {
+     "why": "Maybe the kinks between the pieces give the speed.",
+     "verdict": "strong"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "1.measure": "flat"
+   },
+   "conditions": [
+    "without",
+    "full",
+    "cause",
+    "rival 1",
+    "rival 2",
+    "all rivals",
+    "random"
+   ]
+  },
+  {
+   "block": "double-volt",
+   "cause": "stale or coarse number",
+   "read": "mem:spin",
+   "unit": null,
+   "sign": -1,
+   "strong": 0,
+   "allOff": false,
+   "rivals": [
+    {
+     "why": "Maybe the small loss on the way back makes the difference.",
+     "verdict": "not reviewed"
+    },
+    {
+     "why": "Maybe one of the two leans is stronger.",
+     "verdict": "not reviewed"
+    }
+   ],
+   "rivals set the same slider": false,
+   "random": {
+    "0.smallest": 0
+   },
+   "untested": "reads neither a speed nor a length"
+  }
+ ]
+}

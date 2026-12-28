@@ -1,0 +1,5 @@
+{
+ "what": "npm run experiment -- bench on 2026-12-28 with WORKERS=1 and 5, on the computer that ran the experiments, while other programs were running. Memory is the largest working set of the process.",
+ "one": { "tries per second": 57, "megabytes": 148 },
+ "five": { "tries per second": 246, "megabytes": 549 }
+}

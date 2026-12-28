@@ -1,0 +1,510 @@
+{
+ "family": "more-tricks",
+ "summary": "All 25 blocks with badge \"source code\" in data/tricks/more-tricks.json were compared with their published source. The other 19 of the 44 blocks have the badges documented or model and were not part of this check. Result: 10 match, 3 are disclosed simplifications, 12 have at least one mismatch.\n\nThree blocks have an error that changes the demonstrated value by more than 1%:\n1. rocket-jump-quakeworld-tf: the factor 0.9 on damage by players is missing (5.4 instead of 6 u/s per point). The demo falls from 7.24 to 6.36 m, so the text \"the jump is higher\" than in Quake is wrong. The rocket flies at 900, not 1000 u/s.\n2. rocket-jump-fortress-forever: the blast is lifted 32 u off the surface before the damage is measured. The demo rises from 8.22 to 9.30 m. The reach is 100, not 102 u.\n3. tm-engine-off: with a dead engine only the constant rolling loss acts, not the part that grows with speed. The demo gives 37.96 instead of 15.06 m/s after 3 s, and the explanation is wrong too.\nThe expected ranges of these three demos must be recalculated.\n\nThe other nine have small deviations that move the demo by less than 1% or matter only in other situations: wall-jump-warsow (upward speed 350.625 instead of 330 u/s, wait 1.3 s instead of the guessed 1 s), mkwii-wheelie (the wait counts from the start; the 30% speed is a reason to cancel, not a start condition), flight-quake-3, triple-jump-mario-64 (4 ticks instead of 5), shell-ride-mario-64, crossbow-jump-half-life, use-brake-half-life, grenade-jump-quake, and two wrong sentences in rocket-jump-quake.\n\nFor the four Trackmania gates, \"until a reset gate or a checkpoint\" is right: race/mod.rs L194-L203 marks a checkpoint and effects.rs L497-L518 then clears the effects. trackmania.wiki, their second source, was not opened because it is not allowed.\n\nHint for the checker of base-mario-64 (platform-3d.json, not my part): its slope pull seems to have the same two points as shell-ride-mario-64 (threshold per floor class, no cosine), and its landing window of 5.5 ticks may be too long (landing lasts 4 ticks).\n\nThe corrected demo values come from single runs of tools/try.ts with changed values; no project file was changed. Line numbers refer to the default branches as fetched for this check.",
+ "blocks": [
+  {
+   "id": "rocket-jump-quake",
+   "verdict": "mismatch",
+   "checked": "All numbers match; only two text sentences are wrong. weapons.qc L410, L421, L955 and combat.qc L49-L63, L163-L165, L236-L250 (https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/weapons.qc, https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/combat.qc), client.qc L811 (jump 270)."
+  },
+  {
+   "id": "grenade-jump-quake",
+   "verdict": "mismatch",
+   "checked": "All numbers match; one small undisclosed condition is missing. weapons.qc L584, L599, L604, L949 (https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/weapons.qc); engine bounce in https://github.com/id-Software/Quake/blob/master/WinQuake/sv_phys.c#L1312-L1337."
+  },
+  {
+   "id": "rocket-jump-deathmatch-classic",
+   "verdict": "matches",
+   "checked": "Valve halflife repository, dmc folder: pm_shared.c L2078, L2761-L2762; quake_rocket.cpp L48, L142; quake_weapons_all.cpp L645-L675, L828-L831, L1058; quake_player.cpp L180-L201; util.h L423-L424 (https://github.com/ValveSoftware/halflife/tree/master/dmc). That the walking is taken from Quake is disclosed."
+  },
+  {
+   "id": "rocket-jump-quakeworld-tf",
+   "verdict": "mismatch",
+   "checked": "tf25src.zip (https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip): COMBAT.QC L322-L323, L352-L364, L408-L424, L515-L570 (TF_T_Damage, T_RadiusDamage); WEAPONS.QC W_FireRocket L1341-L1375, L2311-L2317; CLIENT.QC L1516-L1519; TFORTTM.QC L965-L971. OK: 92 damage, half a point per unit, 0.75 for yourself, reach 132, start height, 0.8 s."
+  },
+  {
+   "id": "rocket-jump-fortress-forever",
+   "verdict": "mismatch",
+   "checked": "https://github.com/fortressforever-2013/fortressforever-src : game/shared/basegrenade_shared.cpp L173-L234; ff_gamerules.cpp L87-L91, L338-L344, L1593-L1617, L1723-L1758, L1834-L1870; shared/ff/weapons/ff_weapon_rpg.cpp L27, L104-L107; ff_player.cpp L8190-L8199; weapon scripts. OK: 102 damage, 0.7 s, 1000 u/s, half a point per unit, 0.66666, times 8, minimum 450, Heavy 15%."
+  },
+  {
+   "id": "double-jump-fortress-forever",
+   "verdict": "matches",
+   "checked": "ff_gamemovement.cpp L322, L438-L472, L659-L668 (https://github.com/fortressforever-2013/fortressforever-src)."
+  },
+  {
+   "id": "frag-held-fortress-forever",
+   "verdict": "matches",
+   "checked": "ff_grenade_base.cpp L90, L547-L573; ff_player_shared.cpp L185, L2730-L2733; ff_gamerules.cpp Heavy factor 0.15 (https://github.com/fortressforever-2013/fortressforever-src). The omissions are disclosed."
+  },
+  {
+   "id": "crossbow-jump-half-life",
+   "verdict": "mismatch",
+   "checked": "dlls/crossbow.cpp L27, L107-L195, L325-L329, L395-L435; dlls/combat.cpp L873, L895, L1020-L1052; dlls/player.cpp L509 (https://github.com/ValveSoftware/halflife/tree/master/dlls). Main numbers (40 points, 128 u, 2000 u/s, 0.1 s, 0.75 s, factor 10 or 5) match; small geometry details do not."
+  },
+  {
+   "id": "use-brake-half-life",
+   "verdict": "mismatch",
+   "checked": "openag pm_shared.c L3021-L3024 (factor 0.3); Valve pm_shared.c L2859-L2862 (a third of the command, as the note says) (https://github.com/ValveSoftware/halflife/blob/master/pm_shared/pm_shared.c). Number and note match; only the order against the jump differs."
+  },
+  {
+   "id": "flight-quake-3",
+   "verdict": "mismatch",
+   "checked": "code/game/bg_pmove.c L41, L45, L171-L229, L239-L257, L289-L310, L559-L591, L1948-L1955 (https://github.com/ioquake/ioq3/blob/main/code/game/bg_pmove.c). OK: acceleration 8, flight friction 3, no gravity, no jump, 320 for level flight."
+  },
+  {
+   "id": "triple-jump-mario-64",
+   "verdict": "mismatch",
+   "checked": "src/game/mario.c L763-L799, L821-L826, L1018-L1068; mario_actions_moving.c L26-L52, L1758-L1790; mario_actions_stationary.c L839-L883 (https://github.com/n64decomp/sm64/tree/master/src/game). OK: 42 and 52 plus a quarter of the speed, fixed 69, speed over 20, factor 0.8."
+  },
+  {
+   "id": "slide-kick-mario-64",
+   "verdict": "matches",
+   "checked": "mario.c L875-L880; mario_step.c L543-L548; mario_actions_airborne.c L1580-L1629; mario_actions_moving.c L1453-L1518 (https://github.com/n64decomp/sm64/tree/master/src/game). Not mentioned and minor: after the second landing the game goes on sliding on the floor (ACT_SLIDE_KICK_SLIDE)."
+  },
+  {
+   "id": "shell-ride-mario-64",
+   "verdict": "mismatch",
+   "checked": "mario_actions_moving.c L283-L332, L350-L391, L1200-L1245; mario.c L606-L633 (https://github.com/n64decomp/sm64/tree/master/src/game). OK: 64 and 24, 1.1, 1.1 - v/58, minus 1, one-sided cap 64, 5.3/2.7/1.7, turn rate."
+  },
+  {
+   "id": "crouch-jump-odyssey",
+   "verdict": "disclosed simplification",
+   "checked": "src/Player/PlayerConst.cpp L192-L194, L253-L258, L278, L377; src/Player/PlayerStateSquat.cpp L60-L71, L158 (https://github.com/MonsterDruide1/OdysseyDecomp). All numbers match. The disclosed guess of 1 unit per tick has a value in the same repository, see mismatches."
+  },
+  {
+   "id": "triple-jump-odyssey",
+   "verdict": "disclosed simplification",
+   "checked": "src/Player/PlayerConst.cpp L190-L194, L231-L238, L278; PlayerActionFunction.cpp L33-L41; PlayerContinuousJump.cpp L9-L18 (https://github.com/MonsterDruide1/OdysseyDecomp). Numbers match. The dependence of the jump power on forward speed, which the note leaves open, can be read in calcJumpSpeed."
+  },
+  {
+   "id": "side-hop-ocarina",
+   "verdict": "matches",
+   "checked": "z_player.c L4113-L4115, L4981-L4996, L6367-L6382, L7171-L7186, L8060-L8090, L9484-L9493, L9555-L9676, L11746-L11987; z_player_lib.c L33-L53 (https://github.com/zeldaret/oot). Not mentioned and minor: with an enemy locked on, gravity is 1.2 (z_player.c L9561-L9563)."
+  },
+  {
+   "id": "spin-jump-sunshine",
+   "verdict": "matches",
+   "checked": "MarioMove.cpp L425-L428, L490-L495; MarioInit.cpp L547-L548, L560; MarioPhysics.cpp L446-L476 (https://github.com/doldecomp/sms/tree/main/src/Player). The 0.6 gravity is used only while falling, as in the block."
+  },
+  {
+   "id": "mkwii-wheelie",
+   "verdict": "mismatch",
+   "checked": "source/game/kart/KartMove.cc L1520-L1521, L3080-L3165, L3351-L3462 (https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc). OK: speed limit +0.15, 180 frames, turning at 20%, end by hop or wall."
+  },
+  {
+   "id": "mkwii-start-boost",
+   "verdict": "matches",
+   "checked": "KartState.cc L386-L441; KartState.hh L192-L199; KartBurnout.cc L33-L47; KartBoost.cc (factor 1.2, acceleration 3); KartMove.cc L488-L490 (https://github.com/vabold/Kinoko/tree/main/source/game/kart)."
+  },
+  {
+   "id": "mkwii-standstill-turbo",
+   "verdict": "disclosed simplification",
+   "checked": "KartMove.cc L1380-L1403, L1500-L1501, L2616-L2690; KartBoost.cc (https://github.com/vabold/Kinoko/tree/main/source/game/kart). All numbers match; the grace frame is disclosed as left out. Steering at 4% while charging is not mentioned."
+  },
+  {
+   "id": "wall-jump-warsow",
+   "verdict": "mismatch",
+   "checked": "source/gameshared/gs_pmove.c L87, L114-L118, L147-L194, L1086, L1117-L1120, L1184-L1307; gs_public.h L63-L65; source/game/g_main.cpp L349; g_spawn.cpp L564 (https://github.com/TeamForbiddenLLC/warfork-qfusion). OK: bounce 0.3, whole speed kept, minimum speed 240, probe distance."
+  },
+  {
+   "id": "tm-engine-off",
+   "verdict": "mismatch",
+   "checked": "packages/engine/src/vehicle/effects.rs L489-L582; vehicle/forces/drag.rs L4-L36 (called by model1.rs L37 and model5.rs L131); model1.rs L198-L233, L259-L299; model5.rs L444-L453, L813-L816; drive.rs L277-L291; race/mod.rs L194-L203 (https://github.com/Mergemat/gearbox, commit 6812206). Same rule for the older car in https://github.com/Skycrafter-dev/ForeverValidator scene_vehicle_car_feedback.cpp L264-L303. trackmania.wiki was not opened (not allowed)."
+  },
+  {
+   "id": "tm-full-gas",
+   "verdict": "matches",
+   "checked": "effects.rs L557-L565 (brakes disabled, pedal mode full, a dead engine wins), L489-L521 (reset); forces/drag.rs L15 (no rolling loss at full gas); race/mod.rs L194-L203: a checkpoint sets reactor_ready, and the next tick clears the effects, so 'reset gate or checkpoint' is right (https://github.com/Mergemat/gearbox/tree/HEAD/packages/engine/src)."
+  },
+  {
+   "id": "tm-no-brakes",
+   "verdict": "matches",
+   "checked": "effects.rs L567, L489-L521; forces/control.rs L28-L30 (brake set to 0); race/mod.rs L194-L203 for the checkpoint (https://github.com/Mergemat/gearbox/tree/HEAD/packages/engine/src)."
+  },
+  {
+   "id": "tm-no-steering",
+   "verdict": "matches",
+   "checked": "effects.rs L566, L489-L521; forces/common.rs L187 (steering angle 0 with flag 8); race/mod.rs L194-L203 for the checkpoint (https://github.com/Mergemat/gearbox/tree/HEAD/packages/engine/src)."
+  }
+ ],
+ "findings": [
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "where": "things[\"soldier rocket\"].rules[0].perPoint",
+   "ours": "0.75 * 8 u/s (6 u/s per point)",
+   "source": "TF_T_Damage multiplies all damage by a player with 0.9 before the push dir*damage*8 is computed. For yourself: 0.75 * 0.9 * 8 = 5.4 u/s per point. TeamEqualiseDamage returns the damage unchanged for yourself. Demo run with the corrected value: 6.356 m instead of 7.240 m (-12%), so the expected range must be recalculated.",
+   "url": "https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip (COMBAT.QC L322-L323, push L415-L420, factor 0.75 L567)",
+   "quote": "damage = damage * 0.9;",
+   "kind": "missing condition",
+   "fix": "\"0.9 * 0.75 * 8 u/s\"",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "where": "things[\"soldier rocket\"].speed, prestep and note",
+   "ours": "speed 1000 u/s, prestep 8 u / 1000 u/s; the note says the speed of 1000 is taken over from Quake",
+   "source": "W_FireRocket of Team Fortress sets 900 u/s; the start point is origin + forward*8 + 16 up. With perPoint already corrected, 900 does not change the demo height.",
+   "url": "https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip (WEAPONS.QC W_FireRocket, L1354)",
+   "quote": "newmis.velocity = newmis.velocity * 900;",
+   "kind": "wrong number",
+   "fix": "\"speed\": \"900 u/s\", \"prestep\": \"8 u / 900 u/s\"; note: \"The rocket flies at 900 u/s, a little slower than Quake's. After four rockets the launcher must be reloaded; that is left out.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "where": "plain and why",
+   "ours": "\"So the jump is higher.\" / \"which makes 6 u/s per point instead of 4\"",
+   "source": "With the factor 0.9 it is 5.4 u/s per point. About (92 - 18.5) * 5.4 = 397 u/s against (120 - 18) * 4 = 408 u/s in Quake; demo 6.36 m against 6.55 m. The jump is about as high as in Quake, not higher.",
+   "url": "https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip (COMBAT.QC L322-L323, L567)",
+   "quote": "points = points * 0.75;",
+   "kind": "wrong number",
+   "fix": "plain: \"The soldier's rocket is weaker than Quake's, but it hurts yourself more, and what hurts you pushes you. So the jump is about as high.\"; why: \"92 points minus half the distance. You take three quarters of them instead of half, and every hit by a player counts nine tenths: 5.4 u/s per point instead of 4.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 3
+  },
+  {
+   "block": "rocket-jump-quakeworld-tf",
+   "where": "why (\"Armour does not weaken the push\")",
+   "ours": "Armour does not weaken the push.",
+   "source": "True for ordinary armour, but blast-resistant armour (AT_SAVEEXPLOSION) halves the damage before the push is computed. In addition a server setting \"rj\" above 1 adds a further push dir*damage*rj for yourself (default 1: off).",
+   "url": "https://github.com/Jason2Brownlee/TeamFortressQuakeArchive/blob/HEAD/bin/tf25src.zip (COMBAT.QC L354-L362, L421-L423; CLIENT.QC L1516-L1519)",
+   "quote": "else if ((targ.armorclass & #AT_SAVEEXPLOSION) && (T_AttackType == #TF_TD_EXPLOSION))",
+   "kind": "missing condition",
+   "fix": "\"Ordinary armour does not weaken the push; blast-proof armour halves it.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "where": "things[\"forever rocket\"].rules[0] (lift and aimedFrom missing)",
+   "ours": "the blast happens at the point of impact, no lift",
+   "source": "Explode() moves the rocket 32 u off the surface before the damage is dealt, so the distance is measured from there, while the direction of the push is taken from the original point of impact. Demo run with lift 32 u, aimedFrom \"where it hit\" and reach 100 u: 9.299 m instead of 8.217 m (+13%); the expected range must be recalculated.",
+   "url": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/basegrenade_shared.cpp#L173-L234",
+   "quote": "SetLocalOrigin(pTrace->endpos + (pTrace->plane.normal * 32.0f));",
+   "kind": "missing condition",
+   "fix": "add \"lift\": \"32 u\", \"aimedFrom\": \"where it hit\" to things[\"forever rocket\"].rules[0]",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "where": "things[\"forever rocket\"].reach and rules[0].reach",
+   "ours": "102 u",
+   "source": "The launcher passes the constant RPG_DAMAGERADIUS = 100; the value from the weapon script is commented out in the call.",
+   "url": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/weapons/ff_weapon_rpg.cpp#L27",
+   "quote": "#define RPG_DAMAGERADIUS 100.0f",
+   "kind": "wrong number",
+   "fix": "\"reach\": \"100 u\" in both places",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "where": "things[\"forever rocket\"].rules[0].aimOffset (missing)",
+   "ours": "the push points at the middle of the body",
+   "source": "The push points at BodyTarget with noise: 28 u * random 0.5 to 1.1 above the origin, which is 14 to 30.8 u, on average 22.4 u above the middle. No change of the demo height straight above the blast.",
+   "url": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/server/ff/ff_player.cpp#L8190-L8199",
+   "quote": "Vector CFFPlayer::BodyTarget(const Vector &posSrc, bool bNoisy)",
+   "kind": "missing condition",
+   "fix": "add \"aimOffset\": \"22.4 u\" and say in the note that the game varies it from 14 to 30.8 u",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 7
+  },
+  {
+   "block": "rocket-jump-fortress-forever",
+   "where": "things[\"forever rocket\"].from and note",
+   "ours": "from 0.889 (eyes); the note says the start is not in the files read",
+   "source": "It is in ff_weapon_rpg.cpp, Fire(): origin + forward + 8 right + 23 up (5 up when ducked). Standing: (36 + 23) / 72 = 0.8194; ducked: (18 + 5) / 36 = 0.639. The demo height does not change.",
+   "url": "https://github.com/fortressforever-2013/fortressforever-src/blob/HEAD/mp/src/game/shared/ff/weapons/ff_weapon_rpg.cpp#L104-L107",
+   "quote": "(pPlayer->GetFlags() & FL_DUCKING) ? 5.0f : 23.0f",
+   "kind": "wrong number",
+   "fix": "\"from\": \"if([crouched], 0.639, 0.8194)\"; replace the first sentence of the note by \"The rocket starts 23 u above the middle of the body, 5 u when you duck.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "tm-engine-off",
+   "where": "rules[2].shareAbove, rules[2].if and rules[0].mutes",
+   "ours": "rolling loss 1 + 0.3 per m/s of speed, the same as without gas",
+   "source": "With a dead engine (PedalMode::Cut) only the constant coast_friction acts; the part that grows with speed (coast_drag) is skipped. The published reconstruction of the older game does the same (free wheeling: no lowSpeedLinearDamping, https://github.com/Skycrafter-dev/ForeverValidator/blob/HEAD/src/engine/scene/scene_vehicle_car_feedback.cpp#L275-L303). From 40 m/s after 3 s: demo run 37.96 m/s instead of 15.06 m/s; expect [14, 15.5] must become about [37.5, 38.5].",
+   "url": "https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/forces/drag.rs#L15-L36",
+   "quote": "if !vehicle.effect_mode_is(PedalMode::Cut) {",
+   "kind": "wrong logic",
+   "fix": "rules[0].mutes: {\"engine\": 0, \"friction\": 0, \"brake\": \"if([along facing] > 0, 1, 0)\"}; rules[2]: {\"form\":\"pull\",\"tag\":\"engine off\",\"slot\":\"friction\",\"if\":[\"action:engine off\"],\"measure\":\"speed\",\"limit\":0,\"baseAbove\":1}",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "tm-engine-off",
+   "where": "why",
+   "ours": "No engine means that you slow down as if you had let go of the gas.",
+   "source": "You slow down less than after letting go of the gas, because the part of the loss that grows with speed is missing (see the entry above).",
+   "url": "https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/forces/drag.rs#L15-L36",
+   "quote": "let c2 = -tuning.coast_drag;",
+   "kind": "wrong logic",
+   "fix": "\"No engine means that only a small constant rolling loss slows you: much less than after letting go of the gas, where a part that grows with speed is added.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 10
+  },
+  {
+   "block": "tm-engine-off",
+   "where": "rules[0].mutes (brake in reverse)",
+   "ours": "only \"engine\" is muted; holding the brake still drives the car backwards",
+   "source": "With a dead engine the pedal thrust is 0 in both directions; the brake works only against the motion and fades out below 1 m/s, so the car cannot be driven backwards.",
+   "url": "https://github.com/Mergemat/gearbox/blob/HEAD/packages/engine/src/vehicle/forces/model1.rs#L198-L299",
+   "quote": "} else if cut_pedal && 1.0 > forward_speed.abs() {",
+   "kind": "missing condition",
+   "fix": "\"brake\": \"if([along facing] > 0, 1, 0)\" in rules[0].mutes",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "wall-jump-warsow",
+   "where": "rules[2].parts[2].floor and note",
+   "ours": "330 u/s",
+   "source": "pm_wjupspeed = 330 * GRAVITY_COMPENSATE with GRAVITY_COMPENSATE = 850 / 800, so 330 * 1.0625 = 350.625 u/s. The horizontal speed of the demo is unchanged (20.000); the height of the wall jump grows by 13% for the same gravity.",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/gameshared/gs_pmove.c#L114",
+   "quote": "pm_wjupspeed = ( 330.0f * GRAVITY_COMPENSATE )",
+   "kind": "wrong number",
+   "fix": "\"350.625 u/s\" (with the game's gravity of 850 u/s²)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "wall-jump-warsow",
+   "where": "rules[0].cooldown",
+   "ours": "1 (disclosed as a guess)",
+   "source": "The default of the server setting is published: 1300 ms. A ground jump or a dash also clears the wait (PM_ClearWallJump, gs_pmove.c L1086 and L1117).",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/game/g_main.cpp#L349",
+   "quote": "g_pmove_walljump_timedelay ... \"1300\"",
+   "kind": "wrong number",
+   "fix": "\"cooldown\": 1.3, \"reset\": [\"jump\"]; replace the guess in the note by the published default of 1.3 s",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 13
+  },
+  {
+   "block": "wall-jump-warsow",
+   "where": "rules[0].if",
+   "ours": "repeats while the key is held; works at any height above the floor",
+   "source": "(1) After a wall jump or dash the special key must be released before it works again (PMF_SPECIAL_HELD). (2) No wall jump within 18 u above a walkable floor, unless jump is held or you are faster than 450 u/s and rising with more than 8 u/s.",
+   "url": "https://github.com/TeamForbiddenLLC/warfork-qfusion/blob/master/source/gameshared/gs_pmove.c#L1184-L1245",
+   "quote": "PMF_SPECIAL_HELD",
+   "kind": "missing condition",
+   "fix": "trigger on a new press of the key instead of holding it, and add \"[above ground] > 18 u\" for the ordinary case; or say in the note that both conditions are left out",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "mkwii-wheelie",
+   "where": "rules[0].if, item [since:end:bike wheelie] > 20 / 60",
+   "ours": "20 frames of waiting after the end of the last wheelie",
+   "source": "The wait of 20 frames is set when a wheelie starts (and when it is lowered by button), not when it ends by itself. After a full wheelie of 180 frames the next can start at once. The demo stays at 32.131.",
+   "url": "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc#L3399-L3452",
+   "quote": "WHEELIE_COOLDOWN = 20",
+   "kind": "wrong logic",
+   "fix": "\"[since:start:bike wheelie] > 20 / 60\", and the same in the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "mkwii-wheelie",
+   "where": "rules[0].if, item [drive] > 0.3 * 84 wu",
+   "ours": "a wheelie cannot start below 30% of the top speed",
+   "source": "The start does not check the speed. A running wheelie is cancelled when it is at least 15 frames old and the speed is below 30%.",
+   "url": "https://github.com/vabold/Kinoko/blob/main/source/game/kart/KartMove.cc#L3372-L3374",
+   "quote": "canWheelie",
+   "kind": "wrong logic",
+   "fix": "remove the item from rules[0].if and add {\"form\":\"action\",\"tag\":\"wheelie\",\"if\":[\"action:bike wheelie\",\"[since:start:bike wheelie] >= 15 / 60\",\"[drive] < 0.3 * 84 wu\"],\"name\":\"bike wheelie\",\"end\":true}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "flight-quake-3",
+   "where": "rules[0].mutes.friction",
+   "ours": "0: ground friction is off while flying",
+   "source": "PM_Friction still applies ground friction 6 when you touch the floor, and flight friction 3 is added. Skimming the floor therefore ends at 8 * 320 / (6 + 3) = 284 u/s instead of 320. In free air nothing changes, the demo is right.",
+   "url": "https://github.com/ioquake/ioq3/blob/main/code/game/bg_pmove.c#L194-L213",
+   "quote": "if ( pml.walking && !(pml.groundTrace.surfaceFlags & SURF_SLICK) ) {",
+   "kind": "missing condition",
+   "fix": "remove \"friction\": 0 from rules[0].mutes",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "flight-quake-3",
+   "where": "rules[2].limit and baseBelow",
+   "ours": "always 320 u/s, acceleration 8 * 320",
+   "source": "The wished speed is the length of scale * (view forward * f + right * s + straight up * u). View forward and straight up are not perpendicular when you look up or down: forward plus jump while looking 45° up gives 320 * sqrt(1 + sin 45°) = 418 u/s, looking 45° down 173 u/s. For level flight or one key 320 is right.",
+   "url": "https://github.com/ioquake/ioq3/blob/main/code/game/bg_pmove.c#L559-L591",
+   "quote": "wishvel[2] += scale * pm->cmd.upmove;",
+   "kind": "wrong logic",
+   "fix": "limit: \"320 * sqrt(max(0, 1 + 2 * [throttle] * ([key:jump] - [key:crouch]) * sin([view pitch]) / max(1, abs([throttle]) + abs([steer]) + abs([key:jump] - [key:crouch])))) * 1 u/s\"; baseBelow: 8 per second times the same value; or disclose it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "triple-jump-mario-64",
+   "where": "rules[0].set and why (\"within five ticks\")",
+   "ours": "[since:land] < 5.5 t",
+   "source": "The landing action lasts 4 frames and rewrites the counter to 5 in each of them. With the stick held, Mario walks from the 5th tick on, and set_jump_from_landing then gives an ordinary jump. So the next jump must be pressed within 4 ticks. (With the stick at rest a second jump is possible until about tick 8, but then the speed is gone and no triple jump follows.) The demo stays at 6.301.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L1758-L1790",
+   "quote": "m->doubleJumpTimer = landingAction->unk02;",
+   "kind": "wrong number",
+   "fix": "\"[since:land] < 4.5 t\" in rules[0].set, and \"within four ticks of landing\" in why",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 19
+  },
+  {
+   "block": "shell-ride-mario-64",
+   "where": "rules[2].if",
+   "ours": "[slope] < 0.9659 for every floor",
+   "source": "mario_floor_is_slope uses a threshold per floor class: very slippery 0.9962 (5°), slippery 0.9848 (10°), otherwise 0.9659 (15°).",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario.c#L606-L633",
+   "quote": "normY = 0.9961947f; // ~cos(5 deg)",
+   "kind": "missing condition",
+   "fix": "\"[slope] <= if([on:ice], 0.9962, if([on:slippery], 0.9848, 0.9659))\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "shell-ride-mario-64",
+   "where": "rules[2].push",
+   "ours": "push \"downhill\", of which only the part along the nose (cosine) counts for the stored speed",
+   "source": "The code adds the full slope acceleration * steepness to the forward speed; the direction of the nose decides only the sign (within 90° of downhill plus, otherwise minus). It differs only when you stand diagonally on the slope: at 60° ours gives half.",
+   "url": "https://github.com/n64decomp/sm64/blob/master/src/game/mario_actions_moving.c#L283-L332",
+   "quote": "if (floorDYaw > -0x4000 && floorDYaw < 0x4000) {",
+   "kind": "wrong logic",
+   "fix": "push along the facing with the sign of the angle to downhill and without the cosine; or disclose it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "crossbow-jump-half-life",
+   "where": "things.bolt.rules[0].lift and aimOffset",
+   "ours": "lift 12 u, aimOffset 10 u",
+   "source": "RadiusDamage lifts the centre by another 1 u before measuring, on top of the 12 u of the bolt. The direction of the push still starts at the bolt, so the offset grows by 1 too. Demo run: 5.502 m instead of 5.449 m (+0.97%).",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/combat.cpp#L1052",
+   "quote": "vecSrc.z += 1;",
+   "kind": "missing condition",
+   "fix": "\"lift\": \"13 u\", \"aimOffset\": \"11 u\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "crossbow-jump-half-life",
+   "where": "things.bolt.rules[0].damage",
+   "ours": "the push uses the exact fraction of damage",
+   "source": "The player code cuts the damage to a whole number before the push is computed, so up to 1 point (10 u/s ducked) is lost. Together with the corrected lift the demo gives 5.467 m.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/player.cpp#L509",
+   "quote": "CBaseMonster::TakeDamage(pevInflictor, pevAttacker, (int)flDamage, bitsDamageType)",
+   "kind": "missing condition",
+   "fix": "round the damage down to a whole number, or add to the note: \"The game drops fractions of a point; that is left out.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "crossbow-jump-half-life",
+   "where": "things.bolt.from and fuse",
+   "ours": "start at 0.861 standing / 0.778 ducked, fuse with 62 and 28 u",
+   "source": "The start is the gun position minus 2 u along the up axis of the view. Looking straight down that axis is horizontal, so the start stays at eye height: 64/72 = 0.889 and 30/36 = 0.833. Ours is right only for a level view. The demo does not change.",
+   "url": "https://github.com/ValveSoftware/halflife/blob/master/dlls/crossbow.cpp#L407-L415",
+   "quote": "GetGunPosition( ) - gpGlobals->v_up * 2;",
+   "kind": "wrong number",
+   "fix": "\"from\": \"if([crouched], 0.833, 0.889)\" and 30 and 64 instead of 28 and 62 in the fuse",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 24
+  },
+  {
+   "block": "use-brake-half-life",
+   "where": "rules[0].slot",
+   "ours": "slot \"jump\", after the jump of the base; in a tick with a jump the brake is skipped",
+   "source": "The game multiplies the velocity by 0.3 in the use check, before the jump is processed. Holding use while jumping therefore cuts the horizontal speed first and then you jump.",
+   "url": "https://github.com/YaLTeR/OpenAG (pm_shared/pm_shared.c L3021-L3024)",
+   "quote": "VectorScale( pmove->velocity, 0.3, pmove->velocity );",
+   "kind": "wrong logic",
+   "fix": "\"slot\": \"ground\"",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 25
+  },
+  {
+   "block": "grenade-jump-quake",
+   "where": "things: bounce rule of the grenade",
+   "ours": "the grenade goes on sliding after its last bounce",
+   "source": "The engine stops a bouncing object completely when it touches a floor (normal z above 0.7) and its upward speed after the bounce is below 60 u/s. Not relevant within the time of the demo.",
+   "url": "https://github.com/id-Software/Quake/blob/master/WinQuake/sv_phys.c#L1323-L1337",
+   "quote": "if (ent->v.velocity[2] < 60 || ent->v.movetype != MOVETYPE_BOUNCE)",
+   "kind": "missing condition",
+   "fix": "stop the grenade when its upward speed after a bounce is below 60 u/s, or say in the note that this is left out",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "rocket-jump-quake",
+   "where": "plain",
+   "ours": "\"carries you four times as high as a jump\"",
+   "source": "Jump: 270² / (2 * 800) = 45.6 u = 1.14 m. The demo reaches 6.55 m (note: about 6.5 m), which is 5.7 times as high.",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/client.qc#L811",
+   "quote": "self.velocity_z = self.velocity_z + 270;",
+   "kind": "wrong number",
+   "fix": "\"the blast carries you almost six times as high as a jump\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "rocket-jump-quake",
+   "where": "note",
+   "ours": "\"The game looks for walls between you and the blast with one line; here three lines are tried.\"",
+   "source": "CanDamage tries up to five lines: to the origin and to four points shifted by 15 u sideways.",
+   "url": "https://github.com/id-Software/Quake-Tools/blob/master/qcc/v101qc/combat.qc#L49-L63",
+   "quote": "traceline(inflictor.origin, targ.origin + '15 15 0', TRUE, self);",
+   "kind": "wrong logic",
+   "fix": "\"The game looks for walls between you and the blast with up to five lines; here three lines are tried.\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 28
+  },
+  {
+   "block": "crouch-jump-odyssey",
+   "where": "rules: speed threshold between crouch jump and long jump (disclosed guess of 1 unit per tick)",
+   "ours": "[flat speed] below 1 w/t counts as standing still",
+   "source": "The long jump is possible only while the squat state is \"Brake\" and Mario moves forwards; this state ends at a speed of mSquatBrakeEndSpeed = 3.5, which is also the speed of crouch walking. So the value can be read in the same repository.",
+   "url": "https://github.com/MonsterDruide1/OdysseyDecomp/blob/master/src/Player/PlayerStateSquat.cpp#L60-L71",
+   "quote": "mSquatBrakeEndSpeed (PlayerConst.cpp L377: 3.5)",
+   "kind": "wrong number",
+   "fix": "\"[flat speed] <= 3.5 w/t\" and drop the guess from the note",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 29
+  }
+ ]
+}

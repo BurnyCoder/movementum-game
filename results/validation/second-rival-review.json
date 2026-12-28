@@ -1,0 +1,149 @@
+{
+ "looked at again": 134,
+ "verdicts changed": [
+  {
+   "block": "grenade-held-half-life",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "tripmine-jump-half-life",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "air-jump-momentum",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "limp-glide-peak",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "bhop-half-life-2",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "quickiebomb-tf2",
+   "rival": 1,
+   "before": "weak",
+   "now": "strong"
+  },
+  {
+   "block": "bugrigs-reverse",
+   "rival": 2,
+   "before": "weak",
+   "now": "needed"
+  },
+  {
+   "block": "scramble-momentum",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "backwards-long-jump",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "backwards-long-jump",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "pedro-spot",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "mkds-grass-proof",
+   "rival": 2,
+   "before": "strong",
+   "now": "needed"
+  },
+  {
+   "block": "rct-perpetual",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "rct-perpetual",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "backwards-long-jump-lift",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "dive-slide-boost-sunshine",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "overbounce-up-quake-3",
+   "rival": 2,
+   "before": "strong",
+   "now": "weak"
+  },
+  {
+   "block": "c-tap-tf2",
+   "rival": 1,
+   "before": "strong",
+   "now": "weak"
+  }
+ ],
+ "third rivals changed": [
+  "air-jump-momentum",
+  "limp-glide-peak",
+  "shell-ride-mario-64",
+  "grapple-quake-2-ctf",
+  "slide-hop-momentum",
+  "wall-jump-warsow",
+  "backwards-long-jump",
+  "mantreads-air-strafe-tf2",
+  "gx-snaking",
+  "rct-perpetual",
+  "wall-jump-chain-tremulous",
+  "hard-landing-slide-quake-3",
+  "thermal-thruster-tf2",
+  "charge-air-strafe-tf2",
+  "tm-uberbug",
+  "down-trimp-fortress-forever",
+  "wall-kick-momentum",
+  "wallrun-mirrors-edge",
+  "air-turn-karlson",
+  "view-glide-natural-selection",
+  "long-jump-attack"
+ ],
+ "no longer testable": [
+  "mkds-grass-proof",
+  "overbounce-up-quake-3"
+ ],
+ "testable now": [
+  "hard-landing-slide-quake-3"
+ ]
+}

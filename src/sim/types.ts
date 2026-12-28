@@ -17,9 +17,10 @@ export interface ActionState {
   height: number; headStays: number;
 }
 /** A change that is paid out over time. */
-export interface Payment { dv: Vec; /** Parts still to be paid. */ left: number; source: string }
+export interface Payment { /** What one step of the length "step" pays. */ dv: Vec; step: number; /** How many such parts are still to be paid. */ left: number; source: string }
 /** Memory of one rule on one body. */
-export interface RuleState { due: number[]; windowEnd: number; readyAt: number; usesLeft: number; clock: number; okAt: number }
+/** window is the length of the time span that an event starts (0: none), due the moments from which it may begin, windowEnd the end of the one that has. */
+export interface RuleState { due: number[]; window: number; windowEnd: number; readyAt: number; usesLeft: number; clock: number; okAt: number }
 
 export interface Body {
   id: number;
@@ -62,12 +63,18 @@ export interface Body {
 
 export interface Projectile {
   id: number; thing: number; owner: number; p: Vec; v: Vec; born: number; fuseAt: number;
-  stuckTo: number; fire: boolean; strength: number;
+  /** The solid it sticks to (-1: none), and where on it. */
+  stuckTo: number; grip: Vec; fire: boolean; strength: number;
 }
-export interface Blast { p: Vec; hit: Vec; thing: number; owner: number; strength: number; direct: number }
+/** A blast waits until everybody has felt it: you may be saving up time, or the rest of the world may stand still. */
+export interface Blast { p: Vec; hit: Vec; thing: number; owner: number; strength: number; direct: number; feltByYou: boolean; feltByThings: boolean }
 
 export interface World {
-  tick: number; time: number; pieceTime: number;
+  tick: number; time: number;
+  /** The clock of everything but you, which slow motion slows down, and how fast it runs right now (1 is normal). */
+  pieceTime: number; pace: number;
+  /** Your own clock, which stands still while you save up time. */
+  yourTime: number;
   random: number;
   bodies: Body[]; projectiles: Projectile[]; blasts: Blast[]; /** How many of the blasts, from the front, are felt in this tick. */ due: number;
   /** Offset and velocity of each moving solid. */

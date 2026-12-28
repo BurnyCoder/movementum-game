@@ -1,0 +1,714 @@
+{
+ "family": "tf2",
+ "summary": "All 45 blocks with badge \"source code\" in data/tricks/tf2.json were compared with the published code: 5 match, 4 differ only by simplifications they disclose, 36 have at least one mismatch, mostly small. \"Mismatch\" means that at least one listed entry applies to the block, even one with little effect. sentry-jump-tf2 and quick-fix-tf2 were left out because their badge is \"model\". I found no wrong push strength, blast radius, falloff, limit or speed cap of the kind that started this audit.\n\nThe two errors that matter concern where thrown things start and which way they fly:\n1. Stickies (all 11 sticky blocks): the extra 200 u/s acts along the view's own up axis in the source, but along world up here. Looking straight up a sticky rises at 900 u/s and drifts 200 u/s sideways, not at 1100 u/s as sticky-air-pogo-tf2 says. I replayed the demos with the source's start point and velocity, leaving the hands unchanged. The air pogo falls from 37.8 to 13.0 m/s, so its second push is lost. The charged shot changes from -13.4 to -30.2 m/s. The wall climb loses 22 % and the sticky limit 9 %. The Momentum sticky loses 5 %, five other blocks 1 to 2 %, and the prejump changes by 0.2 %.\n2. Rockets and flares: the start offsets of -3 u and +8 u also lie along the view's up axis. Plain rocket jumps change by 0.1 % or less. Demos that depend on exact timing change by 5 to 46 % with the same hands (pogo, wall climb, synced double and triple, edge shot), mostly because their aim and timing would have to be tuned anew.\nThe horizontal part of both start offsets cannot be written with the present sliders. It needs an offset along the view's axes in src/sim/things.ts, or a note.\n\nSmaller errors, with little or no effect on the demos:\n- Scottish Resistance fire delay is 0.45 s, not 0.6.\n- The shield recharge starts at the end of the charge, so 13.55 s from the click, not 12.\n- The Winger factor belongs before gravity (0.9 % more height).\n- The parachute opens only once per flight, and the Thermal Thruster launches only once per flight.\n- The weaker air control after an airblast lasts until landing.\n- The hop off the grappling hook is capped at 750 u/s.\n- Water only suspends the Market Gardener state.\n- Blasts need a free line to the body.\n- Stickies leave when the button is released.\n\nLimits: the base values 90, 120, 30 and 65 damage and the fire delays 0.8, 0.6 and 2 s stand in weapon scripts that are not published in readable form. 90 and 120 damage and the 0.6 s delay are supported by abounce.sp and Momentum Mod. For the others I found only consistency with the item file, or the blocks say they are estimates. How strongly a sticky falls in flight depends on the closed physics engine and stays an estimate. No project file was changed; my replay scripts are in build/source-audit/tf2/check/.",
+ "blocks": [
+  {
+   "id": "rocket-jump-standing-tf2",
+   "verdict": "mismatch",
+   "checked": "SDK 2013: server/tf/tf_player.cpp L147, L191-194, L8661-8671, L8921, L9157, L10240-10318, L10559-10564; shared/tf/tf_gamerules.cpp L5704-5965; shared/tf/tf_weaponbase_rocket.h L25-28; tf_weaponbase_rocket.cpp L400-425; tf_weaponbase_gun.cpp L512-530; tf_weaponbase.cpp L5752-5816 (https://github.com/ValveSoftware/source-sdk-2013/tree/master/src/game). Push 5/6/10 per point, 82/55, cap 1000 after the bonus, 121 u, half falloff, 10 u lower aim and 1100 u/s match. The 12 u to the right is disclosed. Only the start offset axis and the free line differ (small)."
+  },
+  {
+   "id": "rocket-jump-crouched-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code as rocket-jump-standing-tf2, plus the 82/55 factor in server/tf/tf_player.cpp L10240-10318. 90 x 6 x 82/55 = 805 matches. Only the start offset axis and the free line differ (small)."
+  },
+  {
+   "id": "c-tap-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_gamemovement.cpp L1290-1334 and L3150-3330 (DuckOverrides, OnDuck, OnUnDuck); shared/gamemovement.cpp L4189-4330 (FinishUnDuck, FinishDuck); https://github.com/chrb22/abounce/blob/HEAD/abounce.sp L231-237; bcheck main.js. 289 - 6 = 283 and the start 20 u lower match. Holding C instead of tapping it is disclosed: in the code a held C raises the feet by 20 u in the next tick, and the low feet come from letting go of C during the transition. Only the shared rocket start offset and free line are undisclosed (small)."
+  },
+  {
+   "id": "puddle-jump-tf2",
+   "verdict": "mismatch",
+   "checked": "server/tf/tf_player.cpp L8921, L9157; shared/baseplayer_shared.cpp L1996-2037 (in-water flag from water level 1, so wet feet are enough); shared/tf/tf_gamemovement.cpp L1452-1530 and L3184 (no crouching in the air with wet feet, disclosed). 10 instead of 6 per point matches. Only the shared rocket start offset and free line differ (small)."
+  },
+  {
+   "id": "pogo-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code as rocket-jump-standing-tf2. Push numbers match. The start point of the crouched rocket is on the wrong axis, which matters for this demo."
+  },
+  {
+   "id": "wall-climb-rocket-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code as rocket-jump-standing-tf2. Push numbers match. The start point of the crouched rocket is on the wrong axis, which matters for this demo. Missing reload is disclosed."
+  },
+  {
+   "id": "sync-double-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code; the cap of 1000 is applied per damage event in server/tf/tf_player.cpp L8661-8671 and L10240-10318, as claimed. The start point of the crouched rocket is on the wrong axis, which shifts the timing of this demo."
+  },
+  {
+   "id": "speedshot-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code; order of friction, ground check and the 250 u/s limit in shared/gamemovement.cpp and shared/tf/tf_gamemovement.cpp L2622-2700 match. Only the shared start offset and free line differ (small)."
+  },
+  {
+   "id": "bounce-tf2",
+   "verdict": "matches",
+   "checked": "shared/gamemovement.cpp L1247, L1683 (half gravity before and after the move), CategorizePosition with 2 u probe; jump 289 in shared/tf/tf_gamemovement.cpp L1290-1334; abounce.sp and bcheck main.js. Recalculated: from 37.5 u the 20th step ends 1.5 u above the floor."
+  },
+  {
+   "id": "edge-shot-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code; shared/gamemovement.cpp TryPlayerMove and CategorizePosition support the reading, which the note marks as the project's own. The start point of the crouched rocket is on the wrong axis, which shifts the timing of this demo."
+  },
+  {
+   "id": "sync-triple-tf2",
+   "verdict": "mismatch",
+   "checked": "Same rocket code; per blast cap matches. The start point of the crouched rocket is on the wrong axis, which shifts the timing of this demo."
+  },
+  {
+   "id": "liberty-launcher-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L37586 (speed x1.4 = 1540, https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt#L37586); self push uses the base damage in shared/tf/tf_gamerules.cpp L5704-5793 and L5995-5997, as claimed. Start offset differs, and this launcher shoots 12 u to the right, which this block does not say."
+  },
+  {
+   "id": "blast-air-strafe-tf2",
+   "verdict": "matches",
+   "checked": "shared/tf/tf_gamemovement.cpp L2033-2200 (GetAirSpeedCap, AirMove); shared/gamemovement.cpp L1706 AirAccelerate; shared/gamemovement.h L104 (30); shared/movevars_shared.cpp (sv_airaccelerate 10). 10 x 240 x 0.015 = 36 per tick, limit 30."
+  },
+  {
+   "id": "mantreads-air-strafe-tf2",
+   "verdict": "matches",
+   "checked": "items_game.txt L38883 (mod_air_control_blast_jump 3.0); shared/tf/tf_gamemovement.cpp L2033-2100 (cap x3 = 90 while blast jumping); state set and cleared in server/tf/tf_player.cpp L1458-1471, L8676-8713."
+  },
+  {
+   "id": "sharking-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_gamemovement.cpp L938-998 (100 u/s), L1452-1530 (waist = hull middle + 12 u), L1537-1660 (friction 4, whole speed), L2583-2700. Threshold, 100 and 4 match. Only gravity in the wet tick differs. I recalculated the demo with the order of the source: 365.7 u/s after 2 s in both cases."
+  },
+  {
+   "id": "jurf-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/gamemovement.cpp CategorizePosition (normal 0.7); the quarter steering while sliding up is disclosed. Only the shared rocket start offset and free line differ (small)."
+  },
+  {
+   "id": "market-gardener-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L37691 (fire delay 1.2, crit_while_airborne); shared/tf/tf_gamerules.cpp L6153-6168; shared/tf/tf_shareddefs.h L156 (crit x3); server/tf/tf_player.h L599; server/tf/tf_player.cpp L1458-1471, L8676-8713. 0.96 s and 195/65 = 3 match. The base 65 stands in a weapon script that is not published in readable form. Water rule differs."
+  },
+  {
+   "id": "sticky-jump-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_weaponbase_gun.cpp L647-698; tf_weapon_pipebomblauncher.cpp L160-345; tf_weapon_grenade_pipebomb.cpp; shared/tf/tf_gamerules.cpp L5834-5965 (x0.75 on yourself); server/tf/tf_player.cpp L147, L10240-10318. 9 per point, 0.75, 146 u, 900 and 0.8 s match. The 200 u/s acts along the view's up axis, not world up."
+  },
+  {
+   "id": "multi-sticky-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code as sticky-jump-tf2; cap of 1000 per blast matches. Launch direction and start point differ."
+  },
+  {
+   "id": "sticky-charge-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code; tf_weapon_pipebomblauncher.cpp L160-225, L355 (900 to 2400 over 4 s, forced launch at full charge) match. Launch direction differs strongly in this demo."
+  },
+  {
+   "id": "sticky-air-pogo-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code, shared/tf/tf_weaponbase_gun.cpp L647-698. The stated rise of 1100 u/s is wrong: 900 up and 200 sideways."
+  },
+  {
+   "id": "sticky-wall-climb-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code; arm time 0.8 s matches. Launch direction differs strongly for the shot with the view at 87 degrees."
+  },
+  {
+   "id": "sticky-prejump-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code. Launch direction differs; effect in this demo +0.2 %."
+  },
+  {
+   "id": "sticky-limit-tf2",
+   "verdict": "mismatch",
+   "checked": "Same sticky code; tf_weapon_pipebomblauncher.cpp: 8 stickies, the oldest is set off, delay up to 0.2 s disclosed. Launch direction and start point differ."
+  },
+  {
+   "id": "scottish-resistance-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L25935 ff. (+6 stickies = 14, arm +0.8 = 1.6 s, fire delay x0.75); same sticky code. Fire delay and launch direction differ. Setting off only stickies in view is disclosed."
+  },
+  {
+   "id": "quickiebomb-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L62009 ff. (arm -0.2 = 0.6 s; charge x0.3 = 1.2 s; damage 0.85); shared/tf/tf_gamerules.cpp L5704-5793 and L5995-5997. The usual damage for the push is right: self push uses the base damage of the launcher, so the note could now say that this is confirmed. Launch direction differs."
+  },
+  {
+   "id": "sticky-jumper-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L31718 ff. (-6 stickies = 2, no self damage); shared/tf/tf_gamerules.cpp L5995-5997 (force value stored before other changes) match. Launch direction and start point differ."
+  },
+  {
+   "id": "momentum-sticky-tf2",
+   "verdict": "mismatch",
+   "checked": "Momentum Mod, branch develop (https://github.com/momentum-mod/game/tree/develop/mp/src/game): shared/momentum/mom_stickybomb.cpp L23-25, L100-126; mom_stickybomb.h L35 (120); mom_explosive.h L11 (146); shared/momentum/weapon/weapon_shareddefs.h L8 (3); weapon_mom_stickybomblauncher.cpp L332-392; server/momentum/mom_player.cpp L2131-2215 (6.75, cap 1000 after the crouch factor, so the note is right); mom_gamerules.cpp L393-475. 120 x 6.75 = 810 = 90 x 9 matches. Launch direction and gravity differ."
+  },
+  {
+   "id": "air-dash-tf2",
+   "verdict": "matches",
+   "checked": "shared/tf/tf_gamemovement.cpp AirDash (268.3, flat speed replaced by the pressed direction); shared/tf/tf_player_shared.cpp L113, L12842-12883 (one dash)."
+  },
+  {
+   "id": "atomizer-tf2",
+   "verdict": "disclosed simplification",
+   "checked": "items_game.txt L39123 (+1 dash); shared/tf/tf_player_shared.cpp L12842-12883 (0.7 s after deploy, disclosed). Two dashes match."
+  },
+  {
+   "id": "soda-popper-tf2",
+   "verdict": "disclosed simplification",
+   "checked": "items_game.txt L21223; shared/tf/tf_player_shared.cpp L12842-12883 (five dashes while the hype condition lasts). Missing meter is disclosed."
+  },
+  {
+   "id": "winger-tf2",
+   "verdict": "mismatch",
+   "checked": "items_game.txt L21731 (1.25); shared/tf/tf_gamemovement.cpp L999-1006 (dash) and L1290-1334 (ground jump). Dash value matches; on the ground jump the factor is applied after gravity instead of before."
+  },
+  {
+   "id": "force-a-nature-tf2",
+   "verdict": "disclosed simplification",
+   "checked": "shared/tf/tf_weapon_shotgun.cpp L317-364 (-300 along the view, +50 up, only in the air, once); flag cleared on landing in shared/tf/tf_gamemovement.cpp L2957. Missing 0.3 s forward lock is disclosed."
+  },
+  {
+   "id": "detonator-jump-tf2",
+   "verdict": "mismatch",
+   "checked": "server/tf/tf_projectile_flare.cpp L19-20 and Explode_Air (2000 u/s, gravity 0.3 = 240, radius 100, half falloff); server/tf/tf_player.cpp L193, L10240-10318 (8.5); items_game.txt L17720 (22.5 = 30 x 0.75, consistent with 30). Base 30 and 2 s are disclosed as derived. Start offset differs."
+  },
+  {
+   "id": "scorch-shot-tf2",
+   "verdict": "mismatch",
+   "checked": "Same flare code; items_game.txt L20712 (self push x0.65, applied to the finished force in server/tf/tf_player.cpp L10240-10318). Base 30 and 2 s are disclosed. Start offset differs (small)."
+  },
+  {
+   "id": "caber-jump-tf2",
+   "verdict": "disclosed simplification",
+   "checked": "shared/tf/tf_weapon_bottle.cpp Smack (damage 75, radius 100, explosion at the eyes, inflictor is the player); shared/tf/tf_gamerules.cpp L5799-5965. Recalculated: 75 x 0.75 x (1 - 0.25 x 0.27) x 9 = 472 standing, 728 crouched. The need to hit something is disclosed."
+  },
+  {
+   "id": "thermal-thruster-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_weapon_rocketpack.cpp L380-441 (450 x 1.8 = 810; 0.7 -> 315; 0.25 -> 112.5; 15 degrees), L817 and the launch and CanFire code; shared/tf/tf_gamemovement.cpp L2033-2100; items_game.txt L63560. Numbers and the demo match; several conditions differ."
+  },
+  {
+   "id": "airblast-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_weapon_flamethrower.cpp L84-126, L1306-1590, L1759-1760; shared/tf/tf_gamemovement.cpp L2154, L2392-2417; shared/tf/tf_player_shared.cpp L3122-3128. 600, mirror, 100 up, 0.75 s and 0.5 s match; the duration of the weaker air control does not. Taking the 100 from the flat speed is disclosed."
+  },
+  {
+   "id": "reflected-rocket-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_weaponbase_rocket.cpp (Explode uses the original launcher: 90); shared/tf/tf_weaponbase.cpp deflection keeps the speed; server/tf/tf_player.cpp L10240-10318 (9 per point for other classes); no mini-crit on yourself in tf_gamerules.cpp. 9 per point matches, one click start is disclosed. Only the free line is missing (small)."
+  },
+  {
+   "id": "shield-trimp-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_wearable_weapons.cpp L92-136; shared/tf/tf_player_shared.cpp L176-177, L6017-6206; shared/tf/tf_gamemovement.cpp L484-530, L2033-2200. 750, 1.5 s, end below 300 and about 31 degrees per second match. The recharge starts at the end of the charge."
+  },
+  {
+   "id": "charge-air-strafe-tf2",
+   "verdict": "mismatch",
+   "checked": "Same charge code; items_game.txt L59937 (charge_turn_control 50); 10 x 750 x 0.015 = 112.5 per tick matches. sv_maxvelocity 3500 per axis is disclosed. The recharge starts at the end of the charge."
+  },
+  {
+   "id": "grappling-hook-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_gamemovement.cpp L342-479 (750, fade between 80 and 100 u with squared distance), L1160-1190 (hop 375); shared/tf/tf_weapon_grapplinghook.cpp L203-205 (1500, 2000). All numbers match; the cap on the hop is missing."
+  },
+  {
+   "id": "parachute-tf2",
+   "verdict": "mismatch",
+   "checked": "shared/tf/tf_gamemovement.cpp L58, L1117-1155, L2033-2100 (30 x 2.5 = 75), L2622-2642 (100; 300 per axis; (excess)/3 - 10); server/tf/tf_player.cpp L3339-3363 (x1.5, disclosed). All numbers match; opening only once per flight is missing."
+  },
+  {
+   "id": "hop-cap-tf2",
+   "verdict": "matches",
+   "checked": "shared/tf/tf_gamemovement.cpp PreventBunnyJumping, called in CheckJumpButton (L1262) only for jumps from the ground: 1.2 x maximum speed, whole speed scaled down. 288 u/s = 7.2 m/s."
+  },
+  {
+   "id": "parachute-diagonal-tf2",
+   "verdict": "mismatch",
+   "checked": "Same lines as parachute-tf2: the brake works per map axis with 300 each, 424 on the diagonal matches. Opening only once per flight is missing."
+  }
+ ],
+ "findings": [
+  {
+   "block": "sticky-air-pogo-tf2",
+   "where": "things.sticky.up, things.sticky.aim, why, how, demo",
+   "ours": "speed 900 along the view plus up 200 along WORLD up. Looking straight up the sticky leaves at 1100 u/s; the why text says 1100.",
+   "source": "Velocity = view forward x 900 + view UP x 200. Looking straight up the view's up axis is horizontal: 900 u/s up and 200 u/s sideways, which is 160 u of drift in the 0.8 s arm time, more than the 146 u radius. Replay with the source's start and velocity and the same hands: 13.0 m/s instead of 37.8 (the control without a second sticky gives 13.2), so the second push is not reached.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}. In why: it rises at 900 u/s and drifts 200 u/s sideways; aimed about 12.5 degrees short of straight up it rises at 922 u/s. In how: not straight up but about 12 degrees short of it. The demo must be planned anew (slower first jump or a charged second sticky), because at the present player speed the second sticky falls too far behind.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 1
+  },
+  {
+   "block": "sticky-charge-tf2",
+   "where": "things.sticky.up, things.sticky.aim",
+   "ours": "speed (900 + 1500 x charge) along the view plus up 200 along world up: looking straight down after 1 s of charge 1275 - 200 = 1075 u/s down.",
+   "source": "200 along the view's up axis: 1275 u/s down and 200 u/s sideways. Replay with the source's launch and the same hands: -30.2 m/s instead of -13.4.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(pow(900 + 1500 * [mem:sticky charge charge time] / 4, 2) + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / (900 + 1500 * [mem:sticky charge charge time] / 4))\"}; then time the demo's detonation anew.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 2
+  },
+  {
+   "block": "sticky-wall-climb-tf2",
+   "where": "things.sticky.up, things.sticky.aim, demo",
+   "ours": "With the view at 87 degrees: 47 u/s toward the wall, 1099 u/s up.",
+   "source": "900 x (cos 87, sin 87) + 200 x (-sin 87, cos 87) = 153 u/s AWAY from the wall and 909 u/s up. Replay with the source's launch and the same hands: 34.3 m instead of 44.2 (-22 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}; to send the sticky at 87 degrees the demo's view must be about 74.5 degrees (87 - 12.5).",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 3
+  },
+  {
+   "block": "sticky-limit-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, no sideways part; start 6 u lower than the eyes; nothing to the right.",
+   "source": "900 u/s down and 200 u/s sideways; the start point is 16 forward, 8 right and -6 up along the view's own axes. The sticky lies about 10 u beside you instead of under you. Replay with the source's launch: 9.27 m instead of 10.24 (-9.4 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "vecRight * fRight + vecUp * -6.0f",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}, \"from\": \"if([crouched], (45 - 6 * cos([view pitch])) / 62, (68 - 6 * cos([view pitch])) / 82)\". The sideways part of the start (8 u right, 6 u against the view's up axis) needs a new slider in src/sim/things.ts or a sentence in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 4
+  },
+  {
+   "block": "sticky-jump-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, sticky exactly under you.",
+   "source": "900 u/s down and 200 u/s sideways, start 8 u right and -6 u along the view's up axis. Replay with the source's launch: 24.76 m instead of 25.10 (-1.3 %; without the 8 u right -0.4 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}, \"from\": \"if([crouched], (45 - 6 * cos([view pitch])) / 62, (68 - 6 * cos([view pitch])) / 82)\". The sideways part of the start needs a new slider or a sentence in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 5
+  },
+  {
+   "block": "multi-sticky-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, stickies exactly under you.",
+   "source": "900 down and 200 sideways, start 8 u right. Replay with the source's launch: 73.24 m/s instead of 74.70 (-1.95 %, nearly all of it from the 8 u to the right).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "float fRight = 8.f;",
+   "kind": "wrong logic",
+   "fix": "Same as sticky-jump-tf2: \"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}; add the 8 u to the right as a new slider or name it in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 6
+  },
+  {
+   "block": "sticky-jumper-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, stickies exactly under you.",
+   "source": "900 down and 200 sideways, start 8 u right. Replay with the source's launch: 48.73 m/s instead of 49.70 (-1.95 %, nearly all of it from the 8 u to the right).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "float fRight = 8.f;",
+   "kind": "wrong logic",
+   "fix": "Same as sticky-jump-tf2: \"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}; add the 8 u to the right as a new slider or name it in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 7
+  },
+  {
+   "block": "scottish-resistance-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, sticky exactly under you.",
+   "source": "900 down and 200 sideways, start 8 u right and -6 u along the view's up axis. Replay: 24.76 m instead of 25.10 (-1.3 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "Same as sticky-jump-tf2: \"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}; sideways start as a new slider or in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 8
+  },
+  {
+   "block": "scottish-resistance-tf2",
+   "where": "rules[0].cooldown",
+   "ours": "0.6",
+   "source": "The item has a fire delay factor of 0.75: 0.6 x 0.75 = 0.45 s. (The base 0.6 stands in a weapon script that is not readable; the Momentum Mod copy uses 0.6 too.)",
+   "url": "https://github.com/SteamDatabase/GameTracking-TF2/blob/master/tf/scripts/items/items_game.txt#L25935",
+   "quote": "mult_postfiredelay 0.75",
+   "kind": "wrong number",
+   "fix": "\"cooldown\": 0.45",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 9
+  },
+  {
+   "block": "quickiebomb-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: speed minus 200 down, sticky exactly under you.",
+   "source": "200 along the view's up axis, start 8 u right and -6 u along the view's up axis. Replay: 24.77 m instead of 25.10 (-1.3 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "\"speed\": \"sqrt(pow(900 + 1500 * [mem:quickiebomb charge time] / 1.2, 2) + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / (900 + 1500 * [mem:quickiebomb charge time] / 1.2))\"}; sideways start as a new slider or in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 10
+  },
+  {
+   "block": "sticky-prejump-tf2",
+   "where": "things.sticky.up, things.sticky.aim",
+   "ours": "With the view at -34 degrees: 746 u/s forward, 303 u/s down.",
+   "source": "900 x (cos 34, -sin 34) + 200 x (sin 34, cos 34) = 858 u/s forward and 337 u/s down. Replay: 14.68 instead of 14.66 m/s (+0.2 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L647-L698",
+   "quote": "( vecUp * 200.0f )",
+   "kind": "wrong logic",
+   "fix": "Same as sticky-jump-tf2: \"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 11
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "where": "things.sticky.up, things.sticky.aim, things.sticky.from",
+   "ours": "Looking down: 700 u/s down, stickies exactly under you.",
+   "source": "Momentum Mod does the same as TF2: forward x 900 + view up x 200, start 16 forward, 8 right, -6 up along the view's axes. Replay with this launch: 57.37 m/s instead of 60.24 (-4.8 %).",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/weapon/weapon_mom_stickybomblauncher.cpp#L354-L392",
+   "quote": "(vecForward * vel) + (vecUp * 200.0f)",
+   "kind": "wrong logic",
+   "fix": "Same as sticky-jump-tf2: \"speed\": \"sqrt(900 * 900 + 200 * 200) * 1 u/s\", \"up\": 0, \"aim\": {\"of\": \"view\", \"tilt\": \"atan(200 / 900)\"}; sideways start as a new slider or in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 12
+  },
+  {
+   "block": "momentum-sticky-tf2",
+   "where": "things.sticky.gravity",
+   "ours": "400 u/s2 (half gravity), not named as an estimate",
+   "source": "The constant 0.5 is given to the entity, but the sticky moves with the physics engine (MOVETYPE_VPHYSICS, gravity and drag switched on), which does not read the entity's gravity factor; the engine code uses that factor only for toss movement. So it should fall with the full 800 u/s2 plus drag, like the TF2 blocks.",
+   "url": "https://github.com/momentum-mod/game/blob/develop/mp/src/game/shared/momentum/mom_stickybomb.cpp#L108-L126",
+   "quote": "SetMoveType(MOVETYPE_VPHYSICS);",
+   "kind": "wrong logic",
+   "fix": "\"gravity\": \"800 u/s2\", and name it as an estimate in the note as the other sticky blocks do. Demo value unchanged (60.24).",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 13
+  },
+  {
+   "block": "sticky-jump-tf2",
+   "where": "rules[0].when (also multi-sticky, sticky-air-pogo, sticky-wall-climb, sticky-prejump, sticky-limit, scottish-resistance, sticky-jumper and momentum-sticky-tf2)",
+   "ours": "press:fire throws the sticky at once with 900 u/s",
+   "source": "Pressing only starts the charge; the sticky leaves when the button is released (or at full charge), with the speed for the time held: +375 u/s per second held.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_pipebomblauncher.cpp#L160-L225",
+   "quote": "(pPlayer->m_afButtonReleased & IN_ATTACK)",
+   "kind": "wrong logic",
+   "fix": "\"when\": \"release:fire\" (or the charge rules of sticky-charge-tf2), or say in the note that the sticky leaves on release in the game.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 14
+  },
+  {
+   "block": "pogo-tf2",
+   "where": "things.rocket.from",
+   "ours": "if([crouched], 0.855, 0.79): 8 u above the eyes when crouched, measured straight up",
+   "source": "The offsets -3 (standing) and +8 (crouched) lie along the VIEW's up axis. Looking down that axis is horizontal: a crouched rocket starts at eye height minus 23.5 u and 8 u ahead, not 8 u higher. It hits the floor about 7 ms earlier and 8 u further ahead. Replay with the source's start point and the same hands: 14.7 m/s instead of 27.0. Most of that is timing and aim of the fixed hands, not less push per blast.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" gives the right height. The part along the ground (8 u or -3 u times the sine of the pitch, forward when looking down) needs a new slider for an offset along the view's up axis in src/sim/things.ts. Then tune the hands anew.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 15
+  },
+  {
+   "block": "wall-climb-rocket-tf2",
+   "where": "things.rocket.from",
+   "ours": "8 u straight above the eyes when crouched",
+   "source": "8 u along the view's up axis. At -70 degrees that is 7.5 u toward the wall and only 2.7 u up, so the rocket hits the wall about 15 u higher on the body and pushes less upward. Replay with the same hands: 27.3 m instead of 44.8.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider along the view's up axis; then search the best view angle anew (steeper than -70) and check the 650 u/s in the why text.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 16
+  },
+  {
+   "block": "sync-double-tf2",
+   "where": "things.rocket.from",
+   "ours": "8 u straight above the eyes when crouched",
+   "source": "8 u along the view's up axis: the rocket starts lower and 8 u ahead. Replay with the same hands: 29.1 m/s instead of 30.8 (-5.5 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider along the view's up axis.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 17
+  },
+  {
+   "block": "sync-triple-tf2",
+   "where": "things.rocket.from",
+   "ours": "8 u straight above the eyes when crouched",
+   "source": "8 u along the view's up axis. Replay with the same hands: 43.9 m/s instead of 49.0 (-10.6 %); the three hits no longer fall together, so the start must be searched anew.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider along the view's up axis; then search the start of the demo anew.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 18
+  },
+  {
+   "block": "edge-shot-tf2",
+   "where": "things.rocket.from",
+   "ours": "8 u straight above the eyes when crouched",
+   "source": "8 u along the view's up axis: at -70 degrees 7.5 u ahead and 2.7 u up. Replay with the same hands: 12.6 m/s instead of 11.5 (+10 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider along the view's up axis.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 19
+  },
+  {
+   "block": "liberty-launcher-tf2",
+   "where": "things.rocket.from, note",
+   "ours": "8 u straight above the eyes when crouched; the rocket leaves from the middle and the note does not say so",
+   "source": "8 u along the view's up axis and 12 u to the right; the centred start is an attribute that this launcher does not have. Replay: 13.46 m instead of 13.67 (-1.6 %) with the right axis, 13.10 m (-4.2 %) with the 12 u to the right as well.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L512-L530",
+   "quote": "vecOffset( 23.5f, 12.0f, -3.0f )",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider; add to the note that this launcher shoots 12 u further right, which costs a few percent of height.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 20
+  },
+  {
+   "block": "detonator-jump-tf2",
+   "where": "things.flare.from",
+   "ours": "8 u straight above the eyes when crouched, from the middle",
+   "source": "8 u along the view's up axis and 12 u to the right. Replay: 5.50 m instead of 5.58 (-1.3 %) with the right axis, 5.39 m (-3.4 %) with the 12 u as well.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L737-L752",
+   "quote": "vecOffset( 23.5f, 12.0f, -3.0f )",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider; name the 12 u to the right in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 21
+  },
+  {
+   "block": "scorch-shot-tf2",
+   "where": "things.flare.from",
+   "ours": "8 u straight above the eyes when crouched, from the middle",
+   "source": "8 u along the view's up axis and 12 u to the right. Replay: 3.85 m instead of 3.89 (-0.96 %) with the right axis, 3.79 m (-2.5 %) with the 12 u as well.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase_gun.cpp#L737-L752",
+   "quote": "vecOffset( 23.5f, 12.0f, -3.0f )",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" plus the horizontal part as a new slider; name the 12 u to the right in the note.",
+   "effect": "changes the demonstrated speed or height by more than 1%",
+   "confidence": "certain",
+   "nr": 22
+  },
+  {
+   "block": "rocket-jump-standing-tf2",
+   "where": "things.rocket.from (the same slider in rocket-jump-crouched-tf2, c-tap-tf2, puddle-jump-tf2, speedshot-tf2 and jurf-tf2)",
+   "ours": "if([crouched], 0.855, 0.79): -3 u and +8 u measured straight up",
+   "source": "Both offsets lie along the view's up axis. Replays with the source's start point: standing -0.05 %, crouched -0.05 %, c-tap -0.13 %, puddle -0.05 %, speedshot +0.3 %, jurf +0.1 %. With the 12 u to the right of the usual launcher (disclosed only in the standing block) the first four lose 3.6 to 8 % of height.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weaponbase.cpp#L5802-L5803",
+   "quote": "(vecUp * vecOffset.z)",
+   "kind": "wrong logic",
+   "fix": "\"from\": \"if([crouched], (45 + 8 * cos([view pitch])) / 62, (68 - 3 * cos([view pitch])) / 82)\" in all six blocks, the horizontal part as a new slider along the view's up axis; repeat the note about The Original in the other rocket blocks.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 23
+  },
+  {
+   "block": "rocket-jump-standing-tf2",
+   "where": "walls slider of every blast rule (all rocket, sticky and flare blocks of this file, reflected-rocket-tf2 included)",
+   "ours": "walls left at its default \"do not matter\"",
+   "source": "A blast only counts if a line from it to your body, checked against the world, is free; otherwise the entity is skipped.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp#L5843-L5868",
+   "quote": "tr.fraction != 1.f && tr.m_pEnt != pEntity",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\" in each blast rule. I tried it in all of them: no demo value changes.",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 24
+  },
+  {
+   "block": "reflected-rocket-tf2",
+   "where": "things.rocket.rules[0].walls",
+   "ours": "left at its default \"do not matter\"",
+   "source": "The same free line test applies to the reflected rocket.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamerules.cpp#L5843-L5868",
+   "quote": "tr.fraction != 1.f && tr.m_pEnt != pEntity",
+   "kind": "missing condition",
+   "fix": "\"walls\": \"block it\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 25
+  },
+  {
+   "block": "winger-tf2",
+   "where": "rules[1].keep",
+   "ours": "keep 1.25 of the upward speed after the first half ticks of gravity: about 277 x 1.25 = 346 u/s",
+   "source": "The factor multiplies the jump value itself, gravity comes after: 289 x 1.25 = 361.25, less 12 = 349.25 u/s. Demo height 3.730 m instead of 3.696 (+0.9 %).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L1290-L1334",
+   "quote": "mod_jump_height_from_weapon",
+   "kind": "wrong logic",
+   "fix": "\"keep\": 1, \"add\": \"72.25 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 26
+  },
+  {
+   "block": "thermal-thruster-tf2",
+   "where": "rules[0].set and rules[3].parts",
+   "ours": "Whether the view is within 15 degrees of level is stored at the click; looking slightly down from the ground gives 810 x cos(pitch) flat",
+   "source": "Only standing or not is stored at the start; the 15 degrees are tested at the launch 0.65 s later. From the ground with the view 0 to 15 degrees below level the downward part is removed and the direction made full length again: 810 u/s flat (ours 782 at 15 degrees, -3.4 %). Holding S without W turns the launch direction round.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_rocketpack.cpp#L384-L423",
+   "quote": "abs( pPlayer->EyeAngles().x ) <= 15.f",
+   "kind": "wrong logic",
+   "fix": "rules[0].set: \"[standing]\"; rules[3].parts: [{\"axis\":\"motion\",\"keep\":0},{\"axis\":\"view\",\"add\":\"if([mem:thermal thruster level start] * (abs([view pitch]) <= 15 deg) * ([view pitch] < 0) > 0, 0, 810 u/s)\"},{\"axis\":{\"of\":\"view\",\"flat\":true},\"add\":\"if([mem:thermal thruster level start] * (abs([view pitch]) <= 15 deg) * ([view pitch] < 0) > 0, 810 u/s, 0)\"},{\"axis\":\"up\",\"add\":\"if([mem:thermal thruster level start] * (abs([view pitch]) <= 15 deg) > 0, 315 u/s, 112.5 u/s)\"}]. Name the S key in the note. Demo unchanged (19.94).",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 27
+  },
+  {
+   "block": "thermal-thruster-tf2",
+   "where": "rules[0] uses and refill",
+   "ours": "only a pause of 1.2 s, so a second launch in the same flight is possible",
+   "source": "While the rocket pack state lasts (until landing) the weapon refuses to fire, unless the item has the air launch attribute; the Thermal Thruster has none.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_weapon_rocketpack.cpp",
+   "quote": "thermal_thruster_air_launch",
+   "kind": "missing condition",
+   "fix": "in rules[0]: \"uses\": 1, \"refill\": [\"land\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 28
+  },
+  {
+   "block": "thermal-thruster-tf2",
+   "where": "rules[4]",
+   "ours": "no steering for 0.5 s after the launch, then the usual air steering with 30 u/s",
+   "source": "Until landing the air steering limit is halved while the rocket pack state lasts: 15 u/s.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L2033-L2100",
+   "quote": "TF_COND_ROCKETPACK",
+   "kind": "missing condition",
+   "fix": "add an action from x:launched until land that leaves an air limit of 15 u/s (a pull measured along keys with limit \"min([wish speed], 15 u/s)\" in place of the base rule), or name it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "likely",
+   "nr": 29
+  },
+  {
+   "block": "airblast-tf2",
+   "where": "rules[1].mutes.air and longest",
+   "ours": "air control x0.25 for 0.5 s together with the lost footing",
+   "source": "Two states: the lost footing lasts 0.5 s, but the state that quarters the air control is given without an end and is removed only when you touch the ground.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp#L3122-L3128",
+   "quote": "RemoveCond( TF_COND_AIR_CURRENT );",
+   "kind": "wrong logic",
+   "fix": "take \"air\": 0.25 out of rules[1] and add {\"form\":\"action\",\"tag\":\"airblast\",\"when\":\"x:blown\",\"name\":\"air current\",\"mutes\":{\"air\":0.25}} plus {\"form\":\"action\",\"tag\":\"airblast\",\"when\":\"land\",\"if\":[\"action:air current\"],\"name\":\"air current\",\"end\":true}",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 30
+  },
+  {
+   "block": "grappling-hook-tf2",
+   "where": "rules[4]",
+   "ours": "the hop adds 375 u/s up without a limit: up to 1125 u/s when pulled straight up",
+   "source": "After adding 375 the upward speed is cut to the air limit, which is 750 u/s on the hook.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L1170-L1183",
+   "quote": "mv->m_vecVelocity[2] = GetAirSpeedCap();",
+   "kind": "missing condition",
+   "fix": "in rules[4]: \"ceiling\": \"750 u/s\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 31
+  },
+  {
+   "block": "market-gardener-tf2",
+   "where": "rules[1].when and rules[2].set",
+   "ours": "entering water clears the blast jump for good; landing clears it",
+   "source": "Water only suspends it: the test asks for not on the ground, not in water and a blast jump state, and the state itself is cleared on the ground. Leaving the water without landing brings the crit back.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_player.h#L599",
+   "quote": "GetWaterLevel() == WL_NotInWater",
+   "kind": "wrong logic",
+   "fix": "rules[1].when: [\"land\"]; rules[2].set: \"if([mem:market gardener blast jumping] * (1 - [in:water]) * (1 - [standing]) > 0, 195, 65)\"",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 32
+  },
+  {
+   "block": "shield-trimp-tf2",
+   "where": "rules[0].cooldown",
+   "ours": "12, counted from the start of the charge",
+   "source": "The meter is emptied when the charge ENDS and only then refills with 8.3 per second: 100 / 8.3 = 12.05 s after the end, 1.5 + 12.05 = 13.55 s after the click for a full charge.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp#L6017-L6058",
+   "quote": "Recharge the meter while we are not charging.",
+   "kind": "wrong number",
+   "fix": "\"cooldown\": 13.55 (full charge; after an early end it is 12.05 s from the end)",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 33
+  },
+  {
+   "block": "charge-air-strafe-tf2",
+   "where": "rules[0].cooldown",
+   "ours": "12, counted from the start of the charge",
+   "source": "Same as shield-trimp-tf2: 1.5 + 100 / 8.3 = 13.55 s from the click for a full charge.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_player_shared.cpp#L6017-L6058",
+   "quote": "Recharge the meter while we are not charging.",
+   "kind": "wrong number",
+   "fix": "\"cooldown\": 13.55",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 34
+  },
+  {
+   "block": "parachute-tf2",
+   "where": "rules[0]",
+   "ours": "may be opened again and again in one flight",
+   "source": "Opening also sets a deployed state, and with the default setting 0 it cannot be opened again while that state lasts (until landing).",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L1117-L1155",
+   "quote": "InCond( TF_COND_PARACHUTE_DEPLOYED )",
+   "kind": "missing condition",
+   "fix": "in rules[0]: \"uses\": 1, \"refill\": [\"land\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 35
+  },
+  {
+   "block": "parachute-diagonal-tf2",
+   "where": "rules[0]",
+   "ours": "may be opened again and again in one flight",
+   "source": "Same as parachute-tf2: only once per flight.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L1117-L1155",
+   "quote": "InCond( TF_COND_PARACHUTE_DEPLOYED )",
+   "kind": "missing condition",
+   "fix": "in rules[0]: \"uses\": 1, \"refill\": [\"land\"]",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 36
+  },
+  {
+   "block": "sharking-tf2",
+   "where": "rules (gravity while waist deep)",
+   "ours": "gravity of the base also acts in the wet tick: you leave the water with 100 x 0.94 - 6 = 88 u/s",
+   "source": "Waist deep, neither half of gravity is applied: you leave with 94 u/s. One wet tick in about 17.5 instead of 16.6. My recalculation of the demo gives the same 365.7 u/s after 2 s.",
+   "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/tf/tf_gamemovement.cpp#L2622-L2700",
+   "quote": "if ( !InWater() )",
+   "kind": "missing condition",
+   "fix": "mute gravity while \"[share in:water] * [body height] >= [body height] / 2 + 12 u\", or name it in the note",
+   "effect": "small or only in other situations",
+   "confidence": "certain",
+   "nr": 37
+  }
+ ]
+}

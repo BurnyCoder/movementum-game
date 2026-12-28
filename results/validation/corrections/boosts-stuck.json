@@ -1,0 +1,270 @@
+{
+ "family": "boosts-stuck",
+ "findings": [
+  {
+   "nr": 1,
+   "block": "rpg-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "rpg.cpp starts the rocket at the gun position plus 16 u forward, 8 u right and 8 u down (relative to the view), not at the eyes.",
+   "action": "row corrected and note added",
+   "change": "from: eye height only -> formula for 16 u forward and 8 u down, plus a prestep along the launch line; checked at 7 view angles, within 0.1 u up to 30 degrees above level, up to 18 u off to the front when looking steeply up; the 8 u to the right are only in the note; expect [18.363, 21.556] -> [21.459, 25.191]",
+   "demoBefore": 20.218,
+   "demoAfter": 23.325
+  },
+  {
+   "nr": 2,
+   "block": "rpg-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "IgniteThink switches the rocket to flying without gravity after 0.4 s, and FollowThink then steers it to where you looked or to the laser spot.",
+   "action": "row corrected and note added",
+   "change": "gravity cannot change during flight with our sliders -> note says the real rocket stops falling and turns, ours goes on falling; the demo rocket lands before 0.4 s, so this part does not move the demo (the change in value comes from finding 1)",
+   "demoBefore": 20.218,
+   "demoAfter": 23.325
+  },
+  {
+   "nr": 3,
+   "block": "grapple-quake-2-ctf",
+   "verdict": "confirmed",
+   "reason": "CTFGrapplePull sets the speed to 650 toward the hook and then calls SV_AddGravity, which takes 800 x 0.1 = 80 u/s off the upward speed.",
+   "action": "row corrected",
+   "change": "new last rule: up -80 u/s while the hook holds; plain and why say about 650, less 80 downward; expect [16, 16.4] -> [15.2, 15.6]",
+   "demoBefore": 16.185,
+   "demoAfter": 15.376
+  },
+  {
+   "nr": 4,
+   "block": "belt-speed-load-hl2",
+   "verdict": "confirmed",
+   "reason": "baseentity.cpp also saves the ground entity and the flags, and Restore puts the player back on that ground, so CheckMovingGround claims the belt's speed again and nothing is handed over.",
+   "action": "badge changed",
+   "change": "source code -> model; plain, why and note now say it is a guess that would need a load that forgets the ground; rules unchanged",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 5,
+   "block": "conc-throw-momentum",
+   "verdict": "confirmed",
+   "reason": "mom_concgrenade.cpp has one single case for a conc in the hand (x 2.74 flat, x 4.10 up) and no extra case for standing slowly on the ground.",
+   "action": "row corrected and note added",
+   "change": "Fortress Forever case (x 2.603, +369 u/s up below 550 u/s on the ground) removed; standing still with the conc in hand: 2.129 m high -> 0.001 m; the demo throws it and does not change",
+   "demoBefore": 26.789,
+   "demoAfter": 26.789
+  },
+  {
+   "nr": 6,
+   "block": "down-trimp-fortress-forever",
+   "verdict": "confirmed",
+   "reason": "In ff_gamemovement.cpp only the upward trimp switches off the hard limit of 2.125 x run speed, so a down trimp is still cut to 850 u/s.",
+   "action": "row corrected and note added",
+   "change": "ceiling 850 u/s added; from 1000 u/s: 1200 -> 850; the demo starts at 400 u/s and does not change",
+   "demoBefore": 12,
+   "demoAfter": 12
+  },
+  {
+   "nr": 7,
+   "block": "grenade-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "handgrenade.cpp limits the throw speed to 1000 u/s.",
+   "action": "row corrected",
+   "change": "speed: no limit -> min(1000 u/s, ...); looking 80 degrees up: 1112 -> 1000 u/s; the demo looks down and does not change",
+   "demoBefore": 22.835,
+   "demoAfter": 22.835
+  },
+  {
+   "nr": 8,
+   "block": "grenade-run-half-life",
+   "verdict": "confirmed",
+   "reason": "Same line in handgrenade.cpp: the throw speed is limited to 1000 u/s before your own speed is added.",
+   "action": "row corrected",
+   "change": "speed: no limit -> min(1000 u/s, ...); the demo looks down and does not change",
+   "demoBefore": 19.68,
+   "demoAfter": 19.68
+  },
+  {
+   "nr": 9,
+   "block": "grenade-held-half-life",
+   "verdict": "confirmed",
+   "reason": "ShootTimed sets the speed to zero only when less than 0.1 s of the fuse is left; let go earlier and it is a normal throw, and the start point is also turned by the throw angle.",
+   "action": "row corrected and note added",
+   "change": "speed always 1 u/s -> normal throw speed if held for less than 2.9 s (held 1 s, level view: 1 -> 650 u/s); aim gets the tilt of the throw; expect [31.291, 33.899] -> [30.435, 32.971]",
+   "demoBefore": 32.679,
+   "demoAfter": 31.703
+  },
+  {
+   "nr": 10,
+   "block": "satchel-jump-half-life",
+   "verdict": "confirmed",
+   "reason": "SatchelSlide multiplies the speed by 0.95 at each touch near the floor; the 0.2 stood for pev->friction 0.8, which sets the bounce.",
+   "action": "row corrected",
+   "change": "friction 0.2 -> 0.05; thrown level the satchel slides 209 u instead of 152.5; the demo drops it straight down and does not change",
+   "demoBefore": 23.835,
+   "demoAfter": 23.835
+  },
+  {
+   "nr": 11,
+   "block": "satchel-stack-half-life",
+   "verdict": "confirmed",
+   "reason": "Same code as for the satchel jump: only 5 percent of the speed is lost per touch.",
+   "action": "row corrected",
+   "change": "friction 0.2 -> 0.05; demo unchanged",
+   "demoBefore": 77.344,
+   "demoAfter": 77.344
+  },
+  {
+   "nr": 12,
+   "block": "stuck-launch-hl2-2004",
+   "verdict": "confirmed",
+   "reason": "The Episode One code turns 0.4 s into whole ticks: (int)(0.4 / 0.015) = 26 ticks, which is 0.39 s.",
+   "action": "row corrected and note added",
+   "change": "every 0.4 -> 0.39; measured gaps between checks 0.405/0.390/0.405 s -> always 0.390 s; plain and note say 0.39 s",
+   "demoBefore": 1.8,
+   "demoAfter": 1.8
+  },
+  {
+   "nr": 13,
+   "block": "push-out-source",
+   "verdict": "confirmed",
+   "reason": "PM_CreateStuckTable tries the small steps first, then only 1 and 6 units up, and the 2 units sideways after that.",
+   "action": "row corrected",
+   "change": "order small, sideways 2 u, up 1 to 6 u in steps of 1 -> small, up 1 u, up 6 u, sideways 2 u; 3 u deep in a floor you now come out 3 u above it instead of level with it; why names the order; demo.control follows its rule from 1 to 3",
+   "demoBefore": 0,
+   "demoAfter": 0
+  },
+  {
+   "nr": 14,
+   "block": "push-out-source",
+   "verdict": "confirmed",
+   "reason": "Half-Life in single player tries all 54 places in one step, the Source server tries one table entry per 0.05 s, and the first sideways step of 2 units is about entry 21.",
+   "action": "note or text corrected",
+   "change": "note: Source games try one place every 0.05 s, so 2 units sideways takes about a second; the row shows the Half-Life single-player case",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 15,
+   "block": "push-out-sm64",
+   "verdict": "confirmed",
+   "reason": "surface_collision.c measures from the middle of the body and skips a wall only beyond 50 units on either side of it.",
+   "action": "row corrected and note added",
+   "change": "depth < 50 w -> < 90 w (our body is 40 units from middle to side); 60 or 85 units deep: stays stuck -> pushed out, 95 units: still not noticed; plain and note rewritten",
+   "demoBefore": 0,
+   "demoAfter": 0
+  },
+  {
+   "nr": 16,
+   "block": "load-elevator-hl2-2013",
+   "verdict": "confirmed",
+   "reason": "player.cpp tests 0 to 17 units upward, puts you back, searches downward and leaves you 18 units lower, so 18 units up is never tested.",
+   "action": "row corrected",
+   "change": "one search up and down 18 u -> up 17 u with go back, then down 18 u with stay there; 17.5 u deep, one load: back on top -> 18 u lower; how, why and note say 17; demo.control follows its rule from 0 to 1",
+   "demoBefore": -2.544,
+   "demoAfter": -2.544
+  },
+  {
+   "nr": 17,
+   "block": "icarian-flight-morrowind",
+   "verdict": "confirmed",
+   "reason": "OpenMW's character.cpp multiplies the flat and the upward part each by 0.707, so it is not half and half.",
+   "action": "note or text corrected",
+   "change": "half of it upwards and half forwards -> at 45 degrees, so 71 percent of it upwards and 71 percent forwards; the row was already right",
+   "demoBefore": null,
+   "demoAfter": null
+  },
+  {
+   "nr": 18,
+   "block": "gravity-drive-space-engineers",
+   "verdict": "confirmed",
+   "reason": "Environment.sbc sets SmallShipMaxSpeed and LargeShipMaxSpeed to 100, and MyGridPhysics.cs applies them to every ship.",
+   "action": "row corrected and note added",
+   "change": "new last rule limits the total speed to 100 m/s, one sentence in the note, link to Environment.sbc added; after 12 s: 188 -> 100 m/s; the demo ends far below the limit and does not change",
+   "demoBefore": 47.088,
+   "demoAfter": 47.088
+  }
+ ],
+ "otherBlocks": [
+  {
+   "block": "void-clip-hl2-2009",
+   "change": "Had the same wrong search as finding 16: up and down 18 u -> up 17 u with go back, then down 18 u with stay there; 17.5 u deep, one load: on top -> 18 u lower; note reworded; demo unchanged at 0.002."
+  },
+  {
+   "block": "push-zone-toggle-half-life-2",
+   "change": "Note said our base ducks at once everywhere, which is no longer true: now 0.4 s on the ground, no time in the air. Demo unchanged at 50.375."
+  },
+  {
+   "block": "noclip-hl2",
+   "change": "Note said the two factors of 5 were from memory; movevars_shared.cpp lines 45 and 46 confirm them, so the note says so and the link is added."
+  },
+  {
+   "block": "unduck-boost-half-life-2",
+   "change": "Base only (crouching on the ground now takes 0.4 s): 1.303 -> 0.001, after re-timing the hands 1.303 again; range unchanged; how says to hold C for half a second."
+  },
+  {
+   "block": "water-current-hl",
+   "change": "Base only (the body is small only after 0.4 s): 47.762 -> 23.867; the demo now runs 0.75 s instead of 0.35 s and gives 53.815; expect [45.5, 48] -> [52.5, 55.1]."
+  },
+  {
+   "block": "stuck-launch-hops",
+   "change": "Changed only because the hop limit of back-hop in essentials.json was corrected (209 -> 285 u/s): 62.425 -> 33.925; expect [61.5, 62.6] -> [33.6, 34.2]; how now says each tap doubles the speed above the hop limit."
+  },
+  {
+   "block": "hop-cap-team-fortress-classic",
+   "change": "No early press, as in hop-cap-half-life (finding 36 of quake-source): the cap acts only when a jump follows."
+  },
+  {
+   "block": "pipe-jump-quakeworld-tf, detpack-jump-quakeworld-tf",
+   "change": "5.4 u/s per damage point instead of 6 (COMBAT.QC: 0.9 for a player as attacker, 0.75 for your own blast, times 8), aimed at the origin of the body, walls block it. Demos 24.426 -> 20.427 and 194.337 -> 175.838."
+  },
+  {
+   "block": "grenade-run-half-life, grenade-held-half-life, contact-grenade-half-life, satchel-jump-half-life, satchel-stack-half-life, tripmine-jump-half-life, rpg-jump-half-life",
+   "change": "Damage counts in whole points, rounded down, as in player.cpp before the push. At most 10 u/s less."
+  },
+  {
+   "block": "grenade-jump-half-life",
+   "change": "The same rounding is only named in the note, because one of its rival causes uses the slider that the formula would replace."
+  }
+ ],
+ "predictionsTouched": [
+  {
+   "block": "push-out-source",
+   "what": "demo.control.rule 1 -> 3, same change (furthest 0) and same range",
+   "why": "The rule for 2 units sideways moved behind the two upward steps; the control still switches off the same rule."
+  },
+  {
+   "block": "load-elevator-hl2-2013",
+   "what": "demo.control.rule 0 -> 1, same change (onFail: go back) and same range",
+   "why": "The search was split in two; the forgotten way back now sits in the second, downward rule."
+  },
+  {
+   "block": "void-clip-hl2-2009",
+   "what": "demo.control.rule 0 -> 1, same change (onFail: go back) and same range",
+   "why": "Same split as in load-elevator-hl2-2013."
+  }
+ ],
+ "handsChanged": [
+  {
+   "block": "unduck-boost-half-life-2",
+   "what": "Wait 2.67 s then hold C 0.3 s -> wait 2.49 s then hold C 0.48 s, so that the body is small before C is let go one tick before the blast."
+  },
+  {
+   "block": "water-current-hl",
+   "what": "Keys unchanged (C held from the start), only the length of the demo 0.35 s -> 0.75 s."
+  }
+ ],
+ "elsewhere": [
+  "docs/catalogue.md (written by tools/docs.ts) still shows the old texts and must be generated again: Grapple (at 650), Belt speed through a load (badge source code, now model), Stuck launch 2004 to 2006 (every 0.4 s), Push-out in Super Mario 64.",
+  "Counts per badge anywhere in docs or results shift by one: belt-speed-load-hl2 went from source code to model. I did not open results/ or reports/.",
+  "data/levels/puzzle-floor.json uses void-clip-hl2-2009 and starts 20.4 units deep, so 17 instead of 18 units makes no difference by calculation. I did not replay data/solutions/puzzle-floor.json; it also stands on base-half-life-2, whose crouch time changed.",
+  "stuck-launch-hops depends on back-hop in essentials.json. If that block changes again, its range must be measured again."
+ ],
+ "stillWrong": [
+  "rpg-jump-half-life: after 0.4 s the real rocket flies without falling and steers; ours keeps falling. It also starts in the middle instead of 8 u to the right (both in the note). Looking more than 30 degrees up, its start point is up to 18 u off to the front (not in the note).",
+  "push-out-source: shows only the single-player Half-Life timing; one place per 0.05 s (Source) and the slanted steps are only in the note.",
+  "push-out-sm64: our body ends 40 units from the wall instead of 50, because the body is that wide (in the note).",
+  "Satchels fall twice as fast after the first touch, and hand grenades start 16 u in front of the eyes on an ordinary throw; both are left out. The notes of the satchel blocks and of grenade-jump-half-life say so, those of grenade-run-half-life and grenade-held-half-life do not mention the 16 u.",
+  "gravity-drive-space-engineers: its rival 'Maybe a top speed is what players reach' (limit 100) now says almost the same as the corrected row. I left it as it is; the demo does not reach 100 m/s in either case.",
+  "belt-speed-load-hl2: by the published code the trick should not work at all. Row, cause and rivals stay as a marked guess.",
+  "water-current-hl: the first 0.4 s of the demo now run standing, so the value mixes the standing and the crouched push."
+ ],
+ "summary": "I checked all 18 findings against the fetched game code, and all 18 are confirmed. Fifteen led to a corrected row (finding 2 shares its row with finding 1, and its own part could only go into the note), two only to a corrected note (14, 17), and one to a changed badge (4). One more block with the same wrong rule (void-clip-hl2-2009) and two outdated notes were corrected too. Three demos had moved only because blocks under them were corrected: two were re-timed and two got new ranges. Most demos do not exercise the corrected part, so I also compared old and new rows directly where they should differ, for findings 5 to 10, 12, 13, 15, 16 and 18; all changed as the code says. No cause and no rival was changed; three controls only follow their rule to its new number. At the end all 168 demos of the four files are in range and the form check passes for all 22 changed blocks. Nothing was committed."
+}

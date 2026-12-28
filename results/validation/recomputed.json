@@ -1,0 +1,588 @@
+{
+ "what": "Reports of three AI agents that computed the results of experiments 1, 2 and 4 again with programs of their own, and tested the analysis of experiment 3 on invented data. Written on 2026-12-25, before the result of experiment 3 was opened. Quoted as they were given; what was repaired since is in reports/reviews/2026-12-25-recomputation.md.",
+ "reports": [
+  {
+   "part": "experiments 1 and 2",
+   "recomputed": [
+    {
+     "what": "Experiment 1: draw. Order of the 1,457 entries from SHA-256 of beacon + word + id; first 30 plus 10 decoys, at most two per game",
+     "mine": "Order reproduced exactly with the draw word 'generality:'. My selection of 40 entries is identical (real 3..126, decoys 133..168)",
+     "theirs": "tasks.json, order.json",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: glitches that fit",
+     "mine": "6 of 30 (tasks 1, 12, 17, 18, 28, 34), 20%, exact interval 7.7 to 38.6%. With the two disputed ones it would be 8 of 30",
+     "theirs": "6 of 30, 7.7 to 38.6%",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: only the form kick",
+     "mine": "3 of 30 (tasks 17, 28, 34), 2.1 to 26.5%",
+     "theirs": "3 of 30, 2.1 to 26.5%",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: decoys that fit",
+     "mine": "0 of 10, 0 to 30.8%; neither rater claimed any",
+     "theirs": "0 of 10, 0 to 30.8%",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: claims and acceptance",
+     "mine": "Rater A 13 claimed, 6 accepted, 5 rejected, 2 disputed. Rater B 6 claimed, 6 accepted, all among A's",
+     "theirs": "the same",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: agreement of the raters",
+     "mine": "40 cards: 82.5%, kappa 0.536. 30 real ones: 76.7%, kappa 0.493. Screening of 168 entries: 163 agree, 97.0%, kappa 0.930",
+     "theirs": "the same",
+     "same": true
+    },
+    {
+     "what": "Experiment 1: check of the cards",
+     "mine": "31 of 40 faithful; 4 could change a verdict, 3 of them real glitches, none of which fit; mechanism yes/partly/no 3/12/15, of these fit 0/4/2; checker agrees on 8 of 13; 6 without movement gain",
+     "theirs": "the same",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: which blocks were tested",
+     "mine": "265 listed, 44 not run (28 no strong rival, 11 other reading, 5 fewer than two rivals), 221 run, 65 gain too small (34 of them because the walking rules contain the trick), 69 too noisy, 87 tested",
+     "theirs": "the same (25 + 6 + 34 = 65; 69; 87)",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: prediction held",
+     "mine": "33 of 87, 37.9%, 27.7 to 49.0%. All 'passes' and all remaining gains per block are identical with the summary",
+     "theirs": "33 of 87, 27.7 to 49.0%",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: how the 54 failed",
+     "mine": "32 cause leaves 10% or more, 12 rival partly needed, 10 rival needed. The 54-row table has no mismatch",
+     "theirs": "32, 12, 10",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: noise rule",
+     "mine": "Of the 69: 50 fail only with the block, 11 only without it, 8 in both. With other limits (5, 10, 30, 50 standard deviations, or ddof 0) the share stays 36 to 38%",
+     "theirs": "69 dropped; no sensitivity check given",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: with the noisy blocks",
+     "mine": "53 of 156, 34.0%, 26.6 to 42.0%",
+     "theirs": "53 of 156",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: split by kind of fix",
+     "mine": "How it works 15 of 52 (17.1 to 43.1%); push taken away 18 of 35 (34.0 to 68.6%). Fisher p = 0.043, not corrected. 88 and 161 of 249 as preregistered",
+     "theirs": "15 of 52, 18 of 35",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: one / two or more strong rivals",
+     "mine": "23 of 61; 10 of 26",
+     "theirs": "23 of 61; 10 of 26",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: gain gone (under 10% left)",
+     "mine": "Cause 55 of 87; all rivals together 8 of 66; random slider 12 of 78. On the same 78 blocks: cause 52, random 12",
+     "theirs": "55 of 87; 8 of 66; 12 of 78",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: takes at least half of the gain",
+     "mine": "Random slider 13 of 78 (16.7%), single rival 41 of 236 (17.4%), Fisher p = 1.0. Strong rivals 31 of 113 (27.4%), p = 0.12 against random; authors' own rivals 13 of 169 (7.7%), added ones 28 of 67 (41.8%)",
+     "theirs": "13 of 78 and 41 of 236 are in the summary, but in no text I searched",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: needed rivals counted too / without blocks at the safety limit",
+     "mine": "31 of 87 / 31 of 85",
+     "theirs": "31 of 87 / 31 of 85",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: blocks corrected later",
+     "mine": "21 of 56, 7 of 21, 5 of 10",
+     "theirs": "21 of 56, 7 of 21, 5 of 10",
+     "same": true
+    },
+    {
+     "what": "Experiment 2: verdicts on the 498 rivals used in the first run",
+     "mine": "129 strong, 356 weak, 13 needed, 158 added (frozen review file and first/cause/blocks.json)",
+     "theirs": "113 strong, 370 weak, 15 needed, 162 added (experiment.md, summary.json)",
+     "same": false
+    },
+    {
+     "what": "Experiment 2: replay of stored runs with the frozen program, by my own script",
+     "mine": "All 1,630 runs of the scripted hands identical to the last digit. 2 randomly drawn bot searches identical (12 drawn, stopped by time), plus the 5 back-hop searches with the cause fixed",
+     "theirs": "runs.jsonl",
+     "same": true
+    }
+   ],
+   "findings": [
+    {
+     "title": "A statement that the preregistration demands is missing: the rivals were no harder a test than random sliders",
+     "where": "reports/experiments/2-cause/experiment.md (Results), reports/paper/sections/results.tex (sec:cause-results), reports/experiments/2-cause/learnings.md",
+     "evidence": "Preregistration line 86: 'If the randomly drawn sliders leave the gain as often as the rivals do, the rivals were no real test, and the report says so.' Random sliders leave at least 50% in 65 of 78 cases (83.3%), single rivals in 195 of 236 (82.6%), Fisher p = 1.0. The condition is met. Both numbers are computed in summary.json ('random slider takes half', 'single rival takes half'), but I found them in no report or paper section, only in numbers.tex. The authors' own rivals took half in only 13 of 169 cases, those added by the reviewers in 28 of 67. The texts show only 'all rivals together 12%' beside 'random 15%', without the conclusion.",
+     "matters": "wording",
+     "suggestion": "Add the sentence and the two shares to experiment.md and results.tex. Say what follows: the 33 passes are weaker support for 'no rival explains it' than they look. The verdict 'not supported' stays, because weak rivals can only help a block to pass. The shares for strong, weak, own and added rivals can be given as exploratory."
+    },
+    {
+     "title": "The report gives rival counts from a review that was changed after the results",
+     "where": "reports/experiments/2-cause/experiment.md, line 22; cause: rivals() in analysis/cause.py reads the current research/rival-review.json",
+     "evidence": "The text says 113 strong, 370 weak, 15 needed, 162 added. The first run used 129, 356, 13, 158: this is in the frozen file, in first/cause/blocks.json and in preregistration line 74. The difference comes from the second review of the rivals, done for the postponed repetition. Verdicts differ for 16 blocks of the first run.",
+     "matters": "changes a number",
+     "suggestion": "Count the verdicts for the first run from results/first/cause/blocks.json or from the file at the tag forms-frozen. The share of passing blocks is not affected, because it uses blocks.json."
+    },
+    {
+     "title": "Most 'cause does not matter enough' failures were already visible with the scripted hands, against what the preregistration says was known",
+     "where": "Preregistration line 21 ('must remove the effect, otherwise the block is not accepted') and line 215 ('the one block that breaks the rule'); experiment.md 'It is often not enough'; results.tex; discussion.tex ('two kinds')",
+     "evidence": "With the scripted hands alone, 28 of the 87 tested blocks keep 10% or more of the gain when the cause is fixed. Of the 32 failures by the cause, 22 are of this sort; only 10 depend on the bot. The demos' own limits show it: sync-double-tf2 expects up to 16.8 with the control and 27 to 33.5 without it. In several blocks the fix removes only an extra (uses: 1, keep: 1, a smaller perPoint), while the gain is measured against no block at all, so the first push stays: multi-sticky 33%, sticky-jumper 58%, winger 71%, reflected-rocket 70%. That is neither a second sufficient cause nor a chain, the only two kinds the discussion names.",
+     "matters": "wording",
+     "suggestion": "State that the control was accepted by a range in the demo, not by the 10% rule, and give 59 of 87 for the scripted hands (already in the summary). Name the third and most common kind of failure: the named setting explains only part of a gain whose rest comes from the basic push of the block. List this as a deviation or a correction of 'What we already know'."
+    },
+    {
+     "title": "The back hop would not have counted as a success without the new search",
+     "where": "reports/paper/sections/results.tex, last sentence of 'The bot found a way around our cause'",
+     "evidence": "'Without a new search after each change we would have counted this block as a success.' With the scripted hands alone the cause leaves -7%, but rival 3 leaves 46.9% (33.925 against 62.425, without 8.8), or 40.8% with the bot's value without the block. Both are under the required 50%, so the block would have failed as 'rival partly needed'. Among the ten blocks of this paragraph, backwards-circle-jump and sync-triple-tf2 would have passed with scripted hands and fail now.",
+     "matters": "wording",
+     "suggestion": "Say instead: 'we would have believed that fixing the direction removes the gain'. Or use backwards-circle-jump as the example of a block that would have passed."
+    },
+    {
+     "title": "The fastest back-hop run flew backwards, not forwards, and only one of five searches was as fast as before",
+     "where": "experiment.md 'An example: the back hop'; results.tex same paragraph; learnings.md ('rediscovered a variant that players know')",
+     "evidence": "I replayed the five searches with the cause fixed; the values equal the stored ones (41.7, 21.6, 29.5, 29.5, 64.6 m/s). In all five the backward key is held at the hop-cap gains, as the text says. But in seed 5, the only one as fast as before (64.6 against 62.4), the body flies backwards relative to its view: cosine between view and travel -0.68, -0.68, -0.70, -1.00. Seed 3 also flies backwards (-0.42). Seeds 1, 2 and 4 fly partly forwards (+0.51 to +0.69) and reach 22 to 42 m/s. The plans of the bot are not stored, so a reader cannot check the sentence.",
+     "matters": "wording",
+     "suggestion": "Write: 'the best of five searches was as fast as before; it held the key for walking backwards, which flips the sign of the correction; the direction of the view no longer matters.' Drop 'while it flew forwards', and say that the forward variant appeared in slower searches. Store the winning plan for this example."
+    },
+    {
+     "title": "The explanation with two causes is not backed by a stored test, but my own test supports it",
+     "where": "results.tex ('So the trick has two causes ... repairing one leaves the other'), experiment.md, discussion.tex ('either one is enough')",
+     "evidence": "Experiment 2 repaired only the direction. I ran the frozen program with other repairs, 1,000 runs per search. Only the sign repaired: scripted 62.4, bot 64.7 and 70.9 (2 seeds). Both repaired: scripted 5.2, bot 11.8 to 12.3 (5 seeds), below the 14.3 without the block. So the claim holds in the simulation, but the project shows no data for it.",
+     "matters": "none",
+     "suggestion": "Add this small test as an exploratory check with stored results, or mark the sentence as our reading of the rule."
+    },
+    {
+     "title": "'The bot brought it back' says more than the data for six of the ten blocks",
+     "where": "experiment.md ('found other keys that brought it back'), results.tex, discussion.tex ('found another way'), conclusion.tex ('a search program often showed that the trick has more than one')",
+     "evidence": "Remaining gain of the ten: 105, 98, 98, 53, 49, 39, 33, 33, 22 and 20%. Only three are nearly back, four reach half. The count means '10% or more was left', by the best of five searches; for sync-triple-tf2 four of five searches found nothing. Ten of 87 is 11%, which is not 'often'. With the cause fixed, at least half of the gain is left in 17 of 87 blocks, at least 90% in 4. So 'often another part of the rule was enough for the trick' in the abstract is also too strong.",
+     "matters": "wording",
+     "suggestion": "Say: 'in 10 of 87 blocks the bot kept at least a tenth of the gain that the scripted hands had lost; in three of them nearly all of it.' Replace 'often' in conclusion and abstract by these counts."
+    },
+    {
+     "title": "Two sentences in the learnings of experiment 2 do not fit the data",
+     "where": "reports/experiments/2-cause/learnings.md, points 2 and 4",
+     "evidence": "(a) 'every fix looks like a success' with the scripted player: the cause fix removes the gain in 59 of 87 blocks with scripted hands and in 55 of 87 with the bot. Judged by scripted hands alone, 27 of 87 blocks would pass instead of 33, so fewer, not more. (b) 'in a quarter of the tricks another setting also took away half of the gain or more': 22 of 87 counts only blocks where the cause fix worked. Over all tested blocks it is 34 of 87 (39%).",
+     "matters": "wording",
+     "suggestion": "(a) 'some fixes look like a success'. (b) Give both numbers: 22 of the 55 blocks where the cause removed the gain, 34 of 87 in all. The advice that more runs would have helped more than more seeds was not tested and should be marked as a guess."
+    },
+    {
+     "title": "Preregistered side results of experiment 2 are computed but not reported in the texts",
+     "where": "reports/experiments/2-cause/experiment.md, results.tex",
+     "evidence": "Not found in the texts: the share with needed rivals (31 of 87), the share without blocks at the safety limit (31 of 85), the 9 tested blocks without a random slider, the 21 of 87 blocks without the condition 'all rivals', and the count per cause of tricks that the walking rules already contain (one-way limit 17, skipped loss 8, missing limit 3, height into speed 3, stale number 2, repeated bonus 1). The text says that each block was measured with all rivals fixed and with a random slider.",
+     "matters": "wording",
+     "suggestion": "Add two rows and two sentences. None of these numbers changes the verdict. The 17 one-way limits also explain why only 7 of 31 blocks with this cause were tested."
+    },
+    {
+     "title": "Some controls change two settings, not 'one'",
+     "where": "Preregistration line 69 ('one named slider change'), experiment.md ('We switched only that setting', 'one slider set to its ordinary value')",
+     "evidence": "3 of the 87 tested blocks have a control with two sliders: wall-climb-mirrors-edge (keep, add), wall-jump-chain-tremulous (uses, refill), jet-side-push-natural-selection (clock, baseBelow). Among all 221 blocks run it is 21. All three fail. It is not listed under 'What was done differently'.",
+     "matters": "none",
+     "suggestion": "Name it once: 'in 3 of 87 blocks the change needs two sliders of the same rule'."
+    },
+    {
+     "title": "The baseline of experiment 1 is shown but not interpreted",
+     "where": "reports/experiments/1-generality/experiment.md, results.tex",
+     "evidence": "The preregistration says: if the form kick alone fits nearly as many, the twelve forms explain little. Kick alone fits 3 of the 6 fitting glitches. For one of them (Merlon switch skip) both raters' rows use only kick anyway. So all twelve forms add 3 of 30 glitches.",
+     "matters": "wording",
+     "suggestion": "Add one sentence: half of the fitting glitches also fit with kick alone; with such small counts we cannot say that the other eleven forms add much for this sample."
+    },
+    {
+     "title": "The number of games in the frame is still given as 60 where the plan itself says 59",
+     "where": "reports/experiments/1-generality/experiment.md step 1; reports/paper/sections/design.tex",
+     "evidence": "frame.json counts 'Link's Awakening (Switch)' (22 entries) and 'Link's Awakening DX' (7) as two games. The table of differences in the preregistration and the appendix name this error; the two places above still say 60.",
+     "matters": "changes a number",
+     "suggestion": "Write 59 games, with a pointer to the note, or '60 (59 after a correction)'."
+    },
+    {
+     "title": "The difference between the two kinds of fix is described, not tested",
+     "where": "experiment.md 'The strictest part did worst', results.tex 'The announced real test did worst', learnings.md point 3",
+     "evidence": "15 of 52 (29%) against 18 of 35 (51%): Fisher p = 0.043, two-sided, one of several splits, and the intervals overlap (17 to 43%, 34 to 69%). The split was announced, a comparison between the groups was not.",
+     "matters": "wording",
+     "suggestion": "Keep the numbers and add that the intervals overlap and that no test of the difference was planned."
+    }
+   ],
+   "not_checked": [
+    "Whether the other rater judged conditions 2 and 3 of experiment 1 rightly. I read the reasons and the six fitting cards, but did not judge the rows again",
+    "Whether the cards are faithful to the web pages. I used only the project's own check",
+    "The measured runs of the raters' attempts in experiment 1. I used the stored numbers and did not run them again",
+    "The bot searches of experiment 2 beyond 2 randomly drawn ones and the back hop. The scripted runs were all replayed",
+    "Whether the rows, controls and rivals are right about the original games",
+    "Whether the strong, weak and needed verdicts of the reviewers make sense",
+    "The two-seed test with only the sign repaired and the five-seed test with both repaired are my own exploratory runs, not part of the plan",
+    "Experiments 3 and 4. I opened no file with results of pairs and saw no number from them",
+    "abstract.tex, discussion.tex and conclusion.tex were read only for sentences about experiments 1 and 2; README.md and docs only by text search"
+   ],
+   "verdict": "Both verdicts hold: hypothesis 1 is not supported (6 of 30, 24 needed) and hypothesis 2 is not supported (33 of 87, 80% needed). My own programs, written from the preregistration before I read the analysis code, give the same result for every glitch and every block. All 1,630 scripted runs replay exactly. No finding changes a verdict, and other noise limits keep the share of experiment 2 at 36 to 38%. Two numbers in the texts are wrong: the rival counts in the report of experiment 2 (113/370/15/162 instead of 129/356/13/158) and the 60 games (59). The most important gap is a sentence that the preregistration demands and the report leaves out: rivals left the gain no less often than random sliders (82.6% against 83.3%), so they were no real test. Several causal sentences claim more than the data show. The back hop would have failed also without the new search, its fastest run flew backwards and not forwards, 'brought it back' fits only three or four of the ten blocks, and 22 of the 32 failures by the cause were already visible with the scripted hands. The deviations of experiment 1 are named. For experiment 2 the missing statement, the controls with two sliders and the controls that did not remove the gain by the 10% rule are not named."
+  },
+  {
+   "part": "experiment 4 and validation",
+   "recomputed": [
+    {
+     "what": "Exp. 4, completeness: runs, seeds, equal blocks and slider counts, runs used",
+     "mine": "60 runs = 3 methods x 20 seeds. In every seed all methods have the same 3 blocks and the same number of sliders. 20,000 to 20,002 runs each. The version file names the clean commit 41ced17, which is the tag forms-frozen",
+     "theirs": "20,000 runs, 20 seeds, same blocks",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, draw of the blocks repeated from the beacon value with SHA-256",
+     "mine": "pool 252; 0 of 60 rows differ from my draw",
+     "theirs": "pool 252",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, QD-score, filled cells and best speed recomputed from the 144 stored cells of every run",
+     "mine": "0 of 60 runs deviate beyond the rounding of the stored cells",
+     "theirs": "stored fields qd, coverage, best",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, median QD-score (quartiles): MAP-Elites / random / hill climbing",
+     "mine": "465.8 (389.1 to 522.9) / 320.2 (290.8 to 384.7) / 287.1 (248.4 to 385.5)",
+     "theirs": "466 (389 to 523) / 320 (291 to 385) / 287 (248 to 385)",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, median share of filled cells (quartiles)",
+     "mine": "0.986 (0.953 to 0.995) / 0.847 (0.767 to 0.906) / 0.722 (0.644 to 0.821)",
+     "theirs": "0.986 (0.953 to 0.995) / 0.847 (0.767 to 0.906) / 0.722 (0.644 to 0.821)",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, median best speed in m/s (quartiles)",
+     "mine": "45.7 (26.8 to 102) / 33.3 (23.2 to 65.8) / 48.6 (28.9 to 137)",
+     "theirs": "45.7 (26.8 to 102) / 33.3 (23.2 to 65.8) / 48.6 (28.9 to 137)",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, difference of the medians in QD-score with 95% bootstrap interval, seeds drawn as pairs",
+     "mine": "random 145.7 (lower bound 80.9 to 82.1, upper 185.6 to 186.8 over 6 random starts); hill climbing 178.7 (104.8 to 106.7, 224.7 to 226.9)",
+     "theirs": "146 (81 to 186); 179 (106 to 227)",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, the other reading of the preregistration: median of the paired differences in QD-score",
+     "mine": "random 119.3 (93.7 to 170.4); hill climbing 143.9 (115.0 to 196.9); MAP-Elites ahead in 20 of 20 seeds against both",
+     "theirs": "not reported; same verdict",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, differences in coverage and best speed (difference of medians, 95%)",
+     "mine": "coverage: +0.139 (0.097 to 0.184) and +0.264 (0.170 to 0.309). Best speed: random +12.4 (2.9 to 31.0), hill climbing -3.0 (-52 to 15)",
+     "theirs": "coverage: +0.139 (0.097 to 0.181) and +0.264 (0.170 to 0.309). Best speed: +12.4 (2.9 to 32.0), -3.0 (-48.6 to 14.9)",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, verdict",
+     "mine": "supported: both intervals lie above zero under both readings",
+     "theirs": "supported",
+     "same": true
+    },
+    {
+     "what": "Exp. 4, stored solutions of seeds 1 to 3 played again in the frozen version (1,014 cells in 9 runs)",
+     "mine": "all speeds equal to the 5 stored digits, all in the same cell; every third one also tested at 60 and 240 ticks, none changes by more than 20%",
+     "theirs": "stored cells",
+     "same": true
+    },
+    {
+     "what": "Validation, first comparison: separate versions within 1%",
+     "mine": "12 of 29 (one block without a second version)",
+     "theirs": "12 of 29",
+     "same": true
+    },
+    {
+     "what": "Validation, after corrections, from the stored file",
+     "mine": "23 of 29; 11 newly the same; in 9 of them the number of the separate version moved by more than 1%, in 5 of these ours did not",
+     "theirs": "23 of 29; 11; 9",
+     "same": true
+    },
+    {
+     "what": "Validation, comparison run again in my own copies: frozen version",
+     "mine": "23 of 29, every number as stored",
+     "theirs": "23 of 29",
+     "same": true
+    },
+    {
+     "what": "Validation, comparison run again in my own copies: forms-corrected, HEAD and the present working files",
+     "mine": "22 of 29. grapple-quake-2-ctf is now 15.376 against 16.194 (5.05%); rl-flip-reset 1.07%; wolf-slope-jump 14.688 instead of 14.708",
+     "theirs": "23 of 29, grapple 0.056%, flip 1.4%",
+     "same": false
+    },
+    {
+     "what": "Public packages, first and after corrections; the second run again with the present version",
+     "mine": "8 of 13 and 15 of 16; my run gives the same file as stored; 16 stacked lines differ by 11.4%",
+     "theirs": "8 of 13, 15 of 16, 11%",
+     "same": true
+    },
+    {
+     "what": "Public packages, only the 10 runs that are in both lists",
+     "mine": "8 of 10 at first, 9 of 10 now; the other 6 runs are a new test case",
+     "theirs": "not reported",
+     "same": true
+    },
+    {
+     "what": "Source check: blocks, verdicts, findings, second verdicts",
+     "mine": "367 blocks: 120 match, 224 mismatch, 19 disclosed simplification, 4 could not check; 378 findings; 56 blocks with a large effect; 369 confirmed, 6 partly, 3 refuted; 248 blocks with changed rules",
+     "theirs": "the same numbers",
+     "same": true
+    }
+   ],
+   "findings": [
+    {
+     "title": "\"23 of 29 agree\" is true for the frozen version only; with the present rules it is 22 of 29",
+     "where": "results/validation/compare.json; reports/experiments/0-validation/experiment.md (result line, table row grapple-quake-2-ctf, \"Repeat it with ... compare\"); reports/paper/sections/validation.tex, paragraph \"Separately written versions\"",
+     "evidence": "compare.json was last changed at 02:22 on 2026-12-25, before the freeze. The source check later corrected the hook of Quake II (80 u/s downward per pull). I ran the comparison in copies of forms-frozen, forms-corrected, HEAD and the working files. Frozen: 23 of 29, all numbers as stored. The other three: 22 of 29, with grapple-quake-2-ctf at 15.376 against 16.194 m/s = 5.05%, while the report prints 16.185, 16.194, 0.056%. The report says \"After corrections 23 of 29 do\" in the present tense. Whoever follows \"Repeat it\" on the present version gets 22. In addition, four stored task sheets no longer match the present rows (ladder-half-life, side-hop-half-life-2, boosted-uppercut, wolf-slope-jump). For wolf-slope-jump the 0.14% now compares a run on a 45 degree slope with a sheet for a 20 degree slope, so it means nothing.",
+     "matters": "changes a number",
+     "suggestion": "Say that 23 of 29 belongs to the frozen version and add the present count: 22 of 29, because one agreement was a shared error. Keep the old file, write a third one for the present version, and say in docs/repeat-experiments.md which version gives which number."
+    },
+    {
+     "title": "One of the 11 new agreements was a shared error, and the separate version had already named the right reading as an alternative",
+     "where": "experiments/second/grapple-quake-2-ctf.ts (comment in run(), \"variants\"); validation.tex, \"How to read this\"; 0-validation/experiment.md, \"How much this proves\"",
+     "evidence": "At the first try the separate version gave 0 m/s, later 16.194 against our 16.185. Its file says that SV_AddGravity uses the 0.1 s server frame and assumes that this stands for one tick. The other reading, \"gravity of a 0.1 s server frame in every tick\", is stored as a variant and gives 15.518. The source check later found that this reading is right; our corrected row gives 15.376, which is 0.9% from the variant. So the reading that agreed with our wrong row was the one that counted. In the whole set, 11 of the 23 agreeing blocks had at least one mismatch with the source in the complete reading, 3 of them with an effect above 1% by the agents' estimate (grapple-quake-2-ctf, red-lines-line-rider, wolf-slope-jump).",
+     "matters": "wording",
+     "suggestion": "Put this example and the number 11 of 23 into both texts. It is the best evidence for the sentence that agreement in one situation shows little. Also check the variants of the other separate versions for readings that disagree with our row."
+    },
+    {
+     "title": "\"It does not find faster single runs\" is wrong against random search",
+     "where": "reports/experiments/4-search/experiment.md, \"Results of the first run\", second point; results.tex, Experiment 4, last paragraph (\"The advantage lies in variety, not in the single fastest mix\")",
+     "evidence": "Against random search the best run of MAP-Elites is faster in 19 of 20 seeds, median ratio 1.26 (95% 1.19 to 1.50), difference of medians 12.4 m/s (2.9 to 31). summary.json has this interval (2.9 to 32), the texts do not. Variety is also only part of the gain: in the median seed 58% of the QD difference to random search comes from higher speed in cells that both filled, and MAP-Elites is faster in 98% of those shared cells. The sentence is right only against hill climbing: ratio 0.93 (0.82 to 1.07), hill climbing faster in 13 of 20 seeds.",
+     "matters": "wording",
+     "suggestion": "Write: \"Against random search it fills more boxes and is also faster in the shared ones and in its best run (19 of 20 seeds). Against hill climbing its best run is not faster (7 of 20 seeds; difference -3 m/s, 95% -49 to 15).\" Add the intervals for coverage and best speed to the table; the plan says that both are reported."
+    },
+    {
+     "title": "\"The first 2,000 runs look the same\" follows from the design and is no finding; \"a short test would have shown nothing\" is not supported",
+     "where": "4-search/experiment.md, third point; 4-search/learnings.md, \"The advantage takes time to appear\"; results.tex, last paragraph of Experiment 4",
+     "evidence": "In experiments/map.ts all three methods draw fresh random solutions as long as runs < 10% of the budget, that is for exactly 2,000 runs. The difference appears as soon as this ends: MAP-Elites is ahead of random search in 7 of 20 seeds at 2,000 runs, 17 at 2,500, 19 at 3,000 and 20 at 5,000. With a budget of 2,000 the random part would last only 200 runs, and the trial with 2,000 runs in the preregistration did show a difference (203 and 197 against 194 and 183).",
+     "matters": "wording",
+     "suggestion": "Write: \"The first 2,000 runs are random in all three methods, by design. From then on MAP-Elites pulls ahead; at 3,000 runs it leads in 19 of 20 seeds.\" Remove the sentence about the short test."
+    },
+    {
+     "title": "The experiment did not compare how tricks are mixed, but the texts speak of mixes and of the glitch finder in the game",
+     "where": "4-search/experiment.md (\"In plain words\", points 1 and 2), 4-search/learnings.md, results.tex (\"A player who wants one fast combination therefore gains little from the map; a player who wants many different ones gains a lot\")",
+     "evidence": "In experiments/map.ts the three tricks are fixed for a seed; only slider values and the bot's inputs change. The Finder of the game (src/finder/elites.ts, recipe.ts) also adds, removes and crosses tricks, starts from 40 random plans, demands steerability and a highest speed, and does not test other tick rates. No player took part; the report itself says that the interest for players was not measured.",
+     "matters": "wording",
+     "suggestion": "Say \"for three given tricks, the search over slider values and inputs\" and name the differences to the finder in the game. Replace the sentence about players by what was measured."
+    },
+    {
+     "title": "Fairness of the three searches: equal in all main points, with one small asymmetry",
+     "where": "experiments/map.ts (fresh, varied); preregistration, Experiment 4: \"All three methods use the same changes and the same ranges\"",
+     "evidence": "Equal: blocks, start, course, ranges, budget including the check runs, rule for entering the map, limits, random first 10%. Different: random search takes slider values only from the list of values seen in rows, while the other two can also reach values in between. In the stored solutions (seeds 1 to 3) this holds for 0 of 2,109 values of random search, 79 of 2,407 (3.3%) of MAP-Elites and 217 of 1,753 (12%) of hill climbing. In seed 1 MAP-Elites used no such value and still led by 72 points. The random numbers also differ between the methods of one seed, so only the blocks are paired; this adds noise, no bias.",
+     "matters": "none",
+     "suggestion": "Name both points in one sentence under \"Limits\"."
+    },
+    {
+     "title": "The report does not list the 17 mismatches of the first try, and \"most errors were small\" does not fit them",
+     "where": "0-validation/experiment.md (table shows only the state after corrections); 0-validation/learnings.md, first point; preregistration: \"All mismatches are reported, also those that we then fix\"",
+     "evidence": "Of the 17 mismatches 12 were above 5%, 10 above 10% and 9 above 30%, among them hook of Quake II (16.2 against 0), train boost (26.4 against 0.55), red lines (253 against 14.4), climbing out of water (0.87 against -0.04). compare-first.json holds them, but the report neither shows nor links it.",
+     "matters": "wording",
+     "suggestion": "Add the first values as columns to the table, or a second table, and link compare-first.json and public-first.json. In the learnings write that the causes were often small, but 10 of 17 results were off by more than 10%."
+    },
+    {
+     "title": "\"Our second version did not notice\" is contradicted by the stored first comparison",
+     "where": "0-validation/learnings.md, fourth point (hundred red lines)",
+     "evidence": "compare-first.json: red-lines-line-rider ours 253.2, separate version 14.4 m/s, marked as not the same. So the comparison did flag this row. The separate version came close to the result of a single line; the number of lines was added to its sheet only afterwards (facts.json).",
+     "matters": "wording",
+     "suggestion": "Write: \"The separate version differed as well (14.4 against 253), but only lr-core showed why.\""
+    },
+    {
+     "title": "The first public comparison is explained only in part, and its two counts rest on different runs",
+     "where": "0-validation/experiment.md, \"Packages by other people\"; validation.tex, \"Public packages\"",
+     "evidence": "The three failed red-line runs include the one with a single line: 15.6 against 13.6 m/s. Overlapping lines cannot explain that. Our values fit six pushes instead of one (13.2 + 6 x 0.4 n gives 15.6, 37.2 and 253.2 for n = 1, 10, 100). On the ten runs that are in both lists the count went from 8 to 9; the other new agreements come from a new test case. One of the agreements is 0 against 0 (one stacked line).",
+     "matters": "wording",
+     "suggestion": "Name the second error (several pushes per frame) and give \"9 of the 10 runs that are in both lists\" next to 15 of 16."
+    },
+    {
+     "title": "How the 30 blocks were chosen is not said, and one sentence about the other blocks is out of date",
+     "where": "0-validation/experiment.md and validation.tex, \"Separately written versions\"",
+     "evidence": "experiments/validate.ts draws them by SHA-256 from the source-code blocks that also have a cause, a control that changes a slider, and a GitHub source. I could repeat the draw at commit d13388e: the 30 are the first 30 of 261 candidates, out of 367 source-code blocks. This is a strength that the texts do not mention. With it, 12 of 29 has a 95% Clopper-Pearson interval of 24 to 61% for that pool. \"The other blocks ... rest on our reading alone\" no longer holds after the check of all 367 blocks. validation.tex says that agents wrote a version \"for 30 blocks\", but one could not be written.",
+     "matters": "wording",
+     "suggestion": "Add the draw, the pool of 261 and the interval; say 30 drawn, 29 written; update the last limit in experiment.md with a link to the source check."
+    },
+    {
+     "title": "The first-try versions themselves are not stored",
+     "where": "experiments/second/ (a single commit, b689601), results/validation/compare-first.json",
+     "evidence": "The first commit of experiments/second already holds the corrected programs. Only the numbers of the first try are kept. In several files the reading that had disagreed is now a variant, for example double-jump-cpm (first 6.60, variant 6.59, now 9.10) and prestrafe-simplekz (first 6.588, variant 6.587, now 6.914). So 12 of 29, called the better measure, cannot be repeated, and nobody can check from the files why a separate version was changed.",
+     "matters": "wording",
+     "suggestion": "Say this in the limits. If the first programs still exist somewhere, add them; otherwise list for each of the 9 changed versions what was changed and why."
+    },
+    {
+     "title": "The numbers of the fourth round of repairs are missing and stop the analysis (work in progress when I looked)",
+     "where": "validation.tex, \"The simulation itself\"; preregistration line 229; results/validation/simulation-repairs.json; analysis/main.py line 195",
+     "evidence": "simulation-repairs.json has only \"second round\" and \"third round\"; summary.json and numbers.tex have no \"fourth round\". The preregistration shows \"?\", the paper would print \"[no value: ...]\" twice, and main.py reads repairs[\"fourth round\"], which does not exist, so the command for the analysis would end with a KeyError. I read this in the code and did not run it.",
+     "matters": "changes a number",
+     "suggestion": "Add the fourth round to simulation-repairs.json, then run the analysis again."
+    },
+    {
+     "title": "Smaller points on experiment 4: which difference, trial runs, later corrected tricks",
+     "where": "4-search/experiment.md, tables, \"This was written down before the run\", \"The repetition is postponed\"",
+     "evidence": "(a) \"Difference\" is the difference of the two medians (146, 179), not the median of the paired differences (119, 144); the verdict is the same. (b) The report does not say that a trial with 2 seeds and 2,000 runs had already pointed the same way; the preregistration does. (c) 18 of the 51 drawn tricks had their rules corrected later, which touches 14 of 20 seeds. In the 6 untouched seeds MAP-Elites leads random search by 78 to 229 points. That speaks against the wrong rows as the reason for the advantage, but says nothing about the faults of the simulation. pause-boost-hl2, which should not have been in the pool, was not drawn.",
+     "matters": "wording",
+     "suggestion": "Add one sentence for each. (c) is useful support that needs no new run; mark it as exploratory."
+    }
+   ],
+   "not_checked": [
+    "I did not run the search of experiment 4 again (20,000 runs per method). I only played the stored solutions of seeds 1 to 3 again; for the other 17 seeds no solutions are stored.",
+    "I did not recompute the fingerprint in version.json; I only checked that its commit is the tag forms-frozen.",
+    "The comparison of separate versions and packages was run with my own small programs in copies outside the project, not with \"npm run experiment\". It wrote nothing into the project.",
+    "Whether the agents that wrote the separate versions had really not seen our rows: the files cannot show this.",
+    "Whether each reading of the original game sources is right. I compared numbers and read the notes in the files, not the original source code on the web.",
+    "The explanations for the remaining differences (bounce of the grenade, weight of the car, no separate wheels) and the sentence that every fault now has a test.",
+    "\"Same result everywhere\" (Node, Chromium, Firefox, WebKit), the third point of the validation plan. The reports of experiment 0 do not mention its result.",
+    "The quoted papers (Mouret and Clune, Pugh et al., Knight and Leveson).",
+    "Nothing about experiment 3 was opened. I listed the top level of build/ by name once and saw the folder names frozen and first-pairs-backup, not their content."
+   ],
+   "verdict": "The verdict of experiment 4, \"supported\", holds. My own program gives the same medians, intervals and coverage from the raw data; MAP-Elites leads both other searches in 20 of 20 seeds, and the lead stays with the other reading of the test. The comparison is fair in blocks, start, budget, ranges and limits; one small asymmetry in the slider values of random search does not explain the lead. Around this result the text claims some things that the data or the design do not show. Against random search MAP-Elites also finds faster single runs. The equal first 2,000 runs are built into the program. Mixing of tricks and the benefit for players were not tested. The validation counts 12 of 29, 23 of 29, 8 of 13 and 15 of 16 match the stored files, but 23 of 29 describes the frozen version. With the present rules it is 22 of 29, because the agreement on the hook of Quake II was a shared error. This and the 11 of 23 agreeing blocks that later turned out to differ from their source should be stated in the report and in the paper."
+  },
+  {
+   "part": "the program for experiment 3, on made-up data",
+   "verdict": "The decision rule in analysis/pairs.py does what the preregistration says. I wrote my own evaluation before opening it and compared both on 10 made-up raw datasets: every deterministic number agrees to 6e-14, the shuffle p-values and intervals agree within resampling noise, and all 10 verdicts are the same. When there is no gap, the whole rule says \"supported\" in 0.0 to 5.3% of 1,000 simulated experiments per case, so false alarms stay near or below 5%. The statistics code is unchanged since the tag forms-frozen.\n\nSettle these before the real data are opened:\n1. The figure for experiment 3 is saved under a wrong name (\"Gains multiply\" instead of \"first-pairs\"). This is a real bug.\n2. A single same-cause pair at the safety limit can overturn the verdict. The text allows two readings of \"counted at the limit\", and the output without such pairs gives only a gap, no tests.\n3. The neutral control, the number of pairs at the limit and several secondary results that were named in advance are in no table.\n4. Single blocks and doubled blocks that hit the limit are not reported.\n\nI saw no real results of pairs, and I found no new or changed file in the project after running the main program.",
+   "recomputed": [
+    {
+     "what": "All deterministic numbers of the main analysis (gap, means, self-pairs, median gap, gap without limit pairs, gap by form, cause-level p, plain sum, neutral, random inputs, sensitivity means and gaps) on 10 made-up datasets",
+     "mine": "own program from the preregistration text and the appendix of the methods review",
+     "theirs": "largest difference in any number 5.7e-14",
+     "same": true
+    },
+    {
+     "what": "Verdicts on the 10 datasets: three with no interaction (one per scale), gap 0.3 with 8 causes, gap 0.3 with 7 causes, gap 0.6 with 5 causes, gap -0.3, one strong block, causes that differ in strength, three blocks at the limit",
+     "mine": "not supported x3, supported, supported, inconclusive, not supported x4",
+     "theirs": "not supported x3, supported, supported, inconclusive, not supported x4",
+     "same": true
+    },
+    {
+     "what": "Shuffle test, 30 p-values with 9,999 shuffles",
+     "mine": "for example 0.7402, 0.0887, 0.4821",
+     "theirs": "0.7325, 0.0858, 0.4904. Differences are resampling noise. On the first scale both are identical because both programs use seed 1",
+     "same": true
+    },
+    {
+     "what": "95% intervals from 10,000 bootstrap samples, whole causes and single blocks",
+     "mine": "for example gap 0.3, squares: 0.208 to 0.361 and 0.213 to 0.359",
+     "theirs": "0.204 to 0.363 and 0.214 to 0.360",
+     "same": true
+    },
+    {
+     "what": "Number of pairs at the limit, dataset with three such blocks",
+     "mine": "47 (any seed)",
+     "theirs": "47",
+     "same": true
+    },
+    {
+     "what": "How often the whole rule says 'supported' without a gap (1,000 experiments per case, 999 shuffles, my tests)",
+     "mine": "no interaction 1.5 to 2.2%; block effects 1.5 to 2.0%; effects per pair of causes, SD 0.1 / 0.3 / 1.0: 2.9 to 3.7% / 4.8 to 5.3% / 3.4 to 4.6%; causes that differ in strength 0 to 3.2%; random blocks at the limit 1.0 to 3.1%; one huge block 1.4%",
+     "theirs": "methods review: 4.0 to 4.6% for both tests on one scale",
+     "same": true
+    },
+    {
+     "what": "Single tests without a gap, causes that differ in strength, truth on another scale",
+     "mine": "one scale alone gives p < 0.05 in up to 100% (shuffle) and 92% (cause-level). Requiring all three scales brings the rule to at most 3.2%",
+     "theirs": "the preregistration gives this as the reason for three scales",
+     "same": true
+    },
+    {
+     "what": "Power of the whole rule (300 experiments per case, noise per pair 0.1 in log units, SD h of effects per pair of causes)",
+     "mine": "gap 0.1: 100% (h 0), 59% (h 0.1), 17% (h 0.3); gap 0.3: 100%, 100%, 71%",
+     "theirs": "no number in these units",
+     "same": true
+    },
+    {
+     "what": "Coverage of the 95% interval over whole causes (400 experiments, true gap 0.2)",
+     "mine": "99.8% (h 0), 98.0% (h 0.1), 98.0% (h 0.3); over blocks 100%, 96.5%, 91.5%",
+     "theirs": "methods review: whole causes 93 to 94%, blocks 95 to 100%, with other assumptions",
+     "same": false
+    }
+   ],
+   "findings": [
+    {
+     "title": "The figure of experiment 3 is saved under the wrong name, and a repetition would overwrite it",
+     "where": "analysis/figures.py, function pairs, line 92 (loop variable) and line 104 (save)",
+     "evidence": "The loop 'for y, (key, name) in enumerate(reversed(names.items()))' overwrites the parameter 'name'. I ran a copy of main.py on made-up data in first/pairs. It wrote figures/Gains multiply.png and .pdf, and no first-pairs.png. The first run and a repetition would both write to this same file. The same lines are in the frozen version.",
+     "matters": "wording",
+     "suggestion": "Rename the loop variable, for example to 'title', and check in a test that first-pairs.png exists."
+    },
+    {
+     "title": "One same-cause pair at the safety limit can decide the verdict, and the output without such pairs has no tests",
+     "where": "analysis/pairs.py, analyse ('gap without pairs at the limit'); preregistration, 'Pairs that hit the safety limit'",
+     "evidence": "A pair at 1e6 m/s scores about +10 where others score about 0.1. My simulation, 200 experiments per case, true gap 0.3: 'supported' in 100% without limit pairs, 0% with one same-cause pair at the limit (85% inconclusive, 15% not supported), and 0% with two (100% not supported). True gap 0 with 20 random different-cause pairs and no same-cause pair at the limit: 'supported' in 38%. The same six tests without the limit pairs gave 100% and 3%. If blocks at the limit are drawn without regard to cause, the rule stays at 1 to 3%. Keeping these pairs follows the preregistration. But the program gives only the gap without them, so a reader cannot see whether the verdict depends on them.",
+     "matters": "changes the verdict",
+     "suggestion": "Keep the preregistered verdict. Before opening the data, decide to also report all six p-values without limit pairs, marked as an addition, and the number of limit pairs separately for same-cause and different-cause pairs."
+    },
+    {
+     "title": "'Counted at the limit' is not what the program does when a run reaches the limit only briefly",
+     "where": "analysis/pairs.py, scored and medians; unused constant LIMIT = 1e6 * 0.999",
+     "evidence": "The program uses the speed held for one second and marks a pair as 'at the limit' if the best run of any one of its 10 seeds touched 1e6 m/s. Made-up pair in which all 10 seeds touch the limit but hold only about 19 m/s: S_ab = 19.0, counted as one limit pair. Made-up pair with one of 10 seeds at the limit: S_ab = 19.0, also counted, and removed from the gap without limit pairs. Read literally, the preregistration would give such runs 1e6. LIMIT is defined but never used, which suggests that another definition was once planned.",
+     "matters": "changes the verdict",
+     "suggestion": "Fix the reading in writing before the data are opened. The current one fits the definition of S. Report both counts: pairs with any seed at the limit, and pairs whose median is at the limit. Remove LIMIT or use it for the second count. Whether this matters depends on real data that I did not look at."
+    },
+    {
+     "title": "Neutral control, random inputs, number of limit pairs, medians and plain sum score appear in no table",
+     "where": "analysis/main.py, write_pairs",
+     "evidence": "On made-up data the tables hold only means, gap, interval over causes, the two p-values, the gap without limit pairs and the gap by form. The preregistration says that a neutral mean outside -0.05 to 0.05 is reported beside the result, and that the number of limit pairs is reported. Both are only in summary.json. No text refers to them yet; experiment.md still has the placeholder @@REST@@.",
+     "matters": "wording",
+     "suggestion": "Add rows for the neutral mean with a yes or no for the allowed range, random inputs, median gap, plain sum score, interval over blocks and number of limit pairs."
+    },
+    {
+     "title": "Single blocks and doubled blocks that reach the limit are not reported",
+     "where": "analysis/pairs.py, analyse (singles, strengths)",
+     "evidence": "The check for eligibility uses 3 seeds and 1,500 runs. Round 2 rests on 10 seeds and 3,000 runs, so a block can reach the limit there for the first time. Made-up case with one single block at 1e6 in round 2: accepted, 'at the limit' = 0, gaps move from 0.286 / 0.291 / 0.294 to 0.286 / 0.265 / 0.267. One doubled block at the limit moves the mean 'trick with itself' from -0.211 / -0.059 / 0.008 to 0.134 / 0.286 / 0.354, also without any notice. That would change the comparison of same-cause pairs with self-pairs.",
+     "matters": "changes a number",
+     "suggestion": "Count and name single and doubled blocks with a run at the limit, and give the self-pair mean also as a median or without them."
+    },
+    {
+     "title": "The sensitivity output has no gap for the usual setting",
+     "where": "analysis/pairs.py, sensitivity; analysis/main.py, table pairs-sensitivity",
+     "evidence": "For each changed setting the program gives the gap over the 40 pairs, but not the gap of the same 40 pairs at the usual setting. The full-data gap is no fair comparison, because 40 random pairs contain only about 4 same-cause pairs (40 x 48/496 = 3.9). In a made-up dataset with limit pairs the table showed -3.8 in every row while the full gap was -0.12.",
+     "matters": "wording",
+     "suggestion": "Add a row 'usual' with its gap, and the number of same-cause pairs among the 40."
+    },
+    {
+     "title": "The files of the neutral blocks, random inputs and sensitivity runs are not checked for the right keys",
+     "where": "analysis/pairs.py, scored (calls lines without expected keys)",
+     "evidence": "pairs, singles and strengths stop on missing, failed or unexpected runs. I tested 5 such cases on them and 3 on the other files (a failed run, a missing file), and all stopped. But neutral.jsonl with one pair missing and a job count that fits was accepted. So was neutral.jsonl with 10 leftover lines of another selection at 1e5 m/s, which moved the neutral mean to 0.2975 and made the control fail. The program that writes the files checks its own jobs, so this needs a changed selection or a file edited by hand.",
+     "matters": "none",
+     "suggestion": "Pass the expected keys here as well, or at least check for 32 neutral, 496 random-input and 40 sensitivity pairs."
+    },
+    {
+     "title": "A gap below zero gets the same words as no gap",
+     "where": "analysis/pairs.py, 'decision'",
+     "evidence": "Made-up gap of -0.30 with intervals fully below zero: the decision is 'not supported', the same as for a gap of zero. The preregistration says that a gap below zero is reported as a result against the hypothesis.",
+     "matters": "wording",
+     "suggestion": "Add a flag for a negative gap on all scales and use it in the text."
+    },
+    {
+     "title": "main.py can write one file into the project even when RESULTS points elsewhere",
+     "where": "analysis/main.py, write_framework (PAPER / 'tables' / 'back-hop.txt')",
+     "evidence": "Found by reading, not triggered. It happens only if the other folder contains framework.json. All other outputs follow RESULTS, and fill() stops for other folders. After my run on made-up data I found no new or changed file in the project (build/, logs/ and node_modules/ not searched).",
+     "matters": "none",
+     "suggestion": "Use the same folder rule as in table()."
+    }
+   ],
+   "not_checked": [
+    "The real results of experiment 3. I did not open or list build/frozen/results/pairs, build/first-pairs-backup or results/pairs, so I cannot say whether limit pairs, limit singles or a failed neutral control occur there",
+    "Whether the frozen build writes exactly the format of the current source. experiments/ has no difference to the tag forms-frozen; src/finder/bot.ts has a small one that I did not examine",
+    "The false-alarm and power rates used my own tests with 999 shuffles on medians per pair, not the project's functions with 9,999. The equality of both was checked on 10 datasets only",
+    "The simulations assume normal effects, 8 causes with 4 blocks and noise of 0.1 in log units per pair. Real scores can look different",
+    "The six tests without limit pairs are my own extension. They are not defined when a cause has no pair of one kind left, so I do not use my results for 112 pairs at the limit",
+    "analysis/test_stats.py was read but not run",
+    "The choice of blocks, the second labels and the kappa in labels_again",
+    "The drawing of the pair results on the results page (src/results) with extreme scores"
+   ]
+  }
+ ]
+}

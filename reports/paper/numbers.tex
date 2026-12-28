@@ -1,32 +1,1787 @@
 % Written by npm run analysis.
+\expandafter\def\csname val@bench.five.megabytes\endcsname{549}
+\expandafter\def\csname val@bench.five.tries per second\endcsname{246}
+\expandafter\def\csname val@bench.gigabytes for fifteen\endcsname{1.6}
+\expandafter\def\csname val@bench.one.megabytes\endcsname{148}
+\expandafter\def\csname val@bench.one.tries per second\endcsname{57}
+\expandafter\def\csname val@bench.what\endcsname{npm run experiment -- bench on 2026-12-28 with WORKERS=1 and 5, on the computer that ran the experiments, while other programs were running. Memory is the largest working set of the process.}
+\expandafter\def\csname val@first.cause.added rival takes half.high\endcsname{0.545}
+\expandafter\def\csname val@first.cause.added rival takes half.high.percent\endcsname{54\%}
+\expandafter\def\csname val@first.cause.added rival takes half.k\endcsname{28}
+\expandafter\def\csname val@first.cause.added rival takes half.low\endcsname{0.298}
+\expandafter\def\csname val@first.cause.added rival takes half.low.percent\endcsname{30\%}
+\expandafter\def\csname val@first.cause.added rival takes half.n\endcsname{67}
+\expandafter\def\csname val@first.cause.added rival takes half.percent\endcsname{42\%}
+\expandafter\def\csname val@first.cause.added rival takes half.share\endcsname{0.418}
+\expandafter\def\csname val@first.cause.added rival takes half.text\endcsname{28 of 67 (42\%, 95\% interval 30 to 54\%)}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.high\endcsname{0.515}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.high.percent\endcsname{51\%}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.k\endcsname{21}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.low\endcsname{0.249}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.low.percent\endcsname{25\%}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.n\endcsname{56}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.percent\endcsname{38\%}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.share\endcsname{0.375}
+\expandafter\def\csname val@first.cause.afterwards.corrected later.text\endcsname{21 of 56 (38\%, 95\% interval 25 to 51\%)}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.high\endcsname{0.813}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.high.percent\endcsname{81\%}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.k\endcsname{5}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.low\endcsname{0.187}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.low.percent\endcsname{19\%}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.n\endcsname{10}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.percent\endcsname{50\%}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.share\endcsname{0.5}
+\expandafter\def\csname val@first.cause.afterwards.never corrected.text\endcsname{5 of 10 (50\%, 95\% interval 19 to 81\%)}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.high\endcsname{0.57}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.high.percent\endcsname{57\%}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.k\endcsname{7}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.low\endcsname{0.146}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.low.percent\endcsname{15\%}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.n\endcsname{21}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.percent\endcsname{33\%}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.share\endcsname{0.333}
+\expandafter\def\csname val@first.cause.afterwards.only the walking rules corrected later.text\endcsname{7 of 21 (33\%, 95\% interval 15 to 57\%)}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.high\endcsname{0.225}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.high.percent\endcsname{22\%}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.k\endcsname{8}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.low\endcsname{0.0538}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.low.percent\endcsname{5\%}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.n\endcsname{66}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.percent\endcsname{12\%}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.share\endcsname{0.121}
+\expandafter\def\csname val@first.cause.all rivals together remove the gain.text\endcsname{8 of 66 (12\%, 95\% interval 5 to 22\%)}
+\expandafter\def\csname val@first.cause.blocks.count\endcsname{265}
+\expandafter\def\csname val@first.cause.by cause.height into speed.high\endcsname{0.992}
+\expandafter\def\csname val@first.cause.by cause.height into speed.high.percent\endcsname{99\%}
+\expandafter\def\csname val@first.cause.by cause.height into speed.k\endcsname{2}
+\expandafter\def\csname val@first.cause.by cause.height into speed.low\endcsname{0.0943}
+\expandafter\def\csname val@first.cause.by cause.height into speed.low.percent\endcsname{9\%}
+\expandafter\def\csname val@first.cause.by cause.height into speed.n\endcsname{3}
+\expandafter\def\csname val@first.cause.by cause.height into speed.percent\endcsname{67\%}
+\expandafter\def\csname val@first.cause.by cause.height into speed.share\endcsname{0.667}
+\expandafter\def\csname val@first.cause.by cause.height into speed.text\endcsname{2 of 3 (67\%, 95\% interval 9 to 99\%)}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.high\endcsname{0.716}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.high.percent\endcsname{72\%}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.k\endcsname{1}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.low\endcsname{0.00505}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.low.percent\endcsname{1\%}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.n\endcsname{5}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.percent\endcsname{20\%}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.share\endcsname{0.2}
+\expandafter\def\csname val@first.cause.by cause.misdirected correction.text\endcsname{1 of 5 (20\%, 95\% interval 1 to 72\%)}
+\expandafter\def\csname val@first.cause.by cause.missing limit.high\endcsname{0.766}
+\expandafter\def\csname val@first.cause.by cause.missing limit.high.percent\endcsname{77\%}
+\expandafter\def\csname val@first.cause.by cause.missing limit.k\endcsname{5}
+\expandafter\def\csname val@first.cause.by cause.missing limit.low\endcsname{0.167}
+\expandafter\def\csname val@first.cause.by cause.missing limit.low.percent\endcsname{17\%}
+\expandafter\def\csname val@first.cause.by cause.missing limit.n\endcsname{11}
+\expandafter\def\csname val@first.cause.by cause.missing limit.percent\endcsname{45\%}
+\expandafter\def\csname val@first.cause.by cause.missing limit.share\endcsname{0.455}
+\expandafter\def\csname val@first.cause.by cause.missing limit.text\endcsname{5 of 11 (45\%, 95\% interval 17 to 77\%)}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.high\endcsname{0.71}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.high.percent\endcsname{71\%}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.k\endcsname{2}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.low\endcsname{0.0367}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.low.percent\endcsname{4\%}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.n\endcsname{7}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.percent\endcsname{29\%}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.share\endcsname{0.286}
+\expandafter\def\csname val@first.cause.by cause.one-way limit.text\endcsname{2 of 7 (29\%, 95\% interval 4 to 71\%)}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.high\endcsname{0.472}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.high.percent\endcsname{47\%}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.k\endcsname{5}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.low\endcsname{0.0822}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.low.percent\endcsname{8\%}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.n\endcsname{21}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.percent\endcsname{24\%}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.share\endcsname{0.238}
+\expandafter\def\csname val@first.cause.by cause.repeated bonus.text\endcsname{5 of 21 (24\%, 95\% interval 8 to 47\%)}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.high\endcsname{0.616}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.high.percent\endcsname{62\%}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.k\endcsname{5}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.low\endcsname{0.118}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.low.percent\endcsname{12\%}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.n\endcsname{15}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.percent\endcsname{33\%}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.share\endcsname{0.333}
+\expandafter\def\csname val@first.cause.by cause.skipped loss.text\endcsname{5 of 15 (33\%, 95\% interval 12 to 62\%)}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.high\endcsname{0.842}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.high.percent\endcsname{84\%}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.k\endcsname{0}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.low\endcsname{0}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.low.percent\endcsname{0\%}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.n\endcsname{2}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.percent\endcsname{0\%}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.share\endcsname{0}
+\expandafter\def\csname val@first.cause.by cause.stale or coarse number.text\endcsname{0 of 2 (0\%, 95\% interval 0 to 84\%)}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.high\endcsname{0.768}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.high.percent\endcsname{77\%}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.k\endcsname{13}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.low\endcsname{0.345}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.low.percent\endcsname{34\%}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.n\endcsname{23}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.percent\endcsname{57\%}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.share\endcsname{0.565}
+\expandafter\def\csname val@first.cause.by cause.uncapped push.text\endcsname{13 of 23 (57\%, 95\% interval 34 to 77\%)}
+\expandafter\def\csname val@first.cause.cause is not enough even for the scripted hands\endcsname{22}
+\expandafter\def\csname val@first.cause.cause leaves at least half.high\endcsname{0.294}
+\expandafter\def\csname val@first.cause.cause leaves at least half.high.percent\endcsname{29\%}
+\expandafter\def\csname val@first.cause.cause leaves at least half.k\endcsname{17}
+\expandafter\def\csname val@first.cause.cause leaves at least half.low\endcsname{0.118}
+\expandafter\def\csname val@first.cause.cause leaves at least half.low.percent\endcsname{12\%}
+\expandafter\def\csname val@first.cause.cause leaves at least half.n\endcsname{87}
+\expandafter\def\csname val@first.cause.cause leaves at least half.percent\endcsname{20\%}
+\expandafter\def\csname val@first.cause.cause leaves at least half.share\endcsname{0.195}
+\expandafter\def\csname val@first.cause.cause leaves at least half.text\endcsname{17 of 87 (20\%, 95\% interval 12 to 29\%)}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.high\endcsname{0.114}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.high.percent\endcsname{11\%}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.k\endcsname{4}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.low\endcsname{0.0127}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.low.percent\endcsname{1\%}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.n\endcsname{87}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.percent\endcsname{5\%}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.share\endcsname{0.046}
+\expandafter\def\csname val@first.cause.cause leaves nearly all.text\endcsname{4 of 87 (5\%, 95\% interval 1 to 11\%)}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.high\endcsname{0.774}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.high.percent\endcsname{77\%}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.k\endcsname{59}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.low\endcsname{0.569}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.low.percent\endcsname{57\%}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.n\endcsname{87}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.percent\endcsname{68\%}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.share\endcsname{0.678}
+\expandafter\def\csname val@first.cause.cause removes the gain, scripted hands only.text\endcsname{59 of 87 (68\%, 95\% interval 57 to 77\%)}
+\expandafter\def\csname val@first.cause.cause removes the gain.high\endcsname{0.733}
+\expandafter\def\csname val@first.cause.cause removes the gain.high.percent\endcsname{73\%}
+\expandafter\def\csname val@first.cause.cause removes the gain.k\endcsname{55}
+\expandafter\def\csname val@first.cause.cause removes the gain.low\endcsname{0.522}
+\expandafter\def\csname val@first.cause.cause removes the gain.low.percent\endcsname{52\%}
+\expandafter\def\csname val@first.cause.cause removes the gain.n\endcsname{87}
+\expandafter\def\csname val@first.cause.cause removes the gain.percent\endcsname{63\%}
+\expandafter\def\csname val@first.cause.cause removes the gain.share\endcsname{0.632}
+\expandafter\def\csname val@first.cause.cause removes the gain.text\endcsname{55 of 87 (63\%, 95\% interval 52 to 73\%)}
+\expandafter\def\csname val@first.cause.control changes two sliders\endcsname{3}
+\expandafter\def\csname val@first.cause.decision\endcsname{not supported}
+\expandafter\def\csname val@first.cause.dropped.fewer than two rivals\endcsname{5}
+\expandafter\def\csname val@first.cause.dropped.gain too small\endcsname{25}
+\expandafter\def\csname val@first.cause.dropped.no strong rival\endcsname{28}
+\expandafter\def\csname val@first.cause.dropped.reads neither a speed nor a length\endcsname{11}
+\expandafter\def\csname val@first.cause.dropped.seeds differ too much\endcsname{69}
+\expandafter\def\csname val@first.cause.dropped.the walking rules already contain the trick\endcsname{34}
+\expandafter\def\csname val@first.cause.failed.cause does not matter enough\endcsname{32}
+\expandafter\def\csname val@first.cause.failed.rival needed\endcsname{10}
+\expandafter\def\csname val@first.cause.failed.rival partly needed\endcsname{12}
+\expandafter\def\csname val@first.cause.one strong rival.high\endcsname{0.51}
+\expandafter\def\csname val@first.cause.one strong rival.high.percent\endcsname{51\%}
+\expandafter\def\csname val@first.cause.one strong rival.k\endcsname{23}
+\expandafter\def\csname val@first.cause.one strong rival.low\endcsname{0.256}
+\expandafter\def\csname val@first.cause.one strong rival.low.percent\endcsname{26\%}
+\expandafter\def\csname val@first.cause.one strong rival.n\endcsname{61}
+\expandafter\def\csname val@first.cause.one strong rival.percent\endcsname{38\%}
+\expandafter\def\csname val@first.cause.one strong rival.share\endcsname{0.377}
+\expandafter\def\csname val@first.cause.one strong rival.text\endcsname{23 of 61 (38\%, 95\% interval 26 to 51\%)}
+\expandafter\def\csname val@first.cause.own rival takes half.high\endcsname{0.128}
+\expandafter\def\csname val@first.cause.own rival takes half.high.percent\endcsname{13\%}
+\expandafter\def\csname val@first.cause.own rival takes half.k\endcsname{13}
+\expandafter\def\csname val@first.cause.own rival takes half.low\endcsname{0.0416}
+\expandafter\def\csname val@first.cause.own rival takes half.low.percent\endcsname{4\%}
+\expandafter\def\csname val@first.cause.own rival takes half.n\endcsname{169}
+\expandafter\def\csname val@first.cause.own rival takes half.percent\endcsname{8\%}
+\expandafter\def\csname val@first.cause.own rival takes half.share\endcsname{0.0769}
+\expandafter\def\csname val@first.cause.own rival takes half.text\endcsname{13 of 169 (8\%, 95\% interval 4 to 13\%)}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.high\endcsname{0.466}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.high.percent\endcsname{47\%}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.k\endcsname{31}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.low\endcsname{0.256}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.low.percent\endcsname{26\%}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.n\endcsname{87}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.percent\endcsname{36\%}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.share\endcsname{0.356}
+\expandafter\def\csname val@first.cause.passed when needed rivals count too.text\endcsname{31 of 87 (36\%, 95\% interval 26 to 47\%)}
+\expandafter\def\csname val@first.cause.passed.high\endcsname{0.49}
+\expandafter\def\csname val@first.cause.passed.high.percent\endcsname{49\%}
+\expandafter\def\csname val@first.cause.passed.k\endcsname{33}
+\expandafter\def\csname val@first.cause.passed.low\endcsname{0.277}
+\expandafter\def\csname val@first.cause.passed.low.percent\endcsname{28\%}
+\expandafter\def\csname val@first.cause.passed.n\endcsname{87}
+\expandafter\def\csname val@first.cause.passed.percent\endcsname{38\%}
+\expandafter\def\csname val@first.cause.passed.share\endcsname{0.379}
+\expandafter\def\csname val@first.cause.passed.text\endcsname{33 of 87 (38\%, 95\% interval 28 to 49\%)}
+\expandafter\def\csname val@first.cause.random slider removes the gain.high\endcsname{0.253}
+\expandafter\def\csname val@first.cause.random slider removes the gain.high.percent\endcsname{25\%}
+\expandafter\def\csname val@first.cause.random slider removes the gain.k\endcsname{12}
+\expandafter\def\csname val@first.cause.random slider removes the gain.low\endcsname{0.0821}
+\expandafter\def\csname val@first.cause.random slider removes the gain.low.percent\endcsname{8\%}
+\expandafter\def\csname val@first.cause.random slider removes the gain.n\endcsname{78}
+\expandafter\def\csname val@first.cause.random slider removes the gain.percent\endcsname{15\%}
+\expandafter\def\csname val@first.cause.random slider removes the gain.share\endcsname{0.154}
+\expandafter\def\csname val@first.cause.random slider removes the gain.text\endcsname{12 of 78 (15\%, 95\% interval 8 to 25\%)}
+\expandafter\def\csname val@first.cause.random slider takes half.high\endcsname{0.268}
+\expandafter\def\csname val@first.cause.random slider takes half.high.percent\endcsname{27\%}
+\expandafter\def\csname val@first.cause.random slider takes half.k\endcsname{13}
+\expandafter\def\csname val@first.cause.random slider takes half.low\endcsname{0.0918}
+\expandafter\def\csname val@first.cause.random slider takes half.low.percent\endcsname{9\%}
+\expandafter\def\csname val@first.cause.random slider takes half.n\endcsname{78}
+\expandafter\def\csname val@first.cause.random slider takes half.percent\endcsname{17\%}
+\expandafter\def\csname val@first.cause.random slider takes half.share\endcsname{0.167}
+\expandafter\def\csname val@first.cause.random slider takes half.text\endcsname{13 of 78 (17\%, 95\% interval 9 to 27\%)}
+\expandafter\def\csname val@first.cause.rivals.added\endcsname{158}
+\expandafter\def\csname val@first.cause.rivals.blocks\endcsname{249}
+\expandafter\def\csname val@first.cause.rivals.judged\endcsname{498}
+\expandafter\def\csname val@first.cause.rivals.needed\endcsname{13}
+\expandafter\def\csname val@first.cause.rivals.strong\endcsname{129}
+\expandafter\def\csname val@first.cause.rivals.weak\endcsname{356}
+\expandafter\def\csname val@first.cause.single rival takes half.high\endcsname{0.228}
+\expandafter\def\csname val@first.cause.single rival takes half.high.percent\endcsname{23\%}
+\expandafter\def\csname val@first.cause.single rival takes half.k\endcsname{41}
+\expandafter\def\csname val@first.cause.single rival takes half.low\endcsname{0.128}
+\expandafter\def\csname val@first.cause.single rival takes half.low.percent\endcsname{13\%}
+\expandafter\def\csname val@first.cause.single rival takes half.n\endcsname{236}
+\expandafter\def\csname val@first.cause.single rival takes half.percent\endcsname{17\%}
+\expandafter\def\csname val@first.cause.single rival takes half.share\endcsname{0.174}
+\expandafter\def\csname val@first.cause.single rival takes half.text\endcsname{41 of 236 (17\%, 95\% interval 13 to 23\%)}
+\expandafter\def\csname val@first.cause.some rival takes half.high\endcsname{0.501}
+\expandafter\def\csname val@first.cause.some rival takes half.high.percent\endcsname{50\%}
+\expandafter\def\csname val@first.cause.some rival takes half.k\endcsname{34}
+\expandafter\def\csname val@first.cause.some rival takes half.low\endcsname{0.288}
+\expandafter\def\csname val@first.cause.some rival takes half.low.percent\endcsname{29\%}
+\expandafter\def\csname val@first.cause.some rival takes half.n\endcsname{87}
+\expandafter\def\csname val@first.cause.some rival takes half.percent\endcsname{39\%}
+\expandafter\def\csname val@first.cause.some rival takes half.share\endcsname{0.391}
+\expandafter\def\csname val@first.cause.some rival takes half.text\endcsname{34 of 87 (39\%, 95\% interval 29 to 50\%)}
+\expandafter\def\csname val@first.cause.strong rival takes half.high\endcsname{0.366}
+\expandafter\def\csname val@first.cause.strong rival takes half.high.percent\endcsname{37\%}
+\expandafter\def\csname val@first.cause.strong rival takes half.k\endcsname{31}
+\expandafter\def\csname val@first.cause.strong rival takes half.low\endcsname{0.195}
+\expandafter\def\csname val@first.cause.strong rival takes half.low.percent\endcsname{19\%}
+\expandafter\def\csname val@first.cause.strong rival takes half.n\endcsname{113}
+\expandafter\def\csname val@first.cause.strong rival takes half.percent\endcsname{27\%}
+\expandafter\def\csname val@first.cause.strong rival takes half.share\endcsname{0.274}
+\expandafter\def\csname val@first.cause.strong rival takes half.text\endcsname{31 of 113 (27\%, 95\% interval 19 to 37\%)}
+\expandafter\def\csname val@first.cause.tested without a random slider\endcsname{9}
+\expandafter\def\csname val@first.cause.the bot brought nearly all of it back\endcsname{3}
+\expandafter\def\csname val@first.cause.the bot brought the gain back\endcsname{10}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.high\endcsname{0.431}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.high.percent\endcsname{43\%}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.k\endcsname{15}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.low\endcsname{0.171}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.low.percent\endcsname{17\%}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.n\endcsname{52}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.percent\endcsname{29\%}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.share\endcsname{0.288}
+\expandafter\def\csname val@first.cause.the fix changes how the push works.text\endcsname{15 of 52 (29\%, 95\% interval 17 to 43\%)}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.high\endcsname{0.686}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.high.percent\endcsname{69\%}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.k\endcsname{18}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.low\endcsname{0.34}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.low.percent\endcsname{34\%}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.n\endcsname{35}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.percent\endcsname{51\%}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.share\endcsname{0.514}
+\expandafter\def\csname val@first.cause.the fix takes the whole push away.text\endcsname{18 of 35 (51\%, 95\% interval 34 to 69\%)}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.height into speed\endcsname{3}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.missing limit\endcsname{3}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.one-way limit\endcsname{17}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.repeated bonus\endcsname{1}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.skipped loss\endcsname{8}
+\expandafter\def\csname val@first.cause.the walking rules already contain the trick, by cause.stale or coarse number\endcsname{2}
+\expandafter\def\csname val@first.cause.two or more strong rivals.high\endcsname{0.594}
+\expandafter\def\csname val@first.cause.two or more strong rivals.high.percent\endcsname{59\%}
+\expandafter\def\csname val@first.cause.two or more strong rivals.k\endcsname{10}
+\expandafter\def\csname val@first.cause.two or more strong rivals.low\endcsname{0.202}
+\expandafter\def\csname val@first.cause.two or more strong rivals.low.percent\endcsname{20\%}
+\expandafter\def\csname val@first.cause.two or more strong rivals.n\endcsname{26}
+\expandafter\def\csname val@first.cause.two or more strong rivals.percent\endcsname{38\%}
+\expandafter\def\csname val@first.cause.two or more strong rivals.share\endcsname{0.385}
+\expandafter\def\csname val@first.cause.two or more strong rivals.text\endcsname{10 of 26 (38\%, 95\% interval 20 to 59\%)}
+\expandafter\def\csname val@first.cause.weak rival takes half.high\endcsname{0.144}
+\expandafter\def\csname val@first.cause.weak rival takes half.high.percent\endcsname{14\%}
+\expandafter\def\csname val@first.cause.weak rival takes half.k\endcsname{10}
+\expandafter\def\csname val@first.cause.weak rival takes half.low\endcsname{0.0397}
+\expandafter\def\csname val@first.cause.weak rival takes half.low.percent\endcsname{4\%}
+\expandafter\def\csname val@first.cause.weak rival takes half.n\endcsname{123}
+\expandafter\def\csname val@first.cause.weak rival takes half.percent\endcsname{8\%}
+\expandafter\def\csname val@first.cause.weak rival takes half.share\endcsname{0.0813}
+\expandafter\def\csname val@first.cause.weak rival takes half.text\endcsname{10 of 123 (8\%, 95\% interval 4 to 14\%)}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.high\endcsname{0.42}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.high.percent\endcsname{42\%}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.k\endcsname{53}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.low\endcsname{0.266}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.low.percent\endcsname{27\%}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.n\endcsname{156}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.percent\endcsname{34\%}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.share\endcsname{0.34}
+\expandafter\def\csname val@first.cause.with the blocks whose seeds differ too much.text\endcsname{53 of 156 (34\%, 95\% interval 27 to 42\%)}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.high\endcsname{0.476}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.high.percent\endcsname{48\%}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.k\endcsname{31}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.low\endcsname{0.263}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.low.percent\endcsname{26\%}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.n\endcsname{85}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.percent\endcsname{36\%}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.share\endcsname{0.365}
+\expandafter\def\csname val@first.cause.without blocks that reach the safety limit.text\endcsname{31 of 85 (36\%, 95\% interval 26 to 48\%)}
+\expandafter\def\csname val@first.maps.ahead of random search after.2000\endcsname{7}
+\expandafter\def\csname val@first.maps.ahead of random search after.2500\endcsname{17}
+\expandafter\def\csname val@first.maps.ahead of random search after.3000\endcsname{19}
+\expandafter\def\csname val@first.maps.ahead of random search after.5000\endcsname{20}
+\expandafter\def\csname val@first.maps.badges in the pool.documented\endcsname{45}
+\expandafter\def\csname val@first.maps.badges in the pool.model\endcsname{75}
+\expandafter\def\csname val@first.maps.badges in the pool.source code\endcsname{132}
+\expandafter\def\csname val@first.maps.best: map-elites minus.hill climbing.difference\endcsname{$-$3}
+\expandafter\def\csname val@first.maps.best: map-elites minus.hill climbing.interval\endcsname{$-$48.6 to 14.9}
+\expandafter\def\csname val@first.maps.best: map-elites minus.hill climbing.median of the paired differences\endcsname{$-$2.15}
+\expandafter\def\csname val@first.maps.best: map-elites minus.hill climbing.seeds ahead\endcsname{7}
+\expandafter\def\csname val@first.maps.best: map-elites minus.random.difference\endcsname{12.4}
+\expandafter\def\csname val@first.maps.best: map-elites minus.random.interval\endcsname{2.92 to 32}
+\expandafter\def\csname val@first.maps.best: map-elites minus.random.median of the paired differences\endcsname{12.4}
+\expandafter\def\csname val@first.maps.best: map-elites minus.random.seeds ahead\endcsname{19}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.hill climbing.difference\endcsname{0.264}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.hill climbing.interval\endcsname{0.17 to 0.309}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.hill climbing.median of the paired differences\endcsname{0.236}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.hill climbing.seeds ahead\endcsname{20}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.random.difference\endcsname{0.139}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.random.interval\endcsname{0.0972 to 0.181}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.random.median of the paired differences\endcsname{0.118}
+\expandafter\def\csname val@first.maps.coverage: map-elites minus.random.seeds ahead\endcsname{20}
+\expandafter\def\csname val@first.maps.curves.hill climbing.count\endcsname{100}
+\expandafter\def\csname val@first.maps.curves.map-elites.count\endcsname{100}
+\expandafter\def\csname val@first.maps.curves.random.count\endcsname{100}
+\expandafter\def\csname val@first.maps.decision\endcsname{supported}
+\expandafter\def\csname val@first.maps.finals.hill climbing.count\endcsname{20}
+\expandafter\def\csname val@first.maps.finals.map-elites.count\endcsname{20}
+\expandafter\def\csname val@first.maps.finals.random.count\endcsname{20}
+\expandafter\def\csname val@first.maps.methods.hill climbing.best.median\endcsname{48.6}
+\expandafter\def\csname val@first.maps.methods.hill climbing.best.quartiles\endcsname{28.9 to 137}
+\expandafter\def\csname val@first.maps.methods.hill climbing.coverage.median\endcsname{0.722}
+\expandafter\def\csname val@first.maps.methods.hill climbing.coverage.quartiles\endcsname{0.644 to 0.821}
+\expandafter\def\csname val@first.maps.methods.hill climbing.qd.median\endcsname{287}
+\expandafter\def\csname val@first.maps.methods.hill climbing.qd.quartiles\endcsname{248 to 385}
+\expandafter\def\csname val@first.maps.methods.map-elites.best.median\endcsname{45.7}
+\expandafter\def\csname val@first.maps.methods.map-elites.best.quartiles\endcsname{26.8 to 102}
+\expandafter\def\csname val@first.maps.methods.map-elites.coverage.median\endcsname{0.986}
+\expandafter\def\csname val@first.maps.methods.map-elites.coverage.quartiles\endcsname{0.953 to 0.995}
+\expandafter\def\csname val@first.maps.methods.map-elites.qd.median\endcsname{466}
+\expandafter\def\csname val@first.maps.methods.map-elites.qd.quartiles\endcsname{389 to 523}
+\expandafter\def\csname val@first.maps.methods.random.best.median\endcsname{33.3}
+\expandafter\def\csname val@first.maps.methods.random.best.quartiles\endcsname{23.2 to 65.8}
+\expandafter\def\csname val@first.maps.methods.random.coverage.median\endcsname{0.847}
+\expandafter\def\csname val@first.maps.methods.random.coverage.quartiles\endcsname{0.767 to 0.906}
+\expandafter\def\csname val@first.maps.methods.random.qd.median\endcsname{320}
+\expandafter\def\csname val@first.maps.methods.random.qd.quartiles\endcsname{291 to 385}
+\expandafter\def\csname val@first.maps.pool\endcsname{252}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.hill climbing.difference\endcsname{179}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.hill climbing.interval\endcsname{106 to 227}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.hill climbing.median of the paired differences\endcsname{144}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.hill climbing.seeds ahead\endcsname{20}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.random.difference\endcsname{146}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.random.interval\endcsname{81 to 186}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.random.median of the paired differences\endcsname{119}
+\expandafter\def\csname val@first.maps.qd: map-elites minus.random.seeds ahead\endcsname{20}
+\expandafter\def\csname val@first.maps.seeds\endcsname{20}
+\expandafter\def\csname val@first.pairs.afterwards.pairs without a corrected trick\endcsname{171}
+\expandafter\def\csname val@first.pairs.afterwards.tricks corrected later\endcsname{13}
+\expandafter\def\csname val@first.pairs.afterwards.walking corrected\endcsname{False}
+\expandafter\def\csname val@first.pairs.at the limit\endcsname{10}
+\expandafter\def\csname val@first.pairs.at the limit at double strength.seeds.airdash-dustforce\endcsname{9}
+\expandafter\def\csname val@first.pairs.at the limit at double strength.seeds.long-jump-attack\endcsname{10}
+\expandafter\def\csname val@first.pairs.at the limit at double strength.seeds.nose-drag\endcsname{1}
+\expandafter\def\csname val@first.pairs.at the limit at double strength.tricks\endcsname{3}
+\expandafter\def\csname val@first.pairs.at the limit in the median\endcsname{3}
+\expandafter\def\csname val@first.pairs.at the limit, most frequent trick.name\endcsname{Nose-drag spiral}
+\expandafter\def\csname val@first.pairs.at the limit, most frequent trick.pairs\endcsname{9}
+\expandafter\def\csname val@first.pairs.at the limit, same cause\endcsname{1}
+\expandafter\def\csname val@first.pairs.blocks.count\endcsname{32}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.high\endcsname{1}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.high.percent\endcsname{100\%}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.k\endcsname{32}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.low\endcsname{0.891}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.low.percent\endcsname{89\%}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.n\endcsname{32}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.percent\endcsname{100\%}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.share\endcsname{1}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.as fast as the hands.text\endcsname{32 of 32 (100\%, 95\% interval 89 to 100\%)}
+\expandafter\def\csname val@first.pairs.bot against scripted hands.lowest\endcsname{1.01}
+\expandafter\def\csname val@first.pairs.causes.count\endcsname{8}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add in speed squared.as it should be\endcsname{True}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add in speed squared.largest\endcsname{1.49}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add in speed squared.mean\endcsname{$-$0.0253}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add.as it should be\endcsname{True}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add.largest\endcsname{1.49}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains add.mean\endcsname{$-$0.0253}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains multiply.as it should be\endcsname{True}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains multiply.largest\endcsname{1.49}
+\expandafter\def\csname val@first.pairs.controls.neutral blocks.gains multiply.mean\endcsname{$-$0.0253}
+\expandafter\def\csname val@first.pairs.controls.random inputs.gains add\endcsname{$-$0.0857}
+\expandafter\def\csname val@first.pairs.controls.random inputs.gains add in speed squared\endcsname{$-$0.086}
+\expandafter\def\csname val@first.pairs.controls.random inputs.gains multiply\endcsname{$-$0.0822}
+\expandafter\def\csname val@first.pairs.decision\endcsname{not supported}
+\expandafter\def\csname val@first.pairs.decision without pairs at the limit\endcsname{not supported}
+\expandafter\def\csname val@first.pairs.different-cause pairs\endcsname{448}
+\expandafter\def\csname val@first.pairs.dropped causes.count\endcsname{0}
+\expandafter\def\csname val@first.pairs.gap below zero on every scale\endcsname{True}
+\expandafter\def\csname val@first.pairs.hardly faster than walking.factor.ducktap-half-life\endcsname{1}
+\expandafter\def\csname val@first.pairs.hardly faster than walking.factor.tm-speedslide\endcsname{1.09}
+\expandafter\def\csname val@first.pairs.hardly faster than walking.pairs\endcsname{61}
+\expandafter\def\csname val@first.pairs.hardly faster than walking.tricks\endcsname{2}
+\expandafter\def\csname val@first.pairs.in experiment 2.another setting mattered too\endcsname{3}
+\expandafter\def\csname val@first.pairs.in experiment 2.held\endcsname{3}
+\expandafter\def\csname val@first.pairs.in experiment 2.left without the named cause.backwards-circle-jump\endcsname{97.7}
+\expandafter\def\csname val@first.pairs.in experiment 2.left without the named cause.liberty-launcher-tf2\endcsname{53.8}
+\expandafter\def\csname val@first.pairs.in experiment 2.tested\endcsname{8}
+\expandafter\def\csname val@first.pairs.interval if only the seeds are drawn again.gains add\endcsname{$-$0.217 to 0.0487}
+\expandafter\def\csname val@first.pairs.interval if only the seeds are drawn again.gains add in speed squared\endcsname{$-$0.217 to 0.0509}
+\expandafter\def\csname val@first.pairs.interval if only the seeds are drawn again.gains multiply\endcsname{$-$0.198 to 0.0645}
+\expandafter\def\csname val@first.pairs.least steady trick.extreme pairs\endcsname{16}
+\expandafter\def\csname val@first.pairs.least steady trick.extreme pairs with it\endcsname{8}
+\expandafter\def\csname val@first.pairs.least steady trick.fastest seed\endcsname{68,111}
+\expandafter\def\csname val@first.pairs.least steady trick.name\endcsname{Flyby sling}
+\expandafter\def\csname val@first.pairs.least steady trick.slowest seed\endcsname{1,989}
+\expandafter\def\csname val@first.pairs.pairs.count\endcsname{496}
+\expandafter\def\csname val@first.pairs.plain sum score in m/s.mean gap\endcsname{3,230}
+\expandafter\def\csname val@first.pairs.plain sum score in m/s.median gap\endcsname{$-$4.23}
+\expandafter\def\csname val@first.pairs.same-cause pairs\endcsname{48}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.cause-level p\endcsname{0.717}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.cause-level p without pairs at the limit\endcsname{0.604}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.height into speed\endcsname{0.0971}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.misdirected correction\endcsname{$-$0.787}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.missing limit\endcsname{0.0525}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.one-way limit\endcsname{$-$0.0544}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.repeated bonus\endcsname{0.398}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.skipped loss\endcsname{0.171}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.stale or coarse number\endcsname{0.367}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.contrast per cause.uncapped push\endcsname{$-$1.23}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.gap\endcsname{$-$0.123}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.gap as a factor\endcsname{0.884}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.gap by form (no shared form minus shared form)\endcsname{0.111}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.gap without pairs at the limit\endcsname{$-$0.0479}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.interval as factors\endcsname{0.481 to 1.4}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.interval, blocks\endcsname{$-$0.87 to 0.334}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.interval, whole causes\endcsname{$-$0.731 to 0.338}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.mean, different causes\endcsname{$-$0.0915}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.mean, same cause\endcsname{0.0319}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.mean, trick with itself\endcsname{0.856}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.mean, trick with itself, without those at the limit\endcsname{0.206}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.median gap\endcsname{0.0327}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.median, different causes\endcsname{$-$0.103}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.median, same cause\endcsname{$-$0.136}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.median, trick with itself\endcsname{0.178}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.shuffle p\endcsname{0.788}
+\expandafter\def\csname val@first.pairs.scales.gains add in speed squared.shuffle p without pairs at the limit\endcsname{0.696}
+\expandafter\def\csname val@first.pairs.scales.gains add.cause-level p\endcsname{0.718}
+\expandafter\def\csname val@first.pairs.scales.gains add.cause-level p without pairs at the limit\endcsname{0.605}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.height into speed\endcsname{0.12}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.misdirected correction\endcsname{$-$0.806}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.missing limit\endcsname{0.0362}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.one-way limit\endcsname{$-$0.0398}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.repeated bonus\endcsname{0.403}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.skipped loss\endcsname{0.169}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.stale or coarse number\endcsname{0.351}
+\expandafter\def\csname val@first.pairs.scales.gains add.contrast per cause.uncapped push\endcsname{$-$1.23}
+\expandafter\def\csname val@first.pairs.scales.gains add.gap\endcsname{$-$0.125}
+\expandafter\def\csname val@first.pairs.scales.gains add.gap as a factor\endcsname{0.883}
+\expandafter\def\csname val@first.pairs.scales.gains add.gap by form (no shared form minus shared form)\endcsname{0.112}
+\expandafter\def\csname val@first.pairs.scales.gains add.gap without pairs at the limit\endcsname{$-$0.0481}
+\expandafter\def\csname val@first.pairs.scales.gains add.interval as factors\endcsname{0.468 to 1.42}
+\expandafter\def\csname val@first.pairs.scales.gains add.interval, blocks\endcsname{$-$0.844 to 0.333}
+\expandafter\def\csname val@first.pairs.scales.gains add.interval, whole causes\endcsname{$-$0.76 to 0.348}
+\expandafter\def\csname val@first.pairs.scales.gains add.mean, different causes\endcsname{$-$0.178}
+\expandafter\def\csname val@first.pairs.scales.gains add.mean, same cause\endcsname{$-$0.0531}
+\expandafter\def\csname val@first.pairs.scales.gains add.mean, trick with itself\endcsname{0.687}
+\expandafter\def\csname val@first.pairs.scales.gains add.mean, trick with itself, without those at the limit\endcsname{0.0246}
+\expandafter\def\csname val@first.pairs.scales.gains add.median gap\endcsname{0.0314}
+\expandafter\def\csname val@first.pairs.scales.gains add.median, different causes\endcsname{$-$0.183}
+\expandafter\def\csname val@first.pairs.scales.gains add.median, same cause\endcsname{$-$0.215}
+\expandafter\def\csname val@first.pairs.scales.gains add.median, trick with itself\endcsname{0.0966}
+\expandafter\def\csname val@first.pairs.scales.gains add.shuffle p\endcsname{0.786}
+\expandafter\def\csname val@first.pairs.scales.gains add.shuffle p without pairs at the limit\endcsname{0.7}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.cause-level p\endcsname{0.666}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.cause-level p without pairs at the limit\endcsname{0.554}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.height into speed\endcsname{0.297}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.misdirected correction\endcsname{$-$0.878}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.missing limit\endcsname{$-$0.0102}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.one-way limit\endcsname{$-$0.0367}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.repeated bonus\endcsname{0.612}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.skipped loss\endcsname{0.239}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.stale or coarse number\endcsname{0.307}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.contrast per cause.uncapped push\endcsname{$-$1.39}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.gap\endcsname{$-$0.108}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.gap as a factor\endcsname{0.898}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.gap by form (no shared form minus shared form)\endcsname{0.1}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.gap without pairs at the limit\endcsname{$-$0.0276}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.interval as factors\endcsname{0.45 to 1.92}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.interval, blocks\endcsname{$-$0.938 to 0.55}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.interval, whole causes\endcsname{$-$0.798 to 0.65}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.mean, different causes\endcsname{$-$0.68}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.mean, same cause\endcsname{$-$0.572}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.mean, trick with itself\endcsname{$-$0.178}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.mean, trick with itself, without those at the limit\endcsname{$-$0.921}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.median gap\endcsname{$-$0.0781}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.median, different causes\endcsname{$-$0.602}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.median, same cause\endcsname{$-$0.523}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.median, trick with itself\endcsname{$-$0.592}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.shuffle p\endcsname{0.75}
+\expandafter\def\csname val@first.pairs.scales.gains multiply.shuffle p without pairs at the limit\endcsname{0.618}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add in speed squared.gap\endcsname{$-$0.943}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add in speed squared.mean score\endcsname{$-$0.00664}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add in speed squared.rank correlation\endcsname{0.581}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add.gap\endcsname{$-$0.987}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add.mean score\endcsname{$-$0.0765}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add.rank correlation\endcsname{0.624}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains multiply.gap\endcsname{$-$0.987}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains multiply.mean score\endcsname{$-$0.453}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains multiply.rank correlation\endcsname{0.731}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.block\endcsname{flyby-sling}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains add in speed squared.mean score of the others\endcsname{$-$0.126}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0801}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains add.mean score of the others\endcsname{$-$0.197}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0103}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains multiply.mean score of the others\endcsname{$-$0.511}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.571}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.speed\endcsname{369}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.most changed alone.usual speed\endcsname{24,034}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.pairs at the limit\endcsname{0}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-0.25.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add in speed squared.gap\endcsname{$-$0.693}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add in speed squared.mean score\endcsname{0.156}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add in speed squared.rank correlation\endcsname{0.567}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add.gap\endcsname{$-$0.687}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add.mean score\endcsname{0.0847}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add.rank correlation\endcsname{0.541}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains multiply.gap\endcsname{$-$0.272}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains multiply.mean score\endcsname{$-$0.56}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains multiply.rank correlation\endcsname{0.805}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.block\endcsname{flyby-sling}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains add in speed squared.mean score of the others\endcsname{0.0233}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0801}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains add.mean score of the others\endcsname{$-$0.0541}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0103}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains multiply.mean score of the others\endcsname{$-$0.648}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.571}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.speed\endcsname{2,772}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.most changed alone.usual speed\endcsname{24,034}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.pairs at the limit\endcsname{1}
+\expandafter\def\csname val@first.pairs.sensitivity.budget-4.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add in speed squared.gap\endcsname{$-$0.877}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add in speed squared.mean score\endcsname{$-$0.0336}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add in speed squared.rank correlation\endcsname{0.545}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add.gap\endcsname{$-$0.894}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add.mean score\endcsname{$-$0.107}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add.rank correlation\endcsname{0.525}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains multiply.gap\endcsname{$-$0.567}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains multiply.mean score\endcsname{$-$0.743}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains multiply.rank correlation\endcsname{0.723}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.block\endcsname{flyby-sling}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains add in speed squared.mean score of the others\endcsname{$-$0.0806}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0801}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains add.mean score of the others\endcsname{$-$0.161}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0103}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains multiply.mean score of the others\endcsname{$-$0.745}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.571}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.speed\endcsname{4,408}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.most changed alone.usual speed\endcsname{24,034}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.pairs at the limit\endcsname{0}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-240.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add in speed squared.gap\endcsname{$-$0.286}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add in speed squared.mean score\endcsname{$-$0.151}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add in speed squared.rank correlation\endcsname{0.528}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add.gap\endcsname{$-$0.298}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add.mean score\endcsname{$-$0.236}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add.rank correlation\endcsname{0.53}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains multiply.gap\endcsname{0.0199}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains multiply.mean score\endcsname{$-$0.829}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains multiply.rank correlation\endcsname{0.642}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.block\endcsname{flyby-sling}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains add in speed squared.mean score of the others\endcsname{$-$0.074}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0801}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains add.mean score of the others\endcsname{$-$0.169}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0103}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains multiply.mean score of the others\endcsname{$-$0.711}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.571}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.speed\endcsname{7,718}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.most changed alone.usual speed\endcsname{24,034}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.pairs at the limit\endcsname{0}
+\expandafter\def\csname val@first.pairs.sensitivity.rate-60.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add in speed squared.gap\endcsname{$-$0.476}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add in speed squared.mean score\endcsname{0.315}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add in speed squared.rank correlation\endcsname{0.144}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add.gap\endcsname{$-$0.521}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add.mean score\endcsname{0.261}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add.rank correlation\endcsname{0.0865}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains multiply.gap\endcsname{$-$0.756}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains multiply.mean score\endcsname{$-$0.0803}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains multiply.rank correlation\endcsname{0.102}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.block\endcsname{flyby-sling}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains add in speed squared.mean score of the others\endcsname{0.178}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0801}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains add.mean score of the others\endcsname{0.119}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0103}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains multiply.mean score of the others\endcsname{$-$0.145}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.571}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.speed\endcsname{1,548}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.most changed alone.usual speed\endcsname{24,034}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.pairs at the limit\endcsname{1}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-0.5.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add in speed squared.gap\endcsname{$-$0.88}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add in speed squared.mean score\endcsname{$-$0.338}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add in speed squared.rank correlation\endcsname{0.0315}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add.gap\endcsname{$-$0.877}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add.mean score\endcsname{$-$0.417}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add.rank correlation\endcsname{0.0398}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains multiply.gap\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains multiply.mean score\endcsname{$-$1.52}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains multiply.rank correlation\endcsname{0.341}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.block\endcsname{long-jump-attack}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains add in speed squared.mean score of the others\endcsname{$-$0.131}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains add in speed squared.usual mean score of the others\endcsname{0.0152}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains add.mean score of the others\endcsname{$-$0.22}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains add.usual mean score of the others\endcsname{$-$0.0666}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains multiply.mean score of the others\endcsname{$-$1.15}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.gains multiply.usual mean score of the others\endcsname{$-$0.716}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.pairs\endcsname{5}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.speed\endcsname{1,000,000}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.most changed alone.usual speed\endcsname{21.5}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.pairs at the limit\endcsname{7}
+\expandafter\def\csname val@first.pairs.sensitivity.strength-1.5.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add in speed squared.gap\endcsname{$-$0.162}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add in speed squared.mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add in speed squared.rank correlation\endcsname{1}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add in speed squared.usual mean score\endcsname{0.0121}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add.gap\endcsname{$-$0.199}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add.mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add.rank correlation\endcsname{1}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains add.usual mean score\endcsname{$-$0.0694}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains multiply.gap\endcsname{0.0275}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains multiply.mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains multiply.rank correlation\endcsname{1}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.gains multiply.usual mean score\endcsname{$-$0.673}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.pairs at the limit\endcsname{0}
+\expandafter\def\csname val@first.pairs.sensitivity.usual.same-cause pairs\endcsname{4}
+\expandafter\def\csname val@first.pairs.single blocks at the limit.count\endcsname{0}
+\expandafter\def\csname val@first.pairs.single.air-jump-momentum\endcsname{156}
+\expandafter\def\csname val@first.pairs.single.airdash-dustforce\endcsname{19.1}
+\expandafter\def\csname val@first.pairs.single.backwards-circle-jump\endcsname{61.2}
+\expandafter\def\csname val@first.pairs.single.bhop-quake-3\endcsname{23.2}
+\expandafter\def\csname val@first.pairs.single.caber-jump-tf2\endcsname{16.1}
+\expandafter\def\csname val@first.pairs.single.ceiling-boost-dustforce\endcsname{32.8}
+\expandafter\def\csname val@first.pairs.single.charge-air-strafe-tf2\endcsname{63.2}
+\expandafter\def\csname val@first.pairs.single.coil-landing\endcsname{48.5}
+\expandafter\def\csname val@first.pairs.single.conc-late-throw-fortress-forever\endcsname{29.2}
+\expandafter\def\csname val@first.pairs.single.crab-hop\endcsname{202}
+\expandafter\def\csname val@first.pairs.single.dodge-ut99\endcsname{31.9}
+\expandafter\def\csname val@first.pairs.single.ducktap-half-life\endcsname{14.3}
+\expandafter\def\csname val@first.pairs.single.empty\endcsname{14.2}
+\expandafter\def\csname val@first.pairs.single.flyby-sling\endcsname{4,512}
+\expandafter\def\csname val@first.pairs.single.full-buffer\endcsname{1,208}
+\expandafter\def\csname val@first.pairs.single.glider-pumping-botw\endcsname{31.5}
+\expandafter\def\csname val@first.pairs.single.hover-climb\endcsname{41.6}
+\expandafter\def\csname val@first.pairs.single.hoverslide-sunshine\endcsname{44.8}
+\expandafter\def\csname val@first.pairs.single.icarian-flight-morrowind\endcsname{122}
+\expandafter\def\csname val@first.pairs.single.iron-boots-backhop\endcsname{17.7}
+\expandafter\def\csname val@first.pairs.single.liberty-launcher-tf2\endcsname{37.1}
+\expandafter\def\csname val@first.pairs.single.list-warp-second-life\endcsname{80.8}
+\expandafter\def\csname val@first.pairs.single.long-jump-attack\endcsname{21.6}
+\expandafter\def\csname val@first.pairs.single.mega-jump-gta3\endcsname{397}
+\expandafter\def\csname val@first.pairs.single.nose-drag\endcsname{18.6}
+\expandafter\def\csname val@first.pairs.single.parachute-diagonal-tf2\endcsname{74}
+\expandafter\def\csname val@first.pairs.single.rail-grind\endcsname{25.9}
+\expandafter\def\csname val@first.pairs.single.roll-sonic-2\endcsname{16.6}
+\expandafter\def\csname val@first.pairs.single.slam-storage-ultrakill\endcsname{51.8}
+\expandafter\def\csname val@first.pairs.single.strafe-dash-deadlock\endcsname{33.2}
+\expandafter\def\csname val@first.pairs.single.tailwind-turn\endcsname{68.9}
+\expandafter\def\csname val@first.pairs.single.tm-speedslide\endcsname{15.5}
+\expandafter\def\csname val@first.pairs.single.view-glide-natural-selection\endcsname{30.2}
+\expandafter\def\csname val@first.pairs.strength curve.double\endcsname{5.22}
+\expandafter\def\csname val@first.pairs.strength curve.faster at half\endcsname{1}
+\expandafter\def\csname val@first.pairs.strength curve.half\endcsname{1.64}
+\expandafter\def\csname val@first.pairs.strength curve.slower at double\endcsname{4}
+\expandafter\def\csname val@first.pairs.strength curve.usual\endcsname{2.47}
+\expandafter\def\csname val@first.pairs.strengths.air-jump-momentum*0.5\endcsname{14.1}
+\expandafter\def\csname val@first.pairs.strengths.air-jump-momentum*2\endcsname{54.1}
+\expandafter\def\csname val@first.pairs.strengths.airdash-dustforce*0.5\endcsname{14.3}
+\expandafter\def\csname val@first.pairs.strengths.airdash-dustforce*2\endcsname{1,000,000}
+\expandafter\def\csname val@first.pairs.strengths.backwards-circle-jump*0.5\endcsname{21.8}
+\expandafter\def\csname val@first.pairs.strengths.backwards-circle-jump*2\endcsname{91.7}
+\expandafter\def\csname val@first.pairs.strengths.bhop-quake-3*0.5\endcsname{18.7}
+\expandafter\def\csname val@first.pairs.strengths.bhop-quake-3*2\endcsname{36.7}
+\expandafter\def\csname val@first.pairs.strengths.caber-jump-tf2*0.5\endcsname{13.8}
+\expandafter\def\csname val@first.pairs.strengths.caber-jump-tf2*2\endcsname{38.3}
+\expandafter\def\csname val@first.pairs.strengths.ceiling-boost-dustforce*0.5\endcsname{25.7}
+\expandafter\def\csname val@first.pairs.strengths.ceiling-boost-dustforce*2\endcsname{44.2}
+\expandafter\def\csname val@first.pairs.strengths.charge-air-strafe-tf2*0.5\endcsname{42.7}
+\expandafter\def\csname val@first.pairs.strengths.charge-air-strafe-tf2*2\endcsname{81.6}
+\expandafter\def\csname val@first.pairs.strengths.coil-landing*0.5\endcsname{22.8}
+\expandafter\def\csname val@first.pairs.strengths.coil-landing*2\endcsname{92.8}
+\expandafter\def\csname val@first.pairs.strengths.conc-late-throw-fortress-forever*0.5\endcsname{19.4}
+\expandafter\def\csname val@first.pairs.strengths.conc-late-throw-fortress-forever*2\endcsname{68.8}
+\expandafter\def\csname val@first.pairs.strengths.crab-hop*0.5\endcsname{53.9}
+\expandafter\def\csname val@first.pairs.strengths.crab-hop*2\endcsname{1,431}
+\expandafter\def\csname val@first.pairs.strengths.dodge-ut99*0.5\endcsname{19.1}
+\expandafter\def\csname val@first.pairs.strengths.dodge-ut99*2\endcsname{81.7}
+\expandafter\def\csname val@first.pairs.strengths.ducktap-half-life*0.5\endcsname{14.3}
+\expandafter\def\csname val@first.pairs.strengths.ducktap-half-life*2\endcsname{14.3}
+\expandafter\def\csname val@first.pairs.strengths.flyby-sling*0.5\endcsname{985}
+\expandafter\def\csname val@first.pairs.strengths.flyby-sling*2\endcsname{2,064}
+\expandafter\def\csname val@first.pairs.strengths.full-buffer*0.5\endcsname{288}
+\expandafter\def\csname val@first.pairs.strengths.full-buffer*2\endcsname{4,375}
+\expandafter\def\csname val@first.pairs.strengths.glider-pumping-botw*0.5\endcsname{63.6}
+\expandafter\def\csname val@first.pairs.strengths.glider-pumping-botw*2\endcsname{81.5}
+\expandafter\def\csname val@first.pairs.strengths.hover-climb*0.5\endcsname{37.1}
+\expandafter\def\csname val@first.pairs.strengths.hover-climb*2\endcsname{66.2}
+\expandafter\def\csname val@first.pairs.strengths.hoverslide-sunshine*0.5\endcsname{32.8}
+\expandafter\def\csname val@first.pairs.strengths.hoverslide-sunshine*2\endcsname{61.1}
+\expandafter\def\csname val@first.pairs.strengths.icarian-flight-morrowind*0.5\endcsname{79.6}
+\expandafter\def\csname val@first.pairs.strengths.icarian-flight-morrowind*2\endcsname{415}
+\expandafter\def\csname val@first.pairs.strengths.iron-boots-backhop*0.5\endcsname{13.9}
+\expandafter\def\csname val@first.pairs.strengths.iron-boots-backhop*2\endcsname{74.7}
+\expandafter\def\csname val@first.pairs.strengths.liberty-launcher-tf2*0.5\endcsname{20.1}
+\expandafter\def\csname val@first.pairs.strengths.liberty-launcher-tf2*2\endcsname{61.8}
+\expandafter\def\csname val@first.pairs.strengths.list-warp-second-life*0.5\endcsname{80.8}
+\expandafter\def\csname val@first.pairs.strengths.list-warp-second-life*2\endcsname{80.8}
+\expandafter\def\csname val@first.pairs.strengths.long-jump-attack*0.5\endcsname{17.1}
+\expandafter\def\csname val@first.pairs.strengths.long-jump-attack*2\endcsname{1,000,000}
+\expandafter\def\csname val@first.pairs.strengths.mega-jump-gta3*0.5\endcsname{179}
+\expandafter\def\csname val@first.pairs.strengths.mega-jump-gta3*2\endcsname{1,118}
+\expandafter\def\csname val@first.pairs.strengths.nose-drag*0.5\endcsname{16.3}
+\expandafter\def\csname val@first.pairs.strengths.nose-drag*2\endcsname{27.4}
+\expandafter\def\csname val@first.pairs.strengths.parachute-diagonal-tf2*0.5\endcsname{74}
+\expandafter\def\csname val@first.pairs.strengths.parachute-diagonal-tf2*2\endcsname{74}
+\expandafter\def\csname val@first.pairs.strengths.rail-grind*0.5\endcsname{19.9}
+\expandafter\def\csname val@first.pairs.strengths.rail-grind*2\endcsname{24.9}
+\expandafter\def\csname val@first.pairs.strengths.roll-sonic-2*0.5\endcsname{14}
+\expandafter\def\csname val@first.pairs.strengths.roll-sonic-2*2\endcsname{20.5}
+\expandafter\def\csname val@first.pairs.strengths.slam-storage-ultrakill*0.5\endcsname{34.2}
+\expandafter\def\csname val@first.pairs.strengths.slam-storage-ultrakill*2\endcsname{215}
+\expandafter\def\csname val@first.pairs.strengths.strafe-dash-deadlock*0.5\endcsname{23.8}
+\expandafter\def\csname val@first.pairs.strengths.strafe-dash-deadlock*2\endcsname{41.5}
+\expandafter\def\csname val@first.pairs.strengths.tailwind-turn*0.5\endcsname{28.4}
+\expandafter\def\csname val@first.pairs.strengths.tailwind-turn*2\endcsname{76.6}
+\expandafter\def\csname val@first.pairs.strengths.tm-speedslide*0.5\endcsname{15.3}
+\expandafter\def\csname val@first.pairs.strengths.tm-speedslide*2\endcsname{19.4}
+\expandafter\def\csname val@first.pairs.strengths.view-glide-natural-selection*0.5\endcsname{27.2}
+\expandafter\def\csname val@first.pairs.strengths.view-glide-natural-selection*2\endcsname{25.1}
+\expandafter\def\csname val@first.pairs.together.all pairs.a fifth slower.k\endcsname{95}
+\expandafter\def\csname val@first.pairs.together.all pairs.a fifth slower.n\endcsname{496}
+\expandafter\def\csname val@first.pairs.together.all pairs.a fifth slower.percent\endcsname{19\%}
+\expandafter\def\csname val@first.pairs.together.all pairs.a fifth slower.share\endcsname{0.192}
+\expandafter\def\csname val@first.pairs.together.all pairs.a quarter faster.k\endcsname{62}
+\expandafter\def\csname val@first.pairs.together.all pairs.a quarter faster.n\endcsname{496}
+\expandafter\def\csname val@first.pairs.together.all pairs.a quarter faster.percent\endcsname{12\%}
+\expandafter\def\csname val@first.pairs.together.all pairs.a quarter faster.share\endcsname{0.125}
+\expandafter\def\csname val@first.pairs.together.all pairs.classes.count\endcsname{7}
+\expandafter\def\csname val@first.pairs.together.all pairs.median\endcsname{0.971}
+\expandafter\def\csname val@first.pairs.together.all pairs.ratios.count\endcsname{496}
+\expandafter\def\csname val@first.pairs.together.different causes.a fifth slower.k\endcsname{86}
+\expandafter\def\csname val@first.pairs.together.different causes.a fifth slower.n\endcsname{448}
+\expandafter\def\csname val@first.pairs.together.different causes.a fifth slower.percent\endcsname{19\%}
+\expandafter\def\csname val@first.pairs.together.different causes.a fifth slower.share\endcsname{0.192}
+\expandafter\def\csname val@first.pairs.together.different causes.a quarter faster.k\endcsname{53}
+\expandafter\def\csname val@first.pairs.together.different causes.a quarter faster.n\endcsname{448}
+\expandafter\def\csname val@first.pairs.together.different causes.a quarter faster.percent\endcsname{12\%}
+\expandafter\def\csname val@first.pairs.together.different causes.a quarter faster.share\endcsname{0.118}
+\expandafter\def\csname val@first.pairs.together.different causes.classes.count\endcsname{7}
+\expandafter\def\csname val@first.pairs.together.different causes.median\endcsname{0.97}
+\expandafter\def\csname val@first.pairs.together.different causes.ratios.count\endcsname{448}
+\expandafter\def\csname val@first.pairs.together.more than the gains added.k\endcsname{74}
+\expandafter\def\csname val@first.pairs.together.more than the gains added.n\endcsname{496}
+\expandafter\def\csname val@first.pairs.together.more than the gains added.percent\endcsname{15\%}
+\expandafter\def\csname val@first.pairs.together.more than the gains added.share\endcsname{0.149}
+\expandafter\def\csname val@first.pairs.together.more than the gains multiplied.k\endcsname{32}
+\expandafter\def\csname val@first.pairs.together.more than the gains multiplied.n\endcsname{496}
+\expandafter\def\csname val@first.pairs.together.more than the gains multiplied.percent\endcsname{6\%}
+\expandafter\def\csname val@first.pairs.together.more than the gains multiplied.share\endcsname{0.0645}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a fifth slower.k\endcsname{4}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a fifth slower.n\endcsname{32}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a fifth slower.percent\endcsname{12\%}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a fifth slower.share\endcsname{0.125}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a quarter faster.k\endcsname{1}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a quarter faster.n\endcsname{32}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a quarter faster.percent\endcsname{3\%}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.a quarter faster.share\endcsname{0.0312}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.classes.count\endcsname{7}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.median\endcsname{0.932}
+\expandafter\def\csname val@first.pairs.together.one trick switched off.ratios.count\endcsname{32}
+\expandafter\def\csname val@first.pairs.together.same cause.a fifth slower.k\endcsname{9}
+\expandafter\def\csname val@first.pairs.together.same cause.a fifth slower.n\endcsname{48}
+\expandafter\def\csname val@first.pairs.together.same cause.a fifth slower.percent\endcsname{19\%}
+\expandafter\def\csname val@first.pairs.together.same cause.a fifth slower.share\endcsname{0.188}
+\expandafter\def\csname val@first.pairs.together.same cause.a quarter faster.k\endcsname{9}
+\expandafter\def\csname val@first.pairs.together.same cause.a quarter faster.n\endcsname{48}
+\expandafter\def\csname val@first.pairs.together.same cause.a quarter faster.percent\endcsname{19\%}
+\expandafter\def\csname val@first.pairs.together.same cause.a quarter faster.share\endcsname{0.188}
+\expandafter\def\csname val@first.pairs.together.same cause.classes.count\endcsname{7}
+\expandafter\def\csname val@first.pairs.together.same cause.median\endcsname{0.987}
+\expandafter\def\csname val@first.pairs.together.same cause.ratios.count\endcsname{48}
+\expandafter\def\csname val@first.pairs.together.score with one trick switched off.mean without its most extreme pair\endcsname{$-$0.0743}
+\expandafter\def\csname val@first.pairs.together.score with one trick switched off.median\endcsname{$-$0.0705}
+\expandafter\def\csname val@first.pairs.together.score with one trick switched off.typical size\endcsname{0.0969}
+\expandafter\def\csname val@frame.entries\endcsname{1,457}
+\expandafter\def\csname val@frame.games\endcsname{59}
+\expandafter\def\csname val@frame.removed games\endcsname{35}
+\expandafter\def\csname val@framework.since version 1.events added.count\endcsname{0}
+\expandafter\def\csname val@framework.since version 1.readings added.count\endcsname{3}
+\expandafter\def\csname val@framework.since version 1.shared settings added.count\endcsname{0}
+\expandafter\def\csname val@framework.since version 1.sliders added that two games use.count\endcsname{9}
+\expandafter\def\csname val@framework.since version 1.sliders added.count\endcsname{15}
+\expandafter\def\csname val@framework.since version 1.sliders gone.count\endcsname{3}
+\expandafter\def\csname val@framework.since version 1.sliders in version 1\endcsname{144}
+\expandafter\def\csname val@framework.sliders\endcsname{156}
+\expandafter\def\csname val@framework.used by no block\endcsname{12}
+\expandafter\def\csname val@framework.used by no named game\endcsname{14}
+\expandafter\def\csname val@framework.used by one game\endcsname{22}
+\expandafter\def\csname val@framework.used by two or more games\endcsname{120}
+\expandafter\def\csname val@generality.accepted by rater.a.high\endcsname{0.386}
+\expandafter\def\csname val@generality.accepted by rater.a.high.percent\endcsname{39\%}
+\expandafter\def\csname val@generality.accepted by rater.a.k\endcsname{6}
+\expandafter\def\csname val@generality.accepted by rater.a.low\endcsname{0.0771}
+\expandafter\def\csname val@generality.accepted by rater.a.low.percent\endcsname{8\%}
+\expandafter\def\csname val@generality.accepted by rater.a.n\endcsname{30}
+\expandafter\def\csname val@generality.accepted by rater.a.percent\endcsname{20\%}
+\expandafter\def\csname val@generality.accepted by rater.a.share\endcsname{0.2}
+\expandafter\def\csname val@generality.accepted by rater.a.text\endcsname{6 of 30 (20\%, 95\% interval 8 to 39\%)}
+\expandafter\def\csname val@generality.accepted by rater.b.high\endcsname{0.386}
+\expandafter\def\csname val@generality.accepted by rater.b.high.percent\endcsname{39\%}
+\expandafter\def\csname val@generality.accepted by rater.b.k\endcsname{6}
+\expandafter\def\csname val@generality.accepted by rater.b.low\endcsname{0.0771}
+\expandafter\def\csname val@generality.accepted by rater.b.low.percent\endcsname{8\%}
+\expandafter\def\csname val@generality.accepted by rater.b.n\endcsname{30}
+\expandafter\def\csname val@generality.accepted by rater.b.percent\endcsname{20\%}
+\expandafter\def\csname val@generality.accepted by rater.b.share\endcsname{0.2}
+\expandafter\def\csname val@generality.accepted by rater.b.text\endcsname{6 of 30 (20\%, 95\% interval 8 to 39\%)}
+\expandafter\def\csname val@generality.agreement in screening.agreement\endcsname{0.97}
+\expandafter\def\csname val@generality.agreement in screening.agreement.percent\endcsname{97\%}
+\expandafter\def\csname val@generality.agreement in screening.kappa\endcsname{0.93}
+\expandafter\def\csname val@generality.agreement in screening.n\endcsname{168}
+\expandafter\def\csname val@generality.agreement on the claims.agreement\endcsname{0.825}
+\expandafter\def\csname val@generality.agreement on the claims.agreement.percent\endcsname{82\%}
+\expandafter\def\csname val@generality.agreement on the claims.kappa\endcsname{0.536}
+\expandafter\def\csname val@generality.agreement on the claims.n\endcsname{40}
+\expandafter\def\csname val@generality.agreement without decoys.agreement\endcsname{0.767}
+\expandafter\def\csname val@generality.agreement without decoys.agreement.percent\endcsname{77\%}
+\expandafter\def\csname val@generality.agreement without decoys.kappa\endcsname{0.493}
+\expandafter\def\csname val@generality.agreement without decoys.n\endcsname{30}
+\expandafter\def\csname val@generality.attempts.kick a\endcsname{5}
+\expandafter\def\csname val@generality.attempts.kick b\endcsname{3}
+\expandafter\def\csname val@generality.attempts.rows a\endcsname{13}
+\expandafter\def\csname val@generality.attempts.rows b\endcsname{9}
+\expandafter\def\csname val@generality.cards.checked\endcsname{40}
+\expandafter\def\csname val@generality.cards.could change a verdict\endcsname{4}
+\expandafter\def\csname val@generality.cards.faithful\endcsname{31}
+\expandafter\def\csname val@generality.cards.no movement gain\endcsname{6}
+\expandafter\def\csname val@generality.cards.not faithful\endcsname{9}
+\expandafter\def\csname val@generality.cards.of these real glitches\endcsname{3}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.high\endcsname{0.861}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.high.percent\endcsname{86\%}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.k\endcsname{8}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.low\endcsname{0.316}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.low.percent\endcsname{32\%}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.n\endcsname{13}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.percent\endcsname{62\%}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.share\endcsname{0.615}
+\expandafter\def\csname val@generality.cards.same view on no mechanism.text\endcsname{8 of 13 (62\%, 95\% interval 32 to 86\%)}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.high\endcsname{0.405}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.high.percent\endcsname{40\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.k\endcsname{2}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.low\endcsname{0.0166}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.low.percent\endcsname{2\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.n\endcsname{15}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.percent\endcsname{13\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.share\endcsname{0.133}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.no.text\endcsname{2 of 15 (13\%, 95\% interval 2 to 40\%)}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.high\endcsname{0.651}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.high.percent\endcsname{65\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.k\endcsname{4}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.low\endcsname{0.0992}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.low.percent\endcsname{10\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.n\endcsname{12}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.percent\endcsname{33\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.share\endcsname{0.333}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.partly.text\endcsname{4 of 12 (33\%, 95\% interval 10 to 65\%)}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.high\endcsname{0.708}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.high.percent\endcsname{71\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.k\endcsname{0}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.low\endcsname{0}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.low.percent\endcsname{0\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.n\endcsname{3}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.percent\endcsname{0\%}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.share\endcsname{0}
+\expandafter\def\csname val@generality.cards.source gives a mechanism.yes.text\endcsname{0 of 3 (0\%, 95\% interval 0 to 71\%)}
+\expandafter\def\csname val@generality.claimed by rater.a.high\endcsname{0.626}
+\expandafter\def\csname val@generality.claimed by rater.a.high.percent\endcsname{63\%}
+\expandafter\def\csname val@generality.claimed by rater.a.k\endcsname{13}
+\expandafter\def\csname val@generality.claimed by rater.a.low\endcsname{0.255}
+\expandafter\def\csname val@generality.claimed by rater.a.low.percent\endcsname{25\%}
+\expandafter\def\csname val@generality.claimed by rater.a.n\endcsname{30}
+\expandafter\def\csname val@generality.claimed by rater.a.percent\endcsname{43\%}
+\expandafter\def\csname val@generality.claimed by rater.a.share\endcsname{0.433}
+\expandafter\def\csname val@generality.claimed by rater.a.text\endcsname{13 of 30 (43\%, 95\% interval 25 to 63\%)}
+\expandafter\def\csname val@generality.claimed by rater.b.high\endcsname{0.386}
+\expandafter\def\csname val@generality.claimed by rater.b.high.percent\endcsname{39\%}
+\expandafter\def\csname val@generality.claimed by rater.b.k\endcsname{6}
+\expandafter\def\csname val@generality.claimed by rater.b.low\endcsname{0.0771}
+\expandafter\def\csname val@generality.claimed by rater.b.low.percent\endcsname{8\%}
+\expandafter\def\csname val@generality.claimed by rater.b.n\endcsname{30}
+\expandafter\def\csname val@generality.claimed by rater.b.percent\endcsname{20\%}
+\expandafter\def\csname val@generality.claimed by rater.b.share\endcsname{0.2}
+\expandafter\def\csname val@generality.claimed by rater.b.text\endcsname{6 of 30 (20\%, 95\% interval 8 to 39\%)}
+\expandafter\def\csname val@generality.decision\endcsname{not supported}
+\expandafter\def\csname val@generality.decoys that fit.high\endcsname{0.308}
+\expandafter\def\csname val@generality.decoys that fit.high.percent\endcsname{31\%}
+\expandafter\def\csname val@generality.decoys that fit.k\endcsname{0}
+\expandafter\def\csname val@generality.decoys that fit.low\endcsname{0}
+\expandafter\def\csname val@generality.decoys that fit.low.percent\endcsname{0\%}
+\expandafter\def\csname val@generality.decoys that fit.n\endcsname{10}
+\expandafter\def\csname val@generality.decoys that fit.percent\endcsname{0\%}
+\expandafter\def\csname val@generality.decoys that fit.share\endcsname{0}
+\expandafter\def\csname val@generality.decoys that fit.text\endcsname{0 of 10 (0\%, 95\% interval 0 to 31\%)}
+\expandafter\def\csname val@generality.fits.high\endcsname{0.386}
+\expandafter\def\csname val@generality.fits.high.percent\endcsname{39\%}
+\expandafter\def\csname val@generality.fits.k\endcsname{6}
+\expandafter\def\csname val@generality.fits.low\endcsname{0.0771}
+\expandafter\def\csname val@generality.fits.low.percent\endcsname{8\%}
+\expandafter\def\csname val@generality.fits.n\endcsname{30}
+\expandafter\def\csname val@generality.fits.percent\endcsname{20\%}
+\expandafter\def\csname val@generality.fits.share\endcsname{0.2}
+\expandafter\def\csname val@generality.fits.text\endcsname{6 of 30 (20\%, 95\% interval 8 to 39\%)}
+\expandafter\def\csname val@generality.only kicks.high\endcsname{0.265}
+\expandafter\def\csname val@generality.only kicks.high.percent\endcsname{27\%}
+\expandafter\def\csname val@generality.only kicks.k\endcsname{3}
+\expandafter\def\csname val@generality.only kicks.low\endcsname{0.0211}
+\expandafter\def\csname val@generality.only kicks.low.percent\endcsname{2\%}
+\expandafter\def\csname val@generality.only kicks.n\endcsname{30}
+\expandafter\def\csname val@generality.only kicks.percent\endcsname{10\%}
+\expandafter\def\csname val@generality.only kicks.share\endcsname{0.1}
+\expandafter\def\csname val@generality.only kicks.text\endcsname{3 of 30 (10\%, 95\% interval 2 to 27\%)}
+\expandafter\def\csname val@generality.screened\endcsname{168}
+\expandafter\def\csname val@generality.tasks.count\endcsname{40}
+\expandafter\def\csname val@generality.why not.disputed: restates the rule, no deeper cause\endcsname{2}
+\expandafter\def\csname val@generality.why not.no gain in movement\endcsname{4}
+\expandafter\def\csname val@generality.why not.the forms cannot say it\endcsname{2}
+\expandafter\def\csname val@generality.why not.the size of the gain would be typed in\endcsname{3}
+\expandafter\def\csname val@generality.why not.the source gives no mechanism\endcsname{13}
+\expandafter\def\csname val@labels.agreement\endcsname{0.664}
+\expandafter\def\csname val@labels.agreement.percent\endcsname{66\%}
+\expandafter\def\csname val@labels.by cause.height into speed.high\endcsname{0.982}
+\expandafter\def\csname val@labels.by cause.height into speed.high.percent\endcsname{98\%}
+\expandafter\def\csname val@labels.by cause.height into speed.k\endcsname{12}
+\expandafter\def\csname val@labels.by cause.height into speed.low\endcsname{0.572}
+\expandafter\def\csname val@labels.by cause.height into speed.low.percent\endcsname{57\%}
+\expandafter\def\csname val@labels.by cause.height into speed.n\endcsname{14}
+\expandafter\def\csname val@labels.by cause.height into speed.percent\endcsname{86\%}
+\expandafter\def\csname val@labels.by cause.height into speed.share\endcsname{0.857}
+\expandafter\def\csname val@labels.by cause.height into speed.text\endcsname{12 of 14 (86\%, 95\% interval 57 to 98\%)}
+\expandafter\def\csname val@labels.by cause.misdirected correction.high\endcsname{0.837}
+\expandafter\def\csname val@labels.by cause.misdirected correction.high.percent\endcsname{84\%}
+\expandafter\def\csname val@labels.by cause.misdirected correction.k\endcsname{12}
+\expandafter\def\csname val@labels.by cause.misdirected correction.low\endcsname{0.384}
+\expandafter\def\csname val@labels.by cause.misdirected correction.low.percent\endcsname{38\%}
+\expandafter\def\csname val@labels.by cause.misdirected correction.n\endcsname{19}
+\expandafter\def\csname val@labels.by cause.misdirected correction.percent\endcsname{63\%}
+\expandafter\def\csname val@labels.by cause.misdirected correction.share\endcsname{0.632}
+\expandafter\def\csname val@labels.by cause.misdirected correction.text\endcsname{12 of 19 (63\%, 95\% interval 38 to 84\%)}
+\expandafter\def\csname val@labels.by cause.missing limit.high\endcsname{0.5}
+\expandafter\def\csname val@labels.by cause.missing limit.high.percent\endcsname{50\%}
+\expandafter\def\csname val@labels.by cause.missing limit.k\endcsname{10}
+\expandafter\def\csname val@labels.by cause.missing limit.low\endcsname{0.161}
+\expandafter\def\csname val@labels.by cause.missing limit.low.percent\endcsname{16\%}
+\expandafter\def\csname val@labels.by cause.missing limit.n\endcsname{32}
+\expandafter\def\csname val@labels.by cause.missing limit.percent\endcsname{31\%}
+\expandafter\def\csname val@labels.by cause.missing limit.share\endcsname{0.312}
+\expandafter\def\csname val@labels.by cause.missing limit.text\endcsname{10 of 32 (31\%, 95\% interval 16 to 50\%)}
+\expandafter\def\csname val@labels.by cause.one-way limit.high\endcsname{0.889}
+\expandafter\def\csname val@labels.by cause.one-way limit.high.percent\endcsname{89\%}
+\expandafter\def\csname val@labels.by cause.one-way limit.k\endcsname{20}
+\expandafter\def\csname val@labels.by cause.one-way limit.low\endcsname{0.537}
+\expandafter\def\csname val@labels.by cause.one-way limit.low.percent\endcsname{54\%}
+\expandafter\def\csname val@labels.by cause.one-way limit.n\endcsname{27}
+\expandafter\def\csname val@labels.by cause.one-way limit.percent\endcsname{74\%}
+\expandafter\def\csname val@labels.by cause.one-way limit.share\endcsname{0.741}
+\expandafter\def\csname val@labels.by cause.one-way limit.text\endcsname{20 of 27 (74\%, 95\% interval 54 to 89\%)}
+\expandafter\def\csname val@labels.by cause.repeated bonus.high\endcsname{0.713}
+\expandafter\def\csname val@labels.by cause.repeated bonus.high.percent\endcsname{71\%}
+\expandafter\def\csname val@labels.by cause.repeated bonus.k\endcsname{30}
+\expandafter\def\csname val@labels.by cause.repeated bonus.low\endcsname{0.432}
+\expandafter\def\csname val@labels.by cause.repeated bonus.low.percent\endcsname{43\%}
+\expandafter\def\csname val@labels.by cause.repeated bonus.n\endcsname{52}
+\expandafter\def\csname val@labels.by cause.repeated bonus.percent\endcsname{58\%}
+\expandafter\def\csname val@labels.by cause.repeated bonus.share\endcsname{0.577}
+\expandafter\def\csname val@labels.by cause.repeated bonus.text\endcsname{30 of 52 (58\%, 95\% interval 43 to 71\%)}
+\expandafter\def\csname val@labels.by cause.skipped loss.high\endcsname{0.764}
+\expandafter\def\csname val@labels.by cause.skipped loss.high.percent\endcsname{76\%}
+\expandafter\def\csname val@labels.by cause.skipped loss.k\endcsname{33}
+\expandafter\def\csname val@labels.by cause.skipped loss.low\endcsname{0.49}
+\expandafter\def\csname val@labels.by cause.skipped loss.low.percent\endcsname{49\%}
+\expandafter\def\csname val@labels.by cause.skipped loss.n\endcsname{52}
+\expandafter\def\csname val@labels.by cause.skipped loss.percent\endcsname{63\%}
+\expandafter\def\csname val@labels.by cause.skipped loss.share\endcsname{0.635}
+\expandafter\def\csname val@labels.by cause.skipped loss.text\endcsname{33 of 52 (63\%, 95\% interval 49 to 76\%)}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.high\endcsname{0.836}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.high.percent\endcsname{84\%}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.k\endcsname{15}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.low\endcsname{0.427}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.low.percent\endcsname{43\%}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.n\endcsname{23}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.percent\endcsname{65\%}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.share\endcsname{0.652}
+\expandafter\def\csname val@labels.by cause.stale or coarse number.text\endcsname{15 of 23 (65\%, 95\% interval 43 to 84\%)}
+\expandafter\def\csname val@labels.by cause.uncapped push.high\endcsname{0.944}
+\expandafter\def\csname val@labels.by cause.uncapped push.high.percent\endcsname{94\%}
+\expandafter\def\csname val@labels.by cause.uncapped push.k\endcsname{56}
+\expandafter\def\csname val@labels.by cause.uncapped push.low\endcsname{0.768}
+\expandafter\def\csname val@labels.by cause.uncapped push.low.percent\endcsname{77\%}
+\expandafter\def\csname val@labels.by cause.uncapped push.n\endcsname{64}
+\expandafter\def\csname val@labels.by cause.uncapped push.percent\endcsname{88\%}
+\expandafter\def\csname val@labels.by cause.uncapped push.share\endcsname{0.875}
+\expandafter\def\csname val@labels.by cause.uncapped push.text\endcsname{56 of 64 (88\%, 95\% interval 77 to 94\%)}
+\expandafter\def\csname val@labels.doubtful\endcsname{123}
+\expandafter\def\csname val@labels.fast enough\endcsname{283}
+\expandafter\def\csname val@labels.fast enough, but at the limit\endcsname{3}
+\expandafter\def\csname val@labels.kappa\endcsname{0.597}
+\expandafter\def\csname val@labels.same label\endcsname{188}
+\expandafter\def\csname val@labels.tried\endcsname{543}
+\expandafter\def\csname val@names.ad-strafe-cpm.game\endcsname{Quake III: Challenge ProMode}
+\expandafter\def\csname val@names.ad-strafe-cpm.name\endcsname{A/D strafe and air stop (CPM)}
+\expandafter\def\csname val@names.air-dash-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.air-dash-tf2.name\endcsname{Scout double jump}
+\expandafter\def\csname val@names.air-jump-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.air-jump-momentum.name\endcsname{Air jump (Momentum parkour)}
+\expandafter\def\csname val@names.air-limit-sonic.game\endcsname{Sonic the Hedgehog 2}
+\expandafter\def\csname val@names.air-limit-sonic.name\endcsname{Let go in the air}
+\expandafter\def\csname val@names.air-strafe-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.air-strafe-half-life-2.name\endcsname{Air strafe (Half-Life 2)}
+\expandafter\def\csname val@names.air-strafe-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.air-strafe-half-life.name\endcsname{Air strafe (Half-Life)}
+\expandafter\def\csname val@names.air-strafe-quake.game\endcsname{Quake, QuakeWorld}
+\expandafter\def\csname val@names.air-strafe-quake.name\endcsname{Air strafe (Quake)}
+\expandafter\def\csname val@names.air-turn-karlson.game\endcsname{Karlson}
+\expandafter\def\csname val@names.air-turn-karlson.name\endcsname{Air turning (Karlson)}
+\expandafter\def\csname val@names.airblast-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.airblast-tf2.name\endcsname{Airblast push}
+\expandafter\def\csname val@names.airdash-dustforce.game\endcsname{Dustforce}
+\expandafter\def\csname val@names.airdash-dustforce.name\endcsname{Air dash from a fall}
+\expandafter\def\csname val@names.alien-grunt-punch-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.alien-grunt-punch-half-life.name\endcsname{Alien grunt punch}
+\expandafter\def\csname val@names.arm-pumping.game\endcsname{Super Metroid}
+\expandafter\def\csname val@names.arm-pumping.name\endcsname{Arm pumping}
+\expandafter\def\csname val@names.atomizer-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.atomizer-tf2.name\endcsname{Atomizer triple jump}
+\expandafter\def\csname val@names.back-hop-half-life-2.game\endcsname{Half-Life 2 (2007), Episodes}
+\expandafter\def\csname val@names.back-hop-half-life-2.name\endcsname{Accelerated back hop, all stances}
+\expandafter\def\csname val@names.backflip-soldat.game\endcsname{Soldat}
+\expandafter\def\csname val@names.backflip-soldat.name\endcsname{Side jump and backflip}
+\expandafter\def\csname val@names.backwards-circle-jump.game\endcsname{Half-Life 2 (2007)}
+\expandafter\def\csname val@names.backwards-circle-jump.name\endcsname{Backwards circle jump}
+\expandafter\def\csname val@names.backwards-long-jump-lift.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.backwards-long-jump-lift.name\endcsname{Backwards long jump, on a lift}
+\expandafter\def\csname val@names.backwards-long-jump-slope.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.backwards-long-jump-slope.name\endcsname{Backwards long jump, up a slope or stairs}
+\expandafter\def\csname val@names.backwards-long-jump.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.backwards-long-jump.name\endcsname{Backwards long jump, low ceiling}
+\expandafter\def\csname val@names.backwards-takeoff-smb1.game\endcsname{Super Mario Bros. (NES)}
+\expandafter\def\csname val@names.backwards-takeoff-smb1.name\endcsname{Backwards take-off}
+\expandafter\def\csname val@names.belt-speed-load-hl2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.belt-speed-load-hl2.name\endcsname{Belt speed through a load}
+\expandafter\def\csname val@names.bfg-boost-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.bfg-boost-quake-3.name\endcsname{BFG boost}
+\expandafter\def\csname val@names.bhop-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.bhop-half-life-2.name\endcsname{Bunny hop (Half-Life 2)}
+\expandafter\def\csname val@names.bhop-half-life.game\endcsname{Half-Life (before Steam)}
+\expandafter\def\csname val@names.bhop-half-life.name\endcsname{Bunny hop (Half-Life, before the cap)}
+\expandafter\def\csname val@names.bhop-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.bhop-quake-3.name\endcsname{Bunny hop (Quake III)}
+\expandafter\def\csname val@names.bhop-quake.game\endcsname{Quake}
+\expandafter\def\csname val@names.bhop-quake.name\endcsname{Bunny hop (Quake)}
+\expandafter\def\csname val@names.bhop-quakeworld.game\endcsname{QuakeWorld}
+\expandafter\def\csname val@names.bhop-quakeworld.name\endcsname{Bunny hop (QuakeWorld)}
+\expandafter\def\csname val@names.blast-air-strafe-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.blast-air-strafe-tf2.name\endcsname{Air strafing in a blast jump}
+\expandafter\def\csname val@names.bomb-hover.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.bomb-hover.name\endcsname{Bomb hover}
+\expandafter\def\csname val@names.boosted-uppercut.game\endcsname{Jak and Daxter}
+\expandafter\def\csname val@names.boosted-uppercut.name\endcsname{Slippery edges}
+\expandafter\def\csname val@names.bounce-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.bounce-tf2.name\endcsname{Bounce}
+\expandafter\def\csname val@names.broad-jump-sunshine.game\endcsname{Super Mario Sunshine}
+\expandafter\def\csname val@names.broad-jump-sunshine.name\endcsname{Turbo and broad jump}
+\expandafter\def\csname val@names.brute-launch-hl1.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.brute-launch-hl1.name\endcsname{Brute launch}
+\expandafter\def\csname val@names.bugrigs-reverse.game\endcsname{Xonotic (Bugrigs mode)}
+\expandafter\def\csname val@names.bugrigs-reverse.name\endcsname{Reverse without a limit}
+\expandafter\def\csname val@names.bullsquid-throw-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.bullsquid-throw-half-life.name\endcsname{Bullsquid throw}
+\expandafter\def\csname val@names.c-tap-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.c-tap-tf2.name\endcsname{C-tap}
+\expandafter\def\csname val@names.caber-jump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.caber-jump-tf2.name\endcsname{Caber jump}
+\expandafter\def\csname val@names.ceiling-boost-dustforce.game\endcsname{Dustforce}
+\expandafter\def\csname val@names.ceiling-boost-dustforce.name\endcsname{Ceiling boost}
+\expandafter\def\csname val@names.charge-air-strafe-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.charge-air-strafe-tf2.name\endcsname{Shield-charge air strafe (Tide Turner)}
+\expandafter\def\csname val@names.circle-jump-cpm.game\endcsname{Quake III: Challenge ProMode}
+\expandafter\def\csname val@names.circle-jump-cpm.name\endcsname{Circle jump (CPM)}
+\expandafter\def\csname val@names.circle-jump-flying-crysis.game\endcsname{Crysis (1.0 and 1.1)}
+\expandafter\def\csname val@names.circle-jump-flying-crysis.name\endcsname{Circle-jump flying}
+\expandafter\def\csname val@names.circle-jump-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.circle-jump-half-life-2.name\endcsname{Circle jump (Half-Life 2)}
+\expandafter\def\csname val@names.circle-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.circle-jump-half-life.name\endcsname{Circle jump (Half-Life)}
+\expandafter\def\csname val@names.circle-jump-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.circle-jump-quake-3.name\endcsname{Circle jump (Quake III)}
+\expandafter\def\csname val@names.circle-jump-quake.game\endcsname{Quake, QuakeWorld}
+\expandafter\def\csname val@names.circle-jump-quake.name\endcsname{Circle jump (Quake)}
+\expandafter\def\csname val@names.climb-jump-refund-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.climb-jump-refund-celeste.name\endcsname{Climb jump refund}
+\expandafter\def\csname val@names.climb-out-of-water-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.climb-out-of-water-quake-3.name\endcsname{Climb out of water (Quake III)}
+\expandafter\def\csname val@names.climb-out-of-water.game\endcsname{Half-Life 2, Counter-Strike: Source}
+\expandafter\def\csname val@names.climb-out-of-water.name\endcsname{Climb out of water}
+\expandafter\def\csname val@names.coil-landing.game\endcsname{New}
+\expandafter\def\csname val@names.coil-landing.name\endcsname{Coil landing}
+\expandafter\def\csname val@names.coil-mirrors-edge.game\endcsname{Mirror's Edge}
+\expandafter\def\csname val@names.coil-mirrors-edge.name\endcsname{Coil jump (Mirror's Edge)}
+\expandafter\def\csname val@names.conc-held-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.conc-held-fortress-forever.name\endcsname{Held conc}
+\expandafter\def\csname val@names.conc-held-ground-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.conc-held-ground-fortress-forever.name\endcsname{Held conc, standing}
+\expandafter\def\csname val@names.conc-jump-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.conc-jump-fortress-forever.name\endcsname{Conc jump}
+\expandafter\def\csname val@names.conc-late-throw-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.conc-late-throw-fortress-forever.name\endcsname{Late conc throw}
+\expandafter\def\csname val@names.conc-throw-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.conc-throw-fortress-forever.name\endcsname{Conc throw}
+\expandafter\def\csname val@names.conc-throw-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.conc-throw-momentum.name\endcsname{Conc throw}
+\expandafter\def\csname val@names.contact-grenade-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.contact-grenade-half-life.name\endcsname{Contact grenade jump}
+\expandafter\def\csname val@names.corner-boost-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.corner-boost-celeste.name\endcsname{Corner boost}
+\expandafter\def\csname val@names.crab-hop.game\endcsname{New}
+\expandafter\def\csname val@names.crab-hop.name\endcsname{Crab hop}
+\expandafter\def\csname val@names.crossbow-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.crossbow-jump-half-life.name\endcsname{Exploding bolt jump}
+\expandafter\def\csname val@names.crouch-jump-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.crouch-jump-half-life-2.name\endcsname{Crouch jump (Half-Life 2)}
+\expandafter\def\csname val@names.crouch-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.crouch-jump-half-life.name\endcsname{Crouch jump (Half-Life)}
+\expandafter\def\csname val@names.dash.game\endcsname{Celeste}
+\expandafter\def\csname val@names.dash.name\endcsname{Dash}
+\expandafter\def\csname val@names.demodash-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.demodash-celeste.name\endcsname{Crouched dash}
+\expandafter\def\csname val@names.detonator-jump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.detonator-jump-tf2.name\endcsname{Detonator jump}
+\expandafter\def\csname val@names.diagonal-limit-doom.game\endcsname{Doom}
+\expandafter\def\csname val@names.diagonal-limit-doom.name\endcsname{Faster on the diagonal}
+\expandafter\def\csname val@names.ditman-resident-evil-4.game\endcsname{Resident Evil 4}
+\expandafter\def\csname val@names.ditman-resident-evil-4.name\endcsname{Ditman}
+\expandafter\def\csname val@names.dive-mario-64.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.dive-mario-64.name\endcsname{Dive and rollout}
+\expandafter\def\csname val@names.dive-slide-boost-sunshine.game\endcsname{Super Mario Sunshine}
+\expandafter\def\csname val@names.dive-slide-boost-sunshine.name\endcsname{Dive and belly-slide jump}
+\expandafter\def\csname val@names.dkr-downhill.game\endcsname{Diddy Kong Racing}
+\expandafter\def\csname val@names.dkr-downhill.name\endcsname{Eightfold downhill}
+\expandafter\def\csname val@names.dodge-ut99.game\endcsname{Unreal Tournament (1999)}
+\expandafter\def\csname val@names.dodge-ut99.name\endcsname{Dodge that keeps side speed}
+\expandafter\def\csname val@names.double-conc-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.double-conc-fortress-forever.name\endcsname{Double conc}
+\expandafter\def\csname val@names.double-duck-climb.game\endcsname{Climb (Counter-Strike 1.6)}
+\expandafter\def\csname val@names.double-duck-climb.name\endcsname{Double duck (Climb 1.6)}
+\expandafter\def\csname val@names.double-jump-cpm.game\endcsname{Quake III: Challenge ProMode, Defrag Vintage}
+\expandafter\def\csname val@names.double-jump-cpm.name\endcsname{Double jump (CPM)}
+\expandafter\def\csname val@names.double-jump-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.double-jump-fortress-forever.name\endcsname{Double jump (Fortress Forever)}
+\expandafter\def\csname val@names.double-volt.game\endcsname{Elasto Mania}
+\expandafter\def\csname val@names.double-volt.name\endcsname{Double volt (alovolt)}
+\expandafter\def\csname val@names.down-trimp-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.down-trimp-fortress-forever.name\endcsname{Down trimp}
+\expandafter\def\csname val@names.ducktap-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.ducktap-half-life.name\endcsname{Ducktap}
+\expandafter\def\csname val@names.edge-shot-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.edge-shot-tf2.name\endcsname{Edge shot (edgebug)}
+\expandafter\def\csname val@names.edgebug-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.edgebug-half-life-2.name\endcsname{Edgebug (Half-Life 2)}
+\expandafter\def\csname val@names.edgebug-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.edgebug-half-life.name\endcsname{Edgebug (Half-Life)}
+\expandafter\def\csname val@names.elytra-minecraft.game\endcsname{Minecraft (Java)}
+\expandafter\def\csname val@names.elytra-minecraft.name\endcsname{Elytra glide}
+\expandafter\def\csname val@names.embedded-jump-openmw.game\endcsname{OpenMW (Morrowind)}
+\expandafter\def\csname val@names.embedded-jump-openmw.name\endcsname{Jumping while inside a wall}
+\expandafter\def\csname val@names.ess-slide.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.ess-slide.name\endcsname{Turning on the spot keeps speed}
+\expandafter\def\csname val@names.flyby-sling.game\endcsname{New}
+\expandafter\def\csname val@names.flyby-sling.name\endcsname{Flyby sling}
+\expandafter\def\csname val@names.force-a-nature-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.force-a-nature-tf2.name\endcsname{Force-A-Nature recoil jump}
+\expandafter\def\csname val@names.forward-hop-half-life-2.game\endcsname{Half-Life 2 (2007), Episodes}
+\expandafter\def\csname val@names.forward-hop-half-life-2.name\endcsname{Accelerated forward hop}
+\expandafter\def\csname val@names.frag-held-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.frag-held-fortress-forever.name\endcsname{Held frag jump}
+\expandafter\def\csname val@names.frame-rate-jump-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.frame-rate-jump-quake-3.name\endcsname{Jump at 333 frames}
+\expandafter\def\csname val@names.full-buffer.game\endcsname{New}
+\expandafter\def\csname val@names.full-buffer.name\endcsname{Full buffer}
+\expandafter\def\csname val@names.gauss-boost-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.gauss-boost-half-life.name\endcsname{Gauss boost}
+\expandafter\def\csname val@names.gauss-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.gauss-jump-half-life.name\endcsname{Gauss jump (multiplayer)}
+\expandafter\def\csname val@names.glider-pumping-botw.game\endcsname{The Legend of Zelda: Breath of the Wild}
+\expandafter\def\csname val@names.glider-pumping-botw.name\endcsname{Glider pumping}
+\expandafter\def\csname val@names.grapple-quake-2-ctf.game\endcsname{Quake II CTF}
+\expandafter\def\csname val@names.grapple-quake-2-ctf.name\endcsname{Grapple}
+\expandafter\def\csname val@names.grappling-hook-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.grappling-hook-tf2.name\endcsname{Grappling hook}
+\expandafter\def\csname val@names.gravity-drive-space-engineers.game\endcsname{Space Engineers}
+\expandafter\def\csname val@names.gravity-drive-space-engineers.name\endcsname{Gravity drive}
+\expandafter\def\csname val@names.grenade-held-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.grenade-held-half-life.name\endcsname{Held grenade boost}
+\expandafter\def\csname val@names.grenade-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.grenade-jump-half-life.name\endcsname{Grenade jump}
+\expandafter\def\csname val@names.grenade-jump-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.grenade-jump-quake-3.name\endcsname{Grenade jump (Quake III)}
+\expandafter\def\csname val@names.grenade-jump-quake.game\endcsname{Quake, Deathmatch Classic}
+\expandafter\def\csname val@names.grenade-jump-quake.name\endcsname{Grenade jump (Quake)}
+\expandafter\def\csname val@names.grenade-run-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.grenade-run-half-life.name\endcsname{Running grenade boost}
+\expandafter\def\csname val@names.groundboost-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.groundboost-quake-3.name\endcsname{Groundboost}
+\expandafter\def\csname val@names.gx-coasting.game\endcsname{F-Zero GX}
+\expandafter\def\csname val@names.gx-coasting.name\endcsname{Momentum throttle (coasting)}
+\expandafter\def\csname val@names.gx-reset.game\endcsname{F-Zero GX}
+\expandafter\def\csname val@names.gx-reset.name\endcsname{Too fast to count}
+\expandafter\def\csname val@names.gx-snaking.game\endcsname{F-Zero GX}
+\expandafter\def\csname val@names.gx-snaking.name\endcsname{Snaking}
+\expandafter\def\csname val@names.hammer-fly-teeworlds.game\endcsname{Teeworlds, DDNet}
+\expandafter\def\csname val@names.hammer-fly-teeworlds.name\endcsname{Hammer flying}
+\expandafter\def\csname val@names.hard-landing-slide-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.hard-landing-slide-quake-3.name\endcsname{Hard-landing slide}
+\expandafter\def\csname val@names.hess.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.hess.name\endcsname{Hyper extended superslide (HESS)}
+\expandafter\def\csname val@names.hop-push-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.hop-push-celeste.name\endcsname{Low ceiling hops}
+\expandafter\def\csname val@names.hover-climb.game\endcsname{Jak II}
+\expandafter\def\csname val@names.hover-climb.name\endcsname{Hoverboard climb}
+\expandafter\def\csname val@names.hoverslide-sunshine.game\endcsname{Super Mario Sunshine}
+\expandafter\def\csname val@names.hoverslide-sunshine.name\endcsname{Hoverslide}
+\expandafter\def\csname val@names.hyper-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.hyper-celeste.name\endcsname{Hyper dash and wavedash}
+\expandafter\def\csname val@names.hyper-speed-walking.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.hyper-speed-walking.name\endcsname{Hyper speed walking}
+\expandafter\def\csname val@names.icarian-flight-morrowind.game\endcsname{Morrowind}
+\expandafter\def\csname val@names.icarian-flight-morrowind.name\endcsname{Icarian Flight}
+\expandafter\def\csname val@names.iron-boots-backhop.game\endcsname{The Legend of Zelda: Twilight Princess}
+\expandafter\def\csname val@names.iron-boots-backhop.name\endcsname{Iron Boots backhop}
+\expandafter\def\csname val@names.jet-side-push-natural-selection.game\endcsname{Natural Selection}
+\expandafter\def\csname val@names.jet-side-push-natural-selection.name\endcsname{Jetpack side push without a clock}
+\expandafter\def\csname val@names.jump-boost-half-life-2-2004.game\endcsname{Half-Life 2 (2004)}
+\expandafter\def\csname val@names.jump-boost-half-life-2-2004.name\endcsname{Forward jump bonus (Half-Life 2, 2004)}
+\expandafter\def\csname val@names.jump-quakeworld.game\endcsname{QuakeWorld}
+\expandafter\def\csname val@names.jump-quakeworld.name\endcsname{Jump that adds up (QuakeWorld)}
+\expandafter\def\csname val@names.jumpbug-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.jumpbug-half-life.name\endcsname{Jumpbug (Half-Life)}
+\expandafter\def\csname val@names.jurf-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.jurf-tf2.name\endcsname{Jurf}
+\expandafter\def\csname val@names.ladder-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.ladder-half-life.name\endcsname{Ladder and ladder boost}
+\expandafter\def\csname val@names.landing-lock-quake-2.game\endcsname{Quake II}
+\expandafter\def\csname val@names.landing-lock-quake-2.name\endcsname{Shorter landing with more frames}
+\expandafter\def\csname val@names.left-right-zelda-2.game\endcsname{Zelda II: The Adventure of Link}
+\expandafter\def\csname val@names.left-right-zelda-2.name\endcsname{Left and right together}
+\expandafter\def\csname val@names.liberty-launcher-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.liberty-launcher-tf2.name\endcsname{Liberty Launcher jump}
+\expandafter\def\csname val@names.lift-boost-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.lift-boost-celeste.name\endcsname{Lift boost}
+\expandafter\def\csname val@names.limp-glide-peak.game\endcsname{PEAK}
+\expandafter\def\csname val@names.limp-glide-peak.name\endcsname{Limp glide}
+\expandafter\def\csname val@names.line-rider-fling.game\endcsname{Line Rider}
+\expandafter\def\csname val@names.line-rider-fling.name\endcsname{Stacked lines (fling)}
+\expandafter\def\csname val@names.list-warp-second-life.game\endcsname{Second Life}
+\expandafter\def\csname val@names.list-warp-second-life.name\endcsname{Warp by list}
+\expandafter\def\csname val@names.load-elevator-hl2-2004.game\endcsname{Half-Life 2 (2004 to 2006 engine)}
+\expandafter\def\csname val@names.load-elevator-hl2-2004.name\endcsname{Crouched-load elevator, upward}
+\expandafter\def\csname val@names.load-elevator-hl2-2013.game\endcsname{Half-Life 2 (2013 engine)}
+\expandafter\def\csname val@names.load-elevator-hl2-2013.name\endcsname{Crouched-load elevator}
+\expandafter\def\csname val@names.long-jump-attack.game\endcsname{The Legend of Zelda: Twilight Princess}
+\expandafter\def\csname val@names.long-jump-attack.name\endcsname{Long jump attack}
+\expandafter\def\csname val@names.long-jump-module.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.long-jump-module.name\endcsname{Long jump module}
+\expandafter\def\csname val@names.lying-flight-soldat.game\endcsname{Soldat}
+\expandafter\def\csname val@names.lying-flight-soldat.name\endcsname{Flying flat}
+\expandafter\def\csname val@names.mantreads-air-strafe-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.mantreads-air-strafe-tf2.name\endcsname{Air strafing with the Mantreads}
+\expandafter\def\csname val@names.mega-jump-gta3.game\endcsname{Grand Theft Auto III}
+\expandafter\def\csname val@names.mega-jump-gta3.name\endcsname{Mega jump}
+\expandafter\def\csname val@names.megaflip.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.megaflip.name\endcsname{Megaflip}
+\expandafter\def\csname val@names.mk64-mini-turbo.game\endcsname{Mario Kart 64}
+\expandafter\def\csname val@names.mk64-mini-turbo.name\endcsname{Mini-turbo that adds force}
+\expandafter\def\csname val@names.mk64-triple-tap.game\endcsname{Mario Kart 64}
+\expandafter\def\csname val@names.mk64-triple-tap.name\endcsname{Triple tap}
+\expandafter\def\csname val@names.mkds-boost.game\endcsname{Mario Kart DS}
+\expandafter\def\csname val@names.mkds-boost.name\endcsname{Boost that fades by 4.9 \% per frame}
+\expandafter\def\csname val@names.mkds-grass-proof.game\endcsname{Mario Kart DS}
+\expandafter\def\csname val@names.mkds-grass-proof.name\endcsname{Grass-proof boost}
+\expandafter\def\csname val@names.mkds-snaking.game\endcsname{Mario Kart DS}
+\expandafter\def\csname val@names.mkds-snaking.name\endcsname{Snaking}
+\expandafter\def\csname val@names.mkwii-mini-turbo.game\endcsname{Mario Kart Wii}
+\expandafter\def\csname val@names.mkwii-mini-turbo.name\endcsname{Mini-turbo}
+\expandafter\def\csname val@names.mkwii-mushroom.game\endcsname{Mario Kart Wii}
+\expandafter\def\csname val@names.mkwii-mushroom.name\endcsname{Mushroom and boost pad}
+\expandafter\def\csname val@names.mockball.game\endcsname{Super Metroid}
+\expandafter\def\csname val@names.mockball.name\endcsname{Mockball}
+\expandafter\def\csname val@names.momentum-sticky-tf2.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.momentum-sticky-tf2.name\endcsname{Momentum Mod sticky}
+\expandafter\def\csname val@names.moonfall.game\endcsname{Super Metroid}
+\expandafter\def\csname val@names.moonfall.name\endcsname{Moonfall}
+\expandafter\def\csname val@names.multi-bhop-climb.game\endcsname{Climb (KZTimer)}
+\expandafter\def\csname val@names.multi-bhop-climb.name\endcsname{Bhop and multi bhop (Climb)}
+\expandafter\def\csname val@names.multi-sticky-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.multi-sticky-tf2.name\endcsname{Double and triple sticky jump}
+\expandafter\def\csname val@names.neutral-jump-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.neutral-jump-celeste.name\endcsname{Neutral jump}
+\expandafter\def\csname val@names.noclip-hl2.game\endcsname{Half-Life 2 and others}
+\expandafter\def\csname val@names.noclip-hl2.name\endcsname{Noclip}
+\expandafter\def\csname val@names.nose-drag.game\endcsname{New}
+\expandafter\def\csname val@names.nose-drag.name\endcsname{Nose-drag spiral}
+\expandafter\def\csname val@names.object-boost-half-life.game\endcsname{Half-Life (before 2024)}
+\expandafter\def\csname val@names.object-boost-half-life.name\endcsname{Object boost}
+\expandafter\def\csname val@names.overbounce-quake-3.game\endcsname{Quake III Arena, CPM}
+\expandafter\def\csname val@names.overbounce-quake-3.name\endcsname{Overbounce, sideways}
+\expandafter\def\csname val@names.overbounce-up-quake-3.game\endcsname{Quake III Arena, CPM}
+\expandafter\def\csname val@names.overbounce-up-quake-3.name\endcsname{Overbounce, straight up}
+\expandafter\def\csname val@names.parachute-diagonal-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.parachute-diagonal-tf2.name\endcsname{Diagonal parachute flight}
+\expandafter\def\csname val@names.pedro-spot.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.pedro-spot.name\endcsname{Pedro spot}
+\expandafter\def\csname val@names.perfect-hop-simplekz.game\endcsname{Climb (SimpleKZ)}
+\expandafter\def\csname val@names.perfect-hop-simplekz.name\endcsname{Perfect hop (SimpleKZ)}
+\expandafter\def\csname val@names.plasma-climb-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.plasma-climb-quake-3.name\endcsname{Plasma climb}
+\expandafter\def\csname val@names.platform-jump-galaxy.game\endcsname{Super Mario Galaxy}
+\expandafter\def\csname val@names.platform-jump-galaxy.name\endcsname{Jump off a moving platform}
+\expandafter\def\csname val@names.pogo-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.pogo-tf2.name\endcsname{Rocket pogo}
+\expandafter\def\csname val@names.potion-loop-morrowind.game\endcsname{Morrowind}
+\expandafter\def\csname val@names.potion-loop-morrowind.name\endcsname{Potion loop}
+\expandafter\def\csname val@names.prestrafe-climb.game\endcsname{Climb (Counter-Strike 1.6), Half-Life}
+\expandafter\def\csname val@names.prestrafe-climb.name\endcsname{Prestrafe (1.6)}
+\expandafter\def\csname val@names.prestrafe-kztimer.game\endcsname{Climb (KZTimer)}
+\expandafter\def\csname val@names.prestrafe-kztimer.name\endcsname{Prestrafe and prekeep (KZTimer)}
+\expandafter\def\csname val@names.prestrafe-simplekz.game\endcsname{Climb (SimpleKZ)}
+\expandafter\def\csname val@names.prestrafe-simplekz.name\endcsname{Prestrafe (SimpleKZ)}
+\expandafter\def\csname val@names.puddle-jump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.puddle-jump-tf2.name\endcsname{Puddle jump}
+\expandafter\def\csname val@names.push-zone-toggle-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.push-zone-toggle-half-life-2.name\endcsname{Push zone toggling}
+\expandafter\def\csname val@names.push-zone-toggle-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.push-zone-toggle-half-life.name\endcsname{Push zone toggling}
+\expandafter\def\csname val@names.quarter-step-tunnel.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.quarter-step-tunnel.name\endcsname{Through walls at speed}
+\expandafter\def\csname val@names.quickgauss-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.quickgauss-half-life.name\endcsname{Quickgauss}
+\expandafter\def\csname val@names.quickiebomb-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.quickiebomb-tf2.name\endcsname{Quickiebomb jump}
+\expandafter\def\csname val@names.rail-grind.game\endcsname{General}
+\expandafter\def\csname val@names.rail-grind.name\endcsname{Rail grind}
+\expandafter\def\csname val@names.rampslide-half-life-2.game\endcsname{Half-Life 2, Counter-Strike: Source}
+\expandafter\def\csname val@names.rampslide-half-life-2.name\endcsname{Rampslide (Half-Life 2, Counter-Strike: Source)}
+\expandafter\def\csname val@names.rampslide-half-life.game\endcsname{Half-Life, QuakeWorld, Quake II}
+\expandafter\def\csname val@names.rampslide-half-life.name\endcsname{Rampslide (Half-Life, QuakeWorld, Quake II)}
+\expandafter\def\csname val@names.rct-perpetual.game\endcsname{RollerCoaster Tycoon 2 / OpenRCT2}
+\expandafter\def\csname val@names.rct-perpetual.name\endcsname{Perpetual coaster}
+\expandafter\def\csname val@names.red-lines-line-rider.game\endcsname{Line Rider}
+\expandafter\def\csname val@names.red-lines-line-rider.name\endcsname{Stacked red lines}
+\expandafter\def\csname val@names.reflected-rocket-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.reflected-rocket-tf2.name\endcsname{Reflected rocket jump}
+\expandafter\def\csname val@names.rl-boost.game\endcsname{Rocket League}
+\expandafter\def\csname val@names.rl-boost.name\endcsname{Boost store}
+\expandafter\def\csname val@names.rl-flip-reset.game\endcsname{Rocket League}
+\expandafter\def\csname val@names.rl-flip-reset.name\endcsname{Flip reset}
+\expandafter\def\csname val@names.rl-flip.game\endcsname{Rocket League}
+\expandafter\def\csname val@names.rl-flip.name\endcsname{Flip (dodge)}
+\expandafter\def\csname val@names.rl-speedflip.game\endcsname{Rocket League}
+\expandafter\def\csname val@names.rl-speedflip.name\endcsname{Diagonal flip (speed flip)}
+\expandafter\def\csname val@names.rl-wavedash.game\endcsname{Rocket League}
+\expandafter\def\csname val@names.rl-wavedash.name\endcsname{Wavedash}
+\expandafter\def\csname val@names.rocket-jump-cpm.game\endcsname{Quake III: Challenge ProMode}
+\expandafter\def\csname val@names.rocket-jump-cpm.name\endcsname{Rocket jump (CPM)}
+\expandafter\def\csname val@names.rocket-jump-crouched-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.rocket-jump-crouched-tf2.name\endcsname{Crouched rocket jump}
+\expandafter\def\csname val@names.rocket-jump-deathmatch-classic.game\endcsname{Deathmatch Classic}
+\expandafter\def\csname val@names.rocket-jump-deathmatch-classic.name\endcsname{Rocket jump (Deathmatch Classic)}
+\expandafter\def\csname val@names.rocket-jump-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.rocket-jump-fortress-forever.name\endcsname{Rocket jump (Fortress Forever)}
+\expandafter\def\csname val@names.rocket-jump-quake-3.game\endcsname{Quake III Arena, Defrag}
+\expandafter\def\csname val@names.rocket-jump-quake-3.name\endcsname{Rocket jump (Quake III)}
+\expandafter\def\csname val@names.rocket-jump-quake.game\endcsname{Quake}
+\expandafter\def\csname val@names.rocket-jump-quake.name\endcsname{Rocket jump (Quake)}
+\expandafter\def\csname val@names.rocket-jump-quakeworld-tf.game\endcsname{QuakeWorld Team Fortress}
+\expandafter\def\csname val@names.rocket-jump-quakeworld-tf.name\endcsname{Rocket jump (QuakeWorld Team Fortress)}
+\expandafter\def\csname val@names.rocket-jump-standing-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.rocket-jump-standing-tf2.name\endcsname{Rocket jump without crouching}
+\expandafter\def\csname val@names.rocket-jump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.rocket-jump-tf2.name\endcsname{Rocket jump}
+\expandafter\def\csname val@names.roll-sonic-2.game\endcsname{Sonic the Hedgehog 2}
+\expandafter\def\csname val@names.roll-sonic-2.name\endcsname{Rolling downhill}
+\expandafter\def\csname val@names.rpg-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.rpg-jump-half-life.name\endcsname{Rocket launcher jump}
+\expandafter\def\csname val@names.satchel-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.satchel-jump-half-life.name\endcsname{Satchel jump}
+\expandafter\def\csname val@names.satchel-stack-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.satchel-stack-half-life.name\endcsname{Satchel stack}
+\expandafter\def\csname val@names.saved-time-burst-source.game\endcsname{Source engine multiplayer servers (Half-Life 2: Deathmatch)}
+\expandafter\def\csname val@names.saved-time-burst-source.name\endcsname{Saved-up time burst}
+\expandafter\def\csname val@names.scorch-shot-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.scorch-shot-tf2.name\endcsname{Scorch Shot jump}
+\expandafter\def\csname val@names.scottish-resistance-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.scottish-resistance-tf2.name\endcsname{Scottish Resistance jump}
+\expandafter\def\csname val@names.scramble-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.scramble-momentum.name\endcsname{Scramble}
+\expandafter\def\csname val@names.sharking-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sharking-tf2.name\endcsname{Sharking}
+\expandafter\def\csname val@names.shell-ride-mario-64.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.shell-ride-mario-64.name\endcsname{Backwards on a shell}
+\expandafter\def\csname val@names.shield-trimp-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.shield-trimp-tf2.name\endcsname{Shield-charge trimp}
+\expandafter\def\csname val@names.short-charge.game\endcsname{Super Metroid}
+\expandafter\def\csname val@names.short-charge.name\endcsname{Short charge}
+\expandafter\def\csname val@names.side-hop-half-life-2.game\endcsname{Half-Life 2 (2007), Episodes}
+\expandafter\def\csname val@names.side-hop-half-life-2.name\endcsname{Accelerated side hop}
+\expandafter\def\csname val@names.side-hop-ocarina.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.side-hop-ocarina.name\endcsname{Side hop chain}
+\expandafter\def\csname val@names.sidestep-boost-mirrors-edge.game\endcsname{Mirror's Edge}
+\expandafter\def\csname val@names.sidestep-boost-mirrors-edge.name\endcsname{Sidestep boost (Mirror's Edge)}
+\expandafter\def\csname val@names.skimming-quake-3.game\endcsname{Quake III Arena, Quake II}
+\expandafter\def\csname val@names.skimming-quake-3.name\endcsname{Skimming}
+\expandafter\def\csname val@names.slam-storage-ultrakill.game\endcsname{ULTRAKILL}
+\expandafter\def\csname val@names.slam-storage-ultrakill.name\endcsname{Slam storage}
+\expandafter\def\csname val@names.slick-quake-3.game\endcsname{Quake III Arena, Momentum Mod}
+\expandafter\def\csname val@names.slick-quake-3.name\endcsname{Slick floor}
+\expandafter\def\csname val@names.slide-flip-mario-64.game\endcsname{Super Mario 64}
+\expandafter\def\csname val@names.slide-flip-mario-64.name\endcsname{Braking that throws you backwards}
+\expandafter\def\csname val@names.slide-hop-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.slide-hop-momentum.name\endcsname{Slide hop (Momentum parkour)}
+\expandafter\def\csname val@names.slide-karlson.game\endcsname{Karlson}
+\expandafter\def\csname val@names.slide-karlson.name\endcsname{Slide push (Karlson)}
+\expandafter\def\csname val@names.slope-jump-sonic.game\endcsname{Sonic the Hedgehog 2}
+\expandafter\def\csname val@names.slope-jump-sonic.name\endcsname{Jump away from the slope}
+\expandafter\def\csname val@names.slope-landing-fix-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.slope-landing-fix-momentum.name\endcsname{Slope landing fix}
+\expandafter\def\csname val@names.slope-landing-half-life-2.game\endcsname{Half-Life 2, Counter-Strike: Source}
+\expandafter\def\csname val@names.slope-landing-half-life-2.name\endcsname{Slope landing}
+\expandafter\def\csname val@names.slowfall-tap-morrowind.game\endcsname{Morrowind (OpenMW)}
+\expandafter\def\csname val@names.slowfall-tap-morrowind.name\endcsname{Slowfall at the last moment}
+\expandafter\def\csname val@names.soda-popper-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.soda-popper-tf2.name\endcsname{Soda Popper hype jumps}
+\expandafter\def\csname val@names.speed-booster-super-metroid.game\endcsname{Super Metroid}
+\expandafter\def\csname val@names.speed-booster-super-metroid.name\endcsname{Speed Booster}
+\expandafter\def\csname val@names.speed-zoomer.game\endcsname{Jak 3}
+\expandafter\def\csname val@names.speed-zoomer.name\endcsname{Speed Zoomer}
+\expandafter\def\csname val@names.speedshot-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.speedshot-tf2.name\endcsname{Speedshot}
+\expandafter\def\csname val@names.stacked-buffs-morrowind.game\endcsname{Morrowind}
+\expandafter\def\csname val@names.stacked-buffs-morrowind.name\endcsname{Potions without end}
+\expandafter\def\csname val@names.sticky-air-pogo-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-air-pogo-tf2.name\endcsname{Sticky air pogo}
+\expandafter\def\csname val@names.sticky-charge-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-charge-tf2.name\endcsname{Charged sticky shot}
+\expandafter\def\csname val@names.sticky-jump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-jump-tf2.name\endcsname{Sticky jump}
+\expandafter\def\csname val@names.sticky-jumper-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-jumper-tf2.name\endcsname{Sticky Jumper}
+\expandafter\def\csname val@names.sticky-limit-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-limit-tf2.name\endcsname{Sticky limit: the ninth sets off the first}
+\expandafter\def\csname val@names.sticky-prejump-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-prejump-tf2.name\endcsname{Shallow sticky jump (pre-jump)}
+\expandafter\def\csname val@names.sticky-wall-climb-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sticky-wall-climb-tf2.name\endcsname{Sticky wall climb}
+\expandafter\def\csname val@names.strafe-dash-deadlock.game\endcsname{Deadlock}
+\expandafter\def\csname val@names.strafe-dash-deadlock.name\endcsname{Strafe dash}
+\expandafter\def\csname val@names.strafe-jump-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.strafe-jump-quake-3.name\endcsname{Strafe jump (Quake III)}
+\expandafter\def\csname val@names.straferun-50-doom.game\endcsname{Doom}
+\expandafter\def\csname val@names.straferun-50-doom.name\endcsname{Faster straferun (SR50)}
+\expandafter\def\csname val@names.straferun-doom.game\endcsname{Doom}
+\expandafter\def\csname val@names.straferun-doom.name\endcsname{Straferun}
+\expandafter\def\csname val@names.stuck-launch-hl2-2013.game\endcsname{Half-Life 2 (2013 engine)}
+\expandafter\def\csname val@names.stuck-launch-hl2-2013.name\endcsname{Stuck launch with saved-up blasts}
+\expandafter\def\csname val@names.super-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.super-celeste.name\endcsname{Super dash}
+\expandafter\def\csname val@names.superslide.game\endcsname{The Legend of Zelda: Ocarina of Time}
+\expandafter\def\csname val@names.superslide.name\endcsname{Superslide}
+\expandafter\def\csname val@names.superswim.game\endcsname{The Legend of Zelda: The Wind Waker}
+\expandafter\def\csname val@names.superswim.name\endcsname{Superswim}
+\expandafter\def\csname val@names.surf-half-life-2.game\endcsname{Half-Life 2}
+\expandafter\def\csname val@names.surf-half-life-2.name\endcsname{Surf (Half-Life 2)}
+\expandafter\def\csname val@names.surf-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.surf-half-life.name\endcsname{Surf (Half-Life)}
+\expandafter\def\csname val@names.sync-double-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sync-double-tf2.name\endcsname{Synced double rocket}
+\expandafter\def\csname val@names.sync-triple-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.sync-triple-tf2.name\endcsname{Synced triple rocket}
+\expandafter\def\csname val@names.tailwind-turn.game\endcsname{New}
+\expandafter\def\csname val@names.tailwind-turn.name\endcsname{Tailwind turn}
+\expandafter\def\csname val@names.telehop.game\endcsname{Counter-Strike: Source, Momentum}
+\expandafter\def\csname val@names.telehop.name\endcsname{Telehop}
+\expandafter\def\csname val@names.thermal-thruster-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.thermal-thruster-tf2.name\endcsname{Thermal Thruster}
+\expandafter\def\csname val@names.throw-recoil-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.throw-recoil-celeste.name\endcsname{Backward throw}
+\expandafter\def\csname val@names.tm-air-gas.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-air-gas.name\endcsname{Gas in the air}
+\expandafter\def\csname val@names.tm-bug-slide.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-bug-slide.name\endcsname{Bug slide}
+\expandafter\def\csname val@names.tm-donut-pull.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-donut-pull.name\endcsname{Donut pull at speed}
+\expandafter\def\csname val@names.tm-nosebug.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-nosebug.name\endcsname{Nosebug}
+\expandafter\def\csname val@names.tm-speedslide.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-speedslide.name\endcsname{Speed slide}
+\expandafter\def\csname val@names.tm-turbo-red.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-turbo-red.name\endcsname{Turbo pad (red)}
+\expandafter\def\csname val@names.tm-turbo-roulette.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-turbo-roulette.name\endcsname{Turbo roulette}
+\expandafter\def\csname val@names.tm-turbo.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-turbo.name\endcsname{Turbo pad (yellow)}
+\expandafter\def\csname val@names.tm-uberbug.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-uberbug.name\endcsname{Uberbug}
+\expandafter\def\csname val@names.tm-wall-bang.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-wall-bang.name\endcsname{Wall bang}
+\expandafter\def\csname val@names.tm-wall-climb.game\endcsname{TrackMania Nations / United Forever}
+\expandafter\def\csname val@names.tm-wall-climb.name\endcsname{Wheel-on-wall climb}
+\expandafter\def\csname val@names.train-boost-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.train-boost-half-life.name\endcsname{Train boost}
+\expandafter\def\csname val@names.trimp-fortress-forever.game\endcsname{Fortress Forever}
+\expandafter\def\csname val@names.trimp-fortress-forever.name\endcsname{Trimp}
+\expandafter\def\csname val@names.tripmine-jump-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.tripmine-jump-half-life.name\endcsname{Tripmine jump}
+\expandafter\def\csname val@names.turn-dash-warsow.game\endcsname{Warsow, Warfork}
+\expandafter\def\csname val@names.turn-dash-warsow.name\endcsname{Free half-turn dash}
+\expandafter\def\csname val@names.ultra-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.ultra-celeste.name\endcsname{Ultra, also delayed}
+\expandafter\def\csname val@names.updraft-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.updraft-half-life.name\endcsname{Push zone lift}
+\expandafter\def\csname val@names.velocity-rounding-quake-3.game\endcsname{Quake III Arena}
+\expandafter\def\csname val@names.velocity-rounding-quake-3.name\endcsname{Whole-number speed (Quake III)}
+\expandafter\def\csname val@names.velocity-storage-quake-2.game\endcsname{Quake II}
+\expandafter\def\csname val@names.velocity-storage-quake-2.name\endcsname{Speed overflow (Quake II)}
+\expandafter\def\csname val@names.view-glide-natural-selection.game\endcsname{Natural Selection}
+\expandafter\def\csname val@names.view-glide-natural-selection.name\endcsname{Glide along the view (Lerk)}
+\expandafter\def\csname val@names.wall-boost-mirrors-edge.game\endcsname{Mirror's Edge}
+\expandafter\def\csname val@names.wall-boost-mirrors-edge.name\endcsname{Wall boost (Mirror's Edge)}
+\expandafter\def\csname val@names.wall-climb-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.wall-climb-celeste.name\endcsname{Wall climb with stamina}
+\expandafter\def\csname val@names.wall-climb-mirrors-edge.game\endcsname{Mirror's Edge}
+\expandafter\def\csname val@names.wall-climb-mirrors-edge.name\endcsname{Running up a wall (Mirror's Edge)}
+\expandafter\def\csname val@names.wall-climb-rocket-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.wall-climb-rocket-tf2.name\endcsname{Wall pogo and wall climb}
+\expandafter\def\csname val@names.wall-ejection-smb1.game\endcsname{Super Mario Bros. (NES)}
+\expandafter\def\csname val@names.wall-ejection-smb1.name\endcsname{Walking through walls}
+\expandafter\def\csname val@names.wall-jump-chain-tremulous.game\endcsname{Tremulous}
+\expandafter\def\csname val@names.wall-jump-chain-tremulous.name\endcsname{Wall jump chain}
+\expandafter\def\csname val@names.wall-jump-warsow.game\endcsname{Warsow, Warfork}
+\expandafter\def\csname val@names.wall-jump-warsow.name\endcsname{Wall jump at full speed}
+\expandafter\def\csname val@names.wall-kick-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.wall-kick-momentum.name\endcsname{Wall kick (Momentum parkour)}
+\expandafter\def\csname val@names.wall-slide-doom.game\endcsname{Doom}
+\expandafter\def\csname val@names.wall-slide-doom.name\endcsname{Wallrunning (Doom)}
+\expandafter\def\csname val@names.wallbounce-celeste.game\endcsname{Celeste}
+\expandafter\def\csname val@names.wallbounce-celeste.name\endcsname{Wallbounce}
+\expandafter\def\csname val@names.wallrun-mirrors-edge.game\endcsname{Mirror's Edge}
+\expandafter\def\csname val@names.wallrun-mirrors-edge.name\endcsname{Wallrun (Mirror's Edge)}
+\expandafter\def\csname val@names.wallrun-momentum.game\endcsname{Momentum Mod}
+\expandafter\def\csname val@names.wallrun-momentum.name\endcsname{Wallrun (Momentum parkour)}
+\expandafter\def\csname val@names.wallstrafe-half-life-2.game\endcsname{Half-Life 2, Portal}
+\expandafter\def\csname val@names.wallstrafe-half-life-2.name\endcsname{Wall strafe (Half-Life 2)}
+\expandafter\def\csname val@names.wallstrafe-half-life.game\endcsname{Half-Life}
+\expandafter\def\csname val@names.wallstrafe-half-life.name\endcsname{Wall strafe (Half-Life)}
+\expandafter\def\csname val@names.winger-tf2.game\endcsname{Team Fortress 2}
+\expandafter\def\csname val@names.winger-tf2.name\endcsname{Winger jump}
+\expandafter\def\csname val@names.wolf-run-left.game\endcsname{Castlevania: Symphony of the Night}
+\expandafter\def\csname val@names.wolf-run-left.name\endcsname{Wolf run to the left}
+\expandafter\def\csname val@names.wolf-slope-jump.game\endcsname{Castlevania: Symphony of the Night}
+\expandafter\def\csname val@names.wolf-slope-jump.name\endcsname{Wolf jump on a slope}
+\expandafter\def\csname val@names.zigzag.game\endcsname{Crash Bandicoot}
+\expandafter\def\csname val@names.zigzag.name\endcsname{Zigzag}
+\expandafter\def\csname val@names.zip-mega-man-2.game\endcsname{Mega Man 2}
+\expandafter\def\csname val@names.zip-mega-man-2.name\endcsname{Zip}
+\expandafter\def\csname val@names.zipzag.game\endcsname{Crash Bandicoot}
+\expandafter\def\csname val@names.zipzag.name\endcsname{Zip-zag}
 \expandafter\def\csname val@project.blocks\endcsname{725}
+\expandafter\def\csname val@project.catalogue entries\endcsname{361}
+\expandafter\def\csname val@project.catalogue entries not built\endcsname{12}
 \expandafter\def\csname val@project.causes\endcsname{8}
+\expandafter\def\csname val@project.control changes one setting\endcsname{649}
+\expandafter\def\csname val@project.control changes several settings\endcsname{44}
+\expandafter\def\csname val@project.control switches the block off\endcsname{22}
+\expandafter\def\csname val@project.control without effect\endcsname{1}
 \expandafter\def\csname val@project.courses\endcsname{17}
-\expandafter\def\csname val@project.documented\endcsname{120}
-\expandafter\def\csname val@project.events\endcsname{16}
+\expandafter\def\csname val@project.documented\endcsname{119}
+\expandafter\def\csname val@project.events\endcsname{15}
 \expandafter\def\csname val@project.facts\endcsname{11}
 \expandafter\def\csname val@project.families\endcsname{22}
 \expandafter\def\csname val@project.forms\endcsname{12}
-\expandafter\def\csname val@project.games\endcsname{143}
+\expandafter\def\csname val@project.games\endcsname{144}
+\expandafter\def\csname val@project.games on the menu\endcsname{43}
 \expandafter\def\csname val@project.ideas\endcsname{59}
-\expandafter\def\csname val@project.lines in all\endcsname{5,894}
-\expandafter\def\csname val@project.lines in the core\endcsname{2,551}
-\expandafter\def\csname val@project.model\endcsname{237}
+\expandafter\def\csname val@project.lines in all\endcsname{7,182}
+\expandafter\def\csname val@project.lines in the core\endcsname{2,786}
+\expandafter\def\csname val@project.model\endcsname{240}
 \expandafter\def\csname val@project.pieces\endcsname{91}
 \expandafter\def\csname val@project.puzzles\endcsname{24}
 \expandafter\def\csname val@project.readings\endcsname{45}
-\expandafter\def\csname val@project.rules\endcsname{2,627}
+\expandafter\def\csname val@project.rules\endcsname{2,898}
 \expandafter\def\csname val@project.rulesets\endcsname{58}
 \expandafter\def\csname val@project.shared settings\endcsname{21}
-\expandafter\def\csname val@project.sliders\endcsname{157}
-\expandafter\def\csname val@project.source code\endcsname{368}
-\expandafter\def\csname val@project.typed in\endcsname{2}
+\expandafter\def\csname val@project.sliders\endcsname{156}
+\expandafter\def\csname val@project.source code\endcsname{366}
+\expandafter\def\csname val@project.typed in\endcsname{3}
 \expandafter\def\csname val@project.vocabulary\endcsname{1}
+\expandafter\def\csname val@project.web finds\endcsname{240}
+\expandafter\def\csname val@project.web finds not built\endcsname{50}
 \expandafter\def\csname val@project.with a cause\endcsname{543}
+\expandafter\def\csname val@project.with a control\endcsname{715}
+\expandafter\def\csname val@project.with a demo\endcsname{715}
 \expandafter\def\csname val@project.with rivals\endcsname{532}
+\expandafter\def\csname val@project.with sources\endcsname{651}
 \expandafter\def\csname val@public first.compared\endcsname{13}
 \expandafter\def\csname val@public first.different.count\endcsname{5}
 \expandafter\def\csname val@public first.same\endcsname{8}
+\expandafter\def\csname val@public in both lists.compared\endcsname{10}
+\expandafter\def\csname val@public in both lists.first\endcsname{8}
+\expandafter\def\csname val@public in both lists.same\endcsname{9}
 \expandafter\def\csname val@public.compared\endcsname{16}
 \expandafter\def\csname val@public.different.count\endcsname{1}
 \expandafter\def\csname val@public.same\endcsname{15}
+\expandafter\def\csname val@runs.hours\endcsname{5.89}
+\expandafter\def\csname val@runs.ideas in the trial\endcsname{58}
+\expandafter\def\csname val@runs.of them drawn later\endcsname{6}
+\expandafter\def\csname val@runs.random keys\endcsname{562}
+\expandafter\def\csname val@runs.searches\endcsname{21,887}
+\expandafter\def\csname val@runs.single runs by scripted hands\endcsname{1,662}
+\expandafter\def\csname val@simulation repairs.by over one percent\endcsname{5}
+\expandafter\def\csname val@simulation repairs.changed\endcsname{12}
+\expandafter\def\csname val@simulation repairs.demonstrations\endcsname{715}
+\expandafter\def\csname val@simulation repairs.fifth round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.fifth round.faults\endcsname{22}
+\expandafter\def\csname val@simulation repairs.fourth round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.fourth round.faults\endcsname{20}
+\expandafter\def\csname val@simulation repairs.out of range\endcsname{2}
+\expandafter\def\csname val@simulation repairs.second round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.second round.faults\endcsname{12}
+\expandafter\def\csname val@simulation repairs.seventh round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.seventh round.faults\endcsname{15}
+\expandafter\def\csname val@simulation repairs.sixth round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.sixth round.faults\endcsname{13}
+\expandafter\def\csname val@simulation repairs.third round.changed\endcsname{0}
+\expandafter\def\csname val@simulation repairs.third round.faults\endcsname{18}
+\expandafter\def\csname val@source check.actions.badge changed\endcsname{1}
+\expandafter\def\csname val@source check.actions.note or text corrected\endcsname{40}
+\expandafter\def\csname val@source check.actions.row corrected\endcsname{169}
+\expandafter\def\csname val@source check.actions.row corrected and note added\endcsname{156}
+\expandafter\def\csname val@source check.actions.source link corrected\endcsname{12}
+\expandafter\def\csname val@source check.blocks\endcsname{367}
+\expandafter\def\csname val@source check.blocks whose control sets something else\endcsname{6}
+\expandafter\def\csname val@source check.blocks whose rivals set something else\endcsname{17}
+\expandafter\def\csname val@source check.blocks whose rules changed\endcsname{248}
+\expandafter\def\csname val@source check.blocks with a confirmed large effect\endcsname{56}
+\expandafter\def\csname val@source check.blocks with a large effect\endcsname{56}
+\expandafter\def\csname val@source check.findings\endcsname{378}
+\expandafter\def\csname val@source check.kinds.missing condition\endcsname{162}
+\expandafter\def\csname val@source check.kinds.source does not support it\endcsname{18}
+\expandafter\def\csname val@source check.kinds.wrong game version named\endcsname{7}
+\expandafter\def\csname val@source check.kinds.wrong logic\endcsname{114}
+\expandafter\def\csname val@source check.kinds.wrong number\endcsname{73}
+\expandafter\def\csname val@source check.kinds.wrong unit or rate\endcsname{4}
+\expandafter\def\csname val@source check.looked at again\endcsname{378}
+\expandafter\def\csname val@source check.second rival review.looked at again\endcsname{134}
+\expandafter\def\csname val@source check.second rival review.no longer testable\endcsname{2}
+\expandafter\def\csname val@source check.second rival review.testable now\endcsname{1}
+\expandafter\def\csname val@source check.second rival review.third rivals changed\endcsname{21}
+\expandafter\def\csname val@source check.second rival review.verdicts changed\endcsname{19}
+\expandafter\def\csname val@source check.second verdicts.confirmed\endcsname{369}
+\expandafter\def\csname val@source check.second verdicts.partly\endcsname{6}
+\expandafter\def\csname val@source check.second verdicts.refuted\endcsname{3}
+\expandafter\def\csname val@source check.source-code blocks whose rules changed\endcsname{214}
+\expandafter\def\csname val@source check.verdicts.could not check\endcsname{4}
+\expandafter\def\csname val@source check.verdicts.disclosed simplification\endcsname{19}
+\expandafter\def\csname val@source check.verdicts.matches\endcsname{120}
+\expandafter\def\csname val@source check.verdicts.mismatch\endcsname{224}
+\expandafter\def\csname val@validation draw.candidates\endcsname{252}
+\expandafter\def\csname val@validation draw.commit\endcsname{d13388e}
+\expandafter\def\csname val@validation draw.drawn\endcsname{30}
+\expandafter\def\csname val@validation draw.how\endcsname{The 30 blocks were drawn at this commit: all blocks with published source code, a named cause, a control that changes a slider, a speed or length as reading and a source on GitHub, sorted by SHA-256 of 'validation:' and their id; the first 30. Counted from the data files of that commit.}
+\expandafter\def\csname val@validation draw.source code blocks\endcsname{367}
+\expandafter\def\csname val@validation first.agree.high\endcsname{0.611}
+\expandafter\def\csname val@validation first.agree.high.percent\endcsname{61\%}
+\expandafter\def\csname val@validation first.agree.k\endcsname{12}
+\expandafter\def\csname val@validation first.agree.low\endcsname{0.235}
+\expandafter\def\csname val@validation first.agree.low.percent\endcsname{24\%}
+\expandafter\def\csname val@validation first.agree.n\endcsname{29}
+\expandafter\def\csname val@validation first.agree.percent\endcsname{41\%}
+\expandafter\def\csname val@validation first.agree.share\endcsname{0.414}
+\expandafter\def\csname val@validation first.agree.text\endcsname{12 of 29 (41\%, 95\% interval 24 to 61\%)}
+\expandafter\def\csname val@validation first.compared\endcsname{29}
+\expandafter\def\csname val@validation first.different.count\endcsname{17}
+\expandafter\def\csname val@validation first.newly the same\endcsname{11}
+\expandafter\def\csname val@validation first.off by over 10 percent\endcsname{10}
+\expandafter\def\csname val@validation first.off by over 30 percent\endcsname{9}
+\expandafter\def\csname val@validation first.off by over 5 percent\endcsname{12}
+\expandafter\def\csname val@validation first.rows.count\endcsname{30}
+\expandafter\def\csname val@validation first.same\endcsname{12}
+\expandafter\def\csname val@validation first.separate version changed\endcsname{9}
+\expandafter\def\csname val@validation frozen.agree.high\endcsname{0.92}
+\expandafter\def\csname val@validation frozen.agree.high.percent\endcsname{92\%}
+\expandafter\def\csname val@validation frozen.agree.k\endcsname{23}
+\expandafter\def\csname val@validation frozen.agree.low\endcsname{0.603}
+\expandafter\def\csname val@validation frozen.agree.low.percent\endcsname{60\%}
+\expandafter\def\csname val@validation frozen.agree.n\endcsname{29}
+\expandafter\def\csname val@validation frozen.agree.percent\endcsname{79\%}
+\expandafter\def\csname val@validation frozen.agree.share\endcsname{0.793}
+\expandafter\def\csname val@validation frozen.agree.text\endcsname{23 of 29 (79\%, 95\% interval 60 to 92\%)}
+\expandafter\def\csname val@validation frozen.agreed but differs from the source\endcsname{11}
+\expandafter\def\csname val@validation frozen.agreed but differs with a large effect\endcsname{3}
+\expandafter\def\csname val@validation frozen.compared\endcsname{29}
+\expandafter\def\csname val@validation frozen.different.count\endcsname{6}
+\expandafter\def\csname val@validation frozen.off by over 10 percent\endcsname{1}
+\expandafter\def\csname val@validation frozen.off by over 30 percent\endcsname{1}
+\expandafter\def\csname val@validation frozen.off by over 5 percent\endcsname{1}
+\expandafter\def\csname val@validation frozen.rows.count\endcsname{30}
+\expandafter\def\csname val@validation frozen.same\endcsname{23}
+\expandafter\def\csname val@validation.agree.high\endcsname{0.889}
+\expandafter\def\csname val@validation.agree.high.percent\endcsname{89\%}
+\expandafter\def\csname val@validation.agree.k\endcsname{20}
+\expandafter\def\csname val@validation.agree.low\endcsname{0.537}
+\expandafter\def\csname val@validation.agree.low.percent\endcsname{54\%}
+\expandafter\def\csname val@validation.agree.n\endcsname{27}
+\expandafter\def\csname val@validation.agree.percent\endcsname{74\%}
+\expandafter\def\csname val@validation.agree.share\endcsname{0.741}
+\expandafter\def\csname val@validation.agree.text\endcsname{20 of 27 (74\%, 95\% interval 54 to 89\%)}
+\expandafter\def\csname val@validation.compared\endcsname{27}
+\expandafter\def\csname val@validation.different.count\endcsname{7}
+\expandafter\def\csname val@validation.off by over 10 percent\endcsname{1}
+\expandafter\def\csname val@validation.off by over 30 percent\endcsname{1}
+\expandafter\def\csname val@validation.off by over 5 percent\endcsname{2}
+\expandafter\def\csname val@validation.rows.count\endcsname{30}
+\expandafter\def\csname val@validation.same\endcsname{20}
