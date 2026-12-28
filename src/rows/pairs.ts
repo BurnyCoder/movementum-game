@@ -2,7 +2,7 @@
  * Compares two blocks rule by rule. Morphing, the live label and the family view all need to know which rule of one trick corresponds to
  * which rule of another, and how far apart their sliders are.
  */
-import { CARD, FORMS, type Slider } from '../forms/vocabulary';
+import { CARD, FORMS, MOVERS, type Slider } from '../forms/vocabulary';
 import { asPlain } from './sliders';
 import type { Block, RuleData, Units } from './schema';
 
@@ -23,8 +23,8 @@ export function valueOf(r: RuleData, key: string): unknown {
   const s = (FORMS[r.form].sliders[key] ?? CARD[key]) as Slider | undefined;
   return key === 'strength' || key === 'repeat' ? 1 : (s?.neutral ?? (CARD_NUMBERS.has(key) ? 0 : undefined));
 }
-/** Two directions can turn into each other unless one of them is a plain measure such as "flat" (speed over ground, no direction at all). */
-export const canTurn = (a: unknown, b: unknown): boolean => a != null && b != null && !SCALAR_DIRECTIONS.has(a as string) && !SCALAR_DIRECTIONS.has(b as string);
+/** Two directions can turn into each other unless one of them is a plain measure such as "flat" (speed over ground), or the name of something that moves: both are no directions. */
+const canTurn = (key: string, a: unknown, b: unknown): boolean => [a, b].every((x) => x != null && !SCALAR_DIRECTIONS.has(x as string) && !(key === 'relativeTo' && typeof x === 'string' && x in MOVERS));
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 export interface Difference { key: string; a: unknown; b: unknown; size: number; blends: boolean }
@@ -40,7 +40,7 @@ export function differences(a: RuleData, b: RuleData, ua: Units = {}, ub: Units 
         const m = p.x * p.size, n = q.x * q.size, most = Math.max(Math.abs(m), Math.abs(n));
         if (Math.abs(m - n) > 1e-9 * Math.max(1, most)) out.push({ key, a: x, b: y, size: Math.abs(m - n) / most, blends: true });
       } else if (!same(x, y) || (!same(ua, ub) && typeof x === 'string' && !/none$/.test(x))) out.push({ key, a: x, b: y, size: 1, blends: x !== undefined && y !== undefined && !/none$/.test(String(x)) && !/none$/.test(String(y)) }); // a value that is missing or endless has no middle
-    } else if (!same(x, y)) out.push({ key, a: x, b: y, size: 1, blends: kind === 'direction' && canTurn(x, y) });
+    } else if (!same(x, y)) out.push({ key, a: x, b: y, size: 1, blends: kind === 'direction' && canTurn(key, x, y) });
   }
   return out;
 }

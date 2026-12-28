@@ -8,7 +8,8 @@ import type { Block, RuleData, Units } from './schema';
 export interface PlainValue { x: number; unit: string; size: number }
 export function asPlain(v: unknown, local: Units = {}): PlainValue | null {
   if (typeof v === 'number') return { x: v, unit: '', size: 1 };
-  const m = typeof v === 'string' ? /^\s*(-?\d*\.?\d+(?:\s*\*\s*\d*\.?\d+)*)\s*([a-zA-Z]+\d?(?:\/[a-zA-Z]+\d?)*|%)?\s*$/.exec(v) : null;
+  // 1e3 is a number, as in src/forms/formula.ts, even if there is a unit called "e".
+  const m = typeof v === 'string' ? /^\s*(-?\d*\.?\d+(?:e[+-]?\d+|(?!e[+-]?\d))(?:\s*\*\s*\d*\.?\d+(?:e[+-]?\d+|(?!e[+-]?\d)))*)\s*([a-zA-Z]+\d?(?:\/[a-zA-Z]+\d?)*|%)?\s*$/.exec(v) : null;
   if (!m) return null;
   const unit = m[2] ?? '', size = unitSize(unit, local);
   return size === null ? null : { x: m[1]!.split('*').reduce((x, part) => x * Number(part), 1), unit, size };
