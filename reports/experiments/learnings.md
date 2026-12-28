@@ -22,6 +22,8 @@ What we tried, what went wrong, why, and what we would do again. Learnings of si
 - **Every trick needs a control.** A trick that works proves little. The same trick with its cause set to an ordinary value must *not* work. This found tricks that gained speed from the walking rules instead.
 - **An outside comparison finds what our own tests cannot.** See the [comparison](0-validation/learnings.md).
 - **Bit-identical runs pay off.** Every replay is checked in three browser engines. Without this, records, shared runs and repeated experiments would not hold.
+- **Repairs bring in new faults.** Seven times fresh reviewers looked for faults in the simulation, and seven times they found more than ten. In most rounds some came from the repairs before. Every fault got a test that failed first, and all old tests stayed green, yet that did not prevent the next ones. The faults sat where unusual settings meet, and no demonstration has two of those at once. What helped most was comparing thousands of random mixes before and after a repair.
+- **Test charts with untidy data.** Our invented data had the tricks sorted by cause, the real data did not. The chart of all pairs looked right for days and was wrong on the first real result.
 - **A search bot is a good puzzle tester.** It found seven shortcuts in four puzzles. A miss still proves nothing.
 
 ## From running experiments
@@ -31,4 +33,6 @@ What we tried, what went wrong, why, and what we would do again. Learnings of si
 - **Freeze, then draw at random with a public number.** Nobody, including us, could choose the glitches of experiment 1. 20% of them fit. Among glitches that we had gone looking for, the searchers had judged that 62% fit, though nobody had written those rows down and run them.
 - **Say what must not be opened.** Both raters of experiment 1 read a file that revealed that decoys exist.
 - **Measure the running time early.** The first plan of experiment 3 would have taken about 21 hours. Smaller searches brought it down to about 5. We then removed waste from the program and hoped for 3. The log says that it took about 5 after all.
+- **Count the rare group.** Experiment 3 compared <!-- val first.pairs.different-cause pairs -->448<!-- /val --> pairs with <!-- val first.pairs.same-cause pairs -->48<!-- /val -->. The smaller number decides how wide the interval is. A plan with equal groups would have told us more for the same computing time.
+- **Look at the median of a control too.** One control of experiment 3 passed because a single extreme value balanced many small deviations.
 - **Labels are judgements.** A second, blind labeller agreed with our cause in two thirds of the cases. Any claim that rests on "the cause" of a trick inherits this doubt.

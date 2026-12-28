@@ -1,0 +1,11 @@
+/* Shared look of the poster and the image for X. Blue, orange and green are the first three colours of the figures. */
+:root { --ink: #14181f; --ink-2: #4d5665; --line: #d9dee7; --blue: #2a78d6; --orange: #eb6834; --green: #0c8a68; --soft: #f3f6fb; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.35; }
+h1 { letter-spacing: -0.02em; line-height: 1.08; } h2 { letter-spacing: -0.01em; line-height: 1.15; }
+img { max-width: 100%; display: block; } b { font-weight: 650; } .dim { color: var(--ink-2); }
+.card { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; }
+/* A verdict has a sign and a word, so it does not depend on its colour. */
+.verdict { display: inline-block; border-radius: 99px; color: #fff; font-weight: 650; white-space: nowrap; background: var(--ink-2); }
+.verdict.yes { background: var(--green); } .verdict.no { background: #b3401a; }
+.chips { display: flex; flex-wrap: wrap; } .chips span { background: #fff; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }

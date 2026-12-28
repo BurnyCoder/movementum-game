@@ -80,7 +80,7 @@ export function Matrix({ title, names, groups, value, tips, top }: { title: stri
   return <Figure title={title}><svg viewBox={`0 0 ${W} ${size * n + 8}`} role="group" aria-label={title}>
     {names.map((_, a) => names.map((__, b) => { const v = b <= a ? value(a, b) : null; return v === null ? null : <rect key={b} x={left + b * size + 0.5} y={a * size + 0.5} width={size - 1} height={size - 1} rx={1.5} fill={mix(v)} {...over(tips(a, b))} />; }))}
     {starts.map((s, k) => { const e = starts[k + 1] ?? n; return <g key={s}><text class="strong" x={left - 10} y={((s + e) / 2) * size + 4} text-anchor="end">{groups[s]}</text>{s > 0 && <line class="grid" x1={left - 150} x2={left + s * size} y1={s * size} y2={s * size} />}<path d={`M${left + s * size} ${s * size}V${e * size}H${left + e * size}`} fill="none" stroke="var(--ink)" stroke-width={1} /></g>; })}
-  </svg><div class="legend"><span><i style={{ background: '#338ced', height: '10px' }} />above 0: better than the plain combination</span><span><i style={{ background: '#e76624', height: '10px' }} />below 0: worse</span><span class="dim">framed triangles: pairs with the same cause</span></div></Figure>;
+  </svg><div class="legend"><span><i style={{ background: '#338ced', height: '10px' }} />faster together than if the gains multiplied</span><span><i style={{ background: '#e76624', height: '10px' }} />slower</span><span class="dim">framed triangles: pairs with the same cause; full colour: {Math.round(Math.exp(top))} times or more</span></div></Figure>;
 }
 
 export function Table({ label, head, rows }: { label: string; head: string[]; rows: (string | number | null)[][] }) {

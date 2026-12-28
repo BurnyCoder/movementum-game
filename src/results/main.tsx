@@ -14,14 +14,16 @@ import './style.css';
 type Decision = 'supported' | 'not supported' | 'inconclusive';
 interface Tested { block: string; cause: string; dropped?: string; failed?: string | null; full: number; without: number; unit: string; left: Record<string, number> }
 interface Pair { a: string; b: string; S_0: number; S_a: number; S_b: number; S_ab: number; 'gains multiply': number }
-interface Scale { gap: number; 'interval, whole causes': [number, number]; 'shuffle p': number; 'cause-level p': number; 'mean, different causes': number; 'mean, same cause': number; 'mean, trick with itself': number }
+interface Scale { gap: number; 'gap as a factor': number; 'interval as factors': [number, number]; 'interval, whole causes': [number, number]; 'shuffle p': number; 'cause-level p': number; 'mean, different causes': number; 'mean, same cause': number; 'mean, trick with itself': number }
+/** Pairs of one group: speed of both tricks divided by that of the better one alone. */
+interface Group { ratios: number[]; 'a quarter faster': { k: number; n: number }; 'a fifth slower': { k: number; n: number } }
 interface Compared { compared: number; same: number }
 interface Task { task: number; title: string; game: string; source?: string; decoy: boolean; rows: boolean; kick: boolean; 'rows a': boolean; 'rows b': boolean; 'why not'?: string | null }
 interface Difference { difference: number; interval: [number, number] }
-/** Experiments 2 to 4. They ran twice: on the frozen version, and again after errors in the tricks had been corrected. */
+/** Experiments 2 to 4. So far they ran once, on the frozen version. If the repetition with the corrected tricks is added, the page shows both. */
 interface Runs {
   cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share; 'single rival takes half': Share; 'random slider takes half': Share };
-  pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale> };
+  pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale>; together: Record<'all pairs' | 'one trick switched off', Group> };
   maps?: { decision: Decision; seeds: number; curves: Record<string, number[][]>; finals: Record<string, number[]>; 'qd: map-elites minus': Record<string, Difference> };
 }
 interface Summary extends Runs {
@@ -95,12 +97,18 @@ function Cause() {
 function Pairs() {
   const [p, was] = runs('pairs');
   if (!p) return <Experiment id="pairs" title={PAIRS} why={PAIRS_WHY} />;
-  const names = p.blocks.map((b) => b.block), groups = p.blocks.map((b) => b.cause), key = (a: string, b: string): string => [a, b].sort().join('|'), by = new Map(p.pairs.map((q) => [key(q.a, q.b), q])), of = (a: number, b: number): Pair | undefined => by.get(key(names[a]!, names[b]!));
-  const top = Math.max(...p.pairs.map((q) => Math.abs(q['gains multiply'])));
+  const sorted = p.causes.flatMap((c) => p.blocks.filter((b) => b.cause === c)); // the file has them in the order of the draw; the chart needs each cause in one piece
+  const names = sorted.map((b) => b.block), groups = sorted.map((b) => b.cause), key = (a: string, b: string): string => [a, b].sort().join('|'), by = new Map(p.pairs.map((q) => [key(q.a, q.b), q])), of = (a: number, b: number): Pair | undefined => by.get(key(names[a]!, names[b]!));
+  const t = p.together, off = t['one trick switched off'].ratios.map((v) => ({ x: 100 * v, tip: [`${short(100 * v)}% of the speed of the other trick alone`] }));
+  const cause = new Map(p.blocks.map((b) => [b.block, b.cause])), pairs = (same: boolean): Point[] => p.pairs.filter((q) => (cause.get(q.a) === cause.get(q.b)) === same).map((q) => ({ x: (100 * q.S_ab) / Math.max(q.S_a, q.S_b), tip: [`${nameOf(q.a)} + ${nameOf(q.b)}`, `Alone: ${short(q.S_a)} and ${short(q.S_b)} m/s`, `Together: ${short(q.S_ab)} m/s`] }));
+  const plain = p.scales['gains multiply']!, much = t['all pairs']['a quarter faster'], less = t['all pairs']['a fifth slower'];
   return <Experiment id="pairs" title={PAIRS} why={PAIRS_WHY} decision={p.decision}>
-    <Matrix title="Every pair of tricks" names={names} groups={groups} top={top} value={(a, b) => of(a, b)?.['gains multiply'] ?? null} tips={(a, b) => { const q = of(a, b)!; return [`${nameOf(q.a)} + ${nameOf(q.b)}`, `Alone: ${short(q.S_a)} and ${short(q.S_b)} m/s`, `Together: ${short(q.S_ab)} m/s`, `Neither: ${short(q.S_0)} m/s`, `Score: ${short(q['gains multiply'])}`]; }} />
+    <p>We found no sign of it. Measured against each trick alone, pairs with different causes were {short(plain['gap as a factor'])} times as fast as pairs with the same cause. Anything from {plain['interval as factors'].map(short).join(' to ')} times fits the data, so only a large difference could have been found. No test passed.</p>
+    <Matrix title="Every pair of tricks" names={names} groups={groups} top={2} value={(a, b) => of(a, b)?.['gains multiply'] ?? null} tips={(a, b) => { const q = of(a, b)!; return [`${nameOf(q.a)} + ${nameOf(q.b)}`, `Alone: ${short(q.S_a)} and ${short(q.S_b)} m/s`, `Together: ${short(q.S_ab)} m/s`, `Neither: ${short(q.S_0)} m/s`, `Score: ${short(q['gains multiply'])}`]; }} />
     <Before was={was}>Differences on the three scales: {was && Object.values(was.scales).map((v) => short(v.gap)).join(', ')}.</Before>
     <p>The same test was done on three scales, because “better than expected” depends on what you expect.</p>
+    <p>What we noticed afterwards: a second trick seldom helps much. {much.k} of {much.n} pairs were at least a quarter faster than the better trick alone, {less.k} at least a fifth slower.</p>
+    <Dots title="Speed of both tricks, compared with the better one alone" unit="%" low={0} high={250} marks={[100]} rows={[['Different causes', pairs(false)], ['Same cause', pairs(true)], ['One switched off', off]]} note="One dot per pair. White line: median. Values beyond the axis sit at its end. Dashed line: as fast as the better trick alone. In the last row one of the two tricks does nothing; it shows how much the search itself scatters." />
     <Table label="The three scales" head={['A score of 0 means', 'Different causes', 'Same cause', 'Trick with itself', 'Difference', '95% interval', 'Two tests']} rows={Object.entries(p.scales).map(([k, v]) => [k, v['mean, different causes'], v['mean, same cause'], v['mean, trick with itself'], v.gap, v['interval, whole causes'].map(short).join(' to '), `${small(v['shuffle p'])}, ${small(v['cause-level p'])}`])} />
     <Table label={`All ${p.pairs.length} pairs`} head={['First', 'Second', 'First alone, m/s', 'Second alone, m/s', 'Both, m/s', 'Score']} rows={[...p.pairs].sort((a, b) => b['gains multiply'] - a['gains multiply']).map((q) => [nameOf(q.a), nameOf(q.b), q.S_a, q.S_b, q.S_ab, q['gains multiply']])} />
   </Experiment>;

@@ -2,6 +2,26 @@
 
 Newest entry first. Times are in UTC.
 
+## 2026-12-28, 19:00
+
+**In plain words:** everything that was planned is there, except the repetition of experiments 2 to 4, which the project owner has postponed. The last open result is in, and it is another no: tricks that gain speed for *different* reasons do not combine better than tricks that gain it for the same reason. The numbers scatter so much that only a large difference could have been found.
+
+| Step | State |
+|---|---|
+| [Experiment 1](experiments/1-generality/experiment.md) | **<!-- val generality.decision -->not supported<!-- /val -->**, <!-- val generality.fits.k -->6<!-- /val --> of 30 |
+| [Experiment 2](experiments/2-cause/experiment.md) | **<!-- val first.cause.decision -->not supported<!-- /val -->**, <!-- val first.cause.passed.k -->33<!-- /val --> of <!-- val first.cause.passed.n -->87<!-- /val --> (<!-- val first.cause.passed.percent -->38%<!-- /val -->) |
+| [Experiment 3](experiments/3-pairs/experiment.md) | **<!-- val first.pairs.decision -->not supported<!-- /val -->**; different causes were <!-- val first.pairs.scales.gains multiply.gap as a factor -->0.898<!-- /val --> times as fast as same causes, and <!-- val first.pairs.scales.gains multiply.interval as factors -->0.45 to 1.92<!-- /val --> times fits the data |
+| [Experiment 4](experiments/4-search/experiment.md) | **<!-- val first.maps.decision -->supported<!-- /val -->** |
+| [Faults in the simulation](reviews/2026-12-25-audit-of-the-game.md) | seven rounds of repairs done, published as `forms-corrected-2`; we stopped looking there, so some may be left |
+| [All runs](runs.md) | listed with their times and what they need |
+| Paper, README, posters, results page | complete; last check of all statements under way |
+| Repetition of experiments 2 to 4 | **postponed**; about 6 hours of computing when it is taken up again ([how](../docs/repeat-experiments.md)) |
+
+**What went wrong since the last entry**
+- The computer restarted in the middle of the sixth round of repairs. Everything was in files, so only the end of one review was lost.
+- The sixth round of repairs brought in two serious faults: some tricks doubled your speed in every step at double strength, and tricks that players save ran at the wrong pace. The seventh round found and repaired them.
+- The chart of all pairs on the results page was in the wrong order. We saw it only with the real data.
+
 ## 2026-12-25, 10:50
 
 **In plain words:** all four experiments have run once. Two ideas failed, one passed, and nobody has looked at the fourth result yet. The project owner has **postponed the repetition** of experiments 2 to 4 with the corrected tricks. We finish the game, the paper and the README with the results of the first run, and say everywhere that they belong to a version with errors.

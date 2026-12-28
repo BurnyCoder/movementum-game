@@ -248,6 +248,8 @@ A fifth round, again by two reviewers, found <!-- val simulation repairs.fifth r
 
 Two more rounds followed. The sixth repaired <!-- val simulation repairs.sixth round.faults -->13<!-- /val --> faults and the seventh <!-- val simulation repairs.seventh round.faults -->15<!-- /val -->, many of them brought in by the round before ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Most concern worlds that run faster than normal, stored numbers at other strengths, and copies of tricks that players save. With that we stopped looking, so faults of this kind may be left. The result of experiment 3 had still not been looked at when the last repair was made.
 
+**When the result of experiment 3 was opened.** On 2026-12-28 the repaired version was published as `forms-corrected-2` (18:34 UTC by our clock). Only then was the first run of experiment 3 evaluated, with the program described above. Afterwards we added a few descriptions to that program: each pair compared with the better one of its two tricks, medians, and gaps written as factors. They are marked as exploratory where we report them and do not enter the verdict. All planned numbers stayed the same.
+
 **Corrections to single rows after the same review.** None of them follows from a result of an experiment.
 
 - `snark-climb-half-life`: you could climb without throwing a snark. Each jump in the air now needs a snark thrown at most 0.3 seconds before.
