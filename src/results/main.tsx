@@ -14,7 +14,7 @@ import './style.css';
 type Decision = 'supported' | 'not supported' | 'inconclusive';
 interface Tested { block: string; cause: string; dropped?: string; failed?: string | null; full: number; without: number; unit: string; left: Record<string, number> }
 interface Pair { a: string; b: string; S_0: number; S_a: number; S_b: number; S_ab: number; 'gains multiply': number }
-interface Scale { gap: number; 'gap as a factor': number; 'interval as factors': [number, number]; 'interval, whole causes': [number, number]; 'shuffle p': number; 'cause-level p': number; 'mean, different causes': number; 'mean, same cause': number; 'mean, trick with itself': number }
+interface Scale { gap: number; 'gap as a factor': number; 'interval as factors': [number, number]; 'interval, whole causes': [number, number]; 'shuffle p': number; 'cause-level p': number; 'mean, different causes': number; 'mean, same cause': number; 'mean, trick with itself': number; 'mean, trick with itself, without those at the limit': number }
 /** Pairs of one group: speed of both tricks divided by that of the better one alone. */
 interface Group { ratios: number[]; 'a quarter faster': { k: number; n: number }; 'a fifth slower': { k: number; n: number } }
 interface Compared { compared: number; same: number }
@@ -23,7 +23,7 @@ interface Difference { difference: number; interval: [number, number] }
 /** Experiments 2 to 4. So far they ran once, on the frozen version. If the repetition with the corrected tricks is added, the page shows both. */
 interface Runs {
   cause?: { decision: Decision; blocks: Tested[]; passed: Share; 'by cause': Record<string, Share>; 'the fix changes how the push works': Share; 'the fix takes the whole push away': Share; 'single rival takes half': Share; 'random slider takes half': Share };
-  pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale>; together: Record<'all pairs' | 'one trick switched off', Group> };
+  pairs?: { decision: Decision; blocks: { block: string; cause: string }[]; causes: string[]; pairs: Pair[]; scales: Record<string, Scale>; together: Record<'all pairs' | 'one trick switched off', Group>; 'at the limit at double strength': { tricks: number } };
   maps?: { decision: Decision; seeds: number; curves: Record<string, number[][]>; finals: Record<string, number[]>; 'qd: map-elites minus': Record<string, Difference> };
 }
 interface Summary extends Runs {
@@ -32,11 +32,12 @@ interface Summary extends Runs {
   generality?: { decision: Decision; fits: Share; 'only kicks': Share; 'decoys that fit': Share; 'why not'?: Record<string, number>; tasks: Task[] };
   first: Runs;
 }
-interface Example { id: string; name: string; game: string; badge: string; cause: string; with: number[][]; without: number[][] }
+interface Example { id: string; name: string; game: string; badge: string; cause: string | null; with: number[][]; without: number[][] }
 const s = rawSummary as unknown as Summary, examples = rawExamples as unknown as { tricks: Example[]; turns: { degrees: number; 'u/s after each hop': number[] }[] };
 
 const repo = 'https://github.com/BurnyCoder/movementum-game', file = (path: string): string => `${repo}/blob/main/${path}`;
 const nameOf = (id: string): string => s.names?.[id]?.name ?? id, percent = (v: number): string => `${Math.round(100 * v)}%`, capital = (t: string): string => t[0]!.toUpperCase() + t.slice(1);
+const count = (n: number): string => ['none', 'one', 'two', 'three', 'four', 'five'][n] ?? String(n);
 const small = (p: number): string => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
 const VERDICT: Record<Decision, string> = { supported: 'Supported by the rule we wrote down in advance.', 'not supported': 'Not supported by the rule we wrote down in advance.', inconclusive: 'Inconclusive by the rule we wrote down in advance.' };
 
@@ -56,7 +57,7 @@ function Turn() {
   const [i, setI] = useState(0), row = examples.turns[i]!, hops = row['u/s after each hop'], top = Math.max(...examples.turns.flatMap((r) => r['u/s after each hop'])), W = 480;
   return <section id="slider"><h2>One slider turns a speed limit into a glitch</h2>
     <p>A real game limits how fast you may jump: whatever is too much is pushed away again. It pushes against the way you look, not against the way you fly. The only thing that changes here is that direction.</p>
-    <label>Direction of the push, away from your travel: <b>{row.degrees}°</b> {row.degrees === 0 ? '(a speed limit)' : row.degrees === 180 ? '(the glitch: you fly backwards)' : ''}
+    <label>Direction that the push works against, measured from your travel: <b>{row.degrees}°</b> {row.degrees === 0 ? '(a speed limit)' : row.degrees === 180 ? '(the glitch: you fly backwards)' : ''}
       <input type="range" min={0} max={examples.turns.length - 1} value={i} onInput={(e) => setI(Number(e.currentTarget.value))} /></label>
     <svg viewBox={`0 0 ${W} 150`} role="img" aria-label={`Speed after each of four jumps: ${hops.map((h) => Math.round(h)).join(', ')} units per second. Start: 400.`}>
       {[400, ...hops].map((v, k) => <g key={k}><text class="strong" x={62} y={22 + 28 * k} text-anchor="end">{k ? `Jump ${k}` : 'Start'}</text><path d={`M72 ${8 + 28 * k}h${Math.max(0, ((W - 150) * v) / top - 4)}q4 0 4 4v12q0 4 -4 4h-${Math.max(0, ((W - 150) * v) / top - 4)}z`} fill="var(--series-1)" opacity={k ? 1 : 0.45} /><text class="strong" x={80 + ((W - 150) * v) / top} y={22 + 28 * k}>{Math.round(v)}</text></g>)}
@@ -65,10 +66,10 @@ function Turn() {
 
 /** A trick next to the same run with only its cause set to an ordinary value. */
 function Examples() {
-  const [i, setI] = useState(0), t = examples.tricks[i]!, points = (l: number[][]): number[][] => l.map(([x, v]) => [x!, v!, v!, v!]);
+  const [i, setI] = useState(0), t = examples.tricks[i]!, points = (l: number[][]): number[][] => l.map(([x, v]) => [x!, Math.abs(v!), Math.abs(v!), Math.abs(v!)]); // some runs store backward speed as a negative number
   return <section id="examples"><h2>With and without the cause</h2><p>For each trick we named one setting that makes it work. The second line is the same run with only that setting changed to an ordinary value.</p>
     <div class="choices" role="group" aria-label="Trick">{examples.tricks.map((e, k) => <button key={e.id} aria-pressed={k === i} onClick={() => setI(k)}>{e.name}</button>)}</div>
-    <Curves key={t.id} title={`${t.name}: ${t.cause}`} across="Seconds" up="m/s" series={[{ name: 'With the trick', color: 'var(--series-1)', points: points(t.with) }, { name: 'Cause set to an ordinary value', color: 'var(--series-2)', points: points(t.without) }]} />
+    <Curves key={t.id} title={t.cause ? `${t.name}: ${t.cause}` : t.name} across="Seconds" up="m/s" series={[{ name: 'With the trick', color: 'var(--series-1)', points: points(t.with) }, { name: 'Cause set to an ordinary value', color: 'var(--series-2)', points: points(t.without) }]} />
     <p class="fine dim">{t.game}. Where the rule comes from: {t.badge}.</p></section>;
 }
 
@@ -110,6 +111,7 @@ function Pairs() {
     <p>What we noticed afterwards: a second trick seldom helps much. {much.k} of {much.n} pairs were at least a quarter faster than the better trick alone, {less.k} at least a fifth slower.</p>
     <Dots title="Speed of both tricks, compared with the better one alone" unit="%" low={0} high={250} marks={[100]} rows={[['Different causes', pairs(false)], ['Same cause', pairs(true)], ['One switched off', off]]} note="One dot per pair. White line: median. Values beyond the axis sit at its end. Dashed line: as fast as the better trick alone. In the last row one of the two tricks does nothing; it shows how much the search itself scatters." />
     <Table label="The three scales" head={['A score of 0 means', 'Different causes', 'Same cause', 'Trick with itself', 'Difference', '95% interval', 'Two tests']} rows={Object.entries(p.scales).map(([k, v]) => [k, v['mean, different causes'], v['mean, same cause'], v['mean, trick with itself'], v.gap, v['interval, whole causes'].map(short).join(' to '), `${small(v['shuffle p'])}, ${small(v['cause-level p'])}`])} />
+    <p class="fine dim">Trick with itself: each trick alone at double strength. {capital(count(p['at the limit at double strength'].tricks))} of these tricks then reached the safety limit of the simulation in some or all runs, which pulls the mean up. Without them it is, in the order of the table, {Object.values(p.scales).map((v) => short(v['mean, trick with itself, without those at the limit'])).join(', ')}.</p>
     <Table label={`All ${p.pairs.length} pairs`} head={['First', 'Second', 'First alone, m/s', 'Second alone, m/s', 'Both, m/s', 'Score']} rows={[...p.pairs].sort((a, b) => b['gains multiply'] - a['gains multiply']).map((q) => [nameOf(q.a), nameOf(q.b), q.S_a, q.S_b, q.S_ab, q['gains multiply']])} />
   </Experiment>;
 }
