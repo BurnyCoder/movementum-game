@@ -2,7 +2,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** Set SITE to test a site that already runs, for example the published one. */
-const site = process.env.SITE ?? 'http://localhost:5190';
+const site = (process.env.SITE ?? 'http://localhost:5190').replace(/\/?$/, '/'); // with a slash at the end, addresses in the tests stay inside the folder of the site: https://playwright.dev/docs/api/class-browser#browser-new-context-option-base-url
 
 export default defineConfig({
   testDir: 'tests/browser', timeout: 120_000, workers: 3, reporter: [['list']], outputDir: 'logs/playwright',
