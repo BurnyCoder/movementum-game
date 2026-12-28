@@ -44,7 +44,7 @@ Each block is measured without the block, complete, with the cause fixed, with e
 \begin{equation}
 \underbrace{\log\frac{S_{ab}\,S_0}{S_a\,S_b}}_{\text{gains multiply}},\qquad
 \underbrace{\log\frac{S_{ab}}{S_a+S_b-S_0}}_{\text{gains add}},\qquad
-\underbrace{\log\frac{S_{ab}}{\sqrt{S_a^2+S_b^2-S_0^2}}}_{\text{squares of speeds add}}.
+\underbrace{\log\frac{S_{ab}}{\sqrt{S_a^2+S_b^2-S_0^2}}}_{\text{gains add in speed squared}}.
 \end{equation}
 Denominators are at least 1\,m/s. The gap is the mean score of pairs with different causes minus that of pairs with the same cause.
 
@@ -52,7 +52,7 @@ Denominators are at least 1\,m/s. The gap is the mean score of pairs with differ
 
 \paragraph{Failure rule.} Supported if the gap is positive and all six tests give $p<0.05$, which is an intersection--union test~\citep{berger1982}. Not supported if no test does. Anything else is inconclusive.
 
-\paragraph{Controls.} Each trick is also combined with itself at double strength, because a trick with diminishing returns scores below zero with itself although nothing interacts. Blocks at strength 0 paired with real blocks show whether the search itself favours pairs. Random inputs replace the bot. On 40 random pairs we vary the tick rate, the strength and the search budget.
+\paragraph{Controls.} Each trick is also run alone at double strength, in place of a pair with itself, because a trick with diminishing returns scores below zero with itself although nothing interacts. Blocks at strength 0 paired with real blocks show whether the search itself favours pairs. Random inputs replace the bot. On 40 random pairs we vary the tick rate, the strength and the search budget.
 
 \subsection{Experiment 4: does a map-based search find more?}
 

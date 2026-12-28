@@ -17,22 +17,22 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 
 \VerbatimInput[fontsize=\footnotesize]{tables/back-hop.txt}
 
-\section{All glitches of experiment 1}
+\section{Comparison with public packages, and all glitches of experiment 1}
+
+\Cref{tab:public} lists every run that we compared with a package by other people. \Cref{tab:generality-tasks} lists the 30 drawn glitches of experiment~1 with both claims and the result.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Comparison with public packages after corrections.}
+\label{tab:public}
+\input{tables/public}
+\end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
 \caption{The 30 drawn glitches. ``Yes'' and ``no'' are what each rater claimed about their own rules. The entry fits if the other rater accepts them. The decoys are left out. Sources: \citet{mariowiki} and \citet{zsr}; the link of each entry is in \texttt{results/generality/tasks.json}.}
 \label{tab:generality-tasks}
 \input{tables/generality-tasks}
-\end{table}
-
-\section{Comparison with public packages}
-
-\begin{table}[tbp]
-\centering\small
-\caption{Comparison with public packages after corrections.}
-\label{tab:public}
-\input{tables/public}
 \end{table}
 
 \section{Changes after the freeze}
@@ -44,7 +44,7 @@ This is the back hop of Half-Life~2 as it is stored, without its texts for playe
 \item \textbf{Experiment 1, cards.} The author of the cards wrote ``what is gained'' and ``how it happens'' as separate texts and did not know which would be joined. A program joined them.
 \item \textbf{Experiment 1, blinding.} Both raters read the source code of the measuring program, whose comments say that ten decoys exist. We had planned to tell them only that some cards may make no sense. This can have made them stricter, not more generous. The zero accepted decoys are therefore weaker evidence than planned.
 \item \textbf{Experiment 1, frame.} Our program gave two parts of one website the wrong names: the pages of Link's Awakening were listed as those of its remake. The DX version was therefore counted as a separate game, and the frame has one game fewer than stated. No entry was wrongly kept or removed. The table above uses the right name.
-\item \textbf{Experiment 1, size of the gain.} The plan asked for a gain within 20\% of the source ``if the source gives a number''. The program did not test this. None of the cards that fit gives a number.
+\item \textbf{Experiment 1, measuring the gain.} The plan asked for a gain within 20\% of the source ``if the source gives a number''. The program did not test this. None of the cards that fit gives a number. For entries about a closed place it measured the distance covered, not whether the player got there.
 \item \textbf{Experiment 1, judging.} Each rater saw all verdicts of the other one, also the reasons for ``no'', after storing their own.
 \item \textbf{Experiment 2, controls.} The plan says that every control removes the effect in its own demonstration. In fact each demonstration only had to end in a range set by the author of the block, and some ranges leave more than a tenth of the gain. For \val{first.cause.control changes two sliders} of the \val{first.cause.passed.n} tested blocks the control sets two parameters of one rule instead of one, because they belong together.
 \item \textbf{Experiment 3, analysis.} Before anybody had opened the result, a reviewer tested the program on invented data. We then fixed what ``counted at the limit'' means, and added the six tests without pairs that touch the safety limit. The planned decision is unchanged.
@@ -79,7 +79,8 @@ Node.js 24, Python 3.13 with \texttt{uv}, and a LaTeX installation are needed. T
 {\small\begin{verbatim}
 git clone https://github.com/BurnyCoder/movementum-game.git
 cd movementum-game && npm ci
-npm run check                      # style, names, all tests, build
+npm run check                      # style, names, tests in Node.js, build
+npm run test:browser               # the same runs in three browsers
 npm run analysis                   # all numbers, tables and figures
 npm run paper                      # this paper
 \end{verbatim}}
