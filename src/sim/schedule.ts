@@ -156,7 +156,7 @@ function blasts(c: Ctx): void {
     if (len(mad(mad(b.p, UP, b.height / 2), q.p, -1)) > T.reach(c) + b.height) continue;
     b.mem['blast strength'] = q.strength;
     const before = len(b.v), was = b.v;
-    for (const r of T.rules) if ((r.target !== 'self' || q.owner === b.id) && r.test(c)) { const old = b.v, drive = b.drive, face = b.face, k = r.k(c) * muted(b, r.tag); if (k !== 0) RUN[r.form]?.(c, r, k); follow(c, old, drive, face); }
+    for (const r of T.rules) if ((r.target === 'both' || (r.target === 'self') === (q.owner === b.id)) && r.test(c)) { const old = b.v, drive = b.drive, face = b.face, k = r.k(c) * muted(b, r.tag); if (k !== 0) RUN[r.form]?.(c, r, k); follow(c, old, drive, face); }
     credit(c, T.key, before);
     if (b.v !== was) c.raise('blast');
   }

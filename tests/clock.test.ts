@@ -17,7 +17,7 @@ import { air, box, go, make, push, rules } from './helpers';
 const FIRE = keyBit('fire'), JUMP = keyBit('jump'), CROUCH = keyBit('crouch');
 
 describe('blasts and saved-up time', () => {
-  const mine = (on: 'self' | 'both'): StackBlock => ({ rules: [{ form: 'memory', when: 'press:fire', name: 'n', add: 1, then: ['throw:mine'] }], things: { mine: { speed: 0, from: 0.5, fuse: 0, goesOff: ['fuse'], rules: [{ form: 'kick', on, axis: 'up', add: 5 }] } as unknown as ThingData } });
+  const mine = (on: 'self' | 'other' | 'both'): StackBlock => ({ rules: [{ form: 'memory', when: 'press:fire', name: 'n', add: 1, then: ['throw:mine'] }], things: { mine: { speed: 0, from: 0.5, fuse: 0, goesOff: ['fuse'], rules: [{ form: 'kick', on, axis: 'up', add: 5 }] } as unknown as ThingData } });
   const saved: StackBlock = rules({ form: 'clock', bank: 24, spend: 24, hold: ['key:crouch'] });
   const speeds = (held: number): number[] => {
     const s = make([mine('both'), saved], air([box([2, 101, 0])]));
@@ -28,6 +28,12 @@ describe('blasts and saved-up time', () => {
     const [player, loose] = speeds(0);
     expect(player).toBeCloseTo(5, 6); expect(loose).toBeCloseTo(5, 6);
     for (const held of [5, 24]) expect(speeds(held)).toEqual([player, loose]);
+  });
+  it('push you, everybody else, or both, as `on` says', () => {
+    for (const [on, want] of [['self', [5, 0]], ['other', [0, 5]], ['both', [5, 5]]] as const) {
+      const s = make([mine(on)], air([box([2, 101, 0])])); go(s, 40, (i) => (i === 1 ? FIRE : 0));
+      s.w.bodies.forEach((b, i) => { expect(b.v.y, `${on}, body ${i}`).toBeCloseTo(want[i]!, 6); });
+    }
   });
 });
 

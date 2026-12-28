@@ -2,7 +2,7 @@
 
 Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/vocabulary.ts) at commit `3eed87b`, the first one (144 sliders). This list says what was added, renamed or removed since, and why. A new slider needs a neutral value and at least two unrelated uses.
 
-**How well that rule held:** the column "Uses" names what we expected when the slider was added. In the finished catalogue 8 of the 15 new names are used by at least two games. `blast.aimedFrom`, `action.again` and `clock.gridWay` are used by one game, `spring.rounds`, `place.through`, `hit.edgeDrop` and `hit.uphill` by none so far. How often each slider is used stands in [framework.json](../results/framework.json).
+**How well that rule held:** the column "Uses" names what we expected when the slider was added. In the finished catalogue 9 of the 15 new names are used by at least two games. `action.again` and `clock.gridWay` are used by one game, `spring.rounds`, `place.through`, `hit.edgeDrop` and `hit.uphill` by none so far. How often each slider is used stands in [framework.json](../results/framework.json).
 
 | Date | Change | Why | Uses |
 |---|---|---|---|
@@ -174,6 +174,7 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
   - Older: a crate that fell on your head pushed you through a floor of up to 1 m. A push out of a loose thing now stops at everything that stays where it is.
   - Older: a kick in the blast of a thrown thing was treated as one that acts in every step.
   - Left as they are: a held thing flies off if the speed of the world changes in every single step; in slow motion, or with `rounds`, the `other` one gets a push-out several times and you only once; three crates that meet in one step lose momentum.
+- Found by the last audit of all texts, after `forms-corrected-2` was published: rules of a thrown thing with `on: other` also moved the one who threw it, so `other` did the same as `both`. No demonstration changes its number.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.
