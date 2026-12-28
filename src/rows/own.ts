@@ -39,6 +39,8 @@ export function copyOf(reg: Registry, c: Chosen, name: string): Block {
   for (const k of ['demo', 'cause', 'rivals', 'idea', 'typedIn', 'how', 'why', 'note', 'links', 'exclusive'] as const) delete out[k];
   return out;
 }
+/** A clock rule without its tick rate. That of a mix is a setting of the whole block. */
+const unrated = (r: RuleData): RuleData => (r.form === 'clock' ? Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'rate')) as RuleData : r);
 /**
  * Several chosen blocks as one that moves like the stack of them. Units get new names, because "u" can mean something else in every game. Two things of a
  * stack have no place in one block: an ordinary stored number does not give way later on, and a block outside that replaces the same tag leaves the whole mix alone.
@@ -50,9 +52,9 @@ export function combine(reg: Registry, list: Chosen[], name: string): Block {
     // The other blocks may turn rules of this one down, or stand in for them.
     const b = renameUnits({ ...part, rules: acting[i]!.map(({ r, f }) => (f === 1 ? r : fade(r, f))) }, out.units), times = [controls.times, b.controls?.times].filter((x) => x !== undefined);
     for (const t of Object.keys(b.things ?? {})) if (out.things?.[t]) throw new Error(`Two of these blocks throw a thing called "${t}"`);
-    // The last tick rate counts. One in a clock rule would win over this one, wherever it stands.
-    if (b.rate && fixedRate(b) === undefined) { out.rate = b.rate; out.rules = out.rules.map((r) => (r.form === 'clock' ? Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'rate')) as RuleData : r)); }
-    out.rules.push(...b.rules); out.sources.push(...b.sources); Object.assign(controls, b.controls);
+    // The last tick rate counts, also one from a clock rule that another block has switched off (see "dt" in ./compile.ts).
+    out.rate = fixedRate(part) ?? part.rate ?? out.rate;
+    out.rules.push(...b.rules.map(unrated)); out.sources.push(...b.sources); Object.assign(controls, b.controls);
     if (times.length === 2) controls.times = `(${times[0]!}) * (${times[1]!})`; // factors on the keys multiply
     out.units = { ...out.units, ...b.units }; out.things = { ...out.things, ...b.things };
     for (const [tag, f] of Object.entries(b.replaces ?? {})) out.replaces = { ...out.replaces, [tag]: (out.replaces?.[tag] ?? 1) * f };
@@ -62,6 +64,7 @@ export function combine(reg: Registry, list: Chosen[], name: string): Block {
   for (const c of list) needs.delete(c.id);
   if (needs.size) out.needs = [...needs];
   if (Object.keys(controls).length) out.controls = controls;
+  if (out.rate === undefined) delete out.rate;
   out.sources = [...new Set(out.sources)];
   return out;
 }

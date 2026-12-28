@@ -128,9 +128,9 @@ describe('press into one block', () => {
   it('moves like the stack it is made of', () => {
     const own = loadAll(), add = (id: string, x: Partial<Block>): Block => { const b: Block = { ...reg.block('base'), id, name: id, units: undefined, rules: [], ...x }; own.add(b); return b; };
     const wind = add('my-wind', { rules: [{ form: 'pull', tag: 'wind push', push: 'side', baseBelow: 30 }] }), still = add('my-still', { replaces: { 'wind push': 0.25 } }), calm = add('my-calm', { replaces: { 'wind push': 0.5 } });
-    const twice = add('my-twice', { controls: { times: 2 } }), half = add('my-half', { controls: { times: 0.5 } }), slow = add('my-slow', { rules: [{ form: 'clock', rate: 60 }, { form: 'pull', push: 'keys', limit: 9, baseBelow: 3 }] }), fast = add('my-fast', { rate: 125 });
+    const twice = add('my-twice', { controls: { times: 2 } }), half = add('my-half', { controls: { times: 0.5 } }), slow = add('my-slow', { rules: [{ form: 'clock', rate: 60 }, { form: 'pull', push: 'keys', limit: 9, baseBelow: 3 }] }), fast = add('my-fast', { rate: 125 }), mute = add('my-mute', { replaces: { clock: 0 } }); // a tick rate stays when its rule is switched off
     const both = (...l: Block[]): Block => combine(own, l.map((b) => ({ id: b.id, strength: 1 })), 'My mix'), crouch = [reg.block('crouch-jump-half-life-2'), reg.block('c-tap-tf2')];
-    for (const l of [[wind, still], [still, wind], [wind, still, calm], [twice, half], [slow, fast], [fast, slow], crouch]) {
+    for (const l of [[wind, still], [still, wind], [wind, still, calm], [twice, half], [slow, fast], [fast, slow], [slow, mute], [mute, slow], [fast, slow, mute], [slow, mute, fast], crouch]) {
       const m = both(...l), names = l.map((b) => b.id).join(' + ');
       expect(checkBlock({ ...m, sources: ['https://example.org'] }), names).toEqual([]); expect(speedAfter(m, 60), names).toBeCloseTo(speedAfter(l, 60), 9);
     }
