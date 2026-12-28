@@ -1,0 +1,2576 @@
+[
+ {
+  "block": "wingsuit",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the suit only makes you slippery.",
+   "Maybe turning toward your view makes the speed."
+  ],
+  "random": {
+   "3.add": 0
+  }
+ },
+ {
+  "block": "space-flying-fzero-gx",
+  "cause": "one-way limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the weaker gravity away from the road.",
+   "Maybe the engine cut for a raised nose is simply too weak."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "pump-foil",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the wing simply has next to no drag.",
+   "Maybe only a quick beat works."
+  ],
+  "random": {
+   "4.baseBelow": 0
+  }
+ },
+ {
+  "block": "flap-gliding-ksp",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how fast you flap.",
+   "Maybe the lift of the flaps carries you to that speed."
+  ],
+  "random": null
+ },
+ {
+  "block": "glider-pumping-botw",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the slow fall keeps the speed.",
+   "Maybe it takes a second gust."
+  ],
+  "random": {
+   "3.shareAbove": 0
+  }
+ },
+ {
+  "block": "super-launch-botw",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it comes from opening the glider several times.",
+   "Maybe the brake of the fall is turned into forward speed."
+  ],
+  "random": {
+   "1.limit": null
+  }
+ },
+ {
+  "block": "wall-climb",
+  "cause": "missing limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe switching gravity off completely is what carries you.",
+   "Maybe it is how hard you pull yourself up."
+  ],
+  "random": {
+   "2.measure": "flat"
+  }
+ },
+ {
+  "block": "mantle",
+  "cause": "missing limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe you need to be thrown up quickly.",
+   "Maybe it only helps with low steps."
+  ],
+  "random": {
+   "0.push": null
+  }
+ },
+ {
+  "block": "double-jump",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe only a strong second jump helps.",
+   "Maybe it lives from what is left of the first jump."
+  ],
+  "random": null
+ },
+ {
+  "block": "jetpack",
+  "cause": "missing limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it needs to rise without a top speed.",
+   "Maybe the quick refill makes it."
+  ],
+  "random": {
+   "2.baseBelow": 0
+  }
+ },
+ {
+  "block": "rail-grind",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how far the rail reaches.",
+   "Maybe the speed comes from jumping off."
+  ],
+  "random": {
+   "0.result": "force"
+  }
+ },
+ {
+  "block": "wall-jump",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push away from the wall matters.",
+   "Maybe it is the time you have after the touch."
+  ],
+  "random": null
+ },
+ {
+  "block": "rope-reel",
+  "cause": "uncapped push",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe only a very short rope is fast.",
+   "Maybe any pull gives the same speed."
+  ],
+  "random": null
+ },
+ {
+  "block": "snark-climb-half-life",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how fast you can throw.",
+   "Maybe each jump adds to the last one."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "grenade-boost-half-life-2",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the limit on the upward part turns the push forward.",
+   "Maybe it is only how the push is aimed."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "unduck-boost-half-life-2",
+  "cause": "stale or coarse number",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the stronger push on a ducked body.",
+   "Maybe it is only how the push is aimed."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "double-blast-half-life-2",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the second grenade is simply stronger.",
+   "Maybe it is only how the push is aimed."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "conc-jump-quakeworld-tf",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe your running speed is kept on top.",
+   "Maybe it is how far the blast reaches."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "pipe-jump-fortress-forever",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the smallest push of 450.",
+   "Maybe it is how fast you can lay them."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "pipe-jump-quakeworld-tf",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how far the blast reaches.",
+   "Maybe it is how fast you can lay them."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "detpack-jump-fortress-forever",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push gets weaker with distance.",
+   "Maybe it is how far it reaches."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "detpack-jump-quakeworld-tf",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how far it reaches.",
+   "Maybe the push gets weaker with distance."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "horse-tilt-skyrim",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe you only stay fast because you are thrown high into the air.",
+   "Maybe the game believes that you are still falling."
+  ],
+  "random": {
+   "1.priority": 0
+  }
+ },
+ {
+  "block": "ghost-tilt-skyrim",
+  "cause": "stale or coarse number",
+  "read": "travelled",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe you only get over the wall because you weigh nothing.",
+   "Maybe you are simply too fast for the wall."
+  ],
+  "random": {
+   "1.priority": 0
+  }
+ },
+ {
+  "block": "stale-speed-skyrim",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the spell simply lasts long.",
+   "Maybe you only get up to speed more quickly."
+  ],
+  "random": {
+   "1.set": null
+  }
+ },
+ {
+  "block": "reload-dash-new-vegas",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe any moment of the reload will do.",
+   "Maybe your feet have to be on the ground."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "infinite-dash-new-vegas",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is that a load stops your fall.",
+   "Maybe the dash only goes on because you never fall."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "frame-rate-speed-fallout-4",
+  "cause": "stale or coarse number",
+  "read": "real speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the walls are only checked more often.",
+   "Maybe your speed is rounded up."
+  ],
+  "random": null
+ },
+ {
+  "block": "frame-rate-swim-san-andreas",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": -1,
+  "rivals": [
+   "Maybe you touch the ground less often.",
+   "Maybe you are lifted to the surface, where it is easier."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "zip-elden-ring",
+  "cause": "stale or coarse number",
+  "read": "travelled",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact picture does not matter at all.",
+   "Maybe you are only fast because it lasts so long."
+  ],
+  "random": {
+   "1.ceiling": "none"
+  }
+ },
+ {
+  "block": "binoboost-dark-souls-2",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the moment does not matter.",
+   "Maybe the roll itself is long enough."
+  ],
+  "random": {
+   "1.axis": "up"
+  }
+ },
+ {
+  "block": "absorb-speed-oblivion-remastered",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it has to do with the counter that starts again.",
+   "Maybe you only get up to speed more quickly."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "near-200-caves-of-qud",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the bonuses are too large.",
+   "Maybe you only get up to speed more quickly."
+  ],
+  "random": {
+   "1.measure": "flat"
+  }
+ },
+ {
+  "block": "stored-tilt-roblox",
+  "cause": "uncapped push",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is that your fall is stopped.",
+   "Maybe you have to tip over completely."
+  ],
+  "random": {
+   "1.fill": 0
+  }
+ },
+ {
+  "block": "wrong-balance-roblox",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it only pushes while you rise.",
+   "Maybe the push is just very strong."
+  ],
+  "random": {
+   "1.push": null
+  }
+ },
+ {
+  "block": "passenger-push-roblox",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the wheels gripping the ground.",
+   "Maybe it only depends on who is worked out first."
+  ],
+  "random": {
+   "0.push": null
+  }
+ },
+ {
+  "block": "step-jump-oblivion",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe any small bump will do.",
+   "Maybe you must be quick to the exact moment."
+  ],
+  "random": {
+   "1.set": null
+  }
+ },
+ {
+  "block": "whirlwind-jump-skyrim",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the shout goes on in the air.",
+   "Maybe the ground has no grip during the shout."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "whirlwind-wait-skyrim",
+  "cause": "repeated bonus",
+  "read": "travelled",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe you are simply never slowed down.",
+   "Maybe a single shout already carries you that far."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "kerb-running",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is sprinting that makes the difference.",
+   "Maybe it is how the brakes treat very slow speeds."
+  ],
+  "random": {
+   "0.limit": null
+  }
+ },
+ {
+  "block": "kerb-running-wild",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is sprinting that makes the difference.",
+   "Maybe it is how the brakes treat very slow speeds."
+  ],
+  "random": {
+   "0.verticalChanges": 1
+  }
+ },
+ {
+  "block": "ghost-ride",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed comes from the tight turning.",
+   "Maybe it is only how often you may press."
+  ],
+  "random": {
+   "1.axis": "up"
+  }
+ },
+ {
+  "block": "ghost-ride-wild",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed comes from the tight turning.",
+   "Maybe it is only how often it may pay."
+  ],
+  "random": {
+   "0.what": "you"
+  }
+ },
+ {
+  "block": "closing-walls",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turn at the end adds the speed.",
+   "Maybe it only works because the bounce loses nothing."
+  ],
+  "random": {
+   "2.measure": "flat"
+  }
+ },
+ {
+  "block": "closing-walls-wild",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turn at the end adds the speed.",
+   "Maybe it only works because the bounce loses nothing."
+  ],
+  "random": {
+   "1.toward": "keys"
+  }
+ },
+ {
+  "block": "look-away",
+  "cause": "one-way limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is because the checks are too rare.",
+   "Maybe it is just a strong push."
+  ],
+  "random": {
+   "1.baseAbove": 0
+  }
+ },
+ {
+  "block": "look-away-wild",
+  "cause": "one-way limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is because the checks are too rare.",
+   "Maybe it is just a strong push."
+  ],
+  "random": {
+   "2.limit": null
+  }
+ },
+ {
+  "block": "gravity-seam",
+  "cause": "stale or coarse number",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": -1,
+  "rivals": [
+   "Maybe the penalty for a miss is what matters.",
+   "Maybe the pull back is simply stronger than the pull down."
+  ],
+  "random": {
+   "0.set": null
+  }
+ },
+ {
+  "block": "gravity-seam-wild",
+  "cause": "stale or coarse number",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": -1,
+  "rivals": [
+   "Maybe the pull back is simply stronger than the pull down.",
+   "Maybe it is only how gravity is split over the tick."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "fold",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turn into the plane alone is enough.",
+   "Maybe it is only the depth speed coming back."
+  ],
+  "random": {
+   "0.smallest": 0
+  }
+ },
+ {
+  "block": "fold-wild",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turn into the plane alone is enough.",
+   "Maybe it is only the depth speed coming back."
+  ],
+  "random": {
+   "2.axis": "up"
+  }
+ },
+ {
+  "block": "leapfrog",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how often you throw.",
+   "Maybe it only works because the swap loses nothing."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "leapfrog-wild",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how often you throw.",
+   "Maybe it only works because the swap loses nothing."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "border-pump",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe the way out simply takes too little."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "border-pump-wild",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe the way out simply takes too little."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "polarity-flip",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact law of the pull matters.",
+   "Maybe it is only how far the magnet reaches."
+  ],
+  "random": {
+   "1.target": "overlap"
+  }
+ },
+ {
+  "block": "polarity-flip-wild",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact law of the pull matters.",
+   "Maybe it is only how far the magnet reaches."
+  ],
+  "random": {
+   "1.target": "overlap"
+  }
+ },
+ {
+  "block": "light-and-heavy",
+  "cause": "height into speed",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the strong gravity, not the difference.",
+   "Maybe it is only how gravity is split over the tick."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "light-and-heavy-wild",
+  "cause": "height into speed",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the strong gravity, not the difference.",
+   "Maybe it is only how gravity is split over the tick."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "wind-layer-loops",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe being carried along is what adds the speed.",
+   "Maybe the turning itself adds the speed."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "wind-layer-loops-wild",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe being carried along is what adds the speed.",
+   "Maybe the turning itself adds the speed."
+  ],
+  "random": {
+   "1.giver": "ground"
+  }
+ },
+ {
+  "block": "half-pipe-pump",
+  "cause": "uncapped push",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the gravity of the pipe.",
+   "Maybe it is only how often you squat."
+  ],
+  "random": {
+   "1.axis": "up"
+  }
+ },
+ {
+  "block": "half-pipe-pump-wild",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the gravity of the pipe.",
+   "Maybe it is only how often you squat."
+  ],
+  "random": {
+   "0.push": null
+  }
+ },
+ {
+  "block": "tailwind-turn",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe it is only how strong the brake is."
+  ],
+  "random": {
+   "0.verticalChanges": 1
+  }
+ },
+ {
+  "block": "blind-spot-circle",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe it is just a strong push."
+  ],
+  "random": {
+   "1.baseAbove": 0
+  }
+ },
+ {
+  "block": "overwind",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the direction of the push matters.",
+   "Maybe it is the first moment of the jump."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "full-buffer",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the fall speed is turned round.",
+   "Maybe it is the very first presses."
+  ],
+  "random": {
+   "2.set": null
+  }
+ },
+ {
+  "block": "glue-whip",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it depends on when in the step the glue acts.",
+   "Maybe standing on it matters."
+  ],
+  "random": {
+   "0.limit": null
+  }
+ },
+ {
+  "block": "tail-chase",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe the board just rolls too well."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "average-limiter",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is just a strong push.",
+   "Maybe it depends on when in the step the limit looks."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "body-swap-pump",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the up and down speed plays a part.",
+   "Maybe it is only how often you swap."
+  ],
+  "random": {
+   "1.set": null
+  }
+ },
+ {
+  "block": "reel-pump",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the stretchy rope adds the speed.",
+   "Maybe the rope just loses less than it should."
+  ],
+  "random": {
+   "0.furthest": 0
+  }
+ },
+ {
+  "block": "pebble-springboard",
+  "cause": "skipped loss",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it depends on when in the step the pad acts.",
+   "Maybe your own fall speed comes back."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "flyby-sling",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact law of the pull matters.",
+   "Maybe it is only how far the magnet reaches."
+  ],
+  "random": {
+   "1.to": "here"
+  }
+ },
+ {
+  "block": "wave-tiles",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it only works because the legs lose almost nothing.",
+   "Maybe the sideways slide matters."
+  ],
+  "random": {
+   "0.where": "any"
+  }
+ },
+ {
+  "block": "folded-rope",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it depends on when in the step the rope pulls.",
+   "Maybe the up and down speed counts as well."
+  ],
+  "random": {
+   "3.what": "you"
+  }
+ },
+ {
+  "block": "sail",
+  "cause": "one-way limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only the grip of the skates.",
+   "Maybe it is just a strong pull."
+  ],
+  "random": {
+   "1.measure": "flat"
+  }
+ },
+ {
+  "block": "ballast-glide",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the air just brakes too little.",
+   "Maybe it is only how fast the fins bite."
+  ],
+  "random": {
+   "2.measure": "flat"
+  }
+ },
+ {
+  "block": "telescopic-legs",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how often you push.",
+   "Maybe the early press matters."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "odometer",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the drag is just too weak.",
+   "Maybe it is only how often you may press."
+  ],
+  "random": {
+   "1.limit": null
+  }
+ },
+ {
+  "block": "same-hill-twice",
+  "cause": "height into speed",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how often you go back.",
+   "Maybe the short drop back onto the slope matters."
+  ],
+  "random": {
+   "1.to": "here"
+  }
+ },
+ {
+  "block": "moving-limit",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is just a strong push.",
+   "Maybe it depends on when in the step the limit looks."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "overflow-hop",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact limit matters.",
+   "Maybe it only works because all of the extra speed is paid."
+  ],
+  "random": {
+   "0.push": null
+  }
+ },
+ {
+  "block": "ghost-surf",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it matters what you touched last.",
+   "Maybe it depends on when in the step the ghost holds you."
+  ],
+  "random": {
+   "0.limit": null
+  }
+ },
+ {
+  "block": "crab-hop",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the exact limit matters.",
+   "Maybe it is the body that counts, not the view."
+  ],
+  "random": {
+   "0.verticalChanges": 1
+  }
+ },
+ {
+  "block": "beacon-spiral",
+  "cause": "one-way limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe it is only how much a jump gives."
+  ],
+  "random": {
+   "2.baseAbove": 0
+  }
+ },
+ {
+  "block": "bank-shot",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the run into the wall bounces back.",
+   "Maybe it is the time you have."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "pressure-launch",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it hardly matters how much leaks away.",
+   "Maybe you must not be held completely still."
+  ],
+  "random": {
+   "0.largest": "none"
+  }
+ },
+ {
+  "block": "coil-landing",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the ground just brakes too little.",
+   "Maybe it is where your body points."
+  ],
+  "random": {
+   "0.leakShare": 0
+  }
+ },
+ {
+  "block": "late-bill",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the turning itself adds the speed.",
+   "Maybe it depends on when in the step the bill comes."
+  ],
+  "random": null
+ },
+ {
+  "block": "radius-pump",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the ball just slides too well.",
+   "Maybe only jumps count, not rolling off an edge."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "aimed-ejection",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only the largest push that counts.",
+   "Maybe it depends on when in the step the push comes."
+  ],
+  "random": {
+   "0.stiffness": 0
+  }
+ },
+ {
+  "block": "mantle-boost-apex",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed at the end of the climb makes you fast.",
+   "Maybe the pull over the edge makes you fast."
+  ],
+  "random": {
+   "4.measure": "flat"
+  }
+ },
+ {
+  "block": "kick-glitch-mirrors-edge",
+  "cause": "stale or coarse number",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push of the kick lifts you.",
+   "Maybe the length of the kick matters."
+  ],
+  "random": {
+   "10.set": null
+  }
+ },
+ {
+  "block": "grapple-titanfall-2",
+  "cause": "missing limit",
+  "read": "along anchor",
+  "unit": null,
+  "sign": 1,
+  "rivals": [
+   "Maybe the first jerk gives the speed.",
+   "Maybe the weaker gravity gives the speed."
+  ],
+  "random": {
+   "4.baseBelow": 0
+  }
+ },
+ {
+  "block": "rope-swing",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a stiff rope throws you like a rubber band.",
+   "Maybe the damping of the rope matters."
+  ],
+  "random": {
+   "3.acts": "both"
+  }
+ },
+ {
+  "block": "rail-boost-doom-eternal",
+  "cause": "repeated bonus",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the weaker gravity in slow motion lifts you.",
+   "Maybe only a perfect sum of the jumps works."
+  ],
+  "random": {
+   "5.add": 0
+  }
+ },
+ {
+  "block": "slope-boost-doom-eternal",
+  "cause": "misdirected correction",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the missing gravity during the dash lifts you.",
+   "Maybe only a very fast dash works."
+  ],
+  "random": {
+   "5.measure": "flat"
+  }
+ },
+ {
+  "block": "recoil-boost-ballista",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it needs several quick shots.",
+   "Maybe only a very strong gun works."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "air-hop-fallen-times",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it needs very fast tapping.",
+   "Maybe only strong jumps gain height."
+  ],
+  "random": {
+   "0.keep": 1
+  }
+ },
+ {
+  "block": "slam-slide-bloodthief",
+  "cause": "height into speed",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe missing friction alone makes the speed.",
+   "Maybe being low makes you fast."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "air-dash-hop-cyberpunk",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the weaker braking after the dash keeps the speed.",
+   "Maybe only a very strong dash works."
+  ],
+  "random": {
+   "1.longest": "none"
+  }
+ },
+ {
+  "block": "slam-storage-ultrakill",
+  "cause": "stale or coarse number",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed of the fall gives the height.",
+   "Maybe the wall jump itself lifts you."
+  ],
+  "random": {
+   "4.add": 0
+  }
+ },
+ {
+  "block": "melee-jetpack-no-mans-sky",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only the missing friction during the lunge.",
+   "Maybe only a very strong lunge works."
+  ],
+  "random": {
+   "0.longest": "none"
+  }
+ },
+ {
+  "block": "corner-boost-deadlock",
+  "cause": "misdirected correction",
+  "read": "along facing",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe only a strong push works.",
+   "Maybe a late press is the secret."
+  ],
+  "random": null
+ },
+ {
+  "block": "roll-jump-donkey-kong",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe being small in the air matters.",
+   "Maybe it is the few frames after the roll that still count."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "doorframe-launch",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe your old upward speed is kept as well.",
+   "Maybe presses count for too long after the jump."
+  ],
+  "random": {
+   "1.add": 0
+  }
+ },
+ {
+  "block": "tank-recoil",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it only works because the shot lifts the tank off its brakes.",
+   "Maybe only the number of shots counts."
+  ],
+  "random": null
+ },
+ {
+  "block": "coptering-warframe",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a fast weapon only strikes more often.",
+   "Maybe the slide has nothing to do with it."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "hook-glide-palworld",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the slow fall that makes you fast.",
+   "Maybe the glider itself is faster than it looks."
+  ],
+  "random": {
+   "0.furthest": 0
+  }
+ },
+ {
+  "block": "pump-track",
+  "cause": "uncapped push",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only how often you push.",
+   "Maybe standing up only makes you hop."
+  ],
+  "random": {
+   "1.keep": 1
+  }
+ },
+ {
+  "block": "skewed-fall",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a faster fall is all it takes.",
+   "Maybe it is the order of the steps."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "nose-drag",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a weaker drag simply takes less.",
+   "Maybe it is the order of the steps."
+  ],
+  "random": {
+   "0.verticalChanges": 1
+  }
+ },
+ {
+  "block": "spill-cap",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the height of the limit decides.",
+   "Maybe it is the order of the steps."
+  ],
+  "random": {
+   "0.shareAbove": 0
+  }
+ },
+ {
+  "block": "plunge-pump",
+  "cause": "one-way limit",
+  "read": "fall speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe only the number of presses counts.",
+   "Maybe the upper limit is the mistake."
+  ],
+  "random": {
+   "0.keep": 1
+  }
+ },
+ {
+  "block": "backfall-drive",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe falling faster is what helps.",
+   "Maybe the strength of the limit decides."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "wall-ejection-sonic-2",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the jump is not needed at all.",
+   "Maybe it takes several pushes in a row."
+  ],
+  "random": {
+   "1.keep": 1
+  }
+ },
+ {
+  "block": "cape-pull-up-smw",
+  "cause": "stale or coarse number",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe you just do it more often.",
+   "Maybe it is the early press that still counts."
+  ],
+  "random": {
+   "0.keep": 1
+  }
+ },
+ {
+  "block": "super-wavedash",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the slide just has little friction.",
+   "Maybe a longer roll stores more speed."
+  ],
+  "random": {
+   "2.longest": "none"
+  }
+ },
+ {
+  "block": "launch-pad-jump-npp",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe only the early press matters.",
+   "Maybe it can be done several times on one pad."
+  ],
+  "random": {
+   "0.parts.0.add": 0
+  }
+ },
+ {
+  "block": "dive-kick-slide",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the steepness of the kick matters.",
+   "Maybe the length of the kick matters."
+  ],
+  "random": {
+   "2.priority": 0
+  }
+ },
+ {
+  "block": "super-speed-link-to-the-past",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed comes from the air.",
+   "Maybe it matters where the dash starts."
+  ],
+  "random": {
+   "2.axis": "up"
+  }
+ },
+ {
+  "block": "ceiling-boost-dustforce",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only the late press that counts.",
+   "Maybe you can take it many times on one ceiling."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "dive-odyssey",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the dive just falls more slowly.",
+   "Maybe the forward push matters for the height."
+  ],
+  "random": {
+   "2.measure": "flat"
+  }
+ },
+ {
+  "block": "roll-odyssey",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is about how often you boost.",
+   "Maybe being small helps."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "bullet-time-bounce",
+  "cause": "misdirected correction",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe slow motion itself makes you faster.",
+   "Maybe it is many small bounces."
+  ],
+  "random": {
+   "4.add": 0
+  }
+ },
+ {
+  "block": "windbomb",
+  "cause": "misdirected correction",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe slow motion itself makes you faster.",
+   "Maybe it takes many bombs."
+  ],
+  "random": {
+   "2.priority": 0
+  }
+ },
+ {
+  "block": "stasis-launch",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the old speed that comes back.",
+   "Maybe the missing gravity matters."
+  ],
+  "random": {
+   "3.priority": 0
+  }
+ },
+ {
+  "block": "kick-swap",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe you just do not slow down enough.",
+   "Maybe the kick is too strong."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "dive-boost",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the dive itself is that fast.",
+   "Maybe it is the hop."
+  ],
+  "random": {
+   "1.priority": 0
+  }
+ },
+ {
+  "block": "vehicle-fling",
+  "cause": "uncapped push",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is just a strong jump.",
+   "Maybe the spring is just not damped enough."
+  ],
+  "random": {
+   "0.stiffness": 0
+  }
+ },
+ {
+  "block": "shove-into-speed",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a charge is simply that fast.",
+   "Maybe it is only that a charge does not slow down."
+  ],
+  "random": {
+   "2.priority": 0
+  }
+ },
+ {
+  "block": "moonkick",
+  "cause": "skipped loss",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the kick itself lasts long enough.",
+   "Maybe the kick alone makes you light enough."
+  ],
+  "random": {
+   "0.priority": 0
+  }
+ },
+ {
+  "block": "infinite-speed-ball",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push is just too strong.",
+   "Maybe being small matters."
+  ],
+  "random": {
+   "2.givenBack": 0
+  }
+ },
+ {
+  "block": "floaty-jump",
+  "cause": "stale or coarse number",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the water is simply too light.",
+   "Maybe the counter has no upper end."
+  ],
+  "random": {
+   "2.push": null
+  }
+ },
+ {
+  "block": "aerial-stab",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it only works because you can do it so quickly.",
+   "Maybe the push is too strong."
+  ],
+  "random": null
+ },
+ {
+  "block": "leftover-time-buff",
+  "cause": "stale or coarse number",
+  "read": "real speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it depends on how long slow motion lasts.",
+   "Maybe the own speed-up is just set too high."
+  ],
+  "random": {
+   "3.set": null
+  }
+ },
+ {
+  "block": "hyper-hover",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe hovering higher makes you faster.",
+   "Maybe the hover push is too strong anyway."
+  ],
+  "random": {
+   "3.measure": "flat"
+  }
+ },
+ {
+  "block": "bhop-half-life-source",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": -1,
+  "rivals": [
+   "Maybe the height of the jump gives the speed.",
+   "Maybe it is only the strong push of the keys in the air."
+  ],
+  "random": {
+   "0.keep": 1
+  }
+ },
+ {
+  "block": "stuck-launch-hops",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe missing gravity is what builds the speed.",
+   "Maybe it only works because you are held in place."
+  ],
+  "random": {
+   "0.standing": "as measured"
+  }
+ },
+ {
+  "block": "gate-launch-gta5",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the small ignored depth matters.",
+   "Maybe several contacts have to add up."
+  ],
+  "random": {
+   "0.share": 0
+  }
+ },
+ {
+  "block": "gate-launch-gta5-wild",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the small ignored depth matters.",
+   "Maybe several contacts have to add up."
+  ],
+  "random": {
+   "0.share": 0
+  }
+ },
+ {
+  "block": "collider-pop-nfs-heat",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": -1,
+  "rivals": [
+   "Maybe the small ignored depth matters.",
+   "Maybe floor and block push together."
+  ],
+  "random": {
+   "0.result": "force"
+  }
+ },
+ {
+  "block": "swing-set-gta4",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the car has to be held still by the brake.",
+   "Maybe the small ignored depth matters."
+  ],
+  "random": {
+   "0.result": "force"
+  }
+ },
+ {
+  "block": "stuck-jump",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the sideways push of the door does it.",
+   "Maybe the speed you already have is counted twice."
+  ],
+  "random": {
+   "0.as": "moves you"
+  }
+ },
+ {
+  "block": "crushed-object-launch",
+  "cause": "repeated bonus",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe one landing is counted many times.",
+   "Maybe speed from before the squeeze is kept."
+  ],
+  "random": {
+   "3.axis": "up"
+  }
+ },
+ {
+  "block": "tree-launch-gta6",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the ignored 10 cm matter.",
+   "Maybe the missing scrape along the bark matters."
+  ],
+  "random": {
+   "0.where": "any"
+  }
+ },
+ {
+  "block": "scooter-launch-gta6",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the weight of the scooter that throws you.",
+   "Maybe several parts of the scooter push at once."
+  ],
+  "random": {
+   "0.result": "force"
+  }
+ },
+ {
+  "block": "crushed-tank-wot",
+  "cause": "repeated bonus",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it needs the steep tilt.",
+   "Maybe it needs an engine without a top speed."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "partner-cube-portal2",
+  "cause": "repeated bonus",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it needs an unusually high jump.",
+   "Maybe the forced floating matters."
+  ],
+  "random": {
+   "2.blocked": "slide"
+  }
+ },
+ {
+  "block": "long-tick-launch-ets2",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the first millimetres of overlap matter.",
+   "Maybe floor and wall push together."
+  ],
+  "random": {
+   "1.collide": "along the path"
+  }
+ },
+ {
+  "block": "pause-spin-el-matador",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the world going on during the pause does it.",
+   "Maybe a jump is let in during the pause."
+  ],
+  "random": {
+   "6.add": 0
+  }
+ },
+ {
+  "block": "pause-launch-dark-messiah",
+  "cause": "repeated bonus",
+  "read": "real speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the speed limit sets the launch.",
+   "Maybe the world going on during the pause does it."
+  ],
+  "random": {
+   "3.stiffness": 0
+  }
+ },
+ {
+  "block": "ragdoll-cannon-peak",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe what counts is where you look.",
+   "Maybe one press is counted several times."
+  ],
+  "random": null
+ },
+ {
+  "block": "kraken-drive-ksp",
+  "cause": "uncapped push",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is a missing top speed.",
+   "Maybe the order of the forces matters."
+  ],
+  "random": {
+   "1.push": null
+  }
+ },
+ {
+  "block": "pause-boost-hl2",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is only friction that is skipped while paused.",
+   "Maybe the world moving on during the pause does it."
+  ],
+  "random": {
+   "3.ceiling": "none"
+  }
+ },
+ {
+  "block": "prop-boost-hl2",
+  "cause": "uncapped push",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe your own hands should feel the push.",
+   "Maybe your own speed is counted again."
+  ],
+  "random": {
+   "3.as": "moves you"
+  }
+ },
+ {
+  "block": "held-object-ride-alyx",
+  "cause": "missing limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the hand has to be perfectly stiff.",
+   "Maybe it is the missing pull on your hands."
+  ],
+  "random": {
+   "0.what": "you"
+  }
+ },
+ {
+  "block": "box-jump-grey-box",
+  "cause": "missing limit",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe the box has to be very fast.",
+   "Maybe it is the missing pull on your hands."
+  ],
+  "random": {
+   "2.rest": 0
+  }
+ },
+ {
+  "block": "gravity-gun-jump-hl2",
+  "cause": "misdirected correction",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe your own speed is counted again.",
+   "Maybe the sideways part of the punch matters."
+  ],
+  "random": {
+   "1.as": "moves you"
+  }
+ },
+ {
+  "block": "energy-orb-jump-hl2",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe your own speed is counted again.",
+   "Maybe a sideways part of the hit matters."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "water-current-hl",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the drag of the water that matters.",
+   "Maybe the extra half step on leaving a push zone does it."
+  ],
+  "random": {
+   "1.limit": null
+  }
+ },
+ {
+  "block": "frozen-time-hits-botw",
+  "cause": "repeated bonus",
+  "read": "speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the length of the freeze matters, not the number of hits.",
+   "Maybe missing gravity is what counts."
+  ],
+  "random": {
+   "3.add": 0
+  }
+ },
+ {
+  "block": "load-clip-tick-perfect-hl2",
+  "cause": "skipped loss",
+  "read": "fall speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the walls simply come back later than we think.",
+   "Maybe a limit on the speed after a load matters."
+  ],
+  "random": null
+ },
+ {
+  "block": "void-clip-hl2-2004",
+  "cause": "skipped loss",
+  "read": "travelled",
+  "unit": "m",
+  "sign": -1,
+  "rivals": [
+   "Maybe you also creep on between the loads.",
+   "Maybe a limit on the speed after a load matters."
+  ],
+  "random": {
+   "0.throughFor": 0
+  }
+ },
+ {
+  "block": "load-clip-blast-hl2",
+  "cause": "skipped loss",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe a limit on the speed after a load matters.",
+   "Maybe the walls simply come back later than we think."
+  ],
+  "random": null
+ },
+ {
+  "block": "sentry-jump-tf2",
+  "cause": "skipped loss",
+  "read": "height",
+  "unit": "m",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how fast the gun shoots.",
+   "Maybe it is the bonus for a small body."
+  ],
+  "random": {
+   "0.add": 0
+  }
+ },
+ {
+  "block": "quick-fix-tf2",
+  "cause": "uncapped push",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is how far the beam reaches.",
+   "Maybe it is the sideways part that counts."
+  ],
+  "random": {
+   "2.down": 0
+  }
+ },
+ {
+  "block": "tm-island-slide",
+  "cause": "stale or coarse number",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is the lighter gravity of the Island car.",
+   "Maybe the push along the circle does it."
+  ],
+  "random": {
+   "10.set": null
+  }
+ },
+ {
+  "block": "tm20-speedslide",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe any slide helps.",
+   "Maybe the direction of the push matters."
+  ],
+  "random": {
+   "1.measure": "flat"
+  }
+ },
+ {
+  "block": "tm20-ice-wiggle",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push goes along the nose.",
+   "Maybe ice alone is enough and the wiggle is only for show."
+  ],
+  "random": null
+ },
+ {
+  "block": "tm20-bobsleigh",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe any steering on ice pays.",
+   "Maybe the moment you steer counts, not the average."
+  ],
+  "random": {
+   "1.measure": "flat"
+  }
+ },
+ {
+  "block": "tm20-icy-tyres",
+  "cause": "stale or coarse number",
+  "read": "along side",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is water, not ice.",
+   "Maybe only the ground under the wheels counts."
+  ],
+  "random": {
+   "1.set": null
+  }
+ },
+ {
+  "block": "tm-seam",
+  "cause": "repeated bonus",
+  "read": "up speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe one contact gives a very strong push.",
+   "Maybe the road pushes back harder because it cannot move."
+  ],
+  "random": {
+   "0.result": "force"
+  }
+ },
+ {
+  "block": "big-rigs",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push does not have to grow with speed.",
+   "Maybe skipped contacts are what keeps the speed."
+  ],
+  "random": {
+   "1.axis": "up"
+  }
+ },
+ {
+  "block": "reverse-boost",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a steady push is enough and it does not follow the speed.",
+   "Maybe the direction of the nose does not matter."
+  ],
+  "random": {
+   "0.measure": "flat"
+  }
+ },
+ {
+  "block": "limiter-behind-nose",
+  "cause": "misdirected correction",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it matters that the brake reads the total speed and not the part along the nose.",
+   "Maybe the kart would keep its speed without any brake."
+  ],
+  "random": {
+   "0.limit": null
+  }
+ },
+ {
+  "block": "fzx-slide-charge",
+  "cause": "repeated bonus",
+  "read": "along facing",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the push already works during the slide.",
+   "Maybe the push follows the way and not the nose."
+  ],
+  "random": {
+   "1.measure": "flat"
+  }
+ },
+ {
+  "block": "ctr-reserve",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe a stronger engine is the point.",
+   "Maybe quick charging is the point."
+  ],
+  "random": {
+   "5.limit": null
+  }
+ },
+ {
+  "block": "kirby-wall-dash",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is enough that the wall takes nothing.",
+   "Maybe the push follows your way and not the wall."
+  ],
+  "random": {
+   "0.largest": "none"
+  }
+ },
+ {
+  "block": "arma-trail",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe driving in circles alone makes you faster.",
+   "Maybe it does not matter how fast the trail was laid."
+  ],
+  "random": {
+   "0.giver": "ground"
+  }
+ },
+ {
+  "block": "creeping-cap",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe it is just more push.",
+   "Maybe the limit is only a little higher."
+  ],
+  "random": {
+   "0.leak": 0
+  }
+ },
+ {
+  "block": "gx-plate-edge",
+  "cause": "repeated bonus",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the edge pays more than the middle.",
+   "Maybe the boost comes as you leave the plate."
+  ],
+  "random": {
+   "0.axis": "up"
+  }
+ },
+ {
+  "block": "gt3-wheelie",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe the missing wind is what matters.",
+   "Maybe there is just one more gear."
+  ],
+  "random": {
+   "2.measure": "flat"
+  }
+ },
+ {
+  "block": "gta-kerb-boost",
+  "cause": "missing limit",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe any extra push would do, limit or not.",
+   "Maybe the kerb pushes along your way."
+  ],
+  "random": null
+ },
+ {
+  "block": "rr-one-wheel-hop",
+  "cause": "skipped loss",
+  "read": "flat speed",
+  "unit": "m/s",
+  "sign": 1,
+  "rivals": [
+   "Maybe hopping alone keeps and builds the speed.",
+   "Maybe the reset is just generous."
+  ],
+  "random": null
+ }
+]

@@ -41,6 +41,7 @@ The reviewer read the plan and wrote the program before looking at ours.
 | **Too strong:** the disadvantage of pairs in the search "does not affect the comparison" | We see no reason why it should, but did not test it |
 | **Counts that needed a word more:** searches that are single runs, the trial run before the freeze, tricks "all" compared with their source | Explained in [All runs](../runs.md) and corrected in five other places |
 | **What the reader could not know:** which numbers were calculated after the result, and that "nobody had looked" rests on our word | Marked in the report and the paper, said in the [preregistration](../preregistration.md) |
+| **Two links led nowhere on GitHub:** the trial run before the freeze and the scripts of the first review were only on our computer. A test with a fresh copy of the project found this, not the reviewers | Both are published, and a fresh copy can compute everything again |
 | About 25 smaller points: wrong order of numbers, words without explanation, capitals in the list of sources, missing steps in the instructions | Corrected |
 
 ## Refuted

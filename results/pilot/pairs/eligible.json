@@ -1,0 +1,412 @@
+{
+ "empty": 13.666794936751407,
+ "tried": 58,
+ "blocks": [
+  {
+   "block": "kerb-running",
+   "cause": "skipped loss",
+   "held": 26.384888510848814,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "kerb-running-wild",
+   "cause": "skipped loss",
+   "held": 36.9227773967624,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "ghost-ride",
+   "cause": "repeated bonus",
+   "held": 13.92445337765124,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ghost-ride-wild",
+   "cause": "repeated bonus",
+   "held": 14.47449175798894,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "closing-walls",
+   "cause": "uncapped push",
+   "held": 13.959552918506901,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "closing-walls-wild",
+   "cause": "uncapped push",
+   "held": 15.304388240913191,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "look-away",
+   "cause": "one-way limit",
+   "held": 42.63788754053824,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "look-away-wild",
+   "cause": "one-way limit",
+   "held": 43.07190927627137,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "gravity-seam",
+   "cause": "stale or coarse number",
+   "held": 13.836923725114778,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "gravity-seam-wild",
+   "cause": "stale or coarse number",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "fold",
+   "cause": "repeated bonus",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "fold-wild",
+   "cause": "repeated bonus",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "leapfrog",
+   "cause": "uncapped push",
+   "held": 19.769541168010953,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "leapfrog-wild",
+   "cause": "uncapped push",
+   "held": 2405.720236701781,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "border-pump",
+   "cause": "misdirected correction",
+   "held": 13.648460530641506,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "border-pump-wild",
+   "cause": "misdirected correction",
+   "held": 13.802332941453582,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "polarity-flip",
+   "cause": "uncapped push",
+   "held": 13.836923725114778,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "polarity-flip-wild",
+   "cause": "uncapped push",
+   "held": 13.836923725114778,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "light-and-heavy",
+   "cause": "height into speed",
+   "held": 14.542718459536959,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "light-and-heavy-wild",
+   "cause": "height into speed",
+   "held": 13.956844841081645,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wind-layer-loops",
+   "cause": "uncapped push",
+   "held": 13.648460530641506,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "wind-layer-loops-wild",
+   "cause": "uncapped push",
+   "held": 13.802332941453582,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "half-pipe-pump",
+   "cause": "uncapped push",
+   "held": 13.897846767128316,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "half-pipe-pump-wild",
+   "cause": "skipped loss",
+   "held": 13.897846767128316,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tailwind-turn",
+   "cause": "stale or coarse number",
+   "held": 61.57314277480737,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "blind-spot-circle",
+   "cause": "stale or coarse number",
+   "held": 56.74232339093119,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "overwind",
+   "cause": "uncapped push",
+   "held": 432.56233368214635,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "full-buffer",
+   "cause": "repeated bonus",
+   "held": 1136.2106734424235,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "glue-whip",
+   "cause": "misdirected correction",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "tail-chase",
+   "cause": "repeated bonus",
+   "held": 20.775551617711503,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "average-limiter",
+   "cause": "misdirected correction",
+   "held": 58.10193667208291,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "body-swap-pump",
+   "cause": "skipped loss",
+   "held": 999999.9999999999,
+   "runaway": true,
+   "eligible": false
+  },
+  {
+   "block": "reel-pump",
+   "cause": "skipped loss",
+   "held": 1039.671105499748,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "pebble-springboard",
+   "cause": "skipped loss",
+   "held": 13.836923725114778,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "flyby-sling",
+   "cause": "uncapped push",
+   "held": 2098.4105909031605,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "wave-tiles",
+   "cause": "uncapped push",
+   "held": 15.1727439298262,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "folded-rope",
+   "cause": "misdirected correction",
+   "held": 25.551872958463612,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "sail",
+   "cause": "one-way limit",
+   "held": 14.391430722809007,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ballast-glide",
+   "cause": "height into speed",
+   "held": 16.430447997154246,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "telescopic-legs",
+   "cause": "uncapped push",
+   "held": 20.289597772695693,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "odometer",
+   "cause": "uncapped push",
+   "held": 14.279494112458169,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "same-hill-twice",
+   "cause": "height into speed",
+   "held": 13.99235213175859,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "moving-limit",
+   "cause": "missing limit",
+   "held": 14.07104370880322,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "overflow-hop",
+   "cause": "misdirected correction",
+   "held": 14.312300770033223,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "ghost-surf",
+   "cause": "height into speed",
+   "held": 13.753665192477966,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "crab-hop",
+   "cause": "misdirected correction",
+   "held": 231.63476099922448,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "beacon-spiral",
+   "cause": "one-way limit",
+   "held": 27.57148955368358,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "bank-shot",
+   "cause": "height into speed",
+   "held": 14.487083434423873,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "pressure-launch",
+   "cause": "repeated bonus",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "coil-landing",
+   "cause": "skipped loss",
+   "held": 45.580888684454955,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "late-bill",
+   "cause": "stale or coarse number",
+   "held": 74.42685948360756,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "radius-pump",
+   "cause": "skipped loss",
+   "held": 29.723166087627103,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "aimed-ejection",
+   "cause": "misdirected correction",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "skewed-fall",
+   "cause": "misdirected correction",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "nose-drag",
+   "cause": "misdirected correction",
+   "held": 20.459691542310498,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "spill-cap",
+   "cause": "misdirected correction",
+   "held": 28.28046023381148,
+   "runaway": false,
+   "eligible": true
+  },
+  {
+   "block": "plunge-pump",
+   "cause": "one-way limit",
+   "held": 13.931219680238987,
+   "runaway": false,
+   "eligible": false
+  },
+  {
+   "block": "backfall-drive",
+   "cause": "misdirected correction",
+   "held": 13.666794936751407,
+   "runaway": false,
+   "eligible": false
+  }
+ ]
+}

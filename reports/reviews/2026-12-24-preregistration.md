@@ -1,6 +1,6 @@
 # Review of the preregistration
 
-2026-12-24. Reviewer: an AI agent that wrote none of the reviewed text. Scripts: [`research/raw/scratch-rows/review/`](../../research/raw/scratch-rows/review/).
+2026-12-24. Reviewer: an AI agent that wrote none of the reviewed text. Scripts: [2026-12-24-scripts](2026-12-24-scripts/).
 
 ## Verdict
 
