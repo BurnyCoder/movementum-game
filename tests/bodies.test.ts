@@ -135,4 +135,31 @@ describe('loose things', () => {
       const held = make([fast([spring({ if: ['holding'], target: 'held', rest: 2, other: 0 })])], air([box([0, 101.5, -4])])); held.w.bodies[0]!.held = 1; go(held, 60); expect(-held.w.bodies[1]!.p.z, `held at ${world}`).toBeCloseTo(2, 2);
     }
   });
+  it('do so too when the rule acts on a clock of its own, in slow motion as well', () => {
+    const spring = (o: object): RuleData => ({ form: 'spring', result: 'speed', share: 1, ...o }) as RuleData;
+    for (const every of [1 / 240, 1 / 120, 1 / 60]) for (const world of [0.25, 1, 2, 3, 4, 5]) {
+      const hover = make([rules({ form: 'clock', world })], flat([box([5, 1.7, 0], [spring({ target: 'height', rest: 1, every })])])); go(hover, Math.ceil(30 / Math.min(1, world))); for (let i = 0; i < 20; i++) { go(hover, 1); expect(hover.w.bodies[1]!.p.y, `hovering, ${every} at ${world}`).toBeCloseTo(1, 2); }
+      const held = make([rules({ form: 'clock', world }, spring({ if: ['holding'], target: 'held', rest: 2, other: 0, every }))], air([box([0, 101.5, -4])])); held.w.bodies[0]!.held = 1; go(held, 150); for (let i = 0; i < 20; i++) { go(held, 1); expect(-held.w.bodies[1]!.p.z, `held, ${every} at ${world}`).toBeCloseTo(2, 2); }
+      const wall = make([rules({ form: 'clock', world })], air([{ at: [5, 100.5, 1], size: [4, 4, 1] }, box([5, 100.5, 0.3], [spring({ slot: 'stuck', if: ['stuck'], target: 'overlap', keep: 0, every })])])), z = wall.w.bodies[1]!.p.z; go(wall, Math.ceil(60 / Math.min(1, world))); expect(z - wall.w.bodies[1]!.p.z, `out of the wall, ${every} at ${world}`).toBeLessThan(0.31);
+    }
+  });
+  it('and as heavy as you or heavier, when you feel the push too', () => {
+    for (const mass of [80, 240]) for (const world of [1, 2]) {
+      const s = make([rules({ form: 'clock', world }, { form: 'spring', if: ['holding'], target: 'held', rest: 2, result: 'speed', share: 1, other: 1 } as RuleData)], air([{ at: [0, 101.03, -2.5], size: [1, 1, 1], loose: { mass, rules: [] } }])); s.w.bodies[0]!.held = 1; go(s, 600);
+      const [b, q] = s.w.bodies as [typeof s.w.bodies[0], typeof s.w.bodies[0]]; expect(len(b!.v), `${mass} at ${world}`).toBeLessThan(0.01); expect(b!.p.z - q!.p.z, `${mass} at ${world}`).toBeCloseTo(2, 2);
+    }
+  });
+  it('do not push you through the floor when they fall on your head', () => {
+    const base = loadAll().stack([{ id: 'base', strength: 1 }], 'person'), crate: RuleData[] = [{ form: 'ground', probe: 0.05 }, { form: 'pull', slot: 'before move', if: ['!standing'], measure: 'down', push: 'down', baseBelow: 20 }];
+    for (const thick of [0.3, 1, 2]) for (const at of [0.1, 0.9]) {
+      const s = make(base.blocks, { id: 'f', name: 'f', spawn: { at: [0, 0.001, 0] }, floor: -1e4, pieces: [{ at: [0, -thick / 2, 0], size: [40, thick, 40] }, { at: [at, 4, 0], size: [2, 1, 2], loose: { mass: 200, rules: crate } }] }, base); let low = 9;
+      for (let i = 0; i < 600; i++) { go(s, 1); low = Math.min(low, s.w.bodies[0]!.p.y); } expect(low, `${thick} m thick, crate at ${at}`).toBeGreaterThan(-0.15); expect(s.w.bodies[0]!.p.y).toBeGreaterThan(-0.01); expect(s.w.bodies[0]!.stuck).toBe(false);
+    }
+  });
+});
+
+describe('longer steps of your own', () => {
+  it('do not make you swing where you hover', () => {
+    for (const moving of [1, 2, 3, 4]) { const s = make([rules({ form: 'clock', moving }, { form: 'spring', target: 'height', rest: 1, result: 'speed', share: 1 } as RuleData)], flat([], [0, 1.7, 0])); go(s, 60); for (let i = 0; i < 20; i++) { go(s, 1); expect(s.w.bodies[0]!.p.y, `${moving}`).toBeCloseTo(1, 2); } }
+  });
 });

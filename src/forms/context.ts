@@ -17,6 +17,8 @@ export interface Rule {
   /** Piece this rule belongs to, or -1. */
   piece: number;
   on: string[]; tick: boolean; atOnce: boolean;
+  /** Stands in for an ordinary rule that stores the same number, and tells it to give way as soon as it has stored one itself. */
+  relieves: boolean;
   /** A push out of a wall with a wished speed. It is your own motion, so it waits while your time stands still. */
   waits: boolean;
   /** Does it hold, save or spend time? Its time spans then run on the clock of the world. */

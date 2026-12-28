@@ -116,6 +116,42 @@ Two more reviewers attacked the fourth round of repairs, again without knowing o
 
 "New" marks faults that the fourth round had brought in. All <!-- val simulation repairs.demonstrations -->715<!-- /val --> demonstrations keep their numbers, bit by bit.
 
+## A sixth look
+
+Two new reviewers attacked the fifth round, with the same split. A restart of the computer ended their work early. Their scripts and measurements were still there, so we worked from those and repaired <!-- val simulation repairs.sixth round.faults -->13<!-- /val --> faults, again each with a test that failed before.
+
+| Weight | Fault | How it showed |
+| --- | --- | --- |
+| High | New. In a world that runs faster than normal, wished speeds went past their goal | A loose thing left a wall too far, a hovering one swung ever higher, a held one flew off |
+| High | New. A kick doubled your speed in every step above strength 1, if another block had stored that speed | Two blocks that share a stored number |
+| Medium | New. Charges counted up in whole steps and down in fractions | Two charges lasted for five uses at strength 0.25 |
+| Medium | New. Looking for what stored numbers read took ten times as long for each further number | With 40 numbers that read each other the game never started |
+| Medium | New. An ordinary rule found a 0 in its first step if a weak block stands in for the rule that stores the number | At strength 0.001 you stopped dead |
+| Medium | Kicks that set a speed from a reading that is not a speed swung around it above strength 1 | `20 * [throttle]` |
+| Medium | A floor that pushes you went past the ceiling of the same kick, and being moved out of a wall went past the way out | Strengths of 1.5 and more; in a narrow corridor through the walls |
+| Low | Six smaller ones, among them a solid at an extremely distant place that stopped the program | See the [list](../../docs/forms-changelog.md) |
+
+## A seventh look
+
+The last two reviewers finished their work. They reported 19 things, one of them twice. We repaired <!-- val simulation repairs.seventh round.faults -->15<!-- /val --> and left three small ones, which are written down in the [list](../../docs/forms-changelog.md).
+
+| Weight | Fault | How it showed |
+| --- | --- | --- |
+| High | New. Your speed in a direction did not count as your own speed | A kick with `[along facing]` doubled it in every step at strength 2 |
+| High | New. Tricks that you save, press together or morph ran their timers and counts at the wrong pace | *Superslide* saved at strength 2: 0 instead of 27 m/s |
+| Medium | New. `[wish speed]` counted as your own speed as soon as any block's turning depends on your speed | A kick to the wished speed swung between 57 and 63 m/s instead of holding 120 |
+| Medium | New. The ordinary rule that stands in for a missing number acted only once, and not at strength 1 | A stored grip stayed frozen at its first value |
+| Medium | Saved copies forgot the strength of thrown things and of what they switch off | *Rocket jump (Quake)* saved at strength 2 was as weak as at 1 |
+| Medium | Two timers of the same name ran at once below strength 1 | A timer of two seconds lasted one |
+| Medium | Wished speeds with a clock of their own went past the goal in fast worlds and were too weak in slow motion | A hovering crate jumped between the floor and 2.5 m |
+| Medium | Holding something as heavy as you, with its push on you, never came to rest | You swung at 85 m/s |
+| Medium | A crate that falls on your head pushed you through the floor | With the ordinary walking rules, at strength 1 |
+| Low | Six smaller ones | See the [list](../../docs/forms-changelog.md) |
+
+The comparison after these repairs: <!-- val simulation repairs.demonstrations -->715<!-- /val --> demonstrations keep their numbers at five strengths, 6,712 random pairs of tricks too, and all 1,426 saved copies now do what their originals do.
+
+**We stopped here.** The number of faults did not fall from round to round: 12, 18, 20, 22, 13 (cut short), 15. So more are probably left, most likely where several unusual settings meet: other strengths, worlds at another speed, and loose things.
+
 ## Texts, keys and levels
 
 | Fault | Repair |
@@ -198,5 +234,5 @@ They were told not to open any result of an experiment. Two wrote afterwards tha
 ## Limits
 
 - All reviewers are AI agents of one kind and can share blind spots.
-- That 45 of 45 findings held at least partly says that the reviewers were careful, not that they found everything. The second look at the simulation proves the point: it found 12 more.
+- That 45 of 45 findings held at least partly says that the reviewers were careful, not that they found everything. The later looks at the simulation prove the point: each found more than ten.
 - Whether the game is fun, and whether the steering feels right, only a person can judge.

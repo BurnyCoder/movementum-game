@@ -4,7 +4,7 @@
  * (Unity's maxDepenetrationVelocity, https://docs.unity3d.com/ScriptReference/Physics-defaultMaxDepenetrationVelocity.html;
  * Box2D's soft contacts, https://box2d.org/posts/2024/02/solver2d/), and position only.
  */
-import { overlaps, SKIN, type Overlap } from '../sim/collide';
+import { overlaps, SKIN, sweep, type Overlap, type Solid } from '../sim/collide';
 import { pow } from '../sim/dmath';
 import { add, dot, len, mad, mul, sub, unit, UP, vec, ZERO, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
@@ -19,10 +19,11 @@ const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 /** Seconds that a force acts per use; 1 if its amounts are meant per use. */
 const acting = (c: Ctx, r: Rule): number => (r.clock === 'tick' ? 1 : c.dt);
 /**
- * The seconds in which a wished speed should get you there: those of a use if time ran at its normal pace. So slow motion makes a loose thing slower and not its
- * push stronger. In a world that runs faster than normal its steps are longer, and then they count: otherwise it would go past the goal in one step.
+ * The seconds in which a wished speed should get you there: a step if time ran at its normal pace. So slow motion makes a loose thing slower and not its
+ * push stronger. In a world that runs faster than normal its steps are longer, and a rule with a slow clock of its own acts less often; then these count.
+ * Otherwise it would go past the goal before the rule acts again.
  */
-const normal = (c: Ctx): number => c.dt * Math.max(1, c.P.dt / c.step);
+const normal = (c: Ctx): number => Math.max(c.dt, c.step, c.P.dt);
 /** A spring that goes for a place or a speed is there at strength 1. Going further and back again would swing. */
 const atMostOnce = (k: number): number => Math.min(1, k);
 
@@ -44,8 +45,8 @@ function hold(c: Ctx, r: Rule, k: number): void {
   if (!q || b.held <= 0) return;
   const goal = mad(mad(b.p, UP, b.height * 0.85), forwardOf(b.yaw, b.pitch), r.n.rest!(c)), d = sub(goal, middleOf(q)), x = len(d), way = unit(d);
   if (x > r.n.letsGoAt!(c)) { b.held = -1; c.raise('x:drop'); return; }
-  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / (c.dt * Math.max(1, c.w.pace)))), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
-  if (r.s.result === 'speed') k = atMostOnce(k);
+  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / (Math.max(c.dt, c.P.dt) * Math.max(1, c.w.pace)))), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
+  if (r.s.result === 'speed') k = atMostOnce(k) / (1 + (r.n.other!(c) * q.mass) / b.mass); // you come closer by your part of the push, so each does only its share of the way
   q.v = mad(q.v, want, k);
   b.v = mad(b.v, want, (-k * r.n.other!(c) * q.mass) / b.mass);
 }
@@ -61,7 +62,7 @@ function stretch(c: Ctx, r: Rule, k: number, x: number, dir: Vec): void {
   const way = r.d.direction ? r.d.direction(c) : mul(dir, x < 0 ? -1 : 1);
   if (r.s.result !== 'force') k = atMostOnce(k);
   if (r.s.result === 'position') { b.p = mad(b.p, way, size * k); return; }
-  let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / normal(c) - dot(b.v, way))
+  let dv = r.s.result === 'speed' ? Math.max(0, (n.share!(c) * size) / (normal(c) * Math.max(1, settings(c, 'clock').n.moving!)) - dot(b.v, way)) // your own longer step counts too
     : tame((n.stiffness!(c) * pow(size, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, way)) * acting(c, r));
   dv = Math.min(dv, n.largest!(c)) * k;
   b.v = mad(b.v, way, dv);
@@ -82,17 +83,22 @@ function pushOut(c: Ctx, r: Rule, k: number): boolean {
   if (!found.length) return false;
   found.sort((p, q) => q.depth - p.depth || p.solid.id - q.solid.id);
   const sum = n.sum!(c), list: Overlap[] = sum > 0 ? found : found.slice(0, 1);
+  const all = k; // the push on the other one grows with the strength
   if (r.s.result === 'position') k = atMostOnce(k); // outside is outside; further on may be the next wall
+  const isLoose = (s: Solid): boolean => c.P.pieces[s.piece]!.loose >= 0, fixed = found.filter((o) => !isLoose(o.solid));
+  /** The share of this way that is free of solids that stay where they are. A crate that falls on your head does not push you through the floor. */
+  const room = (d: Vec): number => (fixed.some((o) => dot(o.out, d) < 0) ? 0 : sweep(c.P.grid, b.p, d, b.half, b.height, (s) => isLoose(s) || fixed.some((o) => o.solid === s)).fraction);
   let move = ZERO, speed = ZERO, way = ZERO; // "way" is all of the way out
   list.forEach((o, i) => {
     const depth = Math.max(0, o.depth - n.dead!(c)), w = i === 0 ? 1 : sum;
     let out = r.d.direction ? r.d.direction(c) : o.out, far = depth;
     if (r.s.snapTo === 'grid line ahead') { out = r.d.direction ? mainAxis(out) : vec(b.v.x < 0 ? -1 : 1, 0, 0); far = toNextLine(dot(b.p, out), n.grid!(c) || 1); } // old tile games move you to the next tile edge
+    else if (r.s.result === 'position' && isLoose(o.solid)) far *= room(mul(out, far));
     if (r.s.result === 'position') move = mad(move, out, (far + (depth > 0 && !r.s.snapTo?.startsWith('grid') ? SKIN : 0)) * w * k); // a hair further, so that you touch it from outside
     else if (r.s.result === 'speed') { speed = mad(speed, out, Math.min(n.largest!(c), (n.share!(c) * far) / normal(c)) * w * k); way = mad(way, out, far * w * k); }
     else speed = mad(speed, out, Math.min(n.largest!(c), tame((n.stiffness!(c) * pow(far, n.power!(c)) * n.factor!(c) - n.damping!(c) * dot(b.v, out)) * acting(c, r))) * w * k);
     const other = c.w.bodies.find((q) => q.id === c.P.pieces[o.solid.piece]?.loose);
-    if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / normal(c)) * k * b.mass) / other.mass);
+    if (other && n.other!(c) > 0) other.v = mad(other.v, out, (-n.other!(c) * Math.min(n.largest!(c), (n.share!(c) * depth) / normal(c)) * all * b.mass) / other.mass);
   });
   b.p = add(b.p, move);
   if (len(speed) === 0) return true;

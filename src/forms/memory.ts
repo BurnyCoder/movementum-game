@@ -2,11 +2,14 @@
  * Memory: a stored number (charge, timer, buff, leftover). value = clamp(keep x value + add + (fill - leak - leakShare x value) x time).
  * A rule that sets the number does so at every strength: half of a moment or of a yes would mean something else. All other changes grow with the strength,
  * and what is taken away as a share goes on by equal shares, so that a stored value never swings. The limits count after the change.
- * Timers and counts keep their pace whatever the strength of their block; the compiler sees to that (keepsPace in src/rows/compile.ts).
+ * Timers and counts keep their pace at every strength; the compiler sees to that (keepsPace in src/rows/compile.ts).
  */
 import type { Ctx, Rule } from './context';
 import { tame } from './formula';
 import { blended } from './settings';
+
+/** Where you remember that an ordinary rule no longer has to store this number, because a block does. */
+export const relieved = (name: string): string => `#relieved ${name}`;
 
 export function memory(c: Ctx, r: Rule, k: number): void {
   const n = r.n, name = r.s.name!, old = c.b.mem[name] ?? 0, use = r.clock === 'tick' ? 1 : c.dt;
@@ -26,4 +29,5 @@ export function memory(c: Ctx, r: Rule, k: number): void {
   else x = Math.min(old > high ? old + (high - old) * k : high, Math.max(old < low ? old + (low - old) * k : low, x));
   const grid = n.grid!(c);
   c.b.mem[name] = tame(grid > 0 ? Math.round(x / grid) * grid : x);
+  if (r.relieves) c.b.mem[relieved(name)] = 1;
 }

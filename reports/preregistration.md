@@ -244,7 +244,9 @@ Two more reviewers then checked these repairs and found <!-- val simulation repa
 
 Two others checked the third round in the same way and found <!-- val simulation repairs.fourth round.faults -->20<!-- /val --> more ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. One matters for a repetition: a wall that gives back more speed than it takes could make the program hang at strengths of 1.5 and 2.
 
-A fifth round, again by two reviewers, found <!-- val simulation repairs.fifth round.faults -->?<!-- /val --> faults that we repaired ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Two matter for a repetition: at strengths of 1.5 and 2 a held thing could make the program hang, and kicks with a limit of their own went past it. The result of experiment 3 had still not been looked at.
+A fifth round, again by two reviewers, found <!-- val simulation repairs.fifth round.faults -->22<!-- /val --> faults that we repaired ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Two matter for a repetition: at strengths of 1.5 and 2 a held thing could make the program hang, and kicks with a limit of their own went past it.
+
+Two more rounds followed. The sixth repaired <!-- val simulation repairs.sixth round.faults -->13<!-- /val --> faults and the seventh <!-- val simulation repairs.seventh round.faults -->15<!-- /val -->, many of them brought in by the round before ([list](../docs/forms-changelog.md)). No demonstration changes its number at strength 1. Most concern worlds that run faster than normal, stored numbers at other strengths, and copies of tricks that players save. With that we stopped looking, so faults of this kind may be left. The result of experiment 3 had still not been looked at when the last repair was made.
 
 **Corrections to single rows after the same review.** None of them follows from a result of an experiment.
 

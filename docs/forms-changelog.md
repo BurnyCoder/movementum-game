@@ -163,6 +163,17 @@ Version 1 of the forms and sliders is [`src/forms/vocabulary.ts`](../src/forms/v
   - Brought in by the fifth round: looking for what stored numbers read took ten times as long for each further number, if all of them read each other.
   - Brought in by the fifth round: an ordinary rule that reads a stored number found a 0 in the first step, if a weak block stands in for the rule that stores it. And a `place` rule that writes out the neutral `what: you` did not count as the same kind as one that leaves it out.
   - Older: kicks that set a speed from `[throttle]`, `[time]`, `[height]` and other readings that are not a speed still swung around it above strength 1. A floor that pushes you went past the ceiling of the same kick above strength 1. Being moved out of a wall (`result: position`) went past the way out above strength 1, and in a narrow corridor through the walls. A solid at an extremely distant place stopped the program.
+- Found by a seventh look. Two more reviewers, with the same split, attacked the repairs of the sixth. We repaired what they found except for three small things (below). All demonstrations keep their numbers at strength 1 and at four other strengths, and so do 6,712 random pairs of tricks:
+  - Brought in by the sixth round: a kick that reads your speed in a direction (`[along facing]`) doubled it in every step at strength 2, because such readings were missing from the list of speeds. So did your speed worked out from places, or stored under a name with odd signs. On the other hand `[wish speed]` counted as your own speed as soon as any block's `turnRate` read your speed, and so did a number into which only a loose thing or a switched-off rule stores it.
+  - Brought in by the sixth round: a trick that you save as your own, press into one block or morph ran its timers and counts at the wrong pace, because its strength was then written on each rule. Such rules are now only on or off.
+  - Brought in by the sixth round: the ordinary rule that stands in until a block has stored its own number acted only once, and at strength 1 not at all.
+  - Older: a saved copy forgot the strength for thrown things and for what it switches off (223 of 1,424 runs differed; now none of 1,426).
+  - Older: if a block brought its own timer or count, the ordinary one of the same name ran as well below strength 1, so both together were twice as fast.
+  - Older: a wished speed with a clock of its own (`every`) went past its goal in a fast world and was too weak in slow motion. The same for your own longer steps (`moving`) while you hover.
+  - Older: if you held something at least as heavy as you and felt the push yourself, both of you swung for ever.
+  - Older: a crate that fell on your head pushed you through a floor of up to 1 m. A push out of a loose thing now stops at everything that stays where it is.
+  - Older: a kick in the blast of a thrown thing was treated as one that acts in every step.
+  - Left as they are: a held thing flies off if the speed of the world changes in every single step; in slow motion, or with `rounds`, the `other` one gets a push-out several times and you only once; three crates that meet in one step lose momentum.
 
 **Known gaps, not filled.** Each would need a new slider and is listed so that experiment 1 is not read as more than it is:
 - Turning relative to a stream (sails, boats in a river): turns only know your own velocity.
