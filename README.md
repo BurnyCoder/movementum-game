@@ -322,6 +322,7 @@ The rules were written anew from published source code, decompilations, guides a
 - [ ] let people check what the AI raters of experiment 1 decided, and measure whether the game is fun
 - [ ] close [known gaps](docs/forms-changelog.md) of the twelve rules: fixed coordinates, tricks that put solid blocks into the world, wheels that turn on their own
 - [ ] build what the [plan](reports/plan.md) names and the game does not have: a tank, tricks as recorded sequences of ramps, a puzzle for the speed parcel
+- [ ] let somebody who did not write it check how the game treats links and files that were made to do harm ([why this is open](reports/reviews/2026-12-28-final-audit.md))
 - [ ] touch controls for phones
 
 Game names only say where a trick comes from. This project is not affiliated with any of the games and contains none of their code, maps, music or art. MIT licence.
