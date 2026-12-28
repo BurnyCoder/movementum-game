@@ -89,11 +89,13 @@ function ownSpeeds(rules: RuleData[], controls: ControlsData[] = []): Own {
   for (let before = -1; before !== own.size;) { before = own.size; for (const f of flows) if (is(f.from)) own.add(f.into); }
   return is;
 }
-/** What a rule must know of the rules around it: those of its block, what its block counts, and what hangs on your own speed. */
-interface Around { rules: RuleData[]; counts: Set<string>; own: Own }
+/** What a rule must know of its block: all its rules, and what it counts. */
+interface Near { rules: RuleData[]; counts: Set<string> }
+/** And of all the others: what hangs on your own speed. */
+interface Around extends Near { own: Own }
 const ALONE: Around = { rules: [], counts: new Set(), own: ownSpeeds([]) };
 /** Timers and counts are only on or off: half as strong, they would go on for twice as long or need twice as many key presses. */
-const keepsPace = (r: RuleData, a: Around): boolean => r.form === 'memory' && (a.counts.has(String(r.name)) || runsDown(r, a.rules));
+const keepsPace = (r: RuleData, a: Near): boolean => r.form === 'memory' && (a.counts.has(String(r.name)) || runsDown(r, a.rules));
 /** What a clock rule says about the time of the world. All its other sliders are about your own steps. */
 const WORLDLY = ['world', 'bank', 'spend', 'hold'];
 /** A time span about both is measured by two clocks, so such a rule is compiled as two. Otherwise writing out the neutral "world: 1" would change how long a long step lasts. */
@@ -199,22 +201,20 @@ function motionOf(m: NonNullable<PieceData['motion']>, dt: number): Piece['motio
   return (time) => { const now = at(time); return { offset: now, velocity: mul(sub(now, at(time - dt)), 1 / dt) }; };
 }
 
+const strengthOf = (b: StackBlock): number => b.strength ?? 1;
 /** A clock rule may set the tick rate like the block itself does. It must be a plain number, because the rate cannot change during a run. */
-const fixedRate = (b: StackBlock): number | undefined => ((b.strength ?? 1) > 0 ? b.rules.map((r) => (r.form === 'clock' && r.rate !== undefined && r.rate !== null ? plain(r.rate as Value, b.units ?? {}, 120) : undefined)).findLast((x) => x !== undefined) : undefined);
+export const fixedRate = (b: StackBlock): number | undefined => (strengthOf(b) > 0 ? b.rules.map((r) => (r.form === 'clock' && r.rate !== undefined && r.rate !== null ? plain(r.rate as Value, b.units ?? {}, 120) : undefined)).findLast((x) => x !== undefined) : undefined);
 
-/** "like" is a program of the same level: its solids are used again, which saves most of the work. Do not run both side by side, moving solids are shared. */
-export function compile(stack: Stack, level: LevelData, like?: Program): Program {
-  longest = 0;
-  const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => fixedRate(b) ?? b.rate ?? r, stack.rate) ?? 120);
-  const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules], zoned: number[] = [];
-  const times: Num[] = [];
-  let controls: ControlsData = { ...stack.controls }, body: BodyData = { ...stack.body };
-  const unitsOf: Record<string, Units> = {}, blocks = stack.blocks, strengthOf = (b: StackBlock): number => b.strength ?? 1;
-  const arounds = blocks.map((b): Around => ({ rules: [...b.rules, ...thrown(b)], counts: countsOf(b), own: (names) => own(names) }));
+/**
+ * Which rules of these blocks act when all of them are used together, and how strongly. A stack asks this in each run, and so does a mix when it
+ * presses blocks into one (combine in ./own.ts), so that both move alike.
+ */
+export function together(blocks: StackBlock[]): { near: Near[]; acting: { r: RuleData; n: number; f: number; gives: boolean }[][]; relieving: Set<RuleData> } {
+  const near = blocks.map((b): Near => ({ rules: [...b.rules, ...thrown(b)], counts: countsOf(b) }));
   // Two jumps cannot share one take-off, and the first one to act takes it. So the ordinary jump goes altogether as soon as a block brings its own.
   // The same goes for rules that are only on or off, if the block brings its own for the same action or stored number: turned down to a thousandth they would still act fully next to it.
   const kind = (r: RuleData): string => [r.form, r.set === undefined, ...['name', 'what'].map((x) => r[x] ?? FORMS[r.form].sliders[x]?.neutral)].join('\n'); // a neutral value that is written out makes no other kind
-  const fully = (r: RuleData, i: number): boolean => onOff(r) || keepsPace(r, arounds[i]!);
+  const fully = (r: RuleData, i: number): boolean => onOff(r) || keepsPace(r, near[i]!);
   /** The rules of another block that stand in for this ordinary one. */
   const standIns = (r: RuleData, i: number, tag: string) => (o: StackBlock, j: number): RuleData[] => (j === i || strengthOf(o) <= 0 || !((o.replaces?.[tag] ?? 1) < 1) || blocks[i]!.replaces?.[tag] !== undefined ? []
     : o.rules.filter((x) => (jumps(r) && jumps(x)) || (fully(r, i) && fully(x, j) && kind(r) === kind(x))));
@@ -231,6 +231,18 @@ export function compile(stack: Stack, level: LevelData, like?: Program): Program
     for (const x of others.flat()) relieving.add(x);
     return [{ r, n, f, gives }];
   }));
+  return { near, acting, relieving };
+}
+
+/** "like" is a program of the same level: its solids are used again, which saves most of the work. Do not run both side by side, moving solids are shared. */
+export function compile(stack: Stack, level: LevelData, like?: Program): Program {
+  longest = 0;
+  const dt = 1 / (stack.blocks.reduce<number | undefined>((r, b) => fixedRate(b) ?? b.rate ?? r, stack.rate) ?? 120);
+  const things: Thing[] = [], rules: Rule[] = [], sets: Rule[][] = [rules], zoned: number[] = [];
+  const times: Num[] = [];
+  let controls: ControlsData = { ...stack.controls }, body: BodyData = { ...stack.body };
+  const unitsOf: Record<string, Units> = {}, blocks = stack.blocks;
+  const { near, acting, relieving } = together(blocks), arounds = near.map((x): Around => ({ ...x, own: (names) => own(names) }));
   const on = blocks.filter((b) => strengthOf(b) > 0), own = ownSpeeds([...acting.flat().map((x) => x.r), ...on.flatMap(thrown), ...level.pieces.flatMap((d) => d.rules ?? [])], [controls, ...on.flatMap((b) => b.controls ?? [])]);
   blocks.forEach((b, i) => {
     const u = b.units ?? {}, k = strengthOf(b), names: Record<string, number> = {}, around = arounds[i]!;
