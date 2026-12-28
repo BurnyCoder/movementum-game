@@ -121,6 +121,6 @@ export function checkBlock(b: Block): string[] {
   else if (typeof r.rule === 'number' || r.rule.includes('.')) bad.push(...checkRule({ ...ruleAt(b, r.rule)!, ...Object.fromEntries(Object.entries(r.set).filter(([, v]) => v !== null)) }, b.units, typeof r.rule === 'string').map((p) => `rival: ${p}`));
   if (b.demo?.control?.set && !ruleAt(b, b.demo.control.rule ?? 0)) bad.push('the control names a rule that does not exist');
   if (b.exclusive && !['base', 'body', 'style'].includes(b.exclusive)) bad.push('only base, body and style may be exclusive; everything else stacks');
-  for (const u of Object.keys(b.units ?? {})) if (u in UNITS) bad.push(`unit "${u}" already has a meaning`);
+  for (const u of Object.keys(b.units ?? {})) if (u in UNITS || u === 'none') bad.push(`unit "${u}" already has a meaning`);
   return bad;
 }

@@ -1,8 +1,10 @@
 /** Home-made blocks: start from an empty form, change the list of rules, or press a whole stack into one block. */
 import { FORMS, type FormId } from '../forms/vocabulary';
-import { fade, renameUnits } from './morph';
+import { fixedRate, together } from './compile';
+import { fade } from './morph';
 import type { Registry, Chosen } from './registry';
 import type { Block, ControlsData, RuleData } from './schema';
+import { renameUnits } from './units';
 
 export const isOwn = (id: string): boolean => id.startsWith('my-');
 /** A rule in which every slider is at its neutral value, so that it does nothing yet. */
@@ -37,16 +39,24 @@ export function copyOf(reg: Registry, c: Chosen, name: string): Block {
   for (const k of ['demo', 'cause', 'rivals', 'idea', 'typedIn', 'how', 'why', 'note', 'links', 'exclusive'] as const) delete out[k];
   return out;
 }
-/** Several chosen blocks as one. Units get new names per block, because "u" can mean something else in every game. */
+/**
+ * Several chosen blocks as one that moves like the stack of them. Units get new names, because "u" can mean something else in every game. Two things of a
+ * stack have no place in one block: an ordinary stored number does not give way later on, and a block outside that replaces the same tag leaves the whole mix alone.
+ */
 export function combine(reg: Registry, list: Chosen[], name: string): Block {
   const out = shell(freshId(reg, name), name, `Made of: ${list.map((c) => reg.block(c.id).name).join(', ')}.`), controls: ControlsData = {}, needs = new Set<string>();
-  list.forEach((c, i) => {
-    const b = renameUnits(copyOf(reg, c, name), 'q'.repeat(i + 1));
+  const parts = list.map((c) => copyOf(reg, c, name)), { acting } = together(parts);
+  parts.forEach((part, i) => {
+    // The other blocks may turn rules of this one down, or stand in for them.
+    const b = renameUnits({ ...part, rules: acting[i]!.map(({ r, f }) => (f === 1 ? r : fade(r, f))) }, out.units), times = [controls.times, b.controls?.times].filter((x) => x !== undefined);
     for (const t of Object.keys(b.things ?? {})) if (out.things?.[t]) throw new Error(`Two of these blocks throw a thing called "${t}"`);
+    // The last tick rate counts. One in a clock rule would win over this one, wherever it stands.
+    if (b.rate && fixedRate(b) === undefined) { out.rate = b.rate; out.rules = out.rules.map((r) => (r.form === 'clock' ? Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'rate')) as RuleData : r)); }
     out.rules.push(...b.rules); out.sources.push(...b.sources); Object.assign(controls, b.controls);
-    out.units = { ...out.units, ...b.units }; out.things = { ...out.things, ...b.things }; out.replaces = { ...out.replaces, ...b.replaces };
+    if (times.length === 2) controls.times = `(${times[0]!}) * (${times[1]!})`; // factors on the keys multiply
+    out.units = { ...out.units, ...b.units }; out.things = { ...out.things, ...b.things };
+    for (const [tag, f] of Object.entries(b.replaces ?? {})) out.replaces = { ...out.replaces, [tag]: (out.replaces?.[tag] ?? 1) * f };
     if (b.body) out.body = { ...out.body, ...b.body };
-    if (b.rate) out.rate = b.rate;
     b.needs?.forEach((id) => needs.add(id));
   });
   for (const c of list) needs.delete(c.id);
