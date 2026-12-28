@@ -15,7 +15,7 @@
 
 **What it means.**
 
-- The forms are a workable language for tricks whose mechanism is known. They are no general account of glitches: most of the glitches drawn at random did not fit, often because no source says what the game does wrong.
+- The forms are a workable language for the tricks that we chose ourselves. They are no general account of glitches: most of the glitches drawn at random did not fit, often because no source says what the game does wrong.
 - Asking for *the* cause of a glitch is often the wrong question. The setting we named was usually part of the answer, and in most tricks not all of it. In <!-- val first.cause.the bot brought the gain back -->10<!-- /val --> tricks the repaired rule stopped the known way of playing, but a simple search program kept more of the speed in another way, in <!-- val first.cause.the bot brought nearly all of it back -->3<!-- /val --> of them nearly all. Whoever repairs a glitch should search for new ways and not only try the old one.
 - Whether two tricks gain speed for the same reason did not tell us how well they combine. The test could only have found a large difference. What we noticed afterwards: a second trick seldom helps much. <!-- val first.pairs.together.all pairs.a quarter faster.k -->62<!-- /val --> of <!-- val first.pairs.together.all pairs.a quarter faster.n -->496<!-- /val --> pairs were at least a quarter faster than the better trick alone, <!-- val first.pairs.together.all pairs.a fifth slower.k -->95<!-- /val --> at least a fifth slower.
 - If you want many different ways to move, keep the best of every kind. If you want only the fastest, simple hill climbing did as well.

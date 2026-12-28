@@ -52,7 +52,7 @@ The table shows the present rules, and how far apart the two were in the frozen 
 
 For each difference we went back to the published source and corrected what was wrong: our rows, the description of the task, or the separate version. Of the <!-- val validation first.newly the same -->11<!-- /val --> tricks that agreed only in the frozen version, the separate version was among what changed in <!-- val validation first.separate version changed -->9<!-- /val -->. So part of the new agreement was made by us, and the count at the first try is the better measure of independent agreement.
 
-**An agreement can be an error on both sides.** The hook of Quake II agreed within 0.1% in the frozen version. The later [check of every trick against its source](../../reviews/2026-12-25-source-check.md) showed that both programs were wrong in the same place: at every pull the game takes off the gravity of a whole tenth of a second, 80 units per second. Our row took off nothing and the separate version almost nothing. Its author had even written the right reading down, as an alternative. We corrected our row, and now the two differ. In total that check found a difference from the source in <!-- val validation frozen.agreed but differs from the source -->11<!-- /val --> of the <!-- val validation frozen.same -->23<!-- /val --> tricks that had agreed; in <!-- val validation frozen.agreed but differs with a large effect -->3<!-- /val --> it changes the result by more than 1%. Comparing one number in one situation shows little.
+**An agreement can be an error on both sides.** The hook of Quake II agreed within 0.1% in the frozen version. The later [check of every source-code trick against its source](../../reviews/2026-12-25-source-check.md) showed that both programs were wrong in the same place: at every pull the game takes off the gravity of a whole tenth of a second, 80 units per second. Our row took off nothing and the separate version almost nothing. Its author had even written the right reading down, as an alternative. We corrected our row, and now the two differ. In total that check found a difference from the source in <!-- val validation frozen.agreed but differs from the source -->11<!-- /val --> of the <!-- val validation frozen.same -->23<!-- /val --> tricks that had agreed; in <!-- val validation frozen.agreed but differs with a large effect -->3<!-- /val --> it changes the result by more than 1%. Comparing one number in one situation shows little.
 
 Two tricks cannot be compared any more, because the check changed the situation in which they are tested ([why](../../../experiments/second/outdated.json)).
 
@@ -79,16 +79,16 @@ The package showed that many pushing red lines on exactly one spot push like a s
 | glide: spiral | prismarine-physics | up to 19.99 | at most 0.048 apart | yes |
 | glide: steep and jerky | prismarine-physics | up to 42.66 | at most 0.02 apart | yes |
 | glide: rocket, climbing turn | prismarine-physics | up to 33.11 | at most 3e−14 apart | yes |
-| 1 stacked lines, speed upwards | lr-core | 0 | 0 | yes |
+| 1 stacked line, speed upwards | lr-core | 0 | 0 | yes |
 | 2 stacked lines, speed upwards | lr-core | 27.75 | 28 | yes |
 | 4 stacked lines, speed upwards | lr-core | 103.8 | 104 | yes |
 | 8 stacked lines, speed upwards | lr-core | 255.7 | 256 | yes |
 | 16 stacked lines, speed upwards | lr-core | 369.8 | 332 | no |
-| 1 red lines, speed after 1 frames | lr-core | 13.6 | 13.6 | yes |
-| 1 red lines, speed after 10 frames | lr-core | 17.2 | 17.2 | yes |
-| 10 red lines, speed after 1 frames | lr-core | 17.2 | 17.2 | yes |
+| 1 red line, speed after 1 frame | lr-core | 13.6 | 13.6 | yes |
+| 1 red line, speed after 10 frames | lr-core | 17.2 | 17.2 | yes |
+| 10 red lines, speed after 1 frame | lr-core | 17.2 | 17.2 | yes |
 | 10 red lines, speed after 10 frames | lr-core | 53.2 | 53.2 | yes |
-| 100 red lines, speed after 1 frames | lr-core | 53.2 | 53.2 | yes |
+| 100 red lines, speed after 1 frame | lr-core | 53.2 | 53.2 | yes |
 | 100 red lines, speed after 10 frames | lr-core | 413.2 | 413.2 | yes |
 
 <!-- /table -->

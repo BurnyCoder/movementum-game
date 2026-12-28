@@ -8,7 +8,7 @@ Movementum is a game about moving fast. You can run, jump and surf (glide along 
 
 **The idea.** Players keep finding ways to move much faster than a game intends. Each such glitch is normally explained on its own, for one game. Here none of them is programmed one by one. Each is a handful of settings of twelve general rules, such as "pull toward a speed", "kick" or "push out of a solid". You can open any trick, drag its numbers, stack it with others and see what happens.
 
-**An example.** Half-Life 2 slows you down if you jump too fast. But the slowing push works against where you *look*, not against where you *go*. Hop backwards, and it speeds you up. In Movementum this is one slider, the angle between the push and the way you travel: at 0° it is a speed limit, at 180° it is the glitch.
+**An example.** Half-Life 2 slows you down if you jump too fast. But the slowing push works against where you *look*, not against where you *go*. Hop backwards, and it speeds you up. In Movementum this is one slider: the angle between the way you travel and the direction that the push works against. At 0° it is a speed limit, at 180° it is the glitch.
 
 ![One slider from speed cap to back hop](results/figures/turn.png)
 
@@ -136,7 +136,7 @@ A *block* is one trick. Fixing the named cause removes the gain far more often t
 
 <!-- /table -->
 
-*Gap* is the mean score of pairs with different causes minus that of pairs with the same cause. It had to be clearly above zero, with *p* below 0.05 in all six tests. (*p* is how often chance alone gives a gap at least that large.) It is slightly below zero on all three scales. The intervals are wide, so we can't say that the cause makes no difference either. The test could only have found a large one.
+*Trick with itself* is each trick at double strength; its means rest on two tricks that then reach the safety limit of the simulation ([details](reports/experiments/3-pairs/experiment.md#results-of-the-first-run)). *Gap* is the mean score of pairs with different causes minus that of pairs with the same cause. It had to be clearly above zero, with *p* below 0.05 in all six tests. (*p* is how often chance alone gives a gap at least that large.) It is slightly below zero on all three scales. The intervals are wide, so we can't say that the cause makes no difference either. The test could only have found a large one.
 
 What we noticed afterwards: **a second trick seldom helps much.** <!-- val first.pairs.together.all pairs.a quarter faster.k -->62<!-- /val --> of <!-- val first.pairs.together.all pairs.a quarter faster.n -->496<!-- /val --> pairs were at least a quarter faster than the better trick alone, and <!-- val first.pairs.together.all pairs.a fifth slower.k -->95<!-- /val --> were at least a fifth slower. A few explode: <!-- val first.pairs.at the limit -->10<!-- /val --> pairs touched the speed limit of the simulation, 1,000,000 m/s, although none of the tricks does so alone. All pairs, checks and limits: [experiment 3](reports/experiments/3-pairs/experiment.md).
 
@@ -162,14 +162,14 @@ Random search is the fair comparison. Hill climbing does not look for many kinds
 
 - **First try:** <!-- val validation first.same -->12<!-- /val --> agreed.
 - **After corrections:** <!-- val validation frozen.same -->23<!-- /val --> agreed. That is weaker evidence than it sounds. In <!-- val validation first.separate version changed -->9<!-- /val --> of the <!-- val validation first.newly the same -->11<!-- /val --> new agreements the second version was changed, sometimes together with ours.
-- **Line by line:** later, fresh agents compared all <!-- val source check.blocks -->367<!-- /val --> tricks that come from published source code with that code. <!-- val source check.verdicts.mismatch -->224<!-- /val --> did not match in at least one point, and we corrected them or wrote down the difference. Even <!-- val validation frozen.agreed but differs from the source -->11<!-- /val --> of the <!-- val validation frozen.same -->23<!-- /val --> that agreed still differed from the source, <!-- val validation frozen.agreed but differs with a large effect -->3<!-- /val --> of them with a large effect. So two versions can share an error.
+- **Line by line:** later, fresh agents compared all <!-- val source check.blocks -->367<!-- /val --> tricks that come from published source code with that code (<!-- val source check.verdicts.could not check -->4<!-- /val --> could not be checked). <!-- val source check.verdicts.mismatch -->224<!-- /val --> did not match in at least one point, and we corrected them or wrote down the difference. Even <!-- val validation frozen.agreed but differs from the source -->11<!-- /val --> of the <!-- val validation frozen.same -->23<!-- /val --> that agreed still differed from the source, <!-- val validation frozen.agreed but differs with a large effect -->3<!-- /val --> of them with a large effect. So two versions can share an error.
 - **Today:** <!-- val validation.same -->20<!-- /val --> of the <!-- val validation.compared -->27<!-- /val --> that can still be compared agree.
 
 This is why experiments 2 to 4 should be repeated.
 
 ![Our rules against a second version written from the source](results/figures/validation.png)
 
-**What was run:** <!-- val runs.searches -->21,887<!-- /val --> searches in <!-- val runs.hours -->5.89<!-- /val --> hours on one desktop computer, on the processor alone, plus the work of the AI raters. The repetition of experiments 2 to 4 with the corrected tricks is postponed. [All runs](reports/runs.md) says how they differ, how long each took and what is still open.
+**What was run:** <!-- val runs.searches -->21,887<!-- /val --> searches and control runs in <!-- val runs.hours -->5.89<!-- /val --> hours on one desktop computer, on the processor alone, plus the work of the AI raters. The repetition of experiments 2 to 4 with the corrected tricks is postponed. [All runs](reports/runs.md) says how they differ, how long each took and what is still open.
 
 What each number means, how it was measured and what we learned: [experiments](reports/experiments/experiments.md), [learnings](reports/experiments/learnings.md).
 
@@ -207,7 +207,7 @@ flowchart LR
   C --> X["Experiments<br/>experiments/, analysis/"] --> R["Tables, figures, paper<br/>results/, reports/"]
 ```
 
-**For experts.** A rule is a discrete update of the body's state, with <!-- val project.shared settings -->21<!-- /val --> settings shared by all forms (trigger, conditions, direction, order, strength, clock and more). The state holds velocity channels, contacts, memories and overlap with solids. Collision is a continuous sweep of an upright box against convex brushes with up to five contacts per step, after the scheme of [Quake III](https://github.com/id-Software/Quake-III-Arena), or discrete with push-out as in many platformers. The same inputs give the same run, bit by bit, in the three browser engines that we test, because functions such as the sine, whose last digits the language leaves open, have their own versions. Details: [architecture](docs/architecture.md), formulas in the [paper](reports/paper.pdf).
+**For experts.** A rule is a discrete update of the body's state, with <!-- val project.shared settings -->21<!-- /val --> settings shared by all forms (trigger, conditions, order, strength, clock and more). The state holds velocity channels, contacts, memories and overlap with solids. Collision is a continuous sweep of an upright box against convex brushes with up to five contacts per step, after the scheme of [Quake III](https://github.com/id-Software/Quake-III-Arena), or discrete with push-out as in many platformers. The same inputs give the same run, bit by bit, in the three browser engines that we test, because functions such as the sine, whose last digits the language leaves open, have their own versions. Details: [architecture](docs/architecture.md), formulas in the [paper](reports/paper.pdf).
 
 The twelve general rules are called *forms* in the code and the paper. A form with its values filled in is a *row*. A *block* is what you switch on in the game: a trick, a way of walking or an idea, made of one or more rows.
 
@@ -284,7 +284,7 @@ npx playwright install && npm run test:browser   # the same runs in three browse
 
 Every run that ships with the game must end in the same state, down to the last bit, in Chromium, Firefox and WebKit. Try your own browser on [this page](https://burnycoder.github.io/movementum-game/check.html).
 
-**Repeat the research.** This also needs [uv](https://docs.astral.sh/uv/) for Python, and LaTeX for the paper.
+**Repeat the research.** This also needs [uv](https://docs.astral.sh/uv/) for Python, LaTeX with latexmk for the paper, and for the posters the browsers from `npx playwright install` (above).
 
 ```
 npm run analysis                     # all numbers, tables and figures from the stored results, also those in this file

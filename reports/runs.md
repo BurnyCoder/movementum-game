@@ -2,7 +2,7 @@
 
 **In plain words:** the experiments are searches. A bot tries many ways of pressing the keys in the simulation and keeps the fastest. This page lists every set of searches, how it differs from the others, how long it took and what is still open. What the runs found is in [experiments.md](experiments/experiments.md), what they were meant to show in the [preregistration](preregistration.md).
 
-*Try:* one run of a few seconds in the simulation, with one plan of key presses. *Search:* many tries for one question, each made from the best ones before it. *Seed:* the start number of the random generator; another seed gives an independent search.
+*Try:* one run of a few seconds in the simulation, with one plan of key presses. *Search:* many tries for one question, most of them made from the best ones before. The numbers of searches below also count control runs that do not search in this sense: <!-- val runs.single runs by scripted hands -->1,662<!-- /val --> are a single run by scripted hands (part of experiment 2 and of the main run of experiment 3), and those with random keys (<!-- val runs.random keys -->562<!-- /val -->), like the random search in experiment 4, start anew at every try. *Seed:* the start number of the random generator; another seed gives an independent search.
 
 ## Done: the first run, on the frozen version
 
@@ -12,7 +12,7 @@ All of these ran on 2026-12-25 with the version `forms-frozen`: <!-- val runs.se
 
 | Run | What is different in it | Searches | Tries per search | Time |
 | --- | --- | --- | --- | --- |
-| 2 cause | Each trick unchanged, with its named cause made ordinary, with each rival, with all rivals, with a random slider | 9,780 | 1,000 | 36 min |
+| 2 cause | Each trick switched off, unchanged, with its named cause made ordinary, with each rival, with all rivals, with a random slider | 9,780 | 1,000 | 36 min |
 | 3 which tricks qualify | Each trick alone on the test course; then, for the chosen ones, more seeds | 1,863 | 1,500 | 37 min |
 | 3 pairs, main run | The chosen tricks alone, by the bot and by scripted hands, and every pair of them | 5,322 | 1,500 | 138 min |
 | 3 strengths | Each chosen trick at strength 0.5 and 2; the second stands for a pair with itself | 640 | 1,500 | 18 min |
@@ -26,11 +26,11 @@ All of these ran on 2026-12-25 with the version `forms-frozen`: <!-- val runs.se
 
 <!-- /table -->
 
-Experiment 1 is no computer run. Two AI raters, who had not worked on the project, tried to write 30 drawn glitches and 10 decoys with the existing rules. A trial run before the freeze used other blocks and lies in [results/pilot](../results/pilot/); nothing in the paper comes from it.
+Experiment 1 is no computer run. Two AI raters, who had not worked on the project, tried to write 30 drawn glitches and 10 decoys with the existing rules. A trial run before the freeze lies in [results/pilot](../results/pilot/); nothing in the paper comes from it. For experiment 2 it used other blocks than the real run. For experiment 3 it ran <!-- val runs.ideas in the trial -->58<!-- /val --> of our own ideas alone, on an earlier version of the course, and no pair; <!-- val runs.of them drawn later -->6<!-- /val --> of these ideas were drawn later. For experiment 4 it drew from the same collection of blocks. What we knew from it stands in the [preregistration](preregistration.md#what-we-already-know).
 
 ## Postponed: the repetition with corrected tricks
 
-After the first run every trick was compared with its source again and [many were corrected](reviews/2026-12-25-source-check.md), and the simulation was repaired. Repeating the experiments with that version would show whether the results hinge on those errors. **It has not been run.** The first step was once started and then stopped; nothing of it was looked at.
+After the first run all <!-- val source check.blocks -->367<!-- /val --> tricks with the badge "source code" were compared with their sources again and [many were corrected](reviews/2026-12-25-source-check.md), and the simulation was repaired. Repeating the experiments with that version would show whether the results hinge on those errors. **It has not been run.** The first step was once started and then stopped; nothing of it was looked at.
 
 | Run | How it would differ from the first run | State |
 | --- | --- | --- |

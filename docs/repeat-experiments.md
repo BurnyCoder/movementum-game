@@ -7,7 +7,9 @@ So far there is one run, on the frozen version. A repetition with the corrected 
 | Version | What it is | Its results |
 | --- | --- | --- |
 | `forms-frozen` | the version that the [preregistration](../reports/preregistration.md) speaks about | [results/first](../results/first/) |
-| `forms-corrected-2` | the same program after [every trick was compared with its source](../reports/reviews/2026-12-25-source-check.md) and [the simulation was repaired](../reports/reviews/2026-12-25-audit-of-the-game.md) | none yet; they will be in `results/cause`, `results/pairs` and `results/map` |
+| `forms-corrected-2` | the same program after [every trick with the badge "source code" was compared with its source](../reports/reviews/2026-12-25-source-check.md) and [the simulation was repaired](../reports/reviews/2026-12-25-audit-of-the-game.md) | none yet; they will be in `results/cause`, `results/pairs` and `results/map` |
+
+One fault was found after `forms-corrected-2` was published: rules of a thrown thing for "everybody else" (`"on": "other"`) also moved the one who threw it. One trick uses that, the jump with the gravity gun of Half-Life 2. Its demonstration gives the same number with and without the repair.
 
 A tag `forms-corrected` exists too. It is from before the simulation was repaired. The first step of the repetition was started with it and stopped, and nothing was evaluated.
 
@@ -23,7 +25,9 @@ cd ../movementum-repeat
 npm ci
 ```
 
-The two copied files are younger than the versions: the public random number was drawn after the first freeze, and the second labels were written after the first step of experiment 3. For the repetition take `forms-corrected-2` instead of `forms-frozen`. It then also needs new second labels for the tricks that become fast enough only now, between the two commands of experiment 3.
+The two copied files are younger than `forms-frozen`: the public random number was drawn after the first freeze, and the second labels were written after the first step of experiment 3.
+
+For the repetition take `forms-corrected-2` instead; it already has both files. It then also needs new second labels for the tricks that become fast enough only now, because a trick without one cannot be drawn. Make them between the two commands of experiment 3: in the second folder, `python tools/label_sheet.py . build/labels` writes sheets of all fast enough tricks without their first label. Whoever labels them must not know the hypothesis or the first labels. The answers go into `research/second-labels.json` of that folder (trick id and cause).
 
 Then start what you want to repeat. The times are those of our own run on 8 cores with 15 workers, while other work was going on:
 

@@ -13,7 +13,7 @@ Before that, a [comparison with other programs](0-validation/experiment.md) chec
 
 **What this adds up to.** One of four predictions held. We do not sum them up as "the framework was confirmed" or "refuted", because each asks something else:
 
-- The rules are a good *language* for tricks whose mechanism is known. They are no general account of glitches (1).
+- The rules are a good *language* for the tricks that we chose ourselves. They are no general account of glitches (1).
 - Naming *one* cause per trick is too simple. The named cause usually matters, but in most tricks not alone (2). It also did not tell us how well two tricks combine (3). Experiment 3 could only have found a large difference, so this last point is weak.
 - Keeping the best run of every kind finds more kinds of fast movement than two simpler searches, but no faster single runs than hill climbing (4).
 
@@ -23,7 +23,7 @@ What we learned on the way: [learnings.md](learnings.md).
 
 - **Plan first.** Questions, measures, tests and failure rules are in the [preregistration](../preregistration.md), published before the first run ([why this matters](https://doi.org/10.1073/pnas.1708274114)). What was done differently is listed there.
 - **Freeze.** The forms, tricks and programs were frozen as the version `forms-frozen`. All experiments ran on it. Later we found errors in the rules of many tricks and faults in the simulation, and corrected them ([tricks](../reviews/2026-12-25-source-check.md), [simulation](../reviews/2026-12-25-audit-of-the-game.md)). The plan asks for a repetition of experiments 2 to 4 with the corrected version. **It is postponed**, so their results here belong to the frozen version, faults included.
-- **Draws that nobody can steer.** All random choices follow from one value of the public [drand](https://drand.love/) beacon, published after the freeze.
+- **Draws that nobody can steer.** Everything that was drawn for the four experiments (glitches, tricks, partners, pairs, a random slider) follows from one value of the public [drand](https://drand.love/) beacon, published after the freeze. The searches and the statistics use fixed start numbers.
 - **Interventions, not correlations.** Experiment 2 changes one slider and measures again. So it supports a claim about causes, but only inside our simulation.
 - **Raw data and one command.** Every run is stored in [results/](../../results/). `npm run analysis` makes all numbers, tables and figures from them, also the ones on this page.
 
@@ -34,7 +34,7 @@ What we learned on the way: [learnings.md](learnings.md).
 | Form | a general rule with sliders | one of twelve functions that change the state of a body |
 | Row | one setting of a rule | a form with a value for each slider that is not neutral |
 | Block | a trick you can switch on | a named list of rows, with sources, a demonstration and a control |
-| Control | the trick with its cause switched off | the same block with one slider at its ordinary value |
+| Control | the trick with its cause switched off | the same block with the setting named as its cause at the ordinary value (in a few blocks several settings, or the whole block off) |
 | Bot | a program that plays | random search and hill climbing over key patterns and view rules |
 | Seed | a number that starts the dice | repeated searches with different seeds show how much luck matters |
 | 95% interval | the range that fits the data | Clopper–Pearson for counts, bootstrap for the others |
