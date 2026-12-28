@@ -1,4 +1,16 @@
 {
+ "bench": {
+  "five": {
+   "megabytes": 549,
+   "tries per second": 246
+  },
+  "gigabytes for fifteen": 1.6,
+  "one": {
+   "megabytes": 148,
+   "tries per second": 57
+  },
+  "what": "npm run experiment -- bench on 2026-12-28 with WORKERS=1 and 5, on the computer that ran the experiments, while other programs were running. Memory is the largest working set of the process."
+ },
  "first": {
   "cause": {
    "added rival takes half": {
@@ -11517,8 +11529,8 @@
   "games": 144,
   "games on the menu": 43,
   "ideas": 59,
-  "lines in all": 7106,
-  "lines in the core": 2771,
+  "lines in all": 7172,
+  "lines in the core": 2786,
   "model": 240,
   "pieces": 91,
   "puzzles": 24,
@@ -11561,6 +11573,10 @@
   "first": 8,
   "same": 9
  },
+ "runs": {
+  "hours": 5.888333333333334,
+  "searches": 21887
+ },
  "simulation repairs": {
   "by over one percent": 5,
   "changed": 12,
@@ -11577,6 +11593,14 @@
   "second round": {
    "changed": 0,
    "faults": 12
+  },
+  "seventh round": {
+   "changed": 0,
+   "faults": 15
+  },
+  "sixth round": {
+   "changed": 0,
+   "faults": 13
   },
   "third round": {
    "changed": 0,

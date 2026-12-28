@@ -6,6 +6,7 @@ results/first/ holds experiments 2 to 4 on the version frozen before any result,
 been corrected (reports/preregistration.md, "What was done differently"). Both are judged by the same rules and shown side by side.
 """
 import json
+import re
 from collections import Counter
 
 import cause
@@ -182,6 +183,31 @@ def write_framework(r):
 RUNS = {"cause": ("cause", cause.analyse, write_cause), "pairs": ("pairs", pairs.analyse, write_pairs), "maps": ("map", maps.analyse, write_maps)}
 
 
+# Which steps of the log belong to which row of the table of runs, how the row differs from the others, and how many tries one search has (experiments/*.ts).
+STEPS = [
+    ("2 cause", "cause/", "Each trick unchanged, with its named cause made ordinary, with each rival, with all rivals, with a random slider", 1000),
+    ("3 which tricks qualify", "pairs/round-1", "Each trick alone on the test course; then, for the chosen ones, more seeds", 1500),
+    ("3 pairs, main run", "pairs/(pairs|hands)", "The chosen tricks alone, by the bot and by scripted hands, and every pair of them", 1500),
+    ("3 strengths", "pairs/strengths", "Each chosen trick at strength 0.5 and 2; the second stands for a pair with itself", 1500),
+    ("3 control: neutral", "pairs/neutral", "Four of the tricks at strength 0, each with eight partners", 1500),
+    ("3 control: random keys", "pairs/random-inputs", "All pairs, but random key presses instead of a search", 200),
+    ("3 sensitivity: as usual", "pairs/sensitivity-usual", "40 of the pairs with four of the seeds, to compare the next rows with", 1500),
+    ("3 sensitivity: steps per second", "pairs/sensitivity-rate", "The same 40 pairs with 60 and 240 steps per second instead of 120", 1500),
+    ("3 sensitivity: strength", "pairs/sensitivity-strength", "The same 40 pairs with both tricks at strength 0.5 and 1.5", 1500),
+    ("3 sensitivity: search budget", "pairs/sensitivity-budget", "The same 40 pairs with a quarter of the tries and with four times as many", "375 or 6,000"),
+    ("4 search", "map/", "Three ways of searching, each with the same random blocks for the same seed", 20000),
+]
+
+
+def write_runs(steps):
+    """The table of all computer runs (reports/runs.md). Their times come from the log of the run (analysis/run_times.py)."""
+    of = lambda pattern: [s for s in steps if re.match(rf"results/{pattern}", s["file"])]
+    row = lambda name, about, tries, s: [name, about, f"{sum(x['to do'] for x in s):,}", f"{tries:,}" if isinstance(tries, int) else tries, f"{sum(x['minutes'] for x in s):.0f} min"]
+    assert sum(len(of(pattern)) for _, pattern, _, _ in STEPS) == len(steps), "a step of the log belongs to no row, or to two"
+    table("runs", ["Run", "What is different in it", "Searches", "Tries per search", "Time"], [row(name, about, tries, of(pattern)) for name, pattern, about, tries in STEPS])
+    return {"searches": sum(s["to do"] for s in steps), "hours": sum(s["minutes"] for s in steps) / 60}
+
+
 def side_by_side(first, again):
     """Experiments 2 to 4 on the frozen version, beside their repetition with corrected rows if there is one (it is postponed, see the preregistration)."""
     runs = [(title, r) for title, r in (("First run, frozen version", first), ("Repetition, corrected rows", again)) if any(n in r for n in RUNS)]
@@ -223,8 +249,13 @@ def main():
     if checked := write_source_check():
         out["source check"] = checked
         print(f"source check: {checked['findings']} differences in {checked['blocks']} blocks")
+    if steps := read("first/times.json"):
+        out["runs"] = write_runs(steps)
+    if bench := read("bench.json"):  # what a search needs; the step from one to five at a time tells what each further one takes
+        each = (bench["five"]["megabytes"] - bench["one"]["megabytes"]) / 4
+        out["bench"] = {**bench, "gigabytes for fifteen": round((bench["one"]["megabytes"] + 14 * each) / 1000, 1)}
     if repairs := read("validation/simulation-repairs.json"):  # what repairing the simulation did to single tricks
-        out["simulation repairs"] = {"demonstrations": repairs["demonstrations"], "changed": len(repairs["changed"]), "by over one percent": sum(c["by over one percent"] for c in repairs["changed"].values()), **{r: repairs[r] for r in ("second round", "third round", "fourth round", "fifth round", "sixth round") if r in repairs}, "out of range": sum(not c["still in the expected range"] for c in repairs["changed"].values())}
+        out["simulation repairs"] = {"demonstrations": repairs["demonstrations"], "changed": len(repairs["changed"]), "by over one percent": sum(c["by over one percent"] for c in repairs["changed"].values()), **{r: repairs[r] for r in ("second round", "third round", "fourth round", "fifth round", "sixth round", "seventh round") if r in repairs}, "out of range": sum(not c["still in the expected range"] for c in repairs["changed"].values())}
     for key, file in (("public", "public"), ("public first", "public-first")):
         if rows := read(f"validation/{file}.json"):
             out[key] = write_public(rows, file)
