@@ -18,8 +18,11 @@ const aboveGround = reading('above ground'), DOWN = mul(UP, -1);
 
 /** Seconds that a force acts per use; 1 if its amounts are meant per use. */
 const acting = (c: Ctx, r: Rule): number => (r.clock === 'tick' ? 1 : c.dt);
-/** Seconds of a use if time ran at its normal pace. A wished speed is a way divided by this, so that slow motion makes a loose thing slower and not its push stronger. */
-const normal = (c: Ctx): number => c.dt * (c.P.dt / c.step);
+/**
+ * The seconds in which a wished speed should get you there: those of a use if time ran at its normal pace. So slow motion makes a loose thing slower and not its
+ * push stronger. In a world that runs faster than normal its steps are longer, and then they count: otherwise it would go past the goal in one step.
+ */
+const normal = (c: Ctx): number => c.dt * Math.max(1, c.P.dt / c.step);
 /** A spring that goes for a place or a speed is there at strength 1. Going further and back again would swing. */
 const atMostOnce = (k: number): number => Math.min(1, k);
 
@@ -35,13 +38,13 @@ export function spring(c: Ctx, r: Rule, k: number): void {
   }
 }
 
-/** Bring the held thing to a point in front of the eyes, "rest" metres away. "other" is the share of the push that you feel in return. */
+/** Bring the held thing to a point in front of the eyes, "rest" metres away. It moves by the clock of the world. "other" is the share of the push that you feel in return. */
 function hold(c: Ctx, r: Rule, k: number): void {
   const b = c.b, q = c.w.bodies[b.held];
   if (!q || b.held <= 0) return;
   const goal = mad(mad(b.p, UP, b.height * 0.85), forwardOf(b.yaw, b.pitch), r.n.rest!(c)), d = sub(goal, middleOf(q)), x = len(d), way = unit(d);
   if (x > r.n.letsGoAt!(c)) { b.held = -1; c.raise('x:drop'); return; }
-  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / c.dt)), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
+  const want = r.s.result === 'speed' ? sub(mul(way, Math.min(r.n.largest!(c), (r.n.share!(c) * x) / (c.dt * Math.max(1, c.w.pace)))), q.v) : mul(sub(mul(way, r.n.stiffness!(c) * x), mul(q.v, r.n.damping!(c))), acting(c, r));
   if (r.s.result === 'speed') k = atMostOnce(k);
   q.v = mad(q.v, want, k);
   b.v = mad(b.v, want, (-k * r.n.other!(c) * q.mass) / b.mass);
@@ -79,6 +82,7 @@ function pushOut(c: Ctx, r: Rule, k: number): boolean {
   if (!found.length) return false;
   found.sort((p, q) => q.depth - p.depth || p.solid.id - q.solid.id);
   const sum = n.sum!(c), list: Overlap[] = sum > 0 ? found : found.slice(0, 1);
+  if (r.s.result === 'position') k = atMostOnce(k); // outside is outside; further on may be the next wall
   let move = ZERO, speed = ZERO, way = ZERO; // "way" is all of the way out
   list.forEach((o, i) => {
     const depth = Math.max(0, o.depth - n.dead!(c)), w = i === 0 ? 1 : sum;

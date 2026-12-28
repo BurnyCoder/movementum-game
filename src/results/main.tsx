@@ -72,7 +72,7 @@ function Examples() {
 
 function Generality() {
   const g = s.generality;
-  return <Experiment id="fit" title="1. Do the rules fit tricks they were not made for?" decision={g?.decision} why={`The rules were frozen first. Then 30 glitches were drawn at random from public lists${s.frame ? ` (${s.frame.entries.toLocaleString('en')} entries, ${s.frame.games} games)` : ''} of games we had not looked at. Two AI raters tried to write each one with the existing sliders. At least 24 of 30 had to fit. Ten decoys with a wrong cause were mixed in.`}>
+  return <Experiment id="fit" title="1. Do the rules fit tricks they were not made for?" decision={g?.decision} why={`The rules were frozen first. Then 30 glitches were drawn at random from the glitch lists of two public sites${s.frame ? ` (${s.frame.entries.toLocaleString('en')} entries, ${s.frame.games} games, almost only Nintendo ones)` : ''}, leaving out the games we had looked at. Two AI raters tried to write each one with the existing sliders. At least 24 of 30 had to fit. Ten decoys with a wrong cause were mixed in.`}>
     {g && <><p>{g.fits.k} of {g.fits.n} drawn glitches fit. With only the simplest rule, one that sets a speed at one moment, {g['only kicks'].k} fit. Of the {g['decoys that fit'].n} decoys, {g['decoys that fit'].k} fit.</p>
       <Shares title="Glitches that could be written with the existing sliders" needed={0.8} rows={[['All twelve rules', g.fits], ['Only the simplest rule', g['only kicks']], ['Decoys (wrong cause)', g['decoys that fit']]]} />
       {g['why not'] && <p>Why the others did not, as we sorted the raters' reasons afterwards: {Object.entries(g['why not']).map(([k, n]) => `${k} (${n})`).join('; ')}.</p>}

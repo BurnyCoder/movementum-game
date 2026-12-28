@@ -6,7 +6,7 @@
  * The strength works on the outcome, not on its parts: a kick that leaves the speed as it is does so at every strength. Above 1 a gain grows by equal
  * steps and a loss goes on by equal shares: twice "keep half" keeps a quarter. A kick that sets a speed anew in every step has a fixed goal instead and
  * holds k times that speed, because going past it and back would swing. A floor or ceiling that holds a kick back, or that slows you, stays where it is;
- * one that pushes you is a kick itself: twice "at least 5 m/s upwards" takes you twice as far from the speed you had.
+ * one that pushes you is a kick itself: twice "at least 5 m/s upwards" takes you twice as far from the speed you had, but not past the limit on the other side.
  */
 import { dot, len, mad, mul, sub, type Vec } from '../sim/vec';
 import type { Ctx, Rule } from './context';
@@ -24,7 +24,7 @@ export function kick(c: Ctx, r: Rule, k: number): void {
     const keep = p.keep(c), free = keep * old + p.add(c), low = p.floor(c), high = p.ceiling(c), within = (x: number): number => Math.min(high, Math.max(low, x)), want = within(free);
     if (k <= 1) v = mad(v, a, (want - old) * k);
     else if (p.sets && keep === 0) v = mad(v, a, within(free * k) - old);
-    else v = mad(v, a, (pushes(old, free, want) ? blended(old, want, k) : within(blended(old, free, k))) - old);
+    else v = mad(v, a, (!pushes(old, free, want) ? within(blended(old, free, k)) : want > free ? Math.min(high, blended(old, want, k)) : Math.max(low, blended(old, want, k))) - old);
   }
   let dv = sub(v, before);
   const largest = r.n.largest!(c), size = len(dv);

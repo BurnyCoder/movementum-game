@@ -10,7 +10,8 @@ import { copyWorld } from '../src/sim/snapshot';
 import { SPEED_LIMIT } from '../src/sim/types';
 import { len } from '../src/sim/vec';
 import { loadAll } from '../tools/data';
-import { air, box, go, make, push, rules } from './helpers';
+import type { StackBlock } from '../src/rows/compile';
+import { air, box, flat, go, make, push, rules } from './helpers';
 
 const FIRE = keyBit('fire'), CROUCH = keyBit('crouch'), FORWARD = keyBit('forward'), USE = keyBit('use');
 /** You start 0.3 m inside this wall, and out is towards -z. */
@@ -123,5 +124,15 @@ describe('loose things', () => {
     expect(len(s.w.bodies[1]!.v)).toBeLessThanOrEqual(SPEED_LIMIT * 1.000001);
     const far = make([rules()], air([box([0, 100.5, -5])])); far.w.bodies[1]!.p = { x: 7e16, y: 100, z: 0 }; far.w.bodies[1]!.v = { x: 5, y: 0, z: 0 }; go(far, 5);
     expect(Number.isFinite(far.w.bodies[1]!.p.x)).toBe(true);
+    expect(() => make([], air([{ at: [1e17, 0, 0], size: [100, 1, 100] }]))).not.toThrow();
+  });
+  it('leave a wall, hover and are held as steadily in a world that runs faster than normal', () => {
+    for (const world of [0.5, 1, 1.5, 2, 3, 4]) {
+      const fast = (more: RuleData[] = []): StackBlock => rules({ form: 'clock', world }, ...more), spring = (o: object): RuleData => ({ form: 'spring', result: 'speed', share: 1, ...o }) as RuleData;
+      const wall = make([fast()], air([{ at: [5, 100.5, 1], size: [4, 4, 1] }, box([5, 100.5, 0.3], [spring({ slot: 'stuck', if: ['stuck'], target: 'overlap', keep: 0 })])])), z = wall.w.bodies[1]!.p.z;
+      go(wall, 8); expect(z - wall.w.bodies[1]!.p.z, `out of the wall at ${world}`).toBeCloseTo(0.3, 2);
+      const hover = make([fast()], flat([box([5, 1.7, 0], [spring({ target: 'height', rest: 1 })])])); go(hover, 60); expect(hover.w.bodies[1]!.p.y, `hovering at ${world}`).toBeCloseTo(1, 2);
+      const held = make([fast([spring({ if: ['holding'], target: 'held', rest: 2, other: 0 })])], air([box([0, 101.5, -4])])); held.w.bodies[0]!.held = 1; go(held, 60); expect(-held.w.bodies[1]!.p.z, `held at ${world}`).toBeCloseTo(2, 2);
+    }
   });
 });

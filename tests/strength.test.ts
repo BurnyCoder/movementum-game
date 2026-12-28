@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { keyBit } from '../src/forms/readings';
 import { runDemo } from '../src/hands/demo';
-import type { RuleData } from '../src/rows/schema';
+import type { PieceData, RuleData } from '../src/rows/schema';
 import type { World } from '../src/sim/types';
 import { len } from '../src/sim/vec';
 import { loadAll } from '../tools/data';
@@ -44,6 +44,26 @@ describe('kicks with limits', () => {
       for (const v of speeds(k, { keep: 0, add: '[mem:x]' }, 7, 20, false, undefined, [{ form: 'memory', slot: 'input', name: 'x', set: '[flat speed]' }])) expect(v, `own speed at ${k}`).toBeCloseTo(7, 9);
     }
   });
+  it('that holds for every reading that is not your own speed', () => {
+    for (const add of ['20 * [throttle]', 'if([standing], 5, 20)', '20 + 0 * [time]', '20 + 0 * [height]', '20 + 0 * [body height]', '20 * [in:water]', '[mem:from a piece]', '20 * cos([view pitch])']) {
+      const s = make([{ strength: 2, rules: [{ form: 'kick', axis: 'facing', keep: 0, add } as RuleData] }], air([{ at: [0, 100, 0], size: [500, 500, 500], zone: true, tags: ['water'], rules: [{ form: 'memory', slot: 'input', name: 'from a piece', set: 20 }] }]));
+      for (let i = 0; i < 6; i++) { go(s, 1, () => keyBit('forward')); expect(-s.w.bodies[0]!.v.z, `${add}, step ${i}`).toBeCloseTo(40, 9); }
+    }
+  });
+  it('and whichever block or number in between has stored your own speed', () => {
+    for (const k of [1, 1.25, 2]) for (const between of [[{ form: 'memory', slot: 'input', name: 'x', set: '[flat speed]' }], [{ form: 'memory', slot: 'input', name: 'y', set: '[flat speed]' }, { form: 'memory', slot: 'input', name: 'x', set: '[mem:y]' }]] as unknown as RuleData[][]) {
+      const s = make([{ strength: k, rules: [{ form: 'memory', when: 'press:fire', name: 'x', set: 5 }, { form: 'kick', slot: 'force', axis: 'facing', keep: 0, add: '[mem:x]' } as RuleData] }, { rules: between }], air());
+      s.w.bodies[0]!.v = { x: 0, y: 0, z: -7 }; go(s, 60); expect(-s.w.bodies[0]!.v.z, `${k}`).toBeCloseTo(7, 9);
+    }
+  });
+  it('a lowest speed that pushes you stops at the highest one of the same kick', () => {
+    for (const [k, v] of [[1, 5], [1.5, 7.5], [2, 8], [3, 8]] as const) { expect(speeds(k, { floor: 5, ceiling: 8 }, 0)[0], `${k}`).toBeCloseTo(v, 9); expect(speeds(k, { floor: -8, ceiling: -5 }, 0)[0], `${k}`).toBeCloseTo(-v, 9); }
+  });
+  it('numbers that all read each other do not hold up the start', () => {
+    const names = Array.from({ length: 40 }, (_, i) => `n${i}`), at = Date.now();
+    make([{ rules: [...names.map((name) => ({ form: 'memory', name, set: names.map((x) => `[mem:${x}]`).join(' + ') }) as unknown as RuleData), { form: 'kick', keep: 0, add: '[mem:n0]' } as RuleData] }], air());
+    expect(Date.now() - at).toBeLessThan(1000);
+  });
 });
 
 describe('held things', () => {
@@ -77,6 +97,36 @@ describe('on and off', () => {
     for (const k of KS) expect(after(k), `${k}`).toBe(after(1));
     const amount = (strength: number): number => { const s: { w: World } = make([{ strength, rules: [{ form: 'memory', when: 'press:jump', name: 'n', add: 1 }, { form: 'kick', when: 'press:fire', axis: 'up', add: '[mem:n]' }] }], air()); go(s as ReturnType<typeof make>, 4, (i) => (i === 1 ? JUMP : 0)); return s.w.bodies[0]!.mem.n!; };
     expect(amount(2)).toBe(2); expect(amount(0.5)).toBe(0.5); // a count that something is multiplied by grows as before
+  });
+  it('charges that are counted up and down again are used up at every strength', () => {
+    const uses = (strength: number): number => {
+      const s = make([{ strength, rules: [{ form: 'memory', when: 'press:fire', name: 'n', add: 1, largest: 2 }, { form: 'action', when: 'press:jump', if: ['[mem:n] >= 1'], name: 'air jump', longest: 0.01, then: ['x:used'] }, { form: 'memory', when: 'x:used', name: 'n', add: -1 }] as unknown as RuleData[] }], air()); let used = 0;
+      for (let i = 0; i < 200; i++) { go(s, 1, () => (i % 4 !== 1 ? 0 : i < 8 ? FIRE : JUMP)); used += s.w.events.filter((e) => e.name === 'x:used').length; } return used;
+    };
+    for (const k of KS) expect(uses(k), `${k}`).toBe(2);
+  });
+  it('a count that leaks away does so at the pace at which it is counted', () => {
+    const presses = (strength: number, own = 1): number => {
+      const s = make([{ strength, rules: [{ form: 'memory', when: 'press:fire', name: 'n', add: 1, strength: own }, { form: 'memory', name: 'n', leak: 6 }, { form: 'memory', if: ['[mem:n] >= 3'], name: 'on', set: 1 }] }], air()); let p = 0;
+      for (let i = 0; i < 400 && !s.w.bodies[0]!.mem.on; i++) { if (i % 12 === 1) p++; go(s, 1, () => (i % 12 === 1 ? FIRE : 0)); } return p;
+    };
+    for (const k of KS) expect(presses(k), `${k}`).toBe(presses(1));
+    expect(presses(1)).toBeLessThan(10); expect(presses(1, 2)).toBeLessThan(presses(1)); // a strength that is written on the rule itself still counts
+  });
+  it('a rule that writes out who is moved is the same kind as one that leaves it out', () => {
+    for (const k of KS) for (const what of [{}, { what: 'you' }]) {
+      const blink = (up: number, more: object = {}): RuleData => ({ form: 'place', tag: 'blink', when: 'press:fire', offset: ['up', up], ...more }) as unknown as RuleData, s = make([rules(blink(1)), { strength: k, replaces: { blink: 0 }, rules: [blink(3, what)] }], air());
+      go(s, 3, (i) => (i === 1 ? FIRE : 0)); expect(s.w.bodies[0]!.p.y, `${k}`).toBeCloseTo(103, 9);
+    }
+  });
+  it('until a stored number gets its first value from the block, the ordinary rule gives it one', () => {
+    const row = (set: number): RuleData[] => [{ form: 'memory', tag: 'boost', slot: 'accelerate', name: 'share', set }, { form: 'kick', tag: 'boost', slot: 'accelerate', axis: 'travel', keep: '[mem:share]' } as RuleData];
+    for (const k of [0, 1e-6, 0.25, 0.999, 1]) { const s = make([rules(...row(1)), { strength: k, replaces: { boost: 0 }, rules: row(1) }], air()); s.w.bodies[0]!.v = { x: 0, y: 0, z: -10 }; for (let i = 0; i < 3; i++) { go(s, 1); expect(-s.w.bodies[0]!.v.z, `${k}, step ${i}`).toBeCloseTo(10, 9); } }
+  });
+  it('being moved out of a wall takes you out of it and no further, however strong', () => {
+    const out = (strength: number, pieces: PieceData[]): number => { const s = make([{ strength, rules: [{ form: 'spring', slot: 'stuck', if: ['stuck'], target: 'overlap', result: 'position', sum: 1 } as RuleData] }], air(pieces)); go(s, 20); return s.w.bodies[0]!.p.x; };
+    const wall: PieceData = { at: [-1.35, 101, 0], size: [2, 4, 4] }, corridor: PieceData[] = [wall, { at: [1.65, 101, 0], size: [2, 4, 4] }];
+    for (const k of [1.5, 2, 3]) { expect(out(k, [wall]), `${k}`).toBeCloseTo(out(1, [wall]), 9); expect(Math.abs(out(k, corridor)), `${k}`).toBeLessThan(0.3); }
   });
   it('the push on the other one grows with the strength as yours does', () => {
     for (const k of [0.001, 0.5, 1, 2]) {
